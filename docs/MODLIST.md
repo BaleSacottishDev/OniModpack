@@ -1,6 +1,6 @@
 # Mod list
 
-202 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+206 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -103,7 +103,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [ISS: Magic From The East](https://www.curseforge.com/projects/1224162) | WarFhran | ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่ | 1.1.5 | both | curseforge |
 | [Dark Doppelganger](https://modrinth.com/project/2vzHL83v) | Bandit-bytes | บอสเวทมนตร์ที่หน้าตาเหมือนผู้เล่น (ส่วนเสริม Iron's Spells) | 4.6.0-1.21.1 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (10)
+## Monsters & bosses (มอนสเตอร์และบอส) (11)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -117,6 +117,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Aquamirae](https://modrinth.com/project/k23mNPhZ) | Obscuria, LunaPixelStudios | ไบโอมสุสานเรือในทะเลน้ำแข็ง สัตว์ทะเลลึกและบอส | 7.2.13 | both | modrinth |
 | [Realm RPG: Fallen Adventurers](https://modrinth.com/project/tu54PMAb) | NoCube | โครงกระดูกนักผจญภัยพร้อมของมีค่ากระจายอยู่ทั่วโลก | 1.1.0 | both | modrinth |
 | [Enderman Overhaul](https://modrinth.com/project/Lq6ojcWv) | HellionGames, AlexNijjar | Enderman กว่า 20 แบบ แตกต่างกันตามไบโอม | 2.0.3 | both | modrinth |
+| [Bosses'Rise](https://modrinth.com/project/q2bV1Tm1) | Block Factory | บอสสไตล์ souls-like ท่าโจมตีหลายเฟส ต่อสู้อลังการ | 2.1.2 | both | modrinth |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (8)
 
@@ -131,7 +132,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (8)
+## Gameplay (9)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -143,6 +144,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Pufferfish's Skills](https://modrinth.com/project/hqQqvaa4) | Pufferfish | ระบบต้นไม้สกิล ได้แต้มจากการเล่นแล้วนำไปอัปค่าสถานะต่าง ๆ | 0.19.2 | both | modrinth |
 | [Apotheosis](https://modrinth.com/project/rqFWfVlz) | Shadows_of_Fire | ของดรอปมีระดับความหายาก (affix) อัญมณีใส่ช่องอุปกรณ์ บอสสุ่มในโลก และเอนแชนต์ที่ทรงพลังขึ้น | 1.21.1-8.9.0 | both | modrinth |
 | [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.10.7.8 | both | modrinth |
+| [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 
 ## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (8)
 
@@ -188,7 +190,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (16)
+## Quality of life (18)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -208,6 +210,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Carry On](https://modrinth.com/project/joEfVgkn) | Tschipp | ยกหีบ บล็อกที่มีของ และสัตว์ขึ้นมาถือย้ายที่ได้ | 2.2.6 | both | modrinth |
 | [Nature's Compass](https://modrinth.com/project/fPetb5Kh) | Chaosyr | เข็มทิศค้นหาไบโอมที่ต้องการ | 1.21.1-3.4.0-neoforge | both | modrinth |
 | [Trading Post](https://modrinth.com/project/8pcjMDgj) | LunaPixelStudios, Fuzs | บล็อกที่ค้าขายกับชาวบ้านทุกคนในบริเวณได้จากหน้าจอเดียว | v21.1.1-1.21.1-NeoForge | both | modrinth |
+| [Elytra Slot](https://modrinth.com/project/mSQF1NpT) | TheIllusiveC4 | เพิ่มช่องสวม Elytra แยก (Curios) ใส่ Elytra พร้อมเกราะอกได้ | 9.0.2+1.21.1 | both | modrinth |
+| [HT's TreeChop](https://modrinth.com/project/gHoB7SHO) | HT | ตัดต้นไม้ทีละท่อน ฟันโคนแล้วต้นไม้ค่อยๆ เตี้ยลงจนหมด ไม่เหลือใบลอย | 0.19.3 | both | modrinth |
 
 ## Debug / crash helpers (3)
 
