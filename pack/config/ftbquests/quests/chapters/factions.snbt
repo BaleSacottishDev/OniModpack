@@ -5,23 +5,11 @@
 	group: ""
 	icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
 	id: "218C118490AA02AE"
-	order_index: 8
+	order_index: 13
 	quest_links: [ ]
 	subtitle: ["Your race, your allies and your enemies in a fantasy sci-fi world"]
 	title: "Side Chapter: Races and Factions"
 	quests: [
-		{
-			id: "D1C9709537CF3309"
-			title: "Choose Your Race"
-			icon: { count: 1, id: "neoorigins:orb_of_origin" }
-			x: 0.0d
-			y: 0.0d
-			shape: "gear"
-			description: ["When you first join, Neo Origins asks you to pick a race (Origin) and a Class", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin"]
-			dependencies: ["3AB709CBFC164331"]
-			tasks: [{ id: "B2C6C290729A1D9B", type: "checkmark" }]
-			rewards: [{ id: "3CAC962EE94EA01C", type: "xp", xp: 100 }]
-		}
 		{
 			id: "F4B96A82506E18EB"
 			title: "Traders of the Underground"
@@ -29,7 +17,7 @@
 			x: 2.0d
 			y: -2.0d
 			description: ["Kobolds live in caves beneath forests. They love Amethyst Shards and are happy to trade", "Find a Kobold Den and trade with them, then press the checkmark"]
-			dependencies: ["D1C9709537CF3309", "4443AAEB8C057ADD"]
+			dependencies: ["D1C9709537CF3309"]
 			tasks: [{ id: "31646EA279494BA7", type: "checkmark" }]
 			rewards: [{ id: "98D0BE34F93B47F1", type: "item", item: { count: 8, id: "minecraft:amethyst_shard" } }, { id: "9F8FF315B3143B10", type: "xp", xp: 200 }]
 		}
@@ -51,7 +39,7 @@
 			x: 4.0d
 			y: 0.0d
 			description: ["The Illagers (Illager Invasion) are the main enemy on land, with Firecallers, Necromancers and Sorcerers", "Defeat 5 Marauders"]
-			dependencies: ["CD651671DEE5AC93", "C9B4C6C0AE961F54"]
+			dependencies: ["CD651671DEE5AC93", "2E82D279D49093C6"]
 			tasks: [{ id: "F5C310B862215862", type: "kill", entity: "illagerinvasion:marauder", value: 5L }]
 			rewards: [{ id: "5BAE52228A45F756", type: "xp", xp: 300 }]
 		}
@@ -62,7 +50,7 @@
 			x: 6.0d
 			y: 0.0d
 			description: ["Villager Recruits: hire soldiers with emeralds, form armies and conquer territory", "Make a Recruit Block and hire at least 1 soldier"]
-			dependencies: ["0E4ADBF35EE39C9F", "B305E24723005917"]
+			dependencies: ["0E4ADBF35EE39C9F", "1D882B6CD01005FE"]
 			tasks: [{ id: "9290242BF0156DBC", type: "item", item: { count: 1, id: "recruits:recruit_block" }, count: 1L }]
 			rewards: [{ id: "1A3097663DC21809", type: "item", item: { count: 16, id: "minecraft:emerald" } }, { id: "0BDD2A3A1D9ACA50", type: "xp", xp: 300 }]
 		}
@@ -78,58 +66,14 @@
 			rewards: [{ id: "E49521C5B4CE652E", type: "xp_levels", xp_levels: 10 }]
 		}
 		{
-			id: "94A586B01DD84117"
-			title: "The Masked Tribe of the Savanna"
-			icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
-			x: 4.0d
-			y: 2.0d
-			description: ["The Umvuthana tribe (Mowzie's Mobs) fiercely guards the savanna", "Wear one of their masks to show you have proven yourself"]
-			dependencies: ["D1C9709537CF3309", "C9B4C6C0AE961F54"]
-			tasks: [{ id: "423EB0B6420F5B77", type: "item", item: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }, count: 1L }]
-			rewards: [{ id: "180B8B55C0356A57", type: "xp", xp: 300 }]
-		}
-		{
-			id: "42F00694CAEE57A4"
-			title: "Chieftain Umvuthi"
-			icon: { count: 1, id: "mowziesmobs:sol_visage" }
-			x: 6.0d
-			y: 2.0d
-			description: ["Challenge the chieftain of the sun"]
-			dependencies: ["94A586B01DD84117", "319B8AB813C9FD45"]
-			tasks: [{ id: "4CA5BB106EE05B63", type: "kill", entity: "mowziesmobs:umvuthi", value: 1L }]
-			rewards: [{ id: "B40C2E96EA34B16B", type: "xp_levels", xp_levels: 10 }]
-		}
-		{
-			id: "81313D86C16BF6A0"
-			title: "The Iron Knight Below"
-			icon: { count: 1, id: "mowziesmobs:wrought_axe" }
-			x: 4.0d
-			y: -2.0d
-			description: ["The Ferrous Wroughtnaut guards a secret underground chamber", "Defeat it and bring back the Wrought Axe"]
-			dependencies: ["F4B96A82506E18EB"]
-			tasks: [{ id: "3ADDFD532C7AC8FD", type: "kill", entity: "mowziesmobs:ferrous_wroughtnaut", value: 1L }, { id: "2868333D7D910E2D", type: "item", item: { count: 1, id: "mowziesmobs:wrought_axe" }, count: 1L }]
-			rewards: [{ id: "2C7C1A5AF85DC729", type: "xp_levels", xp_levels: 5 }]
-		}
-		{
-			id: "0DDA1F9E0613FD02"
-			title: "Frostmaw, the Ice Beast"
-			icon: { count: 1, id: "mowziesmobs:ice_crystal" }
-			x: 6.0d
-			y: -2.0d
-			description: ["An ancient creature of the snowy lands. Could it be a distant relative of the ice dragons?"]
-			dependencies: ["81313D86C16BF6A0", "D8A4A8E036F67693"]
-			tasks: [{ id: "74EC230294A69515", type: "kill", entity: "mowziesmobs:frostmaw", value: 1L }]
-			rewards: [{ id: "049131FA811841CB", type: "xp_levels", xp_levels: 10 }]
-		}
-		{
 			id: "A0939810B7CD546F"
 			title: "Secret of the Star Folk"
 			icon: { count: 1, id: "creatingspace:moon_regolith" }
 			x: 10.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["Legend says the dragons fell from the stars, and that Dragonsteel is metal from a meteorite", "Once you set foot on the Moon, the truth is close. Press the checkmark to close the legend"]
-			dependencies: ["C404DC330E82A677", "ADFD3AA613CE282C", "42F00694CAEE57A4", "0DDA1F9E0613FD02"]
+			description: ["Legend says the dragons fell from the stars, and that Dragonsteel is metal from a meteorite", "Now that you have conquered the dragons, the truth is close. Press the checkmark to close the legend"]
+			dependencies: ["ADFD3AA613CE282C", "FB51DD751CAA8B72"]
 			tasks: [{ id: "D8BA831AF7252F0B", type: "checkmark" }]
 			rewards: [{ id: "AC2D236ED4BD7DEF", type: "xp_levels", xp_levels: 20 }]
 		}

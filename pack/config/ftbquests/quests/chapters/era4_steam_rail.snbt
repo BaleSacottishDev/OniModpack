@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "create:steam_engine" }
 	id: "3337BC25E93F7FD2"
-	order_index: 3
+	order_index: 9
 	quest_links: [ ]
 	subtitle: ["Steam power, trains and trade"]
-	title: "Era 4: Steam and Rail"
+	title: "Kingdom 4: Steam and Rail (Optional)"
 	quests: [
 		{
 			id: "3C3AF58C956E7EEE"
@@ -95,7 +95,7 @@
 			x: 8.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["Upgrade your Town Hall to level 5, then press the checkmark", "The kingdom must grow alongside its technology: the next era opens once this quest is done"]
+			description: ["Upgrade your Town Hall to level 5, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
 			dependencies: ["CB1B7136FF6F429E", "218BD6E07C5015B4"]
 			tasks: [{ id: "1853F561C89847F2", type: "checkmark" }]
 			rewards: [{ id: "043E0F5ED9B0DB66", type: "xp_levels", xp_levels: 10 }]

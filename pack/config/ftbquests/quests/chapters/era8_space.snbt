@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "creatingspace:rocket_engine" }
 	id: "16E3B0F55954677F"
-	order_index: 7
+	order_index: 12
 	quest_links: [ ]
 	subtitle: ["Creating Space: the kingdom reaches for the stars"]
-	title: "Era 8: The Space Age"
+	title: "Kingdom 7: The Space Age (Optional)"
 	quests: [
 		{
 			id: "D3BFAFC713D28D59"
@@ -17,7 +17,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["The kingdom's final era: build a rocket with Create and travel to the Moon and Mars", "Start with a Rocket Engineer Table to design engines"]
+			description: ["The kingdom's final chapter: build a rocket with Create and travel to the Moon and Mars", "Start with a Rocket Engineer Table to design engines"]
 			dependencies: ["B9A74D4E640E2630"]
 			tasks: [{ id: "AE5B50730340309E", type: "item", item: { count: 1, id: "creatingspace:rocket_engineer_table" }, count: 1L }]
 			rewards: [{ id: "17ADF757BF7680CD", type: "xp", xp: 300 }]

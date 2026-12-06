@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates FTB Quests SNBT (8 eras) for Dragonfall Kingdom into pack/config/ftbquests/quests.
+"""Generates FTB Quests SNBT for Dragonfall Kingdom: 6 adventure acts (main story) + optional kingdom and side chapters, into pack/config/ftbquests/quests.
 Edit the CHAPTERS data below and re-run:  python3 tools/gen_quests.py
 (After that, you can also keep editing in-game with the FTB Quests editor.)"""
 import hashlib, os, shutil
@@ -52,34 +52,218 @@ def D(dim): return ('dimension', dim)
 def TH(level):  # MineColonies Town Hall level gate (checked by the player)
     return Q('th%d' % level, 'Town Hall Level %d' % level, 'minecolonies:blockhuttownhall',
              ['Upgrade your Town Hall to level %d, then press the checkmark' % level,
-              'The kingdom must grow alongside its technology: the next era opens once this quest is done'], [C()], [LV(level * 2)])
+              'The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done'], [C()], [LV(level * 2)])
 
-def era(file, title, icon, sub, quests, final_key):
-    return dict(file=file, title=title, icon=icon, sub=sub, quests=quests, final=final_key)
+# =====================================================================================
+# MAIN STORY: adventure and boss hunting. Six acts, each opens when the previous act's
+# final (hexagon) quest is done. Kingdom building (MineColonies, Create, space) is a
+# separate optional side line further down.
+# Quest ids come from the quest keys, so existing keys were kept to preserve progress.
+# =====================================================================================
+def act(file, title, icon, sub, quests, final_key):
+    return dict(file=file, title=title, icon=icon, sub=sub, quests=quests, final=final_key, chain='main')
 
 CHAPTERS = [
- era('era1_founding', 'Era 1: The Founding', 'minecolonies:supplycampdeployer', 'Settle down and build your first village', [
+ act('act1_wanderer', 'Act 1: The Wanderer', 'minecraft:filled_map', 'Find your feet, your race and your first dungeons', [
   Q('welcome', 'Welcome to Dragonfall Kingdom', 'minecraft:filled_map',
-    ['Dragons rule the skies and the old villages have fallen. You are the founder of a new kingdom', '',
-     'Your kingdom will grow through 8 eras, from a supply camp all the way to planting a flag on Mars', '',
-     'Each era opens once your kingdom (Town Hall) is big enough. Press the checkmark to begin'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
-  Q('supply', 'Supply Camp', 'minecolonies:supplycampdeployer', ['Craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony'],
-    [I('minecolonies:supplycampdeployer')], [XP(100)], ['welcome'], 2, 0),
+    ['Dragons rule the skies, the old kingdoms have fallen and monsters roam the land', '',
+     'Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them', '',
+     'Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way', '',
+     'Press the checkmark to begin'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
+  Q('origin', 'Choose Your Race', 'neoorigins:orb_of_origin',
+    ['When you first join, Neo Origins asks you to pick a race (Origin) and a Class',
+     'Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark',
+     'You can change race later with an Orb of Origin'], [C()], [XP(100)], ['welcome'], 2, -2),
+  Q('hunt_start', 'The Hunters\' Guild', 'minecraft:iron_sword',
+    ['Better Combat lets you chain combos, and each weapon type has its own moves',
+     'Epic Knights, Simply Swords and Iron\'s Spells give you the tools. Press the checkmark to join the guild'], [C()], [IT('minecraft:shield'), XP(100)], ['welcome'], 2, 0),
+  Q('compass', 'Explorer\'s Compass', 'explorerscompass:explorerscompass',
+    ['An Explorer\'s Compass points to any structure: YUNG\'s dungeons, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...',
+     'Nature\'s Compass does the same for biomes'], [I('explorerscompass:explorerscompass')], [XP(150)], ['welcome'], 2, 2),
+  Q('chaos_night', 'Night of Chaos', 'minecraft:carved_pumpkin',
+    ['Born in Chaos monsters hunt on dark nights. Defeat 10 Decaying Zombies'],
+    [K('born_in_chaos_v1:decaying_zombie', 10)], [XP(200)], ['hunt_start'], 4, -1),
+  Q('graveyard', 'The Haunted Graveyard', 'minecraft:skeleton_skull',
+    ['The Graveyard: crypts and graveyards are full of ghouls. Defeat 5 Ghouls'],
+    [K('graveyard:ghoul', 5)], [XP(200)], ['hunt_start'], 4, 1),
+  Q('first_dungeon', 'Into the Dungeon', 'minecraft:spawner',
+    ['Use your compass to find a dungeon (YUNG\'s Better Dungeons, When Dungeons Arise or Dungeons and Taverns)',
+     'Clear it and loot the chests, then press the checkmark'], [C()], [IT('minecraft:golden_apple', 2), XP(300)], ['compass'], 4, 3),
+  Q('bonescaller', 'The Bonescaller', 'minecraft:bone', ['Defeat the Supreme Bonescaller'],
+    [K('born_in_chaos_v1:supreme_bonescaller')], [LV(5)], ['chaos_night'], 6, -1),
+  Q('mutant', 'Something Bigger', 'minecraft:rotten_flesh', ['Mutant Monsters: defeat a Mutant Zombie'],
+    [K('mutantmonsters:mutant_zombie')], [LV(5)], ['graveyard'], 6, 1),
+  Q('wroughtnaut', 'The Iron Knight Below', 'mowziesmobs:wrought_axe', ['The Ferrous Wroughtnaut guards a secret underground chamber', 'Defeat it and bring back the Wrought Axe'],
+    [K('mowziesmobs:ferrous_wroughtnaut'), I('mowziesmobs:wrought_axe')], [LV(5)], ['first_dungeon'], 6, 3),
+  Q('act1_done', 'A Name Among Heroes', 'minecraft:golden_sword', ['The realm has started telling stories about you. Press the checkmark to continue your journey'],
+    [C()], [LV(5)], ['bonescaller', 'mutant', 'wroughtnaut'], 8, 1, 'hexagon'),
+ ], 'act1_done'),
+
+ act('act2_wilds', 'Act 2: Beasts of the Wild', 'mowziesmobs:umvuthana_mask_fury', 'Overworld lairs: tribes, yetis, sandworms, pirates and ghost ships', [
+  Q('wild_intro', 'Beyond the Roads', 'minecraft:compass', ['Bosses lurk in every biome. Hunt them in any order you like'], [C()], [XP(200)], [], 0, 0, 'gear'),
+  Q('umvuthana', 'The Masked Tribe of the Savanna', 'mowziesmobs:umvuthana_mask_fury',
+    ['The Umvuthana tribe (Mowzie\'s Mobs) fiercely guards the savanna', 'Wear one of their masks to show you have proven yourself'],
+    [I('mowziesmobs:umvuthana_mask_fury')], [XP(300)], ['wild_intro'], 2, -4),
+  Q('umvuthi', 'Chieftain Umvuthi', 'mowziesmobs:sol_visage', ['Challenge the chieftain of the sun'],
+    [K('mowziesmobs:umvuthi')], [LV(10)], ['umvuthana'], 4, -4),
+  Q('yeti', 'Skor, the Yeti', 'minecraft:snowball', ['Bosses\'Rise: a giant yeti rules the frozen peaks'],
+    [K('block_factorys_bosses:yeti')], [LV(8)], ['wild_intro'], 2, -2),
+  Q('frostmaw', 'Frostmaw, the Ice Beast', 'mowziesmobs:ice_crystal', ['An ancient creature of the snowy lands. Could it be a distant relative of the ice dragons?'],
+    [K('mowziesmobs:frostmaw')], [LV(10)], ['yeti'], 4, -2),
+  Q('lich', 'Night Lich', 'bosses_of_mass_destruction:ancient_anima', ['An ancient boss of the snow. Defeat it and collect its Ancient Anima'],
+    [K('bosses_of_mass_destruction:lich'), I('bosses_of_mass_destruction:ancient_anima')], [LV(10)], ['yeti'], 6, -2),
+  Q('sandworm', 'Sirok, the Sandworm', 'minecraft:sand', ['Bosses\'Rise: something huge moves under the desert sand'],
+    [K('block_factorys_bosses:sandworm')], [LV(8)], ['wild_intro'], 2, 0),
+  Q('corrupted_champion', 'The Corrupted Champion', 'minecraft:wither_skeleton_skull', ['The Graveyard: defeat the Corrupted Champion that guards the great crypt'],
+    [K('graveyard:lich')], [LV(10)], ['sandworm'], 4, 0),
+  Q('wildfire', 'Wildfire', 'minecraft:blaze_powder', ['Friends&Foes: the Wildfire leads the blazes of the bastions'],
+    [K('friendsandfoes:wildfire')], [LV(5)], ['wild_intro'], 6, 0),
+  Q('pirates', 'Pirate Captain', 'minecraft:spyglass', ['Bosses\'Rise: raid a pirate ship and defeat its captain'],
+    [K('block_factorys_bosses:pirate_captain')], [LV(8)], ['wild_intro'], 2, 2),
+  Q('kraken', 'Nerakyss, the Kraken', 'minecraft:nautilus_shell', ['Bosses\'Rise: the Kraken rises from the depths'],
+    [K('block_factorys_bosses:kraken')], [LV(10)], ['pirates'], 4, 2),
+  Q('cornelia', 'Ghost of Captain Cornelia', 'minecraft:heart_of_the_sea', ['Aquamirae: find the Ice Maze in the frozen ocean and defeat the ghost captain'],
+    [K('aquamirae:captain_cornelia')], [LV(10)], ['pirates'], 4, 4),
+  Q('maze_mother', 'The Maze Mother', 'minecraft:prismarine_crystals', ['Aquamirae: the mother of the Ice Maze'],
+    [K('aquamirae:maze_mother')], [LV(8)], ['cornelia'], 6, 4),
+  Q('dino_amber', 'Prehistoric Amber', 'ec_ad:amber',
+    ["Archie's Dinosaurs: dinosaurs that mutate by biome (Sculk, Coral, Lush, Obsidian, Chorus). Collect your first piece of Amber"],
+    [I('ec_ad:amber')], [XP(200)], ['wild_intro'], 2, 6),
+  Q('dino_raptor', 'Raptor of the Dark', 'ec_ad:raptor_talon', ['Sculkraptors hunt in packs deep underground. Defeat one and bring back its talon'],
+    [K('ec_ad:sculkraptor'), I('ec_ad:raptor_talon')], [LV(5)], ['dino_amber'], 4, 6),
+  Q('dino_tame', 'Prehistoric Mount', 'ec_ad:lushsaur_spawn_egg', ['Tame a dinosaur and ride it (see the mod\'s Guidebook), then press the checkmark'],
+    [C()], [XP(300)], ['dino_amber'], 4, 8),
+  Q('dino_armor', 'Obsidian Spike Armor', 'ec_ad:obsidiceratops_chestplate', ['Wear a chestplate made from Obsidiceratops horns'],
+    [I('ec_ad:obsidiceratops_chestplate')], [LV(10)], ['dino_raptor'], 6, 6),
+  Q('act2_done', 'Tamer of the Wilds', 'minecraft:goat_horn', ['Beat the great beasts of the overworld: Umvuthi, Frostmaw, the Sandworm and the Kraken'],
+    [C()], [LV(10)], ['umvuthi', 'frostmaw', 'sandworm', 'kraken'], 8, 0, 'hexagon'),
+ ], 'act2_done'),
+
+ act('act3_depths', 'Act 3: The Deep Below', 'minecraft:sculk_shrieker', 'Dwarf cities, the Undergarden, the Deep Dark and the Otherside', [
+  Q('depths_intro', 'Downward', 'minecraft:iron_pickaxe', ['The oldest dangers sleep underground. Bring torches'], [C()], [IT('minecraft:torch', 64), XP(200)], [], 0, 0, 'gear'),
+  Q('dwarf_city', 'Down Where the Stone Sings', 'dwarfs_tyranny:mythril_ingot',
+    ['Dwarf\'s Tyranny: find an underground Dwarf city. Earn reputation with quests and trade, and get your first Mythril Ingot',
+     'Careful: attacking dwarves turns the whole city against you'], [I('dwarfs_tyranny:mythril_ingot')], [XP(300)], ['depths_intro'], 2, -2),
+  Q('mythril_pick', 'Dwarven Tools', 'dwarfs_tyranny:mythril_pickaxe', ['Forge a Mythril Pickaxe'], [I('dwarfs_tyranny:mythril_pickaxe')], [XP(300)], ['dwarf_city'], 4, -3),
+  Q('skeleton_king', 'The Skeleton Dwarf King', 'dwarfs_tyranny:broken_crown', ['A fallen dwarf village is ruled by its undead king. Lay him to rest'],
+    [K('dwarfs_tyranny:skeleton_dwarf_king')], [LV(10)], ['dwarf_city'], 4, -1),
+  Q('undergarden', 'The Undergarden', 'minecraft:moss_block', ['Build a portal of Stone Bricks and light it with a Catalyst to enter the Undergarden'],
+    [D('undergarden:undergarden')], [XP(300)], ['depths_intro'], 2, 1),
+  Q('forgotten_guardian', 'The Forgotten Guardian', 'minecraft:chiseled_stone_bricks', ['Defeat the Forgotten Guardian of the catacombs'],
+    [K('undergarden:forgotten_guardian')], [LV(10)], ['undergarden'], 4, 1),
+  Q('warden', 'Silence', 'minecraft:echo_shard', ['Deep in the Ancient City sleeps the Warden. Defeat it'],
+    [K('minecraft:warden')], [LV(10)], ['depths_intro'], 2, 3),
+  Q('otherside', 'The Otherside', 'minecraft:sculk_catalyst', ['Deeper and Darker: open the portal in an Ancient City and step through to the Otherside'],
+    [D('deeperdarker:otherside')], [XP(400)], ['warden'], 4, 3),
+  Q('stalker', 'Stalker', 'minecraft:sculk_sensor', ['The Stalker hunts by sound. Defeat it'],
+    [K('deeperdarker:stalker')], [LV(10)], ['otherside'], 6, 3),
+  Q('obsidilith', 'Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', ['A living obsidian pillar. Defeat it and collect its Obsidian Heart'],
+    [K('bosses_of_mass_destruction:obsidilith'), I('bosses_of_mass_destruction:obsidian_heart')], [LV(10)], ['depths_intro'], 2, 5),
+  Q('void_blossom', 'Void Blossom', 'bosses_of_mass_destruction:void_thorn', ['An underground flower of the void. Defeat it and collect its Void Thorn'],
+    [K('bosses_of_mass_destruction:void_blossom'), I('bosses_of_mass_destruction:void_thorn')], [LV(10)], ['obsidilith'], 4, 5),
+  Q('ancient_remnant', 'The Ancient Remnant of the Desert', 'minecraft:sand', ['L_Ender\'s Cataclysm: defeat the Ancient Remnant in its buried tomb'],
+    [K('cataclysm:ancient_remnant')], [LV(15)], ['depths_intro'], 2, 7),
+  Q('maledictus', 'Maledictus, the Cursed Spirit', 'cataclysm:cursium_ingot', ['Defeat Maledictus and bring back a Cursium Ingot'],
+    [K('cataclysm:maledictus'), I('cataclysm:cursium_ingot')], [LV(20)], ['ancient_remnant'], 4, 7),
+  Q('act3_done', 'Master of the Deep', 'minecraft:recovery_compass', ['The underworld bows to you: the Dwarf King, the Forgotten Guardian, the Warden and the Void Blossom are defeated'],
+    [C()], [LV(10)], ['skeleton_king', 'forgotten_guardian', 'stalker', 'void_blossom'], 8, 1, 'hexagon'),
+ ], 'act3_done'),
+
+ act('act4_fire_sky', 'Act 4: Fire and Sky', 'minecraft:glowstone', 'The Aether above, the Nether below', [
+  Q('fire_sky_intro', 'Two Worlds', 'minecraft:flint_and_steel', ['Light a Nether portal, then build an Aether portal (a Glowstone frame lit with a water bucket)'], [C()], [XP(200)], [], 0, 0, 'gear'),
+  Q('aether', 'The Aether', 'minecraft:glowstone', ['Enter the Aether, a paradise of floating islands'], [D('aether:the_aether')], [XP(300)], ['fire_sky_intro'], 2, -3),
+  Q('slider', 'The Slider', 'minecraft:stone', ['Clear the Bronze Dungeon and defeat the Slider'], [K('aether:slider')], [LV(8)], ['aether'], 4, -4),
+  Q('valkyrie_queen', 'The Valkyrie Queen', 'minecraft:golden_helmet', ['Clear the Silver Dungeon and defeat the Valkyrie Queen'], [K('aether:valkyrie_queen')], [LV(10)], ['slider'], 6, -4),
+  Q('sun_spirit', 'The Sun Spirit', 'minecraft:sunflower', ['Clear the Gold Dungeon and defeat the Sun Spirit'], [K('aether:sun_spirit')], [LV(15)], ['valkyrie_queen'], 8, -4),
+  Q('eye_storm', 'Eye of the Storm', 'minecraft:breeze_rod', ['Deep Aether: defeat the Eye of the Storm'], [K('deep_aether:eots_controller')], [LV(10)], ['aether'], 4, -2),
+  Q('netherite_monstrosity', 'The Netherite Monstrosity', 'minecraft:netherite_ingot', ['Defeat the Netherite Monstrosity in the Soul Black Smith'],
+    [K('cataclysm:netherite_monstrosity')], [LV(10)], ['fire_sky_intro'], 2, 1),
+  Q('helvar', 'Helvar, the Underworld Knight', 'minecraft:netherite_sword', ['Bosses\'Rise: the knight of the underworld waits in his fortress'],
+    [K('block_factorys_bosses:underworld_knight')], [LV(10)], ['fire_sky_intro'], 2, 3),
+  Q('ashlord', 'Ashlord, the Infernal Dragon', 'minecraft:fire_charge', ['Bosses\'Rise: a dragon of ash and fire. Practice for the real dragon hunt'],
+    [K('block_factorys_bosses:infernal_dragon')], [LV(15)], ['helvar'], 4, 3),
+  Q('gauntlet', 'Gauntlet', 'bosses_of_mass_destruction:blazing_eye', ['A giant gauntlet of the Nether. Defeat it and collect its Blazing Eye'],
+    [K('bosses_of_mass_destruction:gauntlet'), I('bosses_of_mass_destruction:blazing_eye')], [LV(10)], ['netherite_monstrosity'], 4, 1),
+  Q('ignis', 'Ignis, the Flame Knight', 'cataclysm:ignitium_ingot', ['Defeat Ignis and bring back an Ignitium Ingot'],
+    [K('cataclysm:ignis'), I('cataclysm:ignitium_ingot')], [LV(15)], ['gauntlet'], 6, 1),
+  Q('wither', 'The Wither', 'minecraft:nether_star', ['Summon and defeat the Wither'], [K('minecraft:wither')], [LV(15)], ['netherite_monstrosity'], 4, 5),
+  Q('act4_done', 'Between Heaven and Hell', 'minecraft:beacon', ['Defeat the Sun Spirit, Ignis and Ashlord'],
+    [C()], [LV(15)], ['sun_spirit', 'ignis', 'ashlord'], 10, 0, 'hexagon'),
+ ], 'act4_done'),
+]
+
+# ---- act 5: dragons (three parallel hunts) ----
+dq = [Q('dragon_intro', 'Dragon Hunting Season', 'iceandfire:dragon_seeker',
+        ['Now you are ready for the real dragons. Time to take back the sky', 'Hunt the three elemental dragons and forge Dragonsteel'], [C()], [XP(200)], [], 0, 0, 'gear')]
+for i, (el, th, scale, biome) in enumerate([('fire', 'Fire', 'red', 'deserts and hot grasslands'), ('ice', 'Ice', 'white', 'snowy lands'), ('lightning', 'Lightning', 'electric', 'badlands and savannas')]):
+    y = (i - 1) * 3
+    p = el + '_'
+    dq += [
+      Q(p+'slay', 'Slay the %s Dragon' % th, 'iceandfire:dragon_skull_' + el, ['%s Dragons usually nest in %s' % (th, biome), 'Iron\'s Spells magic, good armor and a strong bow help a lot'],
+        [K('iceandfire:%s_dragon' % el)], [LV(10)], ['dragon_intro'], 2, y),
+      Q(p+'loot', '%s Dragon Blood and Scales' % th, 'iceandfire:%s_dragon_blood' % el, ['Used for elemental Runes (Mixer) and other special recipes'],
+        [I('iceandfire:%s_dragon_blood' % el), I('iceandfire:dragonscales_%s' % scale, 8)], [XP(300)], [p+'slay'], 4, y - 0.5),
+      Q(p+'forge', '%s Dragonforge' % th, 'iceandfire:dragonforge_%s_core' % el, ['A Dragonforge uses the fire of a dragon you have raised'],
+        [I('iceandfire:dragonforge_%s_core' % el)], [XP(400)], [p+'slay'], 4, y + 0.5),
+      Q(p+'steel', '%s Dragonsteel' % th, 'iceandfire:dragonsteel_%s_ingot' % el, ['The strongest metal in the realm'],
+        [I('iceandfire:dragonsteel_%s_ingot' % el, 4)], [LV(10)], [p+'forge', p+'loot'], 6, y),
+    ]
+dq.append(Q('dragon_book', 'Dragonskin Spell Book', 'irons_spellbooks:dragonskin_spell_book', ['The finest spell book a mage can own'],
+            [I('irons_spellbooks:dragonskin_spell_book')], [LV(10)], ['fire_steel'], 8, -3))
+dq.append(Q('dragon_done', 'Dragon Conqueror', 'iceandfire:dragonsteel_fire_block', ['Own Dragonsteel of all three elements'],
+            [I('iceandfire:dragonsteel_fire_ingot', 8), I('iceandfire:dragonsteel_ice_ingot', 8), I('iceandfire:dragonsteel_lightning_ingot', 8)],
+            [LV(15)], ['fire_steel', 'ice_steel', 'lightning_steel'], 8, 0, 'hexagon'))
+CHAPTERS.append(act('era6_dragons', 'Act 5: The Dragon Hunt', 'iceandfire:dragon_skull_fire', 'Ice and Fire: defeat the three elemental dragons', dq, 'dragon_done'))
+
+CHAPTERS.append(act('boss_hunt', 'Act 6: The End of Days', 'cataclysm:witherite_ingot', 'The final bosses: Cataclysm, the End and your own shadow', [
+  Q('hunt_end_intro', 'The Last Hunt', 'minecraft:ender_eye', ['Only the greatest threats remain. Each one guards a legendary reward'], [C()], [XP(300)], [], 0, 0, 'gear'),
+  Q('pumpkinhead', 'Lord Pumpkinhead', 'minecraft:jack_o_lantern', ['Defeat Lord Pumpkinhead, king of Halloween night'],
+    [K('born_in_chaos_v1:lord_pumpkinhead')], [LV(8)], ['hunt_end_intro'], 2, -4),
+  Q('doppelganger', 'Your Own Shadow', 'darkdoppelganger:summon_scroll',
+    ['The Dark Doppelganger is a shadow mage that copies you. Find or craft a Summon Scroll and summon it',
+     'Press the checkmark once you win'], [I('darkdoppelganger:summon_scroll'), C()], [LV(15)], ['hunt_end_intro'], 2, -2),
+  Q('harbinger', 'The Harbinger, Doomsday Machine', 'cataclysm:witherite_ingot',
+    ['A world-ending war machine from the past', 'Defeat The Harbinger and bring back a Witherite Ingot'],
+    [K('cataclysm:the_harbinger'), I('cataclysm:witherite_ingot')], [LV(15)], ['hunt_end_intro'], 2, 0),
+  Q('leviathan', 'Leviathan of the Deep', 'minecraft:heart_of_the_sea', ['Defeat The Leviathan in the sunken city'],
+    [K('cataclysm:the_leviathan')], [LV(20)], ['harbinger'], 4, 0),
+  Q('scylla', 'Scylla, Queen of Storms', 'minecraft:trident', ['Defeat Scylla'],
+    [K('cataclysm:scylla')], [LV(20)], ['leviathan'], 6, 0),
+  Q('ender_dragon', 'The Ender Dragon', 'minecraft:dragon_head', ['Find a stronghold (YUNG\'s Better Strongholds) and defeat the Ender Dragon'],
+    [K('minecraft:ender_dragon')], [LV(15)], ['hunt_end_intro'], 2, 2),
+  Q('ender_guardian', 'Guardian of the End', 'cataclysm:void_core', ['Defeat the Ender Guardian and bring back a Void Core'],
+    [K('cataclysm:ender_guardian'), I('cataclysm:void_core')], [LV(15)], ['ender_dragon'], 4, 2),
+  Q('slayer', 'Slayer of All Beasts', 'minecraft:nether_star', ['Defeat every final boss. Your legend will be told forever'], [C()], [LV(30)],
+    ['pumpkinhead', 'doppelganger', 'scylla', 'ender_guardian', 'maledictus'], 8, 0, 'hexagon'),
+ ], 'slayer'))
+
+# =====================================================================================
+# SIDE LINE: the kingdom (optional). These chapters keep their own chain:
+# each opens when the previous kingdom chapter's final quest is done.
+# =====================================================================================
+def era(file, title, icon, sub, quests, final_key):
+    return dict(file=file, title=title, icon=icon, sub=sub, quests=quests, final=final_key, chain='kingdom', side=True)
+
+KINGDOM = [
+ era('era1_founding', 'Kingdom 1: The Founding (Optional)', 'minecolonies:supplycampdeployer', 'Side line: settle down and build your first village', [
+  Q('supply', 'Supply Camp', 'minecolonies:supplycampdeployer', ['Optional kingdom line: craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony',
+    'A colony gives you a safe home base, guards, food and gear while you adventure'],
+    [I('minecolonies:supplycampdeployer')], [XP(100)], ['welcome'], 0, 0, 'gear'),
   Q('townhall', 'Town Hall', 'minecolonies:blockhuttownhall', ['The heart of the kingdom. Place it and name your colony'],
-    [I('minecolonies:blockhuttownhall')], [IT('minecolonies:build_goggles'), XP(150)], ['supply'], 4, 0),
+    [I('minecolonies:blockhuttownhall')], [IT('minecolonies:build_goggles'), XP(150)], ['supply'], 2, 0),
   Q('builder', 'The First Builder', 'minecolonies:blockhutbuilder', ['Build a Builder\'s Hut, then have it build the Town Hall'],
-    [I('minecolonies:blockhutbuilder')], [XP(150)], ['townhall'], 6, -1),
+    [I('minecolonies:blockhutbuilder')], [XP(150)], ['townhall'], 4, -1),
   Q('food', 'Feeding the People', 'minecolonies:blockhutfarmer', ['A Farmer and a Restaurant (Cook)'],
-    [I('minecolonies:blockhutfarmer'), I('minecolonies:blockhutcook')], [IT('farmersdelight:cooking_pot'), XP(200)], ['builder'], 8, -1),
+    [I('minecolonies:blockhutfarmer'), I('minecolonies:blockhutcook')], [IT('farmersdelight:cooking_pot'), XP(200)], ['builder'], 6, -1),
   Q('wood', 'Wood and Stone', 'minecolonies:blockhutlumberjack', ['A Lumberjack and a Miner'],
-    [I('minecolonies:blockhutlumberjack'), I('minecolonies:blockhutminer')], [XP(200)], ['builder'], 8, 1),
+    [I('minecolonies:blockhutlumberjack'), I('minecolonies:blockhutminer')], [XP(200)], ['builder'], 6, 1),
   Q('guard', 'Guards', 'minecolonies:blockhutguardtower', ['Nights are dangerous. Build at least 1 Guard Tower'],
-    [I('minecolonies:blockhutguardtower')], [IT('minecraft:shield'), XP(200)], ['townhall'], 6, 1),
+    [I('minecolonies:blockhutguardtower')], [IT('minecraft:shield'), XP(200)], ['townhall'], 4, 1),
   Q('warehouse', 'Central Storage', 'minecolonies:blockhutwarehouse', ['A Warehouse and a Courier keep the kingdom running on its own'],
-    [I('minecolonies:blockhutwarehouse'), I('minecolonies:blockhutdeliveryman')], [XP(250)], ['food', 'wood'], 10, 0),
-  dict(TH(2), deps=['warehouse', 'guard'], x=12, y=0, shape='hexagon'),
+    [I('minecolonies:blockhutwarehouse'), I('minecolonies:blockhutdeliveryman')], [XP(250)], ['food', 'wood'], 8, 0),
+  dict(TH(2), deps=['warehouse', 'guard'], x=10, y=0, shape='hexagon'),
  ], 'th2'),
- era('era2_cogs', 'Era 2: The Age of Cogs', 'create:cogwheel', 'Your first Create machines', [
+ era('era2_cogs', 'Kingdom 2: The Age of Cogs (Optional)', 'create:cogwheel', 'Your first Create machines', [
   Q('alloy', 'Andesite Alloy', 'create:andesite_alloy', ['The basic material for everything in Create'], [I('create:andesite_alloy', 16)], [XP(100)], [], 0, 0, 'gear'),
   Q('wheel', 'Power from the River', 'create:water_wheel', ['A water wheel or windmill is your first rotational power'], [I('create:water_wheel')], [IT('create:shaft', 16), XP(100)], ['alloy'], 2, 0),
   Q('press', 'Mechanical Press', 'create:mechanical_press', ['Used to make iron sheets'], [I('create:mechanical_press'), I('create:iron_sheet', 8)], [XP(150)], ['wheel'], 4, -1),
@@ -91,7 +275,7 @@ CHAPTERS = [
   Q('cogs_done', 'A Stockpile of Cogs', 'create:cogwheel', ['Stock up on cogwheels for your first factory'], [I('create:cogwheel', 32), I('create:large_cogwheel', 16)], [LV(3)], ['belt', 'blaze'], 8, 1),
   dict(TH(3), deps=['cogs_done', 'stonemason'], x=10, y=0, shape='hexagon'),
  ], 'th3'),
- era('era3_brass_arcane', 'Era 3: Brass and Arcana', 'irons_spellbooks:arcane_essence', 'Create meets the magic of Iron\'s Spells', [
+ era('era3_brass_arcane', 'Kingdom 3: Brass and Arcana (Optional)', 'irons_spellbooks:arcane_essence', 'Create meets the magic of Iron\'s Spells', [
   Q('brass', 'Brass', 'create:brass_ingot', ['Mix Copper + Zinc in a heated Mixer'], [I('create:brass_ingot', 16)], [XP(200)], [], 0, 0, 'gear'),
   Q('precision', 'Precision Mechanism', 'create:precision_mechanism', ['Your first Sequenced Assembly'], [I('create:precision_mechanism', 4)], [XP(300)], ['brass'], 2, -1),
   Q('tube', 'Electron Tube', 'create:electron_tube', ['Used in many brass machines'], [I('create:electron_tube', 8)], [XP(150)], ['brass'], 2, 1),
@@ -103,7 +287,7 @@ CHAPTERS = [
   Q('university', 'University', 'minecolonies:blockhutuniversity', ['Research unlocks advanced buildings: a University and a Blacksmith'], [I('minecolonies:blockhutuniversity'), I('minecolonies:blockhutblacksmith')], [XP(300)], ['precision'], 4, -2),
   dict(TH(4), deps=['spellbook', 'university'], x=10, y=0, shape='hexagon'),
  ], 'th4'),
- era('era4_steam_rail', 'Era 4: Steam and Rail', 'create:steam_engine', 'Steam power, trains and trade', [
+ era('era4_steam_rail', 'Kingdom 4: Steam and Rail (Optional)', 'create:steam_engine', 'Steam power, trains and trade', [
   Q('steam', 'Steam Power', 'create:steam_engine', ['Big factories need steam'], [I('create:steam_engine', 2), I('create:fluid_tank', 9)], [XP(300)], [], 0, 0, 'gear'),
   Q('crafter', 'Mechanical Crafting', 'create:mechanical_crafter', ['Mechanical Crafters for large recipes'], [I('create:mechanical_crafter', 9)], [XP(200)], ['steam'], 2, -1),
   Q('rail', 'Railways', 'create:track', ['Connect towns and mines by train'], [I('create:track', 64), I('create:track_station')], [XP(200)], ['steam'], 2, 1),
@@ -113,8 +297,8 @@ CHAPTERS = [
   Q('tavern', 'Tavern', 'minecolonies:blockhuttavern', ['Attracts new people to the kingdom'], [I('minecolonies:blockhuttavern')], [XP(200)], ['smeltery'], 6, -1),
   dict(TH(5), title='Town Hall Level 5', deps=['coin', 'tavern'], x=8, y=0, shape='hexagon'),
  ], 'th5'),
- era('era5_sky', 'Era 5: The Age of Airships', 'create:propeller', 'Create Aeronautics: take to the skies', [
-  Q('sky_intro', 'Why Fly?', 'minecraft:feather', ['Dragon nests are far away and high up. The only way to reach them is by airship', 'Open JEI and browse the Create Aeronautics / Simulated categories'], [C()], [XP(100)], [], 0, 0, 'gear'),
+ era('era5_sky', 'Kingdom 5: The Age of Airships (Optional)', 'create:propeller', 'Create Aeronautics: take to the skies', [
+  Q('sky_intro', 'Why Fly?', 'minecraft:feather', ['Airships carry you, your loot and your cannons to far-away lairs and dragon nests', 'Open JEI and browse the Create Aeronautics / Simulated categories'], [C()], [XP(100)], [], 0, 0, 'gear'),
   Q('first_balloon', 'The First Balloon', 'minecraft:white_wool', ['Build a balloon or small airship that actually floats, then press the checkmark', 'You can practice in a Creative world first'], [C()], [XP(400)], ['sky_intro'], 2, 0),
   Q('propulsion', 'Propellers and Steering', 'create:propeller', ['Add propellers or engines and controls, fly a 500-block round trip, then press the checkmark'], [C()], [XP(400)], ['first_balloon'], 4, 0),
   Q('waystone', 'Airship Dock', 'waystones:waystone', ['A Waystone at your dock (it can also be mounted on a ship with Waystones: Sable)'], [I('waystones:waystone')], [XP(200)], ['first_balloon'], 4, -2),
@@ -122,33 +306,7 @@ CHAPTERS = [
   Q('cannon', 'Ship Cannons', 'minecraft:tnt', ['Mount a Create Big Cannons cannon on your airship, then press the checkmark'], [C()], [XP(400)], ['propulsion'], 6, 0),
   Q('barracks', 'The Kingdom Air Corps', 'minecolonies:blockhutbarracks', ['Barracks train a combat-ready force'], [I('minecolonies:blockhutbarracks')], [XP(400)], ['cannon'], 8, 0, 'hexagon'),
  ], 'barracks'),
-]
-
-# ---- era 6: dragons (three parallel hunts) ----
-dq = [Q('dragon_intro', 'Dragon Hunting Season', 'iceandfire:dragon_seeker',
-        ['The airships are ready. Time to take back the sky', 'Hunt the three elemental dragons to forge Dragonsteel, a material the space era needs'], [C()], [XP(200)], [], 0, 0, 'gear')]
-for i, (el, th, scale, biome) in enumerate([('fire', 'Fire', 'red', 'deserts and hot grasslands'), ('ice', 'Ice', 'white', 'snowy lands'), ('lightning', 'Lightning', 'electric', 'badlands and savannas')]):
-    y = (i - 1) * 3
-    p = el + '_'
-    dq += [
-      Q(p+'slay', 'Slay the %s Dragon' % th, 'iceandfire:dragon_skull_' + el, ['%s Dragons usually nest in %s' % (th, biome), 'Airship cannons and Iron\'s Spells magic help a lot'],
-        [K('iceandfire:%s_dragon' % el)], [LV(10)], ['dragon_intro'], 2, y),
-      Q(p+'loot', '%s Dragon Blood and Scales' % th, 'iceandfire:%s_dragon_blood' % el, ['Used for elemental Runes (Mixer) and other special recipes'],
-        [I('iceandfire:%s_dragon_blood' % el), I('iceandfire:dragonscales_%s' % scale, 8)], [XP(300)], [p+'slay'], 4, y - 0.5),
-      Q(p+'forge', '%s Dragonforge' % th, 'iceandfire:dragonforge_%s_core' % el, ['A Dragonforge uses the fire of a dragon you have raised'],
-        [I('iceandfire:dragonforge_%s_core' % el)], [XP(400)], [p+'slay'], 4, y + 0.5),
-      Q(p+'steel', '%s Dragonsteel' % th, 'iceandfire:dragonsteel_%s_ingot' % el, ['The strongest metal in the kingdom'],
-        [I('iceandfire:dragonsteel_%s_ingot' % el, 4)], [LV(10)], [p+'forge', p+'loot'], 6, y),
-    ]
-dq.append(Q('dragon_book', 'Dragonskin Spell Book', 'irons_spellbooks:dragonskin_spell_book', ['The finest spell book a kingdom mage can own'],
-            [I('irons_spellbooks:dragonskin_spell_book')], [LV(10)], ['fire_steel'], 8, -3))
-dq.append(Q('dragon_done', 'Dragon Conqueror', 'iceandfire:dragonsteel_fire_block', ['Own Dragonsteel of all three elements'],
-            [I('iceandfire:dragonsteel_fire_ingot', 8), I('iceandfire:dragonsteel_ice_ingot', 8), I('iceandfire:dragonsteel_lightning_ingot', 8)],
-            [LV(15)], ['fire_steel', 'ice_steel', 'lightning_steel'], 8, 0, 'hexagon'))
-CHAPTERS.append(era('era6_dragons', 'Era 6: The Dragon Hunt', 'iceandfire:dragon_skull_fire', 'Ice and Fire: defeat the three elemental dragons', dq, 'dragon_done'))
-
-CHAPTERS += [
- era('era7_electric', 'Era 7: The Electric Age', 'create_new_age:basic_motor', 'Electricity, oil and heavy industry', [
+ era('era7_electric', 'Kingdom 6: The Electric Age (Optional)', 'create_new_age:basic_motor', 'Electricity, oil and heavy industry', [
   Q('generator', 'The First Current', 'create_new_age:generator_coil', ['Create: New Age or Crafts & Additions: turn rotation into electricity'], [I('createaddition:alternator')], [XP(300)], [], 0, 0, 'gear'),
   Q('wire', 'Wiring the Town', 'createaddition:copper_spool', ['Run wires between your factories'], [I('createaddition:copper_spool', 4), I('createaddition:connector', 8)], [XP(200)], ['generator'], 2, -1),
   Q('motor', 'Electric Motor', 'createaddition:electric_motor', ['No more relying on water wheels'], [I('createaddition:electric_motor', 2)], [XP(300)], ['generator'], 2, 1),
@@ -159,8 +317,8 @@ CHAPTERS += [
   Q('university2', 'A Full University', 'minecolonies:blockhutuniversity', ['Upgrade the University to level 3, then press the checkmark'], [C()], [XP(300)], ['generator'], 0, 2),
   Q('electric_done', 'The Kingdom Lights Up', 'create_new_age:basic_motor', ['Every district of the kingdom has power. Press the checkmark when ready'], [I('create_new_age:basic_motor', 2), C()], [LV(10)], ['diesel', 'magnet', 'university2'], 8, 0, 'hexagon'),
  ], 'electric_done'),
- era('era8_space', 'Era 8: The Space Age', 'creatingspace:rocket_engine', 'Creating Space: the kingdom reaches for the stars', [
-  Q('space_intro', 'Dreaming of the Stars', 'creatingspace:rocket_engineer_table', ['The kingdom\'s final era: build a rocket with Create and travel to the Moon and Mars', 'Start with a Rocket Engineer Table to design engines'],
+ era('era8_space', 'Kingdom 7: The Space Age (Optional)', 'creatingspace:rocket_engine', 'Creating Space: the kingdom reaches for the stars', [
+  Q('space_intro', 'Dreaming of the Stars', 'creatingspace:rocket_engineer_table', ['The kingdom\'s final chapter: build a rocket with Create and travel to the Moon and Mars', 'Start with a Rocket Engineer Table to design engines'],
     [I('creatingspace:rocket_engineer_table')], [XP(300)], [], 0, 0, 'gear'),
   Q('oxygen', 'Liquid Oxygen', 'creatingspace:air_liquefier', ['An Air Liquefier turns air into liquid oxygen. Store it in a Create Fluid Tank, then press the checkmark'], [I('creatingspace:air_liquefier'), C()], [XP(300)], ['space_intro'], 2, -1),
   Q('fuel', 'Rocket Fuel', 'creatingspace:mechanical_electrolyzer', ['A Mechanical Electrolyzer makes liquid hydrogen (using power from Era 7). Store it in a tank, then press the checkmark'], [I('creatingspace:mechanical_electrolyzer'), C()], [XP(300)], ['space_intro'], 2, 1),
@@ -178,134 +336,69 @@ CHAPTERS += [
     [I('minecolonies:colony_banner'), C()], [LV(30)], ['mars'], 16, 0, 'hexagon'),
  ], 'kingdom_end'),
 ]
+CHAPTERS += KINGDOM
 
-# ---- side chapter: races & factions of the world (unlocks alongside the eras) ----
+# ---- side chapter: races & factions of the world (unlocks alongside the acts) ----
 FACTIONS = dict(file='factions', title='Side Chapter: Races and Factions', icon='mowziesmobs:umvuthana_mask_fury', side=True,
   sub='Your race, your allies and your enemies in a fantasy sci-fi world', final=None, quests=[
-  Q('origin', 'Choose Your Race', 'neoorigins:orb_of_origin',
-    ['When you first join, Neo Origins asks you to pick a race (Origin) and a Class',
-     'Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark',
-     'You can change race later with an Orb of Origin'], [C()], [XP(100)], ['welcome'], 0, 0, 'gear'),
   Q('kobold', 'Traders of the Underground', 'kobolds:kobold_iron_pickaxe',
     ['Kobolds live in caves beneath forests. They love Amethyst Shards and are happy to trade',
-     'Find a Kobold Den and trade with them, then press the checkmark'], [C()], [IT('minecraft:amethyst_shard', 8), XP(200)], ['origin', 'th2'], 2, -2),
+     'Find a Kobold Den and trade with them, then press the checkmark'], [C()], [IT('minecraft:amethyst_shard', 8), XP(200)], ['origin'], 2, -2),
   Q('guards', 'Village Allies', 'minecraft:iron_sword',
     ['Villages are protected by guards (Guard Villagers). Defend a village from an attack, then press the checkmark'], [C()], [XP(200)], ['origin'], 2, 0),
   Q('illager_scout', 'Shadow of the Illager Empire', 'illagerinvasion:horn_of_sight',
     ['The Illagers (Illager Invasion) are the main enemy on land, with Firecallers, Necromancers and Sorcerers',
-     'Defeat 5 Marauders'], [K('illagerinvasion:marauder', 5)], [XP(300)], ['guards', 'th3'], 4, 0),
+     'Defeat 5 Marauders'], [K('illagerinvasion:marauder', 5)], [XP(300)], ['guards', 'act1_done'], 4, 0),
   Q('recruits', 'The Kingdom Army', 'recruits:recruit_block',
     ['Villager Recruits: hire soldiers with emeralds, form armies and conquer territory', 'Make a Recruit Block and hire at least 1 soldier'],
-    [I('recruits:recruit_block')], [IT('minecraft:emerald', 16), XP(300)], ['illager_scout', 'th4'], 6, 0),
+    [I('recruits:recruit_block')], [IT('minecraft:emerald', 16), XP(300)], ['illager_scout', 'act2_done'], 6, 0),
   Q('invoker', 'The Illager Archmage', 'illagerinvasion:hallowed_gem', ['Defeat the Invoker, leader of the Illager mages'],
     [K('illagerinvasion:invoker')], [LV(10)], ['recruits'], 8, 0),
-  Q('umvuthana', 'The Masked Tribe of the Savanna', 'mowziesmobs:umvuthana_mask_fury',
-    ['The Umvuthana tribe (Mowzie\'s Mobs) fiercely guards the savanna', 'Wear one of their masks to show you have proven yourself'],
-    [I('mowziesmobs:umvuthana_mask_fury')], [XP(300)], ['origin', 'th3'], 4, 2),
-  Q('umvuthi', 'Chieftain Umvuthi', 'mowziesmobs:sol_visage', ['Challenge the chieftain of the sun'],
-    [K('mowziesmobs:umvuthi')], [LV(10)], ['umvuthana', 'th5'], 6, 2),
-  Q('wroughtnaut', 'The Iron Knight Below', 'mowziesmobs:wrought_axe', ['The Ferrous Wroughtnaut guards a secret underground chamber', 'Defeat it and bring back the Wrought Axe'],
-    [K('mowziesmobs:ferrous_wroughtnaut'), I('mowziesmobs:wrought_axe')], [LV(5)], ['kobold'], 4, -2),
-  Q('frostmaw', 'Frostmaw, the Ice Beast', 'mowziesmobs:ice_crystal', ['An ancient creature of the snowy lands. Could it be a distant relative of the ice dragons?'],
-    [K('mowziesmobs:frostmaw')], [LV(10)], ['wroughtnaut', 'barracks'], 6, -2),
   Q('starfolk', 'Secret of the Star Folk', 'creatingspace:moon_regolith',
     ['Legend says the dragons fell from the stars, and that Dragonsteel is metal from a meteorite',
-     'Once you set foot on the Moon, the truth is close. Press the checkmark to close the legend'], [C()], [LV(20)], ['moon', 'invoker', 'umvuthi', 'frostmaw'], 10, 0, 'hexagon'),
+     'Now that you have conquered the dragons, the truth is close. Press the checkmark to close the legend'], [C()], [LV(20)], ['invoker', 'dragon_done'], 10, 0, 'hexagon'),
  ])
 
-# ---- side chapter: boss hunt (Cataclysm, Bosses of Mass Destruction, Born in Chaos, Dark Doppelganger) ----
-BOSSES = dict(file='boss_hunt', title='Side Chapter: Boss Hunt', icon='cataclysm:ignitium_ingot', side=True,
-  sub='Monsters and bosses across the realm. The bigger the kingdom, the tougher the enemies', final=None, quests=[
-  Q('hunt_start', 'The Hunters\' Guild', 'minecraft:iron_sword',
-    ['This world has horror monsters (Born in Chaos), boss dungeons (L_Ender\'s Cataclysm) and ancient bosses (Bosses of Mass Destruction)',
-     'Better Combat lets you chain combos, and each weapon type has its own moves. Press the checkmark to open the guild'], [C()], [XP(100)], ['guard'], 0, 0, 'gear'),
-  Q('chaos_night', 'Night of Chaos', 'minecraft:carved_pumpkin',
-    ['Born in Chaos monsters hunt on dark nights. Defeat 10 Decaying Zombies'],
-    [K('born_in_chaos_v1:decaying_zombie', 10)], [XP(200)], ['hunt_start'], 2, -2),
-  Q('bonescaller', 'The Bonescaller', 'minecraft:bone', ['Defeat the Supreme Bonescaller'],
-    [K('born_in_chaos_v1:supreme_bonescaller')], [LV(5)], ['chaos_night', 'th3'], 4, -2),
-  Q('pumpkinhead', 'Lord Pumpkinhead', 'minecraft:jack_o_lantern', ['Defeat Lord Pumpkinhead, king of Halloween night'],
-    [K('born_in_chaos_v1:lord_pumpkinhead')], [LV(8)], ['bonescaller', 'th4'], 6, -2),
-  Q('lich', 'Night Lich', 'bosses_of_mass_destruction:ancient_anima', ['An ancient boss of the snow. Defeat it and collect its Ancient Anima'],
-    [K('bosses_of_mass_destruction:lich'), I('bosses_of_mass_destruction:ancient_anima')], [LV(10)], ['hunt_start', 'th4'], 2, 0),
-  Q('obsidilith', 'Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', ['A living obsidian pillar. Defeat it and collect its Obsidian Heart'],
-    [K('bosses_of_mass_destruction:obsidilith'), I('bosses_of_mass_destruction:obsidian_heart')], [LV(10)], ['lich'], 4, 0),
-  Q('gauntlet', 'Gauntlet', 'bosses_of_mass_destruction:blazing_eye', ['A giant gauntlet of the Nether. Defeat it and collect its Blazing Eye'],
-    [K('bosses_of_mass_destruction:gauntlet'), I('bosses_of_mass_destruction:blazing_eye')], [LV(10)], ['obsidilith'], 6, 0),
-  Q('void_blossom', 'Void Blossom', 'bosses_of_mass_destruction:void_thorn', ['An underground flower of the void. Defeat it and collect its Void Thorn'],
-    [K('bosses_of_mass_destruction:void_blossom'), I('bosses_of_mass_destruction:void_thorn')], [LV(10)], ['gauntlet'], 8, 0),
-  Q('netherite_monstrosity', 'The Netherite Monstrosity', 'minecraft:netherite_ingot', ['Defeat the Netherite Monstrosity in the Soul Black Smith'],
-    [K('cataclysm:netherite_monstrosity')], [LV(10)], ['hunt_start', 'th5'], 2, 2),
-  Q('ignis', 'Ignis, the Flame Knight', 'cataclysm:ignitium_ingot', ['Defeat Ignis and bring back an Ignitium Ingot'],
-    [K('cataclysm:ignis'), I('cataclysm:ignitium_ingot')], [LV(15)], ['netherite_monstrosity'], 4, 2),
-  Q('harbinger', 'The Harbinger, Doomsday Machine', 'cataclysm:witherite_ingot',
-    ['A world-ending war machine from the past. Prove the kingdom\'s machines are superior', 'Defeat The Harbinger and bring back a Witherite Ingot'],
-    [K('cataclysm:the_harbinger'), I('cataclysm:witherite_ingot')], [LV(15)], ['ignis', 'electric_done'], 6, 2),
-  Q('ender_guardian', 'Guardian of the End', 'cataclysm:void_core', ['Defeat the Ender Guardian and bring back a Void Core'],
-    [K('cataclysm:ender_guardian'), I('cataclysm:void_core')], [LV(15)], ['ignis'], 6, 4),
-  Q('leviathan', 'Leviathan of the Deep', 'minecraft:heart_of_the_sea', ['Defeat The Leviathan in the sunken city'],
-    [K('cataclysm:the_leviathan')], [LV(20)], ['harbinger'], 8, 2),
-  Q('ancient_remnant', 'The Ancient Remnant of the Desert', 'minecraft:sand', ['Defeat the Ancient Remnant'],
-    [K('cataclysm:ancient_remnant')], [LV(15)], ['netherite_monstrosity'], 4, 4),
-  Q('maledictus', 'Maledictus, the Cursed Spirit', 'cataclysm:cursium_ingot', ['Defeat Maledictus and bring back a Cursium Ingot'],
-    [K('cataclysm:maledictus'), I('cataclysm:cursium_ingot')], [LV(20)], ['ancient_remnant'], 6, 6),
-  Q('scylla', 'Scylla, Queen of Storms', 'minecraft:trident', ['Defeat Scylla'],
-    [K('cataclysm:scylla')], [LV(20)], ['leviathan'], 10, 2),
-  Q('doppelganger', 'Your Own Shadow', 'darkdoppelganger:summon_scroll',
-    ['The Dark Doppelganger is a shadow mage that copies you. Find or craft a Summon Scroll and summon it',
-     'Press the checkmark once you win'], [I('darkdoppelganger:summon_scroll'), C()], [LV(15)], ['hunt_start', 'th5'], 2, 4),
-  Q('dino_amber', 'Prehistoric Amber', 'ec_ad:amber',
-    ["Archie's Dinosaurs: dinosaurs that mutate by biome (Sculk, Coral, Lush, Obsidian, Chorus). Collect your first piece of Amber"],
-    [I('ec_ad:amber')], [XP(200)], ['hunt_start'], 0, 8),
-  Q('dino_raptor', 'Raptor of the Dark', 'ec_ad:raptor_talon', ['Sculkraptors hunt in packs deep underground. Defeat one and bring back its talon'],
-    [K('ec_ad:sculkraptor'), I('ec_ad:raptor_talon')], [LV(5)], ['dino_amber', 'th3'], 2, 8),
-  Q('dino_tame', 'Prehistoric Mount', 'ec_ad:lushsaur_spawn_egg', ['Tame a dinosaur and ride it (see the mod\'s Guidebook), then press the checkmark'],
-    [C()], [XP(300)], ['dino_amber'], 2, 10),
-  Q('dino_armor', 'Obsidian Spike Armor', 'ec_ad:obsidiceratops_chestplate', ['Wear a chestplate made from Obsidiceratops horns'],
-    [I('ec_ad:obsidiceratops_chestplate')], [LV(10)], ['dino_raptor', 'th4'], 4, 8),
-  Q('slayer', 'Slayer of All Beasts', 'minecraft:nether_star', ['Defeat every boss in this chapter'], [C()], [LV(30)],
-    ['pumpkinhead', 'void_blossom', 'scylla', 'ender_guardian', 'maledictus', 'doppelganger'], 12, 2, 'hexagon'),
- ])
 
 # ---- side chapter: armory, magic addons and companions ----
 ARMORY = dict(file='armory', title='Side Chapter: Armory, Magic and Companions', icon='simplyswords:iron_katana', side=True,
   sub='Weapons, armor, magic add-ons, maids and robot animals', final=None, quests=[
   Q('maid', 'Your First Maid', 'touhou_little_maid:hakurei_gohei',
     ['Touhou Little Maid: collect Power Points and use a Hakurei Gohei on an altar (see JEI) to summon a maid',
-     'Maids can farm, collect items and fight for you'], [I('touhou_little_maid:hakurei_gohei')], [IT('touhou_little_maid:power_point', 8), XP(150)], ['th2'], 0, 0, 'gear'),
+     'Maids can farm, collect items and fight for you'], [I('touhou_little_maid:hakurei_gohei')], [IT('touhou_little_maid:power_point', 8), XP(150)], ['hunt_start'], 0, 0, 'gear'),
   Q('maid_backpack', 'Maid Backpack', 'touhou_little_maid:maid_backpack_small', ['Give your maid a backpack so she can carry more'],
     [I('touhou_little_maid:maid_backpack_small')], [XP(150)], ['maid'], 2, -1),
   Q('knight_steel', 'Knight\'s Steel', 'magistuarmory:steel_ingot', ['Epic Knights: smelt Steel Ingots to make medieval weapons and armor'],
-    [I('magistuarmory:steel_ingot', 4)], [XP(150)], ['th2'], 0, 3),
+    [I('magistuarmory:steel_ingot', 4)], [XP(150)], ['hunt_start'], 0, 3),
   Q('bastard_sword', 'Two-Handed Sword', 'magistuarmory:steel_bastardsword', ['Craft a Steel Bastard Sword (Better Combat gives it wide sweeps that hit several targets)'],
     [I('magistuarmory:steel_bastardsword')], [XP(200)], ['knight_steel'], 2, 3),
   Q('knight_armor', 'Knight Armor', 'magistuarmory:armet', ['Wear an Armet helmet and a Knight Chestplate'],
-    [I('magistuarmory:armet'), I('magistuarmory:knight_chestplate')], [XP(300)], ['knight_steel', 'th3'], 2, 5),
-  Q('katana', 'Katana', 'simplyswords:iron_katana', ['Simply Swords: craft an Iron Katana'], [I('simplyswords:iron_katana')], [XP(150)], ['th2'], 0, 7),
-  Q('glaive', 'Diamond Glaive', 'simplyswords:diamond_glaive', ['Craft a Diamond Glaive, a long-reach weapon'], [I('simplyswords:diamond_glaive')], [XP(250)], ['katana', 'th3'], 2, 7),
+    [I('magistuarmory:armet'), I('magistuarmory:knight_chestplate')], [XP(300)], ['knight_steel', 'act1_done'], 2, 5),
+  Q('katana', 'Katana', 'simplyswords:iron_katana', ['Simply Swords: craft an Iron Katana'], [I('simplyswords:iron_katana')], [XP(150)], ['hunt_start'], 0, 7),
+  Q('glaive', 'Diamond Glaive', 'simplyswords:diamond_glaive', ['Craft a Diamond Glaive, a long-reach weapon'], [I('simplyswords:diamond_glaive')], [XP(250)], ['katana', 'act1_done'], 2, 7),
   Q('runic', 'Runic Weapons', 'simplyswords:runic_katana', ['Runic weapons are found in dungeon chests. Find a Runic Katana'],
-    [I('simplyswords:runic_katana')], [LV(10)], ['glaive', 'th4'], 4, 7),
+    [I('simplyswords:runic_katana')], [LV(10)], ['glaive', 'act2_done'], 4, 7),
   Q('flintlock', 'Flintlock', 'cgs:flintlock', ['Create: Gunsmithing: make a Flintlock with Create machines'],
-    [I('cgs:flintlock')], [XP(200)], ['th3'], 4, 3),
-  Q('revolver', 'Brass Revolver', 'cgs:revolver', ['Make a Revolver'], [I('cgs:revolver')], [XP(300)], ['flintlock', 'th4'], 6, 3),
-  Q('gatling', 'Gatling Gun', 'cgs:gatling', ['The heavy weapon of the steam age'], [I('cgs:gatling')], [LV(10)], ['revolver', 'th5'], 8, 3),
+    [I('cgs:flintlock')], [XP(200)], ['act1_done'], 4, 3),
+  Q('revolver', 'Brass Revolver', 'cgs:revolver', ['Make a Revolver'], [I('cgs:revolver')], [XP(300)], ['flintlock', 'act2_done'], 6, 3),
+  Q('gatling', 'Gatling Gun', 'cgs:gatling', ['The heavy weapon of the steam age'], [I('cgs:gatling')], [LV(10)], ['revolver', 'act3_done'], 8, 3),
   Q('bionics', 'Robot Animals', 'createbionics:robot_builder',
     ['Create: Bionics: build a Robot Builder and assemble your first robot animal (such as an Anole)'],
-    [I('createbionics:robot_builder')], [XP(250)], ['th3'], 4, -3),
+    [I('createbionics:robot_builder')], [XP(250)], ['act1_done'], 4, -3),
   Q('oxhauler', 'The Iron Hauler', 'createbionics:oxhauler_head_item', ['Assemble an Oxhauler, a large transport robot, starting with its head'],
-    [I('createbionics:oxhauler_head_item')], [LV(10)], ['bionics', 'th4'], 6, -3),
+    [I('createbionics:oxhauler_head_item')], [LV(10)], ['bionics', 'act2_done'], 6, -3),
   Q('hazen_steel', 'Hazen\'s Handbook', 'hazennstuff:steel_ingot',
-    ['Hazen \'n Stuff adds magic armor and new gear. Start with Hazen\'s Steel Ingot'], [I('hazennstuff:steel_ingot', 4)], [XP(200)], ['th3'], 4, 9),
-  Q('zenalite', 'Zenalite of the Stars', 'hazennstuff:zenalite_ingot', ['A high-tier magic metal'], [I('hazennstuff:zenalite_ingot')], [LV(10)], ['hazen_steel', 'th5'], 6, 9),
-  Q('cosmic_orb', 'Starkissed Zenalite', 'hazennstuff:starkissed_zenalite', ['Zenalite touched by starlight, a perfect fit for the space age'], [I('hazennstuff:starkissed_zenalite')], [LV(15)], ['zenalite', 'electric_done'], 8, 9),
+    ['Hazen \'n Stuff adds magic armor and new gear. Start with Hazen\'s Steel Ingot'], [I('hazennstuff:steel_ingot', 4)], [XP(200)], ['act1_done'], 4, 9),
+  Q('zenalite', 'Zenalite of the Stars', 'hazennstuff:zenalite_ingot', ['A high-tier magic metal'], [I('hazennstuff:zenalite_ingot')], [LV(10)], ['hazen_steel', 'act3_done'], 6, 9),
+  Q('cosmic_orb', 'Starkissed Zenalite', 'hazennstuff:starkissed_zenalite', ['Zenalite touched by starlight, a perfect fit for the space age'], [I('hazennstuff:starkissed_zenalite')], [LV(15)], ['zenalite', 'act4_done'], 8, 9),
   Q('ignis_book', 'The Ignis Spell Book', 'cataclysm_spellbooks:ignis_spell_book', ['Cataclysm: Spellbooks: a spell book drawn from the power of Ignis'],
     [I('cataclysm_spellbooks:ignis_spell_book')], [LV(15)], ['ignis'], 6, 11),
   Q('technomancy', 'Technomancy Rune', 'cataclysm_spellbooks:technomancy_rune', ['Magic fused with machines, the heart of the fantasy and sci-fi theme'],
     [I('cataclysm_spellbooks:technomancy_rune')], [LV(15)], ['harbinger'], 8, 11),
   Q('east_magic', 'Magic of the East', 'irons_spellbooks:inscription_table',
-    ['ISS: Magic From The East adds Eastern schools of magic and spells. Learn 1 spell from them, then press the checkmark'], [C()], [XP(300)], ['th4'], 4, 13),
+    ['ISS: Magic From The East adds Eastern schools of magic and spells. Learn 1 spell from them, then press the checkmark'], [C()], [XP(300)], ['act2_done'], 4, 13),
  ])
-SIDES = [FACTIONS, BOSSES, ARMORY]
+SIDES = [FACTIONS, ARMORY]
 
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
@@ -318,7 +411,7 @@ def write():
     with open(os.path.join(OUT, 'chapter_groups.snbt'), 'w', encoding='utf-8') as f:
         f.write('{\n\tchapter_groups: [ ]\n}\n')
     total = 0
-    prev_final = None
+    prev_final = {}
     for ci, ch in enumerate(CHAPTERS + SIDES):
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
                  '\tfilename: %s' % s(ch['file']), '\tgroup: ""', '\ticon: %s' % item(ch['icon']),
@@ -328,8 +421,9 @@ def write():
             for d in q['deps']:
                 assert any(d == qq['key'] for c in CHAPTERS + SIDES for qq in c['quests']), d
             deps = [qid('quest', d) for d in q['deps']]
-            if not q['deps'] and prev_final and not ch.get('side'):  # era gate: first quest needs previous era's final quest
-                deps.append(qid('quest', prev_final))
+            chain = ch.get('chain')
+            if not q['deps'] and chain and prev_final.get(chain):  # act/era gate: first quest needs the previous chapter's final quest
+                deps.append(qid('quest', prev_final[chain]))
             ql = ['\t\t{', '\t\t\tid: %s' % s(qid('quest', q['key'])), '\t\t\ttitle: %s' % s(q['title']),
                   '\t\t\ticon: %s' % item(q['icon']), '\t\t\tx: %.1fd' % q['x'], '\t\t\ty: %.1fd' % q['y']]
             if q['shape']: ql.append('\t\t\tshape: %s' % s(q['shape']))
@@ -343,7 +437,7 @@ def write():
         lines += ['\t]', '}', '']
         with open(os.path.join(OUT, 'chapters', ch['file'] + '.snbt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
-        if not ch.get('side'): prev_final = ch['final']
+        if ch.get('chain'): prev_final[ch['chain']] = ch['final']
     print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + len(SIDES), total, os.path.normpath(OUT)))
 
 if __name__ == '__main__':

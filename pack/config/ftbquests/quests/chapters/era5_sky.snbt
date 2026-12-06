@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "create:propeller" }
 	id: "7C21464219E94E41"
-	order_index: 4
+	order_index: 10
 	quest_links: [ ]
 	subtitle: ["Create Aeronautics: take to the skies"]
-	title: "Era 5: The Age of Airships"
+	title: "Kingdom 5: The Age of Airships (Optional)"
 	quests: [
 		{
 			id: "0FDF942487C734FE"
@@ -17,7 +17,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["Dragon nests are far away and high up. The only way to reach them is by airship", "Open JEI and browse the Create Aeronautics / Simulated categories"]
+			description: ["Airships carry you, your loot and your cannons to far-away lairs and dragon nests", "Open JEI and browse the Create Aeronautics / Simulated categories"]
 			dependencies: ["319B8AB813C9FD45"]
 			tasks: [{ id: "A4AF251472948DFF", type: "checkmark" }]
 			rewards: [{ id: "96D4BCD89C81EF15", type: "xp", xp: 100 }]

@@ -1,0 +1,214 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "act2_wilds"
+	group: ""
+	icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
+	id: "B6642F3DB9719C7A"
+	order_index: 1
+	quest_links: [ ]
+	subtitle: ["Overworld lairs: tribes, yetis, sandworms, pirates and ghost ships"]
+	title: "Act 2: Beasts of the Wild"
+	quests: [
+		{
+			id: "267B21CA8B6C67A6"
+			title: "Beyond the Roads"
+			icon: { count: 1, id: "minecraft:compass" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["Bosses lurk in every biome. Hunt them in any order you like"]
+			dependencies: ["2E82D279D49093C6"]
+			tasks: [{ id: "5F3DE8712AB1EE74", type: "checkmark" }]
+			rewards: [{ id: "8E9EC9EB35494853", type: "xp", xp: 200 }]
+		}
+		{
+			id: "94A586B01DD84117"
+			title: "The Masked Tribe of the Savanna"
+			icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
+			x: 2.0d
+			y: -4.0d
+			description: ["The Umvuthana tribe (Mowzie's Mobs) fiercely guards the savanna", "Wear one of their masks to show you have proven yourself"]
+			dependencies: ["267B21CA8B6C67A6"]
+			tasks: [{ id: "423EB0B6420F5B77", type: "item", item: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }, count: 1L }]
+			rewards: [{ id: "180B8B55C0356A57", type: "xp", xp: 300 }]
+		}
+		{
+			id: "42F00694CAEE57A4"
+			title: "Chieftain Umvuthi"
+			icon: { count: 1, id: "mowziesmobs:sol_visage" }
+			x: 4.0d
+			y: -4.0d
+			description: ["Challenge the chieftain of the sun"]
+			dependencies: ["94A586B01DD84117"]
+			tasks: [{ id: "4CA5BB106EE05B63", type: "kill", entity: "mowziesmobs:umvuthi", value: 1L }]
+			rewards: [{ id: "B40C2E96EA34B16B", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "79502184371516DB"
+			title: "Skor, the Yeti"
+			icon: { count: 1, id: "minecraft:snowball" }
+			x: 2.0d
+			y: -2.0d
+			description: ["Bosses'Rise: a giant yeti rules the frozen peaks"]
+			dependencies: ["267B21CA8B6C67A6"]
+			tasks: [{ id: "1DE44216179BD049", type: "kill", entity: "block_factorys_bosses:yeti", value: 1L }]
+			rewards: [{ id: "6594965626C0A55A", type: "xp_levels", xp_levels: 8 }]
+		}
+		{
+			id: "0DDA1F9E0613FD02"
+			title: "Frostmaw, the Ice Beast"
+			icon: { count: 1, id: "mowziesmobs:ice_crystal" }
+			x: 4.0d
+			y: -2.0d
+			description: ["An ancient creature of the snowy lands. Could it be a distant relative of the ice dragons?"]
+			dependencies: ["79502184371516DB"]
+			tasks: [{ id: "74EC230294A69515", type: "kill", entity: "mowziesmobs:frostmaw", value: 1L }]
+			rewards: [{ id: "049131FA811841CB", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "F18F6924EE8E5EB6"
+			title: "Night Lich"
+			icon: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }
+			x: 6.0d
+			y: -2.0d
+			description: ["An ancient boss of the snow. Defeat it and collect its Ancient Anima"]
+			dependencies: ["79502184371516DB"]
+			tasks: [{ id: "8151BFC9E15FE9F7", type: "kill", entity: "bosses_of_mass_destruction:lich", value: 1L }, { id: "47716D521C916A6B", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }, count: 1L }]
+			rewards: [{ id: "A20E36FB65D4E899", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "410EC6B910CB18CE"
+			title: "Sirok, the Sandworm"
+			icon: { count: 1, id: "minecraft:sand" }
+			x: 2.0d
+			y: 0.0d
+			description: ["Bosses'Rise: something huge moves under the desert sand"]
+			dependencies: ["267B21CA8B6C67A6"]
+			tasks: [{ id: "3BC985C2156AE8D8", type: "kill", entity: "block_factorys_bosses:sandworm", value: 1L }]
+			rewards: [{ id: "7CAFC83E76539F2A", type: "xp_levels", xp_levels: 8 }]
+		}
+		{
+			id: "73C4FDB209E1C681"
+			title: "The Corrupted Champion"
+			icon: { count: 1, id: "minecraft:wither_skeleton_skull" }
+			x: 4.0d
+			y: 0.0d
+			description: ["The Graveyard: defeat the Corrupted Champion that guards the great crypt"]
+			dependencies: ["410EC6B910CB18CE"]
+			tasks: [{ id: "BB54FE8CB8DD5C96", type: "kill", entity: "graveyard:lich", value: 1L }]
+			rewards: [{ id: "C8785F77D987EB09", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "6D3E039122B14DA0"
+			title: "Wildfire"
+			icon: { count: 1, id: "minecraft:blaze_powder" }
+			x: 6.0d
+			y: 0.0d
+			description: ["Friends&Foes: the Wildfire leads the blazes of the bastions"]
+			dependencies: ["267B21CA8B6C67A6"]
+			tasks: [{ id: "82CBF0712843332D", type: "kill", entity: "friendsandfoes:wildfire", value: 1L }]
+			rewards: [{ id: "9E7E794D630E69BC", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "752064DD62B0996E"
+			title: "Pirate Captain"
+			icon: { count: 1, id: "minecraft:spyglass" }
+			x: 2.0d
+			y: 2.0d
+			description: ["Bosses'Rise: raid a pirate ship and defeat its captain"]
+			dependencies: ["267B21CA8B6C67A6"]
+			tasks: [{ id: "1DC72C4A6EE8CE50", type: "kill", entity: "block_factorys_bosses:pirate_captain", value: 1L }]
+			rewards: [{ id: "3A23DA919F594017", type: "xp_levels", xp_levels: 8 }]
+		}
+		{
+			id: "C69E8F03986E5E18"
+			title: "Nerakyss, the Kraken"
+			icon: { count: 1, id: "minecraft:nautilus_shell" }
+			x: 4.0d
+			y: 2.0d
+			description: ["Bosses'Rise: the Kraken rises from the depths"]
+			dependencies: ["752064DD62B0996E"]
+			tasks: [{ id: "7D4F2AB79F40580E", type: "kill", entity: "block_factorys_bosses:kraken", value: 1L }]
+			rewards: [{ id: "E09FC915A2F85EC9", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "222804AE70E1D205"
+			title: "Ghost of Captain Cornelia"
+			icon: { count: 1, id: "minecraft:heart_of_the_sea" }
+			x: 4.0d
+			y: 4.0d
+			description: ["Aquamirae: find the Ice Maze in the frozen ocean and defeat the ghost captain"]
+			dependencies: ["752064DD62B0996E"]
+			tasks: [{ id: "1AA8A0C0A50E00A3", type: "kill", entity: "aquamirae:captain_cornelia", value: 1L }]
+			rewards: [{ id: "FF1AC973750ED5ED", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "4613D13D44C5FBDF"
+			title: "The Maze Mother"
+			icon: { count: 1, id: "minecraft:prismarine_crystals" }
+			x: 6.0d
+			y: 4.0d
+			description: ["Aquamirae: the mother of the Ice Maze"]
+			dependencies: ["222804AE70E1D205"]
+			tasks: [{ id: "95BE06AAE0E9FBDB", type: "kill", entity: "aquamirae:maze_mother", value: 1L }]
+			rewards: [{ id: "4DE4BE556053D92F", type: "xp_levels", xp_levels: 8 }]
+		}
+		{
+			id: "177686281D574CEA"
+			title: "Prehistoric Amber"
+			icon: { count: 1, id: "ec_ad:amber" }
+			x: 2.0d
+			y: 6.0d
+			description: ["Archie's Dinosaurs: dinosaurs that mutate by biome (Sculk, Coral, Lush, Obsidian, Chorus). Collect your first piece of Amber"]
+			dependencies: ["267B21CA8B6C67A6"]
+			tasks: [{ id: "34FD8548BE64DA92", type: "item", item: { count: 1, id: "ec_ad:amber" }, count: 1L }]
+			rewards: [{ id: "058E61F34BFDEDBD", type: "xp", xp: 200 }]
+		}
+		{
+			id: "A417DA0556520957"
+			title: "Raptor of the Dark"
+			icon: { count: 1, id: "ec_ad:raptor_talon" }
+			x: 4.0d
+			y: 6.0d
+			description: ["Sculkraptors hunt in packs deep underground. Defeat one and bring back its talon"]
+			dependencies: ["177686281D574CEA"]
+			tasks: [{ id: "A8C0B0E022C18738", type: "kill", entity: "ec_ad:sculkraptor", value: 1L }, { id: "256006E4D7B1DD2E", type: "item", item: { count: 1, id: "ec_ad:raptor_talon" }, count: 1L }]
+			rewards: [{ id: "666A20B46051F071", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "93C9AFB3864E9438"
+			title: "Prehistoric Mount"
+			icon: { count: 1, id: "ec_ad:lushsaur_spawn_egg" }
+			x: 4.0d
+			y: 8.0d
+			description: ["Tame a dinosaur and ride it (see the mod's Guidebook), then press the checkmark"]
+			dependencies: ["177686281D574CEA"]
+			tasks: [{ id: "7884B8778A4349E2", type: "checkmark" }]
+			rewards: [{ id: "3B041B967CC20FA8", type: "xp", xp: 300 }]
+		}
+		{
+			id: "2744D6EC1078C1F9"
+			title: "Obsidian Spike Armor"
+			icon: { count: 1, id: "ec_ad:obsidiceratops_chestplate" }
+			x: 6.0d
+			y: 6.0d
+			description: ["Wear a chestplate made from Obsidiceratops horns"]
+			dependencies: ["A417DA0556520957"]
+			tasks: [{ id: "FA08D52F0CAFFF92", type: "item", item: { count: 1, id: "ec_ad:obsidiceratops_chestplate" }, count: 1L }]
+			rewards: [{ id: "228627592CDE89A7", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "1D882B6CD01005FE"
+			title: "Tamer of the Wilds"
+			icon: { count: 1, id: "minecraft:goat_horn" }
+			x: 8.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["Beat the great beasts of the overworld: Umvuthi, Frostmaw, the Sandworm and the Kraken"]
+			dependencies: ["42F00694CAEE57A4", "0DDA1F9E0613FD02", "410EC6B910CB18CE", "C69E8F03986E5E18"]
+			tasks: [{ id: "D6569E7F387CDAC4", type: "checkmark" }]
+			rewards: [{ id: "EE5CCBF6C04D8AD0", type: "xp_levels", xp_levels: 10 }]
+		}
+	]
+}

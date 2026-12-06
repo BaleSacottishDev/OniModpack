@@ -1,6 +1,6 @@
 # Mod list
 
-210 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+214 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -147,7 +147,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 | [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
 
-## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (9)
+## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (12)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -160,6 +160,9 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Towns and Towers](https://modrinth.com/project/DjLobEOy) | Biban_Auriu, Kubek | หมู่บ้านแบบใหม่ตามไบโอม ด่าน Pillager และเรือ | 1.13.11 | both | modrinth |
 | [Medieval Buildings](https://modrinth.com/project/sc9lpPiU) | Lupin | สิ่งก่อสร้างยุคกลาง เช่น ปราสาทและหอคอย มีศัตรูและสมบัติซ่อนอยู่ | 1.1.1 | both | modrinth |
 | [Dwarf's Tyranny](https://www.curseforge.com/projects/1733245) | Paraste (Nyra Studio) | อารยธรรมคนแคระใต้ดิน: หมู่บ้านคนแคระ ระบบชื่อเสียง แร่ Mythril อัญมณี รูน เครื่องจักรพลังแก๊ส และซากหมู่บ้านโครงกระดูก | 1.0.9 | both | curseforge |
+| [YUNG's Better Dungeons](https://modrinth.com/project/o1C1Dkj5) | YUNGNICKYOUNG | ปรับดันเจี้ยนธรรมดาให้ใหญ่และซับซ้อนขึ้น มีหลายแบบ (สุสานใต้ดิน ป้อมโครงกระดูก ฯลฯ) | 1.21.1-NeoForge-5.1.4 | both | modrinth |
+| [YUNG's Better Strongholds](https://modrinth.com/project/kidLKymU) | YUNGNICKYOUNG | ป้อมปราการ (Stronghold) แบบใหม่ ใหญ่ มีกับดักและห้องลับ ก่อนไปสู้ Ender Dragon | 1.21.1-NeoForge-5.1.3 | both | modrinth |
+| [Dungeons and Taverns](https://modrinth.com/project/tpehi7ww) | nova_wostra | เพิ่มดันเจี้ยน โรงเตี๊ยม และสิ่งก่อสร้างผจญภัยหลายแบบทั่วโลก | v4.4.4+mod | both | modrinth |
 
 ## Food (อาหาร ส่วนเสริม Farmer's Delight) (8)
 
@@ -194,7 +197,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (18)
+## Quality of life (19)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -216,6 +219,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Trading Post](https://modrinth.com/project/8pcjMDgj) | LunaPixelStudios, Fuzs | บล็อกที่ค้าขายกับชาวบ้านทุกคนในบริเวณได้จากหน้าจอเดียว | v21.1.1-1.21.1-NeoForge | both | modrinth |
 | [Elytra Slot](https://modrinth.com/project/mSQF1NpT) | TheIllusiveC4 | เพิ่มช่องสวม Elytra แยก (Curios) ใส่ Elytra พร้อมเกราะอกได้ | 9.0.2+1.21.1 | both | modrinth |
 | [HT's TreeChop](https://modrinth.com/project/gHoB7SHO) | HT | ตัดต้นไม้ทีละท่อน ฟันโคนแล้วต้นไม้ค่อยๆ เตี้ยลงจนหมด ไม่เหลือใบลอย | 0.19.3 | both | modrinth |
+| [Explorer's Compass](https://modrinth.com/project/RV1qfVQ8) | Chaosyr | เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย | 1.21.1-3.4.0-neoforge | both | modrinth |
 
 ## Debug / crash helpers (3)
 

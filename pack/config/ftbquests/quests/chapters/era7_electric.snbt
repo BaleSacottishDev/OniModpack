@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "create_new_age:basic_motor" }
 	id: "4AB4A9BDCF09BBA4"
-	order_index: 6
+	order_index: 11
 	quest_links: [ ]
 	subtitle: ["Electricity, oil and heavy industry"]
-	title: "Era 7: The Electric Age"
+	title: "Kingdom 6: The Electric Age (Optional)"
 	quests: [
 		{
 			id: "5CE0761C265FE030"
@@ -18,7 +18,7 @@
 			y: 0.0d
 			shape: "gear"
 			description: ["Create: New Age or Crafts & Additions: turn rotation into electricity"]
-			dependencies: ["FB51DD751CAA8B72"]
+			dependencies: ["D8A4A8E036F67693"]
 			tasks: [{ id: "D0A0AC1F22B6DC7E", type: "item", item: { count: 1, id: "createaddition:alternator" }, count: 1L }]
 			rewards: [{ id: "272474C278F1ACFD", type: "xp", xp: 300 }]
 		}

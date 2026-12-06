@@ -52,25 +52,28 @@
 
 ### ภาคเสริม: ล่าบอส และคลังอาวุธ (v0.5.0)
 
-- **ล่าบอส**: มอนสเตอร์ Born in Chaos, บอส 4 ตัวของ Bosses of Mass Destruction, ดันเจี้ยนบอสของ L_Ender's Cataclysm (Ignis, Harbinger, Leviathan, Scylla ฯลฯ) และ Dark Doppelganger แต่ละเควสรอระดับ Town Hall หรือยุคที่เหมาะสม
+- **ล่าบอส**: มอนสเตอร์ Born in Chaos, บอส 4 ตัวของ Bosses of Mass Destruction, ดันเจี้ยนบอสของ L_Ender's Cataclysm (Ignis, Harbinger, Leviathan, Scylla ฯลฯ) และ Dark Doppelganger (ตั้งแต่ v0.8.0 ย้ายเข้าเส้นทางหลักแล้ว)
 - **คลังอาวุธ เวท และผู้ช่วย**: เมด Touhou Little Maid , อาวุธและเกราะ Epic Knights / Simply Swords, ปืนสตีมพังก์ Create: Gunsmithing, สัตว์หุ่นยนต์ Create: Bionics และส่วนเสริม Iron's Spells (Hazen 'n Stuff, Cataclysm: Spellbooks, Magic From The East)
 - การต่อสู้ใช้ **Better Combat** (ท่าโจมตีคอมโบ) พร้อมแพ็กเข้ากันได้สำหรับ Epic Knights, Cataclysm และ Cataclysm: Spellbooks
 
-## เส้นทางเควส: 8 ยุคของอาณาจักร + ภาคเสริม 3 บท (FTB Quests, 131 เควส)
+## เส้นทางเควส (v0.8.0): ผจญภัยเป็นหลัก + อาณาจักรเป็นเควสเสริม (FTB Quests, 168 เควส)
 
-เนื้อหาหลักคือ **การพัฒนาอาณาจักรผ่านยุคต่าง ๆ** แต่ละยุคเปิดเมื่อจบเควสสุดท้าย (รูปหกเหลี่ยม) ของยุคก่อน
-4 ยุคแรกปิดท้ายด้วยการอัปเกรด Town Hall ของ MineColonies เพื่อให้อาณาจักรโตไปพร้อมเทคโนโลยี
+**เส้นทางหลัก = 6 องก์ผจญภัยและปราบบอส** แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
 
-| ยุค | ธีม | มอดหลัก | ประตูไปยุคถัดไป |
-|---|---|---|---|
-| 1. ยุคก่อตั้ง | ค่ายเสบียง, Town Hall, Builder, ฟาร์ม, คลัง | MineColonies | Town Hall ระดับ 2 |
-| 2. ยุคฟันเฟือง | Andesite, กังหันน้ำ, Press/Mixer, Blaze Burner | Create | Town Hall ระดับ 3 |
-| 3. ยุคทองเหลืองและมนตรา | Brass, Precision Mechanism, Arcane Essence, สมุดเวท, University | Create + Iron's Spells | Town Hall ระดับ 4 |
-| 4. ยุคไอน้ำและราง | Steam Engine, รถไฟ, Smeltery, เงินตรา Numismatics | Create, Steam 'n' Rails | Town Hall ระดับ 5 |
-| 5. ยุคเรือเหาะ | บอลลูน, ใบพัด, Waystone บนเรือ, Jetpack, ปืนใหญ่ | Create Aeronautics, Big Cannons | Barracks |
-| 6. ยุคล่ามังกร | ล่ามังกรเพลิง/น้ำแข็ง/สายฟ้า (เลือกลำดับเองได้) → Dragonforge → Dragonsteel | Ice and Fire CE | Dragonsteel ครบ 3 ธาตุ |
-| 7. ยุคไฟฟ้า | Alternator, สายไฟ, มอเตอร์, น้ำมัน/ดีเซล, เตาปฏิกรณ์ (ทางเลือก) | Crafts & Additions, New Age, Diesel Generators | อาณาจักรติดไฟ |
-| 8. ยุคอวกาศ (ตอนจบ) | ออกซิเจน/ไฮโดรเจนเหลว, เครื่องยนต์จรวด, ชุดอวกาศ, วงโคจร → ดวงจันทร์ → ดาวอังคาร | **Creating Space** | ปักธงอาณาจักรบนดาวอังคาร |
+| องก์ | ธีม | บอส/เป้าหมายหลัก |
+|---|---|---|
+| 1. The Wanderer | เลือกเผ่า, เข้ากิลด์นักล่า, Explorer's Compass, ดันเจี้ยนแรก | Supreme Bonescaller, Mutant Zombie, Ferrous Wroughtnaut |
+| 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | Umvuthi, Frostmaw, Skor the Yeti, Sirok the Sandworm, Kraken, Captain Cornelia, Night Lich |
+| 3. The Deep Below | เมืองคนแคระ (Dwarf's Tyranny), Undergarden, Deep Dark, Otherside | Skeleton Dwarf King, Forgotten Guardian, Warden, Stalker, Void Blossom, Maledictus |
+| 4. Fire and Sky | Aether และ Nether | Slider, Valkyrie Queen, Sun Spirit, Eye of the Storm, Ignis, Helvar, Ashlord, Wither |
+| 5. The Dragon Hunt | Ice and Fire | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
+| 6. The End of Days | บอสสุดท้าย | Harbinger, Leviathan, Scylla, Ender Dragon, Ender Guardian, Lord Pumpkinhead, Dark Doppelganger |
+
+**เควสเสริม (ไม่บังคับ)**
+- **Kingdom 1–7**: สายสร้างอาณาจักรเดิม (MineColonies → Create → ทองเหลือง/เวท → รถไฟ → เรือเหาะ → ไฟฟ้า → อวกาศ) ยังต่อกันเป็นสายของตัวเอง เปิดได้ตั้งแต่จบเควสแรก
+- **Races and Factions** และ **Armory, Magic and Companions**: ตอนนี้ปลดล็อกตามองก์ผจญภัยแทนระดับ Town Hall
+
+ID ของเควสเดิมยังเหมือนเดิม ความคืบหน้าในเซฟเก่าจึงไม่หาย
 
 แก้เควสได้ 2 ทาง: แก้ `tools/gen_quests.py` แล้วรันใหม่ หรือแก้ในเกมด้วยโหมด editor ของ FTB Quests
 (ถ้าแก้ในเกมแล้ว ให้ copy `config/ftbquests/quests` กลับมาที่ `pack/config/ftbquests/quests` และอย่ารัน gen_quests.py ทับ)

@@ -5,7 +5,7 @@
 	group: ""
 	icon: { count: 1, id: "simplyswords:iron_katana" }
 	id: "C4148E87696A0EFA"
-	order_index: 10
+	order_index: 14
 	quest_links: [ ]
 	subtitle: ["Weapons, armor, magic add-ons, maids and robot animals"]
 	title: "Side Chapter: Armory, Magic and Companions"
@@ -18,7 +18,7 @@
 			y: 0.0d
 			shape: "gear"
 			description: ["Touhou Little Maid: collect Power Points and use a Hakurei Gohei on an altar (see JEI) to summon a maid", "Maids can farm, collect items and fight for you"]
-			dependencies: ["4443AAEB8C057ADD"]
+			dependencies: ["EB04978EC8BD4A29"]
 			tasks: [{ id: "1B0E50EBB371E61A", type: "item", item: { count: 1, id: "touhou_little_maid:hakurei_gohei" }, count: 1L }]
 			rewards: [{ id: "B36436AE31799AAD", type: "item", item: { count: 8, id: "touhou_little_maid:power_point" } }, { id: "70D9A100400799C1", type: "xp", xp: 150 }]
 		}
@@ -40,7 +40,7 @@
 			x: 0.0d
 			y: 3.0d
 			description: ["Epic Knights: smelt Steel Ingots to make medieval weapons and armor"]
-			dependencies: ["4443AAEB8C057ADD"]
+			dependencies: ["EB04978EC8BD4A29"]
 			tasks: [{ id: "69C2F45BB5FD57E7", type: "item", item: { count: 1, id: "magistuarmory:steel_ingot" }, count: 4L }]
 			rewards: [{ id: "DE225EC9AB5BEE52", type: "xp", xp: 150 }]
 		}
@@ -62,7 +62,7 @@
 			x: 2.0d
 			y: 5.0d
 			description: ["Wear an Armet helmet and a Knight Chestplate"]
-			dependencies: ["676E84C380410E68", "C9B4C6C0AE961F54"]
+			dependencies: ["676E84C380410E68", "2E82D279D49093C6"]
 			tasks: [{ id: "3C496C8EBDE9B0DD", type: "item", item: { count: 1, id: "magistuarmory:armet" }, count: 1L }, { id: "624EA779480D15AA", type: "item", item: { count: 1, id: "magistuarmory:knight_chestplate" }, count: 1L }]
 			rewards: [{ id: "585F0E6C17BD28E1", type: "xp", xp: 300 }]
 		}
@@ -73,7 +73,7 @@
 			x: 0.0d
 			y: 7.0d
 			description: ["Simply Swords: craft an Iron Katana"]
-			dependencies: ["4443AAEB8C057ADD"]
+			dependencies: ["EB04978EC8BD4A29"]
 			tasks: [{ id: "AA04CE0C6DA98CC1", type: "item", item: { count: 1, id: "simplyswords:iron_katana" }, count: 1L }]
 			rewards: [{ id: "F526383A1DCF4086", type: "xp", xp: 150 }]
 		}
@@ -84,7 +84,7 @@
 			x: 2.0d
 			y: 7.0d
 			description: ["Craft a Diamond Glaive, a long-reach weapon"]
-			dependencies: ["9A3AAD44FAF79590", "C9B4C6C0AE961F54"]
+			dependencies: ["9A3AAD44FAF79590", "2E82D279D49093C6"]
 			tasks: [{ id: "12731E36F832DE3C", type: "item", item: { count: 1, id: "simplyswords:diamond_glaive" }, count: 1L }]
 			rewards: [{ id: "941849AB34BDEE33", type: "xp", xp: 250 }]
 		}
@@ -95,7 +95,7 @@
 			x: 4.0d
 			y: 7.0d
 			description: ["Runic weapons are found in dungeon chests. Find a Runic Katana"]
-			dependencies: ["CC83C03ECEE29EB6", "B305E24723005917"]
+			dependencies: ["CC83C03ECEE29EB6", "1D882B6CD01005FE"]
 			tasks: [{ id: "8627DB82FA4D24D9", type: "item", item: { count: 1, id: "simplyswords:runic_katana" }, count: 1L }]
 			rewards: [{ id: "EBF7BBBE7AE98E4B", type: "xp_levels", xp_levels: 10 }]
 		}
@@ -106,7 +106,7 @@
 			x: 4.0d
 			y: 3.0d
 			description: ["Create: Gunsmithing: make a Flintlock with Create machines"]
-			dependencies: ["C9B4C6C0AE961F54"]
+			dependencies: ["2E82D279D49093C6"]
 			tasks: [{ id: "07A28F679426208D", type: "item", item: { count: 1, id: "cgs:flintlock" }, count: 1L }]
 			rewards: [{ id: "8638B6DEB0D9EAC1", type: "xp", xp: 200 }]
 		}
@@ -117,7 +117,7 @@
 			x: 6.0d
 			y: 3.0d
 			description: ["Make a Revolver"]
-			dependencies: ["28A6FC28E6E7C936", "B305E24723005917"]
+			dependencies: ["28A6FC28E6E7C936", "1D882B6CD01005FE"]
 			tasks: [{ id: "4A2704ABE014C056", type: "item", item: { count: 1, id: "cgs:revolver" }, count: 1L }]
 			rewards: [{ id: "E466F7E832117B67", type: "xp", xp: 300 }]
 		}
@@ -128,7 +128,7 @@
 			x: 8.0d
 			y: 3.0d
 			description: ["The heavy weapon of the steam age"]
-			dependencies: ["288731F813402C3B", "319B8AB813C9FD45"]
+			dependencies: ["288731F813402C3B", "9B53E2983150677D"]
 			tasks: [{ id: "9D5C8F0FE4702F4B", type: "item", item: { count: 1, id: "cgs:gatling" }, count: 1L }]
 			rewards: [{ id: "51F21BAD3808BAC6", type: "xp_levels", xp_levels: 10 }]
 		}
@@ -139,7 +139,7 @@
 			x: 4.0d
 			y: -3.0d
 			description: ["Create: Bionics: build a Robot Builder and assemble your first robot animal (such as an Anole)"]
-			dependencies: ["C9B4C6C0AE961F54"]
+			dependencies: ["2E82D279D49093C6"]
 			tasks: [{ id: "FE18E26645556DF8", type: "item", item: { count: 1, id: "createbionics:robot_builder" }, count: 1L }]
 			rewards: [{ id: "E0F30109628B51F2", type: "xp", xp: 250 }]
 		}
@@ -150,7 +150,7 @@
 			x: 6.0d
 			y: -3.0d
 			description: ["Assemble an Oxhauler, a large transport robot, starting with its head"]
-			dependencies: ["45923BF407939967", "B305E24723005917"]
+			dependencies: ["45923BF407939967", "1D882B6CD01005FE"]
 			tasks: [{ id: "4DEB5B11AC806E8E", type: "item", item: { count: 1, id: "createbionics:oxhauler_head_item" }, count: 1L }]
 			rewards: [{ id: "DC758E80E2D021D3", type: "xp_levels", xp_levels: 10 }]
 		}
@@ -161,7 +161,7 @@
 			x: 4.0d
 			y: 9.0d
 			description: ["Hazen 'n Stuff adds magic armor and new gear. Start with Hazen's Steel Ingot"]
-			dependencies: ["C9B4C6C0AE961F54"]
+			dependencies: ["2E82D279D49093C6"]
 			tasks: [{ id: "D353DB6BB7FE8315", type: "item", item: { count: 1, id: "hazennstuff:steel_ingot" }, count: 4L }]
 			rewards: [{ id: "7E8150C8DADBC0AC", type: "xp", xp: 200 }]
 		}
@@ -172,7 +172,7 @@
 			x: 6.0d
 			y: 9.0d
 			description: ["A high-tier magic metal"]
-			dependencies: ["09C3CABFBD17ADA0", "319B8AB813C9FD45"]
+			dependencies: ["09C3CABFBD17ADA0", "9B53E2983150677D"]
 			tasks: [{ id: "7D716DC0CDAF2B0C", type: "item", item: { count: 1, id: "hazennstuff:zenalite_ingot" }, count: 1L }]
 			rewards: [{ id: "379937D417407F16", type: "xp_levels", xp_levels: 10 }]
 		}
@@ -183,7 +183,7 @@
 			x: 8.0d
 			y: 9.0d
 			description: ["Zenalite touched by starlight, a perfect fit for the space age"]
-			dependencies: ["2AE8A5F70C175292", "B9A74D4E640E2630"]
+			dependencies: ["2AE8A5F70C175292", "B90779FD8B55AFD7"]
 			tasks: [{ id: "67CB8544D6213FAA", type: "item", item: { count: 1, id: "hazennstuff:starkissed_zenalite" }, count: 1L }]
 			rewards: [{ id: "EDC11B1B2DE31CC8", type: "xp_levels", xp_levels: 15 }]
 		}
@@ -216,7 +216,7 @@
 			x: 4.0d
 			y: 13.0d
 			description: ["ISS: Magic From The East adds Eastern schools of magic and spells. Learn 1 spell from them, then press the checkmark"]
-			dependencies: ["B305E24723005917"]
+			dependencies: ["1D882B6CD01005FE"]
 			tasks: [{ id: "2EDB51AA7BBED53C", type: "checkmark" }]
 			rewards: [{ id: "22325FC5C93800F9", type: "xp", xp: 300 }]
 		}

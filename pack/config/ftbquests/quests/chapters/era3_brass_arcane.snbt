@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "irons_spellbooks:arcane_essence" }
 	id: "8A574750C3F2D0A7"
-	order_index: 2
+	order_index: 8
 	quest_links: [ ]
 	subtitle: ["Create meets the magic of Iron's Spells"]
-	title: "Era 3: Brass and Arcana"
+	title: "Kingdom 3: Brass and Arcana (Optional)"
 	quests: [
 		{
 			id: "1060B9993C9158F4"
@@ -106,7 +106,7 @@
 			x: 10.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["Upgrade your Town Hall to level 4, then press the checkmark", "The kingdom must grow alongside its technology: the next era opens once this quest is done"]
+			description: ["Upgrade your Town Hall to level 4, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
 			dependencies: ["3602200220FD091B", "87839D9085111381"]
 			tasks: [{ id: "F8F944BE72CC5996", type: "checkmark" }]
 			rewards: [{ id: "884918AEC6ABBDD9", type: "xp_levels", xp_levels: 8 }]

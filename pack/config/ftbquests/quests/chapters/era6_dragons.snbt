@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
 	id: "96A1C542CB785D23"
-	order_index: 5
+	order_index: 4
 	quest_links: [ ]
 	subtitle: ["Ice and Fire: defeat the three elemental dragons"]
-	title: "Era 6: The Dragon Hunt"
+	title: "Act 5: The Dragon Hunt"
 	quests: [
 		{
 			id: "2EEED96AA7FB2FB2"
@@ -17,8 +17,8 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["The airships are ready. Time to take back the sky", "Hunt the three elemental dragons to forge Dragonsteel, a material the space era needs"]
-			dependencies: ["D8A4A8E036F67693"]
+			description: ["Now you are ready for the real dragons. Time to take back the sky", "Hunt the three elemental dragons and forge Dragonsteel"]
+			dependencies: ["B90779FD8B55AFD7"]
 			tasks: [{ id: "9E0BE6DD0389E7C2", type: "checkmark" }]
 			rewards: [{ id: "C3245257558DC1DC", type: "xp", xp: 200 }]
 		}
@@ -28,7 +28,7 @@
 			icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
 			x: 2.0d
 			y: -3.0d
-			description: ["Fire Dragons usually nest in deserts and hot grasslands", "Airship cannons and Iron's Spells magic help a lot"]
+			description: ["Fire Dragons usually nest in deserts and hot grasslands", "Iron's Spells magic, good armor and a strong bow help a lot"]
 			dependencies: ["2EEED96AA7FB2FB2"]
 			tasks: [{ id: "3E48E90E944338DB", type: "kill", entity: "iceandfire:fire_dragon", value: 1L }]
 			rewards: [{ id: "884A133A3D78BC9A", type: "xp_levels", xp_levels: 10 }]
@@ -61,7 +61,7 @@
 			icon: { count: 1, id: "iceandfire:dragonsteel_fire_ingot" }
 			x: 6.0d
 			y: -3.0d
-			description: ["The strongest metal in the kingdom"]
+			description: ["The strongest metal in the realm"]
 			dependencies: ["84B22B9192A44E97", "81609A06F769645D"]
 			tasks: [{ id: "B76F656203837ED8", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_fire_ingot" }, count: 4L }]
 			rewards: [{ id: "745CF49B02F67E31", type: "xp_levels", xp_levels: 10 }]
@@ -72,7 +72,7 @@
 			icon: { count: 1, id: "iceandfire:dragon_skull_ice" }
 			x: 2.0d
 			y: 0.0d
-			description: ["Ice Dragons usually nest in snowy lands", "Airship cannons and Iron's Spells magic help a lot"]
+			description: ["Ice Dragons usually nest in snowy lands", "Iron's Spells magic, good armor and a strong bow help a lot"]
 			dependencies: ["2EEED96AA7FB2FB2"]
 			tasks: [{ id: "5B3F8F6F10F9FD80", type: "kill", entity: "iceandfire:ice_dragon", value: 1L }]
 			rewards: [{ id: "23E8C64674A403D8", type: "xp_levels", xp_levels: 10 }]
@@ -105,7 +105,7 @@
 			icon: { count: 1, id: "iceandfire:dragonsteel_ice_ingot" }
 			x: 6.0d
 			y: 0.0d
-			description: ["The strongest metal in the kingdom"]
+			description: ["The strongest metal in the realm"]
 			dependencies: ["2046FA76B21477D2", "9469DDE484F795A9"]
 			tasks: [{ id: "E670F6FF1D13CA39", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_ice_ingot" }, count: 4L }]
 			rewards: [{ id: "039615A0253346B8", type: "xp_levels", xp_levels: 10 }]
@@ -116,7 +116,7 @@
 			icon: { count: 1, id: "iceandfire:dragon_skull_lightning" }
 			x: 2.0d
 			y: 3.0d
-			description: ["Lightning Dragons usually nest in badlands and savannas", "Airship cannons and Iron's Spells magic help a lot"]
+			description: ["Lightning Dragons usually nest in badlands and savannas", "Iron's Spells magic, good armor and a strong bow help a lot"]
 			dependencies: ["2EEED96AA7FB2FB2"]
 			tasks: [{ id: "0C27DCD29EE4468B", type: "kill", entity: "iceandfire:lightning_dragon", value: 1L }]
 			rewards: [{ id: "621AF85D1E82612E", type: "xp_levels", xp_levels: 10 }]
@@ -149,7 +149,7 @@
 			icon: { count: 1, id: "iceandfire:dragonsteel_lightning_ingot" }
 			x: 6.0d
 			y: 3.0d
-			description: ["The strongest metal in the kingdom"]
+			description: ["The strongest metal in the realm"]
 			dependencies: ["E508856067FD5E1C", "EA819B537A04491D"]
 			tasks: [{ id: "14F87E582AD1B997", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_lightning_ingot" }, count: 4L }]
 			rewards: [{ id: "799E127CEACF8054", type: "xp_levels", xp_levels: 10 }]
@@ -160,7 +160,7 @@
 			icon: { count: 1, id: "irons_spellbooks:dragonskin_spell_book" }
 			x: 8.0d
 			y: -3.0d
-			description: ["The finest spell book a kingdom mage can own"]
+			description: ["The finest spell book a mage can own"]
 			dependencies: ["3460CB94DF59A45A"]
 			tasks: [{ id: "0F3892E18B060741", type: "item", item: { count: 1, id: "irons_spellbooks:dragonskin_spell_book" }, count: 1L }]
 			rewards: [{ id: "B5330D5145639538", type: "xp_levels", xp_levels: 10 }]

@@ -1,0 +1,170 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "act3_depths"
+	group: ""
+	icon: { count: 1, id: "minecraft:sculk_shrieker" }
+	id: "AF43F8D5BC51992D"
+	order_index: 2
+	quest_links: [ ]
+	subtitle: ["Dwarf cities, the Undergarden, the Deep Dark and the Otherside"]
+	title: "Act 3: The Deep Below"
+	quests: [
+		{
+			id: "DA94C940B2A5F7F1"
+			title: "Downward"
+			icon: { count: 1, id: "minecraft:iron_pickaxe" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["The oldest dangers sleep underground. Bring torches"]
+			dependencies: ["1D882B6CD01005FE"]
+			tasks: [{ id: "06FA9301EB3C685B", type: "checkmark" }]
+			rewards: [{ id: "73C737624BDA7215", type: "item", item: { count: 64, id: "minecraft:torch" } }, { id: "B378EF09011B63BE", type: "xp", xp: 200 }]
+		}
+		{
+			id: "CC7466B2CD9BEF39"
+			title: "Down Where the Stone Sings"
+			icon: { count: 1, id: "dwarfs_tyranny:mythril_ingot" }
+			x: 2.0d
+			y: -2.0d
+			description: ["Dwarf's Tyranny: find an underground Dwarf city. Earn reputation with quests and trade, and get your first Mythril Ingot", "Careful: attacking dwarves turns the whole city against you"]
+			dependencies: ["DA94C940B2A5F7F1"]
+			tasks: [{ id: "8D2F0A2DD5AAD79A", type: "item", item: { count: 1, id: "dwarfs_tyranny:mythril_ingot" }, count: 1L }]
+			rewards: [{ id: "4E340F3FACD1627A", type: "xp", xp: 300 }]
+		}
+		{
+			id: "732E9B9203DDD1BA"
+			title: "Dwarven Tools"
+			icon: { count: 1, id: "dwarfs_tyranny:mythril_pickaxe" }
+			x: 4.0d
+			y: -3.0d
+			description: ["Forge a Mythril Pickaxe"]
+			dependencies: ["CC7466B2CD9BEF39"]
+			tasks: [{ id: "1B35AB337D83A156", type: "item", item: { count: 1, id: "dwarfs_tyranny:mythril_pickaxe" }, count: 1L }]
+			rewards: [{ id: "12687F28C520015B", type: "xp", xp: 300 }]
+		}
+		{
+			id: "31AC44E59BC59924"
+			title: "The Skeleton Dwarf King"
+			icon: { count: 1, id: "dwarfs_tyranny:broken_crown" }
+			x: 4.0d
+			y: -1.0d
+			description: ["A fallen dwarf village is ruled by its undead king. Lay him to rest"]
+			dependencies: ["CC7466B2CD9BEF39"]
+			tasks: [{ id: "89FEA6DFEBF35E17", type: "kill", entity: "dwarfs_tyranny:skeleton_dwarf_king", value: 1L }]
+			rewards: [{ id: "6B61964221845127", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "EBABCC7FBF27056F"
+			title: "The Undergarden"
+			icon: { count: 1, id: "minecraft:moss_block" }
+			x: 2.0d
+			y: 1.0d
+			description: ["Build a portal of Stone Bricks and light it with a Catalyst to enter the Undergarden"]
+			dependencies: ["DA94C940B2A5F7F1"]
+			tasks: [{ id: "C34C4F8BE9728A03", type: "dimension", dimension: "undergarden:undergarden" }]
+			rewards: [{ id: "9987D46F9A988655", type: "xp", xp: 300 }]
+		}
+		{
+			id: "1D1FE3C275CE390C"
+			title: "The Forgotten Guardian"
+			icon: { count: 1, id: "minecraft:chiseled_stone_bricks" }
+			x: 4.0d
+			y: 1.0d
+			description: ["Defeat the Forgotten Guardian of the catacombs"]
+			dependencies: ["EBABCC7FBF27056F"]
+			tasks: [{ id: "9E50633FB4A05746", type: "kill", entity: "undergarden:forgotten_guardian", value: 1L }]
+			rewards: [{ id: "1CF6C10B98848151", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "68C858A9C8388264"
+			title: "Silence"
+			icon: { count: 1, id: "minecraft:echo_shard" }
+			x: 2.0d
+			y: 3.0d
+			description: ["Deep in the Ancient City sleeps the Warden. Defeat it"]
+			dependencies: ["DA94C940B2A5F7F1"]
+			tasks: [{ id: "C0608C2B06022FA7", type: "kill", entity: "minecraft:warden", value: 1L }]
+			rewards: [{ id: "337E9D7A29FFCB91", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "CCE35C63274F5205"
+			title: "The Otherside"
+			icon: { count: 1, id: "minecraft:sculk_catalyst" }
+			x: 4.0d
+			y: 3.0d
+			description: ["Deeper and Darker: open the portal in an Ancient City and step through to the Otherside"]
+			dependencies: ["68C858A9C8388264"]
+			tasks: [{ id: "ED3B76907B297C39", type: "dimension", dimension: "deeperdarker:otherside" }]
+			rewards: [{ id: "6D2B3C0CE6DB439A", type: "xp", xp: 400 }]
+		}
+		{
+			id: "DB5C667C0ACD8788"
+			title: "Stalker"
+			icon: { count: 1, id: "minecraft:sculk_sensor" }
+			x: 6.0d
+			y: 3.0d
+			description: ["The Stalker hunts by sound. Defeat it"]
+			dependencies: ["CCE35C63274F5205"]
+			tasks: [{ id: "E6553CC4EBDBF47A", type: "kill", entity: "deeperdarker:stalker", value: 1L }]
+			rewards: [{ id: "8061B5DAD575D940", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "7DBC93848E77C4E2"
+			title: "Obsidilith"
+			icon: { count: 1, id: "bosses_of_mass_destruction:obsidian_heart" }
+			x: 2.0d
+			y: 5.0d
+			description: ["A living obsidian pillar. Defeat it and collect its Obsidian Heart"]
+			dependencies: ["DA94C940B2A5F7F1"]
+			tasks: [{ id: "CB29263CE939D3C8", type: "kill", entity: "bosses_of_mass_destruction:obsidilith", value: 1L }, { id: "CCFCB1932B2F4BDE", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:obsidian_heart" }, count: 1L }]
+			rewards: [{ id: "9D16B96D3B5A3454", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "7F4832BF4E345975"
+			title: "Void Blossom"
+			icon: { count: 1, id: "bosses_of_mass_destruction:void_thorn" }
+			x: 4.0d
+			y: 5.0d
+			description: ["An underground flower of the void. Defeat it and collect its Void Thorn"]
+			dependencies: ["7DBC93848E77C4E2"]
+			tasks: [{ id: "D331D073AE203C9E", type: "kill", entity: "bosses_of_mass_destruction:void_blossom", value: 1L }, { id: "3153CBA0A832AC70", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:void_thorn" }, count: 1L }]
+			rewards: [{ id: "827325A2787EFB00", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "19FCC425C75B9246"
+			title: "The Ancient Remnant of the Desert"
+			icon: { count: 1, id: "minecraft:sand" }
+			x: 2.0d
+			y: 7.0d
+			description: ["L_Ender's Cataclysm: defeat the Ancient Remnant in its buried tomb"]
+			dependencies: ["DA94C940B2A5F7F1"]
+			tasks: [{ id: "EABEC0270CCEC782", type: "kill", entity: "cataclysm:ancient_remnant", value: 1L }]
+			rewards: [{ id: "4BF4AB3E492E6A1D", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "46C1F3FC7CDC478D"
+			title: "Maledictus, the Cursed Spirit"
+			icon: { count: 1, id: "cataclysm:cursium_ingot" }
+			x: 4.0d
+			y: 7.0d
+			description: ["Defeat Maledictus and bring back a Cursium Ingot"]
+			dependencies: ["19FCC425C75B9246"]
+			tasks: [{ id: "C6445CCB23774C48", type: "kill", entity: "cataclysm:maledictus", value: 1L }, { id: "AB743AE41862AF55", type: "item", item: { count: 1, id: "cataclysm:cursium_ingot" }, count: 1L }]
+			rewards: [{ id: "23EFDBB51794E532", type: "xp_levels", xp_levels: 20 }]
+		}
+		{
+			id: "9B53E2983150677D"
+			title: "Master of the Deep"
+			icon: { count: 1, id: "minecraft:recovery_compass" }
+			x: 8.0d
+			y: 1.0d
+			shape: "hexagon"
+			description: ["The underworld bows to you: the Dwarf King, the Forgotten Guardian, the Warden and the Void Blossom are defeated"]
+			dependencies: ["31AC44E59BC59924", "1D1FE3C275CE390C", "DB5C667C0ACD8788", "7F4832BF4E345975"]
+			tasks: [{ id: "2DF30F254DB34C8E", type: "checkmark" }]
+			rewards: [{ id: "60D8E2690F1D34C5", type: "xp_levels", xp_levels: 10 }]
+		}
+	]
+}

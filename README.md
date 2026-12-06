@@ -1,11 +1,12 @@
 # อาณาจักรมังกรเหล็ก — Dragonfall Kingdom
 
-มอดแพ็ค Minecraft **1.21.1 NeoForge** (21.1.268): พัฒนาอาณาจักรของคุณผ่าน **8 ยุค** ด้วย **MineColonies**
-สร้างโรงงาน รถไฟ และเรือเหาะด้วย **Create + Create Aeronautics**, ใช้เวทจาก **Iron's Spells 'n Spellbooks**,
-ล่ามังกรจาก **Ice and Fire: Community Edition** เพื่อหลอม Dragonsteel และปิดท้ายด้วยการไป **อวกาศ** กับ **Creating Space**
+มอดแพ็ค Minecraft **1.21.1 NeoForge** (21.1.268) แนว **ผจญภัยและปราบบอส**: เส้นทางหลัก 6 องก์ พาคุณบุกดันเจี้ยน
+มิติใต้ดิน Aether และ Nether ปราบบอสจาก Mowzie's Mobs, Bosses'Rise, Cataclysm, Bosses of Mass Destruction ฯลฯ
+ล่ามังกรจาก **Ice and Fire: Community Edition** และปิดท้ายด้วยบอสวันสิ้นโลก
+ส่วน **การสร้างอาณาจักร** (MineColonies, Create, เรือเหาะ, ไฟฟ้า, อวกาศกับ Creating Space) เป็นสายเควสเสริม ทำหรือไม่ทำก็ได้
 โลกผสมแฟนตาซีกับไซไฟ มีเผ่าให้ผู้เล่นเลือก (Neo Origins) และเผ่า/ฝ่ายต่าง ๆ ในโลก (Kobolds, Mowzie's Mobs, Illager Invasion, Villager Recruits)
 
-- รายชื่อมอดทั้งหมด (210 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
+- รายชื่อมอดทั้งหมด (214 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
 - ธีม เนื้อเรื่อง และเส้นทางเควส: [docs/THEME.md](docs/THEME.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
 

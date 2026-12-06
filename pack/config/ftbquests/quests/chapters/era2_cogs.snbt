@@ -5,10 +5,10 @@
 	group: ""
 	icon: { count: 1, id: "create:cogwheel" }
 	id: "CA0D08A347FF4E37"
-	order_index: 1
+	order_index: 7
 	quest_links: [ ]
 	subtitle: ["Your first Create machines"]
-	title: "Era 2: The Age of Cogs"
+	title: "Kingdom 2: The Age of Cogs (Optional)"
 	quests: [
 		{
 			id: "7AB1A7B9D98D8745"
@@ -117,7 +117,7 @@
 			x: 10.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["Upgrade your Town Hall to level 3, then press the checkmark", "The kingdom must grow alongside its technology: the next era opens once this quest is done"]
+			description: ["Upgrade your Town Hall to level 3, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
 			dependencies: ["8A2E1EAF6D053D6A", "0744BC7766A0E9E9"]
 			tasks: [{ id: "4A0B081FF0CEDB75", type: "checkmark" }]
 			rewards: [{ id: "605E8D4EA97EF8DE", type: "xp_levels", xp_levels: 6 }]

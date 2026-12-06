@@ -1,0 +1,137 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "act1_wanderer"
+	group: ""
+	icon: { count: 1, id: "minecraft:filled_map" }
+	id: "D0314E3940BA3055"
+	order_index: 0
+	quest_links: [ ]
+	subtitle: ["Find your feet, your race and your first dungeons"]
+	title: "Act 1: The Wanderer"
+	quests: [
+		{
+			id: "3AB709CBFC164331"
+			title: "Welcome to Dragonfall Kingdom"
+			icon: { count: 1, id: "minecraft:filled_map" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way", "", "Press the checkmark to begin"]
+			dependencies: []
+			tasks: [{ id: "C66E028F34AB2065", type: "checkmark" }]
+			rewards: [{ id: "EB0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }]
+		}
+		{
+			id: "D1C9709537CF3309"
+			title: "Choose Your Race"
+			icon: { count: 1, id: "neoorigins:orb_of_origin" }
+			x: 2.0d
+			y: -2.0d
+			description: ["When you first join, Neo Origins asks you to pick a race (Origin) and a Class", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin"]
+			dependencies: ["3AB709CBFC164331"]
+			tasks: [{ id: "B2C6C290729A1D9B", type: "checkmark" }]
+			rewards: [{ id: "3CAC962EE94EA01C", type: "xp", xp: 100 }]
+		}
+		{
+			id: "EB04978EC8BD4A29"
+			title: "The Hunters' Guild"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: 0.0d
+			description: ["Better Combat lets you chain combos, and each weapon type has its own moves", "Epic Knights, Simply Swords and Iron's Spells give you the tools. Press the checkmark to join the guild"]
+			dependencies: ["3AB709CBFC164331"]
+			tasks: [{ id: "3023552D0ACF810B", type: "checkmark" }]
+			rewards: [{ id: "55089C985D11B7A5", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "D9C0009E36DF1B47", type: "xp", xp: 100 }]
+		}
+		{
+			id: "8B83A541DE778901"
+			title: "Explorer's Compass"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 2.0d
+			description: ["An Explorer's Compass points to any structure: YUNG's dungeons, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...", "Nature's Compass does the same for biomes"]
+			dependencies: ["3AB709CBFC164331"]
+			tasks: [{ id: "2B09D67C7A3C5856", type: "item", item: { count: 1, id: "explorerscompass:explorerscompass" }, count: 1L }]
+			rewards: [{ id: "AACA9C2ED71AB1CD", type: "xp", xp: 150 }]
+		}
+		{
+			id: "7333DCBE7D049CC5"
+			title: "Night of Chaos"
+			icon: { count: 1, id: "minecraft:carved_pumpkin" }
+			x: 4.0d
+			y: -1.0d
+			description: ["Born in Chaos monsters hunt on dark nights. Defeat 10 Decaying Zombies"]
+			dependencies: ["EB04978EC8BD4A29"]
+			tasks: [{ id: "52A54974EA5B693A", type: "kill", entity: "born_in_chaos_v1:decaying_zombie", value: 10L }]
+			rewards: [{ id: "835272B4043D5169", type: "xp", xp: 200 }]
+		}
+		{
+			id: "0B04C895AF0F00BA"
+			title: "The Haunted Graveyard"
+			icon: { count: 1, id: "minecraft:skeleton_skull" }
+			x: 4.0d
+			y: 1.0d
+			description: ["The Graveyard: crypts and graveyards are full of ghouls. Defeat 5 Ghouls"]
+			dependencies: ["EB04978EC8BD4A29"]
+			tasks: [{ id: "29CC14293EE9B037", type: "kill", entity: "graveyard:ghoul", value: 5L }]
+			rewards: [{ id: "FC0D54C076387BE7", type: "xp", xp: 200 }]
+		}
+		{
+			id: "052E7317C3D52D57"
+			title: "Into the Dungeon"
+			icon: { count: 1, id: "minecraft:spawner" }
+			x: 4.0d
+			y: 3.0d
+			description: ["Use your compass to find a dungeon (YUNG's Better Dungeons, When Dungeons Arise or Dungeons and Taverns)", "Clear it and loot the chests, then press the checkmark"]
+			dependencies: ["8B83A541DE778901"]
+			tasks: [{ id: "1227B29E3726CAE1", type: "checkmark" }]
+			rewards: [{ id: "6633EB0CB3B31AB5", type: "item", item: { count: 2, id: "minecraft:golden_apple" } }, { id: "F8C467D7AF85CBCF", type: "xp", xp: 300 }]
+		}
+		{
+			id: "010B4DE14E6F7518"
+			title: "The Bonescaller"
+			icon: { count: 1, id: "minecraft:bone" }
+			x: 6.0d
+			y: -1.0d
+			description: ["Defeat the Supreme Bonescaller"]
+			dependencies: ["7333DCBE7D049CC5"]
+			tasks: [{ id: "C843DCAAB969709E", type: "kill", entity: "born_in_chaos_v1:supreme_bonescaller", value: 1L }]
+			rewards: [{ id: "A0271EE73A5B43A5", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "E897477B5EAAF379"
+			title: "Something Bigger"
+			icon: { count: 1, id: "minecraft:rotten_flesh" }
+			x: 6.0d
+			y: 1.0d
+			description: ["Mutant Monsters: defeat a Mutant Zombie"]
+			dependencies: ["0B04C895AF0F00BA"]
+			tasks: [{ id: "1D3A172CB6B56AE9", type: "kill", entity: "mutantmonsters:mutant_zombie", value: 1L }]
+			rewards: [{ id: "9656509344C3B018", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "81313D86C16BF6A0"
+			title: "The Iron Knight Below"
+			icon: { count: 1, id: "mowziesmobs:wrought_axe" }
+			x: 6.0d
+			y: 3.0d
+			description: ["The Ferrous Wroughtnaut guards a secret underground chamber", "Defeat it and bring back the Wrought Axe"]
+			dependencies: ["052E7317C3D52D57"]
+			tasks: [{ id: "3ADDFD532C7AC8FD", type: "kill", entity: "mowziesmobs:ferrous_wroughtnaut", value: 1L }, { id: "2868333D7D910E2D", type: "item", item: { count: 1, id: "mowziesmobs:wrought_axe" }, count: 1L }]
+			rewards: [{ id: "2C7C1A5AF85DC729", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "2E82D279D49093C6"
+			title: "A Name Among Heroes"
+			icon: { count: 1, id: "minecraft:golden_sword" }
+			x: 8.0d
+			y: 1.0d
+			shape: "hexagon"
+			description: ["The realm has started telling stories about you. Press the checkmark to continue your journey"]
+			dependencies: ["010B4DE14E6F7518", "E897477B5EAAF379", "81313D86C16BF6A0"]
+			tasks: [{ id: "5BEA2F55E6582C46", type: "checkmark" }]
+			rewards: [{ id: "BD46D547C681A879", type: "xp_levels", xp_levels: 5 }]
+		}
+	]
+}

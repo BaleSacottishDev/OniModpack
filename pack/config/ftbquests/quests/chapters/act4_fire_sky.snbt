@@ -1,0 +1,159 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "act4_fire_sky"
+	group: ""
+	icon: { count: 1, id: "minecraft:glowstone" }
+	id: "896AACF808585A26"
+	order_index: 3
+	quest_links: [ ]
+	subtitle: ["The Aether above, the Nether below"]
+	title: "Act 4: Fire and Sky"
+	quests: [
+		{
+			id: "6718C50D714FD9A4"
+			title: "Two Worlds"
+			icon: { count: 1, id: "minecraft:flint_and_steel" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["Light a Nether portal, then build an Aether portal (a Glowstone frame lit with a water bucket)"]
+			dependencies: ["9B53E2983150677D"]
+			tasks: [{ id: "B87E3651C89A0396", type: "checkmark" }]
+			rewards: [{ id: "D7973635B54A68A6", type: "xp", xp: 200 }]
+		}
+		{
+			id: "92C757D8E350D5AA"
+			title: "The Aether"
+			icon: { count: 1, id: "minecraft:glowstone" }
+			x: 2.0d
+			y: -3.0d
+			description: ["Enter the Aether, a paradise of floating islands"]
+			dependencies: ["6718C50D714FD9A4"]
+			tasks: [{ id: "246A8EB61E21986B", type: "dimension", dimension: "aether:the_aether" }]
+			rewards: [{ id: "775D6AC3C9871611", type: "xp", xp: 300 }]
+		}
+		{
+			id: "C9DA72FEC3FDDBD8"
+			title: "The Slider"
+			icon: { count: 1, id: "minecraft:stone" }
+			x: 4.0d
+			y: -4.0d
+			description: ["Clear the Bronze Dungeon and defeat the Slider"]
+			dependencies: ["92C757D8E350D5AA"]
+			tasks: [{ id: "F4D65039D37B41D7", type: "kill", entity: "aether:slider", value: 1L }]
+			rewards: [{ id: "8BF5245DE4D7E694", type: "xp_levels", xp_levels: 8 }]
+		}
+		{
+			id: "E13D6BCA93047A24"
+			title: "The Valkyrie Queen"
+			icon: { count: 1, id: "minecraft:golden_helmet" }
+			x: 6.0d
+			y: -4.0d
+			description: ["Clear the Silver Dungeon and defeat the Valkyrie Queen"]
+			dependencies: ["C9DA72FEC3FDDBD8"]
+			tasks: [{ id: "4824B4B1D9EDF830", type: "kill", entity: "aether:valkyrie_queen", value: 1L }]
+			rewards: [{ id: "A4877D3A4FEAE99B", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "F9050359B39FE77B"
+			title: "The Sun Spirit"
+			icon: { count: 1, id: "minecraft:sunflower" }
+			x: 8.0d
+			y: -4.0d
+			description: ["Clear the Gold Dungeon and defeat the Sun Spirit"]
+			dependencies: ["E13D6BCA93047A24"]
+			tasks: [{ id: "313A644110A0FE6E", type: "kill", entity: "aether:sun_spirit", value: 1L }]
+			rewards: [{ id: "C39DC542AA87C09B", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "C15A9E36554A44CF"
+			title: "Eye of the Storm"
+			icon: { count: 1, id: "minecraft:breeze_rod" }
+			x: 4.0d
+			y: -2.0d
+			description: ["Deep Aether: defeat the Eye of the Storm"]
+			dependencies: ["92C757D8E350D5AA"]
+			tasks: [{ id: "48B4382890B21174", type: "kill", entity: "deep_aether:eots_controller", value: 1L }]
+			rewards: [{ id: "EE2B2BEB9A31231E", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "2B88553CBD0A66AD"
+			title: "The Netherite Monstrosity"
+			icon: { count: 1, id: "minecraft:netherite_ingot" }
+			x: 2.0d
+			y: 1.0d
+			description: ["Defeat the Netherite Monstrosity in the Soul Black Smith"]
+			dependencies: ["6718C50D714FD9A4"]
+			tasks: [{ id: "2E669169EF220EE0", type: "kill", entity: "cataclysm:netherite_monstrosity", value: 1L }]
+			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "8E61DBC06EF383A2"
+			title: "Helvar, the Underworld Knight"
+			icon: { count: 1, id: "minecraft:netherite_sword" }
+			x: 2.0d
+			y: 3.0d
+			description: ["Bosses'Rise: the knight of the underworld waits in his fortress"]
+			dependencies: ["6718C50D714FD9A4"]
+			tasks: [{ id: "E358E20A6C33E359", type: "kill", entity: "block_factorys_bosses:underworld_knight", value: 1L }]
+			rewards: [{ id: "120DBDBACEB25338", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "7DE890CFC210ADDB"
+			title: "Ashlord, the Infernal Dragon"
+			icon: { count: 1, id: "minecraft:fire_charge" }
+			x: 4.0d
+			y: 3.0d
+			description: ["Bosses'Rise: a dragon of ash and fire. Practice for the real dragon hunt"]
+			dependencies: ["8E61DBC06EF383A2"]
+			tasks: [{ id: "C2D5DEFBA11498C5", type: "kill", entity: "block_factorys_bosses:infernal_dragon", value: 1L }]
+			rewards: [{ id: "6F25F9A68C0ECAE5", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "DA4BC12F54B4CC03"
+			title: "Gauntlet"
+			icon: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }
+			x: 4.0d
+			y: 1.0d
+			description: ["A giant gauntlet of the Nether. Defeat it and collect its Blazing Eye"]
+			dependencies: ["2B88553CBD0A66AD"]
+			tasks: [{ id: "7467DEA9B13092C5", type: "kill", entity: "bosses_of_mass_destruction:gauntlet", value: 1L }, { id: "5759AE50604BF5F2", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }, count: 1L }]
+			rewards: [{ id: "96E001D69B87E731", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "1753F379A445F45A"
+			title: "Ignis, the Flame Knight"
+			icon: { count: 1, id: "cataclysm:ignitium_ingot" }
+			x: 6.0d
+			y: 1.0d
+			description: ["Defeat Ignis and bring back an Ignitium Ingot"]
+			dependencies: ["DA4BC12F54B4CC03"]
+			tasks: [{ id: "E5D80CC3A6CE4F36", type: "kill", entity: "cataclysm:ignis", value: 1L }, { id: "2E69AAADE3D1C9F0", type: "item", item: { count: 1, id: "cataclysm:ignitium_ingot" }, count: 1L }]
+			rewards: [{ id: "DBA66748E68D6009", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "AB95B18A89743C6D"
+			title: "The Wither"
+			icon: { count: 1, id: "minecraft:nether_star" }
+			x: 4.0d
+			y: 5.0d
+			description: ["Summon and defeat the Wither"]
+			dependencies: ["2B88553CBD0A66AD"]
+			tasks: [{ id: "B2004F30808345F9", type: "kill", entity: "minecraft:wither", value: 1L }]
+			rewards: [{ id: "5A6F320E1C839413", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "B90779FD8B55AFD7"
+			title: "Between Heaven and Hell"
+			icon: { count: 1, id: "minecraft:beacon" }
+			x: 10.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["Defeat the Sun Spirit, Ignis and Ashlord"]
+			dependencies: ["F9050359B39FE77B", "1753F379A445F45A", "7DE890CFC210ADDB"]
+			tasks: [{ id: "83FC24B584723DBB", type: "checkmark" }]
+			rewards: [{ id: "0E2799CB06976E71", type: "xp_levels", xp_levels: 15 }]
+		}
+	]
+}
