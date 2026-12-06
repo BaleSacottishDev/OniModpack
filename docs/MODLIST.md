@@ -1,6 +1,6 @@
 # Mod list
 
-149 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+198 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -100,7 +100,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [ISS: Magic From The East](https://www.curseforge.com/projects/1224162) | WarFhran | ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่ | 1.1.5 | both | curseforge |
 | [Dark Doppelganger](https://modrinth.com/project/2vzHL83v) | Bandit-bytes | บอสเวทมนตร์ที่หน้าตาเหมือนผู้เล่น (ส่วนเสริม Iron's Spells) | 4.6.0-1.21.1 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (4)
+## Monsters & bosses (มอนสเตอร์และบอส) (10)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -108,6 +108,12 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Bosses of Mass Destruction](https://modrinth.com/project/hFUzfDsn) | CerbonXD | บอส 4 ตัว ได้แก่ Night Lich, Obsidilith, Gauntlet และ Void Blossom | 1.3.3 | both | modrinth |
 | [Born in Chaos](https://modrinth.com/project/1kcHy4de) | Mongoose_artist | มอนสเตอร์สายสยองขวัญที่มีความสามารถเฉพาะตัว | 1.7.6 | both | modrinth |
 | [Archie's Dinosaurs](https://modrinth.com/project/RQU6eQq9) | EternalCreations | ไดโนเสาร์ที่ฝึกให้เชื่อง ขี่ และใช้สู้ได้ แต่ละสายพันธุ์ผสมกับไบโอมต่าง ๆ เช่น Sculk, Coral, Obsidian และ Chorus มีชุดเกราะกับอาวุธจากชิ้นส่วนไดโนเสาร์ | 1.0.8 | both | modrinth |
+| [Friends&Foes](https://modrinth.com/project/BOCJKD49) | faboslav | มอนสเตอร์และสัตว์จากการโหวตที่ไม่ได้เข้าเกมจริง เช่น Copper Golem, Iceologer, Wildfire | neoforge-5.0.6+mc1.21.1 | both | modrinth |
+| [Mutant Monsters](https://modrinth.com/project/derP0ten) | Fuzs | มอนสเตอร์กลายพันธุ์ขนาดใหญ่ เช่น Mutant Zombie, Mutant Creeper | v21.1.1-1.21.1-NeoForge | both | modrinth |
+| [The Graveyard](https://modrinth.com/project/QivVPB8W) | LithiumPlus | สุสาน ป่าช้า มอนสเตอร์ผีดิบ และบอส Lich | 4.0.1+mc1.21.1-neoforge | both | modrinth |
+| [Aquamirae](https://modrinth.com/project/k23mNPhZ) | Obscuria, LunaPixelStudios | ไบโอมสุสานเรือในทะเลน้ำแข็ง สัตว์ทะเลลึกและบอส | 7.2.13 | both | modrinth |
+| [Realm RPG: Fallen Adventurers](https://modrinth.com/project/tu54PMAb) | NoCube | โครงกระดูกนักผจญภัยพร้อมของมีค่ากระจายอยู่ทั่วโลก | 1.1.0 | both | modrinth |
+| [Enderman Overhaul](https://modrinth.com/project/Lq6ojcWv) | HellionGames, AlexNijjar | Enderman กว่า 20 แบบ แตกต่างกันตามไบโอม | 2.0.3 | both | modrinth |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (8)
 
@@ -122,13 +128,52 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (3)
+## Gameplay (8)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Farmer's Delight](https://modrinth.com/project/R2OftAxM) | vectorwing | ขยายระบบเพาะปลูกและทำอาหาร | 1.21.1-1.3.4 | both | modrinth |
 | [Sophisticated Backpacks](https://modrinth.com/project/TyCTlI4b) | P3pp3rF1y | กระเป๋าเป้อัปเกรดได้ วางบนพื้นได้ และย้อมสีได้ | 1.21.1-3.26.23.2263 | both | modrinth |
 | [Waystones](https://modrinth.com/project/LOpKHB2A) | BlayTheNinth | หินวาร์ประหว่างจุด และม้วนคัมภีร์วาร์ป | 21.1.48+neoforge-1.21.1 | both | modrinth |
+| [Serene Seasons](https://modrinth.com/project/e0bNACJD) | Forstride, Adubbz | ฤดูกาล 4 ฤดู สีใบไม้และหญ้าเปลี่ยนตามฤดู พืชแต่ละชนิดโตได้เฉพาะบางฤดู | 10.1.0.9 | both | modrinth |
+| [Survive](https://modrinth.com/project/vg4qcCBb) | Stereowalker | ระบบเอาชีวิตรอด เช่น ความกระหายน้ำ อุณหภูมิร่างกาย การนอน และน้ำหนักของชุดเกราะ | 1.21.1-10.2.0-NeoForge | both | modrinth |
+| [Pufferfish's Skills](https://modrinth.com/project/hqQqvaa4) | Pufferfish | ระบบต้นไม้สกิล ได้แต้มจากการเล่นแล้วนำไปอัปค่าสถานะต่าง ๆ | 0.19.2 | both | modrinth |
+| [Apotheosis](https://modrinth.com/project/rqFWfVlz) | Shadows_of_Fire | ของดรอปมีระดับความหายาก (affix) อัญมณีใส่ช่องอุปกรณ์ บอสสุ่มในโลก และเอนแชนต์ที่ทรงพลังขึ้น | 1.21.1-8.9.0 | both | modrinth |
+| [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.10.7.8 | both | modrinth |
+
+## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (8)
+
+| Mod | Author | What it does | Version | Side | Source |
+|---|---|---|---|---|---|
+| [Biomes O' Plenty](https://modrinth.com/project/HXF82T3G) | Forstride, Adubbz | ไบโอมใหม่กว่า 50 แบบ พร้อมต้นไม้ ดอกไม้ และบล็อกใหม่ | 21.1.0.14 | both | modrinth |
+| [The Aether](https://modrinth.com/project/YhmgMVyu) | Blodhgarm, Katie-Payn | มิติเกาะลอยฟ้า มีดันเจี้ยนและบอส 3 ตัว | 1.21.1-1.5.10-neoforge | both | modrinth |
+| [Deep Aether](https://modrinth.com/project/gcHIih5B) | TunefulTurnip, darksonic300 | ส่วนเสริม Aether: ไบโอม สัตว์ และบอสใหม่ในมิติ Aether | 1.21.1-1.1.5.1 | both | modrinth |
+| [The Undergarden](https://modrinth.com/project/Ejfl5qDL) | GizmoTheMoonPig, quek | มิติใต้ดินลึก มีพืชพรรณ สัตว์ และศัตรูของตัวเอง | 0.9.6 | both | modrinth |
+| [Deeper and Darker](https://modrinth.com/project/fnAffV0n) | ang-xd, nitrodynamite18 | ขยาย Deep Dark: มิติ Otherside บล็อก อุปกรณ์ และมอนสเตอร์ใหม่ | 1.4.1-neoforge-1.21.1 | both | modrinth |
+| [When Dungeons Arise](https://modrinth.com/project/8DfbfASn) | aureljz, DiamondTown | ดันเจี้ยนและป้อมปราการขนาดใหญ่หลายแบบ เต็มไปด้วยมอนสเตอร์และสมบัติ | 2.1.68 | both | modrinth |
+| [Towns and Towers](https://modrinth.com/project/DjLobEOy) | Biban_Auriu, Kubek | หมู่บ้านแบบใหม่ตามไบโอม ด่าน Pillager และเรือ | 1.13.11 | both | modrinth |
+| [Medieval Buildings](https://modrinth.com/project/sc9lpPiU) | Lupin | สิ่งก่อสร้างยุคกลาง เช่น ปราสาทและหอคอย มีศัตรูและสมบัติซ่อนอยู่ | 1.1.1 | both | modrinth |
+
+## Food (อาหาร ส่วนเสริม Farmer's Delight) (5)
+
+| Mod | Author | What it does | Version | Side | Source |
+|---|---|---|---|---|---|
+| [Brewin' And Chewin'](https://modrinth.com/project/hIu9KJTT) | RaymondBlaze, ProbablyEyes | ส่วนเสริม Farmer's Delight: หมักเครื่องดื่ม ชีส และอาหารหมักดอง | 4.5.0+1.21.1-neoforge | both | modrinth |
+| [Chef's Delight](https://modrinth.com/project/pvcsfne4) | redstonegamesb | ส่วนเสริม Farmer's Delight: อาชีพชาวบ้านใหม่ Chef และ Cook | 1.0.6-neoforge-1.21.1 | both | modrinth |
+| [My Nether's Delight](https://modrinth.com/project/O53VhQoZ) | SoyTutta | ส่วนเสริม Farmer's Delight: วัตถุดิบและอาหารจากมิติ Nether | 1.10.4.1 | both | modrinth |
+| [Ender's Delight](https://modrinth.com/project/2uEhdGKt) | furti-two, ax3dgaming1 | ส่วนเสริม Farmer's Delight: อาหารจากวัตถุดิบในมิติ End | 1.3.1 | both | modrinth |
+| [Dungeon's Delight](https://modrinth.com/project/qPfNr476) | Betwixer, Yirmiri | ส่วนเสริม Farmer's Delight: ทำอาหารจากชิ้นส่วนมอนสเตอร์ | 1.5.3 | both | modrinth |
+
+## Ambience & animation (บรรยากาศ ฝั่ง client) (6)
+
+| Mod | Author | What it does | Version | Side | Source |
+|---|---|---|---|---|---|
+| [Sound Physics Remastered](https://modrinth.com/project/qyVF9oeo) | henkelmax | เสียงก้องและเสียงอู้อี้ตามสภาพแวดล้อมจริง เช่น ในถ้ำหรือหลังกำแพง | neoforge-1.21.1-1.5.2 | client | modrinth |
+| [Subtle Effects](https://modrinth.com/project/4q8UOK1d) | MincraftEinstein, TheEnderCore | เพิ่มอนุภาคและเสียงรายละเอียดเล็ก ๆ ให้โลกดูมีชีวิตชีวาขึ้น | 1.15.3 | client | modrinth |
+| [Falling Leaves](https://modrinth.com/project/2JAUNCL4) | cheaterpaul | ใบไม้ร่วงจากต้นไม้เป็นอนุภาค | 1.21.1-2.6.0 | client | modrinth |
+| [Traveler's Titles](https://modrinth.com/project/JtifUr64) | YUNGNICKYOUNG, Drullkus | ขึ้นชื่อไบโอมและมิติแบบเกม RPG เมื่อเดินเข้าพื้นที่ใหม่ | 1.21.1-NeoForge-5.1.3 | client | modrinth |
+| [Shoulder Surfing Reloaded](https://modrinth.com/project/kepjj2sy) | Exopandora | กล้องมุมมองบุคคลที่สามแบบข้ามไหล่ ปรับแต่งได้มาก | 1.21.1-5.3.1+neoforge | client | modrinth |
+| [Not Enough Animations](https://modrinth.com/project/MPCX6s5C) | tr7zw | ท่าทางในมุมบุคคลที่สาม เช่น กินอาหาร ถือแผนที่ ปีนบันได | 1.12.7 | client | modrinth |
 
 ## Quests & scripting (4)
 
@@ -139,7 +184,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (12)
+## Quality of life (16)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -155,6 +200,10 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cinematic Interactions](https://www.curseforge.com/projects/1743441) | XiaoCraft, Meridusk | แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก ร่ายเอนแชนต์ และอ่านหนังสือ (ฝั่งเครื่องผู้เล่น) | 0.18.30 | client | curseforge |
 | [Polymorph](https://modrinth.com/project/tagwiZkJ) | TheIllusiveC4 | เมื่อสูตรคราฟต์ชนกัน (วัตถุดิบเหมือนกันแต่ได้ของต่างกัน) จะมีปุ่มให้กดเลือกว่าจะคราฟต์ของชิ้นไหน | 1.1.0+1.21.1 | both | modrinth |
 | [Almost Unified](https://modrinth.com/project/sdaSaQEz) | Relentless | รวมแร่ แท่งโลหะ และวัตถุดิบที่ซ้ำกันจากหลายมอด (เช่น Steel, Silver) ให้เหลือแบบเดียว สูตรทุกมอดใช้ร่วมกันได้ | 1.21.1-1.4.2+neoforge | both | modrinth |
+| [Corpse](https://modrinth.com/project/WrpuIfhw) | henkelmax | เมื่อตายจะเหลือศพที่เก็บของไว้ให้ ของไม่หล่นกระจายหรือหายไป | neoforge-1.21.1-1.1.22 | both | modrinth |
+| [Carry On](https://modrinth.com/project/joEfVgkn) | Tschipp | ยกหีบ บล็อกที่มีของ และสัตว์ขึ้นมาถือย้ายที่ได้ | 2.2.6 | both | modrinth |
+| [Nature's Compass](https://modrinth.com/project/fPetb5Kh) | Chaosyr | เข็มทิศค้นหาไบโอมที่ต้องการ | 1.21.1-3.4.0-neoforge | both | modrinth |
+| [Trading Post](https://modrinth.com/project/8pcjMDgj) | LunaPixelStudios, Fuzs | บล็อกที่ค้าขายกับชาวบ้านทุกคนในบริเวณได้จากหน้าจอเดียว | v21.1.1-1.21.1-NeoForge | both | modrinth |
 
 ## Debug / crash helpers (3)
 
@@ -184,7 +233,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (41)
+## Libraries (56)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -229,3 +278,18 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Apothic Attributes](https://modrinth.com/project/DGaH8Rh0) | Shadows_of_Fire | ระบบค่าสถานะเพิ่มเติม เช่น คริติคอลและดูดเลือด (Hazen 'n Stuff ต้องใช้) | 1.21.1-2.11.0 | both | modrinth |
 | [Placebo](https://modrinth.com/project/tCkE8p2N) | Shadows_of_Fire | ไลบรารีของ Apothic Attributes | 1.21.1-9.9.4 | both | modrinth |
 | [AstemirLib RE](https://modrinth.com/project/xMZpvyiF) | AstemirDev | ไลบรารีแอนิเมชันของ Archie's Dinosaurs | NeoForge-1.21.1-1.2.988-SNAPSHOT | both | modrinth |
+| [GlitchCore](https://modrinth.com/project/s3dmwKy5) | Adubbz | ไลบรารีของ Serene Seasons และ Biomes O' Plenty | 2.1.0.2 | both | modrinth |
+| [TerraBlender](https://modrinth.com/project/kkmrDlKT) | Adubbz | ไลบรารีเพิ่มไบโอม (Biomes O' Plenty, Deep Aether ใช้) | 4.1.0.8 | both | modrinth |
+| [UnionLib](https://modrinth.com/project/EkkPwdCY) | Stereowalker | ไลบรารีของ Survive | 1.21.1-13.3-NeoForge | both | modrinth |
+| [YUNG's API](https://modrinth.com/project/Ua7DFN59) | YUNGNICKYOUNG, Drullkus | ไลบรารีของ Traveler's Titles | 1.21.1-NeoForge-5.1.9 | both | modrinth |
+| [Resourceful Lib](https://modrinth.com/project/G1hIVOrD) | ThatGravyBoat, epic_oreo | ไลบรารีของ Friends&Foes และ Enderman Overhaul | 3.0.12 | both | modrinth |
+| [Resourceful Config](https://modrinth.com/project/M1953qlQ) | epic_oreo, ThatGravyBoat | ไลบรารีตั้งค่าของ Enderman Overhaul | 3.0.11 | both | modrinth |
+| [VillagersTradingPlus](https://modrinth.com/project/DhOXUfnP) | LithiumPlus | ไลบรารีการค้าขายของ The Graveyard | 1.1.1+mc1.21.1-neoforge | both | modrinth |
+| [Fragmentum](https://modrinth.com/project/49C5QgTK) | LunaPixelStudios, Obscuria | ไลบรารีของ Aquamirae | 5.6.0 | both | modrinth |
+| [Patchouli](https://modrinth.com/project/nU0bVIaL) | williewillus, Minecraftschurli | ไลบรารีหนังสือคู่มือในเกม (Apotheosis ใช้) | 1.21.1-93-neoforge | both | modrinth |
+| [Apothic Enchanting](https://modrinth.com/project/pL8MtgqY) | Shadows_of_Fire | ระบบเอนแชนต์ที่ขยายเพิ่ม (ส่วนหนึ่งของ Apotheosis) | 1.21.1-1.6.4 | both | modrinth |
+| [Apothic Spawners](https://modrinth.com/project/DfxVkOAO) | Shadows_of_Fire | ย้ายและปรับแต่ง Mob Spawner ได้ (ส่วนหนึ่งของ Apotheosis) | 1.21.1-1.4.0 | both | modrinth |
+| [ShatterLib / OctoLib](https://modrinth.com/project/RH2KUdKJ) | SSKirillSS, catboybinary | ไลบรารีของ Relics | 0.6.3.3+1.21 | both | modrinth |
+| [RunicLib](https://modrinth.com/project/mk0Htq87) | Yirmiri, BackupCup | ไลบรารีของ Dungeon's Delight | 5.0.7 | both | modrinth |
+| [Cristel Lib](https://modrinth.com/project/cl223EMc) | Cristelknight | ไลบรารีตั้งค่าสิ่งก่อสร้างของ Towns and Towers | neoforge-1.21.1-3.1.7 | both | modrinth |
+| [owo-lib](https://modrinth.com/project/ccKDOlHs) | BasiqueEvangelist, chyzman | ไลบรารีที่ The Aether ต้องใช้ (ผ่านระบบ Accessories) | 0.12.15.6-beta.1+1.21 | both | modrinth |
