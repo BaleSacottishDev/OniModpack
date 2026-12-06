@@ -1,0 +1,116 @@
+slug	name	author	desc_th
+create	Create	simibubi	มอดเครื่องจักรกลหลักของแพ็ก ใช้พลังหมุน ฟันเฟือง สายพาน ทำโรงงานอัตโนมัติ
+create-aeronautics	Create Aeronautics	Simulated Team	สร้างเรือเหาะ เครื่องบิน และยานพาหนะที่เคลื่อนที่ได้จริงจากบล็อก
+creating-space	Creating Space	Engineer Colony	สร้างจรวดจาก contraption แล้วบินไปวงโคจร ดวงจันทร์ และดาวอังคาร (เป้าหมายท้ายเกม)
+iceandfire-ce	Ice and Fire: Community Edition	IAFEnvoy	มังกรไฟ น้ำแข็ง สายฟ้า และสัตว์ในตำนาน เวอร์ชันที่ชุมชนดูแลต่อ
+irons-spells-n-spellbooks	Iron's Spells 'n Spellbooks	iron431	ระบบเวทมนตร์แบบ RPG มีคัมภีร์ คาถา และโรงเรียนเวทหลายสาย
+minecolonies	MineColonies	LDTTeam (Raycoms, OrionOnline, someaddon)	สร้างอาณานิคมที่ชาวบ้านทำงานจริง อัปเกรด Town Hall ไปทีละขั้น
+sable	Sable	ryanhcode	ไลบรารีโครงสร้างบล็อกที่เคลื่อนที่ได้ (sub-level) ซึ่ง Aeronautics ใช้
+guard-villagers	Guard Villagers	seymourimadeit	เพิ่มทหารยามประจำหมู่บ้าน ช่วยป้องกันมอนสเตอร์และการบุกของ Illager
+illager-invasion	Illager Invasion	Fuzs	Illager แบบใหม่ เช่น Firecaller, Necromancer, Sorcerer และบอส Invoker (พอร์ตจาก Illager Expansion)
+kobolds	Kobolds	Jusey1	เผ่ามนุษย์กิ้งก่าตัวเล็กอาศัยใต้ดิน ค้าขายกับผู้เล่นได้ และชอบอเมทิสต์
+mowzies-mobs	Mowzie's Mobs	BobMowzie	สัตว์และบอสที่ AI โดดเด่น เช่น เผ่า Umvuthana กับ Umvuthi, Ferrous Wroughtnaut, Frostmaw
+neo-origins	Neo Origins	cyberday	เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins)
+villager-recruits	Villager Recruits	talhanation	จ้างชาวบ้านเป็นทหาร สั่งการกองทัพ ตั้งฝ่าย ยึดพื้นที่ และปิดล้อม
+bellsandwhistles	Bells & Whistles	a0ax	ชิ้นส่วนตกแต่งและของเสริมสำหรับรถไฟและเครื่องจักร Create
+copycats	Create: Copycats+	copycats-plus	บล็อก copycat ทุกรูปทรง ใช้เลียนแบบพื้นผิวบล็อกอื่นได้
+create-big-cannons	Create Big Cannons	realRobotix	สร้างปืนใหญ่ขนาดใหญ่ด้วยระบบของ Create
+create-bits-n-bobs	Create: Bits 'n' Bobs	AzTech	บล็อกตกแต่งและกลไกเล็ก ๆ เพิ่มเติมสำหรับ Create
+create-central-kitchen	Create Central Kitchen	MarbleGateKeeper	ทำอาหารจากมอดอื่น (เช่น Farmer's Delight) แบบอัตโนมัติด้วย Create
+create-connected	Create: Connected	Lysine	บล็อก QoL ที่ Create ควรมี ปิดส่วนที่ไม่ต้องการได้ใน config
+create-deco	Create Deco	talrey	บล็อกตกแต่งสไตล์อุตสาหกรรมเข้าธีม Create
+create-design-n-decor	Create: Design n' Decor	LopyLuna	บล็อกตกแต่งโรงงานเพิ่มเติม
+create-diesel-generators	Create: Diesel Generators	GeorgeVI	เครื่องยนต์ดีเซล โรงกลั่นน้ำมันดิบ และของอุตสาหกรรมพื้นฐาน
+create-dragons-plus	Create: Dragons Plus	MarbleGateKeeper	ฟีเจอร์เสริมและเครื่องมือสำหรับ addon ของ Create
+create-dreams-and-desires	Create: Dreams & Desires	LopyLuna	ของจิปาถะหลายอย่างที่เข้าธีม Create
+create-encased	Create Encased	iglee42	ใช้ casing ทุกแบบหุ้มเพลา ฟันเฟือง และท่อได้
+create-enchantment-industry	Create Enchantment Industry	MarbleGateKeeper	ร่ายเอนแชนต์แบบอัตโนมัติด้วย Create
+create-factory	Create Factory	Antop90fr	อาหารและขนมใหม่จำนวนมากที่ผลิตด้วย Create
+create-framed	Create Framed	DakotaPrideModding	กระจกกรอบ (Framed Glass) เพิ่มอีกหลายแบบ
+create-goggles	Create Goggles	Robocraft999	หมวกกันน็อกติดแว่นวิศวกรและถังอากาศแบบเกราะ
+create-jetpack	Create Jetpack	possible_triangle	ใช้อากาศอัดในถังหลังเพื่อบิน
+create-mechanical-extruder	Create Mechanical Extruder	oierbravo	เครื่องอัดรีดที่สร้างบล็อกจากบล็อกหรือของเหลวรอบข้าง
+create-misc-and-things	Create: Misc & Things	To0pa	ของเล็ก ๆ ที่มีประโยชน์และสนุกสำหรับ Create
+create-new-age	Create: New Age	Antarctic Gardens	เชื่อม Create เข้ากับระบบไฟฟ้า มีเครื่องปั่นไฟและเครื่องปฏิกรณ์
+create-power-loader	Create: Power Loader	Lysine	เครื่องโหลด chunk ที่ทำงานด้วยพลังหมุน
+create-railways-navigator	Create Railways Navigator	MrJulsen	ระบบนำทางรถไฟ ค้นหาเส้นทาง และป้ายประกาศที่ดีขึ้น
+create-steam-n-rails-1.21.1	Create: Steam 'n' Rails (1.21.1)	PoppyBlossom	รางรถไฟ หัวรถจักร และของรถไฟเพิ่มเติม (พอร์ตไม่เป็นทางการ)
+create-stuff-additions	Create Stuff & Additions	furti-two	อุปกรณ์และของสวมใส่สาย Create เช่น jetpack และเครื่องมือ
+create-tweaked-controllers	Create: Tweaked Controllers	getItemFromBlock	ตัวควบคุมขั้นสูงสำหรับบังคับ contraption
+create-ultimate-factory	Create Ultimate Factory	robinfrt	สูตรผลิตทรัพยากรแบบอัตโนมัติที่สมดุลประมาณ 30 สูตร
+createaddition	Create Crafts & Additions	mrh0	สะพานระหว่างพลังหมุนกับไฟฟ้า มีมอเตอร์ เครื่องปั่นไฟ และสายไฟ
+escalated	Escalated	realRobotix	บันไดเลื่อนที่ใช้พลังหมุน
+extra-gauges	Extra Gauges	LIUKRAST	มาตรวัดใหม่สำหรับวงจรลอจิกที่ซับซ้อน
+hypertube	Hypertube	Rok	ท่อขนส่งผู้เล่นเดินทางรอบโลก
+interiors	Create: Interiors	a0ax	เฟอร์นิเจอร์ เช่น เก้าอี้และโซฟาที่นั่งได้
+kubejs-create	KubeJS Create	KubeJS	ให้ KubeJS เขียนสูตรเครื่องจักร Create ได้ (ใช้ในสูตรข้ามมอดของแพ็ก)
+numismatics	Create: Numismatics	IThundxr	ระบบเงินตราสไตล์ Create มีเหรียญ ธนาคาร และร้านขายของ
+slice-and-dice	Slice & Dice	possible_triangle	ทำให้การทำอาหาร Farmer's Delight แบบอัตโนมัติสะดวกขึ้น
+sophisticated-backpacks-create-integration	Sophisticated Backpacks Create Integration	P3pp3rF1y	ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้
+copycats-plus-aeronautics-weight	Copycats+ Aeronautics Weight	Mc_Orion	ปรับน้ำหนักบล็อก Copycats+ ให้สมเหตุสมผลบนยาน Aeronautics
+create-aeronautics-climbable-rope	Aeronautics Climbable Rope	saunhardy	ปีนเชือกแนวตั้งด้วยมือเปล่าบนยาน Aeronautics
+create-aeronautics-compatability	Create Aeronautics Compatibility	rsap	แก้ให้มอดที่ไม่รองรับ Aeronautics ทำงานบนยานได้
+create-aeronautics-transmission-linkage	Aeronautics Transmission & Linkage	ENXV233	ชิ้นส่วนช่วยออกแบบยานพาหนะและของใช้ทั่วไป
+create-aeroworks	Create: Aeroworks	mred231	บล็อกเสริมยาน เช่น gyroscope และ joystick
+create-propulsion-simulated	Create: Propulsion	Propulsion Team	เครื่องยนต์ไอพ่นและระบบขับเคลื่อนสำหรับ Aeronautics
+create-simulated-additions	Create Simulated Additions	Sn_ake	ของเสริมและการปรับแต่งเล็ก ๆ สำหรับ Aeronautics
+jade-sable-compat	Jade Sable Compat	Maks-gaming	ให้ Jade แสดงข้อมูลบล็อกบนยาน Aeronautics ได้ (ฝั่งเครื่องผู้เล่น)
+sablecompat	SableCompat	Number1Riker	แท็กให้บล็อกจากมอดอื่นทำงานถูกต้องบนยาน (ฝั่งเซิร์ฟเวอร์)
+waystones-sable	Waystones Sable Compat	SShakusora	ให้ Waystone ทำงานบนยาน Aeronautics และวาร์ปได้ถูกต้อง
+farmers-delight	Farmer's Delight	vectorwing	ขยายระบบเพาะปลูกและทำอาหาร
+sophisticated-backpacks	Sophisticated Backpacks	P3pp3rF1y	กระเป๋าเป้อัปเกรดได้ วางบนพื้นได้ และย้อมสีได้
+waystones	Waystones	BlayTheNinth	หินวาร์ประหว่างจุด และม้วนคัมภีร์วาร์ป
+ftb-quests-forge	FTB Quests	FTB Team	ระบบเควสต์ ใช้ทำเส้นทาง 8 ยุคของอาณาจักรในแพ็กนี้
+ftb-xmod-compat	FTB XMod Compat	FTB Team	เชื่อม FTB Quests กับ JEI, KubeJS และมอดอื่น
+kubejs	KubeJS	KubeJS (latvian.dev)	เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม
+simple-backups	Simple Backups	MelanX	สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้
+appleskin	AppleSkin	squeek502	แสดงค่าความอิ่มและ saturation บน HUD
+better-advancements	Better Advancements	way2muchnoise	หน้าจอ advancement ที่ดูง่ายขึ้นในแพ็กที่มีมอดเยอะ
+controlling	Controlling	jaredlll08	ช่องค้นหาในเมนูตั้งปุ่ม
+jade	Jade	Snownee	แสดงข้อมูลบล็อกหรือสิ่งมีชีวิตที่มองอยู่
+jei	Just Enough Items (JEI)	mezz	ดูไอเทมและสูตรคราฟต์ทั้งหมด
+mouse-tweaks	Mouse Tweaks	YaLTeR	จัดของในช่องเก็บของด้วยเมาส์ได้เร็วขึ้น
+searchables	Searchables	jaredlll08	ไลบรารีช่องค้นหาและตัวกรอง (ใช้กับ Controlling)
+xaeros-minimap	Xaero's Minimap	thexaero	มินิแมปมุมจอ แสดงผู้เล่น มอนสเตอร์ และจุดที่บันทึกไว้
+xaeros-world-map	Xaero's World Map	thexaero	แผนที่เต็มจอของบริเวณที่สำรวจแล้ว
+better-modlist	Better ModList	1Foxy2	หน้ารายชื่อมอดที่กรองและซ่อนไลบรารีได้ ช่วยหามอดที่มีปัญหา
+crash-assistant	Crash Assistant	KostromDan	เมื่อเกมแครชจะเปิดหน้าต่างวิเคราะห์ log และบอกว่ามอดไหนน่าจะเป็นต้นเหตุ
+neruina	Neruina	Bawnorton	กันโลกเสียเมื่อบล็อกหรือ entity แครชตอน tick และบอกว่าตัวไหนพัง
+dynamic-fps	Dynamic FPS	juliand665	ลดการใช้ทรัพยากรเมื่อสลับหน้าต่างหรือไม่ได้เล่น
+entityculling	Entity Culling	tr7zw	ไม่วาด entity หรือ block entity ที่มองไม่เห็น เพื่อเพิ่ม FPS
+ferrite-core	FerriteCore	malte0811	ลดการใช้แรม
+immediatelyfast	ImmediatelyFast	RaphiMC	เร่งการเรนเดอร์ HUD ข้อความ และ entity
+iris	Iris	coderbot	ตัวโหลดเชเดอร์ที่ทำงานคู่กับ Sodium
+modernfix	ModernFix	embeddedt	เพิ่มประสิทธิภาพ เปิดเกมเร็วขึ้น ใช้แรมน้อยลง และแก้บั๊กหลายจุด
+reeses-sodium-options	Reese's Sodium Options	FlashyReese	เมนูตั้งค่ากราฟิกแบบใหม่ของ Sodium
+sodium	Sodium	CaffeineMC	เอนจินเรนเดอร์ใหม่ เพิ่ม FPS ได้มาก
+spark	spark	lucko	เครื่องมือวัดประสิทธิภาพ หาสาเหตุที่เกมหรือเซิร์ฟเวอร์กระตุก
+complementary-reimagined	Complementary Shaders - Reimagined	EminGT	เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้)
+architectury-api	Architectury API	architectury	ไลบรารีกลางสำหรับมอดหลายแพลตฟอร์ม
+azimuth-api	Azimuth API	AzTech	API ขยายความสามารถของ Create สำหรับ addon
+balm	Balm	BlayTheNinth	ไลบรารีของ Waystones
+better-advanced-tooltips	Better Advanced Tooltips	latvian.dev	แสดงแท็กและ component ของไอเทมในโหมด F3+H
+blockui	BlockUI	LDTTeam	ไลบรารี UI ของ MineColonies
+configurable	Configurable	Bawnorton	ไลบรารี config ของ Neruina
+curios	Curios API	TheIllusiveC4	ช่องสวมใส่เสริม เช่น แหวนและสร้อย (Iron's Spells ใช้)
+deployer	Deployer	LIUKRAST	ไลบรารีเสริมระบบลอจิสติกส์และมาตรวัดของ Create
+domum-ornamentum	Domum Ornamentum	LDTTeam	บล็อกตกแต่งหลายล้านแบบ ใช้กับสิ่งก่อสร้าง MineColonies
+dragonlib	DragonLib	MrJulsen	ไลบรารีของ Create Railways Navigator
+ftb-library-forge	FTB Library	FTB Team	ไลบรารีพื้นฐานของมอด FTB
+ftb-teams-forge	FTB Teams	FTB Team	ระบบทีม ใช้แบ่งความคืบหน้าเควสต์ตามทีม
+geckolib	GeckoLib	Gecko	ไลบรารีแอนิเมชัน 3D ของสัตว์และไอเทม
+irons-lib	Iron's Lib	iron431	ไลบรารีของ Iron's Spells
+jupiter	Jupiter	IAFEnvoy	ไลบรารี config ของ Ice and Fire CE
+kotlin-for-forge	Kotlin for Forge	thedarkcolour	ให้มอดที่เขียนด้วย Kotlin ทำงานได้
+mechanicals-lib	Mechanicals Lib	oierbravo	ไลบรารีของ Mechanical Extruder
+mezzconfig	MezzConfig	mezz	ไลบรารี config ขนาดเล็ก
+multi-piston	Multi-Piston	LDTTeam	ลูกสูบหลายทิศ ใช้ในสิ่งก่อสร้าง MineColonies
+playeranimator	Player Animator	KosmX	ไลบรารีท่าทางผู้เล่น (Iron's Spells ใช้)
+puzzles-lib	Puzzles Lib	Fuzs	ไลบรารีของ Illager Invasion
+rhino	Rhino	KubeJS	เอนจิน JavaScript ของ KubeJS
+rpl	RPL (Ritchie's Projectile Library)	realRobotix	ไลบรารีกระสุนของ Create Big Cannons
+sophisticated-core	Sophisticated Core	P3pp3rF1y	ไลบรารีของ Sophisticated Backpacks
+structurize	Structurize	LDTTeam	คัดลอก วาง และจัดการสิ่งก่อสร้าง (MineColonies ใช้)
+strut-your-stuff	Strut Your Stuff	cakeGit	ไลบรารีบล็อกค้ำยันที่ลากระหว่างสองจุด
+towntalk	TownTalk	Raycoms (LDTTeam)	เพิ่มเสียงพูดให้ชาวอาณานิคม MineColonies
+uranus	Uranus	IAFEnvoy	ไลบรารีแอนิเมชันของ Ice and Fire CE
