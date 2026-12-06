@@ -57,6 +57,10 @@ file = "kubejs/server_scripts/dragonfall_recipes.js"
 hash = "f9d86bc6a5d7f11a30791af4c95874e0901ce6c35b6d6366e43059580bc8fe45"
 
 [[files]]
+file = "kubejs/server_scripts/dragonfall_selfcheck.js"
+hash = "605d0508191645dd29858afc0962ec67e5af02f2c42d8410f4d6dd2852c44ecf"
+
+[[files]]
 file = "mods/aces-spell-utils.pw.toml"
 hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
 metafile = true
