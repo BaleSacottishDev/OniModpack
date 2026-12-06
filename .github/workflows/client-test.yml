@@ -57,6 +57,9 @@ jobs:
 
       - name: Run client (HeadlessMC + mc-runtime-test)
         uses: headlesshq/mc-runtime-test@4.5.1
+        env:
+          # the runner has ~7 GB RAM; the pack needs more than the JVM default (1/4 of RAM)
+          JAVA_TOOL_OPTIONS: "-Xmx5632M"
         with:
           mc: 1.21.1
           modloader: neoforge
@@ -64,7 +67,6 @@ jobs:
           mc-runtime-test: neoforge
           java: "21"
           cache-mc: "false"
-          headlessmc-command: '--jvm "-Djava.awt.headless=true -Xmx10G -Xms2G"'
 
       - name: Show crash report
         if: always()

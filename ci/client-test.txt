@@ -2,3 +2,4 @@
 # line 1: mods to leave out for the client smoke test (empty = full pack). Change this file to re-run the test.
 # run 1: full pack
 # run 2: full pack (fix regex)
+# run 3: full pack, 5.5G heap
