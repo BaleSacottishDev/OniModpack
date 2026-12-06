@@ -270,6 +270,11 @@ hash = "e5052e0fcba9af1e3c6c0734829b441bc5a23012108bf203ca01825ca12ff6b1"
 metafile = true
 
 [[files]]
+file = "mods/creating-space.pw.toml"
+hash = "b7014aba5bdcac0f1dac35ea9962d959995a162f89213c1dbffc5214d24eac42"
+metafile = true
+
+[[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
