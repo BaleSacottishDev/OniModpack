@@ -6,7 +6,7 @@ Claude รันเกมเองไม่ได้ ไฟล์ทั้งห
 ## ทดสอบอัตโนมัติบน GitHub
 
 ทุก build จะบูตเซิร์ฟเวอร์จริงบน GitHub Actions (`scripts/smoke-test-server.sh`): รอจนสร้างโลกเสร็จ ("Done") ให้โลกทำงานต่อสักพักแล้วสั่ง stop
-จากนั้นสแกน log หา crash, mixin error (มอดชนกัน), dependency ขาด และสูตร KubeJS ที่พัง ถ้าเจอ build จะล้มและ **ไม่ปล่อย Release**
+จากนั้นสแกน log หา crash, mixin error (มอดชนกัน), dependency ขาด, สูตร KubeJS ที่พัง และ**ไอเท็ม/มอนสเตอร์ที่เควสต์หรือสูตรอ้างถึงแต่ไม่มีอยู่จริง** (`dragonfall_selfcheck.js` สร้างจาก `tools/gen_selfcheck.py`) ถ้าเจอ build จะล้มและ **ไม่ปล่อย Release** นอกจากนี้ยังสรุปจำนวนสูตรคราฟต์ของมอดต่าง ๆ ที่โหลดไม่ขึ้นไว้ให้ดูด้วย
 log ทั้งหมดโหลดได้จาก artifact `server-smoke-test-logs` ในหน้า Actions ส่วนฝั่ง client (กราฟิก, shader) ยังต้องทดสอบเองในเกม
 
 ## 0. ดาวน์โหลดไฟล์แพ็ค
@@ -47,6 +47,20 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] กด Video Settings → มีหน้าตั้งค่า Sodium, Shader Packs → เปิด Complementary ได้ (ถ้ากระตุกปิดไว้ก่อน)
 - [ ] Minimap Xaero แสดงมุมขวาบน
 - [ ] Creating Space: วาง Rocket Engineer Table ได้, `/execute in creatingspace:the_moon run tp @s ~ 200 ~` แล้วไปดวงจันทร์ได้ (ทดสอบใน Creative)
+
+### ตรวจไอเท็มและสูตรคราฟต์ (ใช้เวลาประมาณ 15 นาที ในโลก Creative)
+
+การทดสอบอัตโนมัติเช็กแล้วว่าไอเท็มและมอนสเตอร์ทุกตัวที่เควสต์และสูตร KubeJS อ้างถึงมีอยู่จริง ส่วนที่ต้องดูด้วยตาในเกมคือ:
+
+- [ ] **ไอเท็มสีม่วงดำ / กล่องดำ** เปิด JEI (กด E) พิมพ์ `@hazennstuff`, `@cataclysm`, `@simplyswords`, `@magistuarmory`, `@cgs`, `@createbionics`, `@touhou_little_maid` แล้วเลื่อนดูว่ามีไอคอนที่เป็นลายม่วงดำหรือชื่อแปลก ๆ เช่น `item.xxx.yyy` ไหม
+- [ ] **สูตรคราฟต์** คลิกขวาไอเท็มใน JEI แล้วดูว่ามีสูตรขึ้น ลองอย่างน้อย: ดาบ Simply Swords 1 เล่ม, Steel Ingot ของ Epic Knights, ปืน Flintlock ของ Create: Gunsmithing, Robot Builder ของ Create: Bionics
+- [ ] **สูตรข้ามมอดของแพ็ก** ใน JEI ดูสูตรของ `irons_spellbooks:arcane_essence` ต้องมีสูตร Mixing ของ Create (หม้อผสมแบบให้ความร้อน)
+- [ ] **สมุดเควสต์** เปิดบท "ล่าบอส" และ "คลังอาวุธ เวท และผู้ช่วย" ไอคอนของทุกเควสต์ต้องเป็นรูปไอเท็มจริง ไม่ใช่เครื่องหมายคำถามหรือกล่องว่าง
+- [ ] **Better Combat** ถือดาบสองมือของ Epic Knights หรือหอกของ Simply Swords แล้วฟัน ต้องเห็นท่าเหวี่ยงแบบใหม่ ไม่ใช่ท่าฟันธรรมดา
+- [ ] **เมด** เสก Hakurei Gohei จาก Creative แล้วลองอัญเชิญเมด (ดูวิธีใน JEI)
+- [ ] **บอส** ใช้ spawn egg เสก Ignis หรือ Night Lich ในโลก Creative แล้วดูว่าโมเดลแสดงถูกต้อง
+- [ ] เจออะไรผิด ให้จดชื่อไอเท็ม (กด F3+H จะเห็นชื่อจริงแบบ `mod:item`) แล้วส่งมา
+
 
 ## 2. เซิร์ฟเวอร์ (dedicated)
 

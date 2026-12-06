@@ -7,6 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PACKWIZ="${PACKWIZ:-packwiz}"
 FORCE="${1:-}"
+python3 "$ROOT/tools/gen_selfcheck.py"   # keep the item/entity self-check in sync with quests + recipes
 cd "$ROOT/pack"
 
 find_meta() { # $1 = id pattern line; prints matching .pw.toml (if any)
