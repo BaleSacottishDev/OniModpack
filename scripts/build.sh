@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds everything into build/:
-#   <name>-<ver>.mrpack           -> import into Prism Launcher / Modrinth App
+#   <name>-<ver>.mrpack           -> import into Prism Launcher (small, mods downloaded by the launcher)
+#   <name>-<ver>-full.mrpack      -> same, with CurseForge-only jars embedded (fallback)
 #   <name>-<ver>-curseforge.zip   -> import into the CurseForge app
 #   <name>-<ver>-server.zip       -> dedicated server (NeoForge + server-side mods + start scripts)
 # Requires: packwiz, java 21, curl, zip.   usage: scripts/build.sh [client|server|all]
@@ -17,7 +18,10 @@ BOOTSTRAP_URL="https://github.com/packwiz/packwiz-installer-bootstrap/releases/l
 (cd pack && "$PACKWIZ" refresh)
 
 if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
-  (cd pack && "$PACKWIZ" modrinth export -o "$OUT/$NAME-$VER.mrpack")
+  # small .mrpack: every mod is only a download link (Modrinth + CurseForge CDN), the launcher fetches them itself
+  (cd pack && "$PACKWIZ" modrinth export --restrictDomains=false -o "$OUT/$NAME-$VER.mrpack")
+  # full .mrpack: CurseForge-only jars embedded inside (fallback if a launcher refuses CurseForge links)
+  (cd pack && "$PACKWIZ" modrinth export -o "$OUT/$NAME-$VER-full.mrpack")
   (cd pack && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")
 fi
 
