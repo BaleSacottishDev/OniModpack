@@ -60,6 +60,7 @@ jobs:
         with:
           mc: 1.21.1
           modloader: neoforge
+          regex: .*neoforge.*
           mc-runtime-test: neoforge
           java: "21"
           cache-mc: "false"
