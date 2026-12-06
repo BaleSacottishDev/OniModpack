@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "factions"
 	group: ""
-	icon: { count: 1, id: "mowziesmobs:umvuthana_mask" }
+	icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
 	id: "218C118490AA02AE"
 	order_index: 8
 	quest_links: [ ]
@@ -80,12 +80,12 @@
 		{
 			id: "94A586B01DD84117"
 			title: "เผ่าหน้ากากแห่งสะวันนา"
-			icon: { count: 1, id: "mowziesmobs:umvuthana_mask" }
+			icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
 			x: 4.0d
 			y: 2.0d
 			description: ["เผ่า Umvuthana (Mowzie's Mobs) ปกป้องดินแดนสะวันนาอย่างดุดัน", "สวมหน้ากากของพวกเขาเพื่อแสดงว่าคุณผ่านการพิสูจน์แล้ว"]
 			dependencies: ["D1C9709537CF3309", "C9B4C6C0AE961F54"]
-			tasks: [{ id: "423EB0B6420F5B77", type: "item", item: { count: 1, id: "mowziesmobs:umvuthana_mask" }, count: 1L }]
+			tasks: [{ id: "423EB0B6420F5B77", type: "item", item: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }, count: 1L }]
 			rewards: [{ id: "180B8B55C0356A57", type: "xp", xp: 300 }]
 		}
 		{

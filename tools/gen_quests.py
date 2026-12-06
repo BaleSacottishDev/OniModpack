@@ -162,8 +162,8 @@ CHAPTERS += [
  era('era8_space', 'ยุคที่ 8: ยุคอวกาศ', 'creatingspace:rocket_engine', 'Creating Space: อาณาจักรสู่ดวงดาว', [
   Q('space_intro', 'ฝันถึงดวงดาว', 'creatingspace:rocket_engineer_table', ['ยุคสุดท้ายของอาณาจักร: สร้างจรวดด้วย Create แล้วไปดวงจันทร์และดาวอังคาร', 'เริ่มจาก Rocket Engineer Table สำหรับออกแบบเครื่องยนต์'],
     [I('creatingspace:rocket_engineer_table')], [XP(300)], [], 0, 0, 'gear'),
-  Q('oxygen', 'ออกซิเจนเหลว', 'creatingspace:air_liquefier', ['Air Liquefier แยกอากาศเป็นของเหลว'], [I('creatingspace:air_liquefier'), I('creatingspace:liquid_oxygen_bucket')], [XP(300)], ['space_intro'], 2, -1),
-  Q('fuel', 'เชื้อเพลิงจรวด', 'creatingspace:mechanical_electrolyzer', ['Mechanical Electrolyzer ทำไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคที่ 7)'], [I('creatingspace:mechanical_electrolyzer'), I('creatingspace:liquid_hydrogen_bucket')], [XP(300)], ['space_intro'], 2, 1),
+  Q('oxygen', 'ออกซิเจนเหลว', 'creatingspace:air_liquefier', ['Air Liquefier แยกอากาศเป็นออกซิเจนเหลว เก็บลงถังของ Create (Fluid Tank) แล้วกด checkmark'], [I('creatingspace:air_liquefier'), C()], [XP(300)], ['space_intro'], 2, -1),
+  Q('fuel', 'เชื้อเพลิงจรวด', 'creatingspace:mechanical_electrolyzer', ['Mechanical Electrolyzer ทำไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคที่ 7) เก็บลงถังแล้วกด checkmark'], [I('creatingspace:mechanical_electrolyzer'), C()], [XP(300)], ['space_intro'], 2, 1),
   Q('engine', 'เครื่องยนต์จรวด', 'creatingspace:rocket_engine', ['ออกแบบและประกอบเครื่องยนต์จรวด'], [I('creatingspace:rocket_engine')], [XP(400)], ['oxygen', 'fuel'], 4, 0),
   Q('suit', 'ชุดอวกาศ', 'creatingspace:basic_spacesuit_helmet', ['ชุดอวกาศ + ถังออกซิเจน'],
     [I('creatingspace:basic_spacesuit_helmet'), I('creatingspace:basic_spacesuit_leggings'), I('creatingspace:basic_spacesuit_boots'), I('creatingspace:copper_oxygen_backtank')], [XP(300)], ['space_intro'], 2, 3),
@@ -180,7 +180,7 @@ CHAPTERS += [
 ]
 
 # ---- side chapter: races & factions of the world (unlocks alongside the eras) ----
-FACTIONS = dict(file='factions', title='ภาคเสริม: เผ่าและฝ่ายต่าง ๆ', icon='mowziesmobs:umvuthana_mask', side=True,
+FACTIONS = dict(file='factions', title='ภาคเสริม: เผ่าและฝ่ายต่าง ๆ', icon='mowziesmobs:umvuthana_mask_fury', side=True,
   sub='เผ่าของคุณ พันธมิตร และศัตรูในโลกแฟนตาซี-ไซไฟ', final=None, quests=[
   Q('origin', 'เลือกเผ่าของคุณ', 'neoorigins:orb_of_origin',
     ['ตอนเข้าเกมครั้งแรก Neo Origins จะให้เลือก "เผ่า" (Origin) และ "สายอาชีพ" (Class)',
@@ -199,9 +199,9 @@ FACTIONS = dict(file='factions', title='ภาคเสริม: เผ่า�
     [I('recruits:recruit_block')], [IT('minecraft:emerald', 16), XP(300)], ['illager_scout', 'th4'], 6, 0),
   Q('invoker', 'จอมเวทอิลเลเจอร์', 'illagerinvasion:hallowed_gem', ['ปราบ Invoker ผู้นำฝ่ายเวทของอิลเลเจอร์'],
     [K('illagerinvasion:invoker')], [LV(10)], ['recruits'], 8, 0),
-  Q('umvuthana', 'เผ่าหน้ากากแห่งสะวันนา', 'mowziesmobs:umvuthana_mask',
+  Q('umvuthana', 'เผ่าหน้ากากแห่งสะวันนา', 'mowziesmobs:umvuthana_mask_fury',
     ['เผ่า Umvuthana (Mowzie\'s Mobs) ปกป้องดินแดนสะวันนาอย่างดุดัน', 'สวมหน้ากากของพวกเขาเพื่อแสดงว่าคุณผ่านการพิสูจน์แล้ว'],
-    [I('mowziesmobs:umvuthana_mask')], [XP(300)], ['origin', 'th3'], 4, 2),
+    [I('mowziesmobs:umvuthana_mask_fury')], [XP(300)], ['origin', 'th3'], 4, 2),
   Q('umvuthi', 'หัวหน้าเผ่า Umvuthi', 'mowziesmobs:sol_visage', ['ท้าดวลหัวหน้าเผ่าแห่งดวงอาทิตย์'],
     [K('mowziesmobs:umvuthi')], [LV(10)], ['umvuthana', 'th5'], 6, 2),
   Q('wroughtnaut', 'อัศวินเหล็กใต้ดิน', 'mowziesmobs:wrought_axe', ['Ferrous Wroughtnaut เฝ้าห้องลับใต้ดิน', 'ปราบแล้วนำ Wrought Axe กลับมา'],
@@ -288,7 +288,7 @@ ARMORY = dict(file='armory', title='ภาคเสริม: คลังอา
   Q('hazen_steel', 'ตำราของ Hazen', 'hazennstuff:steel_ingot',
     ['Hazen \'n Stuff เพิ่มชุดเกราะเวทและอุปกรณ์ใหม่ เริ่มจาก Steel Ingot ของ Hazen'], [I('hazennstuff:steel_ingot', 4)], [XP(200)], ['th3'], 4, 9),
   Q('zenalite', 'Zenalite แห่งดวงดาว', 'hazennstuff:zenalite_ingot', ['โลหะเวทระดับสูง'], [I('hazennstuff:zenalite_ingot')], [LV(10)], ['hazen_steel', 'th5'], 6, 9),
-  Q('cosmic_orb', 'ลูกแก้วจักรวาล', 'hazennstuff:cosmic_upgrade_orb', ['สายเวท Cosmic เข้ากับยุคอวกาศพอดี'], [I('hazennstuff:cosmic_upgrade_orb')], [LV(15)], ['zenalite', 'electric_done'], 8, 9),
+  Q('cosmic_orb', 'ดาวตกแห่ง Zenalite', 'hazennstuff:starkissed_zenalite', ['Zenalite ที่ต้องแสงดาว เข้ากับยุคอวกาศพอดี'], [I('hazennstuff:starkissed_zenalite')], [LV(15)], ['zenalite', 'electric_done'], 8, 9),
   Q('ignis_book', 'คัมภีร์แห่ง Ignis', 'cataclysm_spellbooks:ignis_spell_book', ['Cataclysm: Spellbooks: คัมภีร์ที่ได้จากพลังของ Ignis'],
     [I('cataclysm_spellbooks:ignis_spell_book')], [LV(15)], ['ignis'], 6, 11),
   Q('technomancy', 'รูนเทคโนแมนซี', 'cataclysm_spellbooks:technomancy_rune', ['เวทมนตร์ผสานเครื่องจักร หัวใจของแนวคิดแฟนตาซี×ไซไฟ'],

@@ -178,13 +178,13 @@
 		}
 		{
 			id: "C31CFDE4AD6AE211"
-			title: "ลูกแก้วจักรวาล"
-			icon: { count: 1, id: "hazennstuff:cosmic_upgrade_orb" }
+			title: "ดาวตกแห่ง Zenalite"
+			icon: { count: 1, id: "hazennstuff:starkissed_zenalite" }
 			x: 8.0d
 			y: 9.0d
-			description: ["สายเวท Cosmic เข้ากับยุคอวกาศพอดี"]
+			description: ["Zenalite ที่ต้องแสงดาว เข้ากับยุคอวกาศพอดี"]
 			dependencies: ["2AE8A5F70C175292", "B9A74D4E640E2630"]
-			tasks: [{ id: "67CB8544D6213FAA", type: "item", item: { count: 1, id: "hazennstuff:cosmic_upgrade_orb" }, count: 1L }]
+			tasks: [{ id: "67CB8544D6213FAA", type: "item", item: { count: 1, id: "hazennstuff:starkissed_zenalite" }, count: 1L }]
 			rewards: [{ id: "EDC11B1B2DE31CC8", type: "xp_levels", xp_levels: 15 }]
 		}
 		{

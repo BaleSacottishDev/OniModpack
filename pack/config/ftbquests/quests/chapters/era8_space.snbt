@@ -28,9 +28,9 @@
 			icon: { count: 1, id: "creatingspace:air_liquefier" }
 			x: 2.0d
 			y: -1.0d
-			description: ["Air Liquefier แยกอากาศเป็นของเหลว"]
+			description: ["Air Liquefier แยกอากาศเป็นออกซิเจนเหลว เก็บลงถังของ Create (Fluid Tank) แล้วกด checkmark"]
 			dependencies: ["D3BFAFC713D28D59"]
-			tasks: [{ id: "CE920D8059249F78", type: "item", item: { count: 1, id: "creatingspace:air_liquefier" }, count: 1L }, { id: "65AD87B0B23865A5", type: "item", item: { count: 1, id: "creatingspace:liquid_oxygen_bucket" }, count: 1L }]
+			tasks: [{ id: "CE920D8059249F78", type: "item", item: { count: 1, id: "creatingspace:air_liquefier" }, count: 1L }, { id: "65AD87B0B23865A5", type: "checkmark" }]
 			rewards: [{ id: "0FE223F71F672937", type: "xp", xp: 300 }]
 		}
 		{
@@ -39,9 +39,9 @@
 			icon: { count: 1, id: "creatingspace:mechanical_electrolyzer" }
 			x: 2.0d
 			y: 1.0d
-			description: ["Mechanical Electrolyzer ทำไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคที่ 7)"]
+			description: ["Mechanical Electrolyzer ทำไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคที่ 7) เก็บลงถังแล้วกด checkmark"]
 			dependencies: ["D3BFAFC713D28D59"]
-			tasks: [{ id: "15650E6049BCB7C5", type: "item", item: { count: 1, id: "creatingspace:mechanical_electrolyzer" }, count: 1L }, { id: "0483E4D2CA31AB25", type: "item", item: { count: 1, id: "creatingspace:liquid_hydrogen_bucket" }, count: 1L }]
+			tasks: [{ id: "15650E6049BCB7C5", type: "item", item: { count: 1, id: "creatingspace:mechanical_electrolyzer" }, count: 1L }, { id: "0483E4D2CA31AB25", type: "checkmark" }]
 			rewards: [{ id: "6BA09FDD230E9465", type: "xp", xp: 300 }]
 		}
 		{
