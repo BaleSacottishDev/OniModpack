@@ -61,26 +61,3 @@ jobs:
             build/server/smoke-console.log
           if-no-files-found: ignore
 
-      - name: Read pack version
-        id: ver
-        run: echo "version=$(grep -E '^version = ' pack/pack.toml | sed -E 's/.*"(.*)"/\1/')" >> "$GITHUB_OUTPUT"
-
-      # GitHub Releases are served from a fast CDN and each file downloads separately
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ steps.ver.outputs.version }}
-          name: Dragonfall Kingdom v${{ steps.ver.outputs.version }}
-          target_commitish: ${{ github.sha }}
-          prerelease: true
-          overwrite_files: true
-          body: |
-            **Prism Launcher (แนะนำ):** `Dragonfall-Kingdom-${{ steps.ver.outputs.version }}.mrpack` (ไฟล์เล็ก Prism ดาวน์โหลดมอดเอง)
-            ถ้า Prism ดาวน์โหลดมอดบางตัวไม่ได้ ใช้ `-full.mrpack` แทน
-            **CurseForge app:** `-curseforge.zip`
-            **Server:** `-server.zip` (มี start.bat / start.sh)
-            วิธีทดสอบ: docs/TESTING.md
-          files: |
-            build/*.mrpack
-            build/*-curseforge.zip
-            build/*-server.zip
