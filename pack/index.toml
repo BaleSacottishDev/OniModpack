@@ -61,6 +61,10 @@ file = "kubejs/server_scripts/dragonfall_selfcheck.js"
 hash = "91e54bb9424df193c11205362cf75468112c17d482344402f4bc495306c6e1bd"
 
 [[files]]
+file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
+hash = "f47e8697a7ab8cc7f82251ecfd3fda5de11c1cc9873db8dd6c045695353af6f6"
+
+[[files]]
 file = "mods/aces-spell-utils.pw.toml"
 hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
 metafile = true
@@ -168,6 +172,11 @@ metafile = true
 [[files]]
 file = "mods/blockui.pw.toml"
 hash = "96eab3328337034b9503173a460c1ce11ce1666b9094dcdc05990976985f72c5"
+metafile = true
+
+[[files]]
+file = "mods/bloodlines.pw.toml"
+hash = "5345be79ae0908ef149c7d5a9b306bb4d060faafa7687c5e8b3cc3034c78b73c"
 metafile = true
 
 [[files]]
@@ -1003,6 +1012,21 @@ metafile = true
 [[files]]
 file = "mods/uranus.pw.toml"
 hash = "c16ee91eeb20999c83deedbf93ce3787bb9bfefad56abd242d90a94dc0534ca0"
+metafile = true
+
+[[files]]
+file = "mods/vampires-delight.pw.toml"
+hash = "44af81a36776dafbb3bbd3e25a674f7d64afeeabb91ad2cef1d2ffa059e210d9"
+metafile = true
+
+[[files]]
+file = "mods/vampirism-integrations.pw.toml"
+hash = "fe1143f2dd40fc4720ba870a196b5e4f50cff6c358503ec34d85c20a9d4cd90f"
+metafile = true
+
+[[files]]
+file = "mods/vampirism.pw.toml"
+hash = "2561e6b42014863c3576a63022977b2a1de408f98ee6ec1c7bf9ab11321430fa"
 metafile = true
 
 [[files]]
