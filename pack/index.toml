@@ -57,11 +57,6 @@ file = "kubejs/server_scripts/dragonfall_recipes.js"
 hash = "f9d86bc6a5d7f11a30791af4c95874e0901ce6c35b6d6366e43059580bc8fe45"
 
 [[files]]
-file = "mods/aces-spell-utils.pw.toml"
-hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
-metafile = true
-
-[[files]]
 file = "mods/appleskin.pw.toml"
 hash = "716d930feff599bf9ce732e05979fbae8025dc8a3c13ccf4f1cb207a70883bc6"
 metafile = true
@@ -74,11 +69,6 @@ metafile = true
 [[files]]
 file = "mods/azimuth-api.pw.toml"
 hash = "a14aa30b199bcc4fb3b382327be7cabb22ce03d8e780f68c3b8307136f0589d7"
-metafile = true
-
-[[files]]
-file = "mods/azurelib.pw.toml"
-hash = "657a6084cf1182147733898726828d28583ca4362abd3bdce5b679444a66d17a"
 metafile = true
 
 [[files]]
@@ -114,41 +104,6 @@ metafile = true
 [[files]]
 file = "mods/blockui.pw.toml"
 hash = "96eab3328337034b9503173a460c1ce11ce1666b9094dcdc05990976985f72c5"
-metafile = true
-
-[[files]]
-file = "mods/borninchaos.pw.toml"
-hash = "a2c8cf1a4fc5faed55ca1f8d04f7abaa1c8282b9bcd70e1b3e607181923f48d9"
-metafile = true
-
-[[files]]
-file = "mods/bosses-of-mass-destruction-forge.pw.toml"
-hash = "74143850a12b0f9daf3ef2c503e61141319f3715a48a2fde53bc31b3c9719788"
-metafile = true
-
-[[files]]
-file = "mods/caelus.pw.toml"
-hash = "992b0dca9683f225fc774d779762d18a009f2d82b9d051e7c0b55a33a95d9238"
-metafile = true
-
-[[files]]
-file = "mods/cataclysm-spellbooks-bettercombat-compat.pw.toml"
-hash = "9c1c61ee105357bc6929bc63b26f30093445d57d3b1f4df6bc55f62f6d952331"
-metafile = true
-
-[[files]]
-file = "mods/cataclysm-spellbooks.pw.toml"
-hash = "f9a374ce592b015a17933e43418539b215fa7c6caa706dfe6ca5495675821648"
-metafile = true
-
-[[files]]
-file = "mods/cataclysm-x-bettercombat-compat.pw.toml"
-hash = "0ec08f2988aebbe3956aae0d0fed490fae8755bfc3a18d6be8fbd8c09b728108"
-metafile = true
-
-[[files]]
-file = "mods/cerbons-api.pw.toml"
-hash = "479dab388743fb59d3399d2d87a0a7dc0819a4184b74f734fa9cc1eecdd6f6f6"
 metafile = true
 
 [[files]]
@@ -372,11 +327,6 @@ hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
 
 [[files]]
-file = "mods/dark-doppelganger.pw.toml"
-hash = "889550f7ad859134158d39e2c21a2240aef67b6f32f7514be91b6611a3ff3acb"
-metafile = true
-
-[[files]]
 file = "mods/deployer.pw.toml"
 hash = "866ac076b69a26d77b0d245bc1f280eaf14d447f4af12c8dff4018b258b9046f"
 metafile = true
@@ -467,16 +417,6 @@ hash = "96aedc3cb6d4fa538401387bee7a9fc2dd66beb1ddb67644c6c319eb96acf20b"
 metafile = true
 
 [[files]]
-file = "mods/hazen-n-stuff.pw.toml"
-hash = "3f16159bf6873b31d9b9af68184b15fdc0800ebbbb5b42622ace32ec790131be"
-metafile = true
-
-[[files]]
-file = "mods/hazentouvelib.pw.toml"
-hash = "30a4fd7bea6950616484f5d25f21afa58657ff72a07ceb37c9bcb0ccf587a276"
-metafile = true
-
-[[files]]
 file = "mods/hypertube.pw.toml"
 hash = "f99e6cbd5e3f1838515edb52d3bce03c015fcabf4e160328a046816bebadba8e"
 metafile = true
@@ -554,21 +494,6 @@ metafile = true
 [[files]]
 file = "mods/kubejs.pw.toml"
 hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
-metafile = true
-
-[[files]]
-file = "mods/l_enders-cataclysm.pw.toml"
-hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
-metafile = true
-
-[[files]]
-file = "mods/lionfish-api.pw.toml"
-hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
-metafile = true
-
-[[files]]
-file = "mods/magic-from-the-east.pw.toml"
-hash = "1a62cd273ea9401f7c8b89207815d9d7278fe9da00f65fdddd359c319aa6b683"
 metafile = true
 
 [[files]]
@@ -682,11 +607,6 @@ hash = "bb5dc8ac909aee1955532a65145f7ebfc3a88289610298e821a974fdda5f1822"
 metafile = true
 
 [[files]]
-file = "mods/simplycataclysm.pw.toml"
-hash = "4fd1283e3f2e8dad4c3023f8a77cb071086e5ebcc83f022a1cb060f41b18695a"
-metafile = true
-
-[[files]]
 file = "mods/slice-and-dice.pw.toml"
 hash = "3c24accda8011a6a5e04c49c40e39617bb04ab3a549d8f2e8180d3246fddac39"
 metafile = true
@@ -724,11 +644,6 @@ metafile = true
 [[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "aa89e067824ca42d818a81a6d02ce5296ce662d834c35dd2ff0d81189d3bc3f9"
-metafile = true
-
-[[files]]
-file = "mods/touhou-little-maid-spell.pw.toml"
-hash = "0ffb6b441e094f483e21e10d3be44ed19f236732ccd7663d0a2c9baed98302b3"
 metafile = true
 
 [[files]]
