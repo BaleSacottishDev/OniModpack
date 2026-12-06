@@ -197,3 +197,7 @@ shatterbyte-lib	ShatterLib / OctoLib	SSKirillSS, catboybinary	ไลบราร
 runiclib	RunicLib	Yirmiri, BackupCup	ไลบรารีของ Dungeon's Delight
 cristel-lib	Cristel Lib	Cristelknight	ไลบรารีตั้งค่าสิ่งก่อสร้างของ Towns and Towers
 owo-lib	owo-lib	BasiqueEvangelist, chyzman	ไลบรารีที่ The Aether ต้องใช้ (ผ่านระบบ Accessories)
+vampirism	Vampirism	maxanier, cheaterpaul	กลายเป็นแวมไพร์หรือนักล่าแวมไพร์ มีเลเวล สกิล เลือดแทนความหิว และแพ้แสงแดด (มีไลบรารี TeamLapen ในตัว)
+vampirism-integrations	Vampirism Integrations	maxanier, cheaterpaul	ทำให้ Vampirism เข้ากับมอดอื่น เช่น ดูดเลือดมอนสเตอร์และสัตว์จากมอดอื่นได้
+bloodlines	Bloodlines	thedoctorofdoctoring	สายเลือดให้แวมไพร์และนักล่า เช่น Noble, Zealot, Ectotherm แต่ละสายมียศและต้นไม้สกิลของตัวเอง
+vampires-delight	Vampire's Delight	GridExpert	ส่วนเสริม Farmer's Delight สำหรับแวมไพร์: อาหารและเครื่องดื่มจากเลือด (เวอร์ชัน beta)

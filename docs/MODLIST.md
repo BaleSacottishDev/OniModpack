@@ -1,6 +1,6 @@
 # Mod list
 
-198 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+202 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -18,7 +18,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [MineColonies](https://www.curseforge.com/projects/245506) | LDTTeam (Raycoms, OrionOnline, someaddon) | สร้างอาณานิคมที่ชาวบ้านทำงานจริง อัปเกรด Town Hall ไปทีละขั้น | 1.1.1420 | both | curseforge |
 | [Sable](https://modrinth.com/project/T9PomCSv) | ryanhcode | ไลบรารีโครงสร้างบล็อกที่เคลื่อนที่ได้ (sub-level) ซึ่ง Aeronautics ใช้ | 2.0.6+mc1.21.1 | both | modrinth |
 
-## Races & factions (เผ่าและฝ่ายต่าง ๆ) (6)
+## Races & factions (เผ่าและฝ่ายต่าง ๆ) (9)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -28,6 +28,9 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Mowzie's Mobs](https://modrinth.com/project/BFbX9xcm) | BobMowzie | สัตว์และบอสที่ AI โดดเด่น เช่น เผ่า Umvuthana กับ Umvuthi, Ferrous Wroughtnaut, Frostmaw | 1.8.2 | both | modrinth |
 | [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.44+1.21.1 | both | modrinth |
 | [Villager Recruits](https://modrinth.com/project/WOg9lm4u) | talhanation | จ้างชาวบ้านเป็นทหาร สั่งการกองทัพ ตั้งฝ่าย ยึดพื้นที่ และปิดล้อม | 1.15.2 | both | modrinth |
+| [Vampirism](https://modrinth.com/project/jVZ0F1wn) | maxanier, cheaterpaul | กลายเป็นแวมไพร์หรือนักล่าแวมไพร์ มีเลเวล สกิล เลือดแทนความหิว และแพ้แสงแดด (มีไลบรารี TeamLapen ในตัว) | 1.21-1.10.13 | both | modrinth |
+| [Vampirism Integrations](https://modrinth.com/project/ygTFuViO) | maxanier, cheaterpaul | ทำให้ Vampirism เข้ากับมอดอื่น เช่น ดูดเลือดมอนสเตอร์และสัตว์จากมอดอื่นได้ | 1.21.1-1.10.2 | both | modrinth |
+| [Bloodlines](https://www.curseforge.com/projects/1073052) | thedoctorofdoctoring | สายเลือดให้แวมไพร์และนักล่า เช่น Noble, Zealot, Ectotherm แต่ละสายมียศและต้นไม้สกิลของตัวเอง | 1.21-3.0.9 | both | curseforge |
 
 ## Companions (ผู้ช่วย) (1)
 
@@ -154,7 +157,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Towns and Towers](https://modrinth.com/project/DjLobEOy) | Biban_Auriu, Kubek | หมู่บ้านแบบใหม่ตามไบโอม ด่าน Pillager และเรือ | 1.13.11 | both | modrinth |
 | [Medieval Buildings](https://modrinth.com/project/sc9lpPiU) | Lupin | สิ่งก่อสร้างยุคกลาง เช่น ปราสาทและหอคอย มีศัตรูและสมบัติซ่อนอยู่ | 1.1.1 | both | modrinth |
 
-## Food (อาหาร ส่วนเสริม Farmer's Delight) (5)
+## Food (อาหาร ส่วนเสริม Farmer's Delight) (6)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -163,6 +166,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [My Nether's Delight](https://modrinth.com/project/O53VhQoZ) | SoyTutta | ส่วนเสริม Farmer's Delight: วัตถุดิบและอาหารจากมิติ Nether | 1.10.4.1 | both | modrinth |
 | [Ender's Delight](https://modrinth.com/project/2uEhdGKt) | furti-two, ax3dgaming1 | ส่วนเสริม Farmer's Delight: อาหารจากวัตถุดิบในมิติ End | 1.3.1 | both | modrinth |
 | [Dungeon's Delight](https://modrinth.com/project/qPfNr476) | Betwixer, Yirmiri | ส่วนเสริม Farmer's Delight: ทำอาหารจากชิ้นส่วนมอนสเตอร์ | 1.5.3 | both | modrinth |
+| [Vampire's Delight](https://modrinth.com/project/9Vo2deFq) | GridExpert | ส่วนเสริม Farmer's Delight สำหรับแวมไพร์: อาหารและเครื่องดื่มจากเลือด (เวอร์ชัน beta) | 0.1.12b | both | modrinth |
 
 ## Ambience & animation (บรรยากาศ ฝั่ง client) (6)
 
