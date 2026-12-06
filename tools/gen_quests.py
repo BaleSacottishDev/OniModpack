@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates FTB Quests SNBT for Dragonfall Kingdom into pack/config/ftbquests/quests.
+"""Generates FTB Quests SNBT (8 eras) for Dragonfall Kingdom into pack/config/ftbquests/quests.
 Edit the CHAPTERS data below and re-run:  python3 tools/gen_quests.py
 (After that, you can also keep editing in-game with the FTB Quests editor.)"""
 import hashlib, os, shutil
@@ -28,6 +28,8 @@ def task_snbt(t, tid):
         return '{ id: %s, type: "kill", entity: %s, value: %dL }' % (s(tid), s(t[1]), t[2])
     if t[0] == 'advancement':
         return '{ id: %s, type: "advancement", advancement: %s, criterion: "" }' % (s(tid), s(t[1]))
+    if t[0] == 'dimension':
+        return '{ id: %s, type: "dimension", dimension: %s }' % (s(tid), s(t[1]))
     return '{ id: %s, type: "checkmark" }' % s(tid)
 
 def reward_snbt(r, rid):
@@ -45,120 +47,137 @@ XP = lambda n: ('xp', n)
 LV = lambda n: ('levels', n)
 IT = lambda i, c=1: ('item', i, c)
 
+def D(dim): return ('dimension', dim)
+
+def TH(level):  # MineColonies Town Hall level gate (checked by the player)
+    return Q('th%d' % level, 'ศาลาว่าการระดับ %d' % level, 'minecolonies:blockhuttownhall',
+             ['อัปเกรด Town Hall ให้ถึงระดับ %d แล้วกด checkmark' % level,
+              'อาณาจักรต้องโตไปพร้อมเทคโนโลยี: ยุคถัดไปจะเปิดเมื่อผ่านเควสนี้'], [C()], [LV(level * 2)])
+
+def era(file, title, icon, sub, quests, final_key):
+    return dict(file=file, title=title, icon=icon, sub=sub, quests=quests, final=final_key)
+
 CHAPTERS = [
- dict(file='ch0_landfall', title='บทนำ: แผ่นดินใหม่', icon='minecolonies:supplycampdeployer', sub='ก่อตั้งอาณาจักรของคุณ', quests=[
-  Q('welcome', 'ยินดีต้อนรับสู่ Dragonfall Kingdom', 'minecraft:filled_map',
-    ['มังกรกลับมาครองฟ้าอีกครั้ง หมู่บ้านต่าง ๆ ล่มสลาย', '',
-     'หน้าที่ของคุณคือก่อตั้งอาณาจักรใหม่ สร้างเครื่องจักรจาก Create และวันหนึ่งขึ้นไปล่ามังกรถึงรังของมัน', '',
-     'กด checkmark เพื่อเริ่มต้น'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
-  Q('supply', 'ค่ายเสบียง', 'minecolonies:supplycampdeployer',
-    ['คราฟต์ Supply Camp (บนบก) หรือ Supply Ship (ริมน้ำ) แล้ววางเพื่อเริ่มต้นอาณานิคม'],
+ era('era1_founding', 'ยุคที่ 1: ยุคก่อตั้ง', 'minecolonies:supplycampdeployer', 'ตั้งรกรากและสร้างหมู่บ้านแรก', [
+  Q('welcome', 'ยินดีต้อนรับสู่อาณาจักรมังกรเหล็ก', 'minecraft:filled_map',
+    ['มังกรครองฟ้า หมู่บ้านเก่าล่มสลาย คุณคือผู้ก่อตั้งอาณาจักรใหม่', '',
+     'อาณาจักรของคุณจะพัฒนาผ่าน 8 ยุค ตั้งแต่ค่ายเสบียงไปจนถึงการปักธงบนดาวอังคาร', '',
+     'แต่ละยุคจะเปิดเมื่ออาณาจักร (Town Hall) โตพอ กด checkmark เพื่อเริ่มต้น'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
+  Q('supply', 'ค่ายเสบียง', 'minecolonies:supplycampdeployer', ['คราฟต์ Supply Camp (บนบก) หรือ Supply Ship (ริมน้ำ) แล้ววางเพื่อเริ่มอาณานิคม'],
     [I('minecolonies:supplycampdeployer')], [XP(100)], ['welcome'], 2, 0),
-  Q('townhall', 'ศาลาว่าการ', 'minecolonies:blockhuttownhall',
-    ['หัวใจของอาณาจักร วางแล้วเปิด GUI เพื่อตั้งชื่ออาณานิคม'],
+  Q('townhall', 'ศาลาว่าการ', 'minecolonies:blockhuttownhall', ['หัวใจของอาณาจักร วางแล้วตั้งชื่ออาณานิคม'],
     [I('minecolonies:blockhuttownhall')], [IT('minecolonies:build_goggles'), XP(150)], ['supply'], 4, 0),
-  Q('builder', 'ช่างก่อสร้างคนแรก', 'minecolonies:blockhutbuilder',
-    ['ไม่มีช่างก่อสร้าง ก็ไม่มีอาณาจักร', 'สร้าง Builder\'s Hut และสั่งให้สร้างศาลาว่าการ'],
+  Q('builder', 'ช่างก่อสร้างคนแรก', 'minecolonies:blockhutbuilder', ['สร้าง Builder\'s Hut แล้วสั่งสร้าง Town Hall'],
     [I('minecolonies:blockhutbuilder')], [XP(150)], ['townhall'], 6, -1),
-  Q('food', 'ปากท้องของประชาชน', 'minecolonies:blockhutfarmer',
-    ['ชาวบ้านต้องกิน สร้างฟาร์มและร้านอาหาร (Cook)'],
+  Q('food', 'ปากท้องของประชาชน', 'minecolonies:blockhutfarmer', ['ฟาร์มและร้านอาหาร (Cook)'],
     [I('minecolonies:blockhutfarmer'), I('minecolonies:blockhutcook')], [IT('farmersdelight:cooking_pot'), XP(200)], ['builder'], 8, -1),
-  Q('wood', 'ไม้และหิน', 'minecolonies:blockhutlumberjack',
-    ['ให้ชาวบ้านช่วยหาวัตถุดิบ: คนตัดไม้ และ คนขุดเหมือง'],
+  Q('wood', 'ไม้และหิน', 'minecolonies:blockhutlumberjack', ['คนตัดไม้ และ คนขุดเหมือง'],
     [I('minecolonies:blockhutlumberjack'), I('minecolonies:blockhutminer')], [XP(200)], ['builder'], 8, 1),
-  Q('guard', 'ทหารยาม', 'minecolonies:blockhutguardtower',
-    ['กลางคืนอันตราย และวันหนึ่งมังกรจะมาเยือน', 'สร้าง Guard Tower อย่างน้อย 1 หลัง'],
+  Q('guard', 'ทหารยาม', 'minecolonies:blockhutguardtower', ['กลางคืนอันตราย สร้าง Guard Tower อย่างน้อย 1 หลัง'],
     [I('minecolonies:blockhutguardtower')], [IT('minecraft:shield'), XP(200)], ['townhall'], 6, 1),
-  Q('warehouse', 'คลังกลาง', 'minecolonies:blockhutwarehouse',
-    ['คลังสินค้า + คนส่งของ ทำให้อาณาจักรเดินได้เอง'],
-    [I('minecolonies:blockhutwarehouse'), I('minecolonies:blockhutdeliveryman')], [XP(250)], ['food', 'wood'], 10, 0, 'hexagon'),
- ]),
- dict(file='ch1_cogs', title='บทที่ 1: ฟันเฟืองแรก', icon='create:cogwheel', sub='ยุค Andesite ของ Create', quests=[
+  Q('warehouse', 'คลังกลาง', 'minecolonies:blockhutwarehouse', ['คลังสินค้า + คนส่งของ ทำให้อาณาจักรเดินได้เอง'],
+    [I('minecolonies:blockhutwarehouse'), I('minecolonies:blockhutdeliveryman')], [XP(250)], ['food', 'wood'], 10, 0),
+  dict(TH(2), deps=['warehouse', 'guard'], x=12, y=0, shape='hexagon'),
+ ], 'th2'),
+ era('era2_cogs', 'ยุคที่ 2: ยุคฟันเฟือง', 'create:cogwheel', 'เครื่องจักรกลชุดแรกของ Create', [
   Q('alloy', 'Andesite Alloy', 'create:andesite_alloy', ['วัสดุพื้นฐานของทุกอย่างใน Create'], [I('create:andesite_alloy', 16)], [XP(100)], [], 0, 0, 'gear'),
-  Q('wheel', 'พลังงานจากสายน้ำ', 'create:water_wheel', ['สร้างกังหันน้ำ (หรือกังหันลม) เพื่อเริ่มต้นพลังงานจลน์'], [I('create:water_wheel')], [IT('create:shaft', 16), XP(100)], ['alloy'], 2, 0),
-  Q('press', 'เครื่องอัด', 'create:mechanical_press', ['ใช้ทำแผ่นเหล็ก (Iron Sheet)'], [I('create:mechanical_press'), I('create:iron_sheet', 8)], [XP(150)], ['wheel'], 4, -1),
-  Q('mixer', 'หม้อผสม', 'create:mechanical_mixer', ['Mixer + Basin ใช้ทำสูตรผสม รวมถึงสูตรเวทมนตร์ในบทหน้า'], [I('create:mechanical_mixer'), I('create:basin')], [XP(150)], ['wheel'], 4, 1),
+  Q('wheel', 'พลังงานจากสายน้ำ', 'create:water_wheel', ['กังหันน้ำหรือกังหันลม = พลังงานจลน์แรก'], [I('create:water_wheel')], [IT('create:shaft', 16), XP(100)], ['alloy'], 2, 0),
+  Q('press', 'เครื่องอัด', 'create:mechanical_press', ['ใช้ทำแผ่นเหล็ก'], [I('create:mechanical_press'), I('create:iron_sheet', 8)], [XP(150)], ['wheel'], 4, -1),
+  Q('mixer', 'หม้อผสม', 'create:mechanical_mixer', ['Mixer + Basin ใช้ผสมสูตรต่าง ๆ รวมถึงสูตรเวทในยุคหน้า'], [I('create:mechanical_mixer'), I('create:basin')], [XP(150)], ['wheel'], 4, 1),
   Q('millstone', 'โม่หิน', 'create:millstone', ['บดแร่และพืช'], [I('create:millstone')], [XP(100)], ['wheel'], 2, 2),
-  Q('depot', 'สายพาน', 'create:belt_connector', ['ระบบลำเลียงแรกของคุณ'], [I('create:belt_connector', 8)], [XP(100)], ['press'], 6, -1),
-  Q('blaze', 'Blaze Burner', 'create:blaze_burner', ['ให้ความร้อนกับ Basin', 'เคล็ดลับ: ในแพ็คนี้ Fire Dragon Blood + Gunpowder ผสมเป็น Blaze Powder ได้'], [I('create:blaze_burner')], [XP(200)], ['mixer'], 6, 1),
-  Q('stonemason', 'ช่างหินกับเครื่องจักร', 'minecolonies:blockhutstonemason', ['อาณาจักรเติบโตไปพร้อมโรงงาน สร้าง Stonemason และ Sawmill'], [I('minecolonies:blockhutstonemason'), I('minecolonies:blockhutsawmill')], [XP(200)], ['depot'], 8, -1),
-  Q('cogs_done', 'ยุคฟันเฟือง', 'create:cogwheel', ['สะสมฟันเฟืองให้พอสำหรับโรงงานแห่งแรก'], [I('create:cogwheel', 32), I('create:large_cogwheel', 16)], [LV(5)], ['depot', 'blaze'], 8, 1, 'hexagon'),
- ]),
- dict(file='ch2_brass_arcane', title='บทที่ 2: ทองเหลืองและมนตรา', icon='irons_spellbooks:arcane_essence', sub='Create พบกับเวทมนตร์ของ Iron\'s Spells', quests=[
+  Q('belt', 'สายพาน', 'create:belt_connector', ['ระบบลำเลียงแรก'], [I('create:belt_connector', 8)], [XP(100)], ['press'], 6, -1),
+  Q('blaze', 'Blaze Burner', 'create:blaze_burner', ['ให้ความร้อนกับ Basin'], [I('create:blaze_burner')], [XP(200)], ['mixer'], 6, 1),
+  Q('stonemason', 'ช่างหินกับเครื่องจักร', 'minecolonies:blockhutstonemason', ['Stonemason และ Sawmill'], [I('minecolonies:blockhutstonemason'), I('minecolonies:blockhutsawmill')], [XP(200)], ['belt'], 8, -1),
+  Q('cogs_done', 'คลังฟันเฟือง', 'create:cogwheel', ['สะสมฟันเฟืองสำหรับโรงงานแห่งแรก'], [I('create:cogwheel', 32), I('create:large_cogwheel', 16)], [LV(3)], ['belt', 'blaze'], 8, 1),
+  dict(TH(3), deps=['cogs_done', 'stonemason'], x=10, y=0, shape='hexagon'),
+ ], 'th3'),
+ era('era3_brass_arcane', 'ยุคที่ 3: ยุคทองเหลืองและมนตรา', 'irons_spellbooks:arcane_essence', 'Create พบกับเวทมนตร์ของ Iron\'s Spells', [
   Q('brass', 'Brass', 'create:brass_ingot', ['ผสม Copper + Zinc ใน Mixer ที่มีความร้อน'], [I('create:brass_ingot', 16)], [XP(200)], [], 0, 0, 'gear'),
   Q('precision', 'กลไกแม่นยำ', 'create:precision_mechanism', ['Sequenced Assembly ชิ้นแรก'], [I('create:precision_mechanism', 4)], [XP(300)], ['brass'], 2, -1),
-  Q('tube', 'หลอดอิเล็กตรอน', 'create:electron_tube', [''], [I('create:electron_tube', 8)], [XP(150)], ['brass'], 2, 1),
-  Q('essence', 'แก่นเวท (Arcane Essence)', 'irons_spellbooks:arcane_essence',
-    ['เวทมนตร์ในอาณาจักรนี้ผลิตด้วยเครื่องจักร!', 'Heated Mixing: Lapis + Amethyst Shard + Experience Nugget = Arcane Essence x2'],
+  Q('tube', 'หลอดอิเล็กตรอน', 'create:electron_tube', ['ใช้ในเครื่องจักรทองเหลืองหลายชนิด'], [I('create:electron_tube', 8)], [XP(150)], ['brass'], 2, 1),
+  Q('essence', 'แก่นเวท', 'irons_spellbooks:arcane_essence', ['เวทมนตร์ในอาณาจักรนี้ผลิตด้วยเครื่องจักร!', 'Heated Mixing: Lapis + Amethyst Shard + Experience Nugget = Arcane Essence x2'],
     [I('irons_spellbooks:arcane_essence', 16)], [XP(200)], ['brass'], 4, 0),
   Q('ink', 'หมึกเวท', 'irons_spellbooks:common_ink', ['Mixing: Ink Sac + Arcane Essence + น้ำ 250mB'], [I('irons_spellbooks:common_ink', 4)], [XP(150)], ['essence'], 6, -1),
-  Q('inscription', 'โต๊ะจารึก', 'irons_spellbooks:inscription_table', ['ใช้จารึกคาถาลงในสมุดเวท'], [I('irons_spellbooks:inscription_table')], [XP(200)], ['essence'], 6, 1),
-  Q('spellbook', 'สมุดเวทเล่มแรก', 'irons_spellbooks:copper_spell_book', [''], [I('irons_spellbooks:copper_spell_book')], [IT('irons_spellbooks:scroll'), XP(300)], ['ink', 'inscription'], 8, 0),
-  Q('university', 'มหาวิทยาลัยแห่งอาณาจักร', 'minecolonies:blockhutuniversity', ['งานวิจัยปลดล็อกอาคารขั้นสูง', 'สร้าง University และ Blacksmith'], [I('minecolonies:blockhutuniversity'), I('minecolonies:blockhutblacksmith')], [XP(300)], ['precision'], 4, -2),
-  Q('steam', 'พลังไอน้ำ', 'create:steam_engine', ['โรงงานใหญ่ต้องใช้พลังไอน้ำ'], [I('create:steam_engine', 2), I('create:fluid_tank', 9)], [LV(5)], ['precision'], 4, 2, 'hexagon'),
- ]),
- dict(file='ch3_skyward', title='บทที่ 3: สู่ท้องฟ้า', icon='create:propeller', sub='Create Aeronautics: เรือเหาะลำแรก', quests=[
-  Q('sky_intro', 'ทำไมต้องบิน', 'minecraft:feather',
-    ['รังมังกรอยู่ไกลและสูง ทางเดียวที่จะไปถึงคือเรือเหาะ', 'เปิด JEI แล้วดูหมวด Create Aeronautics / Simulated เพื่อดูบล็อกที่ใช้สร้างเรือเหาะ'],
-    [C()], [XP(100)], [], 0, 0, 'gear'),
-  Q('first_balloon', 'บอลลูนลูกแรก', 'minecraft:white_wool',
-    ['สร้างบอลลูนหรือเรือเหาะขนาดเล็กที่ลอยได้จริง แล้วกด checkmark', 'เคล็ดลับ: ไม่ต้องกลัวพัง ทดลองในโลก Creative ก่อนได้'],
-    [C()], [XP(400)], ['sky_intro'], 2, 0),
-  Q('propulsion', 'ใบพัดและการบังคับ', 'create:propeller',
-    ['ใส่ใบพัด/เครื่องยนต์และระบบบังคับทิศ บินไปกลับระยะ 500 บล็อกแล้วกด checkmark'],
-    [C()], [XP(400)], ['first_balloon'], 4, 0),
-  Q('waystone', 'ท่าเรือเหาะ', 'waystones:waystone', ['สร้าง Waystone ที่ท่าจอดเรือเหาะ (Waystones ติดเรือเหาะได้ด้วย Waystones: Sable)'], [I('waystones:waystone')], [XP(200)], ['first_balloon'], 4, -2),
-  Q('jetpack', 'เป้ไอพ่น', 'create:copper_backtank', ['สำหรับเดินบนดาดฟ้าเรืออย่างปลอดภัย: ทำ Backtank แล้วอัปเกรดเป็น Jetpack (Create Jetpack)'], [I('create:copper_backtank')], [XP(200)], ['sky_intro'], 2, 2),
-  Q('cannon', 'ปืนใหญ่ประจำเรือ', 'minecraft:tnt', ['มังกรไม่ยอมให้คุณบินผ่านง่าย ๆ ติดตั้งปืนใหญ่จาก Create Big Cannons บนเรือเหาะแล้วกด checkmark'], [C()], [XP(400)], ['propulsion'], 6, 0, 'hexagon'),
-  Q('airship_colony', 'กองบินอาณาจักร', 'minecolonies:blockhutbarracks', ['ค่ายทหาร (Barracks) ฝึกกองกำลังพร้อมรบทั้งบนบกและบนฟ้า'], [I('minecolonies:blockhutbarracks')], [XP(400)], ['cannon'], 8, 0),
- ]),
+  Q('inscription', 'โต๊ะจารึก', 'irons_spellbooks:inscription_table', ['ใช้จารึกคาถาลงสมุดเวท'], [I('irons_spellbooks:inscription_table')], [XP(200)], ['essence'], 6, 1),
+  Q('spellbook', 'สมุดเวทเล่มแรก', 'irons_spellbooks:copper_spell_book', ['นักเวทประจำอาณาจักรถือกำเนิด'], [I('irons_spellbooks:copper_spell_book')], [IT('irons_spellbooks:scroll'), XP(300)], ['ink', 'inscription'], 8, 0),
+  Q('university', 'มหาวิทยาลัย', 'minecolonies:blockhutuniversity', ['งานวิจัยปลดล็อกอาคารขั้นสูง: University และ Blacksmith'], [I('minecolonies:blockhutuniversity'), I('minecolonies:blockhutblacksmith')], [XP(300)], ['precision'], 4, -2),
+  dict(TH(4), deps=['spellbook', 'university'], x=10, y=0, shape='hexagon'),
+ ], 'th4'),
+ era('era4_steam_rail', 'ยุคที่ 4: ยุคไอน้ำและราง', 'create:steam_engine', 'พลังไอน้ำ รถไฟ และการค้า', [
+  Q('steam', 'พลังไอน้ำ', 'create:steam_engine', ['โรงงานใหญ่ต้องใช้ไอน้ำ'], [I('create:steam_engine', 2), I('create:fluid_tank', 9)], [XP(300)], [], 0, 0, 'gear'),
+  Q('crafter', 'ช่างกล', 'create:mechanical_crafter', ['Mechanical Crafter สำหรับสูตรใหญ่'], [I('create:mechanical_crafter', 9)], [XP(200)], ['steam'], 2, -1),
+  Q('rail', 'รางรถไฟ', 'create:track', ['เชื่อมเมืองและเหมืองด้วยรถไฟ'], [I('create:track', 64), I('create:track_station')], [XP(200)], ['steam'], 2, 1),
+  Q('train', 'ขบวนแรก', 'create:controls', ['ประกอบรถไฟที่มี Controls แล้ววิ่งระหว่าง 2 สถานีได้ กด checkmark'], [I('create:controls'), C()], [XP(400)], ['rail'], 4, 1),
+  Q('smeltery', 'โรงหลอมของอาณาจักร', 'minecolonies:blockhutsmeltery', ['ให้ชาวบ้านช่วยหลอมแร่'], [I('minecolonies:blockhutsmeltery')], [XP(200)], ['crafter'], 4, -1),
+  Q('coin', 'เงินตราแห่งอาณาจักร', 'numismatics:bank_terminal', ['ตั้งระบบเงินด้วย Create: Numismatics'], [I('numismatics:bank_terminal')], [XP(300)], ['train'], 6, 1),
+  Q('tavern', 'โรงเตี๊ยม', 'minecolonies:blockhuttavern', ['ดึงดูดผู้คนเข้ามาอยู่ในอาณาจักร'], [I('minecolonies:blockhuttavern')], [XP(200)], ['smeltery'], 6, -1),
+  dict(TH(5), title='ศาลาว่าการระดับ 5', deps=['coin', 'tavern'], x=8, y=0, shape='hexagon'),
+ ], 'th5'),
+ era('era5_sky', 'ยุคที่ 5: ยุคเรือเหาะ', 'create:propeller', 'Create Aeronautics: ขึ้นสู่ท้องฟ้า', [
+  Q('sky_intro', 'ทำไมต้องบิน', 'minecraft:feather', ['รังมังกรอยู่ไกลและสูง ทางเดียวที่จะไปถึงคือเรือเหาะ', 'เปิด JEI ดูหมวด Create Aeronautics / Simulated'], [C()], [XP(100)], [], 0, 0, 'gear'),
+  Q('first_balloon', 'บอลลูนลูกแรก', 'minecraft:white_wool', ['สร้างบอลลูนหรือเรือเหาะเล็ก ๆ ที่ลอยได้จริง แล้วกด checkmark', 'ลองในโลก Creative ก่อนได้'], [C()], [XP(400)], ['sky_intro'], 2, 0),
+  Q('propulsion', 'ใบพัดและการบังคับ', 'create:propeller', ['ใส่ใบพัด/เครื่องยนต์และระบบบังคับ บินไปกลับ 500 บล็อก แล้วกด checkmark'], [C()], [XP(400)], ['first_balloon'], 4, 0),
+  Q('waystone', 'ท่าเรือเหาะ', 'waystones:waystone', ['Waystone ที่ท่าจอด (ติดบนเรือได้ด้วย Waystones: Sable)'], [I('waystones:waystone')], [XP(200)], ['first_balloon'], 4, -2),
+  Q('jetpack', 'เป้ไอพ่น', 'create:copper_backtank', ['ทำ Backtank แล้วอัปเกรดเป็น Jetpack (Create Jetpack)'], [I('create:copper_backtank')], [XP(200)], ['sky_intro'], 2, 2),
+  Q('cannon', 'ปืนใหญ่ประจำเรือ', 'minecraft:tnt', ['ติดปืนใหญ่ Create Big Cannons บนเรือเหาะ แล้วกด checkmark'], [C()], [XP(400)], ['propulsion'], 6, 0),
+  Q('barracks', 'กองบินอาณาจักร', 'minecolonies:blockhutbarracks', ['Barracks ฝึกกองกำลังพร้อมรบ'], [I('minecolonies:blockhutbarracks')], [XP(400)], ['cannon'], 8, 0, 'hexagon'),
+ ], 'barracks'),
 ]
 
-DRAGONS = [
- ('fire', 'เพลิง', 'red', 'ทะเลทราย/ทุ่งหญ้าร้อน', 'ch4_fire', 'บทที่ 4: มังกรเพลิง'),
- ('ice', 'น้ำแข็ง', 'white', 'ดินแดนหิมะ', 'ch5_ice', 'บทที่ 5: มังกรน้ำแข็ง'),
- ('lightning', 'สายฟ้า', 'electric', 'แบดแลนด์/ป่าสะวันนา', 'ch6_lightning', 'บทที่ 6: มังกรสายฟ้า'),
-]
-for i, (el, th, scale, biome, file, title) in enumerate(DRAGONS):
+# ---- era 6: dragons (three parallel hunts) ----
+dq = [Q('dragon_intro', 'ฤดูล่ามังกร', 'iceandfire:dragon_seeker',
+        ['เรือเหาะพร้อมแล้ว ถึงเวลาเอาคืนท้องฟ้า', 'ล่ามังกรสามธาตุเพื่อหลอม Dragonsteel วัสดุที่ยุคอวกาศต้องใช้'], [C()], [XP(200)], [], 0, 0, 'gear')]
+for i, (el, th, scale, biome) in enumerate([('fire', 'เพลิง', 'red', 'ทะเลทราย/ทุ่งหญ้าร้อน'), ('ice', 'น้ำแข็ง', 'white', 'ดินแดนหิมะ'), ('lightning', 'สายฟ้า', 'electric', 'แบดแลนด์/สะวันนา')]):
+    y = (i - 1) * 3
     p = el + '_'
-    qs = [
-      Q(p+'seek', 'ตามรอยมังกร%s' % th, 'iceandfire:dragon_seeker' if i == 0 else 'iceandfire:epic_dragon_seeker',
-        ['มังกร%s มักทำรังใน%s' % (th, biome), 'ใช้ Dragon Seeker หรือส่งเรือเหาะออกสำรวจ แล้วกด checkmark เมื่อพบรัง'],
-        [C()], [XP(300)], [], 0, 0, 'gear'),
-      Q(p+'slay', 'ปราบมังกร%s' % th, 'iceandfire:dragon_skull_' + el,
-        ['ปราบมังกร%s 1 ตัว ปืนใหญ่บนเรือเหาะและคาถาจาก Iron\'s Spells จะช่วยได้มาก' % th],
-        [K('iceandfire:%s_dragon' % el)], [LV(10)], [p+'seek'], 2, 0),
-      Q(p+'loot', 'ของรางวัลจากมังกร', 'iceandfire:%s_dragon_blood' % el,
-        ['เก็บเลือดและเกล็ดมังกร'],
-        [I('iceandfire:%s_dragon_blood' % el), I('iceandfire:dragonscales_%s' % scale, 8)], [XP(300)], [p+'slay'], 4, -1),
-      Q(p+'heart', 'หัวใจมังกร%s' % th, 'iceandfire:%s_dragon_heart' % el, [''], [I('iceandfire:%s_dragon_heart' % el)], [XP(300)], [p+'slay'], 4, 1),
-      Q(p+'forge', 'เตาหลอมมังกร%s' % th, 'iceandfire:dragonforge_%s_core' % el,
-        ['Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยง หลอม Dragonsteel'],
-        [I('iceandfire:dragonforge_%s_core' % el)], [XP(400)], [p+'heart'], 6, 1),
-      Q(p+'steel', 'Dragonsteel %s' % th, 'iceandfire:dragonsteel_%s_ingot' % el,
-        ['โลหะที่แข็งแกร่งที่สุดในอาณาจักร'],
-        [I('iceandfire:dragonsteel_%s_ingot' % el, 4)], [LV(10)], [p+'forge', p+'loot'], 8, 0, 'hexagon'),
+    dq += [
+      Q(p+'slay', 'ปราบมังกร%s' % th, 'iceandfire:dragon_skull_' + el, ['มังกร%s มักทำรังใน%s' % (th, biome), 'ปืนใหญ่บนเรือเหาะและคาถาจาก Iron\'s Spells ช่วยได้มาก'],
+        [K('iceandfire:%s_dragon' % el)], [LV(10)], ['dragon_intro'], 2, y),
+      Q(p+'loot', 'เลือดและเกล็ดมังกร%s' % th, 'iceandfire:%s_dragon_blood' % el, ['ใช้ทำ Rune ธาตุ (Mixer) และสูตรพิเศษอื่น ๆ'],
+        [I('iceandfire:%s_dragon_blood' % el), I('iceandfire:dragonscales_%s' % scale, 8)], [XP(300)], [p+'slay'], 4, y - 0.5),
+      Q(p+'forge', 'เตาหลอมมังกร%s' % th, 'iceandfire:dragonforge_%s_core' % el, ['Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยง'],
+        [I('iceandfire:dragonforge_%s_core' % el)], [XP(400)], [p+'slay'], 4, y + 0.5),
+      Q(p+'steel', 'Dragonsteel %s' % th, 'iceandfire:dragonsteel_%s_ingot' % el, ['โลหะที่แข็งแกร่งที่สุดในอาณาจักร'],
+        [I('iceandfire:dragonsteel_%s_ingot' % el, 4)], [LV(10)], [p+'forge', p+'loot'], 6, y),
     ]
-    if el == 'fire':
-        qs.append(Q('fire_blaze', 'เลือดมังกรสู่เตาไฟ', 'minecraft:blaze_powder', ['สูตรพิเศษ: Mixing Fire Dragon Blood + Gunpowder = Blaze Powder x4'], [I('minecraft:blaze_powder', 16)], [XP(150)], ['fire_loot'], 6, -1))
-        qs.append(Q('fire_orb', 'ลูกแก้วเพลิง', 'irons_spellbooks:fire_upgrade_orb', ['ใช้เวทไฟให้แรงขึ้น'], [I('irons_spellbooks:fire_upgrade_orb')], [XP(300)], ['fire_loot'], 6, -2))
-    if el == 'ice':
-        qs.append(Q('ice_orb', 'ลูกแก้วน้ำแข็ง', 'irons_spellbooks:ice_upgrade_orb', [''], [I('irons_spellbooks:ice_upgrade_orb')], [XP(300)], ['ice_loot'], 6, -1))
-    if el == 'lightning':
-        qs.append(Q('lightning_orb', 'ลูกแก้วสายฟ้า', 'irons_spellbooks:lightning_upgrade_orb', [''], [I('irons_spellbooks:lightning_upgrade_orb')], [XP(300)], ['lightning_loot'], 6, -1))
-    CHAPTERS.append(dict(file=file, title=title, icon='iceandfire:dragon_skull_' + el, sub='ล่ามังกร%s เพื่อปลดล็อก Dragonsteel' % th, quests=qs))
+dq.append(Q('dragon_book', 'คัมภีร์หนังมังกร', 'irons_spellbooks:dragonskin_spell_book', ['สมุดเวทที่ดีที่สุดของนักเวทแห่งอาณาจักร'],
+            [I('irons_spellbooks:dragonskin_spell_book')], [LV(10)], ['fire_steel'], 8, -3))
+dq.append(Q('dragon_done', 'ผู้พิชิตมังกร', 'iceandfire:dragonsteel_fire_block', ['ครอบครอง Dragonsteel ครบสามธาตุ'],
+            [I('iceandfire:dragonsteel_fire_ingot', 8), I('iceandfire:dragonsteel_ice_ingot', 8), I('iceandfire:dragonsteel_lightning_ingot', 8)],
+            [LV(15)], ['fire_steel', 'ice_steel', 'lightning_steel'], 8, 0, 'hexagon'))
+CHAPTERS.append(era('era6_dragons', 'ยุคที่ 6: ยุคล่ามังกร', 'iceandfire:dragon_skull_fire', 'Ice and Fire: ปราบมังกรสามธาตุ', dq, 'dragon_done'))
 
-CHAPTERS.append(dict(file='ch7_kingdom', title='บทสุดท้าย: อาณาจักรมังกรเหล็ก', icon='iceandfire:dragonsteel_fire_block', sub='รวมทุกพลังเข้าด้วยกัน', quests=[
-  Q('all_steel', 'สามธาตุมังกร', 'iceandfire:dragonsteel_lightning_ingot', ['รวบรวม Dragonsteel ครบทั้งสามธาตุ'],
-    [I('iceandfire:dragonsteel_fire_ingot', 8), I('iceandfire:dragonsteel_ice_ingot', 8), I('iceandfire:dragonsteel_lightning_ingot', 8)], [LV(20)], [], 0, 0, 'gear'),
-  Q('legendary_ink', 'หมึกในตำนาน', 'irons_spellbooks:legendary_ink', [''], [I('irons_spellbooks:legendary_ink')], [XP(500)], ['all_steel'], 2, -1),
-  Q('dragon_book', 'คัมภีร์หนังมังกร', 'irons_spellbooks:dragonskin_spell_book', ['สมุดเวทที่ดีที่สุดสำหรับนักเวทแห่งอาณาจักร'], [I('irons_spellbooks:dragonskin_spell_book')], [LV(15)], ['legendary_ink'], 4, -1),
-  Q('townhall5', 'ศาลาว่าการระดับ 5', 'minecolonies:blockhuttownhall', ['อัปเกรด Town Hall ถึงระดับ 5 แล้วกด checkmark'], [C()], [LV(15)], ['all_steel'], 2, 1),
-  Q('bank', 'คลังหลวง', 'numismatics:bank_terminal', ['ตั้งระบบเงินตราของอาณาจักรด้วย Create: Numismatics'], [I('numismatics:bank_terminal')], [XP(300)], ['townhall5'], 4, 1),
-  Q('flagship', 'เรือธงมังกรเหล็ก', 'iceandfire:dragonsteel_fire_block',
-    ['สร้างเรือธงขนาดใหญ่: ลำตัวเสริมเกราะ, ปืนใหญ่, ห้องเวท และ Waystone บนเรือ', 'บินรอบอาณาจักรแล้วกด checkmark — คุณคือราชาแห่ง Dragonfall Kingdom!'],
-    [C()], [LV(30)], ['dragon_book', 'bank'], 6, 0, 'hexagon'),
-]))
+CHAPTERS += [
+ era('era7_electric', 'ยุคที่ 7: ยุคไฟฟ้า', 'create_new_age:basic_motor', 'ไฟฟ้า น้ำมัน และอุตสาหกรรมหนัก', [
+  Q('generator', 'ไฟฟ้ากระแสแรก', 'create_new_age:generator_coil', ['Create: New Age หรือ Crafts & Additions: เปลี่ยนแรงหมุนเป็นไฟฟ้า'], [I('createaddition:alternator')], [XP(300)], [], 0, 0, 'gear'),
+  Q('wire', 'สายไฟทั่วเมือง', 'createaddition:copper_spool', ['เดินสายไฟเชื่อมโรงงาน'], [I('createaddition:copper_spool', 4), I('createaddition:connector', 8)], [XP(200)], ['generator'], 2, -1),
+  Q('motor', 'มอเตอร์ไฟฟ้า', 'createaddition:electric_motor', ['ไม่ต้องพึ่งกังหันน้ำอีกต่อไป'], [I('createaddition:electric_motor', 2)], [XP(300)], ['generator'], 2, 1),
+  Q('oil', 'น้ำมันดิบ', 'createdieselgenerators:pumpjack_head', ['หาแหล่งน้ำมันด้วย Oil Scanner แล้วตั้ง Pumpjack'], [I('createdieselgenerators:crude_oil_bucket')], [XP(300)], ['motor'], 4, 1),
+  Q('diesel', 'เครื่องยนต์ดีเซล', 'createdieselgenerators:diesel_engine', ['กลั่นน้ำมันเป็นดีเซล'], [I('createdieselgenerators:diesel_engine'), I('createdieselgenerators:diesel_bucket')], [XP(400)], ['oil'], 6, 1),
+  Q('magnet', 'แม่เหล็กไฟฟ้า', 'create_new_age:layered_magnet', ['ส่วนประกอบของเครื่องกำเนิดไฟฟ้าขั้นสูง'], [I('create_new_age:layered_magnet', 4)], [XP(300)], ['wire'], 4, -1),
+  Q('reactor', 'พลังงานนิวเคลียร์ (ทางเลือก)', 'create_new_age:reactor_rod', ['สร้างเตาปฏิกรณ์ของ New Age เพื่อพลังงานมหาศาล'], [I('create_new_age:reactor_rod')], [XP(500)], ['magnet'], 6, -1),
+  Q('university2', 'นักวิจัยเต็มมหาวิทยาลัย', 'minecolonies:blockhutuniversity', ['อัปเกรด University ถึงระดับ 3 แล้วกด checkmark'], [C()], [XP(300)], ['generator'], 0, 2),
+  Q('electric_done', 'อาณาจักรติดไฟ', 'create_new_age:basic_motor', ['ทุกเขตในอาณาจักรมีไฟฟ้าใช้ กด checkmark เมื่อพร้อม'], [I('create_new_age:basic_motor', 2), C()], [LV(10)], ['diesel', 'magnet', 'university2'], 8, 0, 'hexagon'),
+ ], 'electric_done'),
+ era('era8_space', 'ยุคที่ 8: ยุคอวกาศ', 'creatingspace:rocket_engine', 'Creating Space: อาณาจักรสู่ดวงดาว', [
+  Q('space_intro', 'ฝันถึงดวงดาว', 'creatingspace:rocket_engineer_table', ['ยุคสุดท้ายของอาณาจักร: สร้างจรวดด้วย Create แล้วไปดวงจันทร์และดาวอังคาร', 'เริ่มจาก Rocket Engineer Table สำหรับออกแบบเครื่องยนต์'],
+    [I('creatingspace:rocket_engineer_table')], [XP(300)], [], 0, 0, 'gear'),
+  Q('oxygen', 'ออกซิเจนเหลว', 'creatingspace:air_liquefier', ['Air Liquefier แยกอากาศเป็นของเหลว'], [I('creatingspace:air_liquefier'), I('creatingspace:liquid_oxygen_bucket')], [XP(300)], ['space_intro'], 2, -1),
+  Q('fuel', 'เชื้อเพลิงจรวด', 'creatingspace:mechanical_electrolyzer', ['Mechanical Electrolyzer ทำไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคที่ 7)'], [I('creatingspace:mechanical_electrolyzer'), I('creatingspace:liquid_hydrogen_bucket')], [XP(300)], ['space_intro'], 2, 1),
+  Q('engine', 'เครื่องยนต์จรวด', 'creatingspace:rocket_engine', ['ออกแบบและประกอบเครื่องยนต์จรวด'], [I('creatingspace:rocket_engine')], [XP(400)], ['oxygen', 'fuel'], 4, 0),
+  Q('suit', 'ชุดอวกาศ', 'creatingspace:basic_spacesuit_helmet', ['ชุดอวกาศ + ถังออกซิเจน'],
+    [I('creatingspace:basic_spacesuit_helmet'), I('creatingspace:basic_spacesuit_leggings'), I('creatingspace:basic_spacesuit_boots'), I('creatingspace:copper_oxygen_backtank')], [XP(300)], ['space_intro'], 2, 3),
+  Q('rocket', 'จรวดลำแรก', 'creatingspace:rocket_controls', ['ประกอบจรวดด้วย Rocket Controls + เครื่องยนต์ + ถังเชื้อเพลิง'], [I('creatingspace:rocket_controls')], [XP(400)], ['engine', 'suit'], 6, 1),
+  Q('orbit', 'วงโคจรโลก', 'minecraft:ender_eye', ['ปล่อยจรวดขึ้นสู่วงโคจรโลก'], [D('creatingspace:earth_orbit')], [LV(10)], ['rocket'], 8, 1),
+  Q('moon', 'ก้าวแรกบนดวงจันทร์', 'creatingspace:moon_regolith', ['ลงจอดบนดวงจันทร์ แล้วเก็บดินดวงจันทร์กลับมา'], [D('creatingspace:the_moon'), I('creatingspace:moon_regolith', 16)], [LV(15)], ['orbit'], 10, 0),
+  Q('moon_base', 'ฐานบนดวงจันทร์', 'creatingspace:oxygen_sealer', ['สร้างฐานที่มีออกซิเจน (Oxygen Sealer) แล้วกด checkmark'], [I('creatingspace:oxygen_sealer'), C()], [XP(500)], ['moon'], 12, -1),
+  Q('advanced_suit', 'ชุดอวกาศขั้นสูง', 'creatingspace:advanced_spacesuit_helmet', ['สำหรับดาวที่โหดกว่า'], [I('creatingspace:advanced_spacesuit_helmet')], [XP(400)], ['moon'], 12, 1),
+  Q('mars', 'ดาวอังคาร', 'creatingspace:mars_regolith', ['เดินทางสู่ดาวอังคาร'], [D('creatingspace:mars'), I('creatingspace:mars_regolith', 16)], [LV(20)], ['advanced_suit', 'moon_base'], 14, 0),
+  Q('kingdom_end', 'อาณาจักรแห่งดวงดาว', 'iceandfire:dragonsteel_fire_block',
+    ['ปักธงอาณาจักรบนดาวอังคาร: ตั้ง Colony Banner และ Waystone ที่ฐานดาวอังคาร แล้วกด checkmark', '', 'จากค่ายเสบียงสู่ดวงดาว — คุณคือราชาแห่งอาณาจักรมังกรเหล็ก!'],
+    [I('minecolonies:colony_banner'), C()], [LV(30)], ['mars'], 16, 0, 'hexagon'),
+ ], 'kingdom_end'),
+]
 
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
@@ -171,20 +190,18 @@ def write():
     with open(os.path.join(OUT, 'chapter_groups.snbt'), 'w', encoding='utf-8') as f:
         f.write('{\n\tchapter_groups: [ ]\n}\n')
     total = 0
-    prev_chapter_last = None
+    prev_final = None
     for ci, ch in enumerate(CHAPTERS):
-        keys = {q['key'] for q in ch['quests']}
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
                  '\tfilename: %s' % s(ch['file']), '\tgroup: ""', '\ticon: %s' % item(ch['icon']),
                  '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
                  '\tsubtitle: [%s]' % s(ch['sub']), '\ttitle: %s' % s(ch['title']), '\tquests: [']
         for q in ch['quests']:
-            deps = [qid('quest', d) for d in q['deps']]
             for d in q['deps']:
                 assert any(d == qq['key'] for c in CHAPTERS for qq in c['quests']), d
-            # first quest of a chapter depends on the final quest of the previous chapter
-            if not q['deps'] and prev_chapter_last and ci > 0:
-                deps.append(qid('quest', prev_chapter_last))
+            deps = [qid('quest', d) for d in q['deps']]
+            if not q['deps'] and prev_final:  # era gate: first quest needs previous era's final quest
+                deps.append(qid('quest', prev_final))
             ql = ['\t\t{', '\t\t\tid: %s' % s(qid('quest', q['key'])), '\t\t\ttitle: %s' % s(q['title']),
                   '\t\t\ticon: %s' % item(q['icon']), '\t\t\tx: %.1fd' % q['x'], '\t\t\ty: %.1fd' % q['y']]
             if q['shape']: ql.append('\t\t\tshape: %s' % s(q['shape']))
@@ -198,12 +215,7 @@ def write():
         lines += ['\t]', '}', '']
         with open(os.path.join(OUT, 'chapters', ch['file'] + '.snbt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
-        # chapters are unlocked in order: dragons chapters all unlock after ch3
-        last = [q for q in ch['quests'] if q['shape'] == 'hexagon']
-        if ch['file'] in ('ch0_landfall', 'ch1_cogs', 'ch2_brass_arcane', 'ch3_skyward'):
-            prev_chapter_last = last[-1]['key']
-        elif ch['file'] == 'ch6_lightning':
-            prev_chapter_last = 'fire_steel'  # final chapter needs at least the first dragonsteel
+        prev_final = ch['final']
     print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS), total, os.path.normpath(OUT)))
 
 if __name__ == '__main__':

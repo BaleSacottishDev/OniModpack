@@ -1,15 +1,16 @@
 # Mod list
 
-103 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+105 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Side: `both` = client + server, `client` = client only (not in the server pack), `server` = server only.
 
-## Core (6)
+## Core (7)
 
 | Mod | Version | Side | Source |
 |---|---|---|---|
 | [create](https://modrinth.com/project/LNytGWDc) | 6.0.10+mc1.21.1 | both | modrinth |
 | [create-aeronautics](https://modrinth.com/project/oWaK0Q19) | 1.3.3+mc1.21.1 | both | modrinth |
+| [creating-space](https://modrinth.com/project/8VQksBiY) | 1.7.23 | both | modrinth |
 | [iceandfire-ce](https://www.curseforge.com/projects/1040076) | 2.2.2 | both | curseforge |
 | [irons-spells-n-spellbooks](https://modrinth.com/project/s4OWxYQQ) | 1.21.1-3.16.4 | both | modrinth |
 | [minecolonies](https://www.curseforge.com/projects/245506) | 1.1.1420 | both | curseforge |
@@ -122,7 +123,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|
 | [complementary-reimagined](https://modrinth.com/project/HVnmMxH1) | r5.10.1 | client | modrinth |
 
-## Libraries (25)
+## Libraries (26)
 
 | Mod | Version | Side | Source |
 |---|---|---|---|
@@ -150,4 +151,5 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [sophisticated-core](https://modrinth.com/project/nmoqTijg) | 1.21.1-1.5.44.2506 | both | modrinth |
 | [structurize](https://www.curseforge.com/projects/298744) | 1.0.840 | both | curseforge |
 | [strut-your-stuff](https://modrinth.com/project/sHO3MhQx) | 1.3.1 | both | modrinth |
+| [towntalk](https://www.curseforge.com/projects/900364) | 1.2.0 | both | curseforge |
 | [uranus](https://modrinth.com/project/3Acxy864) | 2.4.1 | both | modrinth |

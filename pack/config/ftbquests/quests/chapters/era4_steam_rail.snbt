@@ -1,0 +1,104 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "era4_steam_rail"
+	group: ""
+	icon: { count: 1, id: "create:steam_engine" }
+	id: "3337BC25E93F7FD2"
+	order_index: 3
+	quest_links: [ ]
+	subtitle: ["พลังไอน้ำ รถไฟ และการค้า"]
+	title: "ยุคที่ 4: ยุคไอน้ำและราง"
+	quests: [
+		{
+			id: "3C3AF58C956E7EEE"
+			title: "พลังไอน้ำ"
+			icon: { count: 1, id: "create:steam_engine" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["โรงงานใหญ่ต้องใช้ไอน้ำ"]
+			dependencies: ["B305E24723005917"]
+			tasks: [{ id: "BBD39BD558862149", type: "item", item: { count: 1, id: "create:steam_engine" }, count: 2L }, { id: "21FAE6C979D05395", type: "item", item: { count: 1, id: "create:fluid_tank" }, count: 9L }]
+			rewards: [{ id: "D3E4F1635F08183B", type: "xp", xp: 300 }]
+		}
+		{
+			id: "BED6991F80938201"
+			title: "ช่างกล"
+			icon: { count: 1, id: "create:mechanical_crafter" }
+			x: 2.0d
+			y: -1.0d
+			description: ["Mechanical Crafter สำหรับสูตรใหญ่"]
+			dependencies: ["3C3AF58C956E7EEE"]
+			tasks: [{ id: "0503F476CF04F4F8", type: "item", item: { count: 1, id: "create:mechanical_crafter" }, count: 9L }]
+			rewards: [{ id: "44D924AB762DEC8F", type: "xp", xp: 200 }]
+		}
+		{
+			id: "6AF1DE6BC6B03D86"
+			title: "รางรถไฟ"
+			icon: { count: 1, id: "create:track" }
+			x: 2.0d
+			y: 1.0d
+			description: ["เชื่อมเมืองและเหมืองด้วยรถไฟ"]
+			dependencies: ["3C3AF58C956E7EEE"]
+			tasks: [{ id: "F584086E83CFF875", type: "item", item: { count: 1, id: "create:track" }, count: 64L }, { id: "503954D807BB7D87", type: "item", item: { count: 1, id: "create:track_station" }, count: 1L }]
+			rewards: [{ id: "684FEB6EB696E4C7", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B945D7B076E301B9"
+			title: "ขบวนแรก"
+			icon: { count: 1, id: "create:controls" }
+			x: 4.0d
+			y: 1.0d
+			description: ["ประกอบรถไฟที่มี Controls แล้ววิ่งระหว่าง 2 สถานีได้ กด checkmark"]
+			dependencies: ["6AF1DE6BC6B03D86"]
+			tasks: [{ id: "CFD9AE855EF3283A", type: "item", item: { count: 1, id: "create:controls" }, count: 1L }, { id: "61C639C9906BE824", type: "checkmark" }]
+			rewards: [{ id: "08CF70AB08A60A73", type: "xp", xp: 400 }]
+		}
+		{
+			id: "88D4305219C9AAE9"
+			title: "โรงหลอมของอาณาจักร"
+			icon: { count: 1, id: "minecolonies:blockhutsmeltery" }
+			x: 4.0d
+			y: -1.0d
+			description: ["ให้ชาวบ้านช่วยหลอมแร่"]
+			dependencies: ["BED6991F80938201"]
+			tasks: [{ id: "0F781A2F81DD725A", type: "item", item: { count: 1, id: "minecolonies:blockhutsmeltery" }, count: 1L }]
+			rewards: [{ id: "6E6D861217064E5D", type: "xp", xp: 200 }]
+		}
+		{
+			id: "CB1B7136FF6F429E"
+			title: "เงินตราแห่งอาณาจักร"
+			icon: { count: 1, id: "numismatics:bank_terminal" }
+			x: 6.0d
+			y: 1.0d
+			description: ["ตั้งระบบเงินด้วย Create: Numismatics"]
+			dependencies: ["B945D7B076E301B9"]
+			tasks: [{ id: "3854CB4FFB6B280B", type: "item", item: { count: 1, id: "numismatics:bank_terminal" }, count: 1L }]
+			rewards: [{ id: "15903167EAB27A64", type: "xp", xp: 300 }]
+		}
+		{
+			id: "218BD6E07C5015B4"
+			title: "โรงเตี๊ยม"
+			icon: { count: 1, id: "minecolonies:blockhuttavern" }
+			x: 6.0d
+			y: -1.0d
+			description: ["ดึงดูดผู้คนเข้ามาอยู่ในอาณาจักร"]
+			dependencies: ["88D4305219C9AAE9"]
+			tasks: [{ id: "1F56836A4D7261E2", type: "item", item: { count: 1, id: "minecolonies:blockhuttavern" }, count: 1L }]
+			rewards: [{ id: "5AADC2B781A0AFC6", type: "xp", xp: 200 }]
+		}
+		{
+			id: "319B8AB813C9FD45"
+			title: "ศาลาว่าการระดับ 5"
+			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
+			x: 8.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["อัปเกรด Town Hall ให้ถึงระดับ 5 แล้วกด checkmark", "อาณาจักรต้องโตไปพร้อมเทคโนโลยี: ยุคถัดไปจะเปิดเมื่อผ่านเควสนี้"]
+			dependencies: ["CB1B7136FF6F429E", "218BD6E07C5015B4"]
+			tasks: [{ id: "1853F561C89847F2", type: "checkmark" }]
+			rewards: [{ id: "043E0F5ED9B0DB66", type: "xp_levels", xp_levels: 10 }]
+		}
+	]
+}

@@ -1,0 +1,148 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "era8_space"
+	group: ""
+	icon: { count: 1, id: "creatingspace:rocket_engine" }
+	id: "16E3B0F55954677F"
+	order_index: 7
+	quest_links: [ ]
+	subtitle: ["Creating Space: อาณาจักรสู่ดวงดาว"]
+	title: "ยุคที่ 8: ยุคอวกาศ"
+	quests: [
+		{
+			id: "D3BFAFC713D28D59"
+			title: "ฝันถึงดวงดาว"
+			icon: { count: 1, id: "creatingspace:rocket_engineer_table" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["ยุคสุดท้ายของอาณาจักร: สร้างจรวดด้วย Create แล้วไปดวงจันทร์และดาวอังคาร", "เริ่มจาก Rocket Engineer Table สำหรับออกแบบเครื่องยนต์"]
+			dependencies: ["B9A74D4E640E2630"]
+			tasks: [{ id: "AE5B50730340309E", type: "item", item: { count: 1, id: "creatingspace:rocket_engineer_table" }, count: 1L }]
+			rewards: [{ id: "17ADF757BF7680CD", type: "xp", xp: 300 }]
+		}
+		{
+			id: "29356A176605D27C"
+			title: "ออกซิเจนเหลว"
+			icon: { count: 1, id: "creatingspace:air_liquefier" }
+			x: 2.0d
+			y: -1.0d
+			description: ["Air Liquefier แยกอากาศเป็นของเหลว"]
+			dependencies: ["D3BFAFC713D28D59"]
+			tasks: [{ id: "CE920D8059249F78", type: "item", item: { count: 1, id: "creatingspace:air_liquefier" }, count: 1L }, { id: "65AD87B0B23865A5", type: "item", item: { count: 1, id: "creatingspace:liquid_oxygen_bucket" }, count: 1L }]
+			rewards: [{ id: "0FE223F71F672937", type: "xp", xp: 300 }]
+		}
+		{
+			id: "7986ADA75F8823CA"
+			title: "เชื้อเพลิงจรวด"
+			icon: { count: 1, id: "creatingspace:mechanical_electrolyzer" }
+			x: 2.0d
+			y: 1.0d
+			description: ["Mechanical Electrolyzer ทำไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคที่ 7)"]
+			dependencies: ["D3BFAFC713D28D59"]
+			tasks: [{ id: "15650E6049BCB7C5", type: "item", item: { count: 1, id: "creatingspace:mechanical_electrolyzer" }, count: 1L }, { id: "0483E4D2CA31AB25", type: "item", item: { count: 1, id: "creatingspace:liquid_hydrogen_bucket" }, count: 1L }]
+			rewards: [{ id: "6BA09FDD230E9465", type: "xp", xp: 300 }]
+		}
+		{
+			id: "52BA5FFAF748FFD9"
+			title: "เครื่องยนต์จรวด"
+			icon: { count: 1, id: "creatingspace:rocket_engine" }
+			x: 4.0d
+			y: 0.0d
+			description: ["ออกแบบและประกอบเครื่องยนต์จรวด"]
+			dependencies: ["29356A176605D27C", "7986ADA75F8823CA"]
+			tasks: [{ id: "5FAD0BD360C3029C", type: "item", item: { count: 1, id: "creatingspace:rocket_engine" }, count: 1L }]
+			rewards: [{ id: "106C10A59E3EC252", type: "xp", xp: 400 }]
+		}
+		{
+			id: "18D739E181D6FC22"
+			title: "ชุดอวกาศ"
+			icon: { count: 1, id: "creatingspace:basic_spacesuit_helmet" }
+			x: 2.0d
+			y: 3.0d
+			description: ["ชุดอวกาศ + ถังออกซิเจน"]
+			dependencies: ["D3BFAFC713D28D59"]
+			tasks: [{ id: "05DE86F0DAA6162A", type: "item", item: { count: 1, id: "creatingspace:basic_spacesuit_helmet" }, count: 1L }, { id: "2A2AB6E4D13F1DD6", type: "item", item: { count: 1, id: "creatingspace:basic_spacesuit_leggings" }, count: 1L }, { id: "1404FA855650F0AA", type: "item", item: { count: 1, id: "creatingspace:basic_spacesuit_boots" }, count: 1L }, { id: "166865E9B6B22B52", type: "item", item: { count: 1, id: "creatingspace:copper_oxygen_backtank" }, count: 1L }]
+			rewards: [{ id: "C7A112F1E379D350", type: "xp", xp: 300 }]
+		}
+		{
+			id: "082658E2395D56EF"
+			title: "จรวดลำแรก"
+			icon: { count: 1, id: "creatingspace:rocket_controls" }
+			x: 6.0d
+			y: 1.0d
+			description: ["ประกอบจรวดด้วย Rocket Controls + เครื่องยนต์ + ถังเชื้อเพลิง"]
+			dependencies: ["52BA5FFAF748FFD9", "18D739E181D6FC22"]
+			tasks: [{ id: "705DEFFC11C6861C", type: "item", item: { count: 1, id: "creatingspace:rocket_controls" }, count: 1L }]
+			rewards: [{ id: "527B5B66E1C32B86", type: "xp", xp: 400 }]
+		}
+		{
+			id: "700FCCB82BAC8ABF"
+			title: "วงโคจรโลก"
+			icon: { count: 1, id: "minecraft:ender_eye" }
+			x: 8.0d
+			y: 1.0d
+			description: ["ปล่อยจรวดขึ้นสู่วงโคจรโลก"]
+			dependencies: ["082658E2395D56EF"]
+			tasks: [{ id: "E98453F6F5AC391A", type: "dimension", dimension: "creatingspace:earth_orbit" }]
+			rewards: [{ id: "A7832BEF70997ADC", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "C404DC330E82A677"
+			title: "ก้าวแรกบนดวงจันทร์"
+			icon: { count: 1, id: "creatingspace:moon_regolith" }
+			x: 10.0d
+			y: 0.0d
+			description: ["ลงจอดบนดวงจันทร์ แล้วเก็บดินดวงจันทร์กลับมา"]
+			dependencies: ["700FCCB82BAC8ABF"]
+			tasks: [{ id: "5B074405800D2254", type: "dimension", dimension: "creatingspace:the_moon" }, { id: "F1882FD8446CE6B9", type: "item", item: { count: 1, id: "creatingspace:moon_regolith" }, count: 16L }]
+			rewards: [{ id: "58CF487EFA085296", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "D201519C91414C8A"
+			title: "ฐานบนดวงจันทร์"
+			icon: { count: 1, id: "creatingspace:oxygen_sealer" }
+			x: 12.0d
+			y: -1.0d
+			description: ["สร้างฐานที่มีออกซิเจน (Oxygen Sealer) แล้วกด checkmark"]
+			dependencies: ["C404DC330E82A677"]
+			tasks: [{ id: "89EB2246BAD023D4", type: "item", item: { count: 1, id: "creatingspace:oxygen_sealer" }, count: 1L }, { id: "B2D6D52B7A80ED9A", type: "checkmark" }]
+			rewards: [{ id: "FBB7F60452F70534", type: "xp", xp: 500 }]
+		}
+		{
+			id: "A7BF89C1FB19508A"
+			title: "ชุดอวกาศขั้นสูง"
+			icon: { count: 1, id: "creatingspace:advanced_spacesuit_helmet" }
+			x: 12.0d
+			y: 1.0d
+			description: ["สำหรับดาวที่โหดกว่า"]
+			dependencies: ["C404DC330E82A677"]
+			tasks: [{ id: "0C7307C2DDB1ECEF", type: "item", item: { count: 1, id: "creatingspace:advanced_spacesuit_helmet" }, count: 1L }]
+			rewards: [{ id: "7B2CD9A8AF4B564F", type: "xp", xp: 400 }]
+		}
+		{
+			id: "DED55CF48EF04F4C"
+			title: "ดาวอังคาร"
+			icon: { count: 1, id: "creatingspace:mars_regolith" }
+			x: 14.0d
+			y: 0.0d
+			description: ["เดินทางสู่ดาวอังคาร"]
+			dependencies: ["A7BF89C1FB19508A", "D201519C91414C8A"]
+			tasks: [{ id: "1EB852C69E2726AE", type: "dimension", dimension: "creatingspace:mars" }, { id: "E0A1A2E7A723BF87", type: "item", item: { count: 1, id: "creatingspace:mars_regolith" }, count: 16L }]
+			rewards: [{ id: "D341C1DC3050F614", type: "xp_levels", xp_levels: 20 }]
+		}
+		{
+			id: "9EF68F092A00FCF8"
+			title: "อาณาจักรแห่งดวงดาว"
+			icon: { count: 1, id: "iceandfire:dragonsteel_fire_block" }
+			x: 16.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["ปักธงอาณาจักรบนดาวอังคาร: ตั้ง Colony Banner และ Waystone ที่ฐานดาวอังคาร แล้วกด checkmark", "", "จากค่ายเสบียงสู่ดวงดาว — คุณคือราชาแห่งอาณาจักรมังกรเหล็ก!"]
+			dependencies: ["DED55CF48EF04F4C"]
+			tasks: [{ id: "68161275D5D8D016", type: "item", item: { count: 1, id: "minecolonies:colony_banner" }, count: 1L }, { id: "1DD56FF5949EB6BE", type: "checkmark" }]
+			rewards: [{ id: "1AB396208824FCCA", type: "xp_levels", xp_levels: 30 }]
+		}
+	]
+}
