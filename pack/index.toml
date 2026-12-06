@@ -504,6 +504,11 @@ hash = "1e66f33eb30a1dc5530b2f25391bdcae4aba9d0f9d5e42e187cfe81221fcee91"
 metafile = true
 
 [[files]]
+file = "mods/dwarfs-tyranny.pw.toml"
+hash = "03c2ed0fbe5b2eab457dc5b0a7f3849ad828e6690ddcfdc6ea8008163a7ddf08"
+metafile = true
+
+[[files]]
 file = "mods/dynamic-fps.pw.toml"
 hash = "ae6fd52d8bdcbeca5bbe6db840f22f92c1928fe0fda22017b19612b9b00a245a"
 metafile = true
@@ -689,6 +694,16 @@ hash = "3f44721c554a06b9e922c6102bed6402fed57d6d340de0299ee4237544724c48"
 metafile = true
 
 [[files]]
+file = "mods/kaleidoscope-world-liquor.pw.toml"
+hash = "8bdb60823e0b9bc18e9c55964908911af80cb8f358b22d9e68fa88a0e5a04525"
+metafile = true
+
+[[files]]
+file = "mods/kaleidoscopetavern.pw.toml"
+hash = "64b32907185ca1477a4f1335af4cc3068c4ea9e5ea537ce408b360d595609acc"
+metafile = true
+
+[[files]]
 file = "mods/kobolds.pw.toml"
 hash = "0700812dd57b9450a94bce885ffb46d4e40dd75a55bde112f9335fa3feebec5e"
 metafile = true
@@ -771,6 +786,11 @@ metafile = true
 [[files]]
 file = "mods/my-nethers-delight.pw.toml"
 hash = "cf98a93ea429786de97d9d7b70c72468909e0b9d1799def65b7c29c419c8d362"
+metafile = true
+
+[[files]]
+file = "mods/naturalist.pw.toml"
+hash = "607da40a1b301721af35c07c3ee5eb06f82c2a13722037d0cd7d2584ab2dbe57"
 metafile = true
 
 [[files]]
