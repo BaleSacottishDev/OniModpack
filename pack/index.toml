@@ -10,7 +10,7 @@ hash = "77dc20d7de8aecaba30cbbc9364c8563f92c2b4bd330a114a94cb9bc2ffc4f56"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
-hash = "09d6fff5e1d29516fa1b4b761036082b3677aad1f1eaecc41504d1fc76555e62"
+hash = "e5dc1977e0fad775fb70b09da8d79959b0ff98004530caedb159876c2bdd0b53"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_founding.snbt"
@@ -58,7 +58,7 @@ hash = "f9d86bc6a5d7f11a30791af4c95874e0901ce6c35b6d6366e43059580bc8fe45"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "22dda664ccbf989f60915b89fac374f6aa36730a6cf60d8f9c295fe921b4d496"
+hash = "91e54bb9424df193c11205362cf75468112c17d482344402f4bc495306c6e1bd"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
@@ -81,8 +81,18 @@ hash = "716d930feff599bf9ce732e05979fbae8025dc8a3c13ccf4f1cb207a70883bc6"
 metafile = true
 
 [[files]]
+file = "mods/archies-dinosaurs.pw.toml"
+hash = "a198ce43d191ea0e76747668518c59c9e00647462565811aa642d4ea3d0fa2e1"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
+metafile = true
+
+[[files]]
+file = "mods/astemir-re-lib.pw.toml"
+hash = "4b3fc257c9fcae648740534219d3e1e6e3f3d2755ab0a0e8ad0d153e1a457261"
 metafile = true
 
 [[files]]
