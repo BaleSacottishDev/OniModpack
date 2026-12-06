@@ -40,10 +40,10 @@ tail -n +2 "$ROOT/mods.csv" | while IFS=, read -r source slug pid vid side group
   fi
 done
 
-# report metadata that packwiz added on its own (dependencies not listed in mods.csv)
+# mods.csv is the source of truth: remove metadata for anything not listed (removed mods, auto-added deps)
 for f in $(find . -name '*.pw.toml'); do
   id="$(grep -E '^(mod-id|project-id) = ' "$f" | head -n1 | sed -E 's/.*= "?([^"]*)"?/\1/')"
-  grep -q ",$id," "$ROOT/mods.csv" || echo "WARNING: $f is not listed in mods.csv (auto-added dependency?)"
+  grep -q ",$id," "$ROOT/mods.csv" || { echo "REMOVING $f (not listed in mods.csv)"; rm -f "$f"; }
 done
 
 "$PACKWIZ" refresh
