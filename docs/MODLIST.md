@@ -1,6 +1,6 @@
 # Mod list
 
-147 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+149 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -100,13 +100,14 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [ISS: Magic From The East](https://www.curseforge.com/projects/1224162) | WarFhran | ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่ | 1.1.5 | both | curseforge |
 | [Dark Doppelganger](https://modrinth.com/project/2vzHL83v) | Bandit-bytes | บอสเวทมนตร์ที่หน้าตาเหมือนผู้เล่น (ส่วนเสริม Iron's Spells) | 4.6.0-1.21.1 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (3)
+## Monsters & bosses (มอนสเตอร์และบอส) (4)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [L_Ender's Cataclysm](https://modrinth.com/project/46KJle7n) | mcl_ender | ดันเจี้ยนยากพร้อมบอส เช่น Ignis, Harbinger, Leviathan, Netherite Monstrosity | 3.33 | both | modrinth |
 | [Bosses of Mass Destruction](https://modrinth.com/project/hFUzfDsn) | CerbonXD | บอส 4 ตัว ได้แก่ Night Lich, Obsidilith, Gauntlet และ Void Blossom | 1.3.3 | both | modrinth |
 | [Born in Chaos](https://modrinth.com/project/1kcHy4de) | Mongoose_artist | มอนสเตอร์สายสยองขวัญที่มีความสามารถเฉพาะตัว | 1.7.6 | both | modrinth |
+| [Archie's Dinosaurs](https://modrinth.com/project/RQU6eQq9) | EternalCreations | ไดโนเสาร์ที่ฝึกให้เชื่อง ขี่ และใช้สู้ได้ แต่ละสายพันธุ์ผสมกับไบโอมต่าง ๆ เช่น Sculk, Coral, Obsidian และ Chorus มีชุดเกราะกับอาวุธจากชิ้นส่วนไดโนเสาร์ | 1.0.8 | both | modrinth |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (8)
 
@@ -183,7 +184,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (40)
+## Libraries (41)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -227,3 +228,4 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Caelus API](https://modrinth.com/project/40FYwb4z) | TheIllusiveC4 | API ปีกและการบิน (HazentouveLib ใช้) | 7.0.1+1.21.1 | both | modrinth |
 | [Apothic Attributes](https://modrinth.com/project/DGaH8Rh0) | Shadows_of_Fire | ระบบค่าสถานะเพิ่มเติม เช่น คริติคอลและดูดเลือด (Hazen 'n Stuff ต้องใช้) | 1.21.1-2.11.0 | both | modrinth |
 | [Placebo](https://modrinth.com/project/tCkE8p2N) | Shadows_of_Fire | ไลบรารีของ Apothic Attributes | 1.21.1-9.9.4 | both | modrinth |
+| [AstemirLib RE](https://modrinth.com/project/xMZpvyiF) | AstemirDev | ไลบรารีแอนิเมชันของ Archie's Dinosaurs | NeoForge-1.21.1-1.2.988-SNAPSHOT | both | modrinth |
