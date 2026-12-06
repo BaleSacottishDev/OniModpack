@@ -1,6 +1,6 @@
 # Mod list
 
-116 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+115 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Side: `both` = client + server, `client` = client only (not in the server pack), `server` = server only.
 
@@ -27,7 +27,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [neo-origins](https://modrinth.com/project/RUtQ9kfe) | v2.2.44+1.21.1 | both | modrinth |
 | [villager-recruits](https://modrinth.com/project/WOg9lm4u) | 1.15.2 | both | modrinth |
 
-## Create addons (36)
+## Create addons (35)
 
 | Mod | Version | Side | Source |
 |---|---|---|---|
@@ -51,7 +51,6 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [create-mechanical-extruder](https://modrinth.com/project/hGAlcCDJ) | 1.21.1-2.2.2-6.0.10 | both | modrinth |
 | [create-misc-and-things](https://modrinth.com/project/uWrs8XlB) | 4.1.1 | both | modrinth |
 | [create-new-age](https://modrinth.com/project/FTeXqI9v) | 1.2.0+mc1.21.1 | both | modrinth |
-| [create-ore-excavation](https://modrinth.com/project/ResbpANg) | 1.21.1-1.6.8 | both | modrinth |
 | [create-power-loader](https://modrinth.com/project/wPQ6GgFE) | 2.0.5-mc1.21.1 | both | modrinth |
 | [create-railways-navigator](https://modrinth.com/project/Dq3STxps) | 0.10.1-beta+1.21.1-neoforge | both | modrinth |
 | [create-steam-n-rails-1.21.1](https://modrinth.com/project/L3Jv0QZI) | 0.2.1+neoforge-mc1.21.1 | both | modrinth |

@@ -22,13 +22,13 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 
 ## 1. ผู้เล่นคนเดียว (Prism Launcher — แนะนำ)
 
-1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.4.4.mrpack`
+1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.4.5.mrpack`
 2. ตั้ง RAM **8 GB** (ค่าที่ใช้ทดสอบ):
    คลิกขวา instance แล้วเลือก **Edit** จากนั้นไปที่ **Settings** แล้วเปิดแท็บ **Java**
    ติ๊ก **Memory** แล้วตั้ง **Minimum memory allocation = 4096 MB** และ **Maximum memory allocation = 8192 MB**
    ในแท็บเดียวกัน ตั้ง Java เป็น **Java 21** (กด Auto-detect หรือ Download)
 3. เปิดเกม ครั้งแรกจะช้า (2–5 นาที) เป็นเรื่องปกติ
-4. *(ทางเลือก CurseForge app)*: Create Custom Profile แล้วกด Import เลือก `Dragonfall-Kingdom-0.4.4-curseforge.zip`
+4. *(ทางเลือก CurseForge app)*: Create Custom Profile แล้วกด Import เลือก `Dragonfall-Kingdom-0.4.5-curseforge.zip`
    ตั้ง RAM 8 GB: กดรูปเฟือง (**Settings**) มุมล่างซ้าย แล้วไปที่ **Minecraft** จากนั้นเลื่อนหา **Java Settings**
    ลาก **Allocated Memory** ไปที่ **8192 MB** (หรือในหน้า profile กด ⋮ แล้วเลือก Profile Options แล้วปิด "Use System Memory Settings" เพื่อตั้งเฉพาะแพ็คนี้)
 
@@ -50,7 +50,7 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 
 ## 2. เซิร์ฟเวอร์ (dedicated)
 
-1. แตก `Dragonfall-Kingdom-0.4.4-server.zip` ไปไว้ในโฟลเดอร์ใหม่
+1. แตก `Dragonfall-Kingdom-0.4.5-server.zip` ไปไว้ในโฟลเดอร์ใหม่
 2. ติดตั้ง **Java 21** (เซิร์ฟเวอร์ตั้ง RAM สูงสุด 8 GB ไว้แล้วใน `user_jvm_args.txt` ถ้ารัน client กับ server บนเครื่องเดียวกัน เครื่องควรมี RAM อย่างน้อย 16 GB)
 3. เปิด `eula.txt` → อ่าน https://aka.ms/MinecraftEULA → แก้เป็น `eula=true`
 4. Windows: ดับเบิลคลิก `start.bat` / Linux, macOS: `./start.sh`
@@ -85,6 +85,8 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 **ส่งอะไรมาให้ช่วยดู:** ลิงก์จาก Crash Assistant หรือไฟล์ `crash-reports/` ล่าสุดกับ `logs/latest.log` (และ `logs/kubejs/server.log` ถ้าเป็นเรื่องสูตร) บอกด้วยว่าเป็น client หรือ server และกำลังทำอะไรอยู่
 
 ## ความเสี่ยงที่รู้อยู่แล้ว
+
+- **ตัดออกแล้ว: Create Ore Excavation** ชนกับ KubeJS Create (ทั้งคู่ลงทะเบียน type wrapper ของ `ProcessingOutput` ซ้ำกัน ทำให้ KubeJS โหลดไม่ขึ้น) เจอจากการทดสอบเซิร์ฟเวอร์อัตโนมัติ
 
 - **Sodium 0.8 + Iris บน NeoForge** กับ Create/Aeronautics: modpack อ้างอิง (Create Aeronautics Expanded/Skybound) ใช้คู่นี้ได้
   แต่ถ้าเจอปัญหาการเรนเดอร์ ให้ลบ `iris` และ shader ก่อน แล้วค่อยลอง `sodium`
