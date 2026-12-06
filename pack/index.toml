@@ -6,7 +6,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
-hash = "8bc07e2f4f355a10dc926cdc1573195f406770dc422e3877f8d250b47e028795"
+hash = "77dc20d7de8aecaba30cbbc9364c8563f92c2b4bd330a114a94cb9bc2ffc4f56"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -42,11 +42,11 @@ hash = "b03bfabdf05c78108726daa88c7e80a2c72ef7c94b71098f3a88ddb4fa0c0327"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era8_space.snbt"
-hash = "f721022bb259769fe14b81ff58c8ec9f5be7686200389bbe94e78203a5cf079b"
+hash = "7654bdec1242ed771947ad2636ece262ce4eadae694c7d60bd3a4cb4c999c33d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/factions.snbt"
-hash = "4514b7b0ed44104420d8ed98bf23757d3ddce7c78db05ff148c063c23459aa2d"
+hash = "8f98209bae3eae8873c97e34bf43497dfb5382bb1f63df2f3532bb90afb753aa"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -58,7 +58,7 @@ hash = "f9d86bc6a5d7f11a30791af4c95874e0901ce6c35b6d6366e43059580bc8fe45"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "605d0508191645dd29858afc0962ec67e5af02f2c42d8410f4d6dd2852c44ecf"
+hash = "22dda664ccbf989f60915b89fac374f6aa36730a6cf60d8f9c295fe921b4d496"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
