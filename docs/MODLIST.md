@@ -201,7 +201,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Searchables](https://modrinth.com/project/fuuu3xnx) | jaredlll08 | ไลบรารีช่องค้นหาและตัวกรอง (ใช้กับ Controlling) | 1.0.2 | client | modrinth |
 | [Xaero's Minimap](https://modrinth.com/project/1bokaNcj) | thexaero | มินิแมปมุมจอ แสดงผู้เล่น มอนสเตอร์ และจุดที่บันทึกไว้ | neoforge-1.21.1-26.6.0 | client | modrinth |
 | [Xaero's World Map](https://modrinth.com/project/NcUtCpym) | thexaero | แผนที่เต็มจอของบริเวณที่สำรวจแล้ว | neoforge-1.21.1-1.47.0 | client | modrinth |
-| [Cinematic Interactions](https://www.curseforge.com/projects/1743441) | XiaoCraft, Meridusk | แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก ร่ายเอนแชนต์ และอ่านหนังสือ (ฝั่งเครื่องผู้เล่น) | 0.18.30 | client | curseforge |
+| [Cinematic Interactions](https://www.curseforge.com/projects/1743441) | XiaoCraft, Meridusk | แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก และอ่านหนังสือ (ปิดฉากโต๊ะเอนแชนต์ไว้ เพราะชนกับ Apotheosis) | 0.18.30 | client | curseforge |
 | [Polymorph](https://modrinth.com/project/tagwiZkJ) | TheIllusiveC4 | เมื่อสูตรคราฟต์ชนกัน (วัตถุดิบเหมือนกันแต่ได้ของต่างกัน) จะมีปุ่มให้กดเลือกว่าจะคราฟต์ของชิ้นไหน | 1.1.0+1.21.1 | both | modrinth |
 | [Almost Unified](https://modrinth.com/project/sdaSaQEz) | Relentless | รวมแร่ แท่งโลหะ และวัตถุดิบที่ซ้ำกันจากหลายมอด (เช่น Steel, Silver) ให้เหลือแบบเดียว สูตรทุกมอดใช้ร่วมกันได้ | 1.21.1-1.4.2+neoforge | both | modrinth |
 | [Corpse](https://modrinth.com/project/WrpuIfhw) | henkelmax | เมื่อตายจะเหลือศพที่เก็บของไว้ให้ ของไม่หล่นกระจายหรือหายไป | neoforge-1.21.1-1.1.22 | both | modrinth |

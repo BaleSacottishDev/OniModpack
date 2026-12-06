@@ -1,0 +1,7 @@
+# Dragonfall Kingdom: Cinematic Interactions opens the enchanting table through the vanilla
+# menu call, which drops the table position that Apothic Enchanting's menu needs
+# (client crash "buf is null" in Placebo MenuUtil$PosFactory). Keep the enchanting scene off;
+# the normal Apotheosis enchanting window is used instead. Other scenes keep their defaults.
+[scenes]
+	[scenes.blocks]
+		enchanting = false
