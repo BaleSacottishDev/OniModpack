@@ -213,7 +213,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Strut Your Stuff](https://modrinth.com/project/sHO3MhQx) | cakeGit | ไลบรารีบล็อกค้ำยันที่ลากระหว่างสองจุด | 1.3.1 | both | modrinth |
 | [TownTalk](https://www.curseforge.com/projects/900364) | Raycoms (LDTTeam) | เพิ่มเสียงพูดให้ชาวอาณานิคม MineColonies | 1.2.0 | both | curseforge |
 | [Uranus](https://modrinth.com/project/3Acxy864) | IAFEnvoy | ไลบรารีแอนิเมชันของ Ice and Fire CE | 2.4.1 | both | modrinth |
-| [HazentouveLib](https://modrinth.com/project/nZaIUw7C) | Hazezntouvel | ไลบรารีของ Hazen 'n Stuff | 1.0.9 | both | modrinth |
+| [HazentouveLib](https://modrinth.com/project/nZaIUw7C) | Hazezntouvel | ไลบรารีของ Hazen 'n Stuff | 1.0.6 | both | modrinth |
 | [Ace's Spell Utils](https://modrinth.com/project/7Jy4rK9m) | AceTheEldritchKing | ไลบรารีของส่วนเสริม Iron's Spells | 1.2.7.5-1.21.1 | both | modrinth |
 | [AzureLib](https://modrinth.com/project/7zlUOZvb) | AzureDoom | ไลบรารีแอนิเมชัน (ส่วนเสริม Iron's Spells ใช้) | 3.2.10 | both | modrinth |
 | [Lionfish API](https://modrinth.com/project/FoVacERa) | mcl_ender | ไลบรารีของ L_Ender's Cataclysm | 3.1 | both | modrinth |
