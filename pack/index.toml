@@ -727,11 +727,6 @@ hash = "aa89e067824ca42d818a81a6d02ce5296ce662d834c35dd2ff0d81189d3bc3f9"
 metafile = true
 
 [[files]]
-file = "mods/touhou-little-maid-spell.pw.toml"
-hash = "0ffb6b441e094f483e21e10d3be44ed19f236732ccd7663d0a2c9baed98302b3"
-metafile = true
-
-[[files]]
 file = "mods/touhou-little-maid.pw.toml"
 hash = "a460d5c137baac66533683e934edbce808da4ac79686518ae0801a579077fe01"
 metafile = true
