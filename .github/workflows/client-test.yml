@@ -1,0 +1,83 @@
+name: Client smoke test
+
+# Boots the real client (with every client-side mod) headless via HeadlessMC + Xvfb,
+# joins a singleplayer world with mc-runtime-test and fails on a crash.
+# Run by hand: Actions -> Client smoke test -> Run workflow. "exclude" lets you leave out
+# mods (space-separated packwiz file names without .pw.toml) to find which one causes a crash.
+on:
+  workflow_dispatch:
+    inputs:
+      exclude:
+        description: "Mods to leave out (space-separated, e.g. 'kaleidoscope-world-liquor naturalist')"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install packwiz
+        run: |
+          go install github.com/packwiz/packwiz@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Leave out mods
+        if: inputs.exclude != ''
+        run: |
+          for m in ${{ inputs.exclude }}; do
+            f="pack/mods/$m.pw.toml"
+            if [ -f "$f" ]; then rm "$f"; echo "left out $m"; else echo "::warning::$f not found"; fi
+          done
+
+      - name: Install client-side mods and configs into run/
+        run: |
+          (cd pack && packwiz refresh)
+          curl -fsSL -o bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          (cd pack && packwiz serve --port 8089) & SERVE_PID=$!
+          for i in $(seq 1 30); do curl -fs http://localhost:8089/pack.toml >/dev/null && break; sleep 1; done
+          mkdir -p run
+          (cd run && java -jar ../bootstrap.jar -g -s client http://localhost:8089/pack.toml)
+          kill $SERVE_PID || true
+          echo "client mods: $(ls run/mods/*.jar | wc -l)"
+
+      - name: Run client (HeadlessMC + mc-runtime-test)
+        uses: headlesshq/mc-runtime-test@4.5.1
+        with:
+          mc: 1.21.1
+          modloader: neoforge
+          mc-runtime-test: neoforge
+          java: "21"
+          cache-mc: "false"
+          headlessmc-command: '--jvm "-Djava.awt.headless=true -Xmx10G -Xms2G"'
+
+      - name: Show crash report
+        if: always()
+        run: |
+          ls run/crash-reports 2>/dev/null && for f in run/crash-reports/*.txt; do echo "=== $f"; sed -n '1,80p' "$f"; done || echo "no crash reports"
+          grep -nE 'Exception caught during firing|Duplicate client extensions|ModLoadingException' run/logs/latest.log | head -n 20 || true
+
+      - name: Upload client logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-test-logs
+          path: |
+            run/logs/
+            run/crash-reports/
+          if-no-files-found: ignore
