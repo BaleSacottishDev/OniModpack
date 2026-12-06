@@ -144,3 +144,5 @@ ntgl	NTGL	jetug	ไลบรารีของ Create: Gunsmithing
 caelus	Caelus API	TheIllusiveC4	API ปีกและการบิน (HazentouveLib ใช้)
 apothic-attributes	Apothic Attributes	Shadows_of_Fire	ระบบค่าสถานะเพิ่มเติม เช่น คริติคอลและดูดเลือด (Hazen 'n Stuff ต้องใช้)
 placebo	Placebo	Shadows_of_Fire	ไลบรารีของ Apothic Attributes
+polymorph	Polymorph	TheIllusiveC4	เมื่อสูตรคราฟต์ชนกัน (วัตถุดิบเหมือนกันแต่ได้ของต่างกัน) จะมีปุ่มให้กดเลือกว่าจะคราฟต์ของชิ้นไหน
+almostunified	Almost Unified	Relentless	รวมแร่ แท่งโลหะ และวัตถุดิบที่ซ้ำกันจากหลายมอด (เช่น Steel, Silver) ให้เหลือแบบเดียว สูตรทุกมอดใช้ร่วมกันได้

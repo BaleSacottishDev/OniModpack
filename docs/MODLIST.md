@@ -1,6 +1,6 @@
 # Mod list
 
-145 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+147 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -138,7 +138,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (10)
+## Quality of life (12)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -152,6 +152,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Xaero's Minimap](https://modrinth.com/project/1bokaNcj) | thexaero | มินิแมปมุมจอ แสดงผู้เล่น มอนสเตอร์ และจุดที่บันทึกไว้ | neoforge-1.21.1-26.6.0 | client | modrinth |
 | [Xaero's World Map](https://modrinth.com/project/NcUtCpym) | thexaero | แผนที่เต็มจอของบริเวณที่สำรวจแล้ว | neoforge-1.21.1-1.47.0 | client | modrinth |
 | [Cinematic Interactions](https://www.curseforge.com/projects/1743441) | XiaoCraft, Meridusk | แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก ร่ายเอนแชนต์ และอ่านหนังสือ (ฝั่งเครื่องผู้เล่น) | 0.18.30 | client | curseforge |
+| [Polymorph](https://modrinth.com/project/tagwiZkJ) | TheIllusiveC4 | เมื่อสูตรคราฟต์ชนกัน (วัตถุดิบเหมือนกันแต่ได้ของต่างกัน) จะมีปุ่มให้กดเลือกว่าจะคราฟต์ของชิ้นไหน | 1.1.0+1.21.1 | both | modrinth |
+| [Almost Unified](https://modrinth.com/project/sdaSaQEz) | Relentless | รวมแร่ แท่งโลหะ และวัตถุดิบที่ซ้ำกันจากหลายมอด (เช่น Steel, Silver) ให้เหลือแบบเดียว สูตรทุกมอดใช้ร่วมกันได้ | 1.21.1-1.4.2+neoforge | both | modrinth |
 
 ## Debug / crash helpers (3)
 
