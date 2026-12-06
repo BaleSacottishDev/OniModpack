@@ -1,0 +1,214 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "boss_hunt"
+	group: ""
+	icon: { count: 1, id: "cataclysm:ignitium_ingot" }
+	id: "4A8E2C35E49876BF"
+	order_index: 9
+	quest_links: [ ]
+	subtitle: ["มอนสเตอร์และบอสทั่วอาณาจักร ยิ่งอาณาจักรโต ศัตรูก็ยิ่งแข็ง"]
+	title: "ภาคเสริม: ล่าบอส"
+	quests: [
+		{
+			id: "EB04978EC8BD4A29"
+			title: "กิลด์นักล่า"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["โลกนี้มีทั้งมอนสเตอร์สยองขวัญ (Born in Chaos) ดันเจี้ยนบอส (L_Ender's Cataclysm) และบอสโบราณ (Bosses of Mass Destruction)", "ใช้ Better Combat ฟันเป็นคอมโบได้ อาวุธต่างชนิดมีท่าต่างกัน กด checkmark เพื่อเปิดกิลด์"]
+			dependencies: ["7FAF341136AD899F"]
+			tasks: [{ id: "3023552D0ACF810B", type: "checkmark" }]
+			rewards: [{ id: "55089C985D11B7A5", type: "xp", xp: 100 }]
+		}
+		{
+			id: "7333DCBE7D049CC5"
+			title: "คืนแห่งความโกลาหล"
+			icon: { count: 1, id: "minecraft:carved_pumpkin" }
+			x: 2.0d
+			y: -2.0d
+			description: ["มอนสเตอร์ของ Born in Chaos ออกล่าในคืนมืด ปราบ Decaying Zombie 10 ตัว"]
+			dependencies: ["EB04978EC8BD4A29"]
+			tasks: [{ id: "52A54974EA5B693A", type: "kill", entity: "born_in_chaos_v1:decaying_zombie", value: 10L }]
+			rewards: [{ id: "835272B4043D5169", type: "xp", xp: 200 }]
+		}
+		{
+			id: "010B4DE14E6F7518"
+			title: "ผู้เรียกกระดูก"
+			icon: { count: 1, id: "minecraft:bone" }
+			x: 4.0d
+			y: -2.0d
+			description: ["ปราบ Supreme Bonescaller"]
+			dependencies: ["7333DCBE7D049CC5", "C9B4C6C0AE961F54"]
+			tasks: [{ id: "C843DCAAB969709E", type: "kill", entity: "born_in_chaos_v1:supreme_bonescaller", value: 1L }]
+			rewards: [{ id: "A0271EE73A5B43A5", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "5A285B1202111507"
+			title: "ลอร์ดหัวฟักทอง"
+			icon: { count: 1, id: "minecraft:jack_o_lantern" }
+			x: 6.0d
+			y: -2.0d
+			description: ["ปราบ Lord Pumpkinhead ราชาแห่งคืนฮาโลวีน"]
+			dependencies: ["010B4DE14E6F7518", "B305E24723005917"]
+			tasks: [{ id: "0CA5E7C36339CB18", type: "kill", entity: "born_in_chaos_v1:lord_pumpkinhead", value: 1L }]
+			rewards: [{ id: "4FD0FBF00E750B83", type: "xp_levels", xp_levels: 8 }]
+		}
+		{
+			id: "F18F6924EE8E5EB6"
+			title: "Night Lich"
+			icon: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }
+			x: 2.0d
+			y: 0.0d
+			description: ["บอสโบราณแห่งหิมะ ปราบแล้วเก็บ Ancient Anima"]
+			dependencies: ["EB04978EC8BD4A29", "B305E24723005917"]
+			tasks: [{ id: "8151BFC9E15FE9F7", type: "kill", entity: "bosses_of_mass_destruction:lich", value: 1L }, { id: "47716D521C916A6B", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }, count: 1L }]
+			rewards: [{ id: "A20E36FB65D4E899", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "7DBC93848E77C4E2"
+			title: "Obsidilith"
+			icon: { count: 1, id: "bosses_of_mass_destruction:obsidian_heart" }
+			x: 4.0d
+			y: 0.0d
+			description: ["เสาหินออบซิเดียนมีชีวิต ปราบแล้วเก็บ Obsidian Heart"]
+			dependencies: ["F18F6924EE8E5EB6"]
+			tasks: [{ id: "CB29263CE939D3C8", type: "kill", entity: "bosses_of_mass_destruction:obsidilith", value: 1L }, { id: "CCFCB1932B2F4BDE", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:obsidian_heart" }, count: 1L }]
+			rewards: [{ id: "9D16B96D3B5A3454", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "DA4BC12F54B4CC03"
+			title: "Gauntlet"
+			icon: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }
+			x: 6.0d
+			y: 0.0d
+			description: ["ถุงมือยักษ์แห่งเนเธอร์ ปราบแล้วเก็บ Blazing Eye"]
+			dependencies: ["7DBC93848E77C4E2"]
+			tasks: [{ id: "7467DEA9B13092C5", type: "kill", entity: "bosses_of_mass_destruction:gauntlet", value: 1L }, { id: "5759AE50604BF5F2", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }, count: 1L }]
+			rewards: [{ id: "96E001D69B87E731", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "7F4832BF4E345975"
+			title: "Void Blossom"
+			icon: { count: 1, id: "bosses_of_mass_destruction:void_thorn" }
+			x: 8.0d
+			y: 0.0d
+			description: ["ดอกไม้แห่งความว่างเปล่าใต้ดิน ปราบแล้วเก็บ Void Thorn"]
+			dependencies: ["DA4BC12F54B4CC03"]
+			tasks: [{ id: "D331D073AE203C9E", type: "kill", entity: "bosses_of_mass_destruction:void_blossom", value: 1L }, { id: "3153CBA0A832AC70", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:void_thorn" }, count: 1L }]
+			rewards: [{ id: "827325A2787EFB00", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "2B88553CBD0A66AD"
+			title: "อสูรเนเธอไรต์"
+			icon: { count: 1, id: "minecraft:netherite_ingot" }
+			x: 2.0d
+			y: 2.0d
+			description: ["ปราบ Netherite Monstrosity ใน Soul Black Smith"]
+			dependencies: ["EB04978EC8BD4A29", "319B8AB813C9FD45"]
+			tasks: [{ id: "2E669169EF220EE0", type: "kill", entity: "cataclysm:netherite_monstrosity", value: 1L }]
+			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "1753F379A445F45A"
+			title: "Ignis อัศวินเพลิง"
+			icon: { count: 1, id: "cataclysm:ignitium_ingot" }
+			x: 4.0d
+			y: 2.0d
+			description: ["ปราบ Ignis แล้วนำ Ignitium Ingot กลับมา"]
+			dependencies: ["2B88553CBD0A66AD"]
+			tasks: [{ id: "E5D80CC3A6CE4F36", type: "kill", entity: "cataclysm:ignis", value: 1L }, { id: "2E69AAADE3D1C9F0", type: "item", item: { count: 1, id: "cataclysm:ignitium_ingot" }, count: 1L }]
+			rewards: [{ id: "DBA66748E68D6009", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "A2DD23B8F855F12B"
+			title: "Harbinger จักรกลวันสิ้นโลก"
+			icon: { count: 1, id: "cataclysm:witherite_ingot" }
+			x: 6.0d
+			y: 2.0d
+			description: ["หุ่นจักรกลมหาประลัยจากอดีต พิสูจน์ว่าเครื่องจักรของอาณาจักรเหนือกว่า", "ปราบ The Harbinger แล้วนำ Witherite Ingot กลับมา"]
+			dependencies: ["1753F379A445F45A", "B9A74D4E640E2630"]
+			tasks: [{ id: "0BC62E7E31F243D9", type: "kill", entity: "cataclysm:the_harbinger", value: 1L }, { id: "A89D23C537C812BE", type: "item", item: { count: 1, id: "cataclysm:witherite_ingot" }, count: 1L }]
+			rewards: [{ id: "8E9AA0FF9AD6869F", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "7506D534209D12E7"
+			title: "ผู้พิทักษ์แห่ง End"
+			icon: { count: 1, id: "cataclysm:void_core" }
+			x: 6.0d
+			y: 4.0d
+			description: ["ปราบ Ender Guardian แล้วนำ Void Core กลับมา"]
+			dependencies: ["1753F379A445F45A"]
+			tasks: [{ id: "7CAC4FA86BE7DAA1", type: "kill", entity: "cataclysm:ender_guardian", value: 1L }, { id: "12724241DA90F88B", type: "item", item: { count: 1, id: "cataclysm:void_core" }, count: 1L }]
+			rewards: [{ id: "161FAE7059AEB476", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "64A65DC80F32CE66"
+			title: "Leviathan แห่งห้วงลึก"
+			icon: { count: 1, id: "minecraft:heart_of_the_sea" }
+			x: 8.0d
+			y: 2.0d
+			description: ["ปราบ The Leviathan ในเมืองที่จมใต้ทะเล"]
+			dependencies: ["A2DD23B8F855F12B"]
+			tasks: [{ id: "4D7AF682EF7C17BA", type: "kill", entity: "cataclysm:the_leviathan", value: 1L }]
+			rewards: [{ id: "DF46B393C124D30D", type: "xp_levels", xp_levels: 20 }]
+		}
+		{
+			id: "19FCC425C75B9246"
+			title: "ซากโบราณแห่งทะเลทราย"
+			icon: { count: 1, id: "minecraft:sand" }
+			x: 4.0d
+			y: 4.0d
+			description: ["ปราบ Ancient Remnant"]
+			dependencies: ["2B88553CBD0A66AD"]
+			tasks: [{ id: "EABEC0270CCEC782", type: "kill", entity: "cataclysm:ancient_remnant", value: 1L }]
+			rewards: [{ id: "4BF4AB3E492E6A1D", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "46C1F3FC7CDC478D"
+			title: "Maledictus วิญญาณต้องสาป"
+			icon: { count: 1, id: "cataclysm:cursium_ingot" }
+			x: 6.0d
+			y: 6.0d
+			description: ["ปราบ Maledictus แล้วนำ Cursium Ingot กลับมา"]
+			dependencies: ["19FCC425C75B9246"]
+			tasks: [{ id: "C6445CCB23774C48", type: "kill", entity: "cataclysm:maledictus", value: 1L }, { id: "AB743AE41862AF55", type: "item", item: { count: 1, id: "cataclysm:cursium_ingot" }, count: 1L }]
+			rewards: [{ id: "23EFDBB51794E532", type: "xp_levels", xp_levels: 20 }]
+		}
+		{
+			id: "2855F38929606A2C"
+			title: "Scylla ราชินีพายุ"
+			icon: { count: 1, id: "minecraft:trident" }
+			x: 10.0d
+			y: 2.0d
+			description: ["ปราบ Scylla"]
+			dependencies: ["64A65DC80F32CE66"]
+			tasks: [{ id: "62B5F1342FA3652B", type: "kill", entity: "cataclysm:scylla", value: 1L }]
+			rewards: [{ id: "F3CD8CEAEABC189E", type: "xp_levels", xp_levels: 20 }]
+		}
+		{
+			id: "7EE9F5B1F8EA2A13"
+			title: "เงาของตัวเอง"
+			icon: { count: 1, id: "darkdoppelganger:summon_scroll" }
+			x: 2.0d
+			y: 4.0d
+			description: ["Dark Doppelganger คือจอมเวทเงาที่ลอกแบบคุณ หาหรือคราฟต์ Summon Scroll แล้วอัญเชิญมันออกมา", "ชนะแล้วกด checkmark"]
+			dependencies: ["EB04978EC8BD4A29", "319B8AB813C9FD45"]
+			tasks: [{ id: "EE04503D668BD6DE", type: "item", item: { count: 1, id: "darkdoppelganger:summon_scroll" }, count: 1L }, { id: "4115C6920381EF16", type: "checkmark" }]
+			rewards: [{ id: "E52CBC2E92C542F0", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "E0BFEAA8BC8072A2"
+			title: "ผู้พิชิตอสูรทั้งปวง"
+			icon: { count: 1, id: "minecraft:nether_star" }
+			x: 12.0d
+			y: 2.0d
+			shape: "hexagon"
+			description: ["ปราบบอสครบทุกตัวในบทนี้"]
+			dependencies: ["5A285B1202111507", "7F4832BF4E345975", "2855F38929606A2C", "7506D534209D12E7", "46C1F3FC7CDC478D", "7EE9F5B1F8EA2A13"]
+			tasks: [{ id: "03B92320E4B2AFA7", type: "checkmark" }]
+			rewards: [{ id: "15564516648BF716", type: "xp_levels", xp_levels: 30 }]
+		}
+	]
+}

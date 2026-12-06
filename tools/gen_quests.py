@@ -213,6 +213,93 @@ FACTIONS = dict(file='factions', title='ภาคเสริม: เผ่า�
      'เมื่อคุณเหยียบดวงจันทร์ได้ ความจริงก็อยู่ไม่ไกล — กด checkmark เพื่อปิดตำนาน'], [C()], [LV(20)], ['moon', 'invoker', 'umvuthi', 'frostmaw'], 10, 0, 'hexagon'),
  ])
 
+# ---- side chapter: boss hunt (Cataclysm, Bosses of Mass Destruction, Born in Chaos, Dark Doppelganger) ----
+BOSSES = dict(file='boss_hunt', title='ภาคเสริม: ล่าบอส', icon='cataclysm:ignitium_ingot', side=True,
+  sub='มอนสเตอร์และบอสทั่วอาณาจักร ยิ่งอาณาจักรโต ศัตรูก็ยิ่งแข็ง', final=None, quests=[
+  Q('hunt_start', 'กิลด์นักล่า', 'minecraft:iron_sword',
+    ['โลกนี้มีทั้งมอนสเตอร์สยองขวัญ (Born in Chaos) ดันเจี้ยนบอส (L_Ender\'s Cataclysm) และบอสโบราณ (Bosses of Mass Destruction)',
+     'ใช้ Better Combat ฟันเป็นคอมโบได้ อาวุธต่างชนิดมีท่าต่างกัน กด checkmark เพื่อเปิดกิลด์'], [C()], [XP(100)], ['guard'], 0, 0, 'gear'),
+  Q('chaos_night', 'คืนแห่งความโกลาหล', 'minecraft:carved_pumpkin',
+    ['มอนสเตอร์ของ Born in Chaos ออกล่าในคืนมืด ปราบ Decaying Zombie 10 ตัว'],
+    [K('born_in_chaos_v1:decaying_zombie', 10)], [XP(200)], ['hunt_start'], 2, -2),
+  Q('bonescaller', 'ผู้เรียกกระดูก', 'minecraft:bone', ['ปราบ Supreme Bonescaller'],
+    [K('born_in_chaos_v1:supreme_bonescaller')], [LV(5)], ['chaos_night', 'th3'], 4, -2),
+  Q('pumpkinhead', 'ลอร์ดหัวฟักทอง', 'minecraft:jack_o_lantern', ['ปราบ Lord Pumpkinhead ราชาแห่งคืนฮาโลวีน'],
+    [K('born_in_chaos_v1:lord_pumpkinhead')], [LV(8)], ['bonescaller', 'th4'], 6, -2),
+  Q('lich', 'Night Lich', 'bosses_of_mass_destruction:ancient_anima', ['บอสโบราณแห่งหิมะ ปราบแล้วเก็บ Ancient Anima'],
+    [K('bosses_of_mass_destruction:lich'), I('bosses_of_mass_destruction:ancient_anima')], [LV(10)], ['hunt_start', 'th4'], 2, 0),
+  Q('obsidilith', 'Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', ['เสาหินออบซิเดียนมีชีวิต ปราบแล้วเก็บ Obsidian Heart'],
+    [K('bosses_of_mass_destruction:obsidilith'), I('bosses_of_mass_destruction:obsidian_heart')], [LV(10)], ['lich'], 4, 0),
+  Q('gauntlet', 'Gauntlet', 'bosses_of_mass_destruction:blazing_eye', ['ถุงมือยักษ์แห่งเนเธอร์ ปราบแล้วเก็บ Blazing Eye'],
+    [K('bosses_of_mass_destruction:gauntlet'), I('bosses_of_mass_destruction:blazing_eye')], [LV(10)], ['obsidilith'], 6, 0),
+  Q('void_blossom', 'Void Blossom', 'bosses_of_mass_destruction:void_thorn', ['ดอกไม้แห่งความว่างเปล่าใต้ดิน ปราบแล้วเก็บ Void Thorn'],
+    [K('bosses_of_mass_destruction:void_blossom'), I('bosses_of_mass_destruction:void_thorn')], [LV(10)], ['gauntlet'], 8, 0),
+  Q('netherite_monstrosity', 'อสูรเนเธอไรต์', 'minecraft:netherite_ingot', ['ปราบ Netherite Monstrosity ใน Soul Black Smith'],
+    [K('cataclysm:netherite_monstrosity')], [LV(10)], ['hunt_start', 'th5'], 2, 2),
+  Q('ignis', 'Ignis อัศวินเพลิง', 'cataclysm:ignitium_ingot', ['ปราบ Ignis แล้วนำ Ignitium Ingot กลับมา'],
+    [K('cataclysm:ignis'), I('cataclysm:ignitium_ingot')], [LV(15)], ['netherite_monstrosity'], 4, 2),
+  Q('harbinger', 'Harbinger จักรกลวันสิ้นโลก', 'cataclysm:witherite_ingot',
+    ['หุ่นจักรกลมหาประลัยจากอดีต พิสูจน์ว่าเครื่องจักรของอาณาจักรเหนือกว่า', 'ปราบ The Harbinger แล้วนำ Witherite Ingot กลับมา'],
+    [K('cataclysm:the_harbinger'), I('cataclysm:witherite_ingot')], [LV(15)], ['ignis', 'electric_done'], 6, 2),
+  Q('ender_guardian', 'ผู้พิทักษ์แห่ง End', 'cataclysm:void_core', ['ปราบ Ender Guardian แล้วนำ Void Core กลับมา'],
+    [K('cataclysm:ender_guardian'), I('cataclysm:void_core')], [LV(15)], ['ignis'], 6, 4),
+  Q('leviathan', 'Leviathan แห่งห้วงลึก', 'minecraft:heart_of_the_sea', ['ปราบ The Leviathan ในเมืองที่จมใต้ทะเล'],
+    [K('cataclysm:the_leviathan')], [LV(20)], ['harbinger'], 8, 2),
+  Q('ancient_remnant', 'ซากโบราณแห่งทะเลทราย', 'minecraft:sand', ['ปราบ Ancient Remnant'],
+    [K('cataclysm:ancient_remnant')], [LV(15)], ['netherite_monstrosity'], 4, 4),
+  Q('maledictus', 'Maledictus วิญญาณต้องสาป', 'cataclysm:cursium_ingot', ['ปราบ Maledictus แล้วนำ Cursium Ingot กลับมา'],
+    [K('cataclysm:maledictus'), I('cataclysm:cursium_ingot')], [LV(20)], ['ancient_remnant'], 6, 6),
+  Q('scylla', 'Scylla ราชินีพายุ', 'minecraft:trident', ['ปราบ Scylla'],
+    [K('cataclysm:scylla')], [LV(20)], ['leviathan'], 10, 2),
+  Q('doppelganger', 'เงาของตัวเอง', 'darkdoppelganger:summon_scroll',
+    ['Dark Doppelganger คือจอมเวทเงาที่ลอกแบบคุณ หาหรือคราฟต์ Summon Scroll แล้วอัญเชิญมันออกมา',
+     'ชนะแล้วกด checkmark'], [I('darkdoppelganger:summon_scroll'), C()], [LV(15)], ['hunt_start', 'th5'], 2, 4),
+  Q('slayer', 'ผู้พิชิตอสูรทั้งปวง', 'minecraft:nether_star', ['ปราบบอสครบทุกตัวในบทนี้'], [C()], [LV(30)],
+    ['pumpkinhead', 'void_blossom', 'scylla', 'ender_guardian', 'maledictus', 'doppelganger'], 12, 2, 'hexagon'),
+ ])
+
+# ---- side chapter: armory, magic addons and companions ----
+ARMORY = dict(file='armory', title='ภาคเสริม: คลังอาวุธ เวท และผู้ช่วย', icon='simplyswords:iron_katana', side=True,
+  sub='อาวุธ ชุดเกราะ ส่วนเสริมเวทมนตร์ เมด และสัตว์หุ่นยนต์', final=None, quests=[
+  Q('maid', 'เมดคนแรก', 'touhou_little_maid:hakurei_gohei',
+    ['Touhou Little Maid: เก็บ Power Point แล้วใช้ Hakurei Gohei กับแท่นบูชา (ดูวิธีใน JEI) เพื่ออัญเชิญเมด',
+     'เมดช่วยทำฟาร์ม เก็บของ และต่อสู้ได้'], [I('touhou_little_maid:hakurei_gohei')], [IT('touhou_little_maid:power_point', 8), XP(150)], ['th2'], 0, 0, 'gear'),
+  Q('maid_backpack', 'กระเป๋าของเมด', 'touhou_little_maid:maid_backpack_small', ['ให้เมดสะพายกระเป๋าเพื่อขนของได้มากขึ้น'],
+    [I('touhou_little_maid:maid_backpack_small')], [XP(150)], ['maid'], 2, -1),
+  Q('maid_spell', 'เมดจอมเวท', 'irons_spellbooks:copper_spell_book',
+    ['TLM: Spell ให้เมดถือคัมภีร์ Iron\'s Spells แล้วร่ายเวทช่วยสู้ ให้คัมภีร์กับเมดแล้วกด checkmark'], [C()], [XP(300)], ['maid', 'th3'], 2, 1),
+  Q('knight_steel', 'เหล็กกล้าของอัศวิน', 'magistuarmory:steel_ingot', ['Epic Knights: หลอม Steel Ingot เพื่อทำอาวุธและเกราะยุคกลาง'],
+    [I('magistuarmory:steel_ingot', 4)], [XP(150)], ['th2'], 0, 3),
+  Q('bastard_sword', 'ดาบสองมือ', 'magistuarmory:steel_bastardsword', ['คราฟต์ Steel Bastard Sword (Better Combat ให้ท่าฟันกว้างหลายเป้า)'],
+    [I('magistuarmory:steel_bastardsword')], [XP(200)], ['knight_steel'], 2, 3),
+  Q('knight_armor', 'ชุดเกราะอัศวิน', 'magistuarmory:armet', ['สวมหมวก Armet และเสื้อเกราะ Knight Chestplate'],
+    [I('magistuarmory:armet'), I('magistuarmory:knight_chestplate')], [XP(300)], ['knight_steel', 'th3'], 2, 5),
+  Q('katana', 'คาตานะ', 'simplyswords:iron_katana', ['Simply Swords: คราฟต์ Iron Katana'], [I('simplyswords:iron_katana')], [XP(150)], ['th2'], 0, 7),
+  Q('glaive', 'ง้าวเพชร', 'simplyswords:diamond_glaive', ['คราฟต์ Diamond Glaive อาวุธระยะเอื้อมยาว'], [I('simplyswords:diamond_glaive')], [XP(250)], ['katana', 'th3'], 2, 7),
+  Q('runic', 'อาวุธรูน', 'simplyswords:runic_katana', ['อาวุธรูนพบได้จากหีบในดันเจี้ยน หา Runic Katana ให้ได้'],
+    [I('simplyswords:runic_katana')], [LV(10)], ['glaive', 'th4'], 4, 7),
+  Q('flintlock', 'ปืนคาบศิลา', 'cgs:flintlock', ['Create: Gunsmithing: ผลิต Flintlock ด้วยเครื่องจักร Create'],
+    [I('cgs:flintlock')], [XP(200)], ['th3'], 4, 3),
+  Q('revolver', 'ลูกโม่ทองเหลือง', 'cgs:revolver', ['ผลิต Revolver'], [I('cgs:revolver')], [XP(300)], ['flintlock', 'th4'], 6, 3),
+  Q('gatling', 'ปืนกลแกตลิง', 'cgs:gatling', ['อาวุธหนักของยุคไอน้ำ'], [I('cgs:gatling')], [LV(10)], ['revolver', 'th5'], 8, 3),
+  Q('bionics', 'สัตว์หุ่นยนต์', 'createbionics:robot_builder',
+    ['Create: Bionics: สร้าง Robot Builder แล้วประกอบสัตว์หุ่นยนต์ตัวแรก (เช่น Anole)'],
+    [I('createbionics:robot_builder')], [XP(250)], ['th3'], 4, -3),
+  Q('oxhauler', 'วัวเหล็กลากของ', 'createbionics:oxhauler_head_item', ['ประกอบ Oxhauler หุ่นยนต์ขนส่งตัวใหญ่ เริ่มจากหัวของมัน'],
+    [I('createbionics:oxhauler_head_item')], [LV(10)], ['bionics', 'th4'], 6, -3),
+  Q('hazen_steel', 'ตำราของ Hazen', 'hazennstuff:steel_ingot',
+    ['Hazen \'n Stuff เพิ่มชุดเกราะเวทและอุปกรณ์ใหม่ เริ่มจาก Steel Ingot ของ Hazen'], [I('hazennstuff:steel_ingot', 4)], [XP(200)], ['th3'], 4, 9),
+  Q('zenalite', 'Zenalite แห่งดวงดาว', 'hazennstuff:zenalite_ingot', ['โลหะเวทระดับสูง'], [I('hazennstuff:zenalite_ingot')], [LV(10)], ['hazen_steel', 'th5'], 6, 9),
+  Q('cosmic_orb', 'ลูกแก้วจักรวาล', 'hazennstuff:cosmic_upgrade_orb', ['สายเวท Cosmic เข้ากับยุคอวกาศพอดี'], [I('hazennstuff:cosmic_upgrade_orb')], [LV(15)], ['zenalite', 'electric_done'], 8, 9),
+  Q('ignis_book', 'คัมภีร์แห่ง Ignis', 'cataclysm_spellbooks:ignis_spell_book', ['Cataclysm: Spellbooks: คัมภีร์ที่ได้จากพลังของ Ignis'],
+    [I('cataclysm_spellbooks:ignis_spell_book')], [LV(15)], ['ignis'], 6, 11),
+  Q('technomancy', 'รูนเทคโนแมนซี', 'cataclysm_spellbooks:technomancy_rune', ['เวทมนตร์ผสานเครื่องจักร หัวใจของแนวคิดแฟนตาซี×ไซไฟ'],
+    [I('cataclysm_spellbooks:technomancy_rune')], [LV(15)], ['harbinger'], 8, 11),
+  Q('east_magic', 'เวทแห่งตะวันออก', 'irons_spellbooks:inscription_table',
+    ['ISS: Magic From The East เพิ่มสายเวทและคาถาจากตะวันออก ลองเรียนคาถาจากสายนี้ 1 บทแล้วกด checkmark'], [C()], [XP(300)], ['th4'], 4, 13),
+ ])
+SIDES = [FACTIONS, BOSSES, ARMORY]
+
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'chapters'))
@@ -225,14 +312,14 @@ def write():
         f.write('{\n\tchapter_groups: [ ]\n}\n')
     total = 0
     prev_final = None
-    for ci, ch in enumerate(CHAPTERS + [FACTIONS]):
+    for ci, ch in enumerate(CHAPTERS + SIDES):
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
                  '\tfilename: %s' % s(ch['file']), '\tgroup: ""', '\ticon: %s' % item(ch['icon']),
                  '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
                  '\tsubtitle: [%s]' % s(ch['sub']), '\ttitle: %s' % s(ch['title']), '\tquests: [']
         for q in ch['quests']:
             for d in q['deps']:
-                assert any(d == qq['key'] for c in CHAPTERS + [FACTIONS] for qq in c['quests']), d
+                assert any(d == qq['key'] for c in CHAPTERS + SIDES for qq in c['quests']), d
             deps = [qid('quest', d) for d in q['deps']]
             if not q['deps'] and prev_final and not ch.get('side'):  # era gate: first quest needs previous era's final quest
                 deps.append(qid('quest', prev_final))
@@ -250,7 +337,7 @@ def write():
         with open(os.path.join(OUT, 'chapters', ch['file'] + '.snbt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
         if not ch.get('side'): prev_final = ch['final']
-    print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + 1, total, os.path.normpath(OUT)))
+    print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + len(SIDES), total, os.path.normpath(OUT)))
 
 if __name__ == '__main__':
     write()

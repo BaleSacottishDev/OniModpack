@@ -114,3 +114,32 @@ structurize	Structurize	LDTTeam	คัดลอก วาง และจัด�
 strut-your-stuff	Strut Your Stuff	cakeGit	ไลบรารีบล็อกค้ำยันที่ลากระหว่างสองจุด
 towntalk	TownTalk	Raycoms (LDTTeam)	เพิ่มเสียงพูดให้ชาวอาณานิคม MineColonies
 uranus	Uranus	IAFEnvoy	ไลบรารีแอนิเมชันของ Ice and Fire CE
+touhou-little-maid	Touhou Little Maid	TartaricAcid	เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้
+touhou-little-maid-spell	Touhou Little Maid: Spell	dreamCat	ให้เมดใช้คัมภีร์ Iron's Spells ร่ายเวทได้
+cinematic-interactions	Cinematic Interactions	XiaoCraft, Meridusk	แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก ร่ายเอนแชนต์ และอ่านหนังสือ (ฝั่งเครื่องผู้เล่น)
+create-bionics	Create: Bionics	Dshbwlto	สัตว์หุ่นยนต์สาย Create ใช้ลากของและขี่ได้
+hazen-n-stuff	Hazen 'n Stuff	Hazezntouvel	ส่วนเสริม Iron's Spells เพิ่มชุดเกราะ เครื่องประดับ อุปกรณ์ และคาถา
+cataclysm-spellbooks	Cataclysm: Spellbooks	AceTheEldritchKing	ส่วนเสริม Iron's Spells ที่ดึงพลังบอส Cataclysm มาเป็นคาถาและอุปกรณ์
+magic-from-the-east	ISS: Magic From The East	WarFhran	ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่
+dark-doppelganger	Dark Doppelganger	Bandit-bytes	บอสเวทมนตร์ที่หน้าตาเหมือนผู้เล่น (ส่วนเสริม Iron's Spells)
+l_enders-cataclysm	L_Ender's Cataclysm	mcl_ender	ดันเจี้ยนยากพร้อมบอส เช่น Ignis, Harbinger, Leviathan, Netherite Monstrosity
+bosses-of-mass-destruction-forge	Bosses of Mass Destruction	CerbonXD	บอส 4 ตัว ได้แก่ Night Lich, Obsidilith, Gauntlet และ Void Blossom
+borninchaos	Born in Chaos	Mongoose_artist	มอนสเตอร์สายสยองขวัญที่มีความสามารถเฉพาะตัว
+better-combat	Better Combat	ZsoltMolnarrr	ระบบโจมตีแบบคอมโบสไตล์ Minecraft Dungeons ฟันได้หลายเป้าหมาย
+epic-knights-shields-armor-and-weapons	Epic Knights	Magistu	ชุดเกราะ โล่ และอาวุธยุคกลาง
+epic-knights-bettercombat-compatibility	Epic Knights x Better Combat Rework	SaltyCodes	ท่าโจมตี Better Combat สำหรับอาวุธ Epic Knights
+simply-swords	Simply Swords	Chronos_Sacaria	หอก ง้าว จักร คาตานะ ค้อนใหญ่ เรเปียร์ และอาวุธพิเศษหายาก
+simplycataclysm	Simply Swords: Cataclysm	Cephelo	เชื่อม Simply Swords กับวัสดุจาก Cataclysm
+cgs	Create: Gunsmithing	jetug	ปืนสายสตีมพังก์ที่ผลิตด้วย Create
+cataclysm-x-bettercombat-compat	Cataclysm x Better Combat Compat	rymusov	ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm
+cataclysm-spellbooks-bettercombat-compat	Cataclysm: Spellbooks x Better Combat Compat	rymusov	ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks
+hazentouvelib	HazentouveLib	Hazezntouvel	ไลบรารีของ Hazen 'n Stuff
+aces-spell-utils	Ace's Spell Utils	AceTheEldritchKing	ไลบรารีของส่วนเสริม Iron's Spells
+azurelib	AzureLib	AzureDoom	ไลบรารีแอนิเมชัน (ส่วนเสริม Iron's Spells ใช้)
+lionfish-api	Lionfish API	mcl_ender	ไลบรารีของ L_Ender's Cataclysm
+cloth-config	Cloth Config	shedaniel	ไลบรารีหน้าตั้งค่า (Better Combat และ Epic Knights ใช้)
+cerbons-api	Cerbons API	CerbonXD	ไลบรารีของ Bosses of Mass Destruction
+fzzy-config	Fzzy Config	fzzyhmstrs	ไลบรารี config ของ Simply Swords
+simply-tooltips	Simply Tooltips	Sweenus	กล่องคำอธิบายอาวุธของ Simply Swords (ฝั่งเครื่องผู้เล่น)
+ntgl	NTGL	jetug	ไลบรารีของ Create: Gunsmithing
+caelus	Caelus API	TheIllusiveC4	API ปีกและการบิน (HazentouveLib ใช้)

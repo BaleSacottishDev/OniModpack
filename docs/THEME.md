@@ -50,7 +50,13 @@
 
 สูตรเดิมของแต่ละมอดยังใช้ได้ครบ สูตรเหล่านี้เป็นทางเลือกแบบอุตสาหกรรมที่ทำให้มอดพึ่งพากัน
 
-## เส้นทางเควส: 8 ยุคของอาณาจักร + ภาคเสริมเผ่าต่าง ๆ (FTB Quests, 90 เควส)
+### ภาคเสริม: ล่าบอส และคลังอาวุธ (v0.5.0)
+
+- **ล่าบอส**: มอนสเตอร์ Born in Chaos, บอส 4 ตัวของ Bosses of Mass Destruction, ดันเจี้ยนบอสของ L_Ender's Cataclysm (Ignis, Harbinger, Leviathan, Scylla ฯลฯ) และ Dark Doppelganger แต่ละเควสรอระดับ Town Hall หรือยุคที่เหมาะสม
+- **คลังอาวุธ เวท และผู้ช่วย**: เมด Touhou Little Maid (และเมดร่ายเวท), อาวุธและเกราะ Epic Knights / Simply Swords, ปืนสตีมพังก์ Create: Gunsmithing, สัตว์หุ่นยนต์ Create: Bionics และส่วนเสริม Iron's Spells (Hazen 'n Stuff, Cataclysm: Spellbooks, Magic From The East)
+- การต่อสู้ใช้ **Better Combat** (ท่าโจมตีคอมโบ) พร้อมแพ็กเข้ากันได้สำหรับ Epic Knights, Cataclysm และ Cataclysm: Spellbooks
+
+## เส้นทางเควส: 8 ยุคของอาณาจักร + ภาคเสริม 3 บท (FTB Quests, 128 เควส)
 
 เนื้อหาหลักคือ **การพัฒนาอาณาจักรผ่านยุคต่าง ๆ** แต่ละยุคเปิดเมื่อจบเควสสุดท้าย (รูปหกเหลี่ยม) ของยุคก่อน
 4 ยุคแรกปิดท้ายด้วยการอัปเกรด Town Hall ของ MineColonies เพื่อให้อาณาจักรโตไปพร้อมเทคโนโลยี

@@ -39,7 +39,7 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] `/reload` แล้วดู `logs/kubejs/server.log` ไม่มีบรรทัด `[Dragonfall] recipe ... failed`
 - [ ] JEI: ค้น `Arcane Essence` → มีสูตร Mixing (heated) จาก Create
 - [ ] JEI: ค้น `Blaze Powder` → มีสูตร Fire Dragon Blood + Gunpowder
-- [ ] กดปุ่มเปิด FTB Quests (ปุ่มรูปหนังสือมุมซ้ายบนในหน้า inventory) → เห็น 8 ยุค + ภาคเสริมเผ่าต่าง ๆ ชื่อภาษาไทยแสดงถูกต้อง
+- [ ] กดปุ่มเปิด FTB Quests (ปุ่มรูปหนังสือมุมซ้ายบนในหน้า inventory) → เห็น 8 ยุค + ภาคเสริม 3 บท (เผ่าต่าง ๆ, ล่าบอส, คลังอาวุธ เวท และผู้ช่วย) ชื่อภาษาไทยแสดงถูกต้อง
 - [ ] วาง Supply Camp → วาง Town Hall ได้, GUI MineColonies เปิดได้
 - [ ] สร้างเรือเหาะเล็ก ๆ ลอยได้ (Create Aeronautics) และขึ้นไปยืน/บินได้ไม่หลุด
 - [ ] `/summon iceandfire:fire_dragon` → มังกรมีโมเดล/อนิเมชันปกติ
