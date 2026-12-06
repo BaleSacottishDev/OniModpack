@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -45,6 +46,20 @@ jobs:
 
       - name: Build client + server packs
         run: scripts/build.sh all
+
+      - name: Smoke test - boot dedicated server
+        run: scripts/smoke-test-server.sh build/server 5G
+
+      - name: Upload server test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-smoke-test-logs
+          path: |
+            build/server/logs/
+            build/server/crash-reports/
+            build/server/smoke-console.log
+          if-no-files-found: ignore
 
       - name: Read pack version
         id: ver
