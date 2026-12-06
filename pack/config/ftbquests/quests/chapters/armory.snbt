@@ -34,17 +34,6 @@
 			rewards: [{ id: "C4A3B10E6D38DE7E", type: "xp", xp: 150 }]
 		}
 		{
-			id: "869ABB7A0D2EF14A"
-			title: "เมดจอมเวท"
-			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
-			x: 2.0d
-			y: 1.0d
-			description: ["TLM: Spell ให้เมดถือคัมภีร์ Iron's Spells แล้วร่ายเวทช่วยสู้ ให้คัมภีร์กับเมดแล้วกด checkmark"]
-			dependencies: ["C0840D56DAE77E3C", "C9B4C6C0AE961F54"]
-			tasks: [{ id: "A52AB3A15958BBBB", type: "checkmark" }]
-			rewards: [{ id: "C7AD77F2F5E463DE", type: "xp", xp: 300 }]
-		}
-		{
 			id: "676E84C380410E68"
 			title: "เหล็กกล้าของอัศวิน"
 			icon: { count: 1, id: "magistuarmory:steel_ingot" }

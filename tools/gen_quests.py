@@ -266,8 +266,6 @@ ARMORY = dict(file='armory', title='ภาคเสริม: คลังอา
      'เมดช่วยทำฟาร์ม เก็บของ และต่อสู้ได้'], [I('touhou_little_maid:hakurei_gohei')], [IT('touhou_little_maid:power_point', 8), XP(150)], ['th2'], 0, 0, 'gear'),
   Q('maid_backpack', 'กระเป๋าของเมด', 'touhou_little_maid:maid_backpack_small', ['ให้เมดสะพายกระเป๋าเพื่อขนของได้มากขึ้น'],
     [I('touhou_little_maid:maid_backpack_small')], [XP(150)], ['maid'], 2, -1),
-  Q('maid_spell', 'เมดจอมเวท', 'irons_spellbooks:copper_spell_book',
-    ['TLM: Spell ให้เมดถือคัมภีร์ Iron\'s Spells แล้วร่ายเวทช่วยสู้ ให้คัมภีร์กับเมดแล้วกด checkmark'], [C()], [XP(300)], ['maid', 'th3'], 2, 1),
   Q('knight_steel', 'เหล็กกล้าของอัศวิน', 'magistuarmory:steel_ingot', ['Epic Knights: หลอม Steel Ingot เพื่อทำอาวุธและเกราะยุคกลาง'],
     [I('magistuarmory:steel_ingot', 4)], [XP(150)], ['th2'], 0, 3),
   Q('bastard_sword', 'ดาบสองมือ', 'magistuarmory:steel_bastardsword', ['คราฟต์ Steel Bastard Sword (Better Combat ให้ท่าฟันกว้างหลายเป้า)'],

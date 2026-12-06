@@ -1,6 +1,6 @@
 # Mod list
 
-144 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+143 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -29,12 +29,11 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.44+1.21.1 | both | modrinth |
 | [Villager Recruits](https://modrinth.com/project/WOg9lm4u) | talhanation | จ้างชาวบ้านเป็นทหาร สั่งการกองทัพ ตั้งฝ่าย ยึดพื้นที่ และปิดล้อม | 1.15.2 | both | modrinth |
 
-## Companions (ผู้ช่วย) (2)
+## Companions (ผู้ช่วย) (1)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
-| [Touhou Little Maid: Spell](https://modrinth.com/project/QHB4kBBS) | dreamCat | ให้เมดใช้คัมภีร์ Iron's Spells ร่ายเวทได้ | 1.9.2-neoforge | both | modrinth |
 
 ## Create addons (36)
 
