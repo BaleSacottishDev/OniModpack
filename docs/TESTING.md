@@ -16,13 +16,13 @@ Claude รันเกมเองไม่ได้ ไฟล์ทั้งห
 
 ## 1. ผู้เล่นคนเดียว (Prism Launcher — แนะนำ)
 
-1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.4.2.mrpack`
+1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.4.3.mrpack`
 2. ตั้ง RAM **8 GB** (ค่าที่ใช้ทดสอบ):
    คลิกขวา instance แล้วเลือก **Edit** จากนั้นไปที่ **Settings** แล้วเปิดแท็บ **Java**
    ติ๊ก **Memory** แล้วตั้ง **Minimum memory allocation = 4096 MB** และ **Maximum memory allocation = 8192 MB**
    ในแท็บเดียวกัน ตั้ง Java เป็น **Java 21** (กด Auto-detect หรือ Download)
 3. เปิดเกม ครั้งแรกจะช้า (2–5 นาที) เป็นเรื่องปกติ
-4. *(ทางเลือก CurseForge app)*: Create Custom Profile แล้วกด Import เลือก `Dragonfall-Kingdom-0.4.2-curseforge.zip`
+4. *(ทางเลือก CurseForge app)*: Create Custom Profile แล้วกด Import เลือก `Dragonfall-Kingdom-0.4.3-curseforge.zip`
    ตั้ง RAM 8 GB: กดรูปเฟือง (**Settings**) มุมล่างซ้าย แล้วไปที่ **Minecraft** จากนั้นเลื่อนหา **Java Settings**
    ลาก **Allocated Memory** ไปที่ **8192 MB** (หรือในหน้า profile กด ⋮ แล้วเลือก Profile Options แล้วปิด "Use System Memory Settings" เพื่อตั้งเฉพาะแพ็คนี้)
 
@@ -44,7 +44,7 @@ Claude รันเกมเองไม่ได้ ไฟล์ทั้งห
 
 ## 2. เซิร์ฟเวอร์ (dedicated)
 
-1. แตก `Dragonfall-Kingdom-0.4.2-server.zip` ไปไว้ในโฟลเดอร์ใหม่
+1. แตก `Dragonfall-Kingdom-0.4.3-server.zip` ไปไว้ในโฟลเดอร์ใหม่
 2. ติดตั้ง **Java 21** (เซิร์ฟเวอร์ตั้ง RAM สูงสุด 8 GB ไว้แล้วใน `user_jvm_args.txt` ถ้ารัน client กับ server บนเครื่องเดียวกัน เครื่องควรมี RAM อย่างน้อย 16 GB)
 3. เปิด `eula.txt` → อ่าน https://aka.ms/MinecraftEULA → แก้เป็น `eula=true`
 4. Windows: ดับเบิลคลิก `start.bat` / Linux, macOS: `./start.sh`

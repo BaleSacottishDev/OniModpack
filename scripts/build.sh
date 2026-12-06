@@ -22,7 +22,20 @@ if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
   (cd pack && "$PACKWIZ" modrinth export -o "$OUT/$NAME-$VER-full.mrpack")
   # small .mrpack: every mod is only a download link (Modrinth + CurseForge CDN), the launcher fetches them itself
   python3 "$ROOT/tools/slim_mrpack.py" "$ROOT/pack" "$OUT/$NAME-$VER-full.mrpack" "$OUT/$NAME-$VER.mrpack"
-  (cd pack && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")
+  # CurseForge zip: swap Modrinth metadata for CurseForge metadata where the exact same jar is on CurseForge
+  # (fingerprint match via `packwiz curseforge detect`), so the CurseForge app downloads those mods itself.
+  # Only jars that are not on CurseForge stay bundled inside the zip.
+  CFP="$OUT/cfpack"; rm -rf "$CFP"; cp -r pack "$CFP"
+  for meta in "$CFP"/mods/*.pw.toml; do
+    grep -q '^\[update.modrinth\]' "$meta" || continue
+    url="$(grep -E '^url = ' "$meta" | head -n1 | sed -E 's/^url = "(.*)"/\1/')"
+    fname="$(grep -E '^filename = ' "$meta" | head -n1 | sed -E 's/^filename = "(.*)"/\1/')"
+    curl -fsSL -o "$CFP/mods/$fname" "$url" && rm "$meta"
+  done
+  (cd "$CFP" && "$PACKWIZ" refresh >/dev/null && "$PACKWIZ" curseforge detect && "$PACKWIZ" refresh >/dev/null)
+  echo "CurseForge pack: $(grep -l '^\[update.curseforge\]' "$CFP"/mods/*.pw.toml | wc -l) mods linked to CurseForge, $(ls "$CFP"/mods/*.jar 2>/dev/null | wc -l) jars bundled"
+  (cd "$CFP" && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")
+  rm -rf "$CFP"
 fi
 
 if [ "$WHAT" = server ] || [ "$WHAT" = all ]; then
