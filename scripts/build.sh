@@ -18,10 +18,10 @@ BOOTSTRAP_URL="https://github.com/packwiz/packwiz-installer-bootstrap/releases/l
 (cd pack && "$PACKWIZ" refresh)
 
 if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
-  # small .mrpack: every mod is only a download link (Modrinth + CurseForge CDN), the launcher fetches them itself
-  (cd pack && "$PACKWIZ" modrinth export --restrictDomains=false -o "$OUT/$NAME-$VER.mrpack")
   # full .mrpack: CurseForge-only jars embedded inside (fallback if a launcher refuses CurseForge links)
   (cd pack && "$PACKWIZ" modrinth export -o "$OUT/$NAME-$VER-full.mrpack")
+  # small .mrpack: every mod is only a download link (Modrinth + CurseForge CDN), the launcher fetches them itself
+  python3 "$ROOT/tools/slim_mrpack.py" "$ROOT/pack" "$OUT/$NAME-$VER-full.mrpack" "$OUT/$NAME-$VER.mrpack"
   (cd pack && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")
 fi
 
