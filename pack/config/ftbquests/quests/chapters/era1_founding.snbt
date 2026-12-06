@@ -7,106 +7,106 @@
 	id: "D82F858A4FE820E6"
 	order_index: 0
 	quest_links: [ ]
-	subtitle: ["ตั้งรกรากและสร้างหมู่บ้านแรก"]
-	title: "ยุคที่ 1: ยุคก่อตั้ง"
+	subtitle: ["Settle down and build your first village"]
+	title: "Era 1: The Founding"
 	quests: [
 		{
 			id: "3AB709CBFC164331"
-			title: "ยินดีต้อนรับสู่อาณาจักรมังกรเหล็ก"
+			title: "Welcome to Dragonfall Kingdom"
 			icon: { count: 1, id: "minecraft:filled_map" }
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["มังกรครองฟ้า หมู่บ้านเก่าล่มสลาย คุณคือผู้ก่อตั้งอาณาจักรใหม่", "", "อาณาจักรของคุณจะพัฒนาผ่าน 8 ยุค ตั้งแต่ค่ายเสบียงไปจนถึงการปักธงบนดาวอังคาร", "", "แต่ละยุคจะเปิดเมื่ออาณาจักร (Town Hall) โตพอ กด checkmark เพื่อเริ่มต้น"]
+			description: ["Dragons rule the skies and the old villages have fallen. You are the founder of a new kingdom", "", "Your kingdom will grow through 8 eras, from a supply camp all the way to planting a flag on Mars", "", "Each era opens once your kingdom (Town Hall) is big enough. Press the checkmark to begin"]
 			dependencies: []
 			tasks: [{ id: "C66E028F34AB2065", type: "checkmark" }]
 			rewards: [{ id: "EB0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }]
 		}
 		{
 			id: "9199BAEFF8C5ABBE"
-			title: "ค่ายเสบียง"
+			title: "Supply Camp"
 			icon: { count: 1, id: "minecolonies:supplycampdeployer" }
 			x: 2.0d
 			y: 0.0d
-			description: ["คราฟต์ Supply Camp (บนบก) หรือ Supply Ship (ริมน้ำ) แล้ววางเพื่อเริ่มอาณานิคม"]
+			description: ["Craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony"]
 			dependencies: ["3AB709CBFC164331"]
 			tasks: [{ id: "A56E403D0E96191C", type: "item", item: { count: 1, id: "minecolonies:supplycampdeployer" }, count: 1L }]
 			rewards: [{ id: "D45BFD7ED6951B24", type: "xp", xp: 100 }]
 		}
 		{
 			id: "B4BA8794F1827D73"
-			title: "ศาลาว่าการ"
+			title: "Town Hall"
 			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 			x: 4.0d
 			y: 0.0d
-			description: ["หัวใจของอาณาจักร วางแล้วตั้งชื่ออาณานิคม"]
+			description: ["The heart of the kingdom. Place it and name your colony"]
 			dependencies: ["9199BAEFF8C5ABBE"]
 			tasks: [{ id: "5DF14A3FB6E23BF2", type: "item", item: { count: 1, id: "minecolonies:blockhuttownhall" }, count: 1L }]
 			rewards: [{ id: "A4E5CC0DFFDA35CA", type: "item", item: { count: 1, id: "minecolonies:build_goggles" } }, { id: "4663B6B132163ED4", type: "xp", xp: 150 }]
 		}
 		{
 			id: "5390A1222DFF3320"
-			title: "ช่างก่อสร้างคนแรก"
+			title: "The First Builder"
 			icon: { count: 1, id: "minecolonies:blockhutbuilder" }
 			x: 6.0d
 			y: -1.0d
-			description: ["สร้าง Builder's Hut แล้วสั่งสร้าง Town Hall"]
+			description: ["Build a Builder's Hut, then have it build the Town Hall"]
 			dependencies: ["B4BA8794F1827D73"]
 			tasks: [{ id: "7FAF1B3B2F5B2FD4", type: "item", item: { count: 1, id: "minecolonies:blockhutbuilder" }, count: 1L }]
 			rewards: [{ id: "F86AFABD89F1F2DB", type: "xp", xp: 150 }]
 		}
 		{
 			id: "462377D11A709C82"
-			title: "ปากท้องของประชาชน"
+			title: "Feeding the People"
 			icon: { count: 1, id: "minecolonies:blockhutfarmer" }
 			x: 8.0d
 			y: -1.0d
-			description: ["ฟาร์มและร้านอาหาร (Cook)"]
+			description: ["A Farmer and a Restaurant (Cook)"]
 			dependencies: ["5390A1222DFF3320"]
 			tasks: [{ id: "ED1DD4A667E03E7D", type: "item", item: { count: 1, id: "minecolonies:blockhutfarmer" }, count: 1L }, { id: "68FD453B33425353", type: "item", item: { count: 1, id: "minecolonies:blockhutcook" }, count: 1L }]
 			rewards: [{ id: "7F060E708E84DCDE", type: "item", item: { count: 1, id: "farmersdelight:cooking_pot" } }, { id: "0B2AE9D969E40D7A", type: "xp", xp: 200 }]
 		}
 		{
 			id: "93967044E7FF8CAD"
-			title: "ไม้และหิน"
+			title: "Wood and Stone"
 			icon: { count: 1, id: "minecolonies:blockhutlumberjack" }
 			x: 8.0d
 			y: 1.0d
-			description: ["คนตัดไม้ และ คนขุดเหมือง"]
+			description: ["A Lumberjack and a Miner"]
 			dependencies: ["5390A1222DFF3320"]
 			tasks: [{ id: "64E1BA5B62FE82BF", type: "item", item: { count: 1, id: "minecolonies:blockhutlumberjack" }, count: 1L }, { id: "3B35FECFE9E071C6", type: "item", item: { count: 1, id: "minecolonies:blockhutminer" }, count: 1L }]
 			rewards: [{ id: "06FB2F40E3CBDB72", type: "xp", xp: 200 }]
 		}
 		{
 			id: "7FAF341136AD899F"
-			title: "ทหารยาม"
+			title: "Guards"
 			icon: { count: 1, id: "minecolonies:blockhutguardtower" }
 			x: 6.0d
 			y: 1.0d
-			description: ["กลางคืนอันตราย สร้าง Guard Tower อย่างน้อย 1 หลัง"]
+			description: ["Nights are dangerous. Build at least 1 Guard Tower"]
 			dependencies: ["B4BA8794F1827D73"]
 			tasks: [{ id: "DE3150915B4E3DD0", type: "item", item: { count: 1, id: "minecolonies:blockhutguardtower" }, count: 1L }]
 			rewards: [{ id: "9E7BCA37D6CC24CC", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "E6A7199ADA800A30", type: "xp", xp: 200 }]
 		}
 		{
 			id: "99B9DBFF22B9576D"
-			title: "คลังกลาง"
+			title: "Central Storage"
 			icon: { count: 1, id: "minecolonies:blockhutwarehouse" }
 			x: 10.0d
 			y: 0.0d
-			description: ["คลังสินค้า + คนส่งของ ทำให้อาณาจักรเดินได้เอง"]
+			description: ["A Warehouse and a Courier keep the kingdom running on its own"]
 			dependencies: ["462377D11A709C82", "93967044E7FF8CAD"]
 			tasks: [{ id: "73D2BFA8E82E5595", type: "item", item: { count: 1, id: "minecolonies:blockhutwarehouse" }, count: 1L }, { id: "93BB36113AE65FB1", type: "item", item: { count: 1, id: "minecolonies:blockhutdeliveryman" }, count: 1L }]
 			rewards: [{ id: "1B0324D17220EB4A", type: "xp", xp: 250 }]
 		}
 		{
 			id: "4443AAEB8C057ADD"
-			title: "ศาลาว่าการระดับ 2"
+			title: "Town Hall Level 2"
 			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 			x: 12.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["อัปเกรด Town Hall ให้ถึงระดับ 2 แล้วกด checkmark", "อาณาจักรต้องโตไปพร้อมเทคโนโลยี: ยุคถัดไปจะเปิดเมื่อผ่านเควสนี้"]
+			description: ["Upgrade your Town Hall to level 2, then press the checkmark", "The kingdom must grow alongside its technology: the next era opens once this quest is done"]
 			dependencies: ["99B9DBFF22B9576D", "7FAF341136AD899F"]
 			tasks: [{ id: "C520AED959DE1EDA", type: "checkmark" }]
 			rewards: [{ id: "F1B410CB56663A82", type: "xp_levels", xp_levels: 4 }]

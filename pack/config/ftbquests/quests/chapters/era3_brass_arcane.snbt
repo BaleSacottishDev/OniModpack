@@ -7,8 +7,8 @@
 	id: "8A574750C3F2D0A7"
 	order_index: 2
 	quest_links: [ ]
-	subtitle: ["Create พบกับเวทมนตร์ของ Iron's Spells"]
-	title: "ยุคที่ 3: ยุคทองเหลืองและมนตรา"
+	subtitle: ["Create meets the magic of Iron's Spells"]
+	title: "Era 3: Brass and Arcana"
 	quests: [
 		{
 			id: "1060B9993C9158F4"
@@ -17,96 +17,96 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["ผสม Copper + Zinc ใน Mixer ที่มีความร้อน"]
+			description: ["Mix Copper + Zinc in a heated Mixer"]
 			dependencies: ["C9B4C6C0AE961F54"]
 			tasks: [{ id: "56E333BECB29B652", type: "item", item: { count: 1, id: "create:brass_ingot" }, count: 16L }]
 			rewards: [{ id: "46A7BB0FFD94347A", type: "xp", xp: 200 }]
 		}
 		{
 			id: "741429F2CDE71B9B"
-			title: "กลไกแม่นยำ"
+			title: "Precision Mechanism"
 			icon: { count: 1, id: "create:precision_mechanism" }
 			x: 2.0d
 			y: -1.0d
-			description: ["Sequenced Assembly ชิ้นแรก"]
+			description: ["Your first Sequenced Assembly"]
 			dependencies: ["1060B9993C9158F4"]
 			tasks: [{ id: "97FB8F9DF8DF3D08", type: "item", item: { count: 1, id: "create:precision_mechanism" }, count: 4L }]
 			rewards: [{ id: "67ABFA283EA31619", type: "xp", xp: 300 }]
 		}
 		{
 			id: "5CF2F638ED2D8E4A"
-			title: "หลอดอิเล็กตรอน"
+			title: "Electron Tube"
 			icon: { count: 1, id: "create:electron_tube" }
 			x: 2.0d
 			y: 1.0d
-			description: ["ใช้ในเครื่องจักรทองเหลืองหลายชนิด"]
+			description: ["Used in many brass machines"]
 			dependencies: ["1060B9993C9158F4"]
 			tasks: [{ id: "19C5E6C9C5AB8AF0", type: "item", item: { count: 1, id: "create:electron_tube" }, count: 8L }]
 			rewards: [{ id: "F7ACC30B4058AB78", type: "xp", xp: 150 }]
 		}
 		{
 			id: "94F443B0A59FFB39"
-			title: "แก่นเวท"
+			title: "Arcane Essence"
 			icon: { count: 1, id: "irons_spellbooks:arcane_essence" }
 			x: 4.0d
 			y: 0.0d
-			description: ["เวทมนตร์ในอาณาจักรนี้ผลิตด้วยเครื่องจักร!", "Heated Mixing: Lapis + Amethyst Shard + Experience Nugget = Arcane Essence x2"]
+			description: ["In this kingdom, magic is made by machines!", "Heated Mixing: Lapis + Amethyst Shard + Experience Nugget = Arcane Essence x2"]
 			dependencies: ["1060B9993C9158F4"]
 			tasks: [{ id: "8DB46E4A22D96D83", type: "item", item: { count: 1, id: "irons_spellbooks:arcane_essence" }, count: 16L }]
 			rewards: [{ id: "FCE1D12FE812FFB0", type: "xp", xp: 200 }]
 		}
 		{
 			id: "55C5CD5576870AEE"
-			title: "หมึกเวท"
+			title: "Arcane Ink"
 			icon: { count: 1, id: "irons_spellbooks:common_ink" }
 			x: 6.0d
 			y: -1.0d
-			description: ["Mixing: Ink Sac + Arcane Essence + น้ำ 250mB"]
+			description: ["Mixing: Ink Sac + Arcane Essence + 250mB of water"]
 			dependencies: ["94F443B0A59FFB39"]
 			tasks: [{ id: "92C27B7F623140BC", type: "item", item: { count: 1, id: "irons_spellbooks:common_ink" }, count: 4L }]
 			rewards: [{ id: "FE13702F610B7A91", type: "xp", xp: 150 }]
 		}
 		{
 			id: "FDB5819586D6BC87"
-			title: "โต๊ะจารึก"
+			title: "Inscription Table"
 			icon: { count: 1, id: "irons_spellbooks:inscription_table" }
 			x: 6.0d
 			y: 1.0d
-			description: ["ใช้จารึกคาถาลงสมุดเวท"]
+			description: ["Used to inscribe spells into a spell book"]
 			dependencies: ["94F443B0A59FFB39"]
 			tasks: [{ id: "778DA88B6EB62153", type: "item", item: { count: 1, id: "irons_spellbooks:inscription_table" }, count: 1L }]
 			rewards: [{ id: "F5E45C9B5015DA56", type: "xp", xp: 200 }]
 		}
 		{
 			id: "3602200220FD091B"
-			title: "สมุดเวทเล่มแรก"
+			title: "Your First Spell Book"
 			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
 			x: 8.0d
 			y: 0.0d
-			description: ["นักเวทประจำอาณาจักรถือกำเนิด"]
+			description: ["The kingdom's first court mage is born"]
 			dependencies: ["55C5CD5576870AEE", "FDB5819586D6BC87"]
 			tasks: [{ id: "06DF79A3A1271959", type: "item", item: { count: 1, id: "irons_spellbooks:copper_spell_book" }, count: 1L }]
 			rewards: [{ id: "69D01B099D00A126", type: "item", item: { count: 1, id: "irons_spellbooks:scroll" } }, { id: "85EAC6452753793D", type: "xp", xp: 300 }]
 		}
 		{
 			id: "87839D9085111381"
-			title: "มหาวิทยาลัย"
+			title: "University"
 			icon: { count: 1, id: "minecolonies:blockhutuniversity" }
 			x: 4.0d
 			y: -2.0d
-			description: ["งานวิจัยปลดล็อกอาคารขั้นสูง: University และ Blacksmith"]
+			description: ["Research unlocks advanced buildings: a University and a Blacksmith"]
 			dependencies: ["741429F2CDE71B9B"]
 			tasks: [{ id: "ABB648B2444B7FD1", type: "item", item: { count: 1, id: "minecolonies:blockhutuniversity" }, count: 1L }, { id: "6AF477D203723ACA", type: "item", item: { count: 1, id: "minecolonies:blockhutblacksmith" }, count: 1L }]
 			rewards: [{ id: "58918AF259D5AE5A", type: "xp", xp: 300 }]
 		}
 		{
 			id: "B305E24723005917"
-			title: "ศาลาว่าการระดับ 4"
+			title: "Town Hall Level 4"
 			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 			x: 10.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["อัปเกรด Town Hall ให้ถึงระดับ 4 แล้วกด checkmark", "อาณาจักรต้องโตไปพร้อมเทคโนโลยี: ยุคถัดไปจะเปิดเมื่อผ่านเควสนี้"]
+			description: ["Upgrade your Town Hall to level 4, then press the checkmark", "The kingdom must grow alongside its technology: the next era opens once this quest is done"]
 			dependencies: ["3602200220FD091B", "87839D9085111381"]
 			tasks: [{ id: "F8F944BE72CC5996", type: "checkmark" }]
 			rewards: [{ id: "884918AEC6ABBDD9", type: "xp_levels", xp_levels: 8 }]
