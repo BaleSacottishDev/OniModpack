@@ -2,15 +2,13 @@ name: Client smoke test
 
 # Boots the real client (with every client-side mod) headless via HeadlessMC + Xvfb,
 # joins a singleplayer world with mc-runtime-test and fails on a crash.
-# Run by hand: Actions -> Client smoke test -> Run workflow. "exclude" lets you leave out
-# mods (space-separated packwiz file names without .pw.toml) to find which one causes a crash.
+# Runs when ci/client-test.txt changes (or by hand). The first line of that file lists mods to leave out
+# (space-separated packwiz file names without .pw.toml), to find which mod causes a crash.
 on:
+  push:
+    branches: ["main", "claude/**", "dev/**"]
+    paths: ["ci/client-test.txt"]
   workflow_dispatch:
-    inputs:
-      exclude:
-        description: "Mods to leave out (space-separated, e.g. 'kaleidoscope-world-liquor naturalist')"
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -38,9 +36,10 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Leave out mods
-        if: inputs.exclude != ''
         run: |
-          for m in ${{ inputs.exclude }}; do
+          EXCLUDE="$(grep -v '^#' ci/client-test.txt 2>/dev/null | head -n1 || true)"
+          echo "exclude: ${EXCLUDE:-<none>}"
+          for m in $EXCLUDE; do
             f="pack/mods/$m.pw.toml"
             if [ -f "$f" ]; then rm "$f"; echo "left out $m"; else echo "::warning::$f not found"; fi
           done

@@ -1,0 +1,3 @@
+
+# line 1: mods to leave out for the client smoke test (empty = full pack). Change this file to re-run the test.
+# run 1: full pack
