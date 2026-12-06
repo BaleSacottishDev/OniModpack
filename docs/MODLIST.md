@@ -1,6 +1,6 @@
 # Mod list
 
-143 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+145 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -181,7 +181,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (38)
+## Libraries (40)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -223,3 +223,5 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Simply Tooltips](https://modrinth.com/project/6avVoBVB) | Sweenus | กล่องคำอธิบายอาวุธของ Simply Swords (ฝั่งเครื่องผู้เล่น) | 0.1.5 | client | modrinth |
 | [NTGL](https://modrinth.com/project/5m2kV8xK) | jetug | ไลบรารีของ Create: Gunsmithing | 3.2.0 | both | modrinth |
 | [Caelus API](https://modrinth.com/project/40FYwb4z) | TheIllusiveC4 | API ปีกและการบิน (HazentouveLib ใช้) | 7.0.1+1.21.1 | both | modrinth |
+| [Apothic Attributes](https://modrinth.com/project/DGaH8Rh0) | Shadows_of_Fire | ระบบค่าสถานะเพิ่มเติม เช่น คริติคอลและดูดเลือด (Hazen 'n Stuff ต้องใช้) | 1.21.1-2.11.0 | both | modrinth |
+| [Placebo](https://modrinth.com/project/tCkE8p2N) | Shadows_of_Fire | ไลบรารีของ Apothic Attributes | 1.21.1-9.9.4 | both | modrinth |
