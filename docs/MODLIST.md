@@ -1,6 +1,6 @@
 # Mod list
 
-112 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+116 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Side: `both` = client + server, `client` = client only (not in the server pack), `server` = server only.
 
@@ -114,6 +114,14 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [xaeros-minimap](https://modrinth.com/project/1bokaNcj) | neoforge-1.21.1-26.6.0 | client | modrinth |
 | [xaeros-world-map](https://modrinth.com/project/NcUtCpym) | neoforge-1.21.1-1.47.0 | client | modrinth |
 
+## Debug / crash helpers (3)
+
+| Mod | Version | Side | Source |
+|---|---|---|---|
+| [better-modlist](https://modrinth.com/project/sbpqhzIG) | 21.1.5 | client | modrinth |
+| [crash-assistant](https://modrinth.com/project/ix1qq8Ux) | 1.11.12 | client | modrinth |
+| [neruina](https://modrinth.com/project/1s5x833P) | 3.3.5 | both | modrinth |
+
 ## Performance (9)
 
 | Mod | Version | Side | Source |
@@ -134,7 +142,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|
 | [complementary-reimagined](https://modrinth.com/project/HVnmMxH1) | r5.10.1 | client | modrinth |
 
-## Libraries (27)
+## Libraries (28)
 
 | Mod | Version | Side | Source |
 |---|---|---|---|
@@ -143,6 +151,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [balm](https://modrinth.com/project/MBAkmtvl) | 21.0.68+neoforge-1.21.1 | both | modrinth |
 | [better-advanced-tooltips](https://modrinth.com/project/iHLDc0eo) | 2101.1.0-build.5 | both | modrinth |
 | [blockui](https://www.curseforge.com/projects/522992) | 1.0.209 | both | curseforge |
+| [configurable](https://modrinth.com/project/lGffrQ3O) | 3.5.3 | both | modrinth |
 | [curios](https://modrinth.com/project/vvuO3ImH) | 9.6.1+1.21.1 | both | modrinth |
 | [deployer](https://modrinth.com/project/OZhUIuou) | 1.1.0 | both | modrinth |
 | [domum-ornamentum](https://www.curseforge.com/projects/527361) | 1.0.231 | both | curseforge |

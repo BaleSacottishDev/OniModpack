@@ -74,6 +74,9 @@ modrinth,mouse-tweaks,aC3cM3Vq,9I21YYxf,client,qol,1.21-2.26.1-neoforge
 modrinth,searchables,fuuu3xnx,iEE85X0w,client,qol,1.0.2
 modrinth,xaeros-minimap,1bokaNcj,irjR7dHk,client,qol,neoforge-1.21.1-26.6.0
 modrinth,xaeros-world-map,NcUtCpym,SnQ4SoDe,client,qol,neoforge-1.21.1-1.47.0
+modrinth,better-modlist,sbpqhzIG,QRL2q28j,client,debug,21.1.5
+modrinth,crash-assistant,ix1qq8Ux,18SR4EJw,client,debug,1.11.12
+modrinth,neruina,1s5x833P,zGwTcpmb,both,debug,3.3.5
 modrinth,dynamic-fps,LQ3K71Q1,T238FZpQ,client,performance,3.11.4
 modrinth,entityculling,NNAgCjsB,8uamSG2K,client,performance,1.12.2
 modrinth,ferrite-core,uXXizFIs,x7kQWVju,both,performance,7.0.3-neoforge
@@ -89,6 +92,7 @@ modrinth,azimuth-api,RpH8tmT1,dxtZVosY,both,library,1.4.10
 modrinth,balm,MBAkmtvl,b9HO7oBA,both,library,21.0.68+neoforge-1.21.1
 modrinth,better-advanced-tooltips,iHLDc0eo,uPFbnD32,both,library,2101.1.0-build.5
 curseforge,blockui,522992,7541336,both,library,1.0.209
+modrinth,configurable,lGffrQ3O,lycKbfGw,both,library,3.5.3
 modrinth,curios,vvuO3ImH,8lywiRts,both,library,9.6.1+1.21.1
 modrinth,deployer,OZhUIuou,Ft787w8j,both,library,1.1.0
 curseforge,domum-ornamentum,527361,7789217,both,library,1.0.231

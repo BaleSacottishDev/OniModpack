@@ -12,10 +12,10 @@ GitHub → แท็บ **Actions** → **Build modpack** → **Run workflow** (
 
 ## 1. ผู้เล่นคนเดียว (Prism Launcher — แนะนำ)
 
-1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.3.0.mrpack`
+1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.4.0.mrpack`
 2. Edit instance → Settings → Java: **Java 21**, Memory: **min 4096 / max 8192 MB** (อย่างน้อย 6 GB)
 3. เปิดเกม ครั้งแรกจะช้า (2–5 นาที) เป็นเรื่องปกติ
-4. *(ทางเลือก CurseForge app)*: Create Custom Profile → Import → เลือก `Dragonfall-Kingdom-0.3.0-curseforge.zip`
+4. *(ทางเลือก CurseForge app)*: Create Custom Profile → Import → เลือก `Dragonfall-Kingdom-0.4.0-curseforge.zip`
 
 ### เช็กลิสต์ในเกม (Creative world ใหม่ ประเภท Default)
 
@@ -35,7 +35,7 @@ GitHub → แท็บ **Actions** → **Build modpack** → **Run workflow** (
 
 ## 2. เซิร์ฟเวอร์ (dedicated)
 
-1. แตก `Dragonfall-Kingdom-0.3.0-server.zip` ไปไว้ในโฟลเดอร์ใหม่
+1. แตก `Dragonfall-Kingdom-0.4.0-server.zip` ไปไว้ในโฟลเดอร์ใหม่
 2. ติดตั้ง **Java 21**
 3. เปิด `eula.txt` → อ่าน https://aka.ms/MinecraftEULA → แก้เป็น `eula=true`
 4. Windows: ดับเบิลคลิก `start.bat` / Linux, macOS: `./start.sh`
@@ -49,11 +49,25 @@ GitHub → แท็บ **Actions** → **Build modpack** → **Run workflow** (
 - [ ] บินเรือเหาะ/jetpack แล้วไม่โดน kick ฐาน flying (`allow-flight=true` ตั้งไว้แล้ว)
 - [ ] เควสบันทึกความคืบหน้าหลัง relog
 
-## 3. ถ้ามีปัญหา ส่งอะไรมา
+## 3. เกมพัง/บัค แต่ไม่รู้ว่ามอดไหน
 
-- เกม crash: ไฟล์ล่าสุดใน `crash-reports/` และ `logs/latest.log`
-- เข้าเกมได้แต่บางอย่างพัง: `logs/latest.log` และ `logs/kubejs/server.log`
-- บอกด้วยว่าเป็น client หรือ server และทำอะไรอยู่ตอนเกิดปัญหา
+ในแพ็คมีตัวช่วย 3 ตัว:
+
+| มอด | ฝั่ง | ช่วยยังไง |
+|---|---|---|
+| **Crash Assistant** | client | พอเกม crash จะเปิดหน้าต่างแสดง log ทั้งหมดทันที วิเคราะห์สาเหตุที่รู้จักให้ (เช่น มอดชนกัน, RAM ไม่พอ, ใช้การ์ดจอ onboard) และกดอัปโหลด log เป็นลิงก์ได้ในคลิกเดียว |
+| **Better ModList** | client | ปุ่ม **Mods** ในเมนูหลัก/เมนู pause ดูรายชื่อมอด เวอร์ชัน และค้นหาได้ ใช้เช็กว่ามอดไหนโหลดอยู่ |
+| **Neruina** | ทั้งคู่ | กัน crash แบบ "ticking entity/block" (ม็อบหรือบล็อกตัวหนึ่งทำให้โลกพัง) แทนที่จะ crash จะหยุดตัวปัญหาแล้วแจ้งในแชทว่าเป็นตัวไหน อยู่ที่พิกัดเท่าไหร่ |
+
+**ขั้นตอนเมื่อเจอปัญหา**
+1. เกม crash: หน้าต่าง Crash Assistant จะเด้งขึ้นมาเอง อ่านช่อง analysis ก่อน ถ้ามีชื่อมอดก็เจอตัวการแล้ว
+   กด **Upload all and copy link** แล้วส่งลิงก์มาได้เลย
+2. ไม่ crash แต่บัค: เปิด `logs/latest.log` ค้นคำว่า `ERROR` หรือ `Exception` ชื่อ package ในบรรทัดนั้น (เช่น `com.simibubi.create`) บอกได้ว่าเป็นมอดไหน
+3. ยังหาไม่เจอ ใช้วิธี **ปิดทีละครึ่ง** ใน Prism: คลิกขวา instance แล้วเลือก Edit แล้วเข้า Mods เลือกครึ่งหนึ่งแล้วกด Disable ทดสอบดู
+   ถ้าปัญหาหาย แสดงว่าตัวการอยู่ในครึ่งที่ปิดไป ทำซ้ำจนเหลือตัวเดียว (ระวังอย่าปิด library ที่มอดอื่นต้องใช้ ถ้าเกมฟ้องว่า missing dependency ให้เปิดตัวนั้นกลับ)
+4. เซิร์ฟเวอร์: ดู `crash-reports/` และ `logs/latest.log` ในโฟลเดอร์เซิร์ฟเวอร์ (Crash Assistant ไม่ทำงานฝั่งเซิร์ฟเวอร์)
+
+**ส่งอะไรมาให้ช่วยดู:** ลิงก์จาก Crash Assistant หรือไฟล์ `crash-reports/` ล่าสุดกับ `logs/latest.log` (และ `logs/kubejs/server.log` ถ้าเป็นเรื่องสูตร) บอกด้วยว่าเป็น client หรือ server และกำลังทำอะไรอยู่
 
 ## ความเสี่ยงที่รู้อยู่แล้ว
 
