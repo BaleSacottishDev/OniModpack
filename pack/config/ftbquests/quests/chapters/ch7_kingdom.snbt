@@ -1,0 +1,82 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch7_kingdom"
+	group: ""
+	icon: { count: 1, id: "iceandfire:dragonsteel_fire_block" }
+	id: "949658BA92A818E3"
+	order_index: 7
+	quest_links: [ ]
+	subtitle: ["รวมทุกพลังเข้าด้วยกัน"]
+	title: "บทสุดท้าย: อาณาจักรมังกรเหล็ก"
+	quests: [
+		{
+			id: "C171CE5867636EFD"
+			title: "สามธาตุมังกร"
+			icon: { count: 1, id: "iceandfire:dragonsteel_lightning_ingot" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["รวบรวม Dragonsteel ครบทั้งสามธาตุ"]
+			dependencies: ["3460CB94DF59A45A"]
+			tasks: [{ id: "D19765CC49BDF0FB", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_fire_ingot" }, count: 8L }, { id: "AF5BFD47AEC28D4F", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_ice_ingot" }, count: 8L }, { id: "218BF930D1EC5B2D", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_lightning_ingot" }, count: 8L }]
+			rewards: [{ id: "530EE8F40F4F6CA5", type: "xp_levels", xp_levels: 20 }]
+		}
+		{
+			id: "5ADC46005BCD13CD"
+			title: "หมึกในตำนาน"
+			icon: { count: 1, id: "irons_spellbooks:legendary_ink" }
+			x: 2.0d
+			y: -1.0d
+			description: [""]
+			dependencies: ["C171CE5867636EFD"]
+			tasks: [{ id: "0451D13BE4F69C8F", type: "item", item: { count: 1, id: "irons_spellbooks:legendary_ink" }, count: 1L }]
+			rewards: [{ id: "5E987C78797E71D6", type: "xp", xp: 500 }]
+		}
+		{
+			id: "B31779543D3E8E25"
+			title: "คัมภีร์หนังมังกร"
+			icon: { count: 1, id: "irons_spellbooks:dragonskin_spell_book" }
+			x: 4.0d
+			y: -1.0d
+			description: ["สมุดเวทที่ดีที่สุดสำหรับนักเวทแห่งอาณาจักร"]
+			dependencies: ["5ADC46005BCD13CD"]
+			tasks: [{ id: "0F3892E18B060741", type: "item", item: { count: 1, id: "irons_spellbooks:dragonskin_spell_book" }, count: 1L }]
+			rewards: [{ id: "B5330D5145639538", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "7DAF73E40F4BC1E8"
+			title: "ศาลาว่าการระดับ 5"
+			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
+			x: 2.0d
+			y: 1.0d
+			description: ["อัปเกรด Town Hall ถึงระดับ 5 แล้วกด checkmark"]
+			dependencies: ["C171CE5867636EFD"]
+			tasks: [{ id: "425E7674BFDFE337", type: "checkmark" }]
+			rewards: [{ id: "014D330E6142B6BA", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "A93518D8B2E6A0F4"
+			title: "คลังหลวง"
+			icon: { count: 1, id: "numismatics:bank_terminal" }
+			x: 4.0d
+			y: 1.0d
+			description: ["ตั้งระบบเงินตราของอาณาจักรด้วย Create: Numismatics"]
+			dependencies: ["7DAF73E40F4BC1E8"]
+			tasks: [{ id: "975F5A3B91B2E9D4", type: "item", item: { count: 1, id: "numismatics:bank_terminal" }, count: 1L }]
+			rewards: [{ id: "5ACDDF6A74106921", type: "xp", xp: 300 }]
+		}
+		{
+			id: "AE6452D19879BDC9"
+			title: "เรือธงมังกรเหล็ก"
+			icon: { count: 1, id: "iceandfire:dragonsteel_fire_block" }
+			x: 6.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["สร้างเรือธงขนาดใหญ่: ลำตัวเสริมเกราะ, ปืนใหญ่, ห้องเวท และ Waystone บนเรือ", "บินรอบอาณาจักรแล้วกด checkmark — คุณคือราชาแห่ง Dragonfall Kingdom!"]
+			dependencies: ["B31779543D3E8E25", "A93518D8B2E6A0F4"]
+			tasks: [{ id: "FDE5C73B9019F4C6", type: "checkmark" }]
+			rewards: [{ id: "D88A67E26EA0D65A", type: "xp_levels", xp_levels: 30 }]
+		}
+	]
+}

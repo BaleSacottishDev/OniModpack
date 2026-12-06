@@ -1,0 +1,45 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch0_landfall.snbt"
+hash = "e985a1234372a7d0aca1dbd016731e53584fdb6843254543b9ac6ad809cfc955"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch1_cogs.snbt"
+hash = "9b9578384d5e437a2eb56233c3821b06b42a6d16fa35a37a566c33b71b2c1099"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch2_brass_arcane.snbt"
+hash = "9cfe7b997428ba1326df044a00516d1c23df424310faf8207f1ca92576d00d60"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch3_skyward.snbt"
+hash = "d271f536d8e9bad96b24bf575629a2627be95ad379f4709d6506a6790a2ad67b"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch4_fire.snbt"
+hash = "d861118e1e6e2aa40e7975fa82a8ef972a6c5fc08cb9a4862fe750ea9c26137e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch5_ice.snbt"
+hash = "e2ab3f310a91733f2df0cea17f2df31e58088679484311ec2c03775f760ac789"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch6_lightning.snbt"
+hash = "fdec8b0e37e77ad85d3c45b3d4a99e29ca7a014f42287845f9831566deecbc74"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch7_kingdom.snbt"
+hash = "37bfede6f9ee64c9414da7791607cae5ecf8043b50fccc8693fbcd4bf961c0a5"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_recipes.js"
+hash = "f9d86bc6a5d7f11a30791af4c95874e0901ce6c35b6d6366e43059580bc8fe45"

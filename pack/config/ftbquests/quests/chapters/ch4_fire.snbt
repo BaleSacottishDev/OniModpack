@@ -1,0 +1,104 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch4_fire"
+	group: ""
+	icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
+	id: "179211D1F796EA83"
+	order_index: 4
+	quest_links: [ ]
+	subtitle: ["ล่ามังกรเพลิง เพื่อปลดล็อก Dragonsteel"]
+	title: "บทที่ 4: มังกรเพลิง"
+	quests: [
+		{
+			id: "91610CCF1FCE0DCB"
+			title: "ตามรอยมังกรเพลิง"
+			icon: { count: 1, id: "iceandfire:dragon_seeker" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["มังกรเพลิง มักทำรังในทะเลทราย/ทุ่งหญ้าร้อน", "ใช้ Dragon Seeker หรือส่งเรือเหาะออกสำรวจ แล้วกด checkmark เมื่อพบรัง"]
+			dependencies: ["2D14F9C71D3A6ABF"]
+			tasks: [{ id: "89BC56AC65B7570F", type: "checkmark" }]
+			rewards: [{ id: "780227186A05CB27", type: "xp", xp: 300 }]
+		}
+		{
+			id: "68DDA738EB2FC8F4"
+			title: "ปราบมังกรเพลิง"
+			icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
+			x: 2.0d
+			y: 0.0d
+			description: ["ปราบมังกรเพลิง 1 ตัว ปืนใหญ่บนเรือเหาะและคาถาจาก Iron's Spells จะช่วยได้มาก"]
+			dependencies: ["91610CCF1FCE0DCB"]
+			tasks: [{ id: "3E48E90E944338DB", type: "kill", entity: "iceandfire:fire_dragon", value: 1L }]
+			rewards: [{ id: "884A133A3D78BC9A", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "81609A06F769645D"
+			title: "ของรางวัลจากมังกร"
+			icon: { count: 1, id: "iceandfire:fire_dragon_blood" }
+			x: 4.0d
+			y: -1.0d
+			description: ["เก็บเลือดและเกล็ดมังกร"]
+			dependencies: ["68DDA738EB2FC8F4"]
+			tasks: [{ id: "83647FACB6CE991F", type: "item", item: { count: 1, id: "iceandfire:fire_dragon_blood" }, count: 1L }, { id: "0DA5E0657A29DBA8", type: "item", item: { count: 1, id: "iceandfire:dragonscales_red" }, count: 8L }]
+			rewards: [{ id: "773764DCD26D0929", type: "xp", xp: 300 }]
+		}
+		{
+			id: "5554204A80F2B75C"
+			title: "หัวใจมังกรเพลิง"
+			icon: { count: 1, id: "iceandfire:fire_dragon_heart" }
+			x: 4.0d
+			y: 1.0d
+			description: [""]
+			dependencies: ["68DDA738EB2FC8F4"]
+			tasks: [{ id: "22CF42C382474EBF", type: "item", item: { count: 1, id: "iceandfire:fire_dragon_heart" }, count: 1L }]
+			rewards: [{ id: "C7AB04510F9E8E82", type: "xp", xp: 300 }]
+		}
+		{
+			id: "84B22B9192A44E97"
+			title: "เตาหลอมมังกรเพลิง"
+			icon: { count: 1, id: "iceandfire:dragonforge_fire_core" }
+			x: 6.0d
+			y: 1.0d
+			description: ["Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยง หลอม Dragonsteel"]
+			dependencies: ["5554204A80F2B75C"]
+			tasks: [{ id: "9F0FA62883033D77", type: "item", item: { count: 1, id: "iceandfire:dragonforge_fire_core" }, count: 1L }]
+			rewards: [{ id: "85A0C67DDCE6DBEF", type: "xp", xp: 400 }]
+		}
+		{
+			id: "3460CB94DF59A45A"
+			title: "Dragonsteel เพลิง"
+			icon: { count: 1, id: "iceandfire:dragonsteel_fire_ingot" }
+			x: 8.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["โลหะที่แข็งแกร่งที่สุดในอาณาจักร"]
+			dependencies: ["84B22B9192A44E97", "81609A06F769645D"]
+			tasks: [{ id: "B76F656203837ED8", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_fire_ingot" }, count: 4L }]
+			rewards: [{ id: "745CF49B02F67E31", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "7A359282037C213A"
+			title: "เลือดมังกรสู่เตาไฟ"
+			icon: { count: 1, id: "minecraft:blaze_powder" }
+			x: 6.0d
+			y: -1.0d
+			description: ["สูตรพิเศษ: Mixing Fire Dragon Blood + Gunpowder = Blaze Powder x4"]
+			dependencies: ["81609A06F769645D"]
+			tasks: [{ id: "777C4D32323865EA", type: "item", item: { count: 1, id: "minecraft:blaze_powder" }, count: 16L }]
+			rewards: [{ id: "CECC103B1C87ECEE", type: "xp", xp: 150 }]
+		}
+		{
+			id: "47B93806314D0C58"
+			title: "ลูกแก้วเพลิง"
+			icon: { count: 1, id: "irons_spellbooks:fire_upgrade_orb" }
+			x: 6.0d
+			y: -2.0d
+			description: ["ใช้เวทไฟให้แรงขึ้น"]
+			dependencies: ["81609A06F769645D"]
+			tasks: [{ id: "A9A3B191CFA5A2B0", type: "item", item: { count: 1, id: "irons_spellbooks:fire_upgrade_orb" }, count: 1L }]
+			rewards: [{ id: "5942867D31F08D84", type: "xp", xp: 300 }]
+		}
+	]
+}

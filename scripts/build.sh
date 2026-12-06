@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Builds everything into build/:
+#   <name>-<ver>.mrpack           -> import into Prism Launcher / Modrinth App
+#   <name>-<ver>-curseforge.zip   -> import into the CurseForge app
+#   <name>-<ver>-server.zip       -> dedicated server (NeoForge + server-side mods + start scripts)
+# Requires: packwiz, java 21, curl, zip.   usage: scripts/build.sh [client|server|all]
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PACKWIZ="${PACKWIZ:-packwiz}"
+WHAT="${1:-all}"
+cd "$ROOT"
+toml() { grep -E "^$1 = " pack/pack.toml | head -n1 | sed -E 's/^[^=]+= "(.*)"/\1/'; }
+NAME="$(toml name | tr ' ' '-')"; VER="$(toml version)"; NEO="$(toml neoforge)"
+OUT="$ROOT/build"; mkdir -p "$OUT"
+BOOTSTRAP_URL="https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar"
+
+(cd pack && "$PACKWIZ" refresh)
+
+if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
+  (cd pack && "$PACKWIZ" modrinth export -o "$OUT/$NAME-$VER.mrpack")
+  (cd pack && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")
+fi
+
+if [ "$WHAT" = server ] || [ "$WHAT" = all ]; then
+  SRV="$OUT/server"; rm -rf "$SRV"; mkdir -p "$SRV"
+  curl -fsSL -o "$OUT/neoforge-installer.jar" \
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NEO/neoforge-$NEO-installer.jar"
+  (cd "$SRV" && java -jar "$OUT/neoforge-installer.jar" --installServer . >/dev/null)
+  rm -f "$SRV"/*installer*.log
+  curl -fsSL -o "$OUT/packwiz-installer-bootstrap.jar" "$BOOTSTRAP_URL"
+  # serve the pack locally and let packwiz-installer pull only server-side files
+  (cd pack && "$PACKWIZ" serve --port 8089) & SERVE_PID=$!
+  trap 'kill $SERVE_PID 2>/dev/null || true' EXIT
+  for i in $(seq 1 30); do curl -fs http://localhost:8089/pack.toml >/dev/null && break; sleep 1; done
+  (cd "$SRV" && java -jar "$OUT/packwiz-installer-bootstrap.jar" -g -s server http://localhost:8089/pack.toml)
+  kill $SERVE_PID 2>/dev/null || true
+  rm -f "$SRV/packwiz.json" "$SRV/packwiz-installer.jar"
+  cp server/start.sh server/start.bat server/server.properties server/README-SERVER.md "$SRV/"
+  cat server/user_jvm_args.txt > "$SRV/user_jvm_args.txt"
+  chmod +x "$SRV/start.sh" "$SRV/run.sh" 2>/dev/null || true
+  (cd "$SRV" && zip -qr "$OUT/$NAME-$VER-server.zip" .)
+fi
+ls -lh "$OUT"

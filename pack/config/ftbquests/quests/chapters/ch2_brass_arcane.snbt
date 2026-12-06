@@ -1,0 +1,115 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch2_brass_arcane"
+	group: ""
+	icon: { count: 1, id: "irons_spellbooks:arcane_essence" }
+	id: "70FA882CBC8EC780"
+	order_index: 2
+	quest_links: [ ]
+	subtitle: ["Create พบกับเวทมนตร์ของ Iron's Spells"]
+	title: "บทที่ 2: ทองเหลืองและมนตรา"
+	quests: [
+		{
+			id: "1060B9993C9158F4"
+			title: "Brass"
+			icon: { count: 1, id: "create:brass_ingot" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["ผสม Copper + Zinc ใน Mixer ที่มีความร้อน"]
+			dependencies: ["8A2E1EAF6D053D6A"]
+			tasks: [{ id: "56E333BECB29B652", type: "item", item: { count: 1, id: "create:brass_ingot" }, count: 16L }]
+			rewards: [{ id: "46A7BB0FFD94347A", type: "xp", xp: 200 }]
+		}
+		{
+			id: "741429F2CDE71B9B"
+			title: "กลไกแม่นยำ"
+			icon: { count: 1, id: "create:precision_mechanism" }
+			x: 2.0d
+			y: -1.0d
+			description: ["Sequenced Assembly ชิ้นแรก"]
+			dependencies: ["1060B9993C9158F4"]
+			tasks: [{ id: "97FB8F9DF8DF3D08", type: "item", item: { count: 1, id: "create:precision_mechanism" }, count: 4L }]
+			rewards: [{ id: "67ABFA283EA31619", type: "xp", xp: 300 }]
+		}
+		{
+			id: "5CF2F638ED2D8E4A"
+			title: "หลอดอิเล็กตรอน"
+			icon: { count: 1, id: "create:electron_tube" }
+			x: 2.0d
+			y: 1.0d
+			description: [""]
+			dependencies: ["1060B9993C9158F4"]
+			tasks: [{ id: "19C5E6C9C5AB8AF0", type: "item", item: { count: 1, id: "create:electron_tube" }, count: 8L }]
+			rewards: [{ id: "F7ACC30B4058AB78", type: "xp", xp: 150 }]
+		}
+		{
+			id: "94F443B0A59FFB39"
+			title: "แก่นเวท (Arcane Essence)"
+			icon: { count: 1, id: "irons_spellbooks:arcane_essence" }
+			x: 4.0d
+			y: 0.0d
+			description: ["เวทมนตร์ในอาณาจักรนี้ผลิตด้วยเครื่องจักร!", "Heated Mixing: Lapis + Amethyst Shard + Experience Nugget = Arcane Essence x2"]
+			dependencies: ["1060B9993C9158F4"]
+			tasks: [{ id: "8DB46E4A22D96D83", type: "item", item: { count: 1, id: "irons_spellbooks:arcane_essence" }, count: 16L }]
+			rewards: [{ id: "FCE1D12FE812FFB0", type: "xp", xp: 200 }]
+		}
+		{
+			id: "55C5CD5576870AEE"
+			title: "หมึกเวท"
+			icon: { count: 1, id: "irons_spellbooks:common_ink" }
+			x: 6.0d
+			y: -1.0d
+			description: ["Mixing: Ink Sac + Arcane Essence + น้ำ 250mB"]
+			dependencies: ["94F443B0A59FFB39"]
+			tasks: [{ id: "92C27B7F623140BC", type: "item", item: { count: 1, id: "irons_spellbooks:common_ink" }, count: 4L }]
+			rewards: [{ id: "FE13702F610B7A91", type: "xp", xp: 150 }]
+		}
+		{
+			id: "FDB5819586D6BC87"
+			title: "โต๊ะจารึก"
+			icon: { count: 1, id: "irons_spellbooks:inscription_table" }
+			x: 6.0d
+			y: 1.0d
+			description: ["ใช้จารึกคาถาลงในสมุดเวท"]
+			dependencies: ["94F443B0A59FFB39"]
+			tasks: [{ id: "778DA88B6EB62153", type: "item", item: { count: 1, id: "irons_spellbooks:inscription_table" }, count: 1L }]
+			rewards: [{ id: "F5E45C9B5015DA56", type: "xp", xp: 200 }]
+		}
+		{
+			id: "3602200220FD091B"
+			title: "สมุดเวทเล่มแรก"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 8.0d
+			y: 0.0d
+			description: [""]
+			dependencies: ["55C5CD5576870AEE", "FDB5819586D6BC87"]
+			tasks: [{ id: "06DF79A3A1271959", type: "item", item: { count: 1, id: "irons_spellbooks:copper_spell_book" }, count: 1L }]
+			rewards: [{ id: "69D01B099D00A126", type: "item", item: { count: 1, id: "irons_spellbooks:scroll" } }, { id: "85EAC6452753793D", type: "xp", xp: 300 }]
+		}
+		{
+			id: "87839D9085111381"
+			title: "มหาวิทยาลัยแห่งอาณาจักร"
+			icon: { count: 1, id: "minecolonies:blockhutuniversity" }
+			x: 4.0d
+			y: -2.0d
+			description: ["งานวิจัยปลดล็อกอาคารขั้นสูง", "สร้าง University และ Blacksmith"]
+			dependencies: ["741429F2CDE71B9B"]
+			tasks: [{ id: "ABB648B2444B7FD1", type: "item", item: { count: 1, id: "minecolonies:blockhutuniversity" }, count: 1L }, { id: "6AF477D203723ACA", type: "item", item: { count: 1, id: "minecolonies:blockhutblacksmith" }, count: 1L }]
+			rewards: [{ id: "58918AF259D5AE5A", type: "xp", xp: 300 }]
+		}
+		{
+			id: "3C3AF58C956E7EEE"
+			title: "พลังไอน้ำ"
+			icon: { count: 1, id: "create:steam_engine" }
+			x: 4.0d
+			y: 2.0d
+			shape: "hexagon"
+			description: ["โรงงานใหญ่ต้องใช้พลังไอน้ำ"]
+			dependencies: ["741429F2CDE71B9B"]
+			tasks: [{ id: "BBD39BD558862149", type: "item", item: { count: 1, id: "create:steam_engine" }, count: 2L }, { id: "21FAE6C979D05395", type: "item", item: { count: 1, id: "create:fluid_tank" }, count: 9L }]
+			rewards: [{ id: "D3E4F1635F08183B", type: "xp_levels", xp_levels: 5 }]
+		}
+	]
+}

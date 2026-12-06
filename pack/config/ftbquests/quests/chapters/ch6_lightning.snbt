@@ -1,0 +1,93 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch6_lightning"
+	group: ""
+	icon: { count: 1, id: "iceandfire:dragon_skull_lightning" }
+	id: "D7EEEC87045021DF"
+	order_index: 6
+	quest_links: [ ]
+	subtitle: ["ล่ามังกรสายฟ้า เพื่อปลดล็อก Dragonsteel"]
+	title: "บทที่ 6: มังกรสายฟ้า"
+	quests: [
+		{
+			id: "2879077BEC664020"
+			title: "ตามรอยมังกรสายฟ้า"
+			icon: { count: 1, id: "iceandfire:epic_dragon_seeker" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["มังกรสายฟ้า มักทำรังในแบดแลนด์/ป่าสะวันนา", "ใช้ Dragon Seeker หรือส่งเรือเหาะออกสำรวจ แล้วกด checkmark เมื่อพบรัง"]
+			dependencies: ["2D14F9C71D3A6ABF"]
+			tasks: [{ id: "DE7152330A72A412", type: "checkmark" }]
+			rewards: [{ id: "EAB74EFEA4036E19", type: "xp", xp: 300 }]
+		}
+		{
+			id: "2BAE90ECDB216027"
+			title: "ปราบมังกรสายฟ้า"
+			icon: { count: 1, id: "iceandfire:dragon_skull_lightning" }
+			x: 2.0d
+			y: 0.0d
+			description: ["ปราบมังกรสายฟ้า 1 ตัว ปืนใหญ่บนเรือเหาะและคาถาจาก Iron's Spells จะช่วยได้มาก"]
+			dependencies: ["2879077BEC664020"]
+			tasks: [{ id: "0C27DCD29EE4468B", type: "kill", entity: "iceandfire:lightning_dragon", value: 1L }]
+			rewards: [{ id: "621AF85D1E82612E", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "EA819B537A04491D"
+			title: "ของรางวัลจากมังกร"
+			icon: { count: 1, id: "iceandfire:lightning_dragon_blood" }
+			x: 4.0d
+			y: -1.0d
+			description: ["เก็บเลือดและเกล็ดมังกร"]
+			dependencies: ["2BAE90ECDB216027"]
+			tasks: [{ id: "5BF4CECDFF445AD7", type: "item", item: { count: 1, id: "iceandfire:lightning_dragon_blood" }, count: 1L }, { id: "0BA5F175DBA3016D", type: "item", item: { count: 1, id: "iceandfire:dragonscales_electric" }, count: 8L }]
+			rewards: [{ id: "BB951B4F508EAF27", type: "xp", xp: 300 }]
+		}
+		{
+			id: "24B0AA5B28C94C41"
+			title: "หัวใจมังกรสายฟ้า"
+			icon: { count: 1, id: "iceandfire:lightning_dragon_heart" }
+			x: 4.0d
+			y: 1.0d
+			description: [""]
+			dependencies: ["2BAE90ECDB216027"]
+			tasks: [{ id: "36AD351907424CDA", type: "item", item: { count: 1, id: "iceandfire:lightning_dragon_heart" }, count: 1L }]
+			rewards: [{ id: "C8B9BC0F0E3612B3", type: "xp", xp: 300 }]
+		}
+		{
+			id: "E508856067FD5E1C"
+			title: "เตาหลอมมังกรสายฟ้า"
+			icon: { count: 1, id: "iceandfire:dragonforge_lightning_core" }
+			x: 6.0d
+			y: 1.0d
+			description: ["Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยง หลอม Dragonsteel"]
+			dependencies: ["24B0AA5B28C94C41"]
+			tasks: [{ id: "1C4CD2A79DA6F5E4", type: "item", item: { count: 1, id: "iceandfire:dragonforge_lightning_core" }, count: 1L }]
+			rewards: [{ id: "47B4F5E584D6D307", type: "xp", xp: 400 }]
+		}
+		{
+			id: "7BAC1D9B3C19A132"
+			title: "Dragonsteel สายฟ้า"
+			icon: { count: 1, id: "iceandfire:dragonsteel_lightning_ingot" }
+			x: 8.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["โลหะที่แข็งแกร่งที่สุดในอาณาจักร"]
+			dependencies: ["E508856067FD5E1C", "EA819B537A04491D"]
+			tasks: [{ id: "14F87E582AD1B997", type: "item", item: { count: 1, id: "iceandfire:dragonsteel_lightning_ingot" }, count: 4L }]
+			rewards: [{ id: "799E127CEACF8054", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "31EF66C512E2C69F"
+			title: "ลูกแก้วสายฟ้า"
+			icon: { count: 1, id: "irons_spellbooks:lightning_upgrade_orb" }
+			x: 6.0d
+			y: -1.0d
+			description: [""]
+			dependencies: ["EA819B537A04491D"]
+			tasks: [{ id: "FE31FAFB800BC84C", type: "item", item: { count: 1, id: "irons_spellbooks:lightning_upgrade_orb" }, count: 1L }]
+			rewards: [{ id: "7215792EF8A1BA57", type: "xp", xp: 300 }]
+		}
+	]
+}

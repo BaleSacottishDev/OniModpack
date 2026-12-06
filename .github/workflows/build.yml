@@ -1,0 +1,58 @@
+name: Build modpack
+
+on:
+  push:
+    branches: ["main", "claude/**", "dev/**"]
+    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install packwiz
+        run: |
+          go install github.com/packwiz/packwiz@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Sync pinned mods from mods.csv
+        run: scripts/sync-mods.sh
+
+      - name: Commit generated packwiz metadata
+        run: |
+          if [ -n "$(git status --porcelain pack)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pack
+            git commit -m "chore: sync packwiz metadata from mods.csv [skip ci]"
+            git push
+          fi
+
+      - name: Build client + server packs
+        run: scripts/build.sh all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-packs
+          path: |
+            build/*.mrpack
+            build/*-curseforge.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: server-pack
+          path: build/*-server.zip

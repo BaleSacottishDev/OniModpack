@@ -1,0 +1,104 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch0_landfall"
+	group: ""
+	icon: { count: 1, id: "minecolonies:supplycampdeployer" }
+	id: "4DF66B540F887EBB"
+	order_index: 0
+	quest_links: [ ]
+	subtitle: ["ก่อตั้งอาณาจักรของคุณ"]
+	title: "บทนำ: แผ่นดินใหม่"
+	quests: [
+		{
+			id: "3AB709CBFC164331"
+			title: "ยินดีต้อนรับสู่ Dragonfall Kingdom"
+			icon: { count: 1, id: "minecraft:filled_map" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["มังกรกลับมาครองฟ้าอีกครั้ง หมู่บ้านต่าง ๆ ล่มสลาย", "", "หน้าที่ของคุณคือก่อตั้งอาณาจักรใหม่ สร้างเครื่องจักรจาก Create และวันหนึ่งขึ้นไปล่ามังกรถึงรังของมัน", "", "กด checkmark เพื่อเริ่มต้น"]
+			dependencies: []
+			tasks: [{ id: "C66E028F34AB2065", type: "checkmark" }]
+			rewards: [{ id: "EB0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }]
+		}
+		{
+			id: "9199BAEFF8C5ABBE"
+			title: "ค่ายเสบียง"
+			icon: { count: 1, id: "minecolonies:supplycampdeployer" }
+			x: 2.0d
+			y: 0.0d
+			description: ["คราฟต์ Supply Camp (บนบก) หรือ Supply Ship (ริมน้ำ) แล้ววางเพื่อเริ่มต้นอาณานิคม"]
+			dependencies: ["3AB709CBFC164331"]
+			tasks: [{ id: "A56E403D0E96191C", type: "item", item: { count: 1, id: "minecolonies:supplycampdeployer" }, count: 1L }]
+			rewards: [{ id: "D45BFD7ED6951B24", type: "xp", xp: 100 }]
+		}
+		{
+			id: "B4BA8794F1827D73"
+			title: "ศาลาว่าการ"
+			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
+			x: 4.0d
+			y: 0.0d
+			description: ["หัวใจของอาณาจักร วางแล้วเปิด GUI เพื่อตั้งชื่ออาณานิคม"]
+			dependencies: ["9199BAEFF8C5ABBE"]
+			tasks: [{ id: "5DF14A3FB6E23BF2", type: "item", item: { count: 1, id: "minecolonies:blockhuttownhall" }, count: 1L }]
+			rewards: [{ id: "A4E5CC0DFFDA35CA", type: "item", item: { count: 1, id: "minecolonies:build_goggles" } }, { id: "4663B6B132163ED4", type: "xp", xp: 150 }]
+		}
+		{
+			id: "5390A1222DFF3320"
+			title: "ช่างก่อสร้างคนแรก"
+			icon: { count: 1, id: "minecolonies:blockhutbuilder" }
+			x: 6.0d
+			y: -1.0d
+			description: ["ไม่มีช่างก่อสร้าง ก็ไม่มีอาณาจักร", "สร้าง Builder's Hut และสั่งให้สร้างศาลาว่าการ"]
+			dependencies: ["B4BA8794F1827D73"]
+			tasks: [{ id: "7FAF1B3B2F5B2FD4", type: "item", item: { count: 1, id: "minecolonies:blockhutbuilder" }, count: 1L }]
+			rewards: [{ id: "F86AFABD89F1F2DB", type: "xp", xp: 150 }]
+		}
+		{
+			id: "462377D11A709C82"
+			title: "ปากท้องของประชาชน"
+			icon: { count: 1, id: "minecolonies:blockhutfarmer" }
+			x: 8.0d
+			y: -1.0d
+			description: ["ชาวบ้านต้องกิน สร้างฟาร์มและร้านอาหาร (Cook)"]
+			dependencies: ["5390A1222DFF3320"]
+			tasks: [{ id: "ED1DD4A667E03E7D", type: "item", item: { count: 1, id: "minecolonies:blockhutfarmer" }, count: 1L }, { id: "68FD453B33425353", type: "item", item: { count: 1, id: "minecolonies:blockhutcook" }, count: 1L }]
+			rewards: [{ id: "7F060E708E84DCDE", type: "item", item: { count: 1, id: "farmersdelight:cooking_pot" } }, { id: "0B2AE9D969E40D7A", type: "xp", xp: 200 }]
+		}
+		{
+			id: "93967044E7FF8CAD"
+			title: "ไม้และหิน"
+			icon: { count: 1, id: "minecolonies:blockhutlumberjack" }
+			x: 8.0d
+			y: 1.0d
+			description: ["ให้ชาวบ้านช่วยหาวัตถุดิบ: คนตัดไม้ และ คนขุดเหมือง"]
+			dependencies: ["5390A1222DFF3320"]
+			tasks: [{ id: "64E1BA5B62FE82BF", type: "item", item: { count: 1, id: "minecolonies:blockhutlumberjack" }, count: 1L }, { id: "3B35FECFE9E071C6", type: "item", item: { count: 1, id: "minecolonies:blockhutminer" }, count: 1L }]
+			rewards: [{ id: "06FB2F40E3CBDB72", type: "xp", xp: 200 }]
+		}
+		{
+			id: "7FAF341136AD899F"
+			title: "ทหารยาม"
+			icon: { count: 1, id: "minecolonies:blockhutguardtower" }
+			x: 6.0d
+			y: 1.0d
+			description: ["กลางคืนอันตราย และวันหนึ่งมังกรจะมาเยือน", "สร้าง Guard Tower อย่างน้อย 1 หลัง"]
+			dependencies: ["B4BA8794F1827D73"]
+			tasks: [{ id: "DE3150915B4E3DD0", type: "item", item: { count: 1, id: "minecolonies:blockhutguardtower" }, count: 1L }]
+			rewards: [{ id: "9E7BCA37D6CC24CC", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "E6A7199ADA800A30", type: "xp", xp: 200 }]
+		}
+		{
+			id: "99B9DBFF22B9576D"
+			title: "คลังกลาง"
+			icon: { count: 1, id: "minecolonies:blockhutwarehouse" }
+			x: 10.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["คลังสินค้า + คนส่งของ ทำให้อาณาจักรเดินได้เอง"]
+			dependencies: ["462377D11A709C82", "93967044E7FF8CAD"]
+			tasks: [{ id: "73D2BFA8E82E5595", type: "item", item: { count: 1, id: "minecolonies:blockhutwarehouse" }, count: 1L }, { id: "93BB36113AE65FB1", type: "item", item: { count: 1, id: "minecolonies:blockhutdeliveryman" }, count: 1L }]
+			rewards: [{ id: "1B0324D17220EB4A", type: "xp", xp: 250 }]
+		}
+	]
+}

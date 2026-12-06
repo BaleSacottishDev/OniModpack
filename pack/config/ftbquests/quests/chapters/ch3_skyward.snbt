@@ -1,0 +1,93 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch3_skyward"
+	group: ""
+	icon: { count: 1, id: "create:propeller" }
+	id: "BC2D1E273BAE456D"
+	order_index: 3
+	quest_links: [ ]
+	subtitle: ["Create Aeronautics: เรือเหาะลำแรก"]
+	title: "บทที่ 3: สู่ท้องฟ้า"
+	quests: [
+		{
+			id: "0FDF942487C734FE"
+			title: "ทำไมต้องบิน"
+			icon: { count: 1, id: "minecraft:feather" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["รังมังกรอยู่ไกลและสูง ทางเดียวที่จะไปถึงคือเรือเหาะ", "เปิด JEI แล้วดูหมวด Create Aeronautics / Simulated เพื่อดูบล็อกที่ใช้สร้างเรือเหาะ"]
+			dependencies: ["3C3AF58C956E7EEE"]
+			tasks: [{ id: "A4AF251472948DFF", type: "checkmark" }]
+			rewards: [{ id: "96D4BCD89C81EF15", type: "xp", xp: 100 }]
+		}
+		{
+			id: "CB31194C220472D1"
+			title: "บอลลูนลูกแรก"
+			icon: { count: 1, id: "minecraft:white_wool" }
+			x: 2.0d
+			y: 0.0d
+			description: ["สร้างบอลลูนหรือเรือเหาะขนาดเล็กที่ลอยได้จริง แล้วกด checkmark", "เคล็ดลับ: ไม่ต้องกลัวพัง ทดลองในโลก Creative ก่อนได้"]
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "B3F015645D3243CC", type: "checkmark" }]
+			rewards: [{ id: "7608E35AB93F8A9F", type: "xp", xp: 400 }]
+		}
+		{
+			id: "C50DFCE197997247"
+			title: "ใบพัดและการบังคับ"
+			icon: { count: 1, id: "create:propeller" }
+			x: 4.0d
+			y: 0.0d
+			description: ["ใส่ใบพัด/เครื่องยนต์และระบบบังคับทิศ บินไปกลับระยะ 500 บล็อกแล้วกด checkmark"]
+			dependencies: ["CB31194C220472D1"]
+			tasks: [{ id: "95EB56E19505667F", type: "checkmark" }]
+			rewards: [{ id: "BE8396B5CC38770F", type: "xp", xp: 400 }]
+		}
+		{
+			id: "EC52651C6D3D9E92"
+			title: "ท่าเรือเหาะ"
+			icon: { count: 1, id: "waystones:waystone" }
+			x: 4.0d
+			y: -2.0d
+			description: ["สร้าง Waystone ที่ท่าจอดเรือเหาะ (Waystones ติดเรือเหาะได้ด้วย Waystones: Sable)"]
+			dependencies: ["CB31194C220472D1"]
+			tasks: [{ id: "F3C12542992FE014", type: "item", item: { count: 1, id: "waystones:waystone" }, count: 1L }]
+			rewards: [{ id: "5DDC1D046666F594", type: "xp", xp: 200 }]
+		}
+		{
+			id: "2115153D791E1263"
+			title: "เป้ไอพ่น"
+			icon: { count: 1, id: "create:copper_backtank" }
+			x: 2.0d
+			y: 2.0d
+			description: ["สำหรับเดินบนดาดฟ้าเรืออย่างปลอดภัย: ทำ Backtank แล้วอัปเกรดเป็น Jetpack (Create Jetpack)"]
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "51F7A06CC4EBC472", type: "item", item: { count: 1, id: "create:copper_backtank" }, count: 1L }]
+			rewards: [{ id: "64EB57AE6678AC39", type: "xp", xp: 200 }]
+		}
+		{
+			id: "2D14F9C71D3A6ABF"
+			title: "ปืนใหญ่ประจำเรือ"
+			icon: { count: 1, id: "minecraft:tnt" }
+			x: 6.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["มังกรไม่ยอมให้คุณบินผ่านง่าย ๆ ติดตั้งปืนใหญ่จาก Create Big Cannons บนเรือเหาะแล้วกด checkmark"]
+			dependencies: ["C50DFCE197997247"]
+			tasks: [{ id: "2F0A2FC76E944C76", type: "checkmark" }]
+			rewards: [{ id: "CCB3FACEBC7A695F", type: "xp", xp: 400 }]
+		}
+		{
+			id: "5818392A453F8136"
+			title: "กองบินอาณาจักร"
+			icon: { count: 1, id: "minecolonies:blockhutbarracks" }
+			x: 8.0d
+			y: 0.0d
+			description: ["ค่ายทหาร (Barracks) ฝึกกองกำลังพร้อมรบทั้งบนบกและบนฟ้า"]
+			dependencies: ["2D14F9C71D3A6ABF"]
+			tasks: [{ id: "78B91F6F6B38141A", type: "item", item: { count: 1, id: "minecolonies:blockhutbarracks" }, count: 1L }]
+			rewards: [{ id: "4F10E27ACDB0E75C", type: "xp", xp: 400 }]
+		}
+	]
+}
