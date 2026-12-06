@@ -6,7 +6,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
-hash = "9c1b5aaf22931b3684e59382e48c17ea27c09e5a57860a51fcc61c2eb5746b4a"
+hash = "8bc07e2f4f355a10dc926cdc1573195f406770dc422e3877f8d250b47e028795"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -368,7 +368,7 @@ metafile = true
 
 [[files]]
 file = "mods/curios.pw.toml"
-hash = "c2121765fa3c0ec67eb205911cddd28db3ab08ad1c5d55336a9fd7b4fa88b626"
+hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
 
 [[files]]
@@ -508,7 +508,7 @@ metafile = true
 
 [[files]]
 file = "mods/irons-lib.pw.toml"
-hash = "01e7bccb2e9592d445afa073b52ef4d83c3dc02f1d9269a0b7e937a16245023c"
+hash = "7b2a2b43fe954008be6c638acb6c10586af817fa56b124b407dc23563b9675c1"
 metafile = true
 
 [[files]]
