@@ -1,6 +1,6 @@
 # Mod list
 
-105 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+112 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Side: `both` = client + server, `client` = client only (not in the server pack), `server` = server only.
 
@@ -15,6 +15,17 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [irons-spells-n-spellbooks](https://modrinth.com/project/s4OWxYQQ) | 1.21.1-3.16.4 | both | modrinth |
 | [minecolonies](https://www.curseforge.com/projects/245506) | 1.1.1420 | both | curseforge |
 | [sable](https://modrinth.com/project/T9PomCSv) | 2.0.6+mc1.21.1 | both | modrinth |
+
+## Races & factions (เผ่าและฝ่ายต่าง ๆ) (6)
+
+| Mod | Version | Side | Source |
+|---|---|---|---|
+| [guard-villagers](https://modrinth.com/project/H1sntfo8) | 2.4.13 | both | modrinth |
+| [illager-invasion](https://modrinth.com/project/jSV9w0J5) | v21.1.6-1.21.1-NeoForge | both | modrinth |
+| [kobolds](https://modrinth.com/project/ufaxN0Ay) | 4.0.3 | both | modrinth |
+| [mowzies-mobs](https://modrinth.com/project/BFbX9xcm) | 1.8.2 | both | modrinth |
+| [neo-origins](https://modrinth.com/project/RUtQ9kfe) | v2.2.44+1.21.1 | both | modrinth |
+| [villager-recruits](https://modrinth.com/project/WOg9lm4u) | 1.15.2 | both | modrinth |
 
 ## Create addons (36)
 
@@ -123,7 +134,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|
 | [complementary-reimagined](https://modrinth.com/project/HVnmMxH1) | r5.10.1 | client | modrinth |
 
-## Libraries (26)
+## Libraries (27)
 
 | Mod | Version | Side | Source |
 |---|---|---|---|
@@ -146,6 +157,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [mezzconfig](https://modrinth.com/project/7tEfOcA7) | 0.7.1 | both | modrinth |
 | [multi-piston](https://www.curseforge.com/projects/303278) | 1.2.58 | both | curseforge |
 | [playeranimator](https://modrinth.com/project/gedNE4y2) | 2.0.4+1.21.1-forge | both | modrinth |
+| [puzzles-lib](https://modrinth.com/project/QAGBst4M) | 21.1.66 | both | modrinth |
 | [rhino](https://modrinth.com/project/sk9knFPE) | 2101.2.7-build.85+Rhino-1.21 | both | modrinth |
 | [rpl](https://modrinth.com/project/B3pb093D) | 2.1.2 | both | modrinth |
 | [sophisticated-core](https://modrinth.com/project/nmoqTijg) | 1.21.1-1.5.44.2506 | both | modrinth |

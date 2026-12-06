@@ -179,6 +179,40 @@ CHAPTERS += [
  ], 'kingdom_end'),
 ]
 
+# ---- side chapter: races & factions of the world (unlocks alongside the eras) ----
+FACTIONS = dict(file='factions', title='ภาคเสริม: เผ่าและฝ่ายต่าง ๆ', icon='mowziesmobs:umvuthana_mask', side=True,
+  sub='เผ่าของคุณ พันธมิตร และศัตรูในโลกแฟนตาซี-ไซไฟ', final=None, quests=[
+  Q('origin', 'เลือกเผ่าของคุณ', 'neoorigins:orb_of_origin',
+    ['ตอนเข้าเกมครั้งแรก Neo Origins จะให้เลือก "เผ่า" (Origin) และ "สายอาชีพ" (Class)',
+     'แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน เลือกให้เข้ากับสไตล์การเล่น แล้วกด checkmark',
+     'เปลี่ยนเผ่าภายหลังได้ด้วย Orb of Origin'], [C()], [XP(100)], ['welcome'], 0, 0, 'gear'),
+  Q('kobold', 'พ่อค้าใต้พิภพ', 'kobolds:kobold_iron_pickaxe',
+    ['เผ่าโคบอลด์อาศัยในถ้ำใต้ป่า พวกเขาชอบ Amethyst Shard และยินดีค้าขาย',
+     'หา Kobold Den แล้วแลกเปลี่ยนสินค้า จากนั้นกด checkmark'], [C()], [IT('minecraft:amethyst_shard', 8), XP(200)], ['origin', 'th2'], 2, -2),
+  Q('guards', 'พันธมิตรหมู่บ้าน', 'minecraft:iron_sword',
+    ['หมู่บ้านชาวบ้านมียาม (Guard Villagers) ปกป้องอยู่ ปกป้องหมู่บ้านหนึ่งจากการโจมตีแล้วกด checkmark'], [C()], [XP(200)], ['origin'], 2, 0),
+  Q('illager_scout', 'เงาของจักรวรรดิอิลเลเจอร์', 'illagerinvasion:horn_of_sight',
+    ['ฝ่ายอิลเลเจอร์ (Illager Invasion) คือศัตรูหลักบนแผ่นดิน มีทั้ง Firecaller, Necromancer, Sorcerer',
+     'ปราบ Marauder 5 ตัว'], [K('illagerinvasion:marauder', 5)], [XP(300)], ['guards', 'th3'], 4, 0),
+  Q('recruits', 'กองทัพของอาณาจักร', 'recruits:recruit_block',
+    ['Villager Recruits: จ้างทหารด้วยมรกต จัดทัพ และบุกยึดดินแดน', 'สร้าง Recruit Block แล้วจ้างทหารอย่างน้อย 1 นาย'],
+    [I('recruits:recruit_block')], [IT('minecraft:emerald', 16), XP(300)], ['illager_scout', 'th4'], 6, 0),
+  Q('invoker', 'จอมเวทอิลเลเจอร์', 'illagerinvasion:hallowed_gem', ['ปราบ Invoker ผู้นำฝ่ายเวทของอิลเลเจอร์'],
+    [K('illagerinvasion:invoker')], [LV(10)], ['recruits'], 8, 0),
+  Q('umvuthana', 'เผ่าหน้ากากแห่งสะวันนา', 'mowziesmobs:umvuthana_mask',
+    ['เผ่า Umvuthana (Mowzie\'s Mobs) ปกป้องดินแดนสะวันนาอย่างดุดัน', 'สวมหน้ากากของพวกเขาเพื่อแสดงว่าคุณผ่านการพิสูจน์แล้ว'],
+    [I('mowziesmobs:umvuthana_mask')], [XP(300)], ['origin', 'th3'], 4, 2),
+  Q('umvuthi', 'หัวหน้าเผ่า Umvuthi', 'mowziesmobs:sol_visage', ['ท้าดวลหัวหน้าเผ่าแห่งดวงอาทิตย์'],
+    [K('mowziesmobs:umvuthi')], [LV(10)], ['umvuthana', 'th5'], 6, 2),
+  Q('wroughtnaut', 'อัศวินเหล็กใต้ดิน', 'mowziesmobs:wrought_axe', ['Ferrous Wroughtnaut เฝ้าห้องลับใต้ดิน', 'ปราบแล้วนำ Wrought Axe กลับมา'],
+    [K('mowziesmobs:ferrous_wroughtnaut'), I('mowziesmobs:wrought_axe')], [LV(5)], ['kobold'], 4, -2),
+  Q('frostmaw', 'อสูรน้ำแข็ง Frostmaw', 'mowziesmobs:ice_crystal', ['สิ่งมีชีวิตโบราณแห่งดินแดนหิมะ ญาติห่าง ๆ ของมังกรน้ำแข็งหรือไม่?'],
+    [K('mowziesmobs:frostmaw')], [LV(10)], ['wroughtnaut', 'barracks'], 6, -2),
+  Q('starfolk', 'ความลับของเผ่าดวงดาว', 'creatingspace:moon_regolith',
+    ['ตำนานเล่าว่ามังกรตกลงมาจากดวงดาว และ Dragonsteel คือโลหะจากอุกกาบาต',
+     'เมื่อคุณเหยียบดวงจันทร์ได้ ความจริงก็อยู่ไม่ไกล — กด checkmark เพื่อปิดตำนาน'], [C()], [LV(20)], ['moon', 'invoker', 'umvuthi', 'frostmaw'], 10, 0, 'hexagon'),
+ ])
+
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'chapters'))
@@ -191,16 +225,16 @@ def write():
         f.write('{\n\tchapter_groups: [ ]\n}\n')
     total = 0
     prev_final = None
-    for ci, ch in enumerate(CHAPTERS):
+    for ci, ch in enumerate(CHAPTERS + [FACTIONS]):
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
                  '\tfilename: %s' % s(ch['file']), '\tgroup: ""', '\ticon: %s' % item(ch['icon']),
                  '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
                  '\tsubtitle: [%s]' % s(ch['sub']), '\ttitle: %s' % s(ch['title']), '\tquests: [']
         for q in ch['quests']:
             for d in q['deps']:
-                assert any(d == qq['key'] for c in CHAPTERS for qq in c['quests']), d
+                assert any(d == qq['key'] for c in CHAPTERS + [FACTIONS] for qq in c['quests']), d
             deps = [qid('quest', d) for d in q['deps']]
-            if not q['deps'] and prev_final:  # era gate: first quest needs previous era's final quest
+            if not q['deps'] and prev_final and not ch.get('side'):  # era gate: first quest needs previous era's final quest
                 deps.append(qid('quest', prev_final))
             ql = ['\t\t{', '\t\t\tid: %s' % s(qid('quest', q['key'])), '\t\t\ttitle: %s' % s(q['title']),
                   '\t\t\ticon: %s' % item(q['icon']), '\t\t\tx: %.1fd' % q['x'], '\t\t\ty: %.1fd' % q['y']]
@@ -215,8 +249,8 @@ def write():
         lines += ['\t]', '}', '']
         with open(os.path.join(OUT, 'chapters', ch['file'] + '.snbt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
-        prev_final = ch['final']
-    print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS), total, os.path.normpath(OUT)))
+        if not ch.get('side'): prev_final = ch['final']
+    print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + 1, total, os.path.normpath(OUT)))
 
 if __name__ == '__main__':
     write()

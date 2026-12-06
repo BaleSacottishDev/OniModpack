@@ -37,6 +37,10 @@ file = "config/ftbquests/quests/chapters/era8_space.snbt"
 hash = "f721022bb259769fe14b81ff58c8ec9f5be7686200389bbe94e78203a5cf079b"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/factions.snbt"
+hash = "4514b7b0ed44104420d8ed98bf23757d3ddce7c78db05ff148c063c23459aa2d"
+
+[[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 

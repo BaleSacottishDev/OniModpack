@@ -6,6 +6,12 @@ curseforge,iceandfire-ce,1040076,9784982,both,core,2.2.2
 modrinth,irons-spells-n-spellbooks,s4OWxYQQ,Gzh2DpBL,both,core,1.21.1-3.16.4
 curseforge,minecolonies,245506,9624268,both,core,1.1.1420
 modrinth,sable,T9PomCSv,fg9dTRz9,both,core,2.0.6+mc1.21.1
+modrinth,guard-villagers,H1sntfo8,zRqiO7Nj,both,factions,2.4.13
+modrinth,illager-invasion,jSV9w0J5,9bEpNrvK,both,factions,v21.1.6-1.21.1-NeoForge
+modrinth,kobolds,ufaxN0Ay,jVrbzr5J,both,factions,4.0.3
+modrinth,mowzies-mobs,BFbX9xcm,xgAXTl17,both,factions,1.8.2
+modrinth,neo-origins,RUtQ9kfe,csgbZ7Vd,both,factions,v2.2.44+1.21.1
+modrinth,villager-recruits,WOg9lm4u,IYZdzeH9,both,factions,1.15.2
 modrinth,bellsandwhistles,gJ5afkVv,w0mifib8,both,create-addon,v0.4.7-1.21.1
 modrinth,copycats,UT2M39wf,zLlVJXf0,both,create-addon,3.0.11+mc.1.21.1-neoforge
 modrinth,create-big-cannons,GWp4jCJj,bOiDu0LS,both,create-addon,5.11.7
@@ -97,6 +103,7 @@ modrinth,mechanicals-lib,ProvjTA7,GBSlpwLT,both,library,1.21.1-1.1.6
 modrinth,mezzconfig,7tEfOcA7,V6oWFnxW,both,library,0.7.1
 curseforge,multi-piston,303278,7097877,both,library,1.2.58
 modrinth,playeranimator,gedNE4y2,HJZB6bmA,both,library,2.0.4+1.21.1-forge
+modrinth,puzzles-lib,QAGBst4M,kmN5PWk9,both,library,21.1.66
 modrinth,rhino,sk9knFPE,cQ4POTah,both,library,2101.2.7-build.85+Rhino-1.21
 modrinth,rpl,B3pb093D,hZ6B2Z0x,both,library,2.1.2
 modrinth,sophisticated-core,nmoqTijg,rgBL8ySN,both,library,1.21.1-1.5.44.2506

@@ -12,18 +12,19 @@ GitHub → แท็บ **Actions** → **Build modpack** → **Run workflow** (
 
 ## 1. ผู้เล่นคนเดียว (Prism Launcher — แนะนำ)
 
-1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.2.0.mrpack`
+1. Prism → **Add Instance → Import** → เลือกไฟล์ `Dragonfall-Kingdom-0.3.0.mrpack`
 2. Edit instance → Settings → Java: **Java 21**, Memory: **min 4096 / max 8192 MB** (อย่างน้อย 6 GB)
 3. เปิดเกม ครั้งแรกจะช้า (2–5 นาที) เป็นเรื่องปกติ
-4. *(ทางเลือก CurseForge app)*: Create Custom Profile → Import → เลือก `Dragonfall-Kingdom-0.2.0-curseforge.zip`
+4. *(ทางเลือก CurseForge app)*: Create Custom Profile → Import → เลือก `Dragonfall-Kingdom-0.3.0-curseforge.zip`
 
 ### เช็กลิสต์ในเกม (Creative world ใหม่ ประเภท Default)
 
 - [ ] เข้าเมนูหลักได้ ไม่มีหน้าจอ "missing dependencies"
+- [ ] เข้าโลกใหม่แล้วมีหน้าจอให้เลือกเผ่า (Neo Origins)
 - [ ] `/reload` แล้วดู `logs/kubejs/server.log` ไม่มีบรรทัด `[Dragonfall] recipe ... failed`
 - [ ] JEI: ค้น `Arcane Essence` → มีสูตร Mixing (heated) จาก Create
 - [ ] JEI: ค้น `Blaze Powder` → มีสูตร Fire Dragon Blood + Gunpowder
-- [ ] กดปุ่มเปิด FTB Quests (ปุ่มรูปหนังสือมุมซ้ายบนในหน้า inventory) → เห็น 8 ยุค ชื่อภาษาไทยแสดงถูกต้อง
+- [ ] กดปุ่มเปิด FTB Quests (ปุ่มรูปหนังสือมุมซ้ายบนในหน้า inventory) → เห็น 8 ยุค + ภาคเสริมเผ่าต่าง ๆ ชื่อภาษาไทยแสดงถูกต้อง
 - [ ] วาง Supply Camp → วาง Town Hall ได้, GUI MineColonies เปิดได้
 - [ ] สร้างเรือเหาะเล็ก ๆ ลอยได้ (Create Aeronautics) และขึ้นไปยืน/บินได้ไม่หลุด
 - [ ] `/summon iceandfire:fire_dragon` → มังกรมีโมเดล/อนิเมชันปกติ
@@ -34,7 +35,7 @@ GitHub → แท็บ **Actions** → **Build modpack** → **Run workflow** (
 
 ## 2. เซิร์ฟเวอร์ (dedicated)
 
-1. แตก `Dragonfall-Kingdom-0.2.0-server.zip` ไปไว้ในโฟลเดอร์ใหม่
+1. แตก `Dragonfall-Kingdom-0.3.0-server.zip` ไปไว้ในโฟลเดอร์ใหม่
 2. ติดตั้ง **Java 21**
 3. เปิด `eula.txt` → อ่าน https://aka.ms/MinecraftEULA → แก้เป็น `eula=true`
 4. Windows: ดับเบิลคลิก `start.bat` / Linux, macOS: `./start.sh`

@@ -1,12 +1,12 @@
 name = "Dragonfall Kingdom"
 author = "Sacottish"
-version = "0.2.0"
+version = "0.3.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "dc1a77e6162435204a305105be14486e75cb3796c966bb8e7d24b9540ded4c6a"
+hash = "48ae9814cf263aa9a6c6726cdc727dbd4d48f08113216b25b24cf3a4419334b2"
 
 [versions]
 minecraft = "1.21.1"

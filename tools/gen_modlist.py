@@ -3,7 +3,7 @@
 import csv, os
 root = os.path.join(os.path.dirname(__file__), '..')
 rows = list(csv.DictReader(open(os.path.join(root, 'mods.csv'), encoding='utf-8')))
-names = {'core': 'Core', 'create-addon': 'Create addons', 'aeronautics-addon': 'Aeronautics / Sable addons',
+names = {'core': 'Core', 'factions': 'Races & factions (เผ่าและฝ่ายต่าง ๆ)', 'create-addon': 'Create addons', 'aeronautics-addon': 'Aeronautics / Sable addons',
          'gameplay': 'Gameplay', 'tooling': 'Quests & scripting', 'qol': 'Quality of life',
          'performance': 'Performance', 'shader': 'Shaders', 'library': 'Libraries'}
 out = ['# Mod list', '', f'{len(rows)} entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.', '',
