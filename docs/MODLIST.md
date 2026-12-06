@@ -1,6 +1,6 @@
 # Mod list
 
-206 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+210 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -132,7 +132,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (9)
+## Gameplay (10)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -145,8 +145,9 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Apotheosis](https://modrinth.com/project/rqFWfVlz) | Shadows_of_Fire | ของดรอปมีระดับความหายาก (affix) อัญมณีใส่ช่องอุปกรณ์ บอสสุ่มในโลก และเอนแชนต์ที่ทรงพลังขึ้น | 1.21.1-8.9.0 | both | modrinth |
 | [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.10.7.8 | both | modrinth |
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
+| [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
 
-## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (8)
+## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (9)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -158,8 +159,9 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [When Dungeons Arise](https://modrinth.com/project/8DfbfASn) | aureljz, DiamondTown | ดันเจี้ยนและป้อมปราการขนาดใหญ่หลายแบบ เต็มไปด้วยมอนสเตอร์และสมบัติ | 2.1.68 | both | modrinth |
 | [Towns and Towers](https://modrinth.com/project/DjLobEOy) | Biban_Auriu, Kubek | หมู่บ้านแบบใหม่ตามไบโอม ด่าน Pillager และเรือ | 1.13.11 | both | modrinth |
 | [Medieval Buildings](https://modrinth.com/project/sc9lpPiU) | Lupin | สิ่งก่อสร้างยุคกลาง เช่น ปราสาทและหอคอย มีศัตรูและสมบัติซ่อนอยู่ | 1.1.1 | both | modrinth |
+| [Dwarf's Tyranny](https://www.curseforge.com/projects/1733245) | Paraste (Nyra Studio) | อารยธรรมคนแคระใต้ดิน: หมู่บ้านคนแคระ ระบบชื่อเสียง แร่ Mythril อัญมณี รูน เครื่องจักรพลังแก๊ส และซากหมู่บ้านโครงกระดูก | 1.0.9 | both | curseforge |
 
-## Food (อาหาร ส่วนเสริม Farmer's Delight) (6)
+## Food (อาหาร ส่วนเสริม Farmer's Delight) (8)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -169,6 +171,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Ender's Delight](https://modrinth.com/project/2uEhdGKt) | furti-two, ax3dgaming1 | ส่วนเสริม Farmer's Delight: อาหารจากวัตถุดิบในมิติ End | 1.3.1 | both | modrinth |
 | [Dungeon's Delight](https://modrinth.com/project/qPfNr476) | Betwixer, Yirmiri | ส่วนเสริม Farmer's Delight: ทำอาหารจากชิ้นส่วนมอนสเตอร์ | 1.5.3 | both | modrinth |
 | [Vampire's Delight](https://modrinth.com/project/9Vo2deFq) | GridExpert | ส่วนเสริม Farmer's Delight สำหรับแวมไพร์: อาหารและเครื่องดื่มจากเลือด (เวอร์ชัน beta) | 0.1.12b | both | modrinth |
+| [Kaleidoscope Tavern](https://modrinth.com/project/r9RZvhiJ) | ysbbbbbb, tartaric_acid | ระบบหมักเหล้า/เบียร์ครบชุดสไตล์โรงเตี๊ยม พร้อมบล็อกตกแต่งร้านเหล้า | 1.2.0-neoforge+mc1.21.1 | both | modrinth |
+| [Kaleidoscope World Liquor](https://modrinth.com/project/ePVLCraM) | BmtUltra | ส่วนเสริมของ Kaleidoscope Tavern เพิ่มเหล้านานาชาติอีกหลายชนิด | 1.2.0-neoforge+1.21.1-fix | both | modrinth |
 
 ## Ambience & animation (บรรยากาศ ฝั่ง client) (6)
 
