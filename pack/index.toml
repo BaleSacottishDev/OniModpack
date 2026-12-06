@@ -478,7 +478,7 @@ metafile = true
 
 [[files]]
 file = "mods/hazentouvelib.pw.toml"
-hash = "30a4fd7bea6950616484f5d25f21afa58657ff72a07ceb37c9bcb0ccf587a276"
+hash = "8738ce473bb5b170024a659ce159f1bb5b4b2790496a4c274b95c10fbf5a70a0"
 metafile = true
 
 [[files]]
