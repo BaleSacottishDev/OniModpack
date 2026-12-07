@@ -12,7 +12,7 @@ for f in glob.glob(P('pack', 'config', 'ftbquests', 'quests', '**', '*.snbt'), r
     items.update(re.findall(r'\bid: "([a-z0-9_.-]+:[a-z0-9_/.-]+)"', t))      # { count: 1, id: "mod:item" }
     entities.update(re.findall(r'\bentity: "([a-z0-9_.-]+:[a-z0-9_/.-]+)"', t))
 for f in glob.glob(P('pack', 'kubejs', 'server_scripts', '*.js')):
-    if f.endswith(('dragonfall_selfcheck.js', 'dragonfall_tag_fixes.js')): continue  # tag fixes name tags/biomes, not items
+    if f.endswith(('dragonfall_selfcheck.js', 'dragonfall_tag_fixes.js', 'dragonfall_boss_scaling.js')): continue  # tag fixes name tags/biomes, boss scaling names entities (it checks them itself)
     if f.endswith(('dragonfall_coins.js', 'dragonfall_dimension_lock.js')): continue  # entity/dimension ids from the quests, checked there
     t = open(f, encoding='utf-8').read()
     for i in re.findall(r"""['"]([a-z0-9_.-]+:[a-z0-9_/.-]+)['"]""", t):
