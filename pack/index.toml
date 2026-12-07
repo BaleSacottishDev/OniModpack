@@ -277,6 +277,10 @@ file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/item
 hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
+file = "kubejs/data/malum/tags/item/soul_shatter_capable_weapon.json"
+hash = "73cd26117336fa809b8760d8a2173f43deaff174aa53dac925fb84ced65498bf"
+
+[[files]]
 file = "kubejs/data/medieval_buildings/tags/worldgen/biome/has_structure/fort.json"
 hash = "5ccae9b69b1c78355289e5e1b2fb97df32a1a6b3b9946c8ad5946f0017583b37"
 
