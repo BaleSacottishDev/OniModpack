@@ -241,10 +241,6 @@ file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/item
 hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
-file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/ice_tea.json"
-hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
-
-[[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/jack_daniel.json"
 hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
@@ -341,8 +337,12 @@ file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/tear_po
 hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
+file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
+
+[[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
-hash = "7ecbb3f359c33094f06c59e366853502b578791b492d99d8519c8be09380d605"
+hash = "a419dbb04f83dcee0753796288d54825156d2b0b118bb491a2464505033b0e94"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipes.js"
@@ -350,7 +350,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "3db6dd70cc9ec85c21338eb495a2a8ab962eb4f1df1b9467ddd79d9556e38d10"
+hash = "cd147e73e83f15d8a7f7f45b0a69069b443493a96f7024d826fb6890bacd7542"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
