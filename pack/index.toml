@@ -354,7 +354,7 @@ hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "eb37d347c8ed6209bc45918174b6dfa230233b516e573342bdd8b029e7fac003"
+hash = "5a3db9d5663a3a65e385366746a2aa739ae4871a467a76269e2dcc6552bb03ef"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
@@ -362,7 +362,7 @@ hash = "0a14c83a9dff1907808a9a8d7eb962cdee9e2eae62cf9434e069e7813d4f269d"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_log_spam_fixes.js"
-hash = "65e663fd33cd077afa9265697f2bc9b5917c372e2657ad6384eec966e434b676"
+hash = "fdc94796a0b9d4bd3ffa579e7d9db9c791d892135453fa14f9b1a456183f1745"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipes.js"
