@@ -1,4 +1,4 @@
-// Every player gets one Orb of Origin (Neo Origins) the first time they join, so they can
+// Dragonfall: every player gets one Orb of Origin (Neo Origins) the first time they join, so they can
 // change their race later. Given once per player: a flag in the player's persistent data
 // (saved with the player) stops it on later logins, deaths and respawns.
 // The Neo Origins chooser opens on first join anyway; the orb's first use is free.
