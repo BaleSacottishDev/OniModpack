@@ -133,28 +133,6 @@
 			rewards: [{ id: "51F21BAD3808BAC6", type: "xp_levels", xp_levels: 10 }]
 		}
 		{
-			id: "45923BF407939967"
-			title: "Robot Animals"
-			icon: { count: 1, id: "createbionics:robot_builder" }
-			x: 4.0d
-			y: -3.0d
-			description: ["Create: Bionics: build a Robot Builder and assemble your first robot animal (such as an Anole)"]
-			dependencies: ["2E82D279D49093C6"]
-			tasks: [{ id: "FE18E26645556DF8", type: "item", item: { count: 1, id: "createbionics:robot_builder" }, count: 1L }]
-			rewards: [{ id: "E0F30109628B51F2", type: "xp", xp: 250 }]
-		}
-		{
-			id: "4D22B5B1A21C1DC4"
-			title: "The Iron Hauler"
-			icon: { count: 1, id: "createbionics:oxhauler_head_item" }
-			x: 6.0d
-			y: -3.0d
-			description: ["Assemble an Oxhauler, a large transport robot, starting with its head"]
-			dependencies: ["45923BF407939967", "1D882B6CD01005FE"]
-			tasks: [{ id: "4DEB5B11AC806E8E", type: "item", item: { count: 1, id: "createbionics:oxhauler_head_item" }, count: 1L }]
-			rewards: [{ id: "DC758E80E2D021D3", type: "xp_levels", xp_levels: 10 }]
-		}
-		{
 			id: "09C3CABFBD17ADA0"
 			title: "Hazen's Handbook"
 			icon: { count: 1, id: "hazennstuff:steel_ingot" }

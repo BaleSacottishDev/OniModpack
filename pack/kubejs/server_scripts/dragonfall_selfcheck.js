@@ -56,8 +56,6 @@ const DF_ITEMS = [
  "createaddition:connector",
  "createaddition:copper_spool",
  "createaddition:electric_motor",
- "createbionics:oxhauler_head_item",
- "createbionics:robot_builder",
  "createdieselgenerators:crude_oil_bucket",
  "createdieselgenerators:diesel_bucket",
  "createdieselgenerators:diesel_engine",

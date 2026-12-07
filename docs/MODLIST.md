@@ -1,6 +1,6 @@
 # Mod list
 
-233 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+232 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -39,7 +39,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
 | [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.4.0+mc1.21.1-neoforge | both | modrinth |
 
-## Create addons (36)
+## Create addons (35)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -78,7 +78,6 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Create: Numismatics](https://modrinth.com/project/Jdbbtt0i) | IThundxr | ระบบเงินตราสไตล์ Create มีเหรียญ ธนาคาร และร้านขายของ | 1.1.0+neoforge-mc1.21.1 | both | modrinth |
 | [Slice & Dice](https://modrinth.com/project/GmjmRQ0A) | possible_triangle | ทำให้การทำอาหาร Farmer's Delight แบบอัตโนมัติสะดวกขึ้น | 4.3.4 | both | modrinth |
 | [Sophisticated Backpacks Create Integration](https://modrinth.com/project/s85zLEDe) | P3pp3rF1y | ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้ | 1.21.1-0.2.3.194 | both | modrinth |
-| [Create: Bionics](https://modrinth.com/project/lCwu0vBo) | Dshbwlto | สัตว์หุ่นยนต์สาย Create ใช้ลากของและขี่ได้ | 2.5.3 | both | modrinth |
 
 ## Aeronautics / Sable addons (10)
 
