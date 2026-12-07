@@ -353,6 +353,10 @@ file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
 hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
+file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
+hash = "ba38338455a577d74a85795e367b1079baa0ec3a31ecf82a0a9ce7f923a3f663"
+
+[[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
 hash = "0a14c83a9dff1907808a9a8d7eb962cdee9e2eae62cf9434e069e7813d4f269d"
 
