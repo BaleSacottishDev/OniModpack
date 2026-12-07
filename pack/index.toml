@@ -398,7 +398,7 @@ hash = "fd2cb71e1bfd169855a005f4c173399bcf60b3760d2edcef45fbd00b9be41eb6"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
-hash = "f47e8697a7ab8cc7f82251ecfd3fda5de11c1cc9873db8dd6c045695353af6f6"
+hash = "e2907fb12c44f7854dcc18708c0786d80cd035910fc190751bce8a453124644b"
 
 [[files]]
 file = "mods/aces-spell-utils.pw.toml"
