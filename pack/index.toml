@@ -22,7 +22,7 @@ hash = "f1d15390f8a694f72d58b99959926880d2f2ef5e5639182e3fe69b35116a3039"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
-hash = "1dbd90bc5ec03f0efb2126eb72e4693ef3b667a8f8331e1e86d7292594842797"
+hash = "c3b08b5ce5826a2670a75528bf9f39462bf2dc99a4a45ba6180c001fdf23125a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -386,7 +386,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "a9568436c636f7c4689b8283493cac8c31ab0733ab5967905c7034094b73574e"
+hash = "b3bc10fee3aa948b424d241b8f58a031d31d22a8dbf8b9474c185aab202d1751"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
