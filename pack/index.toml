@@ -22,7 +22,7 @@ hash = "acfaf7acfe85bf0ce0a22d7b3069b20e0a325d96506d976f34fef7592cd607e8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
-hash = "8580db9e9fcd890a6d1ee8db78ec7bc93652852753cca6c661d1f78d2f6404a3"
+hash = "f4c646c1ddfde356fb9d480ba6e2faaf5c5d131b00369df7ac58cc73d8c84124"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -370,7 +370,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "e51ac0d408ef83d7fd953df6d2fbebf695226013916a53ef61cdd34b7be04646"
+hash = "38c296c714fdc9c79be81e5ace4cde29f8d0227881d71b80fb3d63f6451dc305"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
@@ -642,11 +642,6 @@ metafile = true
 [[files]]
 file = "mods/create-big-cannons.pw.toml"
 hash = "a0e9ff95570cd9af3374ca8b44aa095447baf94e565f46ae99819d52a9b48dc1"
-metafile = true
-
-[[files]]
-file = "mods/create-bionics.pw.toml"
-hash = "a48c787a1253df25daf4f8282deaee270edee08937eacc9274743d1bfb259dfc"
 metafile = true
 
 [[files]]
