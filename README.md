@@ -8,6 +8,7 @@
 
 - รายชื่อมอดทั้งหมด (233 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
 - ธีม เนื้อเรื่อง และเส้นทางเควส: [docs/THEME.md](docs/THEME.md)
+- บอสเก่งขึ้นตามจำนวนผู้เล่น (ตัวเลขและวิธีปรับ): [docs/BOSS_SCALING.md](docs/BOSS_SCALING.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
 
 ## โครงสร้าง repo
