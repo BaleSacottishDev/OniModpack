@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/cinematic-client.toml"
-hash = "8cd272a277c51fb789bf667b5bbebd19e50df22d22f570e764b1a82767dd387c"
-
-[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
@@ -74,11 +70,15 @@ hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipes.js"
-hash = "f9d86bc6a5d7f11a30791af4c95874e0901ce6c35b6d6366e43059580bc8fe45"
+hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
 hash = "30cf88f74dce980a3988d7708832518f767cae7bd264aa95a9604d7d47a9e9ab"
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
+hash = "974f79c37594ba8204e897fe158616275d4e7e61311448a6c864a8ac2a4df423"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
@@ -142,6 +142,11 @@ metafile = true
 [[files]]
 file = "mods/astemir-re-lib.pw.toml"
 hash = "4b3fc257c9fcae648740534219d3e1e6e3f3d2755ab0a0e8ad0d153e1a457261"
+metafile = true
+
+[[files]]
+file = "mods/attributes.pw.toml"
+hash = "acebd1b64e0dd1a2dbd112629cc6df124d11ea902a1bf9bfa7ee4a7f864428f2"
 metafile = true
 
 [[files]]
@@ -257,11 +262,6 @@ metafile = true
 [[files]]
 file = "mods/chefs-delight.pw.toml"
 hash = "114dcc3cdc8283320c4a22a586cb9f826490fc2332e0d7b1b88b78043fda5634"
-metafile = true
-
-[[files]]
-file = "mods/cinematic-interactions.pw.toml"
-hash = "82879c636156ecb07d339a4772d9ecb60ceb5eb23ee43371baa5cd4eb60773b3"
 metafile = true
 
 [[files]]
@@ -497,6 +497,11 @@ metafile = true
 [[files]]
 file = "mods/deeperdarker.pw.toml"
 hash = "a9ecc4476d26e707189e9f988c19f22961c33dfd5e5b4db1dfd6f87c6a81c545"
+metafile = true
+
+[[files]]
+file = "mods/default-skill-trees.pw.toml"
+hash = "bd5044206dc78d8b5dba24aa8f64ef27f97da205e464ed678d818f2efa29c5a6"
 metafile = true
 
 [[files]]
