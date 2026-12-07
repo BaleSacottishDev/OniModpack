@@ -52,13 +52,17 @@ DF_SCALE.LIGHT.forEach(id => { DF_LIGHT_SET[id] = true })
 let dfScaleTick = 0
 let dfScaleFailed = false
 
+// KubeJS replaces Entity.getType() with one that returns the id string ("minecraft:wither");
+// fall back to the registry key in case a plain EntityType comes back.
 function dfTypeId(entity) {
-  return String(DF_BuiltIn.ENTITY_TYPE.getKey(entity.getType()))
+  const t = entity.getType()
+  const s = String(t)
+  return s.indexOf(':') > 0 ? s : String(DF_BuiltIn.ENTITY_TYPE.getKey(t))
 }
 
 function dfIsBoss(entity) {
   if (entity.isPlayer()) return false
-  return DF_BOSS_SET[dfTypeId(entity)] === true || entity.getType().is(DF_BOSS_TAG)
+  return DF_BOSS_SET[dfTypeId(entity)] === true || DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse(dfTypeId(entity))).is(DF_BOSS_TAG)
 }
 
 function dfApplyScale(boss, players) {
@@ -71,9 +75,46 @@ function dfApplyScale(boss, players) {
   if (attr == null) return
   const oldMax = boss.getMaxHealth()
   const ratio = oldMax > 0 ? boss.getHealth() / oldMax : 1
-  attr.removeModifier(DF_SCALE_ID)
+  attr['removeModifier(net.minecraft.resources.ResourceLocation)'](DF_SCALE_ID) // explicit overload: Rhino finds the plain call ambiguous
   if (n > 1) attr.addPermanentModifier(new DF_AttrMod(DF_SCALE_ID, hpPer * (n - 1), DF_AttrOp.ADD_MULTIPLIED_TOTAL))
   boss.setHealth(Math.max(1, boss.getMaxHealth() * ratio))
+}
+
+// Rhino reports const/let declared directly inside a try block as "redeclaration of var",
+// so the try bodies live in their own functions.
+function dfBossSelfTest(event) {
+  const level = event.server.overworld()
+  const boss = DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse('minecraft:wither')).create(level)
+  const base = boss.getMaxHealth()
+  boss.setHealth(base / 2)
+  dfApplyScale(boss, 3)
+  const okUp = Math.abs(boss.getMaxHealth() - base * (1 + 2 * DF_SCALE.HP_PER_PLAYER)) < 0.01 && Math.abs(boss.getHealth() - boss.getMaxHealth() / 2) < 0.01
+  dfApplyScale(boss, 1)
+  const okSolo = Math.abs(boss.getMaxHealth() - base) < 0.01 && Math.abs(boss.getHealth() - base / 2) < 0.01
+  if (okUp && okSolo && dfIsBoss(boss)) console.info('[Dragonfall] boss scaling self-test ok')
+  else console.error(`[Dragonfall] boss scaling self-test FAILED: base ${base}, up ${okUp}, solo ${okSolo}`)
+  boss.discard()
+}
+
+function dfBossScaleTick(event) {
+  const all = event.server.getPlayerList().getPlayers()
+  const players = []
+  for (let i = 0; i < all.size(); i++) { let p = all.get(i); if (!p.isSpectator() && p.isAlive()) players.push(p) }
+  if (players.length === 0) return
+  const seen = {}
+  const r2 = DF_SCALE.RANGE * DF_SCALE.RANGE
+  players.forEach(p => {
+    let near = p.level().getEntitiesOfClass(DF_LivingEntity, p.getBoundingBox().inflate(DF_SCALE.RANGE))
+    for (let i = 0; i < near.size(); i++) {
+      let e = near.get(i)
+      let key = String(e.getStringUUID())
+      if (seen[key] || !e.isAlive() || !dfIsBoss(e)) continue
+      seen[key] = true
+      let count = 0
+      players.forEach(q => { if (q.level() === e.level() && q.distanceToSqr(e) <= r2) count++ })
+      dfApplyScale(e, count)
+    }
+  })
 }
 
 ServerEvents.loaded(event => {
@@ -81,17 +122,7 @@ ServerEvents.loaded(event => {
   unknown.forEach(id => console.error(`[Dragonfall] missing entity: ${id} (boss scaling)`))
   // self-test on a boss that is created but never added to the world: 3 players -> x2 health, same health %
   try {
-    const level = event.server.overworld()
-    const boss = DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse('minecraft:wither')).create(level)
-    const base = boss.getMaxHealth()
-    boss.setHealth(base / 2)
-    dfApplyScale(boss, 3)
-    const okUp = Math.abs(boss.getMaxHealth() - base * (1 + 2 * DF_SCALE.HP_PER_PLAYER)) < 0.01 && Math.abs(boss.getHealth() - boss.getMaxHealth() / 2) < 0.01
-    dfApplyScale(boss, 1)
-    const okSolo = Math.abs(boss.getMaxHealth() - base) < 0.01 && Math.abs(boss.getHealth() - base / 2) < 0.01
-    if (okUp && okSolo && dfIsBoss(boss)) console.info('[Dragonfall] boss scaling self-test ok')
-    else console.error(`[Dragonfall] boss scaling self-test FAILED: base ${base}, up ${okUp}, solo ${okSolo}`)
-    boss.discard()
+    dfBossSelfTest(event)
   } catch (e) {
     console.error(`[Dragonfall] boss scaling self-test FAILED: ${e}`)
   }
@@ -101,36 +132,36 @@ ServerEvents.loaded(event => {
 ServerEvents.tick(event => {
   if (dfScaleFailed || ++dfScaleTick % 40 !== 0) return
   try {
-    const all = event.server.getPlayerList().getPlayers()
-    const players = []
-    for (let i = 0; i < all.size(); i++) { let p = all.get(i); if (!p.isSpectator() && p.isAlive()) players.push(p) }
-    if (players.length === 0) return
-    const seen = {}
-    const r2 = DF_SCALE.RANGE * DF_SCALE.RANGE
-    players.forEach(p => {
-      let near = p.level().getEntitiesOfClass(DF_LivingEntity, p.getBoundingBox().inflate(DF_SCALE.RANGE))
-      for (let i = 0; i < near.size(); i++) {
-        let e = near.get(i)
-        let key = String(e.getStringUUID())
-        if (seen[key] || !e.isAlive() || !dfIsBoss(e)) continue
-        seen[key] = true
-        let count = 0
-        players.forEach(q => { if (q.level() === e.level() && q.distanceToSqr(e) <= r2) count++ })
-        dfApplyScale(e, count)
-      }
-    })
+    dfBossScaleTick(event)
   } catch (e) {
     dfScaleFailed = true // log once instead of every 2 seconds
     console.error(`[Dragonfall] boss scaling failed: ${e}`)
   }
 })
 
-EntityEvents.beforeHurt(event => {
-  if (dfScaleFailed) return
-  const attacker = event.source.getEntity()
+// KubeJS wraps DamageSource: the attacker is source.actual (getActual()), not getEntity().
+function dfAttacker(source) {
+  if (typeof source.getActual === 'function') return source.getActual()
+  if (typeof source.getEntity === 'function') return source.getEntity()
+  return null
+}
+
+let dfHurtFailed = false
+function dfBossHurt(event) {
+  const attacker = dfAttacker(event.source)
   if (attacker == null || attacker.isPlayer()) return
   const data = attacker.persistentData
   if (!data.contains('df_scale_players')) return
   const n = data.getInt('df_scale_players')
-  if (n > 1) event.setDamage(event.damage * (1 + DF_SCALE.DMG_PER_PLAYER * (n - 1)))
+  if (n > 1) event.setDamage(event.getDamage() * (1 + DF_SCALE.DMG_PER_PLAYER * (n - 1)))
+}
+
+EntityEvents.beforeHurt(event => {
+  if (dfScaleFailed || dfHurtFailed) return
+  try {
+    dfBossHurt(event)
+  } catch (e) {
+    dfHurtFailed = true // log once
+    console.error(`[Dragonfall] missing boss damage scaling: ${e}`)
+  }
 })

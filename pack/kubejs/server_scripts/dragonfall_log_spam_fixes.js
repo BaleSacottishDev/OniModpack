@@ -6,7 +6,15 @@
 // (Copycats+ physics data naming removed blocks is overridden in kubejs/data/copycats/physics_block_properties.)
 const DF_RECRUITS_CONFIG = Java.loadClass('com.talhanation.recruits.config.RecruitsServerConfig')
 
-ServerEvents.loaded(event => {
-  if (DF_RECRUITS_CONFIG.AllowArrowCleaning.get()) DF_RECRUITS_CONFIG.AllowArrowCleaning.set(false)
-  console.info(`[Dragonfall] recruits arrow cleaning: ${DF_RECRUITS_CONFIG.AllowArrowCleaning.get()}`)
-})
+// set() writes the config file, but NeoForge keeps returning the cached old value until
+// clearCache() is called, so call both. Runs on every server start (also fixes old worlds).
+function dfDisableArrowCleaning() {
+  const v = DF_RECRUITS_CONFIG.AllowArrowCleaning
+  if (v.get() === true || String(v.get()) === 'true') {
+    v.set(false)
+    v.clearCache()
+  }
+  console.info(`[Dragonfall] recruits arrow cleaning: ${v.get()}`)
+}
+
+ServerEvents.loaded(event => dfDisableArrowCleaning())
