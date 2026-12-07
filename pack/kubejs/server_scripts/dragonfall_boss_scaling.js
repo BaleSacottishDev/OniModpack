@@ -52,13 +52,17 @@ DF_SCALE.LIGHT.forEach(id => { DF_LIGHT_SET[id] = true })
 let dfScaleTick = 0
 let dfScaleFailed = false
 
+// KubeJS replaces Entity.getType() with one that returns the id string ("minecraft:wither");
+// fall back to the registry key in case a plain EntityType comes back.
 function dfTypeId(entity) {
-  return String(DF_BuiltIn.ENTITY_TYPE.getKey(entity.getType()))
+  const t = entity.getType()
+  const s = String(t)
+  return s.indexOf(':') > 0 ? s : String(DF_BuiltIn.ENTITY_TYPE.getKey(t))
 }
 
 function dfIsBoss(entity) {
   if (entity.isPlayer()) return false
-  return DF_BOSS_SET[dfTypeId(entity)] === true || entity.getType().is(DF_BOSS_TAG)
+  return DF_BOSS_SET[dfTypeId(entity)] === true || DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse(dfTypeId(entity))).is(DF_BOSS_TAG)
 }
 
 function dfApplyScale(boss, players) {
