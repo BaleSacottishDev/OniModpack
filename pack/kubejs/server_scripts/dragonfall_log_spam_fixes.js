@@ -11,7 +11,7 @@ const DF_RECRUITS_CONFIG = Java.loadClass('com.talhanation.recruits.config.Recru
 function dfDisableArrowCleaning() {
   const v = DF_RECRUITS_CONFIG.AllowArrowCleaning
   if (v.get() === true || String(v.get()) === 'true') {
-    v.set(java.lang.Boolean.FALSE)
+    v.set(false)
     v.clearCache()
   }
   console.info(`[Dragonfall] recruits arrow cleaning: ${v.get()}`)

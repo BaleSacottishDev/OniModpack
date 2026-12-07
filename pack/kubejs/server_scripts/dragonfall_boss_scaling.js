@@ -71,7 +71,7 @@ function dfApplyScale(boss, players) {
   if (attr == null) return
   const oldMax = boss.getMaxHealth()
   const ratio = oldMax > 0 ? boss.getHealth() / oldMax : 1
-  attr.removeModifier(DF_SCALE_ID)
+  attr['removeModifier(net.minecraft.resources.ResourceLocation)'](DF_SCALE_ID) // explicit overload: Rhino finds the plain call ambiguous
   if (n > 1) attr.addPermanentModifier(new DF_AttrMod(DF_SCALE_ID, hpPer * (n - 1), DF_AttrOp.ADD_MULTIPLIED_TOTAL))
   boss.setHealth(Math.max(1, boss.getMaxHealth() * ratio))
 }
