@@ -43,7 +43,7 @@ COOL = {
     COLD_DRINK: [
         'farmersdelight:melon_juice', 'farmersdelight:apple_cider',
         'kaleidoscope_tavern:watermelon_juice', 'kaleidoscope_tavern:mojito', 'kaleidoscope_tavern:ice_wine',
-        'kaleidoscope_world_liquor:ice_tea', 'kaleidoscope_world_liquor:cool_tea',
+        'smc:ice_tea', 'kaleidoscope_world_liquor:cool_tea',
         'kaleidoscope_world_liquor:long_island_iced_tea', 'kaleidoscope_world_liquor:cola',
         'kaleidoscope_world_liquor:tonic_water', 'kaleidoscope_world_liquor:highball',
         'kaleidoscope_world_liquor:gin_tonic', 'kaleidoscope_world_liquor:pina_colada',
