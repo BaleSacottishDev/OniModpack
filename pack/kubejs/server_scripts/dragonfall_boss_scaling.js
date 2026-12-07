@@ -139,12 +139,29 @@ ServerEvents.tick(event => {
   }
 })
 
-EntityEvents.beforeHurt(event => {
-  if (dfScaleFailed) return
-  const attacker = event.source.getEntity()
+// KubeJS wraps DamageSource: the attacker is source.actual (getActual()), not getEntity().
+function dfAttacker(source) {
+  if (typeof source.getActual === 'function') return source.getActual()
+  if (typeof source.getEntity === 'function') return source.getEntity()
+  return null
+}
+
+let dfHurtFailed = false
+function dfBossHurt(event) {
+  const attacker = dfAttacker(event.source)
   if (attacker == null || attacker.isPlayer()) return
   const data = attacker.persistentData
   if (!data.contains('df_scale_players')) return
   const n = data.getInt('df_scale_players')
-  if (n > 1) event.setDamage(event.damage * (1 + DF_SCALE.DMG_PER_PLAYER * (n - 1)))
+  if (n > 1) event.setDamage(event.getDamage() * (1 + DF_SCALE.DMG_PER_PLAYER * (n - 1)))
+}
+
+EntityEvents.beforeHurt(event => {
+  if (dfScaleFailed || dfHurtFailed) return
+  try {
+    dfBossHurt(event)
+  } catch (e) {
+    dfHurtFailed = true // log once
+    console.error(`[Dragonfall] missing boss damage scaling: ${e}`)
+  }
 })
