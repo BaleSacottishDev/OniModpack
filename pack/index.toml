@@ -377,7 +377,7 @@ metafile = true
 
 [[files]]
 file = "mods/alshanexs-familiars.pw.toml"
-hash = "e4b1fbdd7e88dda5b637f52c3c42cf3f924893fc80d6ae5c862d71ffb76f1423"
+hash = "58028dd92ca88c55cc748d8e313eb3354caad602f9cf138a13b46902e5c4fab7"
 metafile = true
 
 [[files]]
@@ -897,7 +897,7 @@ metafile = true
 
 [[files]]
 file = "mods/familiarslib.pw.toml"
-hash = "f59a5d28c796ad0f4e263d261710632954ca887cba5a892c3487c3480889ff5f"
+hash = "60307914360d9611389c6b3ab0221508e32d3697b6edf25258072d9fab5a4438"
 metafile = true
 
 [[files]]
