@@ -400,6 +400,9 @@ ARMORY = dict(file='armory', title='Side Chapter: Armory, Magic and Companions',
  ])
 SIDES = [FACTIONS, ARMORY]
 
+import boss_guide  # in-game boss guide pages + locator rewards (tools/boss_guide.py)
+boss_guide.apply(CHAPTERS)
+
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'chapters'))

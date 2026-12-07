@@ -17,7 +17,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["Now you are ready for the real dragons. Time to take back the sky", "Hunt the three elemental dragons and forge Dragonsteel"]
+			description: ["Now you are ready for the real dragons. Time to take back the sky", "Hunt the three elemental dragons and forge Dragonsteel", "{@pagebreak}", "&6&lAct 5: Dragon Guide&r", "Young dragons (stage 1-2) are much easier than adults. Any dragon of the right element counts for the slay quests", "Nature's Compass finds the right biome: deserts (fire), snowy lands (ice), badlands and savannas (lightning)", "Dragonsteel is made in a Dragonforge powered by a dragon's breath (see JEI and the Bestiary). A tamed dragon makes this easy, so grab an egg from a nest and start raising it early", "", "&6&lGear&r", "Netherite or Dragonbone armor, a strong bow or crossbow, Fire Resistance for fire dragons, golden apples"]
 			dependencies: ["B90779FD8B55AFD7"]
 			tasks: [{ id: "9E0BE6DD0389E7C2", type: "checkmark" }]
 			rewards: [{ id: "C3245257558DC1DC", type: "xp", xp: 200 }]
@@ -28,7 +28,7 @@
 			icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
 			x: 2.0d
 			y: -3.0d
-			description: ["Fire Dragons usually nest in deserts and hot grasslands", "Iron's Spells magic, good armor and a strong bow help a lot"]
+			description: ["Fire Dragons usually nest in deserts and hot grasslands", "Iron's Spells magic, good armor and a strong bow help a lot", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rFire Dragons nest in deserts and hot grasslands: look for burnt ground and a gold pile. Nature's Compass helps find the biome", "&6&lFight: &rYoung dragons (small, stage 1-2) are much easier. Fight from cover and shoot it when it lands", "&6&lBring: &rFire Resistance, a bow/crossbow, Dragonbone or netherite gear"]
 			dependencies: ["2EEED96AA7FB2FB2"]
 			tasks: [{ id: "3E48E90E944338DB", type: "kill", entity: "iceandfire:fire_dragon", value: 1L }]
 			rewards: [{ id: "884A133A3D78BC9A", type: "xp_levels", xp_levels: 10 }]
@@ -72,7 +72,7 @@
 			icon: { count: 1, id: "iceandfire:dragon_skull_ice" }
 			x: 2.0d
 			y: 0.0d
-			description: ["Ice Dragons usually nest in snowy lands", "Iron's Spells magic, good armor and a strong bow help a lot"]
+			description: ["Ice Dragons usually nest in snowy lands", "Iron's Spells magic, good armor and a strong bow help a lot", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rIce Dragons nest in snowy lands, on glaciers and ice spikes", "&6&lFight: &rIts breath freezes you in place: break line of sight behind blocks. Fire Dragonbone weapons deal bonus damage", "&6&lBring: &rA bow, warm food (Survive), good armor"]
 			dependencies: ["2EEED96AA7FB2FB2"]
 			tasks: [{ id: "5B3F8F6F10F9FD80", type: "kill", entity: "iceandfire:ice_dragon", value: 1L }]
 			rewards: [{ id: "23E8C64674A403D8", type: "xp_levels", xp_levels: 10 }]
@@ -116,7 +116,7 @@
 			icon: { count: 1, id: "iceandfire:dragon_skull_lightning" }
 			x: 2.0d
 			y: 3.0d
-			description: ["Lightning Dragons usually nest in badlands and savannas", "Iron's Spells magic, good armor and a strong bow help a lot"]
+			description: ["Lightning Dragons usually nest in badlands and savannas", "Iron's Spells magic, good armor and a strong bow help a lot", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rLightning Dragons nest in badlands and savannas", "&6&lFight: &rKeep moving and break line of sight when it breathes", "&6&lBring: &rA bow, golden apples, good armor"]
 			dependencies: ["2EEED96AA7FB2FB2"]
 			tasks: [{ id: "0C27DCD29EE4468B", type: "kill", entity: "iceandfire:lightning_dragon", value: 1L }]
 			rewards: [{ id: "621AF85D1E82612E", type: "xp_levels", xp_levels: 10 }]

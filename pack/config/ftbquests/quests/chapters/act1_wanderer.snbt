@@ -17,10 +17,10 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way", "", "Press the checkmark to begin"]
+			description: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way", "", "Press the checkmark to begin", "{@pagebreak}", "&6&lBoss Guide&r", "", "Every boss quest has a &eBoss Guide&r on its second page: where the boss lives, how to start the fight, what to watch out for and what to bring. Turn the page with the arrow at the bottom", "", "&6&lFinding bosses&r", "&aExplorer's Compass&r (reward below): open it and type a structure name in the search box, for example \"yeti\" or \"sandworm\". It points to the nearest one", "&aNature's Compass&r (reward below): finds biomes, handy for dragon nests", "Act intro quests also give you locator items (Cataclysm Eyes, Soul Stars, a Void Lily). Throw an Eye like an Eye of Ender: it flies toward the boss and is not used up", "", "&6&lGeneral tips&r", "Many bosses do not heal if you walk away, so you can retreat, heal and come back. The guide warns you about the ones that do", "Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear"]
 			dependencies: []
 			tasks: [{ id: "C66E028F34AB2065", type: "checkmark" }]
-			rewards: [{ id: "EB0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }]
+			rewards: [{ id: "EB0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }, { id: "A9CA34D471B66953", type: "item", item: { count: 1, id: "explorerscompass:explorerscompass" } }, { id: "08EAC3D278F85D73", type: "item", item: { count: 1, id: "naturescompass:naturescompass" } }]
 		}
 		{
 			id: "D1C9709537CF3309"
@@ -39,7 +39,7 @@
 			icon: { count: 1, id: "minecraft:iron_sword" }
 			x: 2.0d
 			y: 0.0d
-			description: ["Better Combat lets you chain combos, and each weapon type has its own moves", "Epic Knights, Simply Swords and Iron's Spells give you the tools. Press the checkmark to join the guild"]
+			description: ["Better Combat lets you chain combos, and each weapon type has its own moves", "Epic Knights, Simply Swords and Iron's Spells give you the tools. Press the checkmark to join the guild", "{@pagebreak}", "&6&lAct 1 suggested order&r", "1. Mutant Zombie (easiest, but bring Flint and Steel)  2. Supreme Bonescaller  3. Ferrous Wroughtnaut", "&6&lGear&r", "Iron armor + a shield is enough. Epic Knights steel weapons are a nice upgrade"]
 			dependencies: ["3AB709CBFC164331"]
 			tasks: [{ id: "3023552D0ACF810B", type: "checkmark" }]
 			rewards: [{ id: "55089C985D11B7A5", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "D9C0009E36DF1B47", type: "xp", xp: 100 }]
@@ -94,7 +94,7 @@
 			icon: { count: 1, id: "minecraft:bone" }
 			x: 6.0d
 			y: -1.0d
-			description: ["Defeat the Supreme Bonescaller"]
+			description: ["Defeat the Supreme Bonescaller", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBorn in Chaos: it waits at the top of a dark tower. Born in Chaos mobs are also more common on dark nights", "&6&lFight: &rIt summons skeletons. Kill the summons near you, then rush the Bonescaller itself", "&6&lBring: &rIron armor, a shield, a bow and some food"]
 			dependencies: ["7333DCBE7D049CC5"]
 			tasks: [{ id: "C843DCAAB969709E", type: "kill", entity: "born_in_chaos_v1:supreme_bonescaller", value: 1L }]
 			rewards: [{ id: "A0271EE73A5B43A5", type: "xp_levels", xp_levels: 5 }]
@@ -105,7 +105,7 @@
 			icon: { count: 1, id: "minecraft:rotten_flesh" }
 			x: 6.0d
 			y: 1.0d
-			description: ["Mutant Monsters: defeat a Mutant Zombie"]
+			description: ["Mutant Monsters: defeat a Mutant Zombie", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rMutant Zombies replace a small share of normal night spawns. Roam open ground at night", "&6&lFight: &rIt slams the ground: jump or step back when it raises its arms", "&cIt gets back up after \"dying\"!&r Set the body on fire (Flint and Steel) while it lies down to finish it for good", "&6&lBring: &rFlint and Steel, a shield, Smite on your sword helps (undead)"]
 			dependencies: ["0B04C895AF0F00BA"]
 			tasks: [{ id: "1D3A172CB6B56AE9", type: "kill", entity: "mutantmonsters:mutant_zombie", value: 1L }]
 			rewards: [{ id: "9656509344C3B018", type: "xp_levels", xp_levels: 5 }]
@@ -116,7 +116,7 @@
 			icon: { count: 1, id: "mowziesmobs:wrought_axe" }
 			x: 6.0d
 			y: 3.0d
-			description: ["The Ferrous Wroughtnaut guards a secret underground chamber", "Defeat it and bring back the Wrought Axe"]
+			description: ["The Ferrous Wroughtnaut guards a secret underground chamber", "Defeat it and bring back the Wrought Axe", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA hidden iron chamber deep underground. Explorer's Compass: search \"wrought\"", "&6&lFight: &r&cIt only takes damage from behind&r, right after it swings. Bait a swing, step to the side, run behind and hit", "Patience beats gear here: do not trade hits from the front", "&6&lBring: &rAny armor, a fast weapon. Reward: the unbreakable Wrought Axe and Helm"]
 			dependencies: ["052E7317C3D52D57"]
 			tasks: [{ id: "3ADDFD532C7AC8FD", type: "kill", entity: "mowziesmobs:ferrous_wroughtnaut", value: 1L }, { id: "2868333D7D910E2D", type: "item", item: { count: 1, id: "mowziesmobs:wrought_axe" }, count: 1L }]
 			rewards: [{ id: "2C7C1A5AF85DC729", type: "xp_levels", xp_levels: 5 }]
