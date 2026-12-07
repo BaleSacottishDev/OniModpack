@@ -1,6 +1,6 @@
 # Mod list
 
-217 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+231 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -32,11 +32,12 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Vampirism Integrations](https://modrinth.com/project/ygTFuViO) | maxanier, cheaterpaul | ทำให้ Vampirism เข้ากับมอดอื่น เช่น ดูดเลือดมอนสเตอร์และสัตว์จากมอดอื่นได้ | 1.21.1-1.10.2 | both | modrinth |
 | [Bloodlines](https://www.curseforge.com/projects/1073052) | thedoctorofdoctoring | สายเลือดให้แวมไพร์และนักล่า เช่น Noble, Zealot, Ectotherm แต่ละสายมียศและต้นไม้สกิลของตัวเอง | 1.21-3.0.9 | both | curseforge |
 
-## Companions (ผู้ช่วย) (1)
+## Companions (ผู้ช่วย) (2)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
+| [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.4.0+mc1.21.1-neoforge | both | modrinth |
 
 ## Create addons (36)
 
@@ -94,7 +95,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [SableCompat](https://modrinth.com/project/sZbcIrJb) | Number1Riker | แท็กให้บล็อกจากมอดอื่นทำงานถูกต้องบนยาน (ฝั่งเซิร์ฟเวอร์) | 1.3.0 | server | modrinth |
 | [Waystones Sable Compat](https://modrinth.com/project/BxhPGfcK) | SShakusora | ให้ Waystone ทำงานบนยาน Aeronautics และวาร์ปได้ถูกต้อง | 1.0.7 | both | modrinth |
 
-## Iron's Spells addons (ส่วนเสริมเวทมนตร์) (4)
+## Iron's Spells addons (ส่วนเสริมเวทมนตร์) (10)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -102,8 +103,14 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm: Spellbooks](https://modrinth.com/project/3FEg0A8D) | AceTheEldritchKing | ส่วนเสริม Iron's Spells ที่ดึงพลังบอส Cataclysm มาเป็นคาถาและอุปกรณ์ | 1.1.15-1.21 | both | modrinth |
 | [ISS: Magic From The East](https://www.curseforge.com/projects/1224162) | WarFhran | ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่ | 1.1.5 | both | curseforge |
 | [Dark Doppelganger](https://modrinth.com/project/2vzHL83v) | Bandit-bytes | บอสเวทมนตร์ที่หน้าตาเหมือนผู้เล่น (ส่วนเสริม Iron's Spells) | 4.6.0-1.21.1 | both | modrinth |
+| [Discerning the Eldritch](https://modrinth.com/project/bA1tmmcv) | Gametech | ขยายสายเวท Eldritch ของ Iron's Spells เพิ่มคาถา อุปกรณ์ และของลึกลับ | 1.4.6-1.21 | both | modrinth |
+| [Alshanex's Familiars](https://modrinth.com/project/GmF3uubs) | Alshanex | สัตว์เวทคู่ใจ (Familiar) ที่ติดตามและช่วยร่ายคาถาให้ผู้เล่น | 1.21.1_v5.0 | both | modrinth |
+| [Somake Spells](https://modrinth.com/project/uoNbtac8) | Somake | คาถาใหม่ที่ผูกกับบอสของ Cataclysm และ Born in Chaos | 1.0.8 | both | modrinth |
+| [Paladin Spells](https://modrinth.com/project/JnNkkyFG) | Paladin | สายอัศวินศักดิ์สิทธิ์ คาถาแทงก์ที่แรงขึ้นตามเกราะ | 1.21.1-1.1.4 | both | modrinth |
+| [Wind's Spellbooks](https://modrinth.com/project/nTApwmMc) | Wind | เพิ่มสายเวทลม (Wind) ใหม่ให้ Iron's Spells | 1.0.1 | both | modrinth |
+| [Farmer's Spell 'n Spell Book](https://modrinth.com/project/UWV8H4F4) | Farmer | อาหารและคาถาที่เชื่อม Farmer's Delight กับ Iron's Spells | 1.0.7.1-1.21.1 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (11)
+## Monsters & bosses (มอนสเตอร์และบอส) (12)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -118,6 +125,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Realm RPG: Fallen Adventurers](https://modrinth.com/project/tu54PMAb) | NoCube | โครงกระดูกนักผจญภัยพร้อมของมีค่ากระจายอยู่ทั่วโลก | 1.1.0 | both | modrinth |
 | [Enderman Overhaul](https://modrinth.com/project/Lq6ojcWv) | HellionGames, AlexNijjar | Enderman กว่า 20 แบบ แตกต่างกันตามไบโอม | 2.0.3 | both | modrinth |
 | [Bosses'Rise](https://modrinth.com/project/q2bV1Tm1) | Block Factory | บอสสไตล์ souls-like ท่าโจมตีหลายเฟส ต่อสู้อลังการ | 2.1.2 | both | modrinth |
+| [Bones Uprising](https://www.curseforge.com/projects/1777071) | Bones | โครงกระดูกนักรบ ยาม พลธนู และอาวุธ/เกราะ Sacronit | 1.1.0 | both | curseforge |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (8)
 
@@ -132,7 +140,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (11)
+## Gameplay (12)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -147,6 +155,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 | [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
 | [Default Skill Trees](https://modrinth.com/project/4w7YR25f) | Pufferfish | ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้ | 1.1 | both | modrinth |
+| [Icarus](https://modrinth.com/project/Dw7M6XKW) | Kilobyte | ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra | 4.8.1+NeoForge | both | modrinth |
 
 ## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (12)
 
@@ -250,7 +259,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (58)
+## Libraries (63)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -312,3 +321,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [owo-lib](https://modrinth.com/project/ccKDOlHs) | BasiqueEvangelist, chyzman | ไลบรารีที่ The Aether ต้องใช้ (ผ่านระบบ Accessories) | 0.12.15.6-beta.1+1.21 | both | modrinth |
 | [Pufferfish's Attributes](https://modrinth.com/project/FCFcFw09) | Pufferfish | ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees) | 0.8.4 | both | modrinth |
 | [Diegesis](https://www.curseforge.com/projects/1790227) | Pocky | ไลบรารีหน้าจอแบบลงมือทำในโลก (ใช้กับ Hands-On Vanilla) | 1.0.0-beta.22 | client | curseforge |
+| [FamiliarsLib](https://modrinth.com/project/dAPGqOME) | Alshanex | ไลบรารีของ Alshanex's Familiars | 1.21.1-2.0 | both | modrinth |
+| [SmartBrainLib](https://modrinth.com/project/PuyPazRT) | Tslat | ไลบรารี AI ของมอนสเตอร์ (ใช้กับ Echo Warrior) | 1.16.11 | both | modrinth |
+| [Common Network](https://modrinth.com/project/HIuqnQpi) | Mysticdrew | ไลบรารีเครือข่าย (ใช้กับ Icarus) | 1.0.21-1.21.1 | both | modrinth |
+| [Sparkweave](https://modrinth.com/project/nf68xfAw) | Lagoon | ไลบรารีของ Icarus | 0.510.0+NeoForge | both | modrinth |
+| [FrogiLib](https://www.curseforge.com/projects/1543125) | Tada_no_ahiru | ไลบรารีของ Bones Uprising | 1.3.0 | both | curseforge |

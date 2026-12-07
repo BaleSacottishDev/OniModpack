@@ -6,3 +6,4 @@
 # run 4: v0.8.1 (no Cinematic, KubeJS fixes, default skill trees)
 line
 v0.8.2 recheck with hands-on metadata
+v0.9.0 magic addons
