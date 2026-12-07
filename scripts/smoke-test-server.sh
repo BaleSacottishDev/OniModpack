@@ -44,9 +44,10 @@ check 'Mixin apply (for mod .* )?failed|MixinApplyError|InvalidInjectionExceptio
 check 'ModLoadingException|Failed to (create|load) mod|LoadingFailedException' "mod loading failed"
 check 'Exception in server tick loop|Encountered an unexpected exception|This crash report has been saved' "server crashed"
 check 'Duplicate mods? found|Found duplicate mods' "duplicate mods"
+check "Couldn't load tag|KubeJS.*Error in '|EvaluatorException" "KubeJS errors (these show as 'KubeJS errors found' in game)"
 KJS=logs/kubejs/server.log
 if [ -f "$KJS" ]; then
-  hits="$(grep -nE '\[Dragonfall\] recipe|Error in .*server_scripts|server_scripts:.*(Error|Exception)' "$KJS" | head -n 20)"
+  hits="$(grep -nE "\[Dragonfall\] recipe|Error in .*server_scripts|Error in '|server_scripts:.*(Error|Exception)|EvaluatorException|Couldn't load tag" "$KJS" | head -n 20)"
   [ -n "$hits" ] && { fail "KubeJS recipe/script errors"; echo "$hits"; }
 fi
 echo "================ item / quest self-check ================"

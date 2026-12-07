@@ -1,6 +1,6 @@
 # Mod list
 
-214 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+215 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -132,7 +132,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (10)
+## Gameplay (11)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -146,6 +146,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.10.7.8 | both | modrinth |
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 | [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
+| [Default Skill Trees](https://modrinth.com/project/4w7YR25f) | Pufferfish | ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้ | 1.1 | both | modrinth |
 
 ## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (12)
 
@@ -197,7 +198,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (19)
+## Quality of life (18)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -210,7 +211,6 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Searchables](https://modrinth.com/project/fuuu3xnx) | jaredlll08 | ไลบรารีช่องค้นหาและตัวกรอง (ใช้กับ Controlling) | 1.0.2 | client | modrinth |
 | [Xaero's Minimap](https://modrinth.com/project/1bokaNcj) | thexaero | มินิแมปมุมจอ แสดงผู้เล่น มอนสเตอร์ และจุดที่บันทึกไว้ | neoforge-1.21.1-26.6.0 | client | modrinth |
 | [Xaero's World Map](https://modrinth.com/project/NcUtCpym) | thexaero | แผนที่เต็มจอของบริเวณที่สำรวจแล้ว | neoforge-1.21.1-1.47.0 | client | modrinth |
-| [Cinematic Interactions](https://www.curseforge.com/projects/1743441) | XiaoCraft, Meridusk | แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก และอ่านหนังสือ (ปิดฉากโต๊ะเอนแชนต์ไว้ เพราะชนกับ Apotheosis) | 0.18.30 | client | curseforge |
 | [Polymorph](https://modrinth.com/project/tagwiZkJ) | TheIllusiveC4 | เมื่อสูตรคราฟต์ชนกัน (วัตถุดิบเหมือนกันแต่ได้ของต่างกัน) จะมีปุ่มให้กดเลือกว่าจะคราฟต์ของชิ้นไหน | 1.1.0+1.21.1 | both | modrinth |
 | [Almost Unified](https://modrinth.com/project/sdaSaQEz) | Relentless | รวมแร่ แท่งโลหะ และวัตถุดิบที่ซ้ำกันจากหลายมอด (เช่น Steel, Silver) ให้เหลือแบบเดียว สูตรทุกมอดใช้ร่วมกันได้ | 1.21.1-1.4.2+neoforge | both | modrinth |
 | [Corpse](https://modrinth.com/project/WrpuIfhw) | henkelmax | เมื่อตายจะเหลือศพที่เก็บของไว้ให้ ของไม่หล่นกระจายหรือหายไป | neoforge-1.21.1-1.1.22 | both | modrinth |
@@ -249,7 +249,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (56)
+## Libraries (57)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -309,3 +309,4 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [RunicLib](https://modrinth.com/project/mk0Htq87) | Yirmiri, BackupCup | ไลบรารีของ Dungeon's Delight | 5.0.7 | both | modrinth |
 | [Cristel Lib](https://modrinth.com/project/cl223EMc) | Cristelknight | ไลบรารีตั้งค่าสิ่งก่อสร้างของ Towns and Towers | neoforge-1.21.1-3.1.7 | both | modrinth |
 | [owo-lib](https://modrinth.com/project/ccKDOlHs) | BasiqueEvangelist, chyzman | ไลบรารีที่ The Aether ต้องใช้ (ผ่านระบบ Accessories) | 0.12.15.6-beta.1+1.21 | both | modrinth |
+| [Pufferfish's Attributes](https://modrinth.com/project/FCFcFw09) | Pufferfish | ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees) | 0.8.4 | both | modrinth |

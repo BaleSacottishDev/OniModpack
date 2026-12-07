@@ -61,8 +61,8 @@ ServerEvents.recipes(event => {
   // ---------- Iron's Spells x Ice and Fire ----------
   if (Platform.isLoaded('irons_spellbooks') && Platform.isLoaded('iceandfire')) {
     // Dragon blood infused essence -> element runes
-    const runes = [['fire', 'fire'], ['ice', 'ice'], ['lightning', 'lightning']]
-    runes.forEach(([dragon, rune]) => safe(`${rune}_rune`, () =>
+    // (no top-level name here: another script already declares a global `runes`, which broke this whole event)
+    ;[['fire', 'fire'], ['ice', 'ice'], ['lightning', 'lightning']].forEach(([dragon, rune]) => safe(`${rune}_rune`, () =>
       create.mixing(`irons_spellbooks:${rune}_rune`,
         ['irons_spellbooks:blank_rune', `iceandfire:${dragon}_dragon_blood`, 'irons_spellbooks:arcane_essence'])
         .id(`dragonfall:mixing/${rune}_rune_from_dragon_blood`)))

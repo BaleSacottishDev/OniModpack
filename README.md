@@ -6,7 +6,7 @@
 ส่วน **การสร้างอาณาจักร** (MineColonies, Create, เรือเหาะ, ไฟฟ้า, อวกาศกับ Creating Space) เป็นสายเควสเสริม ทำหรือไม่ทำก็ได้
 โลกผสมแฟนตาซีกับไซไฟ มีเผ่าให้ผู้เล่นเลือก (Neo Origins) และเผ่า/ฝ่ายต่าง ๆ ในโลก (Kobolds, Mowzie's Mobs, Illager Invasion, Villager Recruits)
 
-- รายชื่อมอดทั้งหมด (214 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
+- รายชื่อมอดทั้งหมด (215 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
 - ธีม เนื้อเรื่อง และเส้นทางเควส: [docs/THEME.md](docs/THEME.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
 

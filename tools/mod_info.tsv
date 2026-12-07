@@ -115,7 +115,6 @@ strut-your-stuff	Strut Your Stuff	cakeGit	ไลบรารีบล็อก�
 towntalk	TownTalk	Raycoms (LDTTeam)	เพิ่มเสียงพูดให้ชาวอาณานิคม MineColonies
 uranus	Uranus	IAFEnvoy	ไลบรารีแอนิเมชันของ Ice and Fire CE
 touhou-little-maid	Touhou Little Maid	TartaricAcid	เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้
-cinematic-interactions	Cinematic Interactions	XiaoCraft, Meridusk	แอนิเมชันมุมมองบุคคลที่หนึ่งตอนคราฟต์ ตีเหล็ก และอ่านหนังสือ (ปิดฉากโต๊ะเอนแชนต์ไว้ เพราะชนกับ Apotheosis)
 create-bionics	Create: Bionics	Dshbwlto	สัตว์หุ่นยนต์สาย Create ใช้ลากของและขี่ได้
 hazen-n-stuff	Hazen 'n Stuff	Hazezntouvel	ส่วนเสริม Iron's Spells เพิ่มชุดเกราะ เครื่องประดับ อุปกรณ์ และคาถา
 cataclysm-spellbooks	Cataclysm: Spellbooks	AceTheEldritchKing	ส่วนเสริม Iron's Spells ที่ดึงพลังบอส Cataclysm มาเป็นคาถาและอุปกรณ์
@@ -213,3 +212,5 @@ yungs-better-dungeons	YUNG's Better Dungeons	YUNGNICKYOUNG	ปรับดัน
 yungs-better-strongholds	YUNG's Better Strongholds	YUNGNICKYOUNG	ป้อมปราการ (Stronghold) แบบใหม่ ใหญ่ มีกับดักและห้องลับ ก่อนไปสู้ Ender Dragon
 dungeons-and-taverns	Dungeons and Taverns	nova_wostra	เพิ่มดันเจี้ยน โรงเตี๊ยม และสิ่งก่อสร้างผจญภัยหลายแบบทั่วโลก
 explorers-compass	Explorer's Compass	Chaosyr	เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย
+attributes	Pufferfish's Attributes	Pufferfish	ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees)
+default-skill-trees	Default Skill Trees	Pufferfish	ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้
