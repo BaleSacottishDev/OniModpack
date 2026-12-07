@@ -357,6 +357,10 @@ file = "kubejs/server_scripts/dragonfall_selfcheck.js"
 hash = "e51ac0d408ef83d7fd953df6d2fbebf695226013916a53ef61cdd34b7be04646"
 
 [[files]]
+file = "kubejs/server_scripts/dragonfall_starter_orb.js"
+hash = "b2711d743a8951fb129b099017c74a8c28df302165bfe38a7c60629b688349c0"
+
+[[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
 hash = "fd2cb71e1bfd169855a005f4c173399bcf60b3760d2edcef45fbd00b9be41eb6"
 
