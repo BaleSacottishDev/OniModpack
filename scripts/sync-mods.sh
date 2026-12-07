@@ -25,11 +25,22 @@ tail -n +2 "$ROOT/mods.csv" | while IFS=, read -r source slug pid vid side group
   else
     if [ -n "$meta" ]; then rm -f "$meta"; "$PACKWIZ" refresh >/dev/null; fi
     echo "add   $slug $version [$side]"
+    # -y also pulls in dependencies, which can overwrite a library we already pinned
+    # (e.g. a CurseForge mod re-adding GeckoLib as geckolib.pw.toml). Snapshot and restore those.
+    snap="$(mktemp -d)"; cp -p mods/*.pw.toml "$snap"/ 2>/dev/null || true
     if [ "$source" = "modrinth" ]; then
       "$PACKWIZ" -y modrinth add --project-id "$pid" --version-id "$vid" </dev/null
     else
       "$PACKWIZ" -y curseforge add --addon-id "$pid" --file-id "$vid" </dev/null
     fi
+    meta="$(find_meta "$pat")"
+    for old in "$snap"/*.pw.toml; do
+      [ -e "$old" ] || continue
+      cur="mods/$(basename "$old")"
+      [ "./$cur" = "$meta" ] && continue
+      if ! cmp -s "$old" "$cur"; then echo "restore $cur (overwritten by a dependency of $slug)"; cp -p "$old" "$cur"; fi
+    done
+    rm -rf "$snap"
     meta="$(find_meta "$pat")"
   fi
   if [ -z "$meta" ]; then echo "ERROR: metadata for $slug not found after add" >&2; exit 1; fi
