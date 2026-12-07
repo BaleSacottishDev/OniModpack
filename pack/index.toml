@@ -6,19 +6,19 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act1_wanderer.snbt"
-hash = "8031c6f7be5b62c1430a3948c57b446e2e3c50c2d48b538a175838b2d193bf69"
+hash = "76b97f28db94d154ddb9f07351fbb7a4bcc566ea9c0f34e87891d2e7a4eea1b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act2_wilds.snbt"
-hash = "11bf72c0827630f4f74737c3edf02db3c9447f1fdde1ba88428b014605ee0240"
+hash = "45a1e0b9e3dff8060d91187ab5366eec4f2b99e762b1db759dd1b64db84a46bc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act3_depths.snbt"
-hash = "d46b33ea0d41a7a804e2db7e3befdf56611f91d5334df5449bf3ccb4f771f29c"
+hash = "e108d54e3a2fc30fb5b82ebaa633425325490807e85493f49df3af3ab78f7698"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act4_fire_sky.snbt"
-hash = "378a1d5ab52c826f18ff5299990454afdfe9aa1ed75cd2fbb21a38f5d508a7aa"
+hash = "acfaf7acfe85bf0ce0a22d7b3069b20e0a325d96506d976f34fef7592cd607e8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
@@ -26,7 +26,7 @@ hash = "8580db9e9fcd890a6d1ee8db78ec7bc93652852753cca6c661d1f78d2f6404a3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
-hash = "2dad339cae36b24b5ab7de0ebd54f3b0b89c81f7b8ce66e03a35effd3fde49ad"
+hash = "db670d40bd597c07807f02c7213e615ad304703d0559354b93f1c43cdcedeb27"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_founding.snbt"
@@ -50,7 +50,7 @@ hash = "e60f796d4bc3791db6c42f6059eec859979b719d1e522441ade470db18ea223d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_dragons.snbt"
-hash = "8f44a6664f5537f8c59e4a960ce2ef5125e743c52098f7ebe6426e605d298cd9"
+hash = "dfe0e0c0b8e64cb2febf0a3a228868476d96b25ec1d4d3ec4621c045ce097c6a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era7_electric.snbt"
@@ -350,7 +350,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "cd147e73e83f15d8a7f7f45b0a69069b443493a96f7024d826fb6890bacd7542"
+hash = "e51ac0d408ef83d7fd953df6d2fbebf695226013916a53ef61cdd34b7be04646"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
