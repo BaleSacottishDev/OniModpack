@@ -646,7 +646,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-bionics.pw.toml"
-hash = "8ffed71ee03df2d647703906938ef84b9d82aaf1b0d03bef062abbf372e6c16d"
+hash = "a48c787a1253df25daf4f8282deaee270edee08937eacc9274743d1bfb259dfc"
 metafile = true
 
 [[files]]
