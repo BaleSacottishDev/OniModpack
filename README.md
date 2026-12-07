@@ -9,6 +9,7 @@
 - รายชื่อมอดทั้งหมด (217 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
 - ธีม เนื้อเรื่อง และเส้นทางเควส: [docs/THEME.md](docs/THEME.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
+- แผงควบคุมเซิร์ฟเวอร์ผ่านเว็บ (เปิด/ปิด/รีสตาร์ท คอนโซล ตั้งเวลา): [docs/ADMIN-PANEL.md](docs/ADMIN-PANEL.md)
 
 ## โครงสร้าง repo
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Boots the built dedicated server headless, waits for "Done", lets it tick, stops it and scans logs.
+# Launches via panel-start.sh (the same launcher web panels use), so stdin "stop" is tested too.
 # CI only: accepts the EULA automatically. usage: scripts/smoke-test-server.sh [server dir] [max heap]
 set -uo pipefail
 SRV="${1:-build/server}"; HEAP="${2:-5G}"
@@ -9,7 +10,7 @@ echo "eula=true" > eula.txt
 sed -i -E "s/^-Xmx.*/-Xmx$HEAP/; s/^-Xms.*/-Xms2G/" user_jvm_args.txt
 sed -i -E 's/^online-mode=.*/online-mode=false/' server.properties
 rm -f smoke.in; mkfifo smoke.in
-./run.sh nogui < smoke.in > smoke-console.log 2>&1 &
+./panel-start.sh < smoke.in > smoke-console.log 2>&1 &
 PID=$!
 exec 3>smoke.in   # keep stdin open
 echo "server pid $PID, waiting up to ${BOOT_TIMEOUT}s for Done..."
@@ -26,7 +27,8 @@ if [ $result -eq 0 ]; then
   echo "stop" >&3
 fi
 for i in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 2; done
-kill -0 $PID 2>/dev/null && { echo "::warning::server did not stop, killing"; kill -9 $PID; }
+STOP_OK=1
+kill -0 $PID 2>/dev/null && { echo "::warning::server did not stop, killing"; kill -9 $PID; STOP_OK=0; }
 exec 3>&-
 
 LOG=logs/latest.log; [ -f "$LOG" ] || LOG=smoke-console.log
@@ -35,6 +37,7 @@ fail() { echo "::error::$1"; result=1; }
 if ls crash-reports/*.txt >/dev/null 2>&1; then
   fail "crash report(s) written:"; for f in crash-reports/*.txt; do echo "--- $f"; sed -n '1,60p' "$f"; done
 fi
+[ $result -eq 0 ] && [ $STOP_OK -eq 0 ] && fail "server ignored the console 'stop' command (web panels could not stop/restart it)"
 check() { # pattern, message
   local hits; hits="$(grep -nE "$1" "$LOG" smoke-console.log 2>/dev/null | head -n 15)"
   if [ -n "$hits" ]; then fail "$2"; echo "$hits"; fi
