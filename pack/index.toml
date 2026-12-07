@@ -369,12 +369,16 @@ file = "kubejs/server_scripts/dragonfall_log_spam_fixes.js"
 hash = "fdc94796a0b9d4bd3ffa579e7d9db9c791d892135453fa14f9b1a456183f1745"
 
 [[files]]
+file = "kubejs/server_scripts/dragonfall_recipe_probe.js"
+hash = "c97264e4df3ae3458bee89ebf138b41ea3f137a46ed05beca2e0fc5a5a140868"
+
+[[files]]
 file = "kubejs/server_scripts/dragonfall_recipes.js"
 hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "38c296c714fdc9c79be81e5ace4cde29f8d0227881d71b80fb3d63f6451dc305"
+hash = "649da3521432d56a0dac99492d70fea766de7fdf7c08d206659a6724d2bf9fc3"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
