@@ -5,3 +5,4 @@
 # run 3: full pack, 5.5G heap
 # run 4: v0.8.1 (no Cinematic, KubeJS fixes, default skill trees)
 line
+v0.8.2 recheck with hands-on metadata
