@@ -69,6 +69,10 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
 [[files]]
+file = "config/handson_vanilla.properties"
+hash = "eedb4502ede00105a49d7c6d29fa3848851694e76fbb56bd8171910e71df25bb"
+
+[[files]]
 file = "kubejs/data/medieval_buildings/tags/worldgen/biome/has_structure/fort.json"
 hash = "5ccae9b69b1c78355289e5e1b2fb97df32a1a6b3b9946c8ad5946f0017583b37"
 
@@ -526,6 +530,11 @@ hash = "866ac076b69a26d77b0d245bc1f280eaf14d447f4af12c8dff4018b258b9046f"
 metafile = true
 
 [[files]]
+file = "mods/diegesis.pw.toml"
+hash = "5f2f6b5f0769a63298aa16ac6ded1fa765347ccde5348c90e6fc247a8d3723a5"
+metafile = true
+
+[[files]]
 file = "mods/domum-ornamentum.pw.toml"
 hash = "9d93dfc367eb58ff112a7ea21959b8c8864890d0a0b5f9d825fa67dba9262471"
 metafile = true
@@ -668,6 +677,11 @@ metafile = true
 [[files]]
 file = "mods/guard-villagers.pw.toml"
 hash = "96aedc3cb6d4fa538401387bee7a9fc2dd66beb1ddb67644c6c319eb96acf20b"
+metafile = true
+
+[[files]]
+file = "mods/hands-on-vanilla.pw.toml"
+hash = "12b06fd09701ead5914179e83d3afc287670030153559c577a1d4ca80d78c9c8"
 metafile = true
 
 [[files]]
