@@ -114,7 +114,7 @@ GUIDE = {
   FIGHT + 'It hunts by sound: fight it in a tight space and keep hitting it, do not run around making noise',
   BRING + 'Diamond armor, healing, a strong melee weapon'],
  'obsidilith': [
-  '&c&lHeads-up:&r&c the Obsidilith lives in the End (outer islands, past the Ender Dragon). Most players do it later, around Act 6&r',
+  NOTE + 'Optional. It lives in the End, which opens after Act 5&r',
   FIND + 'A tall End Stone Brick spire on the outer End islands. Elytra make the search much faster',
   FIGHT + 'It cannot be hurt while its Obsidian Runes stand: break the runes first. Its ground attacks go through shields',
   BRING + 'Netherite-level armor, Slow Falling potions, blocks'],
@@ -251,7 +251,7 @@ ACT_GUIDE = {
  'wild_intro': [
   H('Act 2: Boss Guide'),
   '&eNeeded for the act:&r Umvuthi, Frostmaw, the Sandworm and the Kraken (plus the Umvuthana mask, Skor the Yeti and the pirates that lead to them)',
-  '&7Optional:&r Night Lich, Corrupted Champion, Wildfire, Captain Cornelia, the Maze Mother and the dinosaurs',
+  '&7Optional:&r Night Lich, Corrupted Champion, Captain Cornelia, the Maze Mother and the dinosaurs',
   '', H('Suggested order'),
   '1. Skor the Yeti (250 HP)  2. Frostmaw  3. Umvuthi  4. Sirok the Sandworm  5. Pirates, then the Kraken last (500 HP, the toughest)',
   '', H('Gear'),
@@ -261,7 +261,6 @@ ACT_GUIDE = {
   H('Act 3: Boss Guide'),
   '&eNeeded for the act:&r the Skeleton Dwarf King, the Forgotten Guardian, the Stalker (after the Warden) and the Void Blossom',
   '&7Optional:&r the Ancient Remnant and Maledictus. They are end-game Cataclysm bosses, so skip them for now (Act 6 needs Maledictus)',
-  '&c&lHeads-up:&r&c in the quest book the Void Blossom comes after the Obsidilith, which lives in the End (past the Ender Dragon). If you want to finish this act early, visit the End first&r',
   '', H('Suggested order'),
   '1. Skeleton Dwarf King  2. Forgotten Guardian  3. Void Blossom  4. Warden  5. Stalker',
   '', H('Gear'),
@@ -270,7 +269,7 @@ ACT_GUIDE = {
  'fire_sky_intro': [
   H('Act 4: Boss Guide'),
   '&eNeeded for the act:&r the Sun Spirit (after the Slider and Valkyrie Queen), Ignis (after the Netherite Monstrosity and the Gauntlet) and Ashlord (after Helvar)',
-  '&7Optional:&r the Eye of the Storm and the Wither (but kill the Wither once: the Harbinger in Act 6 needs a Nether Star)',
+  '&7Optional:&r the Eye of the Storm, the Wildfire and the Wither (but kill the Wither once: the Harbinger in Act 6 needs a Nether Star)',
   '', H('Suggested order'),
   'Aether: Slider, Valkyrie Queen, Sun Spirit. Nether: Helvar, Netherite Monstrosity, Gauntlet, Ignis. Ashlord last',
   '', H('Gear'),
@@ -287,6 +286,7 @@ ACT_GUIDE = {
   '&eNeeded for the finale:&r Lord Pumpkinhead, the Dark Doppelganger, Scylla (after the Harbinger and the Leviathan), the Ender Guardian (after the Ender Dragon) and Maledictus (from Act 3)',
   '', H('Suggested order'),
   '1. Lord Pumpkinhead  2. Ender Dragon  3. Ender Guardian  4. Harbinger (needs a Nether Star)  5. Leviathan  6. Scylla  7. Maledictus  8. Dark Doppelganger',
+  '&7Optional:&r the Obsidilith on the outer End islands',
   'Bring a friend if you play on a server: every final boss is easier with two',
   '', H('Gear'),
   'Dragonsteel, Ignitium or Cursium armor, a good bow, Slow Falling, Water Breathing, golden apples',
