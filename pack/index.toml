@@ -73,6 +73,14 @@ file = "config/handson_vanilla.properties"
 hash = "eedb4502ede00105a49d7c6d29fa3848851694e76fbb56bd8171910e71df25bb"
 
 [[files]]
+file = "kubejs/data/copycats/physics_block_properties/copycat_catwalk.json"
+hash = "d5e1e3dde4c726cbbac963119d947ef11968574bdcacddfde94095721c2c1218"
+
+[[files]]
+file = "kubejs/data/copycats/physics_block_properties/copycat_step.json"
+hash = "9688df0fd527aae263d7cafb80b50983016b34cf6481c92be96d4680692c1d3c"
+
+[[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/arcane_chili.json"
 hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
@@ -347,6 +355,10 @@ hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 [[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
 hash = "0a14c83a9dff1907808a9a8d7eb962cdee9e2eae62cf9434e069e7813d4f269d"
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_log_spam_fixes.js"
+hash = "3220c77f0d26db28e9aba649e9258c9e3c5d4c18319a6a6390b221933b63a299"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipes.js"
