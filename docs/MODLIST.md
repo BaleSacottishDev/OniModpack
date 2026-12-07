@@ -104,7 +104,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [ISS: Magic From The East](https://www.curseforge.com/projects/1224162) | WarFhran | ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่ | 1.1.5 | both | curseforge |
 | [Dark Doppelganger](https://modrinth.com/project/2vzHL83v) | Bandit-bytes | บอสเวทมนตร์ที่หน้าตาเหมือนผู้เล่น (ส่วนเสริม Iron's Spells) | 4.6.0-1.21.1 | both | modrinth |
 | [Discerning the Eldritch](https://modrinth.com/project/bA1tmmcv) | Gametech | ขยายสายเวท Eldritch ของ Iron's Spells เพิ่มคาถา อุปกรณ์ และของลึกลับ | 1.4.6-1.21 | both | modrinth |
-| [Alshanex's Familiars](https://modrinth.com/project/GmF3uubs) | Alshanex | สัตว์เวทคู่ใจ (Familiar) ที่ติดตามและช่วยร่ายคาถาให้ผู้เล่น | 1.21.1_v5.0 | both | modrinth |
+| [Alshanex's Familiars](https://modrinth.com/project/GmF3uubs) | Alshanex | สัตว์เวทคู่ใจ (Familiar) ที่ติดตามและช่วยร่ายคาถาให้ผู้เล่น | 1.21.1_v4.0.3 | both | modrinth |
 | [Somake Spells](https://modrinth.com/project/uoNbtac8) | Somake | คาถาใหม่ที่ผูกกับบอสของ Cataclysm และ Born in Chaos | 1.0.8 | both | modrinth |
 | [Paladin Spells](https://modrinth.com/project/JnNkkyFG) | Paladin | สายอัศวินศักดิ์สิทธิ์ คาถาแทงก์ที่แรงขึ้นตามเกราะ | 1.21.1-1.1.4 | both | modrinth |
 | [Wind's Spellbooks](https://modrinth.com/project/nTApwmMc) | Wind | เพิ่มสายเวทลม (Wind) ใหม่ให้ Iron's Spells | 1.0.1 | both | modrinth |
@@ -321,7 +321,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [owo-lib](https://modrinth.com/project/ccKDOlHs) | BasiqueEvangelist, chyzman | ไลบรารีที่ The Aether ต้องใช้ (ผ่านระบบ Accessories) | 0.12.15.6-beta.1+1.21 | both | modrinth |
 | [Pufferfish's Attributes](https://modrinth.com/project/FCFcFw09) | Pufferfish | ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees) | 0.8.4 | both | modrinth |
 | [Diegesis](https://www.curseforge.com/projects/1790227) | Pocky | ไลบรารีหน้าจอแบบลงมือทำในโลก (ใช้กับ Hands-On Vanilla) | 1.0.0-beta.22 | client | curseforge |
-| [FamiliarsLib](https://modrinth.com/project/dAPGqOME) | Alshanex | ไลบรารีของ Alshanex's Familiars | 1.21.1-2.0 | both | modrinth |
+| [FamiliarsLib](https://modrinth.com/project/dAPGqOME) | Alshanex | ไลบรารีของ Alshanex's Familiars | 1.21.1-1.7.1 | both | modrinth |
 | [SmartBrainLib](https://modrinth.com/project/PuyPazRT) | Tslat | ไลบรารี AI ของมอนสเตอร์ (ใช้กับ Echo Warrior) | 1.16.11 | both | modrinth |
 | [Common Network](https://modrinth.com/project/HIuqnQpi) | Mysticdrew | ไลบรารีเครือข่าย (ใช้กับ Icarus) | 1.0.21-1.21.1 | both | modrinth |
 | [Sparkweave](https://modrinth.com/project/nf68xfAw) | Lagoon | ไลบรารีของ Icarus | 0.510.0+NeoForge | both | modrinth |
