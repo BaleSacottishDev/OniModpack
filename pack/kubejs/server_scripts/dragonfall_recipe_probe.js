@@ -39,12 +39,14 @@ function dfRpOddStacks() {
   return out
 }
 
+// built from item ids (not Item objects): letting Rhino reflect over modded Item classes logs
+// harmless NoClassDefFoundErrors for their client-only methods, which the smoke test would flag
 function dfRpAllDefaultStacks() {
   const out = []
-  const it = DF_RP_Registries.ITEM.iterator()
+  const it = DF_RP_Registries.ITEM.keySet().iterator()
   while (it.hasNext()) {
-    var item = it.next()
-    try { out.push(new DF_RP_ItemStack(item)) } catch (e) { /* items that cannot be stacked alone */ }
+    var id = String(it.next())
+    try { out.push(Item.of(id)) } catch (e) { /* items that cannot be stacked alone */ }
   }
   return out
 }
@@ -81,7 +83,7 @@ function dfRunRecipeProbe(server) {
     for (let h = 0; h < holders.size(); h++) {
       var holder = holders.get(h)
       var recipe = holder.value()
-      var cls = String(recipe.getClass().getName())
+      var cls = String(recipe).split('@')[0] // getClass() is not available in KubeJS scripts
       recipes++
       // every recipe gets the odd stacks; the first recipe of each modded class also gets every item in the game
       var custom = !cls.startsWith('net.minecraft.') && !fullyTested[cls]
@@ -96,7 +98,7 @@ function dfRunRecipeProbe(server) {
             recipe[DF_RP_MATCHES](inputs[k], level)
           } catch (e) {
             var key = `${name} ${cls}`
-            if (!bad[key]) bad[key] = { count: 0, example: `${holder.id()} with ${stacks[s].getItem()}${stacks[s].getComponentsPatch().isEmpty() ? '' : stacks[s].getComponentsPatch()}: ${e}` }
+            if (!bad[key]) bad[key] = { count: 0, example: `${holder.id()} with ${stacks[s]} ${stacks[s].getComponentsPatch()}: ${e}` }
             bad[key].count++
           }
         }
