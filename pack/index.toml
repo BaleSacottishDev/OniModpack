@@ -1563,3 +1563,7 @@ metafile = true
 file = "shaderpacks/complementary-reimagined.pw.toml"
 hash = "49a78441f92ca290d17cbbb288c96e058f5cf34950b459eef79f92d002d7b80a"
 metafile = true
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_recipe_probe.js"
+hash = "c97264e4df3ae3458bee89ebf138b41ea3f137a46ed05beca2e0fc5a5a140868"
