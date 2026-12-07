@@ -230,3 +230,5 @@ farmers-spell	Farmer's Spell 'n Spell Book	Farmer	อาหารและคา
 echo-warrior	Echo Warrior	Echo	ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ
 bones-uprising	Bones Uprising	Bones	โครงกระดูกนักรบ ยาม พลธนู และอาวุธ/เกราะ Sacronit
 icarus	Icarus	Kilobyte	ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra
+libipn	libIPN	Mizinkobusters	ไลบรารีของ Inventory Profiles Next
+inventory-profiles-next	Inventory Profiles Next	Mizinkobusters	จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client)

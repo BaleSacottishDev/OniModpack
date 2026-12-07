@@ -57,6 +57,10 @@ sc="$(grep -hE '\[Dragonfall\] (missing|selfcheck|survive food|recruits arrow)' 
 echo "${sc:-<no self-check output>}"
 echo "$sc" | grep -q 'selfcheck done' || fail "item/quest self-check did not run"
 echo "$sc" | grep -q '\[Dragonfall\] missing' && fail "quests/recipes reference items or entities that do not exist"
+echo "================ config / script notes (informational) ================"
+f="$(find . -path '*serverconfig*' -name 'recruits-server.toml' 2>/dev/null | head -n1)"
+[ -n "$f" ] && { echo "--- $f"; grep -nE '^\s*\[|AllowArrowCleaning' "$f" | head -n 40; }
+grep -hE 'dragonfall_log_spam|recruits arrow' "$KJS" 2>/dev/null | head -n 10
 echo "================ recipe / data loading (informational) ================"
 # broken recipes from mods themselves (often optional compat recipes); shown so we can spot real problems
 for pat in 'Parsing error loading recipe' "Couldn't parse data file" 'Failed to load recipe' 'Unknown (item|block|registry)' 'Failed to parse .*(loot|advancement|tag)'; do
