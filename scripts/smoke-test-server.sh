@@ -25,7 +25,7 @@ if [ $result -eq 0 ]; then
   echo "forceload add 0 0 64 64" >&3; sleep 20
   # recipe crash probe (pack/kubejs/server_scripts/dragonfall_recipe_probe.js), up to ~5 minutes
   echo "dragonfall_recipe_probe" >&3
-  for i in $(seq 1 60); do grep -qE 'recipe probe (done|failed to run)' smoke-console.log logs/kubejs/server.log 2>/dev/null && break; sleep 5; done
+  for i in $(seq 1 60); do grep -qE 'crash probe (done|failed to run)' smoke-console.log logs/kubejs/server.log 2>/dev/null && break; sleep 5; done
   echo "stop" >&3
 fi
 for i in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 2; done
@@ -65,8 +65,11 @@ echo "${sc:-<no self-check output>}"
 echo "$sc" | grep -q 'selfcheck done' || fail "item/quest self-check did not run"
 echo "$sc" | grep -q '\[Dragonfall\] missing' && fail "quests/recipes reference items or entities that do not exist"
 echo "$sc" | grep -q 'boss scaling self-test ok' || fail "boss scaling self-test did not pass (pack/kubejs/server_scripts/dragonfall_boss_scaling.js)"
-echo "================ recipe crash probe (informational) ================"
-grep -hE '\[Dragonfall\] recipe probe' logs/kubejs/server.log "$LOG" smoke-console.log 2>/dev/null | sed -E 's/^\[[^]]*\] ?(\[[^]]*\] ?)*//' | sort -u | head -n 60
+echo "================ recipe crash probe ================"
+grep -hE '\[Dragonfall\] crash probe' logs/kubejs/server.log "$LOG" smoke-console.log 2>/dev/null | sed -E 's/^\[[^]]*\] ?(\[[^]]*\] ?)*//' | sort -u | head -n 60
+probe="$(grep -hE '\[Dragonfall\] crash probe' logs/kubejs/server.log "$LOG" smoke-console.log 2>/dev/null)"
+echo "$probe" | grep -q 'crash probe done' || fail "recipe crash probe did not finish (pack/kubejs/server_scripts/dragonfall_recipe_probe.js)"
+echo "$probe" | grep -q 'crash probe CRASH' && fail "a recipe's matches() throws on some item: it crashes clients that look at that station (Hands-On Vanilla, recipe books)"
 echo "================ config / script notes (informational) ================"
 f="$(find . -path '*serverconfig*' -name 'recruits-server.toml' 2>/dev/null | head -n1)"
 [ -n "$f" ] && { echo "--- $f"; grep -nE '^\s*\[|AllowArrowCleaning' "$f" | head -n 40; }

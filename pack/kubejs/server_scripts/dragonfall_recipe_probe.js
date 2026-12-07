@@ -3,7 +3,7 @@
 // stonecutter / smithing / crafting recipe with unusual item stacks, the way Hands-On Vanilla's
 // hotbar preview and recipe books do every frame. A recipe whose matches() throws crashes the client
 // (Survive's purified water bottle recipe did). Results go to the server log as
-// "[Dragonfall] recipe probe ..." lines; the smoke test runs the command and prints them.
+// "[Dragonfall] crash probe ..." lines; the smoke test runs the command and prints them.
 const DF_RP_RecipeType = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
 const DF_RP_SingleInput = Java.loadClass('net.minecraft.world.item.crafting.SingleRecipeInput')
 const DF_RP_SmithingInput = Java.loadClass('net.minecraft.world.item.crafting.SmithingRecipeInput')
@@ -34,7 +34,7 @@ const DF_RP_ODD_ITEMS = [
 function dfRpOddStacks() {
   const out = []
   DF_RP_ODD_ITEMS.forEach(s => {
-    try { out.push(Item.of(s)) } catch (e) { console.warn(`[Dragonfall] recipe probe: could not build test item ${s}: ${e}`) }
+    try { out.push(Item.of(s)) } catch (e) { console.warn(`[Dragonfall] crash probe: could not build test item ${s}: ${e}`) }
   })
   return out
 }
@@ -106,8 +106,8 @@ function dfRunRecipeProbe(server) {
     }
   })
   const keys = Object.keys(bad)
-  keys.forEach(k => console.warn(`[Dragonfall] recipe probe CRASH ${k}: ${bad[k].count} failing calls, e.g. ${bad[k].example}`))
-  console.info(`[Dragonfall] recipe probe done: ${recipes} recipes (${customRecipes} modded recipe classes tested with every item), ${calls} calls, ${keys.length} crashing recipe classes${timedOut ? ', TIMED OUT (partial)' : ''}, ${Math.round((Date.now() - started) / 1000)}s`)
+  keys.forEach(k => console.warn(`[Dragonfall] crash probe CRASH ${k}: ${bad[k].count} failing calls, e.g. ${bad[k].example}`))
+  console.info(`[Dragonfall] crash probe done: ${recipes} recipes (${customRecipes} modded recipe classes tested with every item), ${calls} calls, ${keys.length} crashing recipe classes${timedOut ? ', TIMED OUT (partial)' : ''}, ${Math.round((Date.now() - started) / 1000)}s`)
 }
 
 ServerEvents.commandRegistry(event => {
@@ -118,7 +118,7 @@ ServerEvents.commandRegistry(event => {
       try {
         dfRunRecipeProbe(ctx.source.server)
       } catch (e) {
-        console.error(`[Dragonfall] recipe probe failed to run: ${e}`)
+        console.error(`[Dragonfall] crash probe failed to run: ${e}`)
       }
       return 1
     }))
