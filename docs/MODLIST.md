@@ -1,6 +1,6 @@
 # Mod list
 
-215 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+217 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -198,7 +198,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (18)
+## Quality of life (19)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -220,6 +220,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Elytra Slot](https://modrinth.com/project/mSQF1NpT) | TheIllusiveC4 | เพิ่มช่องสวม Elytra แยก (Curios) ใส่ Elytra พร้อมเกราะอกได้ | 9.0.2+1.21.1 | both | modrinth |
 | [HT's TreeChop](https://modrinth.com/project/gHoB7SHO) | HT | ตัดต้นไม้ทีละท่อน ฟันโคนแล้วต้นไม้ค่อยๆ เตี้ยลงจนหมด ไม่เหลือใบลอย | 0.19.3 | both | modrinth |
 | [Explorer's Compass](https://modrinth.com/project/RV1qfVQ8) | Chaosyr | เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย | 1.21.1-3.4.0-neoforge | both | modrinth |
+| [Hands-On Vanilla](https://www.curseforge.com/projects/1809623) | Pocky | คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว ปิดโต๊ะเอนชานต์ไว้เพื่อให้ใช้กับ Apotheosis ได้) | 1.2.8 | client | curseforge |
 
 ## Debug / crash helpers (3)
 
@@ -249,7 +250,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (57)
+## Libraries (58)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -310,3 +311,4 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cristel Lib](https://modrinth.com/project/cl223EMc) | Cristelknight | ไลบรารีตั้งค่าสิ่งก่อสร้างของ Towns and Towers | neoforge-1.21.1-3.1.7 | both | modrinth |
 | [owo-lib](https://modrinth.com/project/ccKDOlHs) | BasiqueEvangelist, chyzman | ไลบรารีที่ The Aether ต้องใช้ (ผ่านระบบ Accessories) | 0.12.15.6-beta.1+1.21 | both | modrinth |
 | [Pufferfish's Attributes](https://modrinth.com/project/FCFcFw09) | Pufferfish | ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees) | 0.8.4 | both | modrinth |
+| [Diegesis](https://www.curseforge.com/projects/1790227) | Pocky | ไลบรารีหน้าจอแบบลงมือทำในโลก (ใช้กับ Hands-On Vanilla) | 1.0.0-beta.22 | client | curseforge |
