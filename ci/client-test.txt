@@ -7,3 +7,4 @@
 line
 v0.8.2 recheck with hands-on metadata
 v0.9.0 magic addons
+v0.9.0 retest after geckolib restore
