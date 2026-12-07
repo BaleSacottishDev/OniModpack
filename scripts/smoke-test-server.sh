@@ -46,6 +46,7 @@ check 'Exception in server tick loop|Encountered an unexpected exception|This cr
 check 'Duplicate mods? found|Found duplicate mods' "duplicate mods"
 check "Aborting entity get for abnormally large AABB|Failed to apply tag physics properties" "log spam (Sable errors that repeat while the server runs)"
 check "Couldn't load tag|KubeJS.*Error in '|EvaluatorException" "KubeJS errors (these show as 'KubeJS errors found' in game)"
+check "(Parsing error loading recipe|Failed to load recipe|Couldn't parse data file).*survive:purified_water_bottle_cooking" "our purified-water recipe override (pack/kubejs/data/survive) failed to load"
 # a mod running client-only code on the server (e.g. Create Bionics 2.5.3 OrganEntity -> PartPose, removed in 0.9.8); MineColonies creates
 # every animal on the first tick, so this shows up here even though it only crashes real servers later
 check "NoClassDefFoundError: (net/minecraft/client|com/mojang/blaze3d)|Caused by: java.lang.ClassNotFoundException: (net\\.minecraft\\.client|com\\.mojang\\.blaze3d)|Couldnt analyze animal" "client-only code on the server (crashes real servers)"

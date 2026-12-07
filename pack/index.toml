@@ -361,6 +361,10 @@ file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
 hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
+file = "kubejs/data/survive/recipe/purified_water_bottle_cooking.json"
+hash = "5397d8a9473adb78ea89305b86216c49bc588c9ef5463aa5b37b67eb15d57864"
+
+[[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
 hash = "4693ec96f24b6be648d9ff94ec9c5133d0e42807257d964ff110dae314f8ce52"
 
