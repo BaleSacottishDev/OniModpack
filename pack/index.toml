@@ -386,7 +386,7 @@ hash = "fdc94796a0b9d4bd3ffa579e7d9db9c791d892135453fa14f9b1a456183f1745"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipe_probe.js"
-hash = "c97264e4df3ae3458bee89ebf138b41ea3f137a46ed05beca2e0fc5a5a140868"
+hash = "431508c798d4da1840cf89d355b2051228c4cfb54d1721dd70487b826d18194f"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipes.js"

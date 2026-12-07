@@ -3,7 +3,7 @@
 // stonecutter / smithing / crafting recipe with unusual item stacks, the way Hands-On Vanilla's
 // hotbar preview and recipe books do every frame. A recipe whose matches() throws crashes the client
 // (Survive's purified water bottle recipe did). Results go to the server log as
-// "[Dragonfall] recipe probe ..." lines; the smoke test runs the command and prints them.
+// "[Dragonfall] crash probe ..." lines; the smoke test runs the command and prints them.
 const DF_RP_RecipeType = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
 const DF_RP_SingleInput = Java.loadClass('net.minecraft.world.item.crafting.SingleRecipeInput')
 const DF_RP_SmithingInput = Java.loadClass('net.minecraft.world.item.crafting.SmithingRecipeInput')
@@ -34,17 +34,19 @@ const DF_RP_ODD_ITEMS = [
 function dfRpOddStacks() {
   const out = []
   DF_RP_ODD_ITEMS.forEach(s => {
-    try { out.push(Item.of(s)) } catch (e) { console.warn(`[Dragonfall] recipe probe: could not build test item ${s}: ${e}`) }
+    try { out.push(Item.of(s)) } catch (e) { console.warn(`[Dragonfall] crash probe: could not build test item ${s}: ${e}`) }
   })
   return out
 }
 
+// built from item ids (not Item objects): letting Rhino reflect over modded Item classes logs
+// harmless NoClassDefFoundErrors for their client-only methods, which the smoke test would flag
 function dfRpAllDefaultStacks() {
   const out = []
-  const it = DF_RP_Registries.ITEM.iterator()
+  const it = DF_RP_Registries.ITEM.keySet().iterator()
   while (it.hasNext()) {
-    var item = it.next()
-    try { out.push(new DF_RP_ItemStack(item)) } catch (e) { /* items that cannot be stacked alone */ }
+    var id = String(it.next())
+    try { out.push(Item.of(id)) } catch (e) { /* items that cannot be stacked alone */ }
   }
   return out
 }
@@ -81,7 +83,7 @@ function dfRunRecipeProbe(server) {
     for (let h = 0; h < holders.size(); h++) {
       var holder = holders.get(h)
       var recipe = holder.value()
-      var cls = String(recipe.getClass().getName())
+      var cls = String(recipe).split('@')[0] // getClass() is not available in KubeJS scripts
       recipes++
       // every recipe gets the odd stacks; the first recipe of each modded class also gets every item in the game
       var custom = !cls.startsWith('net.minecraft.') && !fullyTested[cls]
@@ -96,7 +98,7 @@ function dfRunRecipeProbe(server) {
             recipe[DF_RP_MATCHES](inputs[k], level)
           } catch (e) {
             var key = `${name} ${cls}`
-            if (!bad[key]) bad[key] = { count: 0, example: `${holder.id()} with ${stacks[s].getItem()}${stacks[s].getComponentsPatch().isEmpty() ? '' : stacks[s].getComponentsPatch()}: ${e}` }
+            if (!bad[key]) bad[key] = { count: 0, example: `${holder.id()} with ${stacks[s]} ${stacks[s].getComponentsPatch()}: ${e}` }
             bad[key].count++
           }
         }
@@ -104,8 +106,8 @@ function dfRunRecipeProbe(server) {
     }
   })
   const keys = Object.keys(bad)
-  keys.forEach(k => console.warn(`[Dragonfall] recipe probe CRASH ${k}: ${bad[k].count} failing calls, e.g. ${bad[k].example}`))
-  console.info(`[Dragonfall] recipe probe done: ${recipes} recipes (${customRecipes} modded recipe classes tested with every item), ${calls} calls, ${keys.length} crashing recipe classes${timedOut ? ', TIMED OUT (partial)' : ''}, ${Math.round((Date.now() - started) / 1000)}s`)
+  keys.forEach(k => console.warn(`[Dragonfall] crash probe CRASH ${k}: ${bad[k].count} failing calls, e.g. ${bad[k].example}`))
+  console.info(`[Dragonfall] crash probe done: ${recipes} recipes (${customRecipes} modded recipe classes tested with every item), ${calls} calls, ${keys.length} crashing recipe classes${timedOut ? ', TIMED OUT (partial)' : ''}, ${Math.round((Date.now() - started) / 1000)}s`)
 }
 
 ServerEvents.commandRegistry(event => {
@@ -116,7 +118,7 @@ ServerEvents.commandRegistry(event => {
       try {
         dfRunRecipeProbe(ctx.source.server)
       } catch (e) {
-        console.error(`[Dragonfall] recipe probe failed to run: ${e}`)
+        console.error(`[Dragonfall] crash probe failed to run: ${e}`)
       }
       return 1
     }))
