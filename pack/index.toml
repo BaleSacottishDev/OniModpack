@@ -376,6 +376,11 @@ hash = "3805fe2877cffdae5e7bf74d85069a2535daa39a0f3ed766755be49294a07680"
 metafile = true
 
 [[files]]
+file = "mods/alshanexs-familiars.pw.toml"
+hash = "e4b1fbdd7e88dda5b637f52c3c42cf3f924893fc80d6ae5c862d71ffb76f1423"
+metafile = true
+
+[[files]]
 file = "mods/apotheosis.pw.toml"
 hash = "e154d7fb16dc7eb6ace7b88b3896955bb66f58c2daafe93c7ae3327ee418a509"
 metafile = true
@@ -481,6 +486,11 @@ hash = "5345be79ae0908ef149c7d5a9b306bb4d060faafa7687c5e8b3cc3034c78b73c"
 metafile = true
 
 [[files]]
+file = "mods/bones-uprising.pw.toml"
+hash = "a97459dd5475553fb82213af66f527aa81f393c07fc7aac7f2c5eed68e8f78fa"
+metafile = true
+
+[[files]]
 file = "mods/borninchaos.pw.toml"
 hash = "a2c8cf1a4fc5faed55ca1f8d04f7abaa1c8282b9bcd70e1b3e607181923f48d9"
 metafile = true
@@ -543,6 +553,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "75181b55e0407d1fca1e2f346c6501f919f5109545990ddfb66db9cd1b771f8a"
+metafile = true
+
+[[files]]
+file = "mods/common-network.pw.toml"
+hash = "cd8078f4d044e9fb548c2b792f2f1f1c04e1b80e1479446f67de3e8687dfbf67"
 metafile = true
 
 [[files]]
@@ -791,6 +806,11 @@ hash = "5f2f6b5f0769a63298aa16ac6ded1fa765347ccde5348c90e6fc247a8d3723a5"
 metafile = true
 
 [[files]]
+file = "mods/discerning-the-eldritch.pw.toml"
+hash = "e8fa3be30b026a6d742bda31ddebfad6edec6f3c666dfdf27ad6843715f9fecd"
+metafile = true
+
+[[files]]
 file = "mods/domum-ornamentum.pw.toml"
 hash = "9d93dfc367eb58ff112a7ea21959b8c8864890d0a0b5f9d825fa67dba9262471"
 metafile = true
@@ -818,6 +838,11 @@ metafile = true
 [[files]]
 file = "mods/dynamic-fps.pw.toml"
 hash = "ae6fd52d8bdcbeca5bbe6db840f22f92c1928fe0fda22017b19612b9b00a245a"
+metafile = true
+
+[[files]]
+file = "mods/echo-warrior.pw.toml"
+hash = "e67dc15b2e1608809bb87034ec16e4690045d227cf9ee81d2d50c8b1c081ebf0"
 metafile = true
 
 [[files]]
@@ -871,6 +896,11 @@ hash = "5db5e7bdaa8455f290c567e88f918887ec86167565dd6822be8089405e4a8ecd"
 metafile = true
 
 [[files]]
+file = "mods/familiarslib.pw.toml"
+hash = "f59a5d28c796ad0f4e263d261710632954ca887cba5a892c3487c3480889ff5f"
+metafile = true
+
+[[files]]
 file = "mods/fantastic-wings.pw.toml"
 hash = "d37e272ff1b439c813797ec32073472134c151d9639c9c7c8cf31e81c7a14bfb"
 metafile = true
@@ -878,6 +908,11 @@ metafile = true
 [[files]]
 file = "mods/farmers-delight.pw.toml"
 hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
+metafile = true
+
+[[files]]
+file = "mods/farmers-spell.pw.toml"
+hash = "f07797dbb73e10ed3c6778c0425925ef39b6bf90249f9beb5e2f2d500d8b0829"
 metafile = true
 
 [[files]]
@@ -893,6 +928,11 @@ metafile = true
 [[files]]
 file = "mods/friends-and-foes-forge.pw.toml"
 hash = "c9cc02fd0b4808964c9b04f5888bd18da03e8ea2523ac0b0eb30124c0075fdde"
+metafile = true
+
+[[files]]
+file = "mods/frogilib.pw.toml"
+hash = "55576381711c8426c9fdef7c91102fc034eac2c8510d7551471e84b641c1ba4d"
 metafile = true
 
 [[files]]
@@ -918,11 +958,6 @@ metafile = true
 [[files]]
 file = "mods/fzzy-config.pw.toml"
 hash = "f2849c357f9c82d017ff71c6d5e91ac8e51d6b0f2de9e7ae8d95bfb81759cd63"
-metafile = true
-
-[[files]]
-file = "mods/geckolib.pw.toml"
-hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
 metafile = true
 
 [[files]]
@@ -953,6 +988,11 @@ metafile = true
 [[files]]
 file = "mods/hypertube.pw.toml"
 hash = "f99e6cbd5e3f1838515edb52d3bce03c015fcabf4e160328a046816bebadba8e"
+metafile = true
+
+[[files]]
+file = "mods/icarus.pw.toml"
+hash = "32188462762be68dafebf6ebbdfb205beef542306e840f6be8c2bf45ff0d949d"
 metafile = true
 
 [[files]]
@@ -1146,6 +1186,11 @@ hash = "6514f98b34602b789fc2dbcafe7a67468d1c94d74965a0142a79b7ab23628a9a"
 metafile = true
 
 [[files]]
+file = "mods/paladin-spells-irons-spells-addon.pw.toml"
+hash = "32c14f66285e2c74ae7f4db18028c9c365fd289beb1fb9c636d96ec412d94286"
+metafile = true
+
+[[files]]
 file = "mods/patchouli.pw.toml"
 hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
 metafile = true
@@ -1271,8 +1316,18 @@ hash = "3c24accda8011a6a5e04c49c40e39617bb04ab3a549d8f2e8180d3246fddac39"
 metafile = true
 
 [[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
+metafile = true
+
+[[files]]
 file = "mods/sodium.pw.toml"
 hash = "2a001cdb3d5ac4970d422914083c27380eba8ebd40dfd435754fe6566ba78beb"
+metafile = true
+
+[[files]]
+file = "mods/somake-spells-irons-spells-addon.pw.toml"
+hash = "71380603547e4339a5bcb8ffebc33ac05ca7b41d98b2201f2c8beb4dd2b0eb45"
 metafile = true
 
 [[files]]
@@ -1298,6 +1353,11 @@ metafile = true
 [[files]]
 file = "mods/spark.pw.toml"
 hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
+metafile = true
+
+[[files]]
+file = "mods/sparkweave.pw.toml"
+hash = "fd2b9d3767476d9200521917dd71b8aeeba5e0e23f8160457bd864e96190d300"
 metafile = true
 
 [[files]]
@@ -1413,6 +1473,11 @@ metafile = true
 [[files]]
 file = "mods/when-dungeons-arise.pw.toml"
 hash = "485906ff55a5d6ad06070abb80663d6adadc3e4b32f8b52240d8596e7aaef9fa"
+metafile = true
+
+[[files]]
+file = "mods/winds-spellbooks.pw.toml"
+hash = "e174ded612bdae826523460c671f0486e68b769007c41cb892fab4b22809ac02"
 metafile = true
 
 [[files]]
