@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "f9448aa2e31862aaaf3e94de80526c22c39f11b6c3dba8fa1ee995477bacf1eb"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "f13a92e2791590e9b6277ac21414d4e8c06770ba179594ae4a3dab199ebaa3cc"
 
