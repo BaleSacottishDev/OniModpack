@@ -55,6 +55,33 @@ jobs:
           kill $SERVE_PID || true
           echo "client mods: $(ls run/mods/*.jar | wc -l)"
 
+      - name: Make Recruits patrols spawn often (tests the caravan crash fix)
+        run: |
+          # loaded after dragonfall_recruits_patrols.js (scripts load in name order): try a patrol every 20 seconds
+          mkdir -p run/kubejs/server_scripts run/kubejs/client_scripts
+          cat > run/kubejs/server_scripts/zz_ci_recruits_patrol_test.js <<'JS'
+          if (typeof DF_RECRUIT_PATROLS !== 'undefined') DF_RECRUIT_PATROLS.TEST = true
+          else console.error('[Dragonfall] recruits patrols FAILED: CI test hook cannot see DF_RECRUIT_PATROLS')
+          JS
+          # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
+          # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 3 minutes in the world (patrols get tried first).
+          cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
+          let dfCiWorldTicks = 0
+          let dfCiClosed = false
+          ClientEvents.tick(event => {
+            if (dfCiClosed) return
+            const mc = Client
+            if (mc.player == null) return
+            if (++dfCiWorldTicks < 3600) return
+            const screen = mc.screen
+            if (screen != null && String(screen).indexOf('OriginSelectionScreen') >= 0) {
+              mc.setScreen(null)
+              dfCiClosed = true
+              console.info('[Dragonfall CI] closed the Neo Origins picker so mc-runtime-test can finish')
+            }
+          })
+          JS
+
       - name: Run client (HeadlessMC + mc-runtime-test)
         uses: headlesshq/mc-runtime-test@4.5.1
         env:
@@ -73,6 +100,17 @@ jobs:
         run: |
           ls run/crash-reports 2>/dev/null && for f in run/crash-reports/*.txt; do echo "=== $f"; sed -n '1,80p' "$f"; done || echo "no crash reports"
           grep -nE 'Exception caught during firing|Duplicate client extensions|ModLoadingException' run/logs/latest.log | head -n 20 || true
+
+      - name: Check Recruits patrols (caravan crash fix)
+        if: always()
+        run: |
+          grep -hE '\[Dragonfall CI\]' run/logs/kubejs/client.log run/logs/latest.log 2>/dev/null | head -n 3 || true
+          rp="$(grep -hE '\[Dragonfall\] recruits patrol' run/logs/kubejs/server.log run/logs/latest.log 2>/dev/null | sed -E 's/^.*\[Dragonfall\]/[Dragonfall]/' | sort | uniq -c | sort -rn | head -n 70)"
+          echo "${rp:-<no recruits patrol lines>}"
+          echo "$rp" | grep -q 'TEST mode' || { echo "::error::recruits patrol spawner did not start in TEST mode"; exit 1; }
+          echo "$rp" | grep -qiE 'recruits patrols (FAILED|failed)' && { echo "::error::recruits patrol spawner failed (pack/kubejs/server_scripts/dragonfall_recruits_patrols.js)"; exit 1; }
+          echo "$rp" | grep -q 'recruits patrol: spawn' || echo "::warning::no recruit patrol spawned during the test (spawn spot checks can fail; the spawner itself ran)"
+          if grep -q 'fillMuleInventory' run/logs/latest.log 2>/dev/null; then echo "::error::Recruits caravan crash (fillMuleInventory) still happens"; exit 1; fi
 
       - name: Upload client logs
         if: always()

@@ -1,6 +1,6 @@
 # Mod list
 
-232 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+233 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -206,13 +206,14 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (20)
+## Quality of life (21)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [AppleSkin](https://modrinth.com/project/EsAfCjCV) | squeek502 | แสดงค่าความอิ่มและ saturation บน HUD | 3.0.9+mc1.21 | both | modrinth |
 | [Better Advancements](https://modrinth.com/project/Q2OqKxDG) | way2muchnoise | หน้าจอ advancement ที่ดูง่ายขึ้นในแพ็กที่มีมอดเยอะ | 0.4.3.21 | client | modrinth |
 | [Controlling](https://modrinth.com/project/xv94TkTM) | jaredlll08 | ช่องค้นหาในเมนูตั้งปุ่ม | 19.0.7 | client | modrinth |
+| [Default Options](https://modrinth.com/project/WEg59z5b) | BlayTheNinth | ตั้งปุ่มคีย์ลัดเริ่มต้นของแพ็ค (แก้ปุ่มมอดชนกัน) โดยไม่ทับปุ่มที่ผู้เล่นตั้งเอง | 21.1.8+neoforge-1.21.1 | client | modrinth |
 | [Jade](https://modrinth.com/project/nvQzSEkH) | Snownee | แสดงข้อมูลบล็อกหรือสิ่งมีชีวิตที่มองอยู่ | 15.10.6+neoforge | both | modrinth |
 | [Just Enough Items (JEI)](https://modrinth.com/project/u6dRKJwZ) | mezz | ดูไอเทมและสูตรคราฟต์ทั้งหมด | 19.76.1.484 | both | modrinth |
 | [Mouse Tweaks](https://modrinth.com/project/aC3cM3Vq) | YaLTeR | จัดของในช่องเก็บของด้วยเมาส์ได้เร็วขึ้น | 1.21-2.26.1-neoforge | client | modrinth |
