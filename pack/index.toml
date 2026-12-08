@@ -374,7 +374,7 @@ hash = "4693ec96f24b6be648d9ff94ec9c5133d0e42807257d964ff110dae314f8ce52"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
-hash = "e4f6ba2afecf4593661cd57994008c115a5a54c7f0ef973e2f7620616a541838"
+hash = "92e4014be389a587e3c2bdf9c95e4b63a92e4b43f62d4ad565b64bfbcc93313b"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
@@ -398,7 +398,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recruits_patrols.js"
-hash = "c96846322b240a322247cc68caf0ff8653299836704765de3b6a0a4a25c5372d"
+hash = "3a77f337c16c9978bd2b6d6054ada7b580640251755fbd3e229f4370a8432398"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
