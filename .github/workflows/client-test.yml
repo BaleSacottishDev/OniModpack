@@ -57,7 +57,7 @@ jobs:
 
       - name: Make Recruits patrols spawn often (tests the caravan crash fix)
         run: |
-          # loaded after dragonfall_recruits_patrols.js (scripts load in name order): try a patrol every few seconds
+          # loaded after dragonfall_recruits_patrols.js (scripts load in name order): try a patrol every 20 seconds
           mkdir -p run/kubejs/server_scripts run/kubejs/client_scripts
           cat > run/kubejs/server_scripts/zz_ci_recruits_patrol_test.js <<'JS'
           if (typeof DF_RECRUIT_PATROLS !== 'undefined') DF_RECRUIT_PATROLS.TEST = true
