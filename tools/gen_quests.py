@@ -21,9 +21,9 @@ def K(e, c=1): return ('kill', e, c)
 def C(): return ('checkmark',)
 def A(adv): return ('advancement', adv)
 
-def task_snbt(t, tid):
+def task_snbt(t, tid, consume=False):
     if t[0] == 'item':
-        return '{ id: %s, type: "item", item: %s, count: %dL }' % (s(tid), item(t[1]), t[2])
+        return '{ id: %s, type: "item", item: %s, count: %dL%s }' % (s(tid), item(t[1]), t[2], ', consume_items: true' if consume else '')
     if t[0] == 'kill':
         return '{ id: %s, type: "kill", entity: %s, value: %dL }' % (s(tid), s(t[1]), t[2])
     if t[0] == 'advancement':
@@ -33,6 +33,8 @@ def task_snbt(t, tid):
     return '{ id: %s, type: "checkmark" }' % s(tid)
 
 def reward_snbt(r, rid):
+    if r[0] == 'command':  # ('command', command, feedback) - runs as the player with op level 2, {p} = player name
+        return '{ id: %s, type: "command", command: %s, permission_level: 2, silent: true, feedback_message: %s }' % (s(rid), s(r[1]), s(r[2]))
     if r[0] == 'xp':
         return '{ id: %s, type: "xp", xp: %d }' % (s(rid), r[1])
     if r[0] == 'levels':
@@ -40,12 +42,18 @@ def reward_snbt(r, rid):
     return '{ id: %s, type: "item", item: %s }' % (s(rid), item(r[1], r[2] if len(r) > 2 else 1))
 
 # Quest: key, title, icon, desc(list), tasks(list), rewards(list), deps(list of keys), x, y
-def Q(key, title, icon, desc, tasks, rewards=(), deps=(), x=0, y=0, shape=None):
-    return dict(key=key, title=title, icon=icon, desc=desc, tasks=tasks, rewards=list(rewards), deps=list(deps), x=x, y=y, shape=shape)
+def Q(key, title, icon, desc, tasks, rewards=(), deps=(), x=0, y=0, shape=None, **opt):
+    # opt: repeat=True (can be done again), consume=True (item tasks take the items), max_deps=N (only N quests that
+    #      depend on this one can be completed: used for "pick one" choices)
+    return dict(key=key, title=title, icon=icon, desc=desc, tasks=tasks, rewards=list(rewards), deps=list(deps), x=x, y=y, shape=shape, **opt)
 
 XP = lambda n: ('xp', n)
 LV = lambda n: ('levels', n)
 IT = lambda i, c=1: ('item', i, c)
+# Pufferfish's Skills points (Default Skill Trees categories: combat, mining)
+SP = lambda cat, n=1: ('command', 'puffish_skills points add {p} puffish_skills:%s %d' % (cat, n), '+%d %s skill point%s' % (n, cat.capitalize(), 's' if n > 1 else ''))
+# Create: Numismatics coins (value in spurs): spur 1, bevel 8, sprocket 16, cog 64, crown 512, sun 4096
+COIN = lambda kind, n=1: ('item', 'numismatics:' + kind, n)
 
 def D(dim): return ('dimension', dim)
 
@@ -74,6 +82,27 @@ CHAPTERS = [
     ['When you first join, Neo Origins asks you to pick a race (Origin) and a Class',
      'Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark',
      'You can change race later with an Orb of Origin'], [C()], [XP(100)], ['welcome'], 2, -2),
+  Q('path', 'Choose Your Path', 'minecraft:book',
+    ['Every hero walks one path. Pick &lONE&r of the four paths above this quest: you get its starter kit and a skill point',
+     'Your race and class from Neo Origins stay as they are. Any class can walk any path, so pick the play style you enjoy most',
+     '&cOnce you complete one path, the other three are locked&r'], [C()], [XP(50)], ['origin'], 4, -3, max_deps=1),
+  Q('path_warrior', 'Path of the Warrior', 'minecraft:iron_sword',
+    ['Fight up close: sword, shield and heavy armor. Better Combat combos reward aggressive play', 'Press the checkmark to walk this path'],
+    [C()], [IT('minecraft:iron_sword'), IT('minecraft:shield'), IT('minecraft:iron_helmet'), IT('minecraft:iron_chestplate'), IT('minecraft:cooked_beef', 16), SP('combat')],
+    ['path'], 2.5, -5),
+  Q('path_mage', 'Path of the Mage', 'irons_spellbooks:copper_spell_book',
+    ['Fight with spells: Iron\'s Spells \'n Spellbooks. Find scrolls in dungeons and inscribe them into your spell book at the Inscription Table',
+     'Press the checkmark to walk this path'],
+    [C()], [IT('irons_spellbooks:copper_spell_book'), IT('irons_spellbooks:inscription_table'), IT('irons_spellbooks:arcane_essence', 8), IT('minecraft:experience_bottle', 8), IT('minecraft:golden_carrot', 16), SP('combat')],
+    ['path'], 3.5, -5),
+  Q('path_ranger', 'Path of the Ranger', 'minecraft:bow',
+    ['Fight from range: bows and crossbows. Many bosses are much easier when you keep your distance', 'Press the checkmark to walk this path'],
+    [C()], [IT('minecraft:bow'), IT('minecraft:crossbow'), IT('minecraft:arrow', 64), IT('minecraft:leather_chestplate'), IT('minecraft:spyglass'), IT('minecraft:cooked_chicken', 16), SP('combat')],
+    ['path'], 4.5, -5),
+  Q('path_builder', 'Path of the Builder', 'minecolonies:supplycampdeployer',
+    ['Build first, fight later: start a colony right away and let your town supply your adventures', 'Press the checkmark to walk this path'],
+    [C()], [IT('minecolonies:supplycampdeployer'), IT('minecraft:iron_pickaxe'), IT('minecraft:iron_axe'), IT('farmersdelight:cooking_pot'), IT('minecraft:bread', 16), SP('mining')],
+    ['path'], 5.5, -5),
   Q('hunt_start', 'The Hunters\' Guild', 'minecraft:iron_sword',
     ['Better Combat lets you chain combos, and each weapon type has its own moves',
      'Epic Knights, Simply Swords and Iron\'s Spells give you the tools. Press the checkmark to join the guild'], [C()], [IT('minecraft:shield'), XP(100)], ['welcome'], 2, 0),
@@ -116,8 +145,6 @@ CHAPTERS = [
     [K('block_factorys_bosses:sandworm')], [LV(8)], ['wild_intro'], 2, 0),
   Q('corrupted_champion', 'The Corrupted Champion', 'minecraft:wither_skeleton_skull', ['The Graveyard: defeat the Corrupted Champion that guards the great crypt'],
     [K('graveyard:lich')], [LV(10)], ['sandworm'], 4, 0),
-  Q('wildfire', 'Wildfire', 'minecraft:blaze_powder', ['Friends&Foes: the Wildfire leads the blazes of the bastions'],
-    [K('friendsandfoes:wildfire')], [LV(5)], ['wild_intro'], 6, 0),
   Q('pirates', 'Pirate Captain', 'minecraft:spyglass', ['Bosses\'Rise: raid a pirate ship and defeat its captain'],
     [K('block_factorys_bosses:pirate_captain')], [LV(8)], ['wild_intro'], 2, 2),
   Q('kraken', 'Nerakyss, the Kraken', 'minecraft:nautilus_shell', ['Bosses\'Rise: the Kraken rises from the depths'],
@@ -157,10 +184,8 @@ CHAPTERS = [
     [D('deeperdarker:otherside')], [XP(400)], ['warden'], 4, 3),
   Q('stalker', 'Stalker', 'minecraft:sculk_sensor', ['The Stalker hunts by sound. Defeat it'],
     [K('deeperdarker:stalker')], [LV(10)], ['otherside'], 6, 3),
-  Q('obsidilith', 'Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', ['A living obsidian pillar. Defeat it and collect its Obsidian Heart'],
-    [K('bosses_of_mass_destruction:obsidilith'), I('bosses_of_mass_destruction:obsidian_heart')], [LV(10)], ['depths_intro'], 2, 5),
   Q('void_blossom', 'Void Blossom', 'bosses_of_mass_destruction:void_thorn', ['An underground flower of the void. Defeat it and collect its Void Thorn'],
-    [K('bosses_of_mass_destruction:void_blossom'), I('bosses_of_mass_destruction:void_thorn')], [LV(10)], ['obsidilith'], 4, 5),
+    [K('bosses_of_mass_destruction:void_blossom'), I('bosses_of_mass_destruction:void_thorn')], [LV(10)], ['depths_intro'], 2, 5),
   Q('ancient_remnant', 'The Ancient Remnant of the Desert', 'minecraft:sand', ['L_Ender\'s Cataclysm: defeat the Ancient Remnant in its buried tomb'],
     [K('cataclysm:ancient_remnant')], [LV(15)], ['depths_intro'], 2, 7),
   Q('maledictus', 'Maledictus, the Cursed Spirit', 'cataclysm:cursium_ingot', ['Defeat Maledictus and bring back a Cursium Ingot'],
@@ -187,6 +212,8 @@ CHAPTERS = [
   Q('ignis', 'Ignis, the Flame Knight', 'cataclysm:ignitium_ingot', ['Defeat Ignis and bring back an Ignitium Ingot'],
     [K('cataclysm:ignis'), I('cataclysm:ignitium_ingot')], [LV(15)], ['gauntlet'], 6, 1),
   Q('wither', 'The Wither', 'minecraft:nether_star', ['Summon and defeat the Wither'], [K('minecraft:wither')], [LV(15)], ['netherite_monstrosity'], 4, 5),
+  Q('wildfire', 'Wildfire', 'minecraft:blaze_powder', ['Friends&Foes: the Wildfire leads the blazes of the bastions'],
+    [K('friendsandfoes:wildfire')], [LV(5)], ['fire_sky_intro'], 2, 5),
   Q('act4_done', 'Between Heaven and Hell', 'minecraft:beacon', ['Defeat the Sun Spirit, Ignis and Ashlord'],
     [C()], [LV(15)], ['sun_spirit', 'ignis', 'ashlord'], 10, 0, 'hexagon'),
  ], 'act4_done'),
@@ -233,6 +260,8 @@ CHAPTERS.append(act('boss_hunt', 'Act 6: The End of Days', 'cataclysm:witherite_
     [K('minecraft:ender_dragon')], [LV(15)], ['hunt_end_intro'], 2, 2),
   Q('ender_guardian', 'Guardian of the End', 'cataclysm:void_core', ['Defeat the Ender Guardian and bring back a Void Core'],
     [K('cataclysm:ender_guardian'), I('cataclysm:void_core')], [LV(15)], ['ender_dragon'], 4, 2),
+  Q('obsidilith', 'Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', ['A living obsidian pillar on the outer End islands. Defeat it and collect its Obsidian Heart'],
+    [K('bosses_of_mass_destruction:obsidilith'), I('bosses_of_mass_destruction:obsidian_heart')], [LV(10)], ['ender_dragon'], 4, 4),
   Q('slayer', 'Slayer of All Beasts', 'minecraft:nether_star', ['Defeat every final boss. Your legend will be told forever'], [C()], [LV(30)],
     ['pumpkinhead', 'doppelganger', 'scylla', 'ender_guardian', 'maledictus'], 8, 0, 'hexagon'),
  ], 'slayer'))
@@ -382,11 +411,6 @@ ARMORY = dict(file='armory', title='Side Chapter: Armory, Magic and Companions',
     [I('cgs:flintlock')], [XP(200)], ['act1_done'], 4, 3),
   Q('revolver', 'Brass Revolver', 'cgs:revolver', ['Make a Revolver'], [I('cgs:revolver')], [XP(300)], ['flintlock', 'act2_done'], 6, 3),
   Q('gatling', 'Gatling Gun', 'cgs:gatling', ['The heavy weapon of the steam age'], [I('cgs:gatling')], [LV(10)], ['revolver', 'act3_done'], 8, 3),
-  Q('bionics', 'Robot Animals', 'createbionics:robot_builder',
-    ['Create: Bionics: build a Robot Builder and assemble your first robot animal (such as an Anole)'],
-    [I('createbionics:robot_builder')], [XP(250)], ['act1_done'], 4, -3),
-  Q('oxhauler', 'The Iron Hauler', 'createbionics:oxhauler_head_item', ['Assemble an Oxhauler, a large transport robot, starting with its head'],
-    [I('createbionics:oxhauler_head_item')], [LV(10)], ['bionics', 'act2_done'], 6, -3),
   Q('hazen_steel', 'Hazen\'s Handbook', 'hazennstuff:steel_ingot',
     ['Hazen \'n Stuff adds magic armor and new gear. Start with Hazen\'s Steel Ingot'], [I('hazennstuff:steel_ingot', 4)], [XP(200)], ['act1_done'], 4, 9),
   Q('zenalite', 'Zenalite of the Stars', 'hazennstuff:zenalite_ingot', ['A high-tier magic metal'], [I('hazennstuff:zenalite_ingot')], [LV(10)], ['hazen_steel', 'act3_done'], 6, 9),
@@ -400,6 +424,128 @@ ARMORY = dict(file='armory', title='Side Chapter: Armory, Magic and Companions',
  ])
 SIDES = [FACTIONS, ARMORY]
 
+import boss_guide  # in-game boss guide pages + locator rewards (tools/boss_guide.py)
+boss_guide.apply(CHAPTERS)
+
+# =====================================================================================
+# ECONOMY AND SKILLS (Ascendra-style, v0.10.0)
+# New rewards are only ever APPENDED to a quest's reward list: reward ids come from their position,
+# so existing ids (and claimed rewards in old saves) stay the same. Players with old saves can claim
+# the new coin/skill rewards on quests they already finished.
+# =====================================================================================
+MAIN_ACTS = [c for c in CHAPTERS if c.get('chain') == 'main']
+ACT_BOSS_COINS = [('cog', 1), ('cog', 2), ('cog', 3), ('cog', 4), ('cog', 6), ('crown', 1)]  # coins a boss drops, per act
+
+def add_economy():
+    finals = {c['final'] for c in CHAPTERS if c.get('final')}
+    for ch in CHAPTERS + SIDES:
+        main = ch.get('chain') == 'main'
+        for q in ch['quests']:
+            if q['key'].startswith('path'):  # the path choice has its own rewards
+                continue
+            lv = sum(r[1] for r in q['rewards'] if r[0] == 'levels')
+            xp = sum(r[1] for r in q['rewards'] if r[0] == 'xp')
+            extra = []
+            if lv:
+                extra.append(COIN('cog', max(1, lv // 5)))
+            elif xp:
+                extra.append(COIN('bevel', max(1, round(xp / 100))))
+            if q['key'] in finals:
+                extra.append(COIN('crown', 1))
+                extra += [SP('combat', 2), SP('mining', 1)] if main else [SP('mining', 1)]
+            elif main and lv >= 10 and any(t[0] == 'kill' for t in q['tasks']):
+                extra.append(SP('combat', 1))
+            q['rewards'] += extra
+add_economy()
+
+# coins dropped by every main-story boss (KubeJS, pack/kubejs/server_scripts/dragonfall_coins.js)
+BOSS_COINS = {}
+for ai, ch in enumerate(MAIN_ACTS):
+    for q in ch['quests']:
+        if any(r[0] == 'levels' for r in q['rewards']):
+            for tk in q['tasks']:
+                if tk[0] == 'kill' and tk[2] == 1:
+                    BOSS_COINS.setdefault(tk[1], ACT_BOSS_COINS[ai])
+
+# ---- side chapter: bounty board (repeatable, pays coins) ----
+def bounty(key, title, icon, desc, tasks, coins, deps, x, y):
+    return Q('bounty_' + key, title, icon, desc + ['&7Repeatable: hand in again as often as you like&r'], tasks,
+             [COIN(*c) for c in coins], deps, x, y, repeat=True, consume=True)
+BOUNTY = dict(file='bounty_board', title='Bounty Board', icon='minecraft:writable_book', side=True, group='trade',
+  sub='Repeatable hunts and deliveries that pay coins', final=None, quests=[
+  Q('bounty_intro', 'The Bounty Board', 'minecraft:writable_book',
+    ['Every quest in this book pays &6coins&r (Create: Numismatics). Bosses drop coins too, and normal monsters sometimes do',
+     'Spend them in the &6Market&r chapter. 8 Spurs = 1 Bevel, 2 Bevels = 1 Sprocket, 4 Sprockets = 1 Cog, 8 Cogs = 1 Crown, 8 Crowns = 1 Sun: swap them in a crafting grid',
+     'Bounties below can be done again and again. New bounties appear as you finish the acts of the main story'],
+    [C()], [COIN('bevel', 2)], ['welcome'], 0, 0, 'gear'),
+  bounty('zombies', 'Bounty: Zombies', 'minecraft:rotten_flesh', ['Kill 20 Zombies'], [K('minecraft:zombie', 20)], [('bevel', 3)], ['bounty_intro'], 2, -2),
+  bounty('skeletons', 'Bounty: Skeletons', 'minecraft:bone', ['Kill 20 Skeletons'], [K('minecraft:skeleton', 20)], [('bevel', 3)], ['bounty_intro'], 2, -1),
+  bounty('spiders', 'Bounty: Spiders', 'minecraft:string', ['Kill 15 Spiders'], [K('minecraft:spider', 15)], [('bevel', 3)], ['bounty_intro'], 2, 0),
+  bounty('creepers', 'Bounty: Creepers', 'minecraft:gunpowder', ['Kill 10 Creepers'], [K('minecraft:creeper', 10)], [('bevel', 4)], ['bounty_intro'], 2, 1),
+  bounty('chaos', 'Bounty: Night of Chaos', 'minecraft:carved_pumpkin', ['Kill 15 Decaying Zombies (Born in Chaos)'],
+         [K('born_in_chaos_v1:decaying_zombie', 15)], [('bevel', 4)], ['bounty_intro'], 2, 2),
+  bounty('flesh', 'Delivery: Rotten Flesh', 'minecraft:rotten_flesh', ['Hand in 64 Rotten Flesh'], [I('minecraft:rotten_flesh', 64)], [('bevel', 2)], ['bounty_intro'], 4, -2),
+  bounty('bones', 'Delivery: Bones', 'minecraft:bone', ['Hand in 32 Bones'], [I('minecraft:bone', 32)], [('bevel', 2)], ['bounty_intro'], 4, -1),
+  bounty('gunpowder', 'Delivery: Gunpowder', 'minecraft:gunpowder', ['Hand in 16 Gunpowder'], [I('minecraft:gunpowder', 16)], [('bevel', 3)], ['bounty_intro'], 4, 0),
+  bounty('pillagers', 'Bounty: Pillagers', 'minecraft:crossbow', ['Kill 15 Pillagers'], [K('minecraft:pillager', 15)], [('cog', 1)], ['bounty_intro', 'act1_done'], 6, -2),
+  bounty('marauders', 'Bounty: Marauders', 'illagerinvasion:horn_of_sight', ['Kill 10 Marauders (Illager Invasion)'],
+         [K('illagerinvasion:marauder', 10)], [('cog', 1)], ['bounty_intro', 'act1_done'], 6, -1),
+  bounty('endermen', 'Bounty: Endermen', 'minecraft:ender_pearl', ['Kill 8 Endermen'], [K('minecraft:enderman', 8)], [('cog', 1)], ['bounty_intro', 'act1_done'], 6, 0),
+  bounty('ghouls', 'Bounty: Ghouls', 'minecraft:skeleton_skull', ['Kill 20 Ghouls (The Graveyard)'], [K('graveyard:ghoul', 20)], [('cog', 1)], ['bounty_intro', 'act2_done'], 8, -1),
+  bounty('witches', 'Bounty: Witches', 'minecraft:glass_bottle', ['Kill 5 Witches'], [K('minecraft:witch', 5)], [('cog', 1)], ['bounty_intro', 'act2_done'], 8, 0),
+  bounty('blazes', 'Bounty: Blazes', 'minecraft:blaze_rod', ['Kill 10 Blazes'], [K('minecraft:blaze', 10)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, -1),
+  bounty('wither_skeletons', 'Bounty: Wither Skeletons', 'minecraft:wither_skeleton_skull', ['Kill 10 Wither Skeletons'],
+         [K('minecraft:wither_skeleton', 10)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, 0),
+  bounty('ghasts', 'Bounty: Ghasts', 'minecraft:ghast_tear', ['Kill 5 Ghasts'], [K('minecraft:ghast', 5)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, 1),
+  bounty('shulkers', 'Bounty: Shulkers', 'minecraft:shulker_shell', ['Kill 5 Shulkers'], [K('minecraft:shulker', 5)], [('cog', 3)], ['bounty_intro', 'dragon_done'], 12, 0),
+ ])
+
+# ---- side chapter: market (repeatable, costs coins) ----
+def buy(key, title, icon, price, goods, deps=('market_intro',), x=0, y=0):
+    kind, n = price
+    return Q('buy_' + key, title, icon, ['Price: %d %s%s' % (n, kind.capitalize(), 's' if n > 1 else ''), '&7Repeatable: buy as often as you like&r'],
+             [I('numismatics:' + kind, n)], [IT(*g) for g in goods], list(deps), x, y, repeat=True, consume=True)
+MARKET = dict(file='market', title='Market', icon='numismatics:cog', side=True, group='trade',
+  sub='Spend your coins: supplies, locators and rare goods', final=None, quests=[
+  Q('market_intro', 'The Market', 'numismatics:cog',
+    ['Each quest here is a shop item. Hand in the coins (press Submit) and claim the goods',
+     'Pay with the exact coin shown. Swap coins in a crafting grid: 8 Spurs = 1 Bevel, 2 Bevels = 1 Sprocket, 4 Sprockets = 1 Cog, 8 Cogs = 1 Crown'],
+    [C()], [], ['bounty_intro'], 0, 0, 'gear'),
+  buy('bread', 'Bread x16', 'minecraft:bread', ('bevel', 2), [('minecraft:bread', 16)], x=2, y=-2),
+  buy('torches', 'Torches x64', 'minecraft:torch', ('bevel', 2), [('minecraft:torch', 64)], x=2, y=-1),
+  buy('arrows', 'Arrows x64', 'minecraft:arrow', ('bevel', 3), [('minecraft:arrow', 64)], x=2, y=0),
+  buy('name_tag', 'Name Tag', 'minecraft:name_tag', ('bevel', 4), [('minecraft:name_tag', 1)], x=2, y=1),
+  buy('saddle', 'Saddle', 'minecraft:saddle', ('bevel', 4), [('minecraft:saddle', 1)], x=2, y=2),
+  buy('golden_apple', 'Golden Apple', 'minecraft:golden_apple', ('cog', 1), [('minecraft:golden_apple', 1)], x=4, y=-2),
+  buy('ender_pearls', 'Ender Pearls x4', 'minecraft:ender_pearl', ('cog', 1), [('minecraft:ender_pearl', 4)], x=4, y=-1),
+  buy('xp_bottles', 'Bottles o\' Enchanting x16', 'minecraft:experience_bottle', ('cog', 1), [('minecraft:experience_bottle', 16)], x=4, y=0),
+  buy('arcane_essence', 'Arcane Essence x8', 'irons_spellbooks:arcane_essence', ('cog', 1), [('irons_spellbooks:arcane_essence', 8)], x=4, y=1),
+  buy('natures_compass', 'Nature\'s Compass', 'naturescompass:naturescompass', ('cog', 1), [('naturescompass:naturescompass', 1)], x=4, y=2),
+  buy('explorers_compass', 'Explorer\'s Compass', 'explorerscompass:explorerscompass', ('cog', 2), [('explorerscompass:explorerscompass', 1)], x=6, y=-2),
+  buy('diamonds', 'Diamonds x2', 'minecraft:diamond', ('cog', 2), [('minecraft:diamond', 2)], x=6, y=-1),
+  buy('waystone', 'Waystone', 'waystones:waystone', ('cog', 3), [('waystones:waystone', 1)], x=6, y=0),
+  buy('upgrade_orb', 'Upgrade Orb', 'irons_spellbooks:upgrade_orb', ('cog', 3), [('irons_spellbooks:upgrade_orb', 1)], x=6, y=1),
+  buy('orb_of_origin', 'Orb of Origin (change race)', 'neoorigins:orb_of_origin', ('cog', 4), [('neoorigins:orb_of_origin', 1)], x=6, y=2),
+  buy('netherite_template', 'Netherite Upgrade Template', 'minecraft:netherite_upgrade_smithing_template', ('crown', 1),
+      [('minecraft:netherite_upgrade_smithing_template', 1)], ('market_intro', 'act3_done'), 8, -1),
+  buy('totem', 'Totem of Undying', 'minecraft:totem_of_undying', ('crown', 1), [('minecraft:totem_of_undying', 1)], ('market_intro', 'act2_done'), 8, 0),
+  buy('enchanted_apple', 'Enchanted Golden Apple', 'minecraft:enchanted_golden_apple', ('crown', 2), [('minecraft:enchanted_golden_apple', 1)], ('market_intro', 'act4_done'), 8, 1),
+ ])
+SIDES = [BOUNTY, MARKET] + SIDES
+
+# ---- chapter groups: main story stays on top (no group), side lines are folded into groups ----
+GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('kingdom', 'Kingdom (Optional)')]
+FACTIONS['group'] = ARMORY['group'] = 'world'
+for c in KINGDOM: c['group'] = 'kingdom'
+
+# ---- dimension locks: a dimension opens once the act before it is done (KubeJS, dragonfall_dimension_lock.js) ----
+DIM_LOCKS = [  # (dimension id or 'namespace:*', quest key that opens it)
+ ('undergarden:undergarden', 'act2_done'), ('deeperdarker:otherside', 'act2_done'),
+ ('minecraft:the_nether', 'act3_done'), ('aether:the_aether', 'act3_done'),
+ ('creatingspace:*', 'act4_done'),
+ ('minecraft:the_end', 'dragon_done'),
+]
+
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'chapters'))
@@ -409,12 +555,13 @@ def write():
                 '\ticon: %s\n\tlock_message: ""\n\tprogression_mode: "linear"\n\ttitle: "Dragonfall Kingdom"\n\tversion: 13\n}\n'
                 % item('iceandfire:dragon_skull_fire'))
     with open(os.path.join(OUT, 'chapter_groups.snbt'), 'w', encoding='utf-8') as f:
-        f.write('{\n\tchapter_groups: [ ]\n}\n')
+        f.write('{\n\tchapter_groups: [\n%s\n\t]\n}\n' % '\n'.join(
+            '\t\t{ id: %s, title: %s }' % (s(qid('group', g)), s(title)) for g, title in GROUPS))
     total = 0
     prev_final = {}
     for ci, ch in enumerate(CHAPTERS + SIDES):
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
-                 '\tfilename: %s' % s(ch['file']), '\tgroup: ""', '\ticon: %s' % item(ch['icon']),
+                 '\tfilename: %s' % s(ch['file']), '\tgroup: %s' % s(qid('group', ch['group']) if ch.get('group') else ''), '\ticon: %s' % item(ch['icon']),
                  '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
                  '\tsubtitle: [%s]' % s(ch['sub']), '\ttitle: %s' % s(ch['title']), '\tquests: [']
         for q in ch['quests']:
@@ -427,9 +574,11 @@ def write():
             ql = ['\t\t{', '\t\t\tid: %s' % s(qid('quest', q['key'])), '\t\t\ttitle: %s' % s(q['title']),
                   '\t\t\ticon: %s' % item(q['icon']), '\t\t\tx: %.1fd' % q['x'], '\t\t\ty: %.1fd' % q['y']]
             if q['shape']: ql.append('\t\t\tshape: %s' % s(q['shape']))
+            if q.get('repeat'): ql.append('\t\t\tcan_repeat: true')
+            if q.get('max_deps'): ql.append('\t\t\tmax_completable_dependents: %d' % q['max_deps'])
             ql.append('\t\t\tdescription: [%s]' % ', '.join(s(d) for d in q['desc']))
             ql.append('\t\t\tdependencies: [%s]' % ', '.join(s(d) for d in deps))
-            ql.append('\t\t\ttasks: [%s]' % ', '.join(task_snbt(t, qid('task', q['key'], str(n))) for n, t in enumerate(q['tasks'])))
+            ql.append('\t\t\ttasks: [%s]' % ', '.join(task_snbt(t, qid('task', q['key'], str(n)), q.get('consume', False)) for n, t in enumerate(q['tasks'])))
             ql.append('\t\t\trewards: [%s]' % ', '.join(reward_snbt(r, qid('reward', q['key'], str(n))) for n, r in enumerate(q['rewards'])))
             ql.append('\t\t}')
             lines += ql
@@ -439,6 +588,103 @@ def write():
             f.write('\n'.join(lines))
         if ch.get('chain'): prev_final[ch['chain']] = ch['final']
     print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + len(SIDES), total, os.path.normpath(OUT)))
+    write_kubejs()
+
+KJS = os.path.join(os.path.dirname(__file__), '..', 'pack', 'kubejs', 'server_scripts')
+
+def write_kubejs():
+    import json
+    titles = {q['key']: (q['title'], ch['title']) for ch in CHAPTERS + SIDES for q in ch['quests']}
+    locks = {d: [qid('quest', k), titles[k][1], titles[k][0]] for d, k in DIM_LOCKS}
+    with open(os.path.join(KJS, 'dragonfall_dimension_lock.js'), 'w', encoding='utf-8') as f:
+        f.write('''// GENERATED by tools/gen_quests.py (DIM_LOCKS) - do not edit by hand.
+// Ascendra-style progression: a dimension stays sealed until the player's team has completed the quest
+// that ends the act before it. Creative/spectator players and non-player entities are not affected.
+// The check reads FTB Quests progress directly, so old saves that already finished an act are unlocked.
+// If FTB Quests cannot be read for any reason the portal is allowed (fail open), never a hard lock.
+const DF_LOCKS = %s
+
+const $DfQuestsAPI = Java.loadClass('dev.ftb.mods.ftbquests.api.FTBQuestsAPI')
+const $DfTravelEvent = Java.loadClass('net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent')
+let dfLockQuests = null
+
+function dfLockFor(dim) {
+  return DF_LOCKS[dim] || DF_LOCKS[dim.split(':')[0] + ':*'] || null
+}
+
+function dfQuestDone(player, code) {
+  const file = $DfQuestsAPI.api().getQuestFile(false)
+  if (dfLockQuests == null) {
+    dfLockQuests = {}
+    file.forAllQuests(q => { dfLockQuests[String(q.getCodeString())] = q })
+  }
+  const quest = dfLockQuests[code]
+  if (!quest) return true
+  return file.getOrCreateTeamData(player).isCompleted(quest)
+}
+
+NativeEvents.onEvent($DfTravelEvent, event => {
+  const player = event.getEntity()
+  if (!player || !player.isPlayer() || player.isCreative() || player.isSpectator()) return
+  const lock = dfLockFor(String(event.getDimension().location()))
+  if (!lock) return
+  try {
+    if (dfQuestDone(player, lock[0])) return
+  } catch (e) {
+    console.error(`[Dragonfall] dimension lock check failed, allowing travel: ${e}`)
+    return
+  }
+  event.setCanceled(true)
+  const now = Date.now()
+  const last = player.persistentData.getLong('df_lock_msg')
+  if (now - last > 5000) {
+    player.persistentData.putLong('df_lock_msg', now)
+    player.tell(Text.red('[Dragonfall] This world is sealed. ').append(Text.white(`Finish "${lock[2]}" in ${lock[1]} to open it.`)))
+  }
+})
+''' % json.dumps(locks, indent=1))
+    with open(os.path.join(KJS, 'dragonfall_coins.js'), 'w', encoding='utf-8') as f:
+        f.write('''// GENERATED by tools/gen_quests.py (BOSS_COINS) - do not edit by hand.
+// Ascendra-style economy with Create: Numismatics coins.
+// - Main-story bosses pay coins to every player within 48 blocks when they die (amount grows per act)
+// - Hostile mobs killed by a player sometimes drop a Spur or two
+// - Coins can be swapped up and down in a crafting grid
+const DF_BOSS_COINS = %s
+const DF_COINS = ['spur', 'bevel', 'sprocket', 'cog', 'crown', 'sun']
+const DF_COIN_STEP = [8, 2, 4, 8, 8]  // 8 spur = bevel, 2 bevel = sprocket, 4 sprocket = cog, 8 cog = crown, 8 crown = sun
+
+EntityEvents.death(event => {
+  const entity = event.entity
+  const boss = DF_BOSS_COINS[String(entity.getEncodeId())]
+  if (boss) {
+    entity.level.players().forEach(p => {
+      if (p.distanceTo(entity) <= 48) {
+        p.give(Item.of('numismatics:' + boss[0], boss[1]))
+        p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
+      }
+    })
+    return
+  }
+  try {
+    const killer = event.source.player
+    if (killer && entity.isMonster() && Math.random() < 0.15) {
+      killer.give(Item.of('numismatics:spur', 1 + Math.floor(Math.random() * 2)))
+    }
+  } catch (e) {
+    console.error(`[Dragonfall] coin drop failed: ${e}`)
+  }
+})
+
+ServerEvents.recipes(event => {
+  for (let i = 0; i < DF_COIN_STEP.length; i++) {
+    const small = 'numismatics:' + DF_COINS[i], big = 'numismatics:' + DF_COINS[i + 1], n = DF_COIN_STEP[i]
+    const smalls = []
+    for (let k = 0; k < n; k++) smalls.push(small)
+    event.shapeless(Item.of(big), smalls).id(`dragonfall:coins/${DF_COINS[i]}_to_${DF_COINS[i + 1]}`)
+    event.shapeless(Item.of(small, n), [big]).id(`dragonfall:coins/${DF_COINS[i + 1]}_to_${DF_COINS[i]}`)
+  }
+})
+''' % json.dumps(BOSS_COINS, indent=1, sort_keys=True))
 
 if __name__ == '__main__':
     write()

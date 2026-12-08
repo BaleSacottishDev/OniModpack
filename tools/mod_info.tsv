@@ -115,7 +115,6 @@ strut-your-stuff	Strut Your Stuff	cakeGit	ไลบรารีบล็อก�
 towntalk	TownTalk	Raycoms (LDTTeam)	เพิ่มเสียงพูดให้ชาวอาณานิคม MineColonies
 uranus	Uranus	IAFEnvoy	ไลบรารีแอนิเมชันของ Ice and Fire CE
 touhou-little-maid	Touhou Little Maid	TartaricAcid	เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้
-create-bionics	Create: Bionics	Dshbwlto	สัตว์หุ่นยนต์สาย Create ใช้ลากของและขี่ได้
 hazen-n-stuff	Hazen 'n Stuff	Hazezntouvel	ส่วนเสริม Iron's Spells เพิ่มชุดเกราะ เครื่องประดับ อุปกรณ์ และคาถา
 cataclysm-spellbooks	Cataclysm: Spellbooks	AceTheEldritchKing	ส่วนเสริม Iron's Spells ที่ดึงพลังบอส Cataclysm มาเป็นคาถาและอุปกรณ์
 magic-from-the-east	ISS: Magic From The East	WarFhran	ส่วนเสริม Iron's Spells เพิ่มสายเวทตะวันออก คาถา และอาวุธใหม่
@@ -216,3 +215,19 @@ attributes	Pufferfish's Attributes	Pufferfish	ไลบรารีค่าส�
 default-skill-trees	Default Skill Trees	Pufferfish	ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้
 diegesis	Diegesis	Pocky	ไลบรารีหน้าจอแบบลงมือทำในโลก (ใช้กับ Hands-On Vanilla)
 hands-on-vanilla	Hands-On Vanilla	Pocky	คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว ปิดโต๊ะเอนชานต์ไว้เพื่อให้ใช้กับ Apotheosis ได้)
+familiarslib	FamiliarsLib	Alshanex	ไลบรารีของ Alshanex's Familiars
+smartbrainlib	SmartBrainLib	Tslat	ไลบรารี AI ของมอนสเตอร์ (ใช้กับ Echo Warrior)
+common-network	Common Network	Mysticdrew	ไลบรารีเครือข่าย (ใช้กับ Icarus)
+sparkweave	Sparkweave	Lagoon	ไลบรารีของ Icarus
+frogilib	FrogiLib	Tada_no_ahiru	ไลบรารีของ Bones Uprising
+discerning-the-eldritch	Discerning the Eldritch	Gametech	ขยายสายเวท Eldritch ของ Iron's Spells เพิ่มคาถา อุปกรณ์ และของลึกลับ
+alshanexs-familiars	Alshanex's Familiars	Alshanex	สัตว์เวทคู่ใจ (Familiar) ที่ติดตามและช่วยร่ายคาถาให้ผู้เล่น
+somake-spells-irons-spells-addon	Somake Spells	Somake	คาถาใหม่ที่ผูกกับบอสของ Cataclysm และ Born in Chaos
+paladin-spells-irons-spells-addon	Paladin Spells	Paladin	สายอัศวินศักดิ์สิทธิ์ คาถาแทงก์ที่แรงขึ้นตามเกราะ
+winds-spellbooks	Wind's Spellbooks	Wind	เพิ่มสายเวทลม (Wind) ใหม่ให้ Iron's Spells
+farmers-spell	Farmer's Spell 'n Spell Book	Farmer	อาหารและคาถาที่เชื่อม Farmer's Delight กับ Iron's Spells
+echo-warrior	Echo Warrior	Echo	ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ
+bones-uprising	Bones Uprising	Bones	โครงกระดูกนักรบ ยาม พลธนู และอาวุธ/เกราะ Sacronit
+icarus	Icarus	Kilobyte	ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra
+libipn	libIPN	Mizinkobusters	ไลบรารีของ Inventory Profiles Next
+inventory-profiles-next	Inventory Profiles Next	Mizinkobusters	จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client)
