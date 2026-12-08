@@ -10,10 +10,10 @@ permissions:
   contents: write
 
 env:
-  # public repo that servers (start.bat) and Prism read the pack from; CI pushes to it with secrets.PACK_MIRROR_TOKEN
+  # public repo that servers (start.bat) and Prism read the pack from; CI pushes to it with secrets.PACK_MIRROR_TOKEN (or ONITENSEI)
   PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO || 'BaleSacottishDev/TheEmpiresServerMod' }}
   PACK_MIRROR_BRANCH: ${{ vars.PACK_MIRROR_BRANCH || 'main' }}
-  HAS_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN != '' }}
+  HAS_MIRROR_TOKEN: ${{ (secrets.PACK_MIRROR_TOKEN || secrets.ONITENSEI) != '' }}
 
 jobs:
   build:
@@ -74,7 +74,7 @@ jobs:
       - name: Publish pack for auto-updating servers
         if: env.HAS_MIRROR_TOKEN == 'true'
         env:
-          PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN }}
+          PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN || secrets.ONITENSEI }}
         run: scripts/publish-pack.sh
 
       - name: Read pack version
