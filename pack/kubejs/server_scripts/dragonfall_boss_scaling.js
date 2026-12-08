@@ -107,7 +107,7 @@ function dfBossScaleTick(event) {
     let near = p.level.getEntitiesOfClass(DF_LivingEntity, p.getBoundingBox().inflate(DF_SCALE.RANGE))
     for (let i = 0; i < near.size(); i++) {
       let e = near.get(i)
-      let key = String(e.getStringUUID())
+      let key = String(typeof e.getStringUUID === 'function' ? e.getStringUUID() : e.stringUUID) // KubeJS may expose it only as a property
       if (seen[key] || !e.isAlive() || !dfIsBoss(e)) continue
       seen[key] = true
       let count = 0

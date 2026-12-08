@@ -19,3 +19,4 @@ v0.10.7 recruits patrols without caravans (fillMuleInventory crash)
 v0.10.7 retest: close origin picker after 3 min, patrol attempt logging
 v0.10.7 retest 2: origin picker close via String(screen), coin drop fix
 v0.10.7 retest 3: patrol level pick, boss scaling level property
+v0.10.7 retest 4: boss scaling uuid
