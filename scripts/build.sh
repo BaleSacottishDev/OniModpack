@@ -55,9 +55,9 @@ if [ "$WHAT" = server ] || [ "$WHAT" = all ]; then
   (cd "$SRV" && java -jar "$OUT/packwiz-installer-bootstrap.jar" --bootstrap-no-update --bootstrap-main-jar "$OUT/packwiz-installer.jar" -g -s server http://localhost:8089/pack.toml)
   kill $SERVE_PID 2>/dev/null || true
   rm -f "$SRV/packwiz.json" "$SRV/packwiz-installer.jar"
-  cp server/start.sh server/start.bat server/server.properties server/README-SERVER.md "$SRV/"
+  cp server/start.sh server/start.bat server/panel-start.sh server/panel-start.bat server/server.properties server/README-SERVER.md "$SRV/"
   cat server/user_jvm_args.txt > "$SRV/user_jvm_args.txt"
-  chmod +x "$SRV/start.sh" "$SRV/run.sh" 2>/dev/null || true
+  chmod +x "$SRV/start.sh" "$SRV/panel-start.sh" "$SRV/run.sh" 2>/dev/null || true
   (cd "$SRV" && zip -qr "$OUT/$NAME-$VER-server.zip" .)
 fi
 ls -lh "$OUT"
