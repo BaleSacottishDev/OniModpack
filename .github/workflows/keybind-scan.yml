@@ -1,0 +1,38 @@
+name: Scan default key bindings
+
+# Downloads every client-side mod jar and reads default key bindings from the bytecode (tools/keybind_scan.py),
+# then commits the result to ci/keybinds-scan.tsv on the same branch.
+on:
+  push:
+    branches: ["claude/**", "dev/**"]
+    paths: ["tools/keybind_scan.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan
+        run: |
+          mkdir -p ci
+          python3 tools/keybind_scan.py pack/mods > ci/keybinds-scan.tsv
+          wc -l ci/keybinds-scan.tsv
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/keybinds-scan.tsv
+          git commit -m "ci: key binding scan result [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
