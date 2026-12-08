@@ -20,10 +20,3 @@ jobs:
         run: gradle --no-daemon build && ls -la build/libs && sha1sum build/libs/*.jar
       - uses: actions/upload-artifact@v4
         with: { name: handson-apothic, path: compat/handson-apothic/build/libs/*.jar }
-      - name: Probe StationRegistry.find
-        run: |
-          mkdir -p /tmp/j && cd /tmp/j
-          curl -fsSL -o dieg.jar https://mediafilez.forgecdn.net/files/10047/866/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar
-          mkdir dieg && (cd dieg && unzip -q ../dieg.jar)
-          javap -c -p -cp dieg com.pockyl.diegesis.impl.StationRegistry | sed -n '/find(net/,/^$/p' | cut -c1-200
-          javap -c -p -cp dieg com.pockyl.diegesis.api.station.StationType | sed -n '/boolean matches(/,/^$/p' | cut -c1-200
