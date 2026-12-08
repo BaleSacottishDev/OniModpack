@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# run: 2 (dump)
+# run: 3 (dump lang + defaultoptions)
 """Scan every client-side mod jar in the pack for default key bindings.
 
 Runs in CI (needs network + javap). For each pack/mods/*.pw.toml that is not server-only it downloads the jar,
@@ -110,6 +110,13 @@ def dump_mod(mod, zf, rx, out):
                     pass
             elif n.endswith(".class") and rx.search(n):
                 found[n] = z.read(n)
+            elif re.search(r"lang/en_us\.json$", n):
+                try:
+                    for k, v in json.loads(z.read(n).decode("utf-8", "replace")).items():
+                        if re.search(r"key", k, re.I) and not k.startswith("key.categor"):
+                            out.write(f"LANG {mod} {k} = {v}\n")
+                except Exception:
+                    pass
     walk(zf)
     with tempfile.TemporaryDirectory() as td:
         for i, (n, b) in enumerate(sorted(found.items())[:40]):
