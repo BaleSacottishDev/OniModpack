@@ -398,7 +398,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recruits_patrols.js"
-hash = "0ae1e5f152d18a091f4b56553508eb57e1e412839642b5b991679f06b9ddd42f"
+hash = "c96846322b240a322247cc68caf0ff8653299836704765de3b6a0a4a25c5372d"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
