@@ -73,6 +73,8 @@ jobs:
         run: |
           ls run/crash-reports 2>/dev/null && for f in run/crash-reports/*.txt; do echo "=== $f"; sed -n '1,80p' "$f"; done || echo "no crash reports"
           grep -nE 'Exception caught during firing|Duplicate client extensions|ModLoadingException' run/logs/latest.log | head -n 20 || true
+          echo "=== Default Options key bindings (debug.log)"
+          grep -hiE 'defaultoptions|key mapping' run/logs/debug.log 2>/dev/null | head -n 200 || true
 
       - name: Upload client logs
         if: always()

@@ -15,3 +15,4 @@ v0.9.3 orb check
 v0.9.6 IPN
 v0.10.5 hands-on apothic enchanting
 v0.10.6 default options keybinds
+v0.10.6 default options keybinds (debug log of applied keys)
