@@ -1,8 +1,0 @@
-# mod=class regex, one per line: dump javap of these classes (and en_us.json key names) instead of a full scan
-shoulder-surfing-reloaded=InputHandler\.class
-irons-spells-n-spellbooks=(?i)keymapp|keybind|KeyMappings
-hazentouvelib=(?i)key
-familiarslib=(?i)key
-sophisticated-backpacks=(?i)keybind
-sophisticated-core=(?i)ClientEventHandler\.class
-unionlib=(?i)key
