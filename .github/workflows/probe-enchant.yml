@@ -1,37 +1,7 @@
-name: Build Hands-On Apothic compat (and probe)
-on:
-  push:
-    branches: ["claude/project-thread-jyoqun"]
-    paths: [".github/workflows/probe-enchant.yml", "compat/handson-apothic/**"]
-  workflow_dispatch:
-permissions:
-  contents: read
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: "21" }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.10.2" }
-      - name: Build
-        working-directory: compat/handson-apothic
-        run: gradle --no-daemon build && ls -la build/libs && sha1sum build/libs/*.jar
-      - uses: actions/upload-artifact@v4
-        with: { name: handson-apothic, path: compat/handson-apothic/build/libs/*.jar }
-      - name: Probe
+      - name: Probe StationRegistry.find
         run: |
           mkdir -p /tmp/j && cd /tmp/j
           curl -fsSL -o dieg.jar https://mediafilez.forgecdn.net/files/10047/866/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar
-          curl -fsSL -o apenc.jar https://cdn.modrinth.com/data/pL8MtgqY/versions/JAQJkLJ1/ApothicEnchanting-1.21.1-1.6.4.jar
-          curl -fsSL -o hov.jar https://mediafilez.forgecdn.net/files/10048/90/handson_vanilla-neoforge-1.21.1-1.2.8.jar
-          for j in dieg apenc hov; do mkdir $j && (cd $j && unzip -q ../$j.jar); done
-          echo "=== ApothEnchantmentMenu header"; javap -p -cp apenc dev.shadowsoffire.apothic_enchanting.table.ApothEnchantmentMenu | head -40
-          echo "=== Ench\$Blocks strings"; javap -c -p -constants -cp apenc 'dev.shadowsoffire.apothic_enchanting.Ench$Blocks' | grep -E 'ldc.*String|putstatic' | head -60
-          echo "=== Apothic mixins json"; cat apenc/*.mixins.json
-          echo "=== EnchantingTableBlockMixin-ish"; ls apenc/dev/shadowsoffire/apothic_enchanting/mixin/
-          echo "=== StationType methods"; javap -p -cp dieg com.pockyl.diegesis.api.station.StationType
-          for c in com.pockyl.diegesis.impl.StationRegistry com.pockyl.diegesis.api.station.StationType; do echo "### $c"; javap -c -p -cp dieg $c | grep -E '^  [a-z].*\(|Method .*(Block|getBlock|is\(|contains|twin)' | cut -c1-200 | head -60; done
-          echo "=== BlockTwins"; javap -c -p -constants -cp hov com.pockyl.handson_vanilla.client.BlockTwins | grep -E '^  [a-z].*\(|ldc|Method' | cut -c1-200 | head -80
-          echo "=== EnchantingTableBehavior casts"; javap -c -p -cp hov com.pockyl.handson_vanilla.client.EnchantingTableBehavior | grep -E 'checkcast|instanceof|EnchantmentMenu' | sort | uniq -c | cut -c1-200 | head -40
+          mkdir dieg && (cd dieg && unzip -q ../dieg.jar)
+          javap -c -p -cp dieg com.pockyl.diegesis.impl.StationRegistry | sed -n '/find(net/,/^$/p' | cut -c1-200
+          javap -c -p -cp dieg com.pockyl.diegesis.api.station.StationType | sed -n '/boolean matches(/,/^$/p' | cut -c1-200
