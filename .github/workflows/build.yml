@@ -9,6 +9,12 @@ on:
 permissions:
   contents: write
 
+env:
+  # public repo that servers (start.bat) and Prism read the pack from; CI pushes to it with secrets.PACK_MIRROR_TOKEN
+  PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO || 'BaleSacottishDev/dragonfall-pack' }}
+  PACK_MIRROR_BRANCH: ${{ vars.PACK_MIRROR_BRANCH || 'main' }}
+  HAS_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN != '' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -46,8 +52,8 @@ jobs:
 
       - name: Build client + server packs
         env:
-          # where start.bat checks for updates; empty until the pack mirror is set up (vars.PACK_MIRROR_REPO)
-          PACK_URL: ${{ vars.PACK_MIRROR_REPO && format('https://raw.githubusercontent.com/{0}/{1}/pack.toml', vars.PACK_MIRROR_REPO, vars.PACK_MIRROR_BRANCH || 'main') || '' }}
+          # where start.bat checks for updates (the public pack mirror, see scripts/publish-pack.sh)
+          PACK_URL: https://raw.githubusercontent.com/${{ env.PACK_MIRROR_REPO }}/${{ env.PACK_MIRROR_BRANCH }}/pack.toml
         run: scripts/build.sh all
 
       - name: Smoke test - boot dedicated server
@@ -66,11 +72,9 @@ jobs:
 
       # only after the server booted: servers using start.bat pick this up on their next start
       - name: Publish pack for auto-updating servers
-        if: vars.PACK_MIRROR_REPO != ''
+        if: env.HAS_MIRROR_TOKEN == 'true'
         env:
-          PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO }}
-          PACK_MIRROR_BRANCH: ${{ vars.PACK_MIRROR_BRANCH }}
-          PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN || github.token }}
+          PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN }}
         run: scripts/publish-pack.sh
 
       - name: Read pack version

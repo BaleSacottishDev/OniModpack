@@ -73,6 +73,7 @@ echo [update] Updated to !NEWVER!.
 goto run
 
 :updatefailed
+if exist user_jvm_args.keep move /y user_jvm_args.keep user_jvm_args.txt >nul
 echo.
 echo [update] The update did NOT finish (see the messages above). Mods may be half updated.
 echo [update] Close this window and run start.bat again to retry,

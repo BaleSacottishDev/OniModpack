@@ -34,7 +34,8 @@ update_pack() {
     echo "[update] Installing NeoForge $neo ..."
     cp -f user_jvm_args.txt user_jvm_args.keep 2>/dev/null
     curl -fsSL -o neoforge-installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$neo/neoforge-$neo-installer.jar" \
-      && java -jar neoforge-installer.jar --installServer . >/dev/null || return 1
+      && java -jar neoforge-installer.jar --installServer . >/dev/null \
+      || { [ -f user_jvm_args.keep ] && mv -f user_jvm_args.keep user_jvm_args.txt; return 1; }
     rm -f neoforge-installer.jar ./*installer*.log
     [ -f user_jvm_args.keep ] && mv -f user_jvm_args.keep user_jvm_args.txt
     chmod +x run.sh
