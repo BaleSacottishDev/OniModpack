@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# run: 3 (dump lang + defaultoptions)
+# run: 4 (constant pools)
 """Scan every client-side mod jar in the pack for default key bindings.
 
 Runs in CI (needs network + javap). For each pack/mods/*.pw.toml that is not server-only it downloads the jar,
@@ -126,6 +126,9 @@ def dump_mod(mod, zf, rx, out):
             txt = subprocess.run(["javap", "-c", "-p", p], capture_output=True, text=True).stdout
             out.write(f"===== {mod} {n}\n")
             out.writelines(l + "\n" for l in txt.splitlines() if KEEP.search(l))
+            cp = subprocess.run(["javap", "-v", p], capture_output=True, text=True).stdout
+            out.writelines("CP " + l.strip() + "\n" for l in cp.splitlines()
+                           if "Utf8" in l and ("\\u0001" in l or "\u0001" in l or re.search(r"Utf8 (key|keys|keybind)", l)))
 
 
 def main():
