@@ -13,7 +13,13 @@ VER="$(grep -E '^version = ' "$ROOT/pack/pack.toml" | sed -E 's/.*"(.*)"/\1/')"
 DIR="$(mktemp -d)"; trap 'rm -rf "$DIR"' EXIT
 URL="${PACK_MIRROR_URL:-https://x-access-token:${PACK_MIRROR_TOKEN}@github.com/${PACK_MIRROR_REPO}.git}"
 
-if git clone -q --depth 1 --branch "$BRANCH" "$URL" "$DIR" 2>/dev/null; then
+# fail loudly on a bad token instead of falling through to "empty repo"
+if ! HEADS="$(git ls-remote --heads "$URL" 2>&1)"; then
+  echo "::error::Cannot read $PACK_MIRROR_REPO with the token. It needs Contents: Read and write on that repo."
+  echo "$HEADS"; exit 1
+fi
+if echo "$HEADS" | grep -q "refs/heads/$BRANCH\$"; then
+  git clone -q --depth 1 --branch "$BRANCH" "$URL" "$DIR"
   OLD="$(grep -E '^version = ' "$DIR/pack.toml" 2>/dev/null | sed -E 's/.*"(.*)"/\1/' || true)"
   if [ -n "$OLD" ] && [ "$(printf '%s\n%s\n' "$OLD" "$VER" | sort -V | tail -n1)" != "$VER" ]; then
     echo "Published pack is $OLD, newer than this build ($VER). Not publishing."; exit 0
@@ -38,5 +44,5 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add -A
 if git diff --cached --quiet; then echo "Pack $VER already published."; exit 0; fi
 git commit -qm "Dragonfall Kingdom $VER (from ${GITHUB_REPOSITORY:-local}@${GITHUB_SHA:-$(git -C "$ROOT" rev-parse --short HEAD)})"
-git push -q origin "HEAD:$BRANCH"
+git push -q origin "HEAD:$BRANCH" || { echo "::error::Push to $PACK_MIRROR_REPO refused. The token needs Contents: Read and write on that repo."; exit 1; }
 echo "Published pack $VER to $PACK_MIRROR_REPO@$BRANCH"
