@@ -17,3 +17,4 @@ v0.10.5 hands-on apothic enchanting
 v0.10.6 default options keybinds
 v0.10.7 recruits patrols without caravans (fillMuleInventory crash)
 v0.10.7 retest: close origin picker after 3 min, patrol attempt logging
+v0.10.7 retest 2: origin picker close via String(screen), coin drop fix

@@ -64,7 +64,7 @@ jobs:
           else console.error('[Dragonfall] recruits patrols FAILED: CI test hook cannot see DF_RECRUIT_PATROLS')
           JS
           # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
-          # test never finished (75 min timeout). Close the picker after 3 minutes in the world (patrols get tried first).
+          # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 3 minutes in the world (patrols get tried first).
           cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
           let dfCiWorldTicks = 0
           let dfCiClosed = false
@@ -74,7 +74,7 @@ jobs:
             if (mc.player == null) return
             if (++dfCiWorldTicks < 3600) return
             const screen = mc.screen
-            if (screen != null && String(screen.getClass().getName()).indexOf('OriginSelectionScreen') >= 0) {
+            if (screen != null && String(screen).indexOf('OriginSelectionScreen') >= 0) {
               mc.setScreen(null)
               dfCiClosed = true
               console.info('[Dragonfall CI] closed the Neo Origins picker so mc-runtime-test can finish')
