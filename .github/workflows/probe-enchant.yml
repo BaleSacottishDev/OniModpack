@@ -23,17 +23,9 @@ jobs:
       - name: Inspect
         run: |
           cd jars
-          for j in hov dieg; do mkdir $j && (cd $j && unzip -q ../$j.jar); done
-          mkdir apenc && (cd apenc && unzip -q ../apenc.jar)
-          echo "=== HOV classes"; find hov -name '*.class' | sed 's|^hov/||' | sort
-          echo "=== HOV non-class files"; find hov -type f ! -name '*.class' | head -80
-          for f in hov/META-INF/*.toml hov/*.mixins.json hov/*mixin*.json; do [ -f "$f" ] && { echo "=== $f"; cat "$f"; }; done
-          echo "=== HOV enchant-related classes (javap -c -p, string refs)"
-          for c in $(grep -rl -i 'enchant' --include='*.class' hov); do echo "##### $c"; javap -c -p -constants -cp hov "${c#hov/}" 2>/dev/null | grep -E 'class |Method|Field|ldc|String|instanceof|checkcast' | grep -iE 'enchant|menu|screen|class |instanceof|checkcast|ldc' | head -150; done
-          echo "=== HOV references to MenuType / setScreen / openScreen"
-          for c in $(find hov -name '*.class'); do o=$(javap -c -p -cp hov "${c#hov/}" 2>/dev/null | grep -E 'MenuType|MenuScreens|setScreen|ENCHANTMENT|EnchantmentMenu|EnchantmentScreen|EnchantingTable' | sort -u); [ -n "$o" ] && { echo "##### $c"; echo "$o" | head -40; }; done
-          echo "=== Apothic Enchanting menu/screen classes"
-          find apenc -name '*.class' | grep -iE 'menu|screen|table|container' | sort
-          for c in $(find apenc -name '*.class' | grep -iE 'EnchantmentMenu|EnchantMenu|ApothEnch.*(Menu|Container)'); do echo "##### $c"; javap -p -cp apenc "${c#apenc/}" | head -60; done
-          grep -rl 'MenuType\|registerMenu\|MENU' apenc --include='*.class' | head
-          for c in $(grep -rl 'MenuType' apenc --include='*.class' | head -5); do echo "##### $c"; javap -c -p -constants -cp apenc "${c#apenc/}" | grep -E 'MenuType|ldc' | head -30; done
+          for j in hov dieg apenc; do mkdir $j && (cd $j && unzip -q ../$j.jar); done
+          dump() { d=$1; c=$2; echo "################ $c"; javap -c -p -constants -cp $d "$c" 2>&1 | grep -vE '^\s+[0-9]+: (aload|iload|fload|dload|astore|istore|fstore|dstore|dup|pop|return|areturn|ireturn|freturn|iconst|fconst|dconst|lconst|bipush|sipush|fmul|fadd|fsub|fdiv|dmul|dadd|dsub|ddiv|f2d|d2f|i2f|f2i|imul|iadd|isub|fcmp|dcmp|ifeq|ifne|iflt|ifgt|ifle|ifge|if_icmp|goto|iinc|aconst_null|arraylength|aaload|iaload|faload|nop|swap|lload|lstore|ladd|i2l|l2i|ishl|ishr|iand|ior|ixor|lcmp|lshl|land|frem|irem|idiv|fneg|ineg|athrow)' | cut -c1-200 | head -${3:-400}; }
+          for c in client.HandsOnVanillaClient client.VanillaConfig client.EnchantingTableBehavior client.PenchantTable client.EasyMagicReroll client.StationHover mixin.StationInputMixin mixin.ScreenShownMixin mixin.EnchantTableBookMixin mixin.StationRenderersMixin client.BlockTwins; do dump hov com.pockyl.handson_vanilla.$c 700; done
+          echo "=== Diegesis classes"; find dieg -name '*.class' | sed 's|^dieg/||;s|\.class$||' | grep -v '\$' | sort
+          for c in $(find dieg -name '*.class' | sed 's|^dieg/||;s|\.class$||;s|/|.|g' | grep -iE 'mixin|Screen|Station|Registry|Diegesis$' | grep -v '\$' | head -20); do dump dieg $c 150; done
+          for c in Ench\$Menus Ench\$Blocks table.ApothEnchantingTableBlock table.ApothicEnchantingTableBlock ApothEnchClient mixin.client.EnchantTableRendererMixin; do dump apenc dev.shadowsoffire.apothic_enchanting.$c 200; done
