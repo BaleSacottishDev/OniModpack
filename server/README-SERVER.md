@@ -8,3 +8,19 @@
 
 `allow-flight=true` is already set in `server.properties` because airships and jetpacks need it.
 Client-only mods (shaders, minimap, Sodium/Iris...) are NOT in this server folder on purpose.
+
+## Auto update / อัปเดตอัตโนมัติ
+
+If this folder has `pack-url.txt`, every start of `start.bat` / `start.sh` checks the published modpack first.
+When there is a new version it:
+
+1. backs up the world to `backups/` (keeps the 3 newest),
+2. installs a new NeoForge version if the pack needs one,
+3. downloads only the mods/config that changed and removes mods that left the pack,
+4. starts the server.
+
+So to update: stop the server (`stop`) and run `start.bat` again. `world`, `server.properties`, ops and whitelist are never touched.
+No internet? The server starts with the version it already has. To turn updates off, delete `pack-url.txt` or set `NO_UPDATE=1`.
+
+**ไทย:** เวลามีเวอร์ชันใหม่ แค่พิมพ์ `stop` แล้วเปิด `start.bat` ใหม่ สคริปต์จะสำรองโลกไว้ใน `backups/` แล้วอัปเดตมอดกับ config ให้เอง
+โฟลเดอร์ `world`, `server.properties`, ops และ whitelist จะไม่ถูกแตะ
