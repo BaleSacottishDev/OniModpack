@@ -45,6 +45,9 @@ jobs:
           fi
 
       - name: Build client + server packs
+        env:
+          # where start.bat checks for updates; empty until the pack mirror is set up (vars.PACK_MIRROR_REPO)
+          PACK_URL: ${{ vars.PACK_MIRROR_REPO && format('https://raw.githubusercontent.com/{0}/{1}/pack.toml', vars.PACK_MIRROR_REPO, vars.PACK_MIRROR_BRANCH || 'main') || '' }}
         run: scripts/build.sh all
 
       - name: Smoke test - boot dedicated server
@@ -60,6 +63,15 @@ jobs:
             build/server/crash-reports/
             build/server/smoke-console.log
           if-no-files-found: ignore
+
+      # only after the server booted: servers using start.bat pick this up on their next start
+      - name: Publish pack for auto-updating servers
+        if: vars.PACK_MIRROR_REPO != ''
+        env:
+          PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO }}
+          PACK_MIRROR_BRANCH: ${{ vars.PACK_MIRROR_BRANCH }}
+          PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN || github.token }}
+        run: scripts/publish-pack.sh
 
       - name: Read pack version
         id: ver
