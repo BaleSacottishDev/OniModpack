@@ -126,12 +126,12 @@
 		{
 			id: "2B276E99340CF1BD"
 			title: "Garlic Harvest"
-			icon: { count: 1, id: "vampirism:item_garlic" }
+			icon: { count: 1, id: "vampirism:garlic" }
 			x: 4.0d
 			y: 1.0d
 			description: ["Garlic hurts vampires. Grow or find Garlic"]
 			dependencies: ["DFC98D709FD46FE2"]
-			tasks: [{ id: "6DD8A0848BC71CE1", type: "item", item: { count: 1, id: "vampirism:item_garlic" }, count: 16L }]
+			tasks: [{ id: "6DD8A0848BC71CE1", type: "item", item: { count: 1, id: "vampirism:garlic" }, count: 16L }]
 			rewards: [{ id: "603AE7C691543247", type: "xp", xp: 200 }, { id: "38ACE2607ED0D327", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
