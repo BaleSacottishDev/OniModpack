@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# run: 1
 """Scan every client-side mod jar in the pack for default key bindings.
 
 Runs in CI (needs network + javap). For each pack/mods/*.pw.toml that is not server-only it downloads the jar,
