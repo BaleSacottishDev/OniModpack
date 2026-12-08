@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# run: 1
+# run: 2 (dump)
 """Scan every client-side mod jar in the pack for default key bindings.
 
 Runs in CI (needs network + javap). For each pack/mods/*.pw.toml that is not server-only it downloads the jar,
@@ -92,7 +92,37 @@ def scan_disasm(text):
                 stack[-1][3].extend(f[3])
 
 
+DUMP = {}  # mod -> class-name regex, from env KEYBIND_DUMP="mod=regex;mod=regex"
+for part in filter(None, os.environ.get("KEYBIND_DUMP", "").split(";")):
+    k, v = part.split("=", 1)
+    DUMP[k] = re.compile(v)
+KEEP = re.compile(r"(ldc|push|iconst|getstatic|putstatic|invoke|\bnew\b|Code:|^\s*(public|private|protected|static|final))")
+
+
+def dump_mod(mod, zf, rx, out):
+    found = {}
+    def walk(z):
+        for n in z.namelist():
+            if n.endswith(".jar"):
+                try:
+                    walk(zipfile.ZipFile(io.BytesIO(z.read(n))))
+                except Exception:
+                    pass
+            elif n.endswith(".class") and rx.search(n):
+                found[n] = z.read(n)
+    walk(zf)
+    with tempfile.TemporaryDirectory() as td:
+        for i, (n, b) in enumerate(sorted(found.items())[:40]):
+            p = os.path.join(td, f"d{i}.class")
+            with open(p, "wb") as fh:
+                fh.write(b)
+            txt = subprocess.run(["javap", "-c", "-p", p], capture_output=True, text=True).stdout
+            out.write(f"===== {mod} {n}\n")
+            out.writelines(l + "\n" for l in txt.splitlines() if KEEP.search(l))
+
+
 def main():
+    dump_out = open("ci/keybinds-dump.txt", "w") if DUMP else None
     print("mod\tclass\tnew\tstrings\tints\tstatics\tnames")
     for fn in sorted(os.listdir(MODS_DIR)):
         if not fn.endswith(".pw.toml"):
@@ -109,6 +139,10 @@ def main():
         except Exception as e:
             print(f"{mod}\t!download failed: {e}", file=sys.stderr)
             print(f"{mod}\t!DOWNLOAD_FAILED\t\t\t\t\t")
+            continue
+        if dump_out is not None:
+            if mod in DUMP:
+                dump_mod(mod, zf, DUMP[mod], dump_out)
             continue
         classes, lang = {}, {}
         walk_jar(zf, "", classes, lang)
