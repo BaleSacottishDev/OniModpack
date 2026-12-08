@@ -78,7 +78,7 @@ hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
 [[files]]
 file = "config/handson_vanilla.properties"
-hash = "eedb4502ede00105a49d7c6d29fa3848851694e76fbb56bd8171910e71df25bb"
+hash = "d6fefb99d3ec41ac3a9a8b46a3347defd44e2335de68a6c36da84f6b0fc6bec4"
 
 [[files]]
 file = "kubejs/data/copycats/physics_block_properties/copycat_catwalk.json"
