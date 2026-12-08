@@ -60,9 +60,14 @@ function dfTypeId(entity) {
   return s.indexOf(':') > 0 ? s : String(DF_BuiltIn.ENTITY_TYPE.getKey(t))
 }
 
+// KubeJS may expose getStringUUID() only as a property
+function dfEntityKey(e) {
+  return String(typeof e.getStringUUID === 'function' ? e.getStringUUID() : e.stringUUID)
+}
+
 function dfIsBoss(entity) {
   if (entity.isPlayer()) return false
-  return DF_BOSS_SET[dfTypeId(entity)] === true || DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse(dfTypeId(entity))).is(DF_BOSS_TAG)
+  return DF_BOSS_SET[dfTypeId(entity)] === true || DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse(dfTypeId(entity)))['is(net.minecraft.tags.TagKey)'](DF_BOSS_TAG) // explicit overload: Rhino finds is(TagKey) ambiguous
 }
 
 function dfApplyScale(boss, players) {
@@ -91,8 +96,12 @@ function dfBossSelfTest(event) {
   const okUp = Math.abs(boss.getMaxHealth() - base * (1 + 2 * DF_SCALE.HP_PER_PLAYER)) < 0.01 && Math.abs(boss.getHealth() - boss.getMaxHealth() / 2) < 0.01
   dfApplyScale(boss, 1)
   const okSolo = Math.abs(boss.getMaxHealth() - base) < 0.01 && Math.abs(boss.getHealth() - base / 2) < 0.01
-  if (okUp && okSolo && dfIsBoss(boss)) console.info('[Dragonfall] boss scaling self-test ok')
-  else console.error(`[Dragonfall] boss scaling self-test FAILED: base ${base}, up ${okUp}, solo ${okSolo}`)
+  // a plain mob goes through the #c:bosses tag check and the UUID key, like the per-tick scan does
+  const mob = DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse('minecraft:zombie')).create(level)
+  const okMob = dfIsBoss(mob) === false && dfEntityKey(mob).length > 30
+  mob.discard()
+  if (okUp && okSolo && okMob && dfIsBoss(boss)) console.info('[Dragonfall] boss scaling self-test ok')
+  else console.error(`[Dragonfall] boss scaling self-test FAILED: base ${base}, up ${okUp}, solo ${okSolo}, plain mob ${okMob}`)
   boss.discard()
 }
 
@@ -107,7 +116,7 @@ function dfBossScaleTick(event) {
     let near = p.level.getEntitiesOfClass(DF_LivingEntity, p.getBoundingBox().inflate(DF_SCALE.RANGE))
     for (let i = 0; i < near.size(); i++) {
       let e = near.get(i)
-      let key = String(typeof e.getStringUUID === 'function' ? e.getStringUUID() : e.stringUUID) // KubeJS may expose it only as a property
+      let key = dfEntityKey(e)
       if (seen[key] || !e.isAlive() || !dfIsBoss(e)) continue
       seen[key] = true
       let count = 0
