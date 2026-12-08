@@ -54,7 +54,7 @@ function dfRpDisableModSpawner() {
 
 // same as RecruitsPatrolSpawn.attemptSpawnPatrol(), without the caravan
 function dfRpAttempt(level) {
-  const where = level.dimension().location()
+  const where = String(level) // "ServerLevel[world]"; level.dimension is a KubeJS property here, not a method
   const player = level.getRandomPlayer()
   if (player == null) return dfRpNote(`${where}: no player`)
   const random = DF_RP_SPAWN.random
