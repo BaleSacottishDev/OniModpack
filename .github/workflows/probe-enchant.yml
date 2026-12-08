@@ -1,31 +1,37 @@
-name: Probe enchanting table handling (Hands-On Vanilla vs Apothic Enchanting)
-# Investigation only: downloads the jars and lists how they handle the enchanting table menu.
+name: Build Hands-On Apothic compat (and probe)
 on:
   push:
     branches: ["claude/project-thread-jyoqun"]
-    paths: [".github/workflows/probe-enchant.yml"]
+    paths: [".github/workflows/probe-enchant.yml", "compat/handson-apothic/**"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  probe:
+  build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "21" }
-      - name: Download jars
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - name: Build
+        working-directory: compat/handson-apothic
+        run: gradle --no-daemon build && ls -la build/libs && sha1sum build/libs/*.jar
+      - uses: actions/upload-artifact@v4
+        with: { name: handson-apothic, path: compat/handson-apothic/build/libs/*.jar }
+      - name: Probe
         run: |
-          mkdir jars && cd jars
-          curl -fsSL -o hov.jar https://mediafilez.forgecdn.net/files/10048/90/handson_vanilla-neoforge-1.21.1-1.2.8.jar
+          mkdir -p /tmp/j && cd /tmp/j
           curl -fsSL -o dieg.jar https://mediafilez.forgecdn.net/files/10047/866/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar
           curl -fsSL -o apenc.jar https://cdn.modrinth.com/data/pL8MtgqY/versions/JAQJkLJ1/ApothicEnchanting-1.21.1-1.6.4.jar
-          sha1sum *.jar
-      - name: Inspect
-        run: |
-          cd jars
-          for j in hov dieg apenc; do mkdir $j && (cd $j && unzip -q ../$j.jar); done
-          dump() { d=$1; c=$2; echo "################ $c"; javap -c -p -constants -cp $d "$c" 2>&1 | grep -vE '^\s+[0-9]+: (aload|iload|fload|dload|astore|istore|fstore|dstore|dup|pop|return|areturn|ireturn|freturn|iconst|fconst|dconst|lconst|bipush|sipush|fmul|fadd|fsub|fdiv|dmul|dadd|dsub|ddiv|f2d|d2f|i2f|f2i|imul|iadd|isub|fcmp|dcmp|ifeq|ifne|iflt|ifgt|ifle|ifge|if_icmp|goto|iinc|aconst_null|arraylength|aaload|iaload|faload|nop|swap|lload|lstore|ladd|i2l|l2i|ishl|ishr|iand|ior|ixor|lcmp|lshl|land|frem|irem|idiv|fneg|ineg|athrow)' | cut -c1-200 | head -${3:-400}; }
-          for c in client.HandsOnVanillaClient client.VanillaConfig client.EnchantingTableBehavior client.PenchantTable client.EasyMagicReroll client.StationHover mixin.StationInputMixin mixin.ScreenShownMixin mixin.EnchantTableBookMixin mixin.StationRenderersMixin client.BlockTwins; do dump hov com.pockyl.handson_vanilla.$c 700; done
-          echo "=== Diegesis classes"; find dieg -name '*.class' | sed 's|^dieg/||;s|\.class$||' | grep -v '\$' | sort
-          for c in $(find dieg -name '*.class' | sed 's|^dieg/||;s|\.class$||;s|/|.|g' | grep -iE 'mixin|Screen|Station|Registry|Diegesis$' | grep -v '\$' | head -20); do dump dieg $c 150; done
-          for c in Ench\$Menus Ench\$Blocks table.ApothEnchantingTableBlock table.ApothicEnchantingTableBlock ApothEnchClient mixin.client.EnchantTableRendererMixin; do dump apenc dev.shadowsoffire.apothic_enchanting.$c 200; done
+          curl -fsSL -o hov.jar https://mediafilez.forgecdn.net/files/10048/90/handson_vanilla-neoforge-1.21.1-1.2.8.jar
+          for j in dieg apenc hov; do mkdir $j && (cd $j && unzip -q ../$j.jar); done
+          echo "=== ApothEnchantmentMenu header"; javap -p -cp apenc dev.shadowsoffire.apothic_enchanting.table.ApothEnchantmentMenu | head -40
+          echo "=== Ench\$Blocks strings"; javap -c -p -constants -cp apenc 'dev.shadowsoffire.apothic_enchanting.Ench$Blocks' | grep -E 'ldc.*String|putstatic' | head -60
+          echo "=== Apothic mixins json"; cat apenc/*.mixins.json
+          echo "=== EnchantingTableBlockMixin-ish"; ls apenc/dev/shadowsoffire/apothic_enchanting/mixin/
+          echo "=== StationType methods"; javap -p -cp dieg com.pockyl.diegesis.api.station.StationType
+          for c in com.pockyl.diegesis.impl.StationRegistry com.pockyl.diegesis.api.station.StationType; do echo "### $c"; javap -c -p -cp dieg $c | grep -E '^  [a-z].*\(|Method .*(Block|getBlock|is\(|contains|twin)' | cut -c1-200 | head -60; done
+          echo "=== BlockTwins"; javap -c -p -constants -cp hov com.pockyl.handson_vanilla.client.BlockTwins | grep -E '^  [a-z].*\(|ldc|Method' | cut -c1-200 | head -80
+          echo "=== EnchantingTableBehavior casts"; javap -c -p -cp hov com.pockyl.handson_vanilla.client.EnchantingTableBehavior | grep -E 'checkcast|instanceof|EnchantmentMenu' | sort | uniq -c | cut -c1-200 | head -40

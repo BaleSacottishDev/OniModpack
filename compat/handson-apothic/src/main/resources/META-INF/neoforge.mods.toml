@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="handson_apothic"
+version="1.0.0"
+displayName="Hands-On Apothic (Dragonfall Kingdom)"
+authors="Dragonfall Kingdom"
+description='''Client-side glue: Hands-On Vanilla's in-world enchanting table also works with Apothic Enchanting's table.'''
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.handson_apothic]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.handson_apothic]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.handson_apothic]]
+    modId="diegesis"
+    type="required"
+    versionRange="[1.0.0-beta.22,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[mixins]]
+config="handson_apothic.mixins.json"

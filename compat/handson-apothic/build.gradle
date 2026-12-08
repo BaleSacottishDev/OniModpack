@@ -1,0 +1,16 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+version = '1.0.0'
+group = 'dev.dragonfall'
+base { archivesName = 'handson_apothic-neoforge-1.21.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge { version = '21.1.268' }
+repositories {
+    maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+}
+dependencies {
+    // Diegesis (the station library Hands-On Vanilla is built on), compile only
+    compileOnly 'curse.maven:diegesis-1790227:10047866'
+}
