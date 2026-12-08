@@ -11,7 +11,7 @@ permissions:
 
 env:
   # public repo that servers (start.bat) and Prism read the pack from; CI pushes to it with secrets.PACK_MIRROR_TOKEN
-  PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO || 'BaleSacottishDev/dragonfall-pack' }}
+  PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO || 'BaleSacottishDev/TheEmpiresServerMod' }}
   PACK_MIRROR_BRANCH: ${{ vars.PACK_MIRROR_BRANCH || 'main' }}
   HAS_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN != '' }}
 
