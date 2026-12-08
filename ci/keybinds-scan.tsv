@@ -87,6 +87,7 @@ deep-aether	io/github/razordevs/deep_aether/client/DeepAetherKeys.class	net/mine
 deep-aether	io/github/razordevs/deep_aether/client/DeepAetherKeys.class	net/minecraft/client/ToggleKeyMapping	key.deep_aether.toggle_skyjade_transparency | key.aether.category	86		Toggle Skyjade Transparency
 deeperdarker	com/kyanite/deeperdarker/client/Keybinds.class	net/minecraft/client/KeyMapping	key.deeperdarker.boost | key.categories.deeperdarker	66		Boost Soul Elytra; Deeper and Darker
 deeperdarker	com/kyanite/deeperdarker/client/Keybinds.class	net/minecraft/client/KeyMapping	key.deeperdarker.transmit | key.categories.deeperdarker	86		Use Sculk Transmitter; Deeper and Darker
+default-options	net/blay09/mods/defaultoptions/keys/KeyMappingDefaultsHandler.class	net/blay09/mods/defaultoptions/keys/DefaultKeyMapping		2		
 deployer	net/liukrast/deployer/lib/registry/DeployerKeys.class	net/minecraft/client/KeyMapping	Deployer			
 diegesis	com/pockyl/diegesis/impl/client/focus/FocusScreen.class	java/util/ArrayList		263 262 265 264		
 dragonlib	de/mrjulsen/mcdragonlib/client/gui/v2/window/DLHudManager.class	net/minecraft/client/KeyMapping	key.dragonlib.overlay_interaction_mode | category.dragonlib.keybinds	-1	InputConstants$Type.KEYSYM	Toggle Overlay Interaction Mode; DragonLib Actions
