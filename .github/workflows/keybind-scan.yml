@@ -27,12 +27,15 @@ jobs:
       - name: Scan
         run: |
           mkdir -p ci
-          python3 tools/keybind_scan.py pack/mods > ci/keybinds-scan.tsv
-          wc -l ci/keybinds-scan.tsv
+          if [ -s ci/keybind-dump.txt ]; then
+            KEYBIND_DUMP="$(grep -v '^#' ci/keybind-dump.txt | tr '\n' ';')" python3 tools/keybind_scan.py pack/mods > /dev/null
+          else
+            python3 tools/keybind_scan.py pack/mods > ci/keybinds-scan.tsv
+          fi
       - name: Commit result
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ci/keybinds-scan.tsv
+          git add ci/
           git commit -m "ci: key binding scan result [skip ci]" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

@@ -1,0 +1,15 @@
+# mod=class regex, one per line: dump javap of these classes instead of a full scan
+create=(AllKeys|PonderKeybinds)\.class
+shoulder-surfing-reloaded=InputHandler\.class
+copycats=CCKeys
+create-steam-n-rails-1.21.1=CRKeys
+create-aeronautics=SimKeys
+create-encased=EncasedKeys
+create-dreams-and-desires=DesiresKeys
+deployer=DeployerKeys
+hypertube=ModKeybinds
+create-big-cannons=(IndexPlatform|CBCKeys|Keys)\.class
+create-tweaked-controllers=ModKeyMappings
+jei=InternalKeyMappings\.class
+treechop=KeyBindings\.class
+inventory-profiles-next=(Hotkeys|ModSettings)\.class
