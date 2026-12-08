@@ -112,6 +112,14 @@ jobs:
           echo "$rp" | grep -q 'recruits patrol: spawn' || echo "::warning::no recruit patrol spawned during the test (spawn spot checks can fail; the spawner itself ran)"
           if grep -q 'fillMuleInventory' run/logs/latest.log 2>/dev/null; then echo "::error::Recruits caravan crash (fillMuleInventory) still happens"; exit 1; fi
 
+      - name: Check Dragonfall HUD (day, time, act)
+        if: always()
+        run: |
+          hud="$(grep -hE '\[Dragonfall\] HUD' run/logs/kubejs/client.log run/logs/latest.log 2>/dev/null | sed -E 's/^.*\[Dragonfall\]/[Dragonfall]/' | sort -u | head -n 10)"
+          echo "${hud:-<no HUD lines>}"
+          echo "$hud" | grep -q 'HUD failed' && { echo "::error::HUD script failed (pack/kubejs/client_scripts/dragonfall_hud.js)"; exit 1; }
+          echo "$hud" | grep -q 'HUD ok' || echo "::warning::HUD never drew (pack/kubejs/client_scripts/dragonfall_hud.js)"
+
       - name: Upload client logs
         if: always()
         uses: actions/upload-artifact@v4
