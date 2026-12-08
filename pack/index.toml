@@ -30,7 +30,7 @@ hash = "c3b08b5ce5826a2670a75528bf9f39462bf2dc99a4a45ba6180c001fdf23125a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bloodline.snbt"
-hash = "d4950b03b1cd7a5fc3157b98bc998bb8b3599ff1a838adc0d49f952dba4596fb"
+hash = "bb47ba8c33d65dc3028c0496008800654fb3269ec2ad2779307a2021539d0af5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -414,7 +414,7 @@ hash = "c4c7ddd3b33da9cba6e2c9ddb06ac2d53e1048080ec71e3a664e4af2868b3608"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "60d6c44c12f98b246b502de9559ae309b4dcb3719512a44f92e9ce377d4ed22c"
+hash = "55d1c8a9b62103626a201d960ba044445d21c2a190fd9ca4637243ab76d7f415"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
