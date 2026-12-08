@@ -11,7 +11,7 @@
 const DF_RECRUIT_PATROLS = {
   ENABLED: true,
   // the client smoke test (.github/workflows/client-test.yml) sets TEST = true from an extra script so that a patrol
-  // is tried about once a minute near the test player, every time
+  // is tried every few seconds near the test player, and each attempt says why it did or did not spawn
   TEST: false,
 }
 
@@ -28,9 +28,14 @@ const DF_RP_KINDS = [
 
 let dfRpTimer = -1
 let dfRpFailed = false
+let dfRpTestLogs = 0
+
+function dfRpNote(msg) {
+  if (DF_RECRUIT_PATROLS.TEST && dfRpTestLogs++ < 60) console.info(`[Dragonfall] recruits patrol attempt: ${msg}`)
+}
 
 function dfRpInterval() {
-  return DF_RECRUIT_PATROLS.TEST ? 2400 : 1200 * DF_RP_CONFIG.RecruitPatrolSpawnInterval.get()
+  return DF_RECRUIT_PATROLS.TEST ? 400 : 1200 * DF_RP_CONFIG.RecruitPatrolSpawnInterval.get()
 }
 
 function dfRpChance() {
@@ -49,18 +54,19 @@ function dfRpDisableModSpawner() {
 
 // same as RecruitsPatrolSpawn.attemptSpawnPatrol(), without the caravan
 function dfRpAttempt(level) {
+  const where = level.dimension().location()
   const player = level.getRandomPlayer()
-  if (player == null) return
+  if (player == null) return dfRpNote(`${where}: no player`)
   const random = DF_RP_SPAWN.random
   const playerPos = player.getOnPos()
   const spawnPos = DF_RP_SPAWN.func_221244_a(playerPos, 90, random, level)
-  if (spawnPos == null) return
-  if (!DF_RP_SPAWN.func_226559_a_(spawnPos, level)) return
-  if (spawnPos.distSqr(playerPos) <= 200) return
+  if (spawnPos == null) return dfRpNote(`${where}: no ground spot near the player`)
+  if (!DF_RP_SPAWN.func_226559_a_(spawnPos, level)) return dfRpNote(`${where}: spot ${spawnPos.toShortString()} not empty`)
+  if (spawnPos.distSqr(playerPos) <= 200) return dfRpNote(`${where}: spot too close to the player`)
   const upPos = spawnPos.above(2)
   const kind = DF_RP_KINDS[random.nextInt(DF_RP_KINDS.length)]
   DF_RP_SPAWN[kind](upPos, level)
-  console.info(`[Dragonfall] recruits patrol: ${kind} at ${upPos.getX()} ${upPos.getY()} ${upPos.getZ()} in ${level.dimension().location()}`)
+  console.info(`[Dragonfall] recruits patrol: ${kind} at ${upPos.getX()} ${upPos.getY()} ${upPos.getZ()} in ${where}`)
 }
 
 // Recruits keeps one static timer that every level counts down twice per tick (pre + post); the same here,
