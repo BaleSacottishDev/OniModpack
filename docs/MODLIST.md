@@ -228,7 +228,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Elytra Slot](https://modrinth.com/project/mSQF1NpT) | TheIllusiveC4 | เพิ่มช่องสวม Elytra แยก (Curios) ใส่ Elytra พร้อมเกราะอกได้ | 9.0.2+1.21.1 | both | modrinth |
 | [HT's TreeChop](https://modrinth.com/project/gHoB7SHO) | HT | ตัดต้นไม้ทีละท่อน ฟันโคนแล้วต้นไม้ค่อยๆ เตี้ยลงจนหมด ไม่เหลือใบลอย | 0.19.3 | both | modrinth |
 | [Explorer's Compass](https://modrinth.com/project/RV1qfVQ8) | Chaosyr | เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย | 1.21.1-3.4.0-neoforge | both | modrinth |
-| [Hands-On Vanilla](https://www.curseforge.com/projects/1809623) | Pocky | คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว ปิดโต๊ะเอนชานต์ไว้เพื่อให้ใช้กับ Apotheosis ได้) | 1.2.8 | client | curseforge |
+| [Hands-On Vanilla](https://www.curseforge.com/projects/1809623) | Pocky | คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว โต๊ะเอนชานต์ของ Apotheosis ใช้ได้ผ่านมอดเชื่อม Hands-On Apothic ที่แพ็คทำเอง) | 1.2.8 | client | curseforge |
 | [Inventory Profiles Next](https://modrinth.com/project/O7RBXm3n) | Mizinkobusters | จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client) | neoforge-1.21.1-2.2.5 | client | modrinth |
 
 ## Debug / crash helpers (3)
