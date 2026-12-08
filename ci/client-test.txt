@@ -15,3 +15,4 @@ v0.9.3 orb check
 v0.9.6 IPN
 v0.10.5 hands-on apothic enchanting
 OniModpack reopen: v0.10.5 hands-on apothic
+v0.10.5 + ported Recruits caravan fix (0582af7, f67793d, d96cea9)
