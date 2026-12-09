@@ -24,3 +24,4 @@ v0.10.9 on-screen HUD: day, time, season, act
 v0.10.9 retest: HUD draws plain strings (drawString overload was ambiguous)
 v0.10.9 retest 2: HUD names the drawString overload explicitly
 v0.10.9 retest 3: HUD season line (log why it was missing)
+v0.10.9 retest 4: HUD season line (level.dimension is a property)
