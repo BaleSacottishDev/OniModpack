@@ -22,3 +22,4 @@ v0.10.7 retest 3: patrol level pick, boss scaling level property
 v0.10.7 retest 4: boss scaling uuid
 v0.10.7 retest 5: boss tag overload
 v0.10.7 server auto-update line (start.bat + pack mirror), first run in OniModpack
+v0.10.7 auto-update line retest: packwiz-installer downloaded directly (bootstrap hit GitHub API 403)
