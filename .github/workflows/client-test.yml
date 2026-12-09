@@ -119,6 +119,8 @@ jobs:
           echo "${hud:-<no HUD lines>}"
           echo "$hud" | grep -q 'HUD failed' && { echo "::error::HUD script failed (pack/kubejs/client_scripts/dragonfall_hud.js)"; exit 1; }
           echo "$hud" | grep -q 'HUD ok' || echo "::warning::HUD never drew (pack/kubejs/client_scripts/dragonfall_hud.js)"
+          echo "$hud" | grep -q 'line skipped' && echo "::warning::HUD skipped a line (see the log above)"
+          true
 
       - name: Upload client logs
         if: always()
