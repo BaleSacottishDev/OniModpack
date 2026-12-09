@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.dragonfall.handsonapothic.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MenuBindingMixin", "StationRegistryMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

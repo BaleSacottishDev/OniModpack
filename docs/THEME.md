@@ -13,9 +13,10 @@
 
 | ฝ่าย | มาจากมอด | บทบาท |
 |---|---|---|
-| **เผ่าของผู้เล่น** (มนุษย์, เอลฟ์, คนแคระ, แวมไพร์, ร่างสัตว์ ฯลฯ) + สายอาชีพ | Neo Origins | เลือกตอนเข้าเกมครั้งแรก แต่ละเผ่ามีพลังและจุดอ่อน |
+| **เผ่าของผู้เล่น** (มนุษย์, เอลฟ์, คนแคระ, ร่างสัตว์ ฯลฯ) + สายอาชีพ | Neo Origins | เลือกตอนเข้าเกมครั้งแรก แต่ละเผ่ามีพลังและจุดอ่อน เผ่า Vampire ของ Neo Origins ถูกซ่อนไว้ (`config/neoorigins/content.toml`) ใครเป็นเผ่านี้อยู่จะได้ Orb of Origin ไปเลือกใหม่ (`kubejs/server_scripts/dragonfall_vampire_origin.js`) |
+| **แวมไพร์และนักล่าแวมไพร์** | Vampirism | ทางเดียวที่จะเป็นแวมไพร์: โดนแวมไพร์กัดหรือฉีด Sanguinare ส่วนนักล่าสาบานตนกับ Hunter Trainer มีเลเวล สกิล และแพ้แดด แพ็คตั้งให้แวมไพร์ไม่หิวน้ำ ไม่สนอุณหภูมิ และ stamina เต็มเสมอ (มอด Survive) บทเควสเสริม **สายเลือดราตรี** แยกสายแวมไพร์กับสายนักล่า เลือกได้สายเดียว |
 | **ชาวอาณาจักร** | MineColonies | ประชาชน คนงาน ทหารของคุณ; ถูกโจรสลัด/บาร์บาเรียน/นอร์สแมน/อเมซอนบุกตามวัฒนธรรมของ MineColonies |
-| **กองทัพอาณาจักร** | Villager Recruits | จ้างทหาร จัดทัพ ยึดดินแดน (เหมาะกับเล่นหลายคนแบบแข่งอาณาจักร) |
+| **กองทัพอาณาจักร** | Villager Recruits | จ้างทหาร จัดทัพ ยึดดินแดน (เหมาะกับเล่นหลายคนแบบแข่งอาณาจักร) ทัพลาดตระเวนยังเกิดตามปกติ แต่ปิดคาราวานไว้เพราะบั๊กของมอดทำเกมล่ม (`kubejs/server_scripts/dragonfall_recruits_patrols.js`) |
 | **หมู่บ้านพันธมิตร** | Guard Villagers | หมู่บ้านทั่วไปมียามคุ้มกัน |
 | **โคบอลด์** (พ่อค้าใต้พิภพ) | Kobolds | เผ่าค้าขายใต้ดิน ชอบ Amethyst |
 | **เผ่า Umvuthana** (สะวันนา) | Mowzie's Mobs | เผ่าหน้ากากดุดัน หัวหน้า Umvuthi เป็นบอส |
@@ -52,25 +53,35 @@
 
 ### ภาคเสริม: ล่าบอส และคลังอาวุธ (v0.5.0)
 
-- **ล่าบอส**: มอนสเตอร์ Born in Chaos, บอส 4 ตัวของ Bosses of Mass Destruction, ดันเจี้ยนบอสของ L_Ender's Cataclysm (Ignis, Harbinger, Leviathan, Scylla ฯลฯ) และ Dark Doppelganger แต่ละเควสรอระดับ Town Hall หรือยุคที่เหมาะสม
+- **ล่าบอส**: มอนสเตอร์ Born in Chaos, บอส 4 ตัวของ Bosses of Mass Destruction, ดันเจี้ยนบอสของ L_Ender's Cataclysm (Ignis, Harbinger, Leviathan, Scylla ฯลฯ) และ Dark Doppelganger (ตั้งแต่ v0.8.0 ย้ายเข้าเส้นทางหลักแล้ว)
 - **คลังอาวุธ เวท และผู้ช่วย**: เมด Touhou Little Maid , อาวุธและเกราะ Epic Knights / Simply Swords, ปืนสตีมพังก์ Create: Gunsmithing, สัตว์หุ่นยนต์ Create: Bionics และส่วนเสริม Iron's Spells (Hazen 'n Stuff, Cataclysm: Spellbooks, Magic From The East)
 - การต่อสู้ใช้ **Better Combat** (ท่าโจมตีคอมโบ) พร้อมแพ็กเข้ากันได้สำหรับ Epic Knights, Cataclysm และ Cataclysm: Spellbooks
 
-## เส้นทางเควส: 8 ยุคของอาณาจักร + ภาคเสริม 3 บท (FTB Quests, 131 เควส)
+### ภาคเสริม: สายเลือดราตรี (v0.10.8)
 
-เนื้อหาหลักคือ **การพัฒนาอาณาจักรผ่านยุคต่าง ๆ** แต่ละยุคเปิดเมื่อจบเควสสุดท้าย (รูปหกเหลี่ยม) ของยุคก่อน
-4 ยุคแรกปิดท้ายด้วยการอัปเกรด Town Hall ของ MineColonies เพื่อให้อาณาจักรโตไปพร้อมเทคโนโลยี
+- เป็นแวมไพร์ได้ทางเดียวคือ **Vampirism** (เผ่า Vampire ของ Neo Origins ถูกซ่อนไว้ เพราะสองระบบซ้อนกัน: แวมไพร์จากเผ่าไม่ถูก Vampirism นับ และถ้าเป็นทั้งสองแบบจะโดนแดดเผาสองชั้น)
+- บท **Side Chapter: Bloodline of the Night** อยู่ในกลุ่ม "Races, Armory and Magic" เปิดหลังเควสเลือกเผ่า เลือกได้สายเดียว
+  - **สายแวมไพร์**: รับคำสาป Sanguinare → ขวดเลือด / โลง → เขี้ยวแวมไพร์ → Altar of Inspiration → Altar of Infusion → ปราบ Vampire Baron → เป็น Lord
+  - **สายนักล่า**: สาบานตนเป็น Hunter → กระเทียม / Hunter Table → หลักไม้ / หน้าไม้ → ล่าแวมไพร์ 10 ตัว → ปราบ Vampire Baron → Master Hunter
 
-| ยุค | ธีม | มอดหลัก | ประตูไปยุคถัดไป |
-|---|---|---|---|
-| 1. ยุคก่อตั้ง | ค่ายเสบียง, Town Hall, Builder, ฟาร์ม, คลัง | MineColonies | Town Hall ระดับ 2 |
-| 2. ยุคฟันเฟือง | Andesite, กังหันน้ำ, Press/Mixer, Blaze Burner | Create | Town Hall ระดับ 3 |
-| 3. ยุคทองเหลืองและมนตรา | Brass, Precision Mechanism, Arcane Essence, สมุดเวท, University | Create + Iron's Spells | Town Hall ระดับ 4 |
-| 4. ยุคไอน้ำและราง | Steam Engine, รถไฟ, Smeltery, เงินตรา Numismatics | Create, Steam 'n' Rails | Town Hall ระดับ 5 |
-| 5. ยุคเรือเหาะ | บอลลูน, ใบพัด, Waystone บนเรือ, Jetpack, ปืนใหญ่ | Create Aeronautics, Big Cannons | Barracks |
-| 6. ยุคล่ามังกร | ล่ามังกรเพลิง/น้ำแข็ง/สายฟ้า (เลือกลำดับเองได้) → Dragonforge → Dragonsteel | Ice and Fire CE | Dragonsteel ครบ 3 ธาตุ |
-| 7. ยุคไฟฟ้า | Alternator, สายไฟ, มอเตอร์, น้ำมัน/ดีเซล, เตาปฏิกรณ์ (ทางเลือก) | Crafts & Additions, New Age, Diesel Generators | อาณาจักรติดไฟ |
-| 8. ยุคอวกาศ (ตอนจบ) | ออกซิเจน/ไฮโดรเจนเหลว, เครื่องยนต์จรวด, ชุดอวกาศ, วงโคจร → ดวงจันทร์ → ดาวอังคาร | **Creating Space** | ปักธงอาณาจักรบนดาวอังคาร |
+## เส้นทางเควส (v0.8.0): ผจญภัยเป็นหลัก + อาณาจักรเป็นเควสเสริม (FTB Quests, 168 เควส)
+
+**เส้นทางหลัก = 6 องก์ผจญภัยและปราบบอส** แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
+
+| องก์ | ธีม | บอส/เป้าหมายหลัก |
+|---|---|---|
+| 1. The Wanderer | เลือกเผ่า, เข้ากิลด์นักล่า, Explorer's Compass, ดันเจี้ยนแรก | Supreme Bonescaller, Mutant Zombie, Ferrous Wroughtnaut |
+| 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | Umvuthi, Frostmaw, Skor the Yeti, Sirok the Sandworm, Kraken, Captain Cornelia, Night Lich |
+| 3. The Deep Below | เมืองคนแคระ (Dwarf's Tyranny), Undergarden, Deep Dark, Otherside | Skeleton Dwarf King, Forgotten Guardian, Warden, Stalker, Void Blossom, Maledictus |
+| 4. Fire and Sky | Aether และ Nether | Slider, Valkyrie Queen, Sun Spirit, Eye of the Storm, Ignis, Helvar, Ashlord, Wither |
+| 5. The Dragon Hunt | Ice and Fire | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
+| 6. The End of Days | บอสสุดท้าย | Harbinger, Leviathan, Scylla, Ender Dragon, Ender Guardian, Lord Pumpkinhead, Dark Doppelganger |
+
+**เควสเสริม (ไม่บังคับ)**
+- **Kingdom 1–7**: สายสร้างอาณาจักรเดิม (MineColonies → Create → ทองเหลือง/เวท → รถไฟ → เรือเหาะ → ไฟฟ้า → อวกาศ) ยังต่อกันเป็นสายของตัวเอง เปิดได้ตั้งแต่จบเควสแรก
+- **Races and Factions** และ **Armory, Magic and Companions**: ตอนนี้ปลดล็อกตามองก์ผจญภัยแทนระดับ Town Hall
+
+ID ของเควสเดิมยังเหมือนเดิม ความคืบหน้าในเซฟเก่าจึงไม่หาย
 
 แก้เควสได้ 2 ทาง: แก้ `tools/gen_quests.py` แล้วรันใหม่ หรือแก้ในเกมด้วยโหมด editor ของ FTB Quests
 (ถ้าแก้ในเกมแล้ว ให้ copy `config/ftbquests/quests` กลับมาที่ `pack/config/ftbquests/quests` และอย่ารัน gen_quests.py ทับ)
@@ -79,3 +90,17 @@
 
 - เควสบางอันของ Aeronautics ใช้ checkmark เพราะยังไม่ได้ยืนยันชื่อไอเท็มของ Aeronautics/Sable; ถ้าทดสอบในเกมแล้วเปลี่ยนเป็น item task ได้
 - โครงสร้าง MineColonies สไตล์ steampunk (style pack) และ loading screen/เมนูธีมมังกร
+
+## ระบบเควสแบบ Ascendra (v0.10.0)
+
+ได้แรงบันดาลใจจากมอดแพ็ค Ascendra: ทำเควสแล้วได้ของ มีเงิน มีสายอาชีพ และโลกค่อย ๆ เปิดตามเนื้อเรื่อง
+
+- **เลือกสายการเล่น** (องก์ 1 ต่อจากเลือกเผ่า): นักรบ / จอมเวท / นักธนู / นักสร้าง เลือกได้ 1 สาย (FTB Quests `max_completable_dependents`) ได้ชุดเริ่มต้นและแต้มสกิล 1 แต้ม คลาสของ Neo Origins ยังเลือกตอนเข้าเกมเหมือนเดิม ทุกคลาสเลือกสายไหนก็ได้
+- **เหรียญ** (Create: Numismatics): ทุกเควสให้เหรียญ (XP → Bevel, เลเวล → Cog, จบองก์ → Crown) บอสเนื้อเรื่องหลักจ่าย Cog/Crown ให้ผู้เล่นในระยะ 48 บล็อก มอนทั่วไปมีโอกาส 15% ดรอป Spur แลกเหรียญขึ้นลงได้ในโต๊ะคราฟต์ (`dragonfall_coins.js`)
+- **กระดานค่าหัว** (Bounty Board) เควสล่ามอน/ส่งของ ทำซ้ำได้ ได้เหรียญ ค่าหัวใหม่ปลดล็อกตามองก์
+- **ตลาด** (Market) เอาเหรียญแลกของ (ทำซ้ำได้): อาหาร, เข็มทิศ, Waystone, Upgrade Orb, Orb of Origin, Totem ฯลฯ
+- **แต้มสกิล** (Pufferfish's Skills): บอสหลัก (รางวัลเลเวล 10+) ให้ +1 Combat, จบองก์ให้ +2 Combat +1 Mining, จบยุคอาณาจักรให้ +1 Mining
+- **ล็อกมิติ** (`dragonfall_dimension_lock.js`): Undergarden/Otherside เปิดหลังจบองก์ 2, Nether/Aether หลังจบองก์ 3, อวกาศ (Creating Space) หลังจบองก์ 4, The End หลังจบองก์ 5 เช็กจากความคืบหน้าเควสของทีมโดยตรง (เซฟเก่าที่ผ่านองก์ไปแล้วเข้าได้เลย) ผู้เล่น creative ไม่โดนล็อก
+- ย้าย Wildfire (อยู่ใน Nether) ไปองก์ 4 และ Obsidilith (อยู่ใน The End) ไปองก์ 6; Void Blossom ไม่ต้องรอ Obsidilith แล้ว
+- หมวดในสมุดเควส: เนื้อเรื่องหลักอยู่บนสุด ส่วนเสริมแยกเป็นกลุ่ม "Bounties and Market", "Races, Armory and Magic", "Kingdom (Optional)"
+- รางวัลใหม่ต่อท้ายรางวัลเดิมเสมอ ID เดิมไม่เปลี่ยน เซฟเก่ากดรับเหรียญ/แต้มสกิลย้อนหลังของเควสที่ทำไปแล้วได้

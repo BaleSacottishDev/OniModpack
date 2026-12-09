@@ -1,0 +1,35 @@
+
+# line 1: mods to leave out for the client smoke test (empty = full pack). Change this file to re-run the test.
+# run 1: full pack
+# run 2: full pack (fix regex)
+# run 3: full pack, 5.5G heap
+# run 4: v0.8.1 (no Cinematic, KubeJS fixes, default skill trees)
+line
+v0.8.2 recheck with hands-on metadata
+v0.9.0 magic addons
+v0.9.0 retest after geckolib restore
+v0.9.2 familiars pin
+v0.9.2 retest
+v0.9.3 starter orb
+v0.9.3 orb check
+v0.9.6 IPN
+v0.10.5 hands-on apothic enchanting
+v0.10.6 default options keybinds
+v0.10.6 default options keybinds (debug log of applied keys)
+v0.10.6 default options keybinds (full defaultoptions log)
+v0.10.6 key bindings in OniModpack (close origin picker)
+v0.10.7 recruits patrols without caravans (fillMuleInventory crash)
+v0.10.7 retest: close origin picker after 3 min, patrol attempt logging
+v0.10.7 retest 2: origin picker close via String(screen), coin drop fix
+v0.10.7 retest 3: patrol level pick, boss scaling level property
+v0.10.7 retest 4: boss scaling uuid
+v0.10.7 retest 5: boss tag overload
+v0.10.7 OniModpack: boss scaling key + self-test
+v0.10.8 Vampirism-only vampires: hide Neo Origins Vampire, bloodline quests
+v0.10.9 on-screen HUD: day, time, season, act
+v0.10.9 retest: HUD draws plain strings (drawString overload was ambiguous)
+v0.10.9 retest 2: HUD names the drawString overload explicitly
+v0.10.9 retest 3: HUD season line (log why it was missing)
+v0.10.9 retest 4: HUD season line (level.dimension is a property)
+v0.10.8 retest: vampire race guard redeclaration fix
+v0.10.9 retest 5: with the vampire race guard fix merged

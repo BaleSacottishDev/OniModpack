@@ -1,0 +1,28 @@
+name: Probe Diegesis menu handling
+on:
+  push:
+    branches: ["claude/project-thread-jyoqun"]
+    paths: [".github/workflows/probe-diegesis.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "21" }
+      - run: |
+          mkdir j && cd j
+          curl -fsSL -o dieg.jar https://mediafilez.forgecdn.net/files/10047/866/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar
+          curl -fsSL -o hov.jar https://mediafilez.forgecdn.net/files/10048/90/handson_vanilla-neoforge-1.21.1-1.2.8.jar
+          curl -fsSL -o apenc.jar https://cdn.modrinth.com/data/pL8MtgqY/versions/JAQJkLJ1/ApothicEnchanting-1.21.1-1.6.4.jar
+          for x in dieg hov apenc; do mkdir $x; (cd $x && unzip -q ../$x.jar); done
+          echo "=== diegesis mixins"; cat dieg/*.mixins.json
+          echo "=== classes using MenuBinding / accepted / acceptsName"
+          for c in $(find dieg -name '*.class' | sed 's|^dieg/||;s|\.class$||;s|/|.|g'); do o=$(javap -c -p -cp dieg "$c" 2>/dev/null | grep -nE 'MenuBinding\.(accepts|accepted|acceptedNames)|MenuBinding;|menuBinding:|openTimeout|BlockHitResult|useItemOn|getMenuType|MenuType;' | head -30); [ -n "$o" ] && { echo "##### $c"; echo "$o" | cut -c1-200; }; done
+          for c in $(find dieg -name '*.class' | sed 's|^dieg/||;s|\.class$||;s|/|.|g' | grep -iE 'mixin|ClientStations|ClientStation$|MenuHandoff|Menu|Opening|Pending|Interact'); do echo "################ $c"; javap -c -p -constants -cp dieg "$c" | grep -E '^  [a-z].*\(|invoke|getfield|instanceof|ldc' | cut -c1-200 | head -150; done
+          echo "=== Apothic block registration of vanilla table"
+          javap -c -p -constants -cp apenc dev.shadowsoffire.apothic_enchanting.mixin.BlocksMixin | cut -c1-200 | head -40
+          javap -p -cp apenc dev.shadowsoffire.apothic_enchanting.table.ApothEnchantmentScreen | head -3
+          echo "=== HOV openWhen + EnchantingTableBehavior menu use"
+          javap -c -p -cp hov com.pockyl.handson_vanilla.client.EnchantingTableBehavior | grep -nE 'EnchantmentMenu|MenuAccess|handle|checkcast' | cut -c1-200 | head -40

@@ -39,13 +39,14 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] `/reload` แล้วดู `logs/kubejs/server.log` ไม่มีบรรทัด `[Dragonfall] recipe ... failed`
 - [ ] JEI: ค้น `Arcane Essence` → มีสูตร Mixing (heated) จาก Create
 - [ ] JEI: ค้น `Blaze Powder` → มีสูตร Fire Dragon Blood + Gunpowder
-- [ ] กดปุ่มเปิด FTB Quests (ปุ่มรูปหนังสือมุมซ้ายบนในหน้า inventory) → เห็น 8 ยุค + ภาคเสริม 3 บท (เผ่าต่าง ๆ, ล่าบอส, คลังอาวุธ เวท และผู้ช่วย) ชื่อภาษาไทยแสดงถูกต้อง
+- [ ] กดปุ่มเปิด FTB Quests (ปุ่มรูปหนังสือมุมซ้ายบนในหน้า inventory) → เห็น Act 1–6 (ผจญภัยและบอส) ตามด้วย Kingdom 1–7 (เควสเสริม) และภาคเสริม 2 บท (เผ่าต่าง ๆ, คลังอาวุธ เวท และผู้ช่วย) ชื่อเควสเป็นภาษาอังกฤษ
 - [ ] วาง Supply Camp → วาง Town Hall ได้, GUI MineColonies เปิดได้
 - [ ] สร้างเรือเหาะเล็ก ๆ ลอยได้ (Create Aeronautics) และขึ้นไปยืน/บินได้ไม่หลุด
 - [ ] `/summon iceandfire:fire_dragon` → มังกรมีโมเดล/อนิเมชันปกติ
 - [ ] Iron's Spells: ถือ spell book กด R เลือกคาถาได้
 - [ ] กด Video Settings → มีหน้าตั้งค่า Sodium, Shader Packs → เปิด Complementary ได้ (ถ้ากระตุกปิดไว้ก่อน)
 - [ ] Minimap Xaero แสดงมุมขวาบน
+- [ ] HUD มุมซ้ายบน: `Day N  hh:mm  ฤดู`, `Act ...  x/y` กด F1 แล้วหายไป (ตั้งค่าที่ `kubejs/client_scripts/dragonfall_hud.js`)
 - [ ] Creating Space: วาง Rocket Engineer Table ได้, `/execute in creatingspace:the_moon run tp @s ~ 200 ~` แล้วไปดวงจันทร์ได้ (ทดสอบใน Creative)
 
 ### ตรวจไอเท็มและสูตรคราฟต์ (ใช้เวลาประมาณ 15 นาที ในโลก Creative)
@@ -55,7 +56,7 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] **ไอเท็มสีม่วงดำ / กล่องดำ** เปิด JEI (กด E) พิมพ์ `@hazennstuff`, `@cataclysm`, `@simplyswords`, `@magistuarmory`, `@cgs`, `@createbionics`, `@touhou_little_maid` แล้วเลื่อนดูว่ามีไอคอนที่เป็นลายม่วงดำหรือชื่อแปลก ๆ เช่น `item.xxx.yyy` ไหม
 - [ ] **สูตรคราฟต์** คลิกขวาไอเท็มใน JEI แล้วดูว่ามีสูตรขึ้น ลองอย่างน้อย: ดาบ Simply Swords 1 เล่ม, Steel Ingot ของ Epic Knights, ปืน Flintlock ของ Create: Gunsmithing, Robot Builder ของ Create: Bionics
 - [ ] **สูตรข้ามมอดของแพ็ก** ใน JEI ดูสูตรของ `irons_spellbooks:arcane_essence` ต้องมีสูตร Mixing ของ Create (หม้อผสมแบบให้ความร้อน)
-- [ ] **สมุดเควสต์** เปิดบท "ล่าบอส" และ "คลังอาวุธ เวท และผู้ช่วย" ไอคอนของทุกเควสต์ต้องเป็นรูปไอเท็มจริง ไม่ใช่เครื่องหมายคำถามหรือกล่องว่าง
+- [ ] **สมุดเควสต์** เปิดบท Act 1–6 และ "Armory, Magic and Companions" ไอคอนของทุกเควสต์ต้องเป็นรูปไอเท็มจริง ไม่ใช่เครื่องหมายคำถามหรือกล่องว่าง
 - [ ] **Better Combat** ถือดาบสองมือของ Epic Knights หรือหอกของ Simply Swords แล้วฟัน ต้องเห็นท่าเหวี่ยงแบบใหม่ ไม่ใช่ท่าฟันธรรมดา
 - [ ] **เมด** เสก Hakurei Gohei จาก Creative แล้วลองอัญเชิญเมด (ดูวิธีใน JEI)
 - [ ] **บอส** ใช้ spawn egg เสก Ignis หรือ Night Lich ในโลก Creative แล้วดูว่าโมเดลแสดงถูกต้อง

@@ -2,136 +2,80 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "factions"
-	group: ""
+	group: "D1C7157F1269A7DC"
 	icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
 	id: "218C118490AA02AE"
-	order_index: 8
+	order_index: 15
 	quest_links: [ ]
-	subtitle: ["เผ่าของคุณ พันธมิตร และศัตรูในโลกแฟนตาซี-ไซไฟ"]
-	title: "ภาคเสริม: เผ่าและฝ่ายต่าง ๆ"
+	subtitle: ["Your race, your allies and your enemies in a fantasy sci-fi world"]
+	title: "Side Chapter: Races and Factions"
 	quests: [
 		{
-			id: "D1C9709537CF3309"
-			title: "เลือกเผ่าของคุณ"
-			icon: { count: 1, id: "neoorigins:orb_of_origin" }
-			x: 0.0d
-			y: 0.0d
-			shape: "gear"
-			description: ["ตอนเข้าเกมครั้งแรก Neo Origins จะให้เลือก \"เผ่า\" (Origin) และ \"สายอาชีพ\" (Class)", "แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน เลือกให้เข้ากับสไตล์การเล่น แล้วกด checkmark", "เปลี่ยนเผ่าภายหลังได้ด้วย Orb of Origin"]
-			dependencies: ["3AB709CBFC164331"]
-			tasks: [{ id: "B2C6C290729A1D9B", type: "checkmark" }]
-			rewards: [{ id: "3CAC962EE94EA01C", type: "xp", xp: 100 }]
-		}
-		{
 			id: "F4B96A82506E18EB"
-			title: "พ่อค้าใต้พิภพ"
+			title: "Traders of the Underground"
 			icon: { count: 1, id: "kobolds:kobold_iron_pickaxe" }
 			x: 2.0d
 			y: -2.0d
-			description: ["เผ่าโคบอลด์อาศัยในถ้ำใต้ป่า พวกเขาชอบ Amethyst Shard และยินดีค้าขาย", "หา Kobold Den แล้วแลกเปลี่ยนสินค้า จากนั้นกด checkmark"]
-			dependencies: ["D1C9709537CF3309", "4443AAEB8C057ADD"]
+			description: ["Kobolds live in caves beneath forests. They love Amethyst Shards and are happy to trade", "Find a Kobold Den and trade with them, then press the checkmark"]
+			dependencies: ["D1C9709537CF3309"]
 			tasks: [{ id: "31646EA279494BA7", type: "checkmark" }]
-			rewards: [{ id: "98D0BE34F93B47F1", type: "item", item: { count: 8, id: "minecraft:amethyst_shard" } }, { id: "9F8FF315B3143B10", type: "xp", xp: 200 }]
+			rewards: [{ id: "98D0BE34F93B47F1", type: "item", item: { count: 8, id: "minecraft:amethyst_shard" } }, { id: "9F8FF315B3143B10", type: "xp", xp: 200 }, { id: "4650A3E5B2B159F1", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "CD651671DEE5AC93"
-			title: "พันธมิตรหมู่บ้าน"
+			title: "Village Allies"
 			icon: { count: 1, id: "minecraft:iron_sword" }
 			x: 2.0d
 			y: 0.0d
-			description: ["หมู่บ้านชาวบ้านมียาม (Guard Villagers) ปกป้องอยู่ ปกป้องหมู่บ้านหนึ่งจากการโจมตีแล้วกด checkmark"]
+			description: ["Villages are protected by guards (Guard Villagers). Defend a village from an attack, then press the checkmark"]
 			dependencies: ["D1C9709537CF3309"]
 			tasks: [{ id: "A33B6C9D26EBE08F", type: "checkmark" }]
-			rewards: [{ id: "274D232EB7FD097A", type: "xp", xp: 200 }]
+			rewards: [{ id: "274D232EB7FD097A", type: "xp", xp: 200 }, { id: "F3F3D6DB577B5384", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "0E4ADBF35EE39C9F"
-			title: "เงาของจักรวรรดิอิลเลเจอร์"
+			title: "Shadow of the Illager Empire"
 			icon: { count: 1, id: "illagerinvasion:horn_of_sight" }
 			x: 4.0d
 			y: 0.0d
-			description: ["ฝ่ายอิลเลเจอร์ (Illager Invasion) คือศัตรูหลักบนแผ่นดิน มีทั้ง Firecaller, Necromancer, Sorcerer", "ปราบ Marauder 5 ตัว"]
-			dependencies: ["CD651671DEE5AC93", "C9B4C6C0AE961F54"]
+			description: ["The Illagers (Illager Invasion) are the main enemy on land, with Firecallers, Necromancers and Sorcerers", "Defeat 5 Marauders"]
+			dependencies: ["CD651671DEE5AC93", "2E82D279D49093C6"]
 			tasks: [{ id: "F5C310B862215862", type: "kill", entity: "illagerinvasion:marauder", value: 5L }]
-			rewards: [{ id: "5BAE52228A45F756", type: "xp", xp: 300 }]
+			rewards: [{ id: "5BAE52228A45F756", type: "xp", xp: 300 }, { id: "F24BBC5F468608A4", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "098695A71AF54C4F"
-			title: "กองทัพของอาณาจักร"
+			title: "The Kingdom Army"
 			icon: { count: 1, id: "recruits:recruit_block" }
 			x: 6.0d
 			y: 0.0d
-			description: ["Villager Recruits: จ้างทหารด้วยมรกต จัดทัพ และบุกยึดดินแดน", "สร้าง Recruit Block แล้วจ้างทหารอย่างน้อย 1 นาย"]
-			dependencies: ["0E4ADBF35EE39C9F", "B305E24723005917"]
+			description: ["Villager Recruits: hire soldiers with emeralds, form armies and conquer territory", "Make a Recruit Block and hire at least 1 soldier"]
+			dependencies: ["0E4ADBF35EE39C9F", "1D882B6CD01005FE"]
 			tasks: [{ id: "9290242BF0156DBC", type: "item", item: { count: 1, id: "recruits:recruit_block" }, count: 1L }]
-			rewards: [{ id: "1A3097663DC21809", type: "item", item: { count: 16, id: "minecraft:emerald" } }, { id: "0BDD2A3A1D9ACA50", type: "xp", xp: 300 }]
+			rewards: [{ id: "1A3097663DC21809", type: "item", item: { count: 16, id: "minecraft:emerald" } }, { id: "0BDD2A3A1D9ACA50", type: "xp", xp: 300 }, { id: "85476F0D779B3A27", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "ADFD3AA613CE282C"
-			title: "จอมเวทอิลเลเจอร์"
+			title: "The Illager Archmage"
 			icon: { count: 1, id: "illagerinvasion:hallowed_gem" }
 			x: 8.0d
 			y: 0.0d
-			description: ["ปราบ Invoker ผู้นำฝ่ายเวทของอิลเลเจอร์"]
+			description: ["Defeat the Invoker, leader of the Illager mages"]
 			dependencies: ["098695A71AF54C4F"]
 			tasks: [{ id: "A238F8F26AF9A582", type: "kill", entity: "illagerinvasion:invoker", value: 1L }]
-			rewards: [{ id: "E49521C5B4CE652E", type: "xp_levels", xp_levels: 10 }]
-		}
-		{
-			id: "94A586B01DD84117"
-			title: "เผ่าหน้ากากแห่งสะวันนา"
-			icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
-			x: 4.0d
-			y: 2.0d
-			description: ["เผ่า Umvuthana (Mowzie's Mobs) ปกป้องดินแดนสะวันนาอย่างดุดัน", "สวมหน้ากากของพวกเขาเพื่อแสดงว่าคุณผ่านการพิสูจน์แล้ว"]
-			dependencies: ["D1C9709537CF3309", "C9B4C6C0AE961F54"]
-			tasks: [{ id: "423EB0B6420F5B77", type: "item", item: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }, count: 1L }]
-			rewards: [{ id: "180B8B55C0356A57", type: "xp", xp: 300 }]
-		}
-		{
-			id: "42F00694CAEE57A4"
-			title: "หัวหน้าเผ่า Umvuthi"
-			icon: { count: 1, id: "mowziesmobs:sol_visage" }
-			x: 6.0d
-			y: 2.0d
-			description: ["ท้าดวลหัวหน้าเผ่าแห่งดวงอาทิตย์"]
-			dependencies: ["94A586B01DD84117", "319B8AB813C9FD45"]
-			tasks: [{ id: "4CA5BB106EE05B63", type: "kill", entity: "mowziesmobs:umvuthi", value: 1L }]
-			rewards: [{ id: "B40C2E96EA34B16B", type: "xp_levels", xp_levels: 10 }]
-		}
-		{
-			id: "81313D86C16BF6A0"
-			title: "อัศวินเหล็กใต้ดิน"
-			icon: { count: 1, id: "mowziesmobs:wrought_axe" }
-			x: 4.0d
-			y: -2.0d
-			description: ["Ferrous Wroughtnaut เฝ้าห้องลับใต้ดิน", "ปราบแล้วนำ Wrought Axe กลับมา"]
-			dependencies: ["F4B96A82506E18EB"]
-			tasks: [{ id: "3ADDFD532C7AC8FD", type: "kill", entity: "mowziesmobs:ferrous_wroughtnaut", value: 1L }, { id: "2868333D7D910E2D", type: "item", item: { count: 1, id: "mowziesmobs:wrought_axe" }, count: 1L }]
-			rewards: [{ id: "2C7C1A5AF85DC729", type: "xp_levels", xp_levels: 5 }]
-		}
-		{
-			id: "0DDA1F9E0613FD02"
-			title: "อสูรน้ำแข็ง Frostmaw"
-			icon: { count: 1, id: "mowziesmobs:ice_crystal" }
-			x: 6.0d
-			y: -2.0d
-			description: ["สิ่งมีชีวิตโบราณแห่งดินแดนหิมะ ญาติห่าง ๆ ของมังกรน้ำแข็งหรือไม่?"]
-			dependencies: ["81313D86C16BF6A0", "D8A4A8E036F67693"]
-			tasks: [{ id: "74EC230294A69515", type: "kill", entity: "mowziesmobs:frostmaw", value: 1L }]
-			rewards: [{ id: "049131FA811841CB", type: "xp_levels", xp_levels: 10 }]
+			rewards: [{ id: "E49521C5B4CE652E", type: "xp_levels", xp_levels: 10 }, { id: "4651F196EB8055AD", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "A0939810B7CD546F"
-			title: "ความลับของเผ่าดวงดาว"
+			title: "Secret of the Star Folk"
 			icon: { count: 1, id: "creatingspace:moon_regolith" }
 			x: 10.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["ตำนานเล่าว่ามังกรตกลงมาจากดวงดาว และ Dragonsteel คือโลหะจากอุกกาบาต", "เมื่อคุณเหยียบดวงจันทร์ได้ ความจริงก็อยู่ไม่ไกล — กด checkmark เพื่อปิดตำนาน"]
-			dependencies: ["C404DC330E82A677", "ADFD3AA613CE282C", "42F00694CAEE57A4", "0DDA1F9E0613FD02"]
+			description: ["Legend says the dragons fell from the stars, and that Dragonsteel is metal from a meteorite", "Now that you have conquered the dragons, the truth is close. Press the checkmark to close the legend"]
+			dependencies: ["ADFD3AA613CE282C", "FB51DD751CAA8B72"]
 			tasks: [{ id: "D8BA831AF7252F0B", type: "checkmark" }]
-			rewards: [{ id: "AC2D236ED4BD7DEF", type: "xp_levels", xp_levels: 20 }]
+			rewards: [{ id: "AC2D236ED4BD7DEF", type: "xp_levels", xp_levels: 20 }, { id: "AED45443B5787F76", type: "item", item: { count: 4, id: "numismatics:cog" } }]
 		}
 	]
 }
