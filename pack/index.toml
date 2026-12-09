@@ -393,6 +393,10 @@ file = "kubejs/server_scripts/dragonfall_recipes.js"
 hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
+file = "kubejs/server_scripts/dragonfall_recruits_patrols.js"
+hash = "c4c7ddd3b33da9cba6e2c9ddb06ac2d53e1048080ec71e3a664e4af2868b3608"
+
+[[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
 hash = "b3bc10fee3aa948b424d241b8f58a031d31d22a8dbf8b9474c185aab202d1751"
 
