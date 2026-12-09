@@ -10,7 +10,9 @@
 - ธีม เนื้อเรื่อง และเส้นทางเควส: [docs/THEME.md](docs/THEME.md)
 - บอสเก่งขึ้นตามจำนวนผู้เล่น (ตัวเลขและวิธีปรับ): [docs/BOSS_SCALING.md](docs/BOSS_SCALING.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
+- แผงควบคุมเซิร์ฟเวอร์ผ่านเว็บ (เปิด/ปิด/รีสตาร์ท คอนโซล ตั้งเวลา): [docs/ADMIN-PANEL.md](docs/ADMIN-PANEL.md)
 - ปุ่มคีย์ลัดเริ่มต้นของแพ็ค (แก้ปุ่มมอดชนกัน): [docs/KEYBINDS.md](docs/KEYBINDS.md)
+- HUD บนจอ (วันและเวลาในเกม, ฤดู, Act ปัจจุบันของผู้เล่น): ตั้งค่าที่ด้านบนของ [pack/kubejs/client_scripts/dragonfall_hud.js](pack/kubejs/client_scripts/dragonfall_hud.js)
 
 ## โครงสร้าง repo
 
@@ -20,6 +22,7 @@
 | `pack/` | โฟลเดอร์ [packwiz](https://packwiz.infra.link/) (pack.toml, index.toml, mods/*.pw.toml, config/, kubejs/) |
 | `pack/config/ftbquests/` | เควส FTB Quests (สร้างจาก `tools/gen_quests.py`) |
 | `pack/kubejs/server_scripts/` | สูตรคราฟต์ข้ามมอด (KubeJS + KubeJS Create) |
+| `pack/kubejs/client_scripts/` | HUD บนจอฝั่ง client (`dragonfall_acts.js` สร้างจาก `tools/gen_quests.py`) |
 | `server/` | start script, `server.properties`, `user_jvm_args.txt` สำหรับเซิร์ฟเวอร์ |
 | `scripts/sync-mods.sh` | อ่าน `mods.csv` แล้วสร้าง metadata ของ packwiz ตามเวอร์ชันที่ล็อก |
 | `scripts/build.sh` | สร้าง `.mrpack` (Prism/Modrinth App), `-curseforge.zip` (CurseForge app) และ `-server.zip` |

@@ -9,6 +9,11 @@
 `allow-flight=true` is already set in `server.properties` because airships and jetpacks need it.
 Client-only mods (shaders, minimap, Sodium/Iris...) are NOT in this server folder on purpose.
 
+## Web admin panel (optional)
+Use MCSManager (free, has a Thai UI) to start/stop/restart, use the console, schedule restarts and manage files from a browser.
+In the panel set the start command to `panel-start.bat` (Windows) or `bash panel-start.sh` (Linux) and the stop command to `stop`.
+Do not use `start.bat` there: its `pause` blocks the panel. Full guide (Thai): docs/ADMIN-PANEL.md in the repo.
+
 ## Auto update / อัปเดตอัตโนมัติ
 
 If this folder has `pack-url.txt`, every start of `start.bat` / `start.sh` checks the published modpack first.

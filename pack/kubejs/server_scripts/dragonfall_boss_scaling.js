@@ -60,9 +60,19 @@ function dfTypeId(entity) {
   return s.indexOf(':') > 0 ? s : String(DF_BuiltIn.ENTITY_TYPE.getKey(t))
 }
 
-// KubeJS may expose getStringUUID() only as a property
+// A key that tells entities apart. KubeJS hides some getters behind properties (getStringUUID() was "not a
+// function" in the tick), so try the forms in turn and fall back to the numeric entity id.
 function dfEntityKey(e) {
-  return String(typeof e.getStringUUID === 'function' ? e.getStringUUID() : e.stringUUID)
+  const tries = [
+    () => e.getStringUUID(), () => e.stringUUID, () => e.getUUID(), () => e.uuid, () => e.UUID,
+    () => e.getId(), () => e.id,
+  ]
+  for (let i = 0; i < tries.length; i++) {
+    let v = null
+    try { v = tries[i]() } catch (err) { v = null }
+    if (v != null && String(v) !== 'undefined' && String(v) !== '') return String(v)
+  }
+  return 'unknown'
 }
 
 function dfIsBoss(entity) {
@@ -98,10 +108,12 @@ function dfBossSelfTest(event) {
   const okSolo = Math.abs(boss.getMaxHealth() - base) < 0.01 && Math.abs(boss.getHealth() - base / 2) < 0.01
   // a plain mob goes through the #c:bosses tag check and the UUID key, like the per-tick scan does
   const mob = DF_BuiltIn.ENTITY_TYPE.get(DF_RL.parse('minecraft:zombie')).create(level)
-  const okMob = dfIsBoss(mob) === false && dfEntityKey(mob).length > 30
+  const mobBoss = dfIsBoss(mob)
+  const mobKey = dfEntityKey(mob)
+  const okMob = String(mobBoss) === 'false' && mobKey !== 'unknown' && mobKey !== dfEntityKey(boss)
   mob.discard()
   if (okUp && okSolo && okMob && dfIsBoss(boss)) console.info('[Dragonfall] boss scaling self-test ok')
-  else console.error(`[Dragonfall] boss scaling self-test FAILED: base ${base}, up ${okUp}, solo ${okSolo}, plain mob ${okMob}`)
+  else console.error(`[Dragonfall] boss scaling self-test FAILED: base ${base}, up ${okUp}, solo ${okSolo}, plain mob ${okMob} (zombie counted as boss: ${mobBoss}, key ${mobKey})`)
   boss.discard()
 }
 

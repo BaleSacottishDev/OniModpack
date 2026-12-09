@@ -59,9 +59,9 @@ if [ "$WHAT" = server ] || [ "$WHAT" = all ]; then
   cp pack/pack.toml "$SRV/pack-installed.toml"
   # PACK_URL = public URL of the published pack.toml (see scripts/publish-pack.sh); empty = no auto update
   if [ -n "${PACK_URL:-}" ]; then printf '%s\r\n' "$PACK_URL" > "$SRV/pack-url.txt"; fi
-  cp server/start.sh server/start.bat server/server.properties server/README-SERVER.md "$SRV/"
+  cp server/start.sh server/start.bat server/panel-start.sh server/panel-start.bat server/server.properties server/README-SERVER.md "$SRV/"
   cat server/user_jvm_args.txt > "$SRV/user_jvm_args.txt"
-  chmod +x "$SRV/start.sh" "$SRV/run.sh" 2>/dev/null || true
+  chmod +x "$SRV/start.sh" "$SRV/panel-start.sh" "$SRV/run.sh" 2>/dev/null || true
   (cd "$SRV" && zip -qr "$OUT/$NAME-$VER-server.zip" .)
 fi
 ls -lh "$OUT"

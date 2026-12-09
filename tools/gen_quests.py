@@ -422,7 +422,62 @@ ARMORY = dict(file='armory', title='Side Chapter: Armory, Magic and Companions',
   Q('east_magic', 'Magic of the East', 'irons_spellbooks:inscription_table',
     ['ISS: Magic From The East adds Eastern schools of magic and spells. Learn 1 spell from them, then press the checkmark'], [C()], [XP(300)], ['act2_done'], 4, 13),
  ])
-SIDES = [FACTIONS, ARMORY]
+
+# ---- side chapter: Bloodline of the Night (Vampirism; v0.10.8) ----
+# Vampires come only from Vampirism: Neo Origins' Vampire race is hidden (config/neoorigins/content.toml) and
+# players who had it are moved off it (dragonfall_vampire_origin.js). Pick ONE line: vampire or hunter.
+NIGHT = dict(file='bloodline', title='Side Chapter: Bloodline of the Night', icon='vampirism:vampire_fang', side=True,
+  sub='Become a vampire or hunt them: Vampirism is the only way to vampirism', final=None, quests=[
+  Q('night_intro', 'Bloodline of the Night', 'vampirism:vampire_fang',
+    ['In this world, vampires come from one place only: the Vampirism curse (the Neo Origins Vampire race is gone)',
+     'Pick &lONE&r of the two lines: walk the night as a vampire, or hunt them as a vampire hunter',
+     'Vampires drink blood instead of eating, burn in the sun and get strong skills. The pack keeps vampires free of thirst, body temperature and stamina loss (Survive)',
+     '&cOnce you complete one line\'s first quest, the other line is locked&r'], [C()], [XP(100)], ['origin'], 0, 0, 'gear', max_deps=1),
+  # vampire line (top)
+  Q('v_curse', 'The Sanguine Curse', 'vampirism:vampire_book',
+    ['Get bitten by a vampire (they roam at night and in Vampire Forests) or use a Sanguinare injection',
+     'When the Sanguinare Vampiris effect ends you become a vampire. Then press the checkmark'], [C()], [XP(200)], ['night_intro'], 2, -2),
+  Q('v_blood', 'First Taste', 'vampirism:blood_bottle',
+    ['Your hunger bar is now a blood bar. Bite animals or villagers (default key: V) to drink',
+     'Fill a Blood Bottle (drink from a creature while holding a Glass Bottle, or use a Blood Grinder)'],
+    [I('vampirism:blood_bottle')], [XP(200)], ['v_curse'], 4, -3),
+  Q('v_coffin', 'Sleep by Day', 'vampirism:coffin_red',
+    ['Vampires cannot sleep in beds. Craft a Coffin and sleep through the day, away from the sun'], [C()], [XP(200)], ['v_curse'], 4, -1),
+  Q('v_fang', 'Fangs of the Kin', 'vampirism:vampire_fang', ['Collect Vampire Fangs from other vampires'],
+    [I('vampirism:vampire_fang', 8)], [XP(300)], ['v_blood'], 6, -3),
+  Q('v_altar', 'Altar of Inspiration', 'vampirism:altar_inspiration',
+    ['Level up with an Altar of Inspiration: fill it with blood and use it at night'],
+    [I('vampirism:altar_inspiration')], [XP(300)], ['v_fang', 'v_coffin'], 8, -2),
+  Q('v_infusion', 'Altar of Infusion', 'vampirism:altar_infusion',
+    ['Higher levels need the Altar of Infusion, Pure Blood and a ritual structure (see the Vampire Book)'],
+    [I('vampirism:altar_infusion')], [LV(10)], ['v_altar', 'act2_done'], 10, -2),
+  Q('v_baron', 'The Vampire Baron', 'vampirism:pure_blood_0',
+    ['Vampire Barons rule the Vampire Forests and drop Pure Blood. Defeat one'],
+    [K('vampirism:vampire_baron')], [LV(10)], ['v_infusion'], 12, -2),
+  Q('v_lord', 'Lord of the Night', 'vampirism:vampire_fang',
+    ['Reach the highest vampire level and take your first Lord title (Vampirism lord tasks), then press the checkmark'],
+    [C()], [LV(20)], ['v_baron', 'act4_done'], 14, -2, 'hexagon'),
+  # hunter line (bottom)
+  Q('h_oath', 'Hunter\'s Oath', 'vampirism:hunter_intel_0',
+    ['Become a vampire hunter: talk to a Hunter Trainer in a hunter camp, or use a Garlic injection',
+     'You cannot be both a vampire and a hunter. Press the checkmark once you are a hunter'], [C()], [XP(200)], ['night_intro'], 2, 2),
+  Q('h_garlic', 'Garlic Harvest', 'vampirism:garlic', ['Garlic hurts vampires. Grow or find Garlic'],
+    [I('vampirism:garlic', 16)], [XP(200)], ['h_oath'], 4, 1),
+  Q('h_table', 'The Hunter Table', 'vampirism:hunter_table', ['Craft a Hunter Table to level up as a hunter'],
+    [I('vampirism:hunter_table')], [XP(300)], ['h_oath'], 4, 3),
+  Q('h_stake', 'Wooden Stake', 'vampirism:stake', ['A stake kills a weakened vampire in one hit'],
+    [I('vampirism:stake')], [XP(200)], ['h_garlic'], 6, 1),
+  Q('h_crossbow', 'Hunter\'s Crossbow', 'vampirism:basic_crossbow', ['Craft a Basic Crossbow (Hunter Weapon Table)'],
+    [I('vampirism:basic_crossbow')], [XP(300)], ['h_table'], 6, 3),
+  Q('h_slay', 'Night Watch', 'vampirism:vampire_fang', ['Slay 10 vampires'],
+    [K('vampirism:vampire', 10)], [XP(500)], ['h_stake', 'h_crossbow'], 8, 2),
+  Q('h_baron', 'Baron Slayer', 'vampirism:pure_blood_0', ['Hunt down and defeat a Vampire Baron'],
+    [K('vampirism:vampire_baron')], [LV(10)], ['h_slay', 'act2_done'], 10, 2),
+  Q('h_lord', 'Master Hunter', 'vampirism:hunter_table',
+    ['Reach the highest hunter level and take your first Lord title (Vampirism lord tasks), then press the checkmark'],
+    [C()], [LV(20)], ['h_baron', 'act4_done'], 12, 2, 'hexagon'),
+ ])
+SIDES = [FACTIONS, ARMORY, NIGHT]
 
 import boss_guide  # in-game boss guide pages + locator rewards (tools/boss_guide.py)
 boss_guide.apply(CHAPTERS)
@@ -535,7 +590,7 @@ SIDES = [BOUNTY, MARKET] + SIDES
 
 # ---- chapter groups: main story stays on top (no group), side lines are folded into groups ----
 GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('kingdom', 'Kingdom (Optional)')]
-FACTIONS['group'] = ARMORY['group'] = 'world'
+FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'
 for c in KINGDOM: c['group'] = 'kingdom'
 
 # ---- dimension locks: a dimension opens once the act before it is done (KubeJS, dragonfall_dimension_lock.js) ----
@@ -589,6 +644,7 @@ def write():
         if ch.get('chain'): prev_final[ch['chain']] = ch['final']
     print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + len(SIDES), total, os.path.normpath(OUT)))
     write_kubejs()
+    write_hud_acts()
 
 KJS = os.path.join(os.path.dirname(__file__), '..', 'pack', 'kubejs', 'server_scripts')
 
@@ -653,6 +709,15 @@ const DF_BOSS_COINS = %s
 const DF_COINS = ['spur', 'bevel', 'sprocket', 'cog', 'crown', 'sun']
 const DF_COIN_STEP = [8, 2, 4, 8, 8]  // 8 spur = bevel, 2 bevel = sprocket, 4 sprocket = cog, 8 cog = crown, 8 crown = sun
 
+// Rhino reports const/let declared directly inside a try block as "redeclaration of var" (every death after the first),
+// so the try body lives in its own function.
+function dfCoinDrop(event, entity) {
+  const killer = event.source.player
+  if (killer && entity.isMonster() && Math.random() < 0.15) {
+    killer.give(Item.of('numismatics:spur', 1 + Math.floor(Math.random() * 2)))
+  }
+}
+
 EntityEvents.death(event => {
   const entity = event.entity
   const boss = DF_BOSS_COINS[String(entity.getEncodeId())]
@@ -666,10 +731,7 @@ EntityEvents.death(event => {
     return
   }
   try {
-    const killer = event.source.player
-    if (killer && entity.isMonster() && Math.random() < 0.15) {
-      killer.give(Item.of('numismatics:spur', 1 + Math.floor(Math.random() * 2)))
-    }
+    dfCoinDrop(event, entity)
   } catch (e) {
     console.error(`[Dragonfall] coin drop failed: ${e}`)
   }
@@ -685,6 +747,20 @@ ServerEvents.recipes(event => {
   }
 })
 ''' % json.dumps(BOSS_COINS, indent=1, sort_keys=True))
+
+
+KJS_CLIENT = os.path.join(os.path.dirname(__file__), '..', 'pack', 'kubejs', 'client_scripts')
+
+def write_hud_acts():
+    """Act list for the on-screen HUD (pack/kubejs/client_scripts/dragonfall_hud.js): the player's act is the first
+    main-story act whose final quest the team has not finished yet."""
+    import json
+    acts = [[qid('quest', ch['final']), ch['title']] for ch in MAIN_ACTS]
+    os.makedirs(KJS_CLIENT, exist_ok=True)
+    with open(os.path.join(KJS_CLIENT, 'dragonfall_acts.js'), 'w', encoding='utf-8') as f:
+        f.write('// GENERATED by tools/gen_quests.py (write_hud_acts) - do not edit by hand.\n'
+                '// Main-story acts in order: [final quest id, chapter title]. Read by dragonfall_hud.js.\n'
+                'const DF_HUD_ACTS = %s\n' % json.dumps(acts, indent=1))
 
 if __name__ == '__main__':
     write()
