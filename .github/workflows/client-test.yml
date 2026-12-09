@@ -55,6 +55,28 @@ jobs:
           kill $SERVE_PID || true
           echo "client mods: $(ls run/mods/*.jar | wc -l)"
 
+      - name: Close the Neo Origins picker so the test can finish
+        run: |
+          # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
+          # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.)
+          mkdir -p run/kubejs/client_scripts
+          cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
+          let dfCiWorldTicks = 0
+          let dfCiClosed = false
+          ClientEvents.tick(event => {
+            if (dfCiClosed) return
+            const mc = Client
+            if (mc.player == null) return
+            if (++dfCiWorldTicks < 600) return
+            const screen = mc.screen
+            if (screen != null && String(screen).indexOf('OriginSelectionScreen') >= 0) {
+              mc.setScreen(null)
+              dfCiClosed = true
+              console.info('[Dragonfall CI] closed the Neo Origins picker so mc-runtime-test can finish')
+            }
+          })
+          JS
+
       - name: Run client (HeadlessMC + mc-runtime-test)
         uses: headlesshq/mc-runtime-test@4.5.1
         env:
@@ -73,6 +95,8 @@ jobs:
         run: |
           ls run/crash-reports 2>/dev/null && for f in run/crash-reports/*.txt; do echo "=== $f"; sed -n '1,80p' "$f"; done || echo "no crash reports"
           grep -nE 'Exception caught during firing|Duplicate client extensions|ModLoadingException' run/logs/latest.log | head -n 20 || true
+          echo "=== Default Options key bindings (debug.log)"
+          grep -hF '[defaultoptions/]' run/logs/debug.log 2>/dev/null | grep -vF 'No default key mapping configured' | head -n 600 || true
 
       - name: Upload client logs
         if: always()

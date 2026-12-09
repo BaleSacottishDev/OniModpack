@@ -1,0 +1,399 @@
+mod	class	new	strings	ints	statics	names
+aether	com/aetherteam/aether/client/AetherKeys.class	net/minecraft/client/KeyMapping	key.aether.open_accessories.desc | key.aether.category	73		Open/Close Accessories Inventory; Aether
+aether	com/aetherteam/aether/client/AetherKeys.class	net/minecraft/client/KeyMapping	key.aether.gravitite_jump_ability.desc | key.aether.category	32		Activate Gravitite Jump; Aether
+aether	com/aetherteam/aether/client/AetherKeys.class	net/minecraft/client/KeyMapping	key.aether.invisibility_toggle.desc | key.aether.category	86		Toggle Invisibility; Aether
+aether	com/aetherteam/aether/client/gui/screen/inventory/AetherAccessoriesScreen.class	net/minecraft/client/gui/components/ImageButton		142 2 22 20 18	RecipeBookComponent.RECIPE_BUTTON_SPRITES	
+aether	com/aetherteam/aether/client/gui/screen/inventory/AetherAccessoriesScreen.class	net/minecraft/world/inventory/Slot		0 172 142	DESTROY_ITEM_CONTAINER	
+aether	io/wispforest/accessories/client/gui/AccessoriesExperimentalScreen.class	io/wispforest/accessories/client/gui/components/ExtendedScrollContainer		24 78 2 2 1 1 2 2 2 0	ScrollContainer$ScrollDirection.VERTICAL	
+aether	io/wispforest/accessories/neoforge/client/AccessoriesClientForge.class	net/minecraft/client/KeyMapping	accessories.key.open_accessories_screen | accessories.key.category.accessories	72		Open Accessories Screen; Accessories
+apotheosis	dev/shadowsoffire/apotheosis/client/AdventureKeys.class	net/minecraft/client/KeyMapping	key | toggle_radial_mining | key.categories.apotheosis	79	KeyConflictContext.IN_GAME KeyModifier.CONTROL InputConstants$Type.KEYSYM	Apotheosis
+apotheosis	dev/shadowsoffire/apotheosis/client/AdventureKeys.class	net/minecraft/client/KeyMapping	key.categories.apotheosis	75	AttributeToggleAffix.TOGGLE_KEY KeyConflictContext.IN_GAME KeyModifier.CONTROL InputConstants$Type.KEYSYM	Apotheosis
+apotheosis	dev/shadowsoffire/apotheosis/client/AdventureKeys.class	net/minecraft/client/KeyMapping	key | open_world_tier_select | key.categories.apotheosis	84	KeyConflictContext.IN_GAME KeyModifier.CONTROL InputConstants$Type.KEYSYM	Apotheosis
+apotheosis	dev/shadowsoffire/apotheosis/client/AdventureKeys.class	net/minecraft/client/KeyMapping	key | link_item_to_chat | key.categories.apotheosis	84	KeyConflictContext.GUI KeyModifier.SHIFT InputConstants$Type.KEYSYM	Apotheosis
+apotheosis	dev/shadowsoffire/apotheosis/client/AdventureKeys.class	net/minecraft/client/KeyMapping	key | compare_equipment | key.categories.apotheosis	340	KeyConflictContext.GUI KeyModifier.NONE InputConstants$Type.KEYSYM	Apotheosis
+apotheosis	dev/shadowsoffire/apotheosis/client/AdventureModuleClient.class	java/lang/StringBuilder	Missing Affix Lang Keys:\n			
+apotheosis	dev/shadowsoffire/apotheosis/socket/gem/storage/GemCaseScreen.class	net/minecraft/client/gui/components/EditBox		16 16 110 11		
+apotheosis	dev/shadowsoffire/apotheosis/socket/gem/storage/GemCaseScreen.class	net/minecraft/client/renderer/Rect2i		65 16 65 193		
+apothic-enchanting	dev/shadowsoffire/apothic_enchanting/library/EnchLibraryScreen.class	net/minecraft/client/gui/components/EditBox		16 16 110 11		
+balm	net/blay09/mods/kuma/VanillaManagedKeyMapping.class	java/lang/UnsupportedOperationException	Vanilla key bindings cannot be modified			
+better-combat	net/bettercombat/client/Keybindings.class	net/minecraft/client/KeyMapping	keybinds.bettercombat.feint | Better Combat		InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Feint
+better-combat	net/bettercombat/client/Keybindings.class	net/minecraft/client/KeyMapping	keybinds.bettercombat.toggle_mine_with_weapons | Better Combat		InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Toggle Mine with weapons
+better-modlist	com/terraformersmc/mod_menu/event/ModMenuEventHandler.class	com/terraformersmc/mod_menu/gui/widget/ModMenuButtonWidget		2 100 24 200 20 1		
+better-modlist	com/terraformersmc/mod_menu/event/ModMenuEventHandler.class	com/terraformersmc/mod_menu/gui/widget/ModMenuButtonWidget		2 2 98 20 1		
+better-modlist	com/terraformersmc/mod_menu/event/ModMenuEventHandler.class	com/terraformersmc/mod_menu/gui/widget/ModMenuButtonWidget		2 100 98 20 1		
+better-modlist	com/terraformersmc/mod_menu/event/ModMenuEventHandler.class	com/terraformersmc/mod_menu/gui/widget/UpdateCheckerTexturedButtonWidget		2 104 20 20 0 0 20 32 64 1	MODS_BUTTON_TEXTURE	
+better-modlist	com/terraformersmc/mod_menu/event/ModMenuEventHandler.class	com/terraformersmc/mod_menu/event/ModMenuEventHandler$1	key.better_modlist.open_menu | key.categories.misc	-1	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	
+bloodlines	com/thedrofdoctoring/bloodlines/client/core/BloodlinesKeys.class	net/minecraft/client/KeyMapping	keys.bloodines.devour_soul | keys.bloodlines.category	86	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Devour Soul; Bloodlines
+bossesrise	net/unusual/block_factorys_bosses/init/BossesRiseKeyMappings.class	net/unusual/block_factorys_bosses/init/BossesRiseKeyMappings$1	key.block_factorys_bosses.dodge_roll | key.categories.movement	90		Dodge Roll
+carry-on	tschipp/carryon/client/keybinds/CarryOnKeybinds.class	tschipp/carryon/client/keybinds/ConflictFreeKeyMapping	key.carry.desc | key.carry.category	340		Carry; Carry On
+carry-on	tschipp/carryon/client/keybinds/CarryOnKeybinds.class	tschipp/carryon/client/keybinds/ConflictFreeKeyMapping	key.carry.desc | Forge | key.carry.category	340	Services.PLATFORM InputConstants.UNKNOWN	Carry; Carry On
+cataclysm-spellbooks	net/acetheeldritchking/cataclysm_spellbooks/items/armor/CursiumMageArmorItem.class	net/minecraft/world/effect/MobEffectInstance		160	MobEffects.GLOWING	
+cataclysm-spellbooks	net/acetheeldritchking/cataclysm_spellbooks/items/armor/CursiumMageElytraArmorItem.class	net/minecraft/world/effect/MobEffectInstance		160	MobEffects.GLOWING	
+cataclysm-spellbooks	net/acetheeldritchking/cataclysm_spellbooks/items/armor/MechanicalFlightArmorItem.class	net/minecraft/world/effect/MobEffectInstance		200	MobEffectRegistry.GUIDING_BOLT	
+cataclysm-spellbooks	net/acetheeldritchking/cataclysm_spellbooks/items/armor/MechanicalFlightArmorItem.class	com/github/L_Ender/cataclysm/client/particle/Options/RingParticleOptions		40 86 236 204 0 2		
+cataclysm-spellbooks	net/acetheeldritchking/cataclysm_spellbooks/items/armor/MechanicalFlightArmorItem.class	com/github/L_Ender/cataclysm/client/particle/Options/RingParticleOptions		40 86 236 204 0 2		
+controlling	com/blamejared/controlling/client/NewKeyBindsScreen.class	java/lang/IllegalStateException	keyBindsList(\'%s\') was not an instance of CustomList! You\'re either too early or another mod is messing with things.	1 0		
+controlling	com/blamejared/controlling/client/FreeKeysList.class	com/blamejared/controlling/client/FreeKeysList$HeaderEntry	Available Keys			
+copycats	com/copycatsplus/copycats/neoforge/CCKeysImpl.class	net/minecraft/client/KeyMapping	Copycats			
+corpse	de/maxhenkel/corpse/Main.class	net/minecraft/client/KeyMapping	key.corpse.death_history | key.categories.misc	85		Open Player Death History
+create-aeronautics-climbable-rope	dev/matejhozlar/climbableropes/client/ClimbableRopesKeybinds.class	net/minecraft/client/KeyMapping	key.climbable_ropes.lock_rope_camera | key.categories.climbable_ropes	342	InputConstants$Type.KEYSYM	Lock Rope Camera; Climbable Ropes
+create-aeronautics	dev/simulated_team/simulated/index/SimKeys.class	net/createmod/catnip/client/ConflictSafeKeyMapping	Create Simulated			
+create-aeronautics	dev/simulated_team/simulated/index/SimKeys.class	net/minecraft/client/KeyMapping	Create Simulated			
+create-aeroworks	com/mred231/aeroworks/AeroworksKeys.class	net/minecraft/client/KeyMapping	key.aeroworks.joystick.free_camera | key.categories.aeroworks	340	JOYSTICK_ACTIVE_CONTEXT InputConstants$Type.KEYSYM	Free Camera While Controlling Joystick; Aeroworks
+create-big-cannons	rbasamoyai/createbigcannons/multiloader/IndexPlatform.class	net/minecraft/client/KeyMapping	key.createbigcannons.category			Create Big Cannons
+create-dreams-and-desires	dev/lopyluna/dndesires/register/client/DesiresKeys.class	net/minecraft/client/KeyMapping	DnDesires			
+create-encased	fr/iglee42/createcasing/registries/EncasedKeys.class	net/createmod/catnip/client/ConflictSafeKeyMapping	Create Encased			
+create-encased	fr/iglee42/createcasing/registries/EncasedKeys.class	net/minecraft/client/KeyMapping	Create Encased			
+create-jetpack	com/possible_triangle/flightlib/logic/ControlManager.class	net/minecraft/client/KeyMapping	toLowerCase(...) | key.categories.movement.jetpack	-1	Locale.ROOT InputConstants$Type.KEYSYM	Jetpack
+create-railways-navigator	de/mrjulsen/crn/client/input/ModKeys.class	net/minecraft/client/KeyMapping	key.createrailwaysnavigator.route_overlay_options | category.createrailwaysnavigator.crn	82	InputConstants$Type.KEYSYM	Show Route Overlay Options; Create Railways Navigator
+create-steam-n-rails-1.21.1	com/railwayteam/railways/registry/CRKeys.class	net/minecraft/client/KeyMapping	Steam \'n\' Rails			
+create-stuff-additions	net/furtitwo/createstuffadditions/init/CreateSaModKeyMappings.class	net/furtitwo/createstuffadditions/init/CreateSaModKeyMappings$1	key.create_sa.flying | key.categories.movement	32		Flying
+create-stuff-additions	net/furtitwo/createstuffadditions/init/CreateSaModKeyMappings.class	net/furtitwo/createstuffadditions/init/CreateSaModKeyMappings$2	key.create_sa.increase_reach | key.categories.gameplay	265		Increase Drone Reach
+create-stuff-additions	net/furtitwo/createstuffadditions/init/CreateSaModKeyMappings.class	net/furtitwo/createstuffadditions/init/CreateSaModKeyMappings$3	key.create_sa.decrease_reach | key.categories.gameplay	264		Decrease Drone Reach
+create-tweaked-controllers	com/getitemfromblock/create_tweaked_controllers/config/ModKeyMappings.class	net/minecraft/client/KeyMapping	Create: Tweaked Controllers			
+create-tweaked-controllers	com/getitemfromblock/create_tweaked_controllers/controller/ControlProfile.class	com/getitemfromblock/create_tweaked_controllers/input/KeyboardInput		16 65 87		
+create-tweaked-controllers	com/getitemfromblock/create_tweaked_controllers/controller/ControlProfile.class	com/getitemfromblock/create_tweaked_controllers/input/KeyboardInput		23 66 78		
+create-tweaked-controllers	com/getitemfromblock/create_tweaked_controllers/controller/ControlProfile.class	com/getitemfromblock/create_tweaked_controllers/input/KeyboardInput		15 68 83		
+create	com/simibubi/create/AllKeys.class	net/createmod/catnip/client/ConflictSafeKeyMapping	Create			
+create	com/simibubi/create/AllKeys.class	net/minecraft/client/KeyMapping	Create			
+create	com/simibubi/create/content/redstone/link/controller/LinkedControllerScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		62 24	AllIcons.I_TRASH	
+create	com/simibubi/create/content/redstone/link/controller/LinkedControllerScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		33 24	AllIcons.I_CONFIRM	
+create	com/simibubi/create/content/redstone/link/controller/LinkedControllerScreen.class	net/minecraft/client/renderer/Rect2i		4 44 64 56		
+create	com/simibubi/create/content/logistics/stockTicker/StockKeeperCategoryScreen.class	net/minecraft/client/renderer/Rect2i		40 48 40		
+create	com/simibubi/create/content/logistics/stockTicker/StockKeeperCategoryScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		36 131 59	AllIcons.I_CONFIRM	
+create	com/simibubi/create/content/logistics/stockTicker/StockKeeperCategoryScreen.class	net/minecraft/client/gui/components/EditBox		47 28 124 10		
+create	com/simibubi/create/content/logistics/stockTicker/StockKeeperRequestScreen.class	net/minecraft/client/gui/components/EditBox		71 22 100 9		
+create	com/simibubi/create/content/logistics/stockTicker/StockKeeperRequestScreen.class	com/simibubi/create/content/logistics/AddressEditBox		27 36 92 10 1		
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		42 30	AllIcons.I_CONFIRM	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/Indicator		21 196	CommonComponents.EMPTY	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		21 196	AllIcons.I_REFRESH	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		45 196	AllIcons.I_PRIORITY_VERY_HIGH	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		63 196	AllIcons.I_PRIORITY_LOW	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	net/minecraft/client/renderer/Rect2i		56 48 48		
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/SelectionScrollInput		56 65 143 16		
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/Label		59 69	CommonComponents.EMPTY	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		56 168 65 22	AllIcons.I_CONFIRM	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/foundation/gui/widget/IconButton		56 45 65 22	AllIcons.I_TRASH	
+create	com/simibubi/create/content/trains/schedule/ScheduleScreen.class	com/simibubi/create/content/trains/schedule/DestinationSuggestions		0 33		
+create	net/createmod/ponder/enums/PonderKeybinds.class	net/createmod/catnip/client/ConflictSafeKeyMapping	key.categories.ponder			Ponder
+create	net/createmod/ponder/foundation/ui/PonderUI.class	net/createmod/ponder/foundation/ui/PonderButton		50 31		
+create	net/createmod/ponder/foundation/ui/PonderButton.class	net/createmod/catnip/theme/Color		255 255 255 150 0 255		
+create	net/createmod/ponder/foundation/ui/PonderButton.class	net/createmod/catnip/theme/Color		155 155 155 150 0 255		
+curios	top/theillusivec4/curios/client/KeyRegistry.class	net/minecraft/client/KeyMapping	key.curios.open.desc | key.curios.category	71		Open/Close Curios Inventory; Curios
+curios	top/theillusivec4/curios/client/gui/CuriosScreen.class	net/minecraft/client/gui/components/ImageButton		104 2 22 20 18	RecipeBookComponent.RECIPE_BUTTON_SPRITES	
+curios	top/theillusivec4/curios/client/gui/CuriosScreen.class	top/theillusivec4/curios/client/gui/RenderButton		12 1 8 8 75 0	CURIO_INVENTORY	
+deep-aether	io/github/razordevs/deep_aether/client/DeepAetherKeys.class	net/minecraft/client/KeyMapping	key.deep_aether.stratus_dash_ability.desc | key.aether.category	82		Activate Stratus Dash
+deep-aether	io/github/razordevs/deep_aether/client/DeepAetherKeys.class	net/minecraft/client/KeyMapping	key.deep_aether.slider_eye_ability | key.aether.category	342		Activate Slider Slam
+deep-aether	io/github/razordevs/deep_aether/client/DeepAetherKeys.class	net/minecraft/client/ToggleKeyMapping	key.deep_aether.toggle_skyjade_transparency | key.aether.category	86		Toggle Skyjade Transparency
+deeperdarker	com/kyanite/deeperdarker/client/Keybinds.class	net/minecraft/client/KeyMapping	key.deeperdarker.boost | key.categories.deeperdarker	66		Boost Soul Elytra; Deeper and Darker
+deeperdarker	com/kyanite/deeperdarker/client/Keybinds.class	net/minecraft/client/KeyMapping	key.deeperdarker.transmit | key.categories.deeperdarker	86		Use Sculk Transmitter; Deeper and Darker
+deployer	net/liukrast/deployer/lib/registry/DeployerKeys.class	net/minecraft/client/KeyMapping	Deployer			
+diegesis	com/pockyl/diegesis/impl/client/focus/FocusScreen.class	java/util/ArrayList		263 262 265 264		
+dragonlib	de/mrjulsen/mcdragonlib/client/gui/v2/window/DLHudManager.class	net/minecraft/client/KeyMapping	key.dragonlib.overlay_interaction_mode | category.dragonlib.keybinds	-1	InputConstants$Type.KEYSYM	Toggle Overlay Interaction Mode; DragonLib Actions
+familiarslib	net/alshanex/familiarslib/event/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	familiar_quick_summon_%d | key.familiarslib.quick_summoning_keys	1 0	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Quick summon keys
+familiarslib	net/alshanex/familiarslib/event/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	summoning_key | key.familiarslib.summoning_keys	88	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	FamiliarLib
+familiarslib	net/alshanex/familiarslib/event/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	screen_key | key.familiarslib.summoning_keys	72	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	FamiliarLib
+ftb-library-forge	dev/ftb/mods/ftblibrary/util/neoforge/InputImpl.class	net/minecraft/client/KeyMapping		1 1		
+ftb-quests-forge	dev/ftb/mods/ftbquests/client/FTBQuestsKeyMappings.class	dev/ftb/mods/ftblibrary/util/input/KeyMappingConfig$TypedKey		-1	InputConstants$Type.KEYSYM	
+ftb-quests-forge	dev/ftb/mods/ftbquests/client/FTBQuestsKeyMappings.class	dev/ftb/mods/ftblibrary/util/input/KeyMappingConfig	quests | ftbquests	-1	InputConstants$Type.KEYSYM KeyModifier.NONE KeyConflict.IN_GAME	FTB Quests
+ftb-teams-forge	dev/ftb/mods/ftbteams/client/FTBTeamsClient.class	net/minecraft/client/KeyMapping	key.ftbteams.open_gui | key.categories.ftbteams	-1	InputConstants$Type.KEYSYM	Open Teams GUI; FTB Teams
+hazentouvelib	net/hazen/hazentouvelib/Registries/HLKeybinds.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	ability_1 | key.hazentouvelib.group	72	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	HazentouveLib Abilities
+hazentouvelib	net/hazen/hazentouvelib/Registries/HLKeybinds.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	ability_2 | key.hazentouvelib.group	89	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	HazentouveLib Abilities
+hazentouvelib	net/hazen/hazentouvelib/Registries/HLKeybinds.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	ability_3 | key.hazentouvelib.group	90	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	HazentouveLib Abilities
+hazentouvelib	net/hazen/hazentouvelib/Registries/HLKeybinds.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	ability_4 | key.hazentouvelib.group	78	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	HazentouveLib Abilities
+hazentouvelib	net/hazen/hazentouvelib/Registries/HLKeybinds.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	ability_5 | key.hazentouvelib.group	73	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	HazentouveLib Abilities
+hypertube	com/pedrorok/hypertube/registry/ModKeybinds.class	net/minecraft/client/KeyMapping	key.categories.hypertube			Create: Hypertube
+iceandfire-ce	com/iafenvoy/iceandfire/registry/IafKeyMappings.class	net/minecraft/client/KeyMapping	key.dragon_fireAttack | key.categories.gameplay	82		Dragon Breath
+iceandfire-ce	com/iafenvoy/iceandfire/registry/IafKeyMappings.class	net/minecraft/client/KeyMapping	key.dragon_strike | key.categories.gameplay	71		Dragon Strike
+iceandfire-ce	com/iafenvoy/iceandfire/registry/IafKeyMappings.class	net/minecraft/client/KeyMapping	key.dragon_down | key.categories.gameplay	88		Dragon Down
+iceandfire-ce	com/iafenvoy/iceandfire/registry/IafKeyMappings.class	net/minecraft/client/KeyMapping	key.dragon_change_view | key.categories.gameplay	296		Change 3rd person camera for dragon
+inventory-profiles-next	org/anti_ad/mc/ipnext/event/autorefill/AutoRefillHandler.class	kotlin/ranges/IntRange		36 40		
+inventory-profiles-next	org/anti_ad/mc/ipnext/event/autorefill/AutoRefillHandler.class	org/anti_ad/mc/common/math2d/Rectangle		8 8 32 32		
+inventory-profiles-next	org/anti_ad/mc/ipnext/event/autorefill/AutoRefillHandler.class	org/anti_ad/mc/common/vanilla/render/glue/Sprite		8 8 32 32		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/ItemType		0 0 112		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/ItemType		0 0 112		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/ItemType		0 0 112		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/MutableItemStack		0 0 112 4		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/ItemType		0 0 112		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/ItemType		0 0 112		
+inventory-profiles-next	org/anti_ad/mc/ipnext/ingame/VanillaAccessorsKt.class	org/anti_ad/mc/ipnext/item/MutableItemStack		0 0 112 4		
+iris	net/irisshaders/iris/Iris.class	net/minecraft/client/KeyMapping	iris.keybind.reload | iris.keybinds	82	InputConstants$Type.KEYSYM	Reload Shaders; Iris
+iris	net/irisshaders/iris/Iris.class	net/minecraft/client/KeyMapping	iris.keybind.toggleShaders | iris.keybinds	75	InputConstants$Type.KEYSYM	Toggle Shaders; Iris
+iris	net/irisshaders/iris/Iris.class	net/minecraft/client/KeyMapping	iris.keybind.shaderPackSelection | iris.keybinds	79	InputConstants$Type.KEYSYM	Shaderpack Selection Screen; Iris
+iris	net/irisshaders/iris/Iris.class	net/minecraft/client/KeyMapping	iris.keybind.wireframe | iris.keybinds		InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Wireframe (SP only); Iris
+irons-lib	io/redspace/ironslib/statue/block/statue_block/StatuePoseScreen.class	io/redspace/ironslib/util/ScrollState		162 54 18		
+irons-lib	io/redspace/ironslib/statue/block/statue_block/StatuePoseScreen.class	io/redspace/ironslib/statue/block/statue_block/StatuePoseScreen$PoseOption		36 54		
+irons-lib	io/redspace/ironslib/statue/block/statue_block/StatuePoseScreen.class	io/redspace/ironslib/statue/block/statue_block/StatuePoseScreen$1		8 108 22 24 162 22 22 22		
+irons-spells-n-spellbooks	io/redspace/ironsspellbooks/player/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	spell_quick_cast_%d | key.irons_spellbooks.group_2	1 0	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Iron's Spells 'n Spellbooks - Quick Cast
+irons-spells-n-spellbooks	io/redspace/ironsspellbooks/player/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	spell_wheel | key.irons_spellbooks.group_1	82	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Iron's Spells 'n Spellbooks - General
+irons-spells-n-spellbooks	io/redspace/ironsspellbooks/player/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	spell_wheel_toggle | key.irons_spellbooks.group_1		KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Iron's Spells 'n Spellbooks - General
+irons-spells-n-spellbooks	io/redspace/ironsspellbooks/player/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	spellbook_cast | key.irons_spellbooks.group_1	86	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Iron's Spells 'n Spellbooks - General
+irons-spells-n-spellbooks	io/redspace/ironsspellbooks/player/KeyMappings.class	io/redspace/ironsspellbooks/player/ExtendedKeyMapping	spell_bar_modifier | key.irons_spellbooks.group_1	342	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Iron's Spells 'n Spellbooks - General
+jade	snownee/jade/gui/BaseOptionsScreen.class	snownee/jade/gui/config/OptionsNav		120 32 18 18 18		
+jade	snownee/jade/gui/BaseOptionsScreen.class	snownee/jade/gui/BaseOptionsScreen$1	gui.jade.search	0 0 120 18		Search
+jade	snownee/jade/gui/WailaConfigScreen.class	snownee/jade/gui/config/OptionsList		120 32 0 26	Jade.CONFIG	
+jade	snownee/jade/gui/WailaConfigScreen.class	snownee/jade/gui/config/OptionButton	overlay_pos	100 20		
+jade	snownee/jade/gui/WailaConfigScreen.class	snownee/jade/gui/config/OptionButton		100 20		
+jade	snownee/jade/util/ClientProxy.class	net/minecraft/client/KeyMapping	modmenu.nameTranslation.jade		KeyConflictContext.IN_GAME KeyModifier.NONE InputConstants$Type.KEYSYM	Jade
+jade	snownee/jade/util/ClientProxy.class	net/minecraft/client/renderer/Rect2i		12 182 12	bossbarHeight	
+jei	mezz/jei/gui/config/InternalKeyMappings.class	mezz/jei/common/input/keys/JeiMultiKeyMapping		2 0 1		
+jei	mezz/jei/gui/config/InternalKeyMappings.class	mezz/jei/common/input/keys/JeiMultiKeyMapping		2 0 1		
+jei	mezz/jei/gui/config/InternalKeyMappings.class	mezz/jei/common/input/keys/JeiMultiKeyMapping		2 0 1		
+jei	mezz/jei/gui/config/InternalKeyMappings.class	mezz/jei/common/input/keys/JeiMultiKeyMapping		2 0 1		
+jei	mezz/jei/gui/config/InternalKeyMappings.class	mezz/jei/common/input/keys/JeiMultiKeyMapping	key.jei.internal.enter.key | key.jei.internal.enter.key2	2 0 257 1 335	JeiKeyConflictContext.GUI JeiKeyConflictContext.GUI	
+kubejs	dev/latvian/mods/kubejs/client/KeybindRegistryKubeEvent$Builder.class	net/minecraft/client/KeyMapping	key.kubejs.%s	1 0		
+kubejs	dev/latvian/mods/kubejs/client/KubeJSClientEventHandler.class	net/minecraft/client/KeyMapping	key.kubejs.kubedex | key.categories.kubejs	75	KeyConflictContext.UNIVERSAL KeyModifier.NONE InputConstants$Type.KEYSYM	
+l_enders-cataclysm	com/github/L_Ender/cataclysm/init/ModKeybind.class	net/minecraft/client/KeyMapping	key.cataclysm.ability | key.categories.cataclysm	86	InputConstants$Type.KEYSYM	Cataclysm Ability; Cataclysm Key Category
+l_enders-cataclysm	com/github/L_Ender/cataclysm/init/ModKeybind.class	net/minecraft/client/KeyMapping	key.cataclysm.helmet_ability | key.categories.cataclysm	67	InputConstants$Type.KEYSYM	Cataclysm Helmet Ability; Cataclysm Key Category
+l_enders-cataclysm	com/github/L_Ender/cataclysm/init/ModKeybind.class	net/minecraft/client/KeyMapping	key.cataclysm.chestplate_ability | key.categories.cataclysm	89	InputConstants$Type.KEYSYM	Cataclysm Chestplate Ability; Cataclysm Key Category
+l_enders-cataclysm	com/github/L_Ender/cataclysm/init/ModKeybind.class	net/minecraft/client/KeyMapping	key.cataclysm.boots_ability | key.categories.cataclysm	86	InputConstants$Type.KEYSYM	Cataclysm Boots Ability; Cataclysm Key Category
+l_enders-cataclysm	com/github/L_Ender/cataclysm/items/Cursium_Armor.class	net/minecraft/world/effect/MobEffectInstance		160	MobEffects.GLOWING	
+l_enders-cataclysm	com/github/L_Ender/cataclysm/items/Ignitium_Armor.class	net/minecraft/world/effect/MobEffectInstance		160 1 1 1	ModEffect.EFFECTBLAZING_BRAND	
+mechanicals-lib	net/createmod/ponder/enums/PonderKeybinds.class	net/createmod/catnip/client/ConflictSafeKeyMapping	key.categories.ponder			Ponder
+mechanicals-lib	net/createmod/ponder/foundation/ui/PonderUI.class	net/createmod/ponder/foundation/ui/PonderButton		50 31		
+mechanicals-lib	net/createmod/ponder/foundation/ui/PonderButton.class	net/createmod/catnip/theme/Color		255 255 255 150 0 255		
+mechanicals-lib	net/createmod/ponder/foundation/ui/PonderButton.class	net/createmod/catnip/theme/Color		155 155 155 150 0 255		
+minecolonies	com/minecolonies/api/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.minecolonies.toggle_goggles | key.minecolonies.categories.general		KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Toggle Goggles Preview; MineColonies
+modernfix	org/embeddedt/modernfix/neoforge/init/ModernFixClientForge.class	net/minecraft/client/KeyMapping	key.modernfix.config | key.modernfix		KeyConflictContext.UNIVERSAL InputConstants.UNKNOWN	Open config screen; ModernFix
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.category.neoorigins.hotkeys	1		NeoOrigins (Hotkeys)
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.skill_1 | key.category.neoorigins.neoorigins	86		Skill 1; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.skill_2 | key.category.neoorigins.neoorigins	71		Skill 2; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.skill_3 | key.category.neoorigins.neoorigins	78		Skill 3; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.skill_4 | key.category.neoorigins.neoorigins	66		Skill 4; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.skill_5 | key.category.neoorigins.neoorigins	-1		Skill 5; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.skill_6 | key.category.neoorigins.neoorigins	-1		Skill 6; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.class_skill | key.category.neoorigins.neoorigins	72		Class Skill; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.view_info | key.category.neoorigins.neoorigins	79		View Origin Info; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.edit_hud | key.category.neoorigins.neoorigins	-1		Edit HUD; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.open_creator | key.category.neoorigins.neoorigins	-1		Open Origin Creator; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.open_mob_creator | key.category.neoorigins.neoorigins	-1		Open Mob Origin Creator; NeoOrigins
+neo-origins	com/cyberday1/neoorigins/client/NeoOriginsKeybindings.class	net/minecraft/client/KeyMapping	key.neoorigins.toggle_night_vision | key.category.neoorigins.neoorigins	75		Toggle Night Vision; NeoOrigins
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.reload | key.categories.ntgl	82		Reload; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.unload | key.categories.ntgl	85		Unload; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.attachments | key.categories.ntgl	90		Modify Attachments; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.inspect | key.categories.ntgl	73		Inspect; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.fire_select | key.categories.ntgl	66		Fire Select; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.ammo_select | key.categories.ntgl	78		Ammo Select; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.melee | key.categories.ntgl	86		Melee Attack; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.alt | key.categories.ntgl	342		Alternative Attack; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.key_tips | key.categories.ntgl	293		Show key tips; NTGL Weapons
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_x_add | key.categories.debug	263		X Position +; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_y_add | key.categories.debug	264		Y Position +; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_z_add | key.categories.debug	266		Z Position +; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_x_sub | key.categories.debug	262		Z Position -; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_y_sub | key.categories.debug	265		X Position -; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_z_sub | key.categories.debug	267		Y Position -; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_zero | key.categories.debug	335		NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_show | key.categories.debug	332		NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_tuning_mode | key.categories.debug	331		NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_rx_add | key.categories.debug	324		X Rotation +; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_ry_add | key.categories.debug	325		Y Rotation +; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_rz_add | key.categories.debug	326		Z Rotation +; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_rx_sub | key.categories.debug	321		X Rotation -; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_ry_sub | key.categories.debug	322		Y Rotation -; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.debug_rz_sub | key.categories.debug	323		Z Rotation -; NTGL Debug
+ntgl	com/nukateam/ntgl/client/input/NtglKeyBinds.class	net/minecraft/client/KeyMapping	key.ntgl.leave | key.categories.ntgl.armor	71	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Exit armor; NTGL Armor
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBook	patchouli.gui.lexicon.button.back | patchouli.gui.lexicon.button.back.info	2 9 180 5 308 0 18 9 2 0 1	ChatFormatting.GRAY	Back; Shift-Click to return to Home
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBookArrow		4 180 6 1		
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBookArrow		272 14 180 6 0		
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBookBookmark		272 18		
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBookBookmark		272 18		
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBookBookmark		272 18 156 20 1	MultiblockVisualizationHandler.bookmark	
+patchouli	vazkii/patchouli/client/book/gui/GuiBook.class	vazkii/patchouli/client/book/gui/button/GuiButtonBookMarkRead		272 18 156 10		
+placebo	dev/shadowsoffire/placebo/patreon/TrailsManager.class	net/minecraft/client/KeyMapping	placebo.toggleTrails | key.categories.placebo	329		Toggle Supporter Trails; Placebo
+placebo	dev/shadowsoffire/placebo/patreon/WingsManager.class	net/minecraft/client/KeyMapping	placebo.toggleWings | key.categories.placebo	328		Toggle Supporter Wings; Placebo
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/AbilityPageWidget		289 151 -1		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/AbilityPageWidget		289 186 1		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/TabWidget		81 123	DescriptionTab.RELIC	
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/TabWidget		81 123	DescriptionTab.EXPERIENCE	
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/BigAbilityCardWidget		60 47		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LogoWidget		313 57		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsFixWidget		330 33		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsPlateWidget		313 77		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PlayerExperiencePlateWidget		313 102		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LuckPlateWidget		313 127		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/AbilityBadgeWidget		270 63		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/AbilityCardWidget		77 153		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/relic/widgets/RelicExperienceWidget		142 121		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/UpgradeAbilityActionWidget		288 63		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/RerollAbilityActionWidget		288 80		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/ability/AbilityDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/ResetAbilityActionWidget		288 97		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/ExperienceSourcePageWidget		289 151 -1		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/ability/widgets/ExperienceSourcePageWidget		289 186 1		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/TabWidget		81 123	DescriptionTab.RELIC	
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/TabWidget		81 123	DescriptionTab.ABILITY	
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/experience/widgets/BigExperienceCardWidget		60 47		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LogoWidget		313 57		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsFixWidget		330 33		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsPlateWidget		313 77		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PlayerExperiencePlateWidget		313 102		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LuckPlateWidget		313 127		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/experience/widgets/ExperienceGemWidget		77 153		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/relic/widgets/RelicExperienceWidget		142 121		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/experience/widgets/UpgradeExperienceActionWidget		288 70		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/experience/ExperienceDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/experience/widgets/ResetExperienceActionWidget		288 90		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/TabWidget		81 123	DescriptionTab.ABILITY	
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/TabWidget		81 123	DescriptionTab.EXPERIENCE	
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/relic/widgets/BigRelicCardWidget		60 47		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LogoWidget		313 57		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsFixWidget		330 33		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsPlateWidget		313 77		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PlayerExperiencePlateWidget		313 102		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LuckPlateWidget		313 127		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/RelicBadgeWidget		270 63		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/relic/widgets/RelicExperienceWidget		142 121		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	java/awt/Color		140 50 255		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/relic/RelicDescriptionScreen.class	it/hurts/sskirillss/relics/client/screen/description/relic/particles/ExperienceParticleData		140 50 255 73 20 73 20 100 50		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LogoWidget		313 57		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsFixWidget		330 33		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PointsPlateWidget		313 77		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/PlayerExperiencePlateWidget		313 102		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/general/widgets/LuckPlateWidget		313 127		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/research/widgets/TipWidget		117 207		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/research/widgets/HintWidget		192 198		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/research/widgets/StarWidget		67 54		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	net/minecraft/world/phys/Vec2		67 54		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	java/awt/Color		100 150 25 200 50		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/research/particles/ResearchParticleData		100 150 25 200 50 10 50		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	java/awt/Color		100 150 25 200 50		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/research/particles/ResearchParticleData		100 150 25 200 50 20 60		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	java/awt/Color		100 150 25 200 50		
+relics-mod	it/hurts/sskirillss/relics/client/screen/description/research/AbilityResearchScreen.class	it/hurts/sskirillss/relics/client/screen/description/research/particles/ResearchParticleData		100 150 25 200 50 20 40		
+relics-mod	it/hurts/sskirillss/relics/init/HotkeyRegistry.class	net/minecraft/client/KeyMapping	key.relics.active_abilities_list | Relics	342		Show the active abilities HUD
+relics-mod	it/hurts/sskirillss/relics/init/HotkeyRegistry.class	net/minecraft/client/KeyMapping	key.relics.research_relic | Relics	340		Research relic under the cursor
+sable	foundry/veil/impl/client/imgui/VeilImGuiCompat.class	net/minecraft/client/KeyMapping	key.veil.editor | key.categories.veil	295		Toggle Editor; Veil
+shoulder-surfing-reloaded	com/github/exopandora/shouldersurfing/client/InputHandler.class	net/minecraft/client/KeyMapping	Shoulder Surfing			
+simply-swords	net/sweenus/simplyswords/client/AbilityKeybindHandler.class	net/minecraft/client/KeyMapping	key.simplyswords.mainhand_ability | key.categories.simplyswords	-1	InputConstants$Type.KEYSYM	Use Mainhand Weapon Ability; Simply Swords
+simply-swords	net/sweenus/simplyswords/client/AbilityKeybindHandler.class	net/minecraft/client/KeyMapping	key.simplyswords.offhand_ability | key.categories.simplyswords	-1	InputConstants$Type.KEYSYM	Use Offhand Weapon Ability; Simply Swords
+simply-tooltips	net/sweenus/simplytooltips/client/TooltipKeybinds.class	net/minecraft/client/KeyMapping	key.simplytooltips.cycle_tab | simplytooltips.key.category	71		Cycle Tooltip Tab; Simply Tooltips
+simply-tooltips	net/sweenus/simplytooltips/client/TooltipKeybinds.class	net/minecraft/client/KeyMapping	key.simplytooltips.capture_gif | simplytooltips.key.category	72		Capture Tooltip GIF; Simply Tooltips
+simply-tooltips	net/sweenus/simplytooltips/client/studio/ThemeStudioScreen.class	net/sweenus/simplytooltips/client/studio/widget/StudioButton	<	8 32 12 12 0		
+simply-tooltips	net/sweenus/simplytooltips/client/studio/ThemeStudioScreen.class	net/sweenus/simplytooltips/client/studio/widget/StudioButton	>	20 32 12 12 0		
+skills	net/puffish/skillsmod/client/SkillsClientMod.class	net/minecraft/client/KeyMapping	key.puffish_skills.open | category.puffish_skills.skills	75	InputConstants$Type.KEYSYM	Open Skill Tree; Skills
+slice-and-dice	net/createmod/ponder/enums/PonderKeybinds.class	net/createmod/catnip/client/ConflictSafeKeyMapping	key.categories.ponder			Ponder
+slice-and-dice	net/createmod/ponder/foundation/ui/PonderUI.class	net/createmod/ponder/foundation/ui/PonderButton		50 31		
+slice-and-dice	net/createmod/ponder/foundation/ui/PonderButton.class	net/createmod/catnip/theme/Color		255 255 255 150 0 255		
+slice-and-dice	net/createmod/ponder/foundation/ui/PonderButton.class	net/createmod/catnip/theme/Color		155 155 155 150 0 255		
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	toggle_upgrade_5 | key.category.sophisticatedbackpacks.main	-1	SBPTranslationHelper.INSTANCE KeyConflictContext.UNIVERSAL InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	toggle_upgrade_4 | key.category.sophisticatedbackpacks.main	-1	SBPTranslationHelper.INSTANCE KeyConflictContext.UNIVERSAL InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	toggle_upgrade_3 | key.category.sophisticatedbackpacks.main	-1	SBPTranslationHelper.INSTANCE KeyConflictContext.UNIVERSAL InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	toggle_upgrade_2 | key.category.sophisticatedbackpacks.main	88	SBPTranslationHelper.INSTANCE KeyConflictContext.UNIVERSAL KeyModifier.ALT InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	toggle_upgrade_1 | key.category.sophisticatedbackpacks.main	90	SBPTranslationHelper.INSTANCE KeyConflictContext.UNIVERSAL KeyModifier.ALT InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	tool_swap | key.category.sophisticatedbackpacks.main	-1	SBPTranslationHelper.INSTANCE KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	inventory_interaction | key.category.sophisticatedbackpacks.main	67	SBPTranslationHelper.INSTANCE KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-backpacks	net/p3pp3rf1y/sophisticatedbackpacks/client/KeybindHandler.class	net/minecraft/client/KeyMapping	open_backpack | key.category.sophisticatedbackpacks.main	66	SBPTranslationHelper.INSTANCE KeybindHandler$BackpackKeyConflictContext.INSTANCE InputConstants$Type.KEYSYM	Sophisticated Backpacks
+sophisticated-core	net/p3pp3rf1y/sophisticatedcore/client/ClientEventHandler.class	net/minecraft/client/KeyMapping	sort | key.category.sophisticatedcore.main	2	TranslationHelper.INSTANCE ClientEventHandler$SophisticatedScreenKeyConflictContext.INSTANCE InputConstants$Type.MOUSE	Sophisticated Mods
+sophisticated-core	net/p3pp3rf1y/sophisticatedcore/client/ClientEventHandler.class	net/minecraft/client/KeyMapping	transfer_to_storage | key.category.sophisticatedcore.main	91	TranslationHelper.INSTANCE ClientEventHandler$ContainerScreenKeyConflictContext.INSTANCE InputConstants$Type.KEYSYM	Sophisticated Mods
+sophisticated-core	net/p3pp3rf1y/sophisticatedcore/client/ClientEventHandler.class	net/minecraft/client/KeyMapping	transfer_to_inventory | key.category.sophisticatedcore.main	93	TranslationHelper.INSTANCE ClientEventHandler$ContainerScreenKeyConflictContext.INSTANCE InputConstants$Type.KEYSYM	Sophisticated Mods
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.place | key.structurize.categories.general	257	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Place Structure; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.mirror | key.structurize.categories.general	77	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Mirror; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.rotate_ccw | key.structurize.categories.general	263	BLUEPRINT_WINDOW KeyModifier.SHIFT InputConstants$Type.KEYSYM	Rotate Counter-clockwise; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.rotate_cw | key.structurize.categories.general	262	BLUEPRINT_WINDOW KeyModifier.SHIFT InputConstants$Type.KEYSYM	Rotate Clockwise; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.move_down | key.structurize.categories.general	333	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Move Down; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.move_up | key.structurize.categories.general	334	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Move Up; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.move_right | key.structurize.categories.general	262	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Move Right; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.move_left | key.structurize.categories.general	263	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Move Left; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.move_back | key.structurize.categories.general	264	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Move Back; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.move_forward | key.structurize.categories.general	265	BLUEPRINT_WINDOW InputConstants$Type.KEYSYM	Move Forward; Structurize
+structurize	com/ldtteam/structurize/client/ModKeyMappings.class	net/minecraft/client/KeyMapping	key.structurize.teleport | key.structurize.categories.general		KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM InputConstants.UNKNOWN	Scan Tool Teleport; Structurize
+touhou-little-maid	com/github/tartaricacid/touhoulittlemaid/client/input/DismountBroomKey.class	net/minecraft/client/KeyMapping	key.touhou_little_maid.dismount.desc | key.category.touhou_little_maid	67	KeyConflictContext.IN_GAME KeyModifier.NONE InputConstants$Type.KEYSYM	Broom Dismount; Touhou Little Maid
+touhou-little-maid	com/github/tartaricacid/touhoulittlemaid/client/input/STTChatKey.class	net/minecraft/client/KeyMapping	key.touhou_little_maid.stt_chat.desc | key.category.touhou_little_maid	88	KeyConflictContext.IN_GAME KeyModifier.NONE InputConstants$Type.KEYSYM	STT AI Chat; Touhou Little Maid
+trading-post	fuzs/tradingpost/client/gui/screens/inventory/TradingPostScreen.class	net/minecraft/client/gui/components/EditBox		13 6 80 9	TradingPostBlockEntity.CONTAINER_COMPONENT	
+treechop	ht/treechop/client/KeyBindings.class	ht/treechop/client/KeyBindings$ActionableKeyBinding	%s.key.%s | treechop	2 0 1		
+unionlib	com/stereowalker/unionlib/client/gui/screens/inventory/UnionInventoryScreen.class	net/minecraft/client/gui/components/ImageButton		104 2 22 20 18	RecipeBookComponent.RECIPE_BUTTON_SPRITES	
+unionlib	com/stereowalker/unionlib/client/keybindings/KeyBindings.class	net/minecraft/client/KeyMapping	key.unionlib.open_union_inventory | key.category.unionlib.general	85	InputConstants$Type.KEYSYM	
+unionlib	com/stereowalker/unionlib/UnionLib$7.class	net/minecraft/client/KeyMapping	key.unionlib.test_bind | DAD	86	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	
+vampires-delight	net/grid/vampiresdelight/client/gui/WeatheredLetterScreen.class	net/grid/vampiresdelight/client/gui/LetterButton		124 165 1 1		
+vampires-delight	net/grid/vampiresdelight/client/gui/WeatheredLetterScreen.class	net/grid/vampiresdelight/client/gui/LetterButton		37 165 0 1		
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampireBookScreen.class	net/minecraft/client/gui/screens/inventory/PageButton		163 160 1 1		
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampireBookScreen.class	net/minecraft/client/gui/screens/inventory/PageButton		49 160 0 1		
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampirismContainerScreen.class	de/teamlapen/vampirism/client/gui/screens/VampirismContainerScreen$TaskList		83 7 137 104		
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampirismContainerScreen.class	net/minecraft/client/gui/components/ImageButton		7 90 20 20	SKILLS	
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampirismContainerScreen.class	net/minecraft/client/gui/components/ImageButton		7 126 20 20	SETTINGS	
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampirismContainerScreen.class	net/minecraft/client/gui/components/ImageButton		7 147 20 20	SETTINGS	
+vampirism	de/teamlapen/vampirism/client/gui/screens/VampirismContainerScreen.class	net/minecraft/client/gui/components/ImageButton		29 90 20 20	APPEARANCE	
+vampirism	de/teamlapen/vampirism/client/gui/screens/EditSelectActionScreen$KeyBindingList$KeyBindingSetting.class	net/minecraft/client/gui/components/StringWidget		0 2 80 20		
+vampirism	de/teamlapen/vampirism/client/gui/screens/EditSelectActionScreen$KeyBindingList$KeyBindingSetting.class	net/minecraft/client/gui/components/ImageButton		115 2 16 16	REMOVE_ICON	
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.suck | keys.vampirism.category	86	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Suck blood; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action | keys.vampirism.category	82	InputConstants$Type.KEYSYM	Use Actions; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.select_skills | keys.vampirism.category	80	InputConstants$Type.KEYSYM	Vampirism Menu; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.vision | keys.vampirism.category	78	KeyConflictContext.IN_GAME InputConstants$Type.KEYSYM	Switch vision; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action1 | keys.vampirism.category	49	KeyConflictContext.IN_GAME KeyModifier.ALT InputConstants$Type.KEYSYM	Toggle action 1; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action2 | keys.vampirism.category	50	KeyConflictContext.IN_GAME KeyModifier.ALT InputConstants$Type.KEYSYM	Toggle action 2; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action3 | keys.vampirism.category	51	KeyConflictContext.IN_GAME KeyModifier.ALT InputConstants$Type.KEYSYM	Toggle action 3; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action4 | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Toggle action 4; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action5 | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Toggle action 5; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action6 | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Toggle action 6; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action7 | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Toggle action 7; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action8 | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Toggle action 8; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.action9 | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Toggle action 9; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.minion_task | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Minion task; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.select_ammo | keys.vampirism.category	67	InputConstants$Type.KEYSYM	Select Arrow Type; Vampirism
+vampirism	de/teamlapen/vampirism/client/core/ModKeys.class	net/minecraft/client/KeyMapping	keys.vampirism.skill_screen | keys.vampirism.category		KeyConflictContext.IN_GAME InputConstants.UNKNOWN	Skill Screen; Vampirism
+villager-recruits	com/talhanation/recruits/init/ModShortcuts.class	net/minecraft/client/KeyMapping	key.recruits.command_screen_key | category.recruits	82		Open Command Screen; Recruits
+villager-recruits	com/talhanation/recruits/init/ModShortcuts.class	net/minecraft/client/KeyMapping	key.recruits.team_screen_key | category.recruits	85		Open Faction Screen; Recruits
+villager-recruits	com/talhanation/recruits/init/ModShortcuts.class	net/minecraft/client/KeyMapping	key.recruits.map_screen_key | category.recruits	77		Open Claim-Map Screen; Recruits
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_delete	2 129 53		Delete
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_add_edit	2 203 53 0		Add/Edit
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_waypoint_teleport	2 120 53 0		Teleport
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_disable_enable	2 46 53 0		Disable/Enable
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_clear	2 130 32 0		Clear Set
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_options	2 203 32 0		Options
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	xaero/lib/client/gui/widget/MyTinyButton	gui.xaero_share	2 37 53 0		Share
+xaeros-minimap	xaero/common/gui/GuiWaypoints.class	net/minecraft/client/gui/components/EditBox	gui.xaero_waypoint_filter_box	2 203 60 75 20		Waypoint Filter
+xaeros-minimap	xaero/hud/controls/key/KeyMappingControllerManager.class	java/lang/IllegalArgumentException	The key mapping is already registered!			
+xaeros-minimap	xaero/hud/controls/key/KeyMappingControllerManager.class	java/lang/IllegalArgumentException	The key mapping needs to be registered with registerController first!			
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_zoom_in | Xaero\'s Minimap	-1		Zoom In Minimap
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_zoom_out | Xaero\'s Minimap	-1		Zoom Out Minimap
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_new_waypoint | Xaero\'s Minimap	66		New Waypoint
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_waypoints_key | Xaero\'s Minimap	85		Open Waypoint Screen
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_enlarge_map | Xaero\'s Minimap	90		Enlarge Minimap
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_map | Xaero\'s Minimap	-1		Toggle Minimap
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_waypoints | Xaero\'s Minimap	-1		Toggle In-World Waypoints
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_map_waypoints | Xaero\'s Minimap	-1		Toggle On-Map Waypoints
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_slime | Xaero\'s Minimap	-1		Toggle Slime Chunks
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_grid | Xaero\'s Minimap	-1		Toggle Chunk Grid
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_instant_waypoint | Xaero\'s Minimap	334		Quick Waypoint
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_switch_waypoint_set | Xaero\'s Minimap	-1		Switch Waypoint Set
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_display_all_sets | Xaero\'s Minimap	-1		Toggle All WP Sets Render
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_light_overlay | Xaero\'s Minimap	-1		Toggle Light Overlay
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_entity_radar | Xaero\'s Minimap	-1		Toggle Entity Radar
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_reverse_entity_radar | Xaero\'s Minimap	-1		Reverse Radar Render Order
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_manual_cave_mode | Xaero\'s Minimap	-1		Toggle Manual Cave Mode
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_alternative_list_players | Xaero\'s Minimap	-1		"List Players" Alternative
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_tracked_players_on_map | Xaero\'s Minimap	-1		Toggle Tracked Players On Map
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_tracked_players_in_world | Xaero\'s Minimap	-1		Toggle Tracked Players In World
+xaeros-minimap	xaero/hud/minimap/controls/key/MinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_pac_chunk_claims | Xaero\'s Minimap	-1		Toggle Chunk Claims
+xaeros-minimap	xaero/hud/xminimap/controls/key/XMinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_minimap_settings | Xaero\'s Minimap	89		Minimap Settings
+xaeros-minimap	xaero/hud/xminimap/controls/key/XMinimapKeyMappings.class	net/minecraft/client/KeyMapping	gui.xaero_minimap_server_profiles | Xaero\'s Minimap	-1		Minimap Server Settings
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_tracked_players | Xaero\'s World Map	-1		Toggle Tracked Players
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_pac_chunk_claims | Xaero\'s World Map	-1		Toggle Chunk Claims
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_open_map | Xaero\'s World Map	77		Open World Map
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_open_settings | Xaero\'s World Map	93		Open Settings
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_world_map_server_settings | Xaero\'s World Map	-1		Open Server Settings
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_map_zoom_in | Xaero\'s World Map	-1		Zoom In (alternative)
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_map_zoom_out | Xaero\'s World Map	-1		Zoom Out (alternative)
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_quick_confirm | Xaero\'s World Map	344		Quick Manual Confirmation
+xaeros-world-map	xaero/map/controls/ControlsRegister.class	net/minecraft/client/KeyMapping	gui.xaero_toggle_dimension | Xaero\'s World Map	-1		Toggle Dimension
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		0 40 20 20 229 64 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		0 60 20 20 197 80 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		0 100 20 20 213 80 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	net/minecraft/client/gui/components/EditBox	gui.xaero_hop_field	20 100 75 20		Space-separated X and Z coordinates to hop to
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		0 120 20 20 229 80 0 16 16 16	attachedCamera WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		0 0 30 30 113 0 20 20	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 20 20 20 213 0 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 40 20 20 229 213 48 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 60 20 20 197 32 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 80 20 20 213 229 32 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 100 20 20 197 213 64 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 120 20 20 133 0 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 140 20 20 197 0 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 180 20 20 165 0 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiMap.class	xaero/map/gui/GuiTexturedButton		20 160 20 20 181 0 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/gui/GuiWorldMapSettings.class	xaero/map/gui/GuiTexturedButton		0 0 30 30 113 0 20 20	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/mods/gui/WaypointMenuRenderer.class	xaero/map/gui/GuiTexturedButton		173 20 20 20 229 0 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/mods/gui/WaypointMenuRenderer.class	xaero/map/gui/GuiTexturedButton		153 20 20 20 213 229 16 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/mods/gui/WaypointMenuRenderer.class	xaero/map/gui/GuiTexturedButton		133 20 20 20 81 97 16 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/mods/gui/WaypointMenuRenderer.class	xaero/map/gui/GuiTexturedButton		113 20 20 20 133 149 16 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/mods/gui/WaypointMenuRenderer.class	xaero/map/gui/GuiTexturedButton		93 20 20 20 181 197 16 16 16	WorldMap.guiTextures	
+xaeros-world-map	xaero/map/radar/tracker/PlayerTrackerMenuRenderer.class	xaero/map/gui/GuiTexturedButton		173 33 20 20 197 213 48 16 16	WorldMap.guiTextures	

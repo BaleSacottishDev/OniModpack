@@ -9,6 +9,12 @@ on:
 permissions:
   contents: write
 
+env:
+  # public repo that servers (start.bat) and Prism read the pack from; CI pushes to it with secrets.PACK_MIRROR_TOKEN (or ONITENSEI)
+  PACK_MIRROR_REPO: ${{ vars.PACK_MIRROR_REPO || 'BaleSacottishDev/TheEmpiresServerMod' }}
+  PACK_MIRROR_BRANCH: ${{ vars.PACK_MIRROR_BRANCH || 'main' }}
+  HAS_MIRROR_TOKEN: ${{ (secrets.PACK_MIRROR_TOKEN || secrets.ONITENSEI) != '' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,6 +51,9 @@ jobs:
           fi
 
       - name: Build client + server packs
+        env:
+          # where start.bat checks for updates (the public pack mirror, see scripts/publish-pack.sh)
+          PACK_URL: https://raw.githubusercontent.com/${{ env.PACK_MIRROR_REPO }}/${{ env.PACK_MIRROR_BRANCH }}/pack.toml
         run: scripts/build.sh all
 
       - name: Smoke test - boot dedicated server
@@ -60,6 +69,13 @@ jobs:
             build/server/crash-reports/
             build/server/smoke-console.log
           if-no-files-found: ignore
+
+      # only after the server booted: servers using start.bat pick this up on their next start
+      - name: Publish pack for auto-updating servers
+        if: env.HAS_MIRROR_TOKEN == 'true'
+        env:
+          PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN || secrets.ONITENSEI }}
+        run: scripts/publish-pack.sh
 
       - name: Read pack version
         id: ver

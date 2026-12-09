@@ -11,6 +11,7 @@
 - บอสเก่งขึ้นตามจำนวนผู้เล่น (ตัวเลขและวิธีปรับ): [docs/BOSS_SCALING.md](docs/BOSS_SCALING.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
 - แผงควบคุมเซิร์ฟเวอร์ผ่านเว็บ (เปิด/ปิด/รีสตาร์ท คอนโซล ตั้งเวลา): [docs/ADMIN-PANEL.md](docs/ADMIN-PANEL.md)
+- ปุ่มคีย์ลัดเริ่มต้นของแพ็ค (แก้ปุ่มมอดชนกัน): [docs/KEYBINDS.md](docs/KEYBINDS.md)
 
 ## โครงสร้าง repo
 

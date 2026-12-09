@@ -1,6 +1,6 @@
 # Mod list
 
-232 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+233 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -206,13 +206,14 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (20)
+## Quality of life (21)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [AppleSkin](https://modrinth.com/project/EsAfCjCV) | squeek502 | แสดงค่าความอิ่มและ saturation บน HUD | 3.0.9+mc1.21 | both | modrinth |
 | [Better Advancements](https://modrinth.com/project/Q2OqKxDG) | way2muchnoise | หน้าจอ advancement ที่ดูง่ายขึ้นในแพ็กที่มีมอดเยอะ | 0.4.3.21 | client | modrinth |
 | [Controlling](https://modrinth.com/project/xv94TkTM) | jaredlll08 | ช่องค้นหาในเมนูตั้งปุ่ม | 19.0.7 | client | modrinth |
+| [Default Options](https://modrinth.com/project/WEg59z5b) | BlayTheNinth | ตั้งปุ่มคีย์ลัดเริ่มต้นของแพ็ค (แก้ปุ่มมอดชนกัน) โดยไม่ทับปุ่มที่ผู้เล่นตั้งเอง | 21.1.8+neoforge-1.21.1 | client | modrinth |
 | [Jade](https://modrinth.com/project/nvQzSEkH) | Snownee | แสดงข้อมูลบล็อกหรือสิ่งมีชีวิตที่มองอยู่ | 15.10.6+neoforge | both | modrinth |
 | [Just Enough Items (JEI)](https://modrinth.com/project/u6dRKJwZ) | mezz | ดูไอเทมและสูตรคราฟต์ทั้งหมด | 19.76.1.484 | both | modrinth |
 | [Mouse Tweaks](https://modrinth.com/project/aC3cM3Vq) | YaLTeR | จัดของในช่องเก็บของด้วยเมาส์ได้เร็วขึ้น | 1.21-2.26.1-neoforge | client | modrinth |
@@ -228,7 +229,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Elytra Slot](https://modrinth.com/project/mSQF1NpT) | TheIllusiveC4 | เพิ่มช่องสวม Elytra แยก (Curios) ใส่ Elytra พร้อมเกราะอกได้ | 9.0.2+1.21.1 | both | modrinth |
 | [HT's TreeChop](https://modrinth.com/project/gHoB7SHO) | HT | ตัดต้นไม้ทีละท่อน ฟันโคนแล้วต้นไม้ค่อยๆ เตี้ยลงจนหมด ไม่เหลือใบลอย | 0.19.3 | both | modrinth |
 | [Explorer's Compass](https://modrinth.com/project/RV1qfVQ8) | Chaosyr | เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย | 1.21.1-3.4.0-neoforge | both | modrinth |
-| [Hands-On Vanilla](https://www.curseforge.com/projects/1809623) | Pocky | คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว ปิดโต๊ะเอนชานต์ไว้เพื่อให้ใช้กับ Apotheosis ได้) | 1.2.8 | client | curseforge |
+| [Hands-On Vanilla](https://www.curseforge.com/projects/1809623) | Pocky | คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว โต๊ะเอนชานต์ของ Apotheosis ใช้ได้ผ่านมอดเชื่อม Hands-On Apothic ที่แพ็คทำเอง) | 1.2.8 | client | curseforge |
 | [Inventory Profiles Next](https://modrinth.com/project/O7RBXm3n) | Mizinkobusters | จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client) | neoforge-1.21.1-2.2.5 | client | modrinth |
 
 ## Debug / crash helpers (3)

@@ -67,6 +67,7 @@ simple-backups	Simple Backups	MelanX	สำรองโลกอัตโนม�
 appleskin	AppleSkin	squeek502	แสดงค่าความอิ่มและ saturation บน HUD
 better-advancements	Better Advancements	way2muchnoise	หน้าจอ advancement ที่ดูง่ายขึ้นในแพ็กที่มีมอดเยอะ
 controlling	Controlling	jaredlll08	ช่องค้นหาในเมนูตั้งปุ่ม
+default-options	Default Options	BlayTheNinth	ตั้งปุ่มคีย์ลัดเริ่มต้นของแพ็ค (แก้ปุ่มมอดชนกัน) โดยไม่ทับปุ่มที่ผู้เล่นตั้งเอง
 jade	Jade	Snownee	แสดงข้อมูลบล็อกหรือสิ่งมีชีวิตที่มองอยู่
 jei	Just Enough Items (JEI)	mezz	ดูไอเทมและสูตรคราฟต์ทั้งหมด
 mouse-tweaks	Mouse Tweaks	YaLTeR	จัดของในช่องเก็บของด้วยเมาส์ได้เร็วขึ้น
@@ -214,7 +215,7 @@ explorers-compass	Explorer's Compass	Chaosyr	เข็มทิศชี้ห�
 attributes	Pufferfish's Attributes	Pufferfish	ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees)
 default-skill-trees	Default Skill Trees	Pufferfish	ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้
 diegesis	Diegesis	Pocky	ไลบรารีหน้าจอแบบลงมือทำในโลก (ใช้กับ Hands-On Vanilla)
-hands-on-vanilla	Hands-On Vanilla	Pocky	คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว ปิดโต๊ะเอนชานต์ไว้เพื่อให้ใช้กับ Apotheosis ได้)
+hands-on-vanilla	Hands-On Vanilla	Pocky	คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว โต๊ะเอนชานต์ของ Apotheosis ใช้ได้ผ่านมอดเชื่อม Hands-On Apothic ที่แพ็คทำเอง)
 familiarslib	FamiliarsLib	Alshanex	ไลบรารีของ Alshanex's Familiars
 smartbrainlib	SmartBrainLib	Tslat	ไลบรารี AI ของมอนสเตอร์ (ใช้กับ Echo Warrior)
 common-network	Common Network	Mysticdrew	ไลบรารีเครือข่าย (ใช้กับ Icarus)

@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "f9448aa2e31862aaaf3e94de80526c22c39f11b6c3dba8fa1ee995477bacf1eb"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "f13a92e2791590e9b6277ac21414d4e8c06770ba179594ae4a3dab199ebaa3cc"
 
@@ -78,7 +82,7 @@ hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
 [[files]]
 file = "config/handson_vanilla.properties"
-hash = "eedb4502ede00105a49d7c6d29fa3848851694e76fbb56bd8171910e71df25bb"
+hash = "d6fefb99d3ec41ac3a9a8b46a3347defd44e2335de68a6c36da84f6b0fc6bec4"
 
 [[files]]
 file = "kubejs/data/copycats/physics_block_properties/copycat_catwalk.json"
@@ -834,6 +838,11 @@ hash = "a9ecc4476d26e707189e9f988c19f22961c33dfd5e5b4db1dfd6f87c6a81c545"
 metafile = true
 
 [[files]]
+file = "mods/default-options.pw.toml"
+hash = "a6967d761dde867ccc1af53dc9f4e530eb9917a9cb21d0fc15708e8cd2c0f2ba"
+metafile = true
+
+[[files]]
 file = "mods/default-skill-trees.pw.toml"
 hash = "bd5044206dc78d8b5dba24aa8f64ef27f97da205e464ed678d818f2efa29c5a6"
 metafile = true
@@ -1022,6 +1031,10 @@ metafile = true
 file = "mods/hands-on-vanilla.pw.toml"
 hash = "12b06fd09701ead5914179e83d3afc287670030153559c577a1d4ca80d78c9c8"
 metafile = true
+
+[[files]]
+file = "mods/handson_apothic-neoforge-1.21.1-1.0.0.jar"
+hash = "90a6f59ddb7751e0d15b0b703cba5a2d1aee21332221b0669b926778f63b7587"
 
 [[files]]
 file = "mods/hazen-n-stuff.pw.toml"

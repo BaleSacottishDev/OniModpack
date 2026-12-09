@@ -13,3 +13,8 @@ v0.9.2 retest
 v0.9.3 starter orb
 v0.9.3 orb check
 v0.9.6 IPN
+v0.10.5 hands-on apothic enchanting
+v0.10.6 default options keybinds
+v0.10.6 default options keybinds (debug log of applied keys)
+v0.10.6 default options keybinds (full defaultoptions log)
+v0.10.6 key bindings in OniModpack (close origin picker)
