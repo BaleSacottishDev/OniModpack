@@ -26,4 +26,10 @@ v0.10.7 retest 4: boss scaling uuid
 v0.10.7 retest 5: boss tag overload
 v0.10.7 OniModpack: boss scaling key + self-test
 v0.10.8 Vampirism-only vampires: hide Neo Origins Vampire, bloodline quests
+v0.10.9 on-screen HUD: day, time, season, act
+v0.10.9 retest: HUD draws plain strings (drawString overload was ambiguous)
+v0.10.9 retest 2: HUD names the drawString overload explicitly
+v0.10.9 retest 3: HUD season line (log why it was missing)
+v0.10.9 retest 4: HUD season line (level.dimension is a property)
 v0.10.8 retest: vampire race guard redeclaration fix
+v0.10.9 retest 5: with the vampire race guard fix merged
