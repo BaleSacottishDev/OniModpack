@@ -1062,7 +1062,7 @@ metafile = true
 
 [[files]]
 file = "mods/handson_apothic-neoforge-1.21.1-1.0.0.jar"
-hash = "36ca9a7aa3afe0c0477105e38ba35752a0c1c613eb570b0f696217957cdbc487"
+hash = "2f82b8d0db06b586e8801431ca43c068909aebbfff33d6538d6d2782eef021a3"
 
 [[files]]
 file = "mods/hazen-n-stuff.pw.toml"
