@@ -11,7 +11,7 @@
 - บอสเก่งขึ้นตามจำนวนผู้เล่น (ตัวเลขและวิธีปรับ): [docs/BOSS_SCALING.md](docs/BOSS_SCALING.md)
 - วิธีทดสอบ (ผู้เล่นคนเดียว + เซิร์ฟเวอร์): [docs/TESTING.md](docs/TESTING.md)
 - ปุ่มคีย์ลัดเริ่มต้นของแพ็ค (แก้ปุ่มมอดชนกัน): [docs/KEYBINDS.md](docs/KEYBINDS.md)
-- HUD บนจอ (วันและเวลาในเกม, ฤดู, Act ปัจจุบันของผู้เล่น, เวลาจริง): ตั้งค่าที่ด้านบนของ [pack/kubejs/client_scripts/dragonfall_hud.js](pack/kubejs/client_scripts/dragonfall_hud.js)
+- HUD บนจอ (วันและเวลาในเกม, ฤดู, Act ปัจจุบันของผู้เล่น): ตั้งค่าที่ด้านบนของ [pack/kubejs/client_scripts/dragonfall_hud.js](pack/kubejs/client_scripts/dragonfall_hud.js)
 
 ## โครงสร้าง repo
 

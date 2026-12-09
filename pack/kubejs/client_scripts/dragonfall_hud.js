@@ -1,5 +1,5 @@
 // Dragonfall HUD: shows the in-game day and time, the season (Serene Seasons), the player's current Act
-// (from FTB Quests progress) and optionally the real clock, in a small box on screen.
+// (from FTB Quests progress), in a small box on screen. Day and time are the world's own (synced from the server).
 // Client only. Hidden with F1 and while the F3 debug screen is open.
 //
 // ======================= SETTINGS (edit here, then press F3+T or restart) =======================
@@ -15,18 +15,15 @@ const DF_HUD = {
   showSeason: true,     // "Early Spring" (Serene Seasons, overworld only)
   showAct: true,        // "Act 2: Beasts of the Wild  5/12"
   showActProgress: true,
-  showRealClock: true,  // real date and time from your computer: "Tue 8 Dec 21:14"
   refreshTicks: 10,     // how often the text is rebuilt (20 ticks = 1 second)
   labels: { day: 'Day', act: 'Act', done: 'Legend: every act complete' },
-  colors: { day: 0xFFFFFF, time: 0xFFE08A, act: 0xFFAA00, progress: 0xAAAAAA, real: 0xAAAAAA,
+  colors: { day: 0xFFFFFF, time: 0xFFE08A, act: 0xFFAA00, progress: 0xAAAAAA,
             spring: 0x7CFC7C, summer: 0xFFE066, autumn: 0xFF9933, winter: 0x99DDFF }
 }
 // =================================================================================================
 
 const $DfHudComponent = Java.loadClass('net.minecraft.network.chat.Component')
 const $DfHudRenderEvent = Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiEvent$Post')
-const DF_HUD_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const DF_HUD_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 let dfHudLines = []          // [[[Component, color], ...], ...]: one entry per line, segments drawn left to right
 let dfHudTicks = 0
@@ -126,12 +123,6 @@ function dfHudBuild() {
       if (DF_HUD.showActProgress && act[2] > 0) line.push(dfHudSeg('  ' + act[1] + '/' + act[2], DF_HUD.colors.progress))
       lines.push(line)
     }
-  }
-  if (DF_HUD.showRealClock) {
-    var d = new Date()
-    var clock = DF_HUD.clock24h ? dfHudPad(d.getHours()) + ':' + dfHudPad(d.getMinutes())
-      : ((d.getHours() + 11) % 12 + 1) + ':' + dfHudPad(d.getMinutes()) + (d.getHours() < 12 ? ' AM' : ' PM')
-    lines.push([dfHudSeg(DF_HUD_WEEKDAYS[d.getDay()] + ' ' + d.getDate() + ' ' + DF_HUD_MONTHS[d.getMonth()] + ' ' + clock, DF_HUD.colors.real)])
   }
   return lines
 }
