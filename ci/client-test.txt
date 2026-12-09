@@ -18,3 +18,10 @@ v0.10.6 default options keybinds
 v0.10.6 default options keybinds (debug log of applied keys)
 v0.10.6 default options keybinds (full defaultoptions log)
 v0.10.6 key bindings in OniModpack (close origin picker)
+v0.10.7 recruits patrols without caravans (fillMuleInventory crash)
+v0.10.7 retest: close origin picker after 3 min, patrol attempt logging
+v0.10.7 retest 2: origin picker close via String(screen), coin drop fix
+v0.10.7 retest 3: patrol level pick, boss scaling level property
+v0.10.7 retest 4: boss scaling uuid
+v0.10.7 retest 5: boss tag overload
+v0.10.7 OniModpack: boss scaling key + self-test
