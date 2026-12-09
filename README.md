@@ -48,3 +48,12 @@ scripts/build.sh all     # หรือ client / server
 1. แก้ `mods.csv` (หา version id จากหน้า Modrinth → Versions หรือ file id จาก CurseForge → Files)
 2. รัน `scripts/sync-mods.sh` (ลบมอดออก: ลบแถวใน csv และลบไฟล์ `pack/mods/<ชื่อ>.pw.toml`)
 3. `python3 tools/gen_modlist.py` เพื่ออัปเดต docs/MODLIST.md
+
+## Keeping secrets out of the repo
+
+Tokens (such as the pack mirror token) live only in GitHub Actions secrets, never in files.
+Turn on the local guard once per clone so a commit that adds a password or token is blocked:
+
+```
+git config core.hooksPath tools/hooks
+```

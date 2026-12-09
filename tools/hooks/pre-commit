@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Blocks a commit that adds something that looks like a password or token.
+# Install once:  git config core.hooksPath tools/hooks
+# Skip once (only if you are sure it is a false alarm):  git commit --no-verify
+set -euo pipefail
+PAT='gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|discord(app)?\.com/api/webhooks/|https?://[^/@ ]+:[^/@ ]+@|^\+\s*rcon\.password=.+|(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'"'"'][^"'"'"'$ {]{8,}'
+hits="$(git diff --cached -U0 --diff-filter=ACM | grep -E '^\+' | grep -v '^+++' | grep -nE "$PAT" || true)"
+if [ -n "$hits" ]; then
+  echo "pre-commit: this commit looks like it adds a secret. Lines (values cut):" >&2
+  echo "$hits" | cut -c1-60 >&2
+  echo "Put it in a GitHub Actions secret or an ignored file instead." >&2
+  exit 1
+fi

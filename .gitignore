@@ -2,3 +2,27 @@ build/
 *.bak
 .idea/
 .vscode/
+
+# --- secrets & server runtime files: never commit ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets.*
+credentials*.json
+# a running server writes these next to server.properties
+server/ops.json
+server/whitelist.json
+server/banned-*.json
+server/usercache.json
+server/logs/
+server/crash-reports/
+server/world*/
+server/config/
+server/mods/
+__pycache__/
+*.pyc
