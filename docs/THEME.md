@@ -13,7 +13,8 @@
 
 | ฝ่าย | มาจากมอด | บทบาท |
 |---|---|---|
-| **เผ่าของผู้เล่น** (มนุษย์, เอลฟ์, คนแคระ, แวมไพร์, ร่างสัตว์ ฯลฯ) + สายอาชีพ | Neo Origins | เลือกตอนเข้าเกมครั้งแรก แต่ละเผ่ามีพลังและจุดอ่อน |
+| **เผ่าของผู้เล่น** (มนุษย์, เอลฟ์, คนแคระ, ร่างสัตว์ ฯลฯ) + สายอาชีพ | Neo Origins | เลือกตอนเข้าเกมครั้งแรก แต่ละเผ่ามีพลังและจุดอ่อน เผ่า Vampire ของ Neo Origins ถูกซ่อนไว้ (`config/neoorigins/content.toml`) ใครเป็นเผ่านี้อยู่จะได้ Orb of Origin ไปเลือกใหม่ (`kubejs/server_scripts/dragonfall_vampire_origin.js`) |
+| **แวมไพร์และนักล่าแวมไพร์** | Vampirism | ทางเดียวที่จะเป็นแวมไพร์: โดนแวมไพร์กัดหรือฉีด Sanguinare ส่วนนักล่าสาบานตนกับ Hunter Trainer มีเลเวล สกิล และแพ้แดด แพ็คตั้งให้แวมไพร์ไม่หิวน้ำ ไม่สนอุณหภูมิ และ stamina เต็มเสมอ (มอด Survive) บทเควสเสริม **สายเลือดราตรี** แยกสายแวมไพร์กับสายนักล่า เลือกได้สายเดียว |
 | **ชาวอาณาจักร** | MineColonies | ประชาชน คนงาน ทหารของคุณ; ถูกโจรสลัด/บาร์บาเรียน/นอร์สแมน/อเมซอนบุกตามวัฒนธรรมของ MineColonies |
 | **กองทัพอาณาจักร** | Villager Recruits | จ้างทหาร จัดทัพ ยึดดินแดน (เหมาะกับเล่นหลายคนแบบแข่งอาณาจักร) ทัพลาดตระเวนยังเกิดตามปกติ แต่ปิดคาราวานไว้เพราะบั๊กของมอดทำเกมล่ม (`kubejs/server_scripts/dragonfall_recruits_patrols.js`) |
 | **หมู่บ้านพันธมิตร** | Guard Villagers | หมู่บ้านทั่วไปมียามคุ้มกัน |
@@ -55,6 +56,13 @@
 - **ล่าบอส**: มอนสเตอร์ Born in Chaos, บอส 4 ตัวของ Bosses of Mass Destruction, ดันเจี้ยนบอสของ L_Ender's Cataclysm (Ignis, Harbinger, Leviathan, Scylla ฯลฯ) และ Dark Doppelganger (ตั้งแต่ v0.8.0 ย้ายเข้าเส้นทางหลักแล้ว)
 - **คลังอาวุธ เวท และผู้ช่วย**: เมด Touhou Little Maid , อาวุธและเกราะ Epic Knights / Simply Swords, ปืนสตีมพังก์ Create: Gunsmithing, สัตว์หุ่นยนต์ Create: Bionics และส่วนเสริม Iron's Spells (Hazen 'n Stuff, Cataclysm: Spellbooks, Magic From The East)
 - การต่อสู้ใช้ **Better Combat** (ท่าโจมตีคอมโบ) พร้อมแพ็กเข้ากันได้สำหรับ Epic Knights, Cataclysm และ Cataclysm: Spellbooks
+
+### ภาคเสริม: สายเลือดราตรี (v0.10.8)
+
+- เป็นแวมไพร์ได้ทางเดียวคือ **Vampirism** (เผ่า Vampire ของ Neo Origins ถูกซ่อนไว้ เพราะสองระบบซ้อนกัน: แวมไพร์จากเผ่าไม่ถูก Vampirism นับ และถ้าเป็นทั้งสองแบบจะโดนแดดเผาสองชั้น)
+- บท **Side Chapter: Bloodline of the Night** อยู่ในกลุ่ม "Races, Armory and Magic" เปิดหลังเควสเลือกเผ่า เลือกได้สายเดียว
+  - **สายแวมไพร์**: รับคำสาป Sanguinare → ขวดเลือด / โลง → เขี้ยวแวมไพร์ → Altar of Inspiration → Altar of Infusion → ปราบ Vampire Baron → เป็น Lord
+  - **สายนักล่า**: สาบานตนเป็น Hunter → กระเทียม / Hunter Table → หลักไม้ / หน้าไม้ → ล่าแวมไพร์ 10 ตัว → ปราบ Vampire Baron → Master Hunter
 
 ## เส้นทางเควส (v0.8.0): ผจญภัยเป็นหลัก + อาณาจักรเป็นเควสเสริม (FTB Quests, 168 เควส)
 

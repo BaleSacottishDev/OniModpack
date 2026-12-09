@@ -114,6 +114,14 @@ jobs:
           echo "$rp" | grep -q 'recruits patrol: spawn' || echo "::warning::no recruit patrol spawned during the test (spawn spot checks can fail; the spawner itself ran)"
           if grep -q 'fillMuleInventory' run/logs/latest.log 2>/dev/null; then echo "::error::Recruits caravan crash (fillMuleInventory) still happens"; exit 1; fi
 
+      - name: Check Neo Origins vampire race guard
+        if: always()
+        run: |
+          vg="$(grep -hE '\[Dragonfall\] vampire origin' run/logs/kubejs/server.log run/logs/latest.log 2>/dev/null | sed -E 's/^.*\[Dragonfall\]/[Dragonfall]/' | sort -u)"
+          echo "${vg:-<no vampire origin guard lines>}"
+          echo "$vg" | grep -q 'vampire origin guard loaded' || { echo "::error::vampire race guard did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"; exit 1; }
+          if echo "$vg" | grep -q 'vampire origin guard FAILED'; then echo "::error::vampire race guard failed while checking a player"; exit 1; fi
+
       - name: Upload client logs
         if: always()
         uses: actions/upload-artifact@v4
