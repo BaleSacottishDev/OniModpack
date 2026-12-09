@@ -22,10 +22,11 @@ const DF_HUD = {
 }
 // =================================================================================================
 
-const $DfHudComponent = Java.loadClass('net.minecraft.network.chat.Component')
 const $DfHudRenderEvent = Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiEvent$Post')
 
-let dfHudLines = []          // [[[Component, color], ...], ...]: one entry per line, segments drawn left to right
+let dfHudLines = []          // [[[text, color], ...], ...]: one entry per line, segments drawn left to right
+// Text stays a plain JS string: passing a Component made Rhino's pick between GuiGraphics.drawString(Font, String,
+// float, float, int, boolean) and drawString(Font, Component, int, int, int, boolean) ambiguous (client test, v0.10.9).
 let dfHudTicks = 0
 let dfHudErrors = 0
 let dfHudLogged = false
@@ -93,7 +94,7 @@ function FTBQuestsAPI_dfHud() {
 }
 
 function dfHudSeg(text, color) {
-  return [$DfHudComponent.literal(text), 0xFF000000 | color]
+  return [String(text), 0xFF000000 | color]
 }
 
 function dfHudBuild() {
@@ -157,7 +158,7 @@ function dfHudDraw(event) {
   })
   if (!dfHudLogged) {
     dfHudLogged = true
-    console.info('[Dragonfall] HUD ok: ' + dfHudLines.map(l => l.map(s => String(s[0].getString())).join('')).join(' | '))
+    console.info('[Dragonfall] HUD ok: ' + dfHudLines.map(l => l.map(s => s[0]).join('')).join(' | '))
   }
 }
 
