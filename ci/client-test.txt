@@ -25,3 +25,5 @@ v0.10.9 retest: HUD draws plain strings (drawString overload was ambiguous)
 v0.10.9 retest 2: HUD names the drawString overload explicitly
 v0.10.9 retest 3: HUD season line (log why it was missing)
 v0.10.9 retest 4: HUD season line (level.dimension is a property)
+v0.10.8 retest: vampire race guard redeclaration fix
+v0.10.9 retest 5: with the vampire race guard fix merged
