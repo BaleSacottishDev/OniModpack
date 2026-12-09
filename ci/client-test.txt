@@ -21,3 +21,4 @@ v0.10.7 retest 2: origin picker close via String(screen), coin drop fix
 v0.10.7 retest 3: patrol level pick, boss scaling level property
 v0.10.7 retest 4: boss scaling uuid
 v0.10.7 retest 5: boss tag overload
+v0.10.7 OniModpack: boss scaling key + self-test
