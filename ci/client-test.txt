@@ -33,3 +33,4 @@ v0.10.9 retest 3: HUD season line (log why it was missing)
 v0.10.9 retest 4: HUD season line (level.dimension is a property)
 v0.10.8 retest: vampire race guard redeclaration fix
 v0.10.9 retest 5: with the vampire race guard fix merged
+v0.10.10 move minimap below the top-left Day/Act HUD

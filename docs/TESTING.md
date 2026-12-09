@@ -45,7 +45,7 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] `/summon iceandfire:fire_dragon` → มังกรมีโมเดล/อนิเมชันปกติ
 - [ ] Iron's Spells: ถือ spell book กด R เลือกคาถาได้
 - [ ] กด Video Settings → มีหน้าตั้งค่า Sodium, Shader Packs → เปิด Complementary ได้ (ถ้ากระตุกปิดไว้ก่อน)
-- [ ] Minimap Xaero แสดงมุมขวาบน
+- [ ] Minimap Xaero แสดงมุมซ้ายบน ใต้ข้อความ Day/Act โดยไม่ซ้อนกัน
 - [ ] HUD มุมซ้ายบน: `Day N  hh:mm  ฤดู`, `Act ...  x/y` กด F1 แล้วหายไป (ตั้งค่าที่ `kubejs/client_scripts/dragonfall_hud.js`)
 - [ ] Creating Space: วาง Rocket Engineer Table ได้, `/execute in creatingspace:the_moon run tp @s ~ 200 ~` แล้วไปดวงจันทร์ได้ (ทดสอบใน Creative)
 
