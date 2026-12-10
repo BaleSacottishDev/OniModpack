@@ -30,7 +30,7 @@ hash = "c3b08b5ce5826a2670a75528bf9f39462bf2dc99a4a45ba6180c001fdf23125a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bloodline.snbt"
-hash = "dc89fb8b1e4c551c9a56f38102b25add84fa08826f7d7a57b3848d2c5b63f3b7"
+hash = "f963d9d74efd27c8db276d7d01660c265638fe47443d0141dcccff14664ed53e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -111,6 +111,14 @@ hash = "d5e1e3dde4c726cbbac963119d947ef11968574bdcacddfde94095721c2c1218"
 [[files]]
 file = "kubejs/data/copycats/physics_block_properties/copycat_step.json"
 hash = "9688df0fd527aae263d7cafb80b50983016b34cf6481c92be96d4680692c1d3c"
+
+[[files]]
+file = "kubejs/data/dragonfall/origins/origin_layers/origin.json"
+hash = "69bbacd2e4d3476924a022c547ee5daa99772aa529f55baf947d8a3b9d9d1611"
+
+[[files]]
+file = "kubejs/data/dragonfall/origins/origins/vampire_hunter.json"
+hash = "44a93a16e9fe7e94e36f21a7117da9cca5c964c9518913d33957f0842cef7c2d"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/arcane_chili.json"
@@ -381,6 +389,10 @@ file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/tear_po
 hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
+file = "kubejs/data/neoorigins/origins/origin_layers/origin.json"
+hash = "a9391673b37f1f845a78487a402aba3882b0a87089ae5a6ab6301821c792ca64"
+
+[[files]]
 file = "kubejs/data/neoorigins/origins/origins/vampire.json"
 hash = "daa88d044288b0db95e4f2d02db7e0c9bf79832260dc7fe07a6f95fd270b5ead"
 
@@ -442,7 +454,7 @@ hash = "fd2cb71e1bfd169855a005f4c173399bcf60b3760d2edcef45fbd00b9be41eb6"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_origin.js"
-hash = "50e47ab137b1861f88d84c8be08acb2ab0b70818678d309857d68e6203973c16"
+hash = "0795c48c6efa8f883c831b30fea79bf21019314eb2a0c7a5ed5d40e80e72dc8f"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
