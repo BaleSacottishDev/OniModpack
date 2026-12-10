@@ -48,10 +48,12 @@ jobs:
         run: |
           (cd pack && packwiz refresh)
           curl -fsSL -o bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          # download packwiz-installer directly: the bootstrap's own update check uses the GitHub API, which rate-limits CI (HTTP 403)
+          curl -fsSL -o packwiz-installer.jar https://github.com/packwiz/packwiz-installer/releases/latest/download/packwiz-installer.jar
           (cd pack && packwiz serve --port 8089) & SERVE_PID=$!
           for i in $(seq 1 30); do curl -fs http://localhost:8089/pack.toml >/dev/null && break; sleep 1; done
           mkdir -p run
-          (cd run && java -jar ../bootstrap.jar -g -s client http://localhost:8089/pack.toml)
+          (cd run && java -jar ../bootstrap.jar --bootstrap-no-update --bootstrap-main-jar ../packwiz-installer.jar -g -s client http://localhost:8089/pack.toml)
           kill $SERVE_PID || true
           echo "client mods: $(ls run/mods/*.jar | wc -l)"
 
@@ -156,10 +158,10 @@ jobs:
             if (mc.player == null) return
             if (++dfCiWorldTicks < 3600) return
             const screen = mc.screen
-            if (screen != null && String(screen).indexOf('OriginSelectionScreen') >= 0) {
+            if (screen != null && ['OriginSelectionScreen', 'PickerScreen', 'FateScreen'].some(name => String(screen).indexOf(name) >= 0)) {
               mc.setScreen(null)
               dfCiClosed = true
-              console.info('[Dragonfall CI] closed the Neo Origins picker so mc-runtime-test can finish')
+              console.info('[Dragonfall CI] closed the first-join picker so mc-runtime-test can finish')
             }
           })
           JS

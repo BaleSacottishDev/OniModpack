@@ -61,3 +61,7 @@ Not started. Read-only investigation confirmed DiceServer.pool currently uses li
 Approval: user explicitly approved the plan in this chat, including Q1 Java companion and workflow filename scope. Entered Gate 2.
 
 Build round 1 (2026-12-10): approved -> building -> built -> testing. Gradle Java 21 build passed. tools/agent_check.sh origin/main: ALL PASSED, no skipped checks. All main client-test lines and incoming main gameplay/config/client-workflow files were compared to origin/main and preserved. Layer audit: 58 bundled NeoOrigins entries + vampire_hunter = 59; exclusions cleared by main. JCodec decoded 1664 recompressed frames and successfully sought to frame zero. Video preview inspected. Video 17,736,785 -> 6,114,606 bytes; companion 20,847,076 -> 9,234,990 bytes. No published Modrinth artifact found, so custom build output retained. Pack 0.11.2 -> 0.11.3; companion 1.2.0 -> 1.2.1. Tester guide prepared; CI push authorized in original request.
+
+Approved amendment (2026-12-10): user approved changing .github/workflows/client-test.yml to recognize FateScreen and PickerScreen in the existing three-minute closing hook. Preserve OriginSelectionScreen fallback and all gameplay checks. CI-only defect fix, no additional player version bump. Returned to Gate 2.
+
+Amendment build passed agent_check with no skips. Also merged main 6a18f6f (PR #8 installer-download fix) before the retest; no main changes dropped. Gate 2 built -> Gate 3 testing.
