@@ -9,6 +9,11 @@ cd "$SRV" || exit 2
 echo "eula=true" > eula.txt
 sed -i -E "s/^-Xmx.*/-Xmx$HEAP/; s/^-Xms.*/-Xms2G/" user_jvm_args.txt
 sed -i -E 's/^online-mode=.*/online-mode=false/' server.properties
+# Seed an old world's per-world config (Vampire race hidden, as before v0.10.11): dragonfall_vampire_origin.js
+# must turn it back on at start (checked below).
+lvl="$(sed -nE 's/^level-name=(.*)$/\1/p' server.properties)"; lvl="${lvl:-world}"
+mkdir -p "$lvl/serverconfig/neoorigins"
+printf '[origins]\n\tvampire = false\n' > "$lvl/serverconfig/neoorigins/content.toml"
 rm -f smoke.in; mkfifo smoke.in
 ./panel-start.sh < smoke.in > smoke-console.log 2>&1 &
 PID=$!
@@ -72,6 +77,8 @@ echo "$sc" | grep -qE 'mod spawner false' || fail "Recruits' own patrol spawner 
 echo "$sc" | grep -qiE 'recruits patrols (FAILED|failed)' && fail "Recruits caravan-free patrol spawner failed"
 echo "$sc" | grep -q 'vampire origin bridge loaded' || fail "Vampire race -> Vampirism bridge did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"
 echo "$sc" | grep -q 'vampire origin bridge FAILED' && fail "Vampire race -> Vampirism bridge failed"
+echo "$sc" | grep -q 'turned the Vampire race back on' || fail "an old world's vampire = false was not turned back on (dragonfall_vampire_origin.js)"
+grep -qE '^\s*vampire\s*=\s*true' "$lvl/serverconfig/neoorigins/content.toml" || fail "the world's serverconfig content.toml still hides the Vampire race"
 echo "$sc" | grep -q 'origin temperature ok' || fail "race heat/cold tolerances did not load for Survive (pack/kubejs/server_scripts/dragonfall_origin_temperature.js)"
 echo "$sc" | grep -q 'origin temperature FAILED' && fail "race heat/cold tolerance check failed"
 echo "$sc" | grep -q 'boss scaling self-test ok' || fail "boss scaling self-test did not pass (pack/kubejs/server_scripts/dragonfall_boss_scaling.js)"
