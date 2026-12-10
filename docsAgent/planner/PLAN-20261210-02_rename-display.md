@@ -3,7 +3,7 @@
 สถานะ: draft
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
-เวอร์ชันเป้าหมาย: 0.10.16 (ปัจจุบัน 0.10.15, patch เพราะเปลี่ยนแค่ชื่อแพ็กที่แสดง ไม่ได้แตะมอด)
+เวอร์ชันเป้าหมาย: 0.11.3 (main อยู่ 0.10.15 แต่ server mirror และ release ล่าสุดอยู่ 0.11.2 จาก PR #12 ที่ยังไม่ merge; patch เพราะเปลี่ยนแค่ชื่อที่แสดง) push หลัง PR #12 merge เท่านั้น
 
 ## เป้าหมาย
 
@@ -24,7 +24,7 @@
 - [ ] T2: ตั้ง GitHub About (repo description) ผ่าน `gh api -X PATCH repos/BaleSacottishDev/OniModpack -f description=…` เป็น
       `Onitensei Empires — มอดแพ็ค Minecraft 1.21.1 NeoForge แนวผจญภัยปราบบอส สร้างไว้เล่นกับเพื่อน แจกฟรี ไม่แสวงหากำไร`
       (ตอนนี้ช่อง description ว่างอยู่ ทำตอน `/tester … push` หลังคนตกลง เพราะเห็นได้ทันทีบนหน้า repo สาธารณะ)
-- [ ] T3: `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็น 0.10.16 (Q1 ตอบแล้ว: เปลี่ยน)
+- [ ] T3: `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็น 0.11.3 (Q1 ตอบแล้ว: เปลี่ยน) ต้อง rebase บน main หลัง PR #12 merge
 - [ ] T3b: ชื่อไฟล์ release จะกลายเป็น `Onitensei-Empires-<ver>*.mrpack/.zip` จึงแก้ที่อ้างชื่อไฟล์เดิม: `.github/workflows/build.yml` บรรทัด 94 (ข้อความ release notes), `docs/TESTING.md` บรรทัด 18-31 และ 69, `docs/ADMIN-PANEL.md` บรรทัด 16, `CONTRIBUTING.md` บรรทัด 272
 - [ ] T4: รัน `tools/agent_check.sh` ให้ผ่าน
 
@@ -45,12 +45,14 @@
 
 ## ความเสี่ยง
 
+- R0: ถ้า push 0.11.3 ก่อน PR #12 merge เซิร์ฟเวอร์จะได้แพ็กที่ไม่มีของจาก PR #12 (เมนูวิดีโอ/เลือกตัวละคร) จึงรอ merge ก่อน
+
 - R1: ข้อความ "ไม่แสวงหากำไร" อาจถูกตีความว่าห้ามทำคลิปมีรายได้ จึงเขียนให้ชัดว่าหมายถึงตัวแพ็กไม่เก็บเงิน และคลิปทำได้ตาม Mojang Usage Guidelines
 - R2: ชื่อเดิม "Dragonfall Kingdom" ยังอยู่ในเอกสารอื่น (`docs/THEME.md`, `CONTRIBUTING.md`, `AGENTS.md`, `server/README-SERVER.md`, คอมเมนต์สคริปต์, ข้อความ commit ของ mirror) ซึ่งแผนนี้ไม่แตะ
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
-- Q1: เปลี่ยนชื่อใน `pack/pack.toml` ด้วยไหม? **ตอบแล้ว: เปลี่ยน (v0.10.16)**
+- Q1: เปลี่ยนชื่อใน `pack/pack.toml` ด้วยไหม? **ตอบแล้ว: เปลี่ยน** (เลขเปลี่ยนจาก 0.10.16 เป็น 0.11.3 เพราะ mirror อยู่ 0.11.2 แล้ว updater ไม่ปล่อยเลขต่ำกว่า)
 - Q4 (scope อ่อนไหว): แก้ `.github/workflows/build.yml` เฉพาะข้อความชื่อไฟล์ใน release notes (ไม่แตะขั้นตอน build/publish) โอเคไหม
 - Q2: ถ้อยคำข้อตกลงการใช้งานด้านบนโอเคไหม
 - Q3: คำอธิบาย GitHub About ตาม T2 โอเคไหม
