@@ -1,6 +1,6 @@
 # PLAN-20261210-03 — เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + ข้อความปฏิเสธความรับผิดชอบ
 
-สถานะ: built
+สถานะ: testing
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: 0.11.4 (PR #12 ออกเป็น 0.11.3) เช็กอีกครั้งก่อน push (main อยู่ 0.10.15 แต่ server mirror และ release ล่าสุดอยู่ 0.11.2 จาก PR #12 ที่ยังไม่ merge; patch เพราะเปลี่ยนแค่ชื่อที่แสดง) push หลัง PR #12 merge เท่านั้น
@@ -68,3 +68,4 @@
 - T2 (GitHub About) ยังไม่ทำ จะทำตอน push
 - ต้องตรวจ: release ใหม่มีไฟล์ชื่อ Onitensei-Empires-*, Prism import แล้วชื่อ instance เป็น Onitensei Empires, เซิร์ฟเวอร์อัปเดตปกติ
 - หมายเหตุ: เปลี่ยน ID จาก PLAN-20261210-02 เป็น -03 เพราะ PR #12 ใช้ -02 แล้ว; merge branch ของ PR #12 เข้ามา (version 0.11.3 → 0.11.4)
+- 2026-12-10: PR #12 squash-merge เข้า main (f4a901f), ปิด PR #11, merge main เข้ามาแล้ว push v0.11.4
