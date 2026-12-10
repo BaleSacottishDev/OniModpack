@@ -3,7 +3,7 @@
 สถานะ: draft
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
-เวอร์ชันเป้าหมาย: ไม่ bump (แก้แค่ README และคำอธิบาย repo บน GitHub ไม่กระทบผู้เล่น) ถ้า Q1 ตอบให้เปลี่ยน `pack.toml` ด้วย จะเป็น 0.10.16 (patch)
+เวอร์ชันเป้าหมาย: 0.10.16 (ปัจจุบัน 0.10.15, patch เพราะเปลี่ยนแค่ชื่อแพ็กที่แสดง ไม่ได้แตะมอด)
 
 ## เป้าหมาย
 
@@ -24,14 +24,16 @@
 - [ ] T2: ตั้ง GitHub About (repo description) ผ่าน `gh api -X PATCH repos/BaleSacottishDev/OniModpack -f description=…` เป็น
       `Onitensei Empires — มอดแพ็ค Minecraft 1.21.1 NeoForge แนวผจญภัยปราบบอส สร้างไว้เล่นกับเพื่อน แจกฟรี ไม่แสวงหากำไร`
       (ตอนนี้ช่อง description ว่างอยู่ ทำตอน `/tester … push` หลังคนตกลง เพราะเห็นได้ทันทีบนหน้า repo สาธารณะ)
-- [ ] T3: (เฉพาะถ้า Q1 = ใช่) `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็น 0.10.16
+- [ ] T3: `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็น 0.10.16 (Q1 ตอบแล้ว: เปลี่ยน)
+- [ ] T3b: ชื่อไฟล์ release จะกลายเป็น `Onitensei-Empires-<ver>*.mrpack/.zip` จึงแก้ที่อ้างชื่อไฟล์เดิม: `.github/workflows/build.yml` บรรทัด 94 (ข้อความ release notes), `docs/TESTING.md` บรรทัด 18-31 และ 69, `docs/ADMIN-PANEL.md` บรรทัด 16, `CONTRIBUTING.md` บรรทัด 272
 - [ ] T4: รัน `tools/agent_check.sh` ให้ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
 - `README.md` — หัวเรื่อง + หัวข้อข้อตกลงการใช้งาน
 - GitHub repo setting: description (ไม่ใช่ไฟล์)
-- `pack/pack.toml` — เฉพาะถ้า Q1 = ใช่
+- `pack/pack.toml` — `name`, `version`
+- `.github/workflows/build.yml`, `docs/TESTING.md`, `docs/ADMIN-PANEL.md`, `CONTRIBUTING.md` — ชื่อไฟล์ release (T3b)
 
 ## กระทบโลก/เซิร์ฟเวอร์เดิม
 
@@ -48,7 +50,8 @@
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
-- Q1: เปลี่ยนชื่อใน `pack/pack.toml` (ชื่อที่ launcher แสดง + ชื่อไฟล์ release) ด้วยไหม? แนะนำ: **ยังไม่เปลี่ยน** ในรอบนี้ ทำแยกเป็นแผนถัดไปพร้อมไล่เปลี่ยนเอกสารอื่น (R2)
+- Q1: เปลี่ยนชื่อใน `pack/pack.toml` ด้วยไหม? **ตอบแล้ว: เปลี่ยน (v0.10.16)**
+- Q4 (scope อ่อนไหว): แก้ `.github/workflows/build.yml` เฉพาะข้อความชื่อไฟล์ใน release notes (ไม่แตะขั้นตอน build/publish) โอเคไหม
 - Q2: ถ้อยคำข้อตกลงการใช้งานด้านบนโอเคไหม
 - Q3: คำอธิบาย GitHub About ตาม T2 โอเคไหม
 
