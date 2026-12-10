@@ -49,3 +49,5 @@ v0.11.3 integration retest: close FateScreen and current NeoOrigins PickerScreen
 v0.11.5 dice faces follow the real pool size (Origin D56, Class D20/D22), companion 1.2.2
 v0.12.0 Blessings: third Neo Origins layer (10 Blessings) + Pufferfish trees, Simply Bows added, Default Skill Trees removed, Farmer/Rancher class copies
 v0.12.1 merge main v0.11.5 (dice faces) into Blessings; client test re-run on new runner image
+
+v0.12.5 outdoor spawn balance: Born habitats/groups, Bones 20/10/20, Graveyard hordes disabled
