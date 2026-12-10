@@ -430,6 +430,7 @@ NIGHT = dict(file='bloodline', title='Side Chapter: Bloodline of the Night', ico
   sub='Become a vampire or hunt them: every vampire is a Vampirism vampire', final=None, quests=[
   Q('night_intro', 'Bloodline of the Night', 'vampirism:vampire_fang',
     ['In this world every vampire is a Vampirism vampire: be born one by picking the Vampire race, or catch the curse later',
+     'Hunters too: pick the Vampire Hunter race to start as a Vampirism hunter, or swear the oath later',
      'Pick &lONE&r of the two lines: walk the night as a vampire, or hunt them as a vampire hunter',
      'Vampires drink blood instead of eating, burn in the sun and get strong skills. The pack keeps vampires free of thirst, body temperature and stamina loss (Survive)',
      '&cOnce you complete one line\'s first quest, the other line is locked&r'], [C()], [XP(100)], ['origin'], 0, 0, 'gear', max_deps=1),
@@ -460,7 +461,8 @@ NIGHT = dict(file='bloodline', title='Side Chapter: Bloodline of the Night', ico
     [C()], [LV(20)], ['v_baron', 'act4_done'], 14, -2, 'hexagon'),
   # hunter line (bottom)
   Q('h_oath', 'Hunter\'s Oath', 'vampirism:hunter_intel_0',
-    ['Become a vampire hunter: talk to a Hunter Trainer in a hunter camp, or use a Garlic injection',
+    ['Picked the Vampire Hunter race? You are already a hunter: just press the checkmark',
+     'Otherwise become a vampire hunter: talk to a Hunter Trainer in a hunter camp, or use a Garlic injection',
      'You cannot be both a vampire and a hunter. Press the checkmark once you are a hunter'], [C()], [XP(200)], ['night_intro'], 2, 2),
   Q('h_garlic', 'Garlic Harvest', 'vampirism:garlic', ['Garlic hurts vampires. Grow or find Garlic'],
     [I('vampirism:garlic', 16)], [XP(200)], ['h_oath'], 4, 1),

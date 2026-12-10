@@ -36,3 +36,4 @@ v0.10.9 retest 5: with the vampire race guard fix merged
 v0.10.11 Vampire race makes the player a Vampirism vampire (CI sets the race and checks the faction)
 v0.10.11 retest: Vampire race keeps Neo Origins evolution tier bonuses (attack, speed, fire resistance)
 v0.10.12 every race but Human has its own Survive heat/cold tolerance (CI checks Frostborn)
+v0.10.14 every race can be rolled; new Vampire Hunter race (CI checks vampire -> human -> hunter)
