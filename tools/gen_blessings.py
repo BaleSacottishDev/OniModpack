@@ -305,14 +305,14 @@ def tree(b):
                                                     'icon': I(b['icon']), 'size': 1.5})
     skills['root'] = {'x': 0, 'y': 0, 'definition': 'root', 'root': True}
     n = len(b['branches'])
-    angles = [-90, 30, 150] if n == 3 else [180, 0]
+    # upright tree: root at the bottom, one column per branch growing upwards, minors zigzag around the column
+    columns = [-170, 0, 170] if n == 3 else [-120, 120]
     who = ', '.join([c.capitalize() for c in b['affinity_class']] + [r.replace('_', ' ').title() for r in b['affinity_race']])
-    for br, ang in zip(b['branches'], angles):
-        dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    for br, cx in zip(b['branches'], columns):
         prev = 'root'
+        zig = -1
         for i, stats in enumerate(br['nodes']):
             sid = '%s_%d' % (br['key'], i)
-            r = 80 + i * 52
             last = i == len(br['nodes']) - 1
             frame = 'challenge' if last else ('goal' if len(stats) > 1 else 'task')
             extra = {}
@@ -324,16 +324,20 @@ def tree(b):
             elif len(stats) > 1:
                 extra['title'] = br['title'] + ': ' + ', '.join(shown(s, k) for s, k in stats)
             defs[sid] = node_def(stats, frame, extra)
-            skills[sid] = {'x': round(dx * r), 'y': round(dy * r), 'definition': sid}
+            if len(stats) > 1 or last:
+                x = cx
+            else:
+                zig = -zig
+                x = cx + 24 * zig
+            skills[sid] = {'x': x, 'y': -(90 + i * 46), 'definition': sid}
             bidi.append([prev, sid])
             prev = sid
         # sigil: never buyable (no incoming connection), unlocked by dragonfall_blessings.js for a matching Class
         sig = br['key'] + '_sigil'
-        r = 80 + len(br['nodes']) * 52 + 8
         defs[sig] = {'title': br['title'] + ' Sigil', 'icon': I('minecraft:nether_star'),
                      'frame': {'type': 'advancement', 'data': {'frame': 'challenge'}}, 'size': 0.9,
                      'description': {'text': 'Granted automatically when your Class matches this Blessing: %s. Opens %s Mastery.' % (who or 'none', br['title'])}}
-        skills[sig] = {'x': round(dx * r), 'y': round(dy * r), 'definition': sig}
+        skills[sig] = {'x': cx + 52, 'y': -(90 + (len(br['nodes']) - 1) * 46), 'definition': sig}
         uni.append([sig, prev])
     category = {'unlocked_by_default': False, 'title': b['name'], 'icon': I(b['icon']), 'background': b['bg']}
     experience = {'level_limit': LEVEL_LIMIT, 'experience_per_level': {'type': 'expression', 'data': {'expression': 'min(level ^ 1.5 + 20, 300)'}},

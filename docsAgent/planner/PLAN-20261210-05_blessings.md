@@ -112,3 +112,7 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 - D2 (ภาพจากผู้ใช้): เควส "Receive Your Blessing" ให้ +1 Blessing skill point ก่อนเลือกพร แต้มหายเพราะยังไม่มี tag `df_blessing_<id>` แก้: `blessing_point_<n>.mcfunction` เก็บแต้มไว้ใน scoreboard `df_bless_pending` เมื่อยังไม่มี tag `df_blessed`; `dragonfall_blessings.js` จ่ายแต้มที่ค้างเข้าต้นเมื่อเลือกพร (gen_blessings.py)
 - หมายเหตุ: หน้า Skills ว่าง ("There doesn't seem to be anything here") เมื่อยังไม่ได้เลือกพร เป็นพฤติกรรมตามแบบ (ต้นทั้งหมดล็อกจนกว่าจะเลือกพร)
 - D2 fix: ServerEvents.loaded had no server (NPE in smoke test); the df_bless_pending objective is created on login instead
+
+### v0.12.3 (วิดีโอทดสอบจากผู้ใช้ v0.12.2)
+- D1 ยังไม่หาย: หลังลูกเต๋าไม่มีหน้าเลือก Blessing ขึ้นเอง ต้องกด O แก้: เลิกพึ่ง event Class + dice mode, ตรวจทุก 100 tick ต่อผู้เล่น ถ้ามีเผ่า + Class แต่ไม่มีพร เปิด picker (NeoOriginsNetwork.openSelectionScreen scoped เฉพาะ dragonfall:blessing, สำรองด้วยคำสั่ง) หลัง 3 วินาที แล้วซ้ำทุก 30 วินาทีจนกว่าจะเลือก
+- D3: ต้นพร 2 กิ่ง (Command, Hunt, Fortune) วางเป็นเส้นตรงแนวนอนยาว อ่านยาก แก้ layout ใน gen_blessings.py เป็นต้นไม้ตั้ง: root ล่าง กิ่งละคอลัมน์ขึ้นด้านบน โหนดย่อยสลับซ้ายขวา Sigil อยู่ข้าง Mastery
