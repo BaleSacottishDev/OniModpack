@@ -50,8 +50,9 @@ def Q(key, title, icon, desc, tasks, rewards=(), deps=(), x=0, y=0, shape=None, 
 XP = lambda n: ('xp', n)
 LV = lambda n: ('levels', n)
 IT = lambda i, c=1: ('item', i, c)
-# Pufferfish's Skills points (Default Skill Trees categories: combat, mining)
-SP = lambda cat, n=1: ('command', 'puffish_skills points add {p} puffish_skills:%s %d' % (cat, n), '+%d %s skill point%s' % (n, cat.capitalize(), 's' if n > 1 else ''))
+# Pufferfish's Skills points in the player's own Blessing tree (v0.12.0, tools/gen_blessings.py: function
+# dragonfall:blessing_point_<n> adds n points to the tree tagged on the player by dragonfall_blessings.js)
+BP = lambda n=1: ('command', 'execute as {p} run function dragonfall:blessing_point_%d' % n, '+%d Blessing skill point%s' % (n, 's' if n > 1 else ''))
 # Create: Numismatics coins (value in spurs): spur 1, bevel 8, sprocket 16, cog 64, crown 512, sun 4096
 COIN = lambda kind, n=1: ('item', 'numismatics:' + kind, n)
 
@@ -79,30 +80,15 @@ CHAPTERS = [
      'Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way', '',
      'Press the checkmark to begin'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
   Q('origin', 'Choose Your Race', 'neoorigins:orb_of_origin',
-    ['When you first join, Neo Origins asks you to pick a race (Origin) and a Class',
+    ['When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing',
      'Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark',
      'You can change race later with an Orb of Origin'], [C()], [XP(100)], ['welcome'], 2, -2),
-  Q('path', 'Choose Your Path', 'minecraft:book',
-    ['Every hero walks one path. Pick &lONE&r of the four paths above this quest: you get its starter kit and a skill point',
-     'Your race and class from Neo Origins stay as they are. Any class can walk any path, so pick the play style you enjoy most',
-     '&cOnce you complete one path, the other three are locked&r'], [C()], [XP(50)], ['origin'], 4, -3, max_deps=1),
-  Q('path_warrior', 'Path of the Warrior', 'minecraft:iron_sword',
-    ['Fight up close: sword, shield and heavy armor. Better Combat combos reward aggressive play', 'Press the checkmark to walk this path'],
-    [C()], [IT('minecraft:iron_sword'), IT('minecraft:shield'), IT('minecraft:iron_helmet'), IT('minecraft:iron_chestplate'), IT('minecraft:cooked_beef', 16), SP('combat')],
-    ['path'], 2.5, -5),
-  Q('path_mage', 'Path of the Mage', 'irons_spellbooks:copper_spell_book',
-    ['Fight with spells: Iron\'s Spells \'n Spellbooks. Find scrolls in dungeons and inscribe them into your spell book at the Inscription Table',
-     'Press the checkmark to walk this path'],
-    [C()], [IT('irons_spellbooks:copper_spell_book'), IT('irons_spellbooks:inscription_table'), IT('irons_spellbooks:arcane_essence', 8), IT('minecraft:experience_bottle', 8), IT('minecraft:golden_carrot', 16), SP('combat')],
-    ['path'], 3.5, -5),
-  Q('path_ranger', 'Path of the Ranger', 'minecraft:bow',
-    ['Fight from range: bows and crossbows. Many bosses are much easier when you keep your distance', 'Press the checkmark to walk this path'],
-    [C()], [IT('minecraft:bow'), IT('minecraft:crossbow'), IT('minecraft:arrow', 64), IT('minecraft:leather_chestplate'), IT('minecraft:spyglass'), IT('minecraft:cooked_chicken', 16), SP('combat')],
-    ['path'], 4.5, -5),
-  Q('path_builder', 'Path of the Builder', 'minecolonies:supplycampdeployer',
-    ['Build first, fight later: start a colony right away and let your town supply your adventures', 'Press the checkmark to walk this path'],
-    [C()], [IT('minecolonies:supplycampdeployer'), IT('minecraft:iron_pickaxe'), IT('minecraft:iron_axe'), IT('farmersdelight:cooking_pot'), IT('minecraft:bread', 16), SP('mining')],
-    ['path'], 5.5, -5),
+  Q('path', 'Receive Your Blessing', 'minecraft:nether_star',
+    ['After your race and Class, Neo Origins asks you to pick a &lBlessing&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest or Fortune',
+     'Your Blessing gives you starting items and its own skill tree (press the Skills key). You earn points by playing it, and from the big quests',
+     'Any Class can take any Blessing. If your Class matches it, you also unlock its Mastery skills',
+     'Every player picks their own Blessing, so a team can cover what it is missing. Press the checkmark once you have picked'],
+    [C()], [XP(50), BP(1)], ['origin'], 4, -3),
   Q('hunt_start', 'The Hunters\' Guild', 'minecraft:iron_sword',
     ['Better Combat lets you chain combos, and each weapon type has its own moves',
      'Epic Knights, Simply Swords and Iron\'s Spells give you the tools. Press the checkmark to join the guild'], [C()], [IT('minecraft:shield'), XP(100)], ['welcome'], 2, 0),
@@ -499,7 +485,7 @@ def add_economy():
     for ch in CHAPTERS + SIDES:
         main = ch.get('chain') == 'main'
         for q in ch['quests']:
-            if q['key'].startswith('path'):  # the path choice has its own rewards
+            if q['key'] == 'path':  # the Blessing quest has its own rewards
                 continue
             lv = sum(r[1] for r in q['rewards'] if r[0] == 'levels')
             xp = sum(r[1] for r in q['rewards'] if r[0] == 'xp')
@@ -510,9 +496,9 @@ def add_economy():
                 extra.append(COIN('bevel', max(1, round(xp / 100))))
             if q['key'] in finals:
                 extra.append(COIN('crown', 1))
-                extra += [SP('combat', 2), SP('mining', 1)] if main else [SP('mining', 1)]
+                extra.append(BP(3) if main else BP(1))
             elif main and lv >= 10 and any(t[0] == 'kill' for t in q['tasks']):
-                extra.append(SP('combat', 1))
+                extra.append(BP(1))
             q['rewards'] += extra
 add_economy()
 

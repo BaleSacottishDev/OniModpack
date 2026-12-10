@@ -47,3 +47,5 @@ v0.10.15 enchant animation, Hands-On enchanting table off
 v0.11.3 main v0.10.15 integration: all 59 rollable origins, Vampire/Hunter/temperature retained, compressed video
 v0.11.3 integration retest: close FateScreen and current NeoOrigins PickerScreen after all gameplay probes
 v0.11.5 dice faces follow the real pool size (Origin D56, Class D20/D22), companion 1.2.2
+v0.12.0 Blessings: third Neo Origins layer (10 Blessings) + Pufferfish trees, Simply Bows added, Default Skill Trees removed, Farmer/Rancher class copies
+v0.12.1 merge main v0.11.5 (dice faces) into Blessings; client test re-run on new runner image

@@ -96,11 +96,11 @@ ID ของเควสเดิมยังเหมือนเดิม ค�
 
 ได้แรงบันดาลใจจากมอดแพ็ค Ascendra: ทำเควสแล้วได้ของ มีเงิน มีสายอาชีพ และโลกค่อย ๆ เปิดตามเนื้อเรื่อง
 
-- **เลือกสายการเล่น** (องก์ 1 ต่อจากเลือกเผ่า): นักรบ / จอมเวท / นักธนู / นักสร้าง เลือกได้ 1 สาย (FTB Quests `max_completable_dependents`) ได้ชุดเริ่มต้นและแต้มสกิล 1 แต้ม คลาสของ Neo Origins ยังเลือกตอนเข้าเกมเหมือนเดิม ทุกคลาสเลือกสายไหนก็ได้
+- **Blessing (พร)** (v0.12.0, องก์ 1 ต่อจากเลือกเผ่า): หลังเลือกเผ่าและ Class แล้ว Neo Origins ถามชั้นที่ 3 คือ Blessing 10 แบบ: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest, Fortune เลือกเองต่อคน (ไม่ผูกทีม) ได้ของเริ่มเกมและต้นไม้สกิลของพรนั้น (Pufferfish's Skills, ต้นละ 2–3 สายย่อย) ทุก Class เลือกพรไหนก็ได้ แต่ถ้า Class (หรือเผ่าสายเวท สำหรับ Arcana) ตรงกับพร จะได้ Sigil ที่เปิดสกิล Mastery ปลายแต่ละสาย เปลี่ยนพรด้วย Orb of Origin ได้ แต่ต้นไม้เดิมรีเซ็ต ข้อมูลทั้งหมดสร้างจาก `tools/gen_blessings.py` ส่วนการปลด/ล็อกต้นไม้อยู่ใน `kubejs/server_scripts/dragonfall_blessings.js` (Default Skill Trees ที่มี Combat/Mining ถูกเอาออก)
 - **เหรียญ** (Create: Numismatics): ทุกเควสให้เหรียญ (XP → Bevel, เลเวล → Cog, จบองก์ → Crown) บอสเนื้อเรื่องหลักจ่าย Cog/Crown ให้ผู้เล่นในระยะ 48 บล็อก มอนทั่วไปมีโอกาส 15% ดรอป Spur แลกเหรียญขึ้นลงได้ในโต๊ะคราฟต์ (`dragonfall_coins.js`)
 - **กระดานค่าหัว** (Bounty Board) เควสล่ามอน/ส่งของ ทำซ้ำได้ ได้เหรียญ ค่าหัวใหม่ปลดล็อกตามองก์
 - **ตลาด** (Market) เอาเหรียญแลกของ (ทำซ้ำได้): อาหาร, เข็มทิศ, Waystone, Upgrade Orb, Orb of Origin, Totem ฯลฯ
-- **แต้มสกิล** (Pufferfish's Skills): บอสหลัก (รางวัลเลเวล 10+) ให้ +1 Combat, จบองก์ให้ +2 Combat +1 Mining, จบยุคอาณาจักรให้ +1 Mining
+- **แต้มสกิล** (Pufferfish's Skills): ต้นไม้ของพรได้ XP จากการเล่นตามพร (ฆ่าประชิด, ยิง, เวท, ฮีล, ขุดแร่, ทำอาหาร ฯลฯ) 1 แต้มต่อเลเวล เพดาน 25 เลเวล และเควสต์ให้แต้มเพิ่มในต้นของพรตัวเอง: รับพร +1, บอสหลัก (รางวัลเลเวล 10+) +1, จบองก์ +3, จบยุคอาณาจักร +1 (`function dragonfall:blessing_point_<n>`)
 - **ล็อกมิติ** (`dragonfall_dimension_lock.js`): Undergarden/Otherside เปิดหลังจบองก์ 2, Nether/Aether หลังจบองก์ 3, อวกาศ (Creating Space) หลังจบองก์ 4, The End หลังจบองก์ 5 เช็กจากความคืบหน้าเควสของทีมโดยตรง (เซฟเก่าที่ผ่านองก์ไปแล้วเข้าได้เลย) ผู้เล่น creative ไม่โดนล็อก
 - ย้าย Wildfire (อยู่ใน Nether) ไปองก์ 4 และ Obsidilith (อยู่ใน The End) ไปองก์ 6; Void Blossom ไม่ต้องรอ Obsidilith แล้ว
 - หมวดในสมุดเควส: เนื้อเรื่องหลักอยู่บนสุด ส่วนเสริมแยกเป็นกลุ่ม "Bounties and Market", "Races, Armory and Magic", "Kingdom (Optional)"
