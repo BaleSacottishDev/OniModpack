@@ -376,6 +376,10 @@ def main():
             pid = 'blessing_%s_kit_%d' % (b['id'], i + 1)
             p = {'type': 'neoorigins:starting_equipment', 'grant_id': 'dragonfall_' + pid, 'item': item}
             if count > 1: p['count'] = count
+            label = item.split(':')[1].replace('_', ' ').title()
+            # shown in the origin info panel instead of the bare id ("Blessing Harvest Kit 1")
+            p['name'] = {'text': 'Starting item: %s%s' % ('%d ' % count if count > 1 else '', label)}
+            p['description'] = {'text': 'Given once, the first time you take this Blessing.'}
             w(os.path.join(o, 'powers', pid + '.json'), p)
             powers.append('dragonfall:' + pid)
         kit = ', '.join(('%d %s' % (c, it.split(':')[1].replace('_', ' ')) if c > 1 else it.split(':')[1].replace('_', ' ')) for it, c in b['kit'])

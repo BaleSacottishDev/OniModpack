@@ -116,3 +116,4 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 ### v0.12.3 (วิดีโอทดสอบจากผู้ใช้ v0.12.2)
 - D1 ยังไม่หาย: หลังลูกเต๋าไม่มีหน้าเลือก Blessing ขึ้นเอง ต้องกด O แก้: เลิกพึ่ง event Class + dice mode, ตรวจทุก 100 tick ต่อผู้เล่น ถ้ามีเผ่า + Class แต่ไม่มีพร เปิด picker (NeoOriginsNetwork.openSelectionScreen scoped เฉพาะ dragonfall:blessing, สำรองด้วยคำสั่ง) หลัง 3 วินาที แล้วซ้ำทุก 30 วินาทีจนกว่าจะเลือก
 - D3: ต้นพร 2 กิ่ง (Command, Hunt, Fortune) วางเป็นเส้นตรงแนวนอนยาว อ่านยาก แก้ layout ใน gen_blessings.py เป็นต้นไม้ตั้ง: root ล่าง กิ่งละคอลัมน์ขึ้นด้านบน โหนดย่อยสลับซ้ายขวา Sigil อยู่ข้าง Mastery
+- v0.12.4: kit powers show a name ("Starting item: 16 Bread") instead of "Blessing Harvest Kit 1" in the origin info panel
