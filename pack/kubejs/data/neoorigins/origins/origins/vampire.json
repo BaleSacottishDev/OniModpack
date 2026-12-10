@@ -1,0 +1,12 @@
+{
+  "name": "origins.neoorigins.vampire.name",
+  "description": {
+    "text": "Born to the night: you start as a Vampirism vampire (level 1). Drink blood, burn in the sun, sleep in a coffin and level up at the Altar of Inspiration. You cannot become a vampire hunter. Every vampire power comes from Vampirism; this race adds none of its own."
+  },
+  "icon": "vampirism:vampire_fang",
+  "impact": "high",
+  "order": 39,
+  "powers": [],
+  "upgrades": [],
+  "tier_powers": []
+}
