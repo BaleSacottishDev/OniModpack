@@ -5,8 +5,8 @@
 
 ## ตอนนี้
 
-- Gate ปัจจุบัน: 0 (ยังไม่มีงาน)
-- Active plan: -
+- Gate ปัจจุบัน: 1 (รออนุมัติแผน)
+- Active plan: PLAN-20261210-01 (draft)
 - เวอร์ชันแพ็กล่าสุดบน main: 0.10.9
 - เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): -
 
@@ -14,11 +14,13 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
+| PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | draft | (รอ Q5) | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
 
-- PR #8 (server auto-update) ยังทดสอบบนเซิร์ฟเวอร์จริงอยู่
-- PR #3 (draft, Hands-On Apothic) คลิกขวาโต๊ะเอนชานต์ยังเปิดหน้าจอ Apotheosis ปกติ
+- PR #8: แก้ client test ที่ดาวน์โหลด packwiz-installer แล้วโดน GitHub API 403
+- PR #3 (draft, Hands-On Apothic) ใช้ในเกมไม่ได้ จะถูกแทนด้วย PLAN-20261210-01
+- PR #11 (draft, v0.10.10 ย้ายมินิแมพลงใต้ HUD), PR #12 (draft, v0.11.0 ทอยลูกเต๋าสุ่ม Origin/Class)
 - PR #1 (secret pre-commit hook) รอ merge
 
 ## Activity Log
