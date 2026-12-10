@@ -30,7 +30,7 @@ hash = "c3b08b5ce5826a2670a75528bf9f39462bf2dc99a4a45ba6180c001fdf23125a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bloodline.snbt"
-hash = "bb47ba8c33d65dc3028c0496008800654fb3269ec2ad2779307a2021539d0af5"
+hash = "dc89fb8b1e4c551c9a56f38102b25add84fa08826f7d7a57b3848d2c5b63f3b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
@@ -90,11 +90,11 @@ hash = "d6fefb99d3ec41ac3a9a8b46a3347defd44e2335de68a6c36da84f6b0fc6bec4"
 
 [[files]]
 file = "config/neoorigins/content.toml"
-hash = "dd4728aa3d3ab93a3f10f542516ae2cef40a24cbe7e75600b9ef16477df06bd6"
+hash = "3de569247b8357403a94a3ee9a78e832461ef99fb6209318f2a842f483a9070f"
 
 [[files]]
 file = "defaultconfigs/neoorigins/content.toml"
-hash = "dd4728aa3d3ab93a3f10f542516ae2cef40a24cbe7e75600b9ef16477df06bd6"
+hash = "3de569247b8357403a94a3ee9a78e832461ef99fb6209318f2a842f483a9070f"
 
 [[files]]
 file = "kubejs/client_scripts/dragonfall_acts.js"
@@ -381,6 +381,10 @@ file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/tear_po
 hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
+file = "kubejs/data/neoorigins/origins/origins/vampire.json"
+hash = "ec0f128cf4a98745c7c9ec217ce17c447d9dcc7701cf09128c6434afaba66d8c"
+
+[[files]]
 file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
 hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
@@ -434,7 +438,7 @@ hash = "fd2cb71e1bfd169855a005f4c173399bcf60b3760d2edcef45fbd00b9be41eb6"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_origin.js"
-hash = "b8cb950434eedc8cc9a44a2d00586c1c5e3ee472bcaefe7947e10f70b2afd140"
+hash = "82511e3aedef2b9095a63117152ed9b8df8a02b8a429c4196ee973b2834dd071"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
