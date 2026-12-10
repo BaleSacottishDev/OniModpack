@@ -166,6 +166,11 @@ jobs:
           })
           JS
 
+      # mc-runtime-test runs `apt-get install x11-xserver-utils` without `apt-get update`; on runner image
+      # ubuntu-26.04 20261207 the cached package lists no longer have it ("no installation candidate")
+      - name: Refresh apt package lists
+        run: sudo apt-get update -q
+
       - name: Run client (HeadlessMC + mc-runtime-test)
         uses: headlesshq/mc-runtime-test@4.5.1
         env:
