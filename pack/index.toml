@@ -846,7 +846,7 @@ hash = "8f7f83db706f88a6eb6741bc74f22b5465eeaefc3d2478d41a3f03bb868a14d5"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "b1c01bbb67d6838478fcec242ee99faaae26fcce606704eb8e617b5c6dd40e44"
+hash = "ec0e8e778f602fc00d1a4fb8cf505e9781d22158b8055139d81fa9c99796a68f"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
@@ -1360,7 +1360,7 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "7ff89b9510a0d52fbc3cca8938732170d77bec95961a058242c5d50f50ddfc33"
+hash = "64844e3f5ca14560427327df9116b2a35c53ef25a0f00caa19c59d4f04f24dba"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
