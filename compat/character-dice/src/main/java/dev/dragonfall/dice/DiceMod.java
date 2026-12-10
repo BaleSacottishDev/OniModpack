@@ -13,7 +13,7 @@ public final class DiceMod {
     public static final String ID = "dragonfall_dice";
     public DiceMod(IEventBus bus) { bus.addListener(this::register); }
     private void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+        var registrar = event.registrar("2");
         registrar.playToServer(Request.TYPE, Request.CODEC, (p,c) -> c.enqueueWork(() -> DiceServer.handle(p,c)));
         registrar.playToClient(Reply.TYPE, Reply.CODEC, (p,c) -> c.enqueueWork(() -> DiceClient.receive(p)));
     }

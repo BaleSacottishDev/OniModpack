@@ -117,3 +117,12 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] Restart/reconnect preserves results and used chances.
 - [ ] Accept applies both choices and closes the screen. Existing characters keep the original flow.
 - [ ] Same companion JAR is installed on dedicated server and clients.
+
+### v0.11.1 follow-up checks
+
+- [ ] Normal picker Back returns to Normal/Random before confirming an Origin; no roll consumed.
+- [ ] Original Random button uses the animated two-chance flow.
+- [ ] At 6s summaries slide in from both sides over 0.8s; buttons enable after settling.
+- [ ] Both View Details buttons show powers/keybinds; scroll and Back to Results preserve the pair and counter.
+- [ ] Summaries slide out before reroll; third roll stays unavailable.
+- [ ] New players get no free Origin Orb. Existing orbs remain in inventory.

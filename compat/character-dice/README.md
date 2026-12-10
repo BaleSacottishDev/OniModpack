@@ -6,7 +6,7 @@ Orb/admin reselection keep the original Neo Origins picker.
 
 First-time players choose Normal (the original picker) or Random. Random consumes
 one of two full Origin + Class rolls. The second pair replaces the first; a
-confirmation click is required. Normal cannot be selected after rolling.
+confirmation click is required. Normal can return to the mode chooser until an Origin is confirmed. The original Random button routes into the same server-limited dice flow. Normal cannot be selected after rolling.
 
 The server chooses and persists the pair before responding. Choices and the
 consumed budget survive disconnects and respawns. It rejects a third roll,
@@ -51,3 +51,11 @@ as fully multiplayer-validated.
 - Visually verified crisp dice, text and names after disabling the inherited screen blur.
 - First roll, confirmation, final roll, disabled third-roll button, persistence across two client restarts, and acceptance into the world passed.
 - Dedicated-server/full-pack multiplayer validation remains assigned to CI and in-game testing.
+
+## v0.11.1
+
+At the six-second reveal, Origin and Class summaries slide in from opposite sides over 0.8 seconds. Actions unlock after the panels settle. Full details reuse Neo Origins' own scrollable powers/keybind panel; Back to Results preserves the pair and budget. On a reroll the summaries slide away before the new roll request is sent.
+
+New players no longer receive a free Origin Orb from the first-login script. Existing inventories and purchased orbs are not altered.
+
+Validation for v0.11.1: Java 21 build passed; isolated Minecraft verified Normal -> Back, Normal's Random -> shared dice flow, both full detail pages and return without spending a chance, final reroll, exhausted budget and acceptance. Checked the compact result layout after restart. The updated starter override registers no login item grant. Full-pack and dedicated-server CI remain required.

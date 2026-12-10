@@ -30,6 +30,12 @@ public final class DiceServer {
         var data=p.getData(OriginAttachments.originData());var s=state(p);String message="";
         // Completed or partially selected characters must never be rerolled by this first-join feature.
         if(data.isHadAllOrigins()||data.getOrigin(ORIGIN)!=null||data.getOrigin(CLASS)!=null){send(p,s,"existing","");return;}
+        // Browsing Normal is reversible until an Origin is actually confirmed.
+        if(request.action()==4){
+            if(s.getInt("rolls")==0){s.putString("mode","");send(p,s,"","");}
+            else send(p,s,"random","");
+            return;
+        }
         if(request.action()==3){if(!s.getString("mode").equals("random")){s.putString("mode","normal");send(p,s,"normal","");}else send(p,s,"random","Your random choice is already committed.");return;}
         if(request.action()==1){
             if(s.getString("mode").equals("normal")){send(p,s,"normal","");return;}
