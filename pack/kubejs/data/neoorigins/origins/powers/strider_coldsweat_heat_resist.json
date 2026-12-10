@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "required_mods": [
+    "survive"
+  ],
+  "hidden": true,
+  "attribute": "survive:generic.heat_resistance",
+  "amount": 5.0,
+  "operation": "add_value"
+}
