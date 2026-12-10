@@ -38,3 +38,10 @@ v0.11.0 animated first-join Origin/Class dice and server-persisted two-roll limi
 v0.11.1 reversible Normal picker, unified Random flow, sliding summaries and full details
 
 v0.11.2 looping supplied main-menu video and soundtrack, menu-only vanilla music suppression
+v0.10.11 Vampire race makes the player a Vampirism vampire (CI sets the race and checks the faction)
+v0.10.11 retest: Vampire race keeps Neo Origins evolution tier bonuses (attack, speed, fire resistance)
+v0.10.12 every race but Human has its own Survive heat/cold tolerance (CI checks Frostborn)
+v0.10.14 every race can be rolled; new Vampire Hunter race (CI checks vampire -> human -> hunter)
+v0.10.15 enchant animation, Hands-On enchanting table off
+
+v0.11.3 main v0.10.15 integration: all 59 rollable origins, Vampire/Hunter/temperature retained, compressed video

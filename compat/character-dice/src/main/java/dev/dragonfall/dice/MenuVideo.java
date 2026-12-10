@@ -65,7 +65,7 @@ public final class MenuVideo {
     }
     private static void decode(long token){
         try{
-            Path cache=FMLPaths.GAMEDIR.get().resolve(".dragonfall/menu-video-1.2.0.mp4");Files.createDirectories(cache.getParent());
+            Path cache=FMLPaths.GAMEDIR.get().resolve(".dragonfall/menu-video-1.2.1.mp4");Files.createDirectories(cache.getParent());
             if(!Files.exists(cache)){
                 try(var in=MenuVideo.class.getResourceAsStream("/assets/dragonfall_dice/menu/background.mp4")){
                     if(in==null)throw new java.io.IOException("Menu video resource missing");

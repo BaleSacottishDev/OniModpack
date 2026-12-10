@@ -14,10 +14,7 @@ premature acceptance, and the ordinary choose-origin packet while Random is acti
 Acceptance uses Neo Origins' own selection handler, preserving equipment,
 power application, first-selection events and spawn handling.
 
-The random tables use the first 54 eligible entries of the Origin layer and the
-first 20 eligible entries of the Class layer in datapack order. Disabled,
-unchoosable and excluded-from-random entries are filtered first. Smaller pools
-display their actual size. Normal selection retains all available options.
+The random tables use every eligible entry of the Origin and Class layers in datapack order, without a size cap. Disabled, unchoosable and excluded-from-random entries are filtered first. The dice labels and result numbers use the actual server pool size (currently 59 Origins and 20 Classes with this pack's defaults). Normal selection retains all available options.
 Unique-origin servers require reservation support and currently refuse Random
 with an explanatory message rather than allow duplicate claims.
 
@@ -67,3 +64,9 @@ The supplied 55-second clip loops behind the original main-menu controls. Its so
 The source clip was converted with FFmpeg to 960x540, 30 fps baseline H.264 (libx264 CRF 18, no audio) and its soundtrack to stereo Ogg Vorbis quality 5. Both converted assets are bundled, so playback works offline without external software. JCodec is distributed under its BSD license; see the bundled license notice.
 
 Validation: Java 21 build passed. Isolated NeoForge client loaded the menu video and soundtrack without decoder errors, with the original buttons intact. Full-pack client and dedicated-server smoke checks are requested through CI.
+
+## v0.11.3 integration
+
+Merged main v0.10.15 without dropping its Vampire, Vampire Hunter, temperature or enchantment changes. Random selection and acceptance both use uncapped eligible layer pools. Saved pairs and the two-roll budget are unchanged.
+
+Video recompressed at the same 960x540/30 fps baseline H.264 format (CRF 26), reducing the source asset from 17,736,785 to 6,114,606 bytes. The soundtrack and duration are unchanged. Modrinth searches for the companion's title and mod ID returned no artifact. The pack-made JAR remains bundled: current sync-mods only resolves published Modrinth/CurseForge IDs, and referencing a same-release JAR before that release exists would break clean installs. Publishing a standalone mod is separate work.

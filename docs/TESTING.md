@@ -48,6 +48,7 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] Minimap Xaero แสดงมุมซ้ายบน ใต้ข้อความ Day/Act โดยไม่ซ้อนกัน
 - [ ] HUD มุมซ้ายบน: `Day N  hh:mm  ฤดู`, `Act ...  x/y` กด F1 แล้วหายไป (ตั้งค่าที่ `kubejs/client_scripts/dragonfall_hud.js`)
 - [ ] Creating Space: วาง Rocket Engineer Table ได้, `/execute in creatingspace:the_moon run tp @s ~ 200 ~` แล้วไปดวงจันทร์ได้ (ทดสอบใน Creative)
+- [ ] โต๊ะเอนชานต์: คลิกขวาแล้วขึ้นหน้าจอ Apotheosis (มีแถบ Eterna/Quanta/Arcana) กดเอนชานต์แล้วมีตัวอักษรลอยเข้าหาโต๊ะ ตามด้วยแสงวาบและเสียง ลองทั้งโต๊ะธรรมดาและโต๊ะ Apothic ขั้นสูง (`kubejs/server_scripts/dragonfall_enchant_fx.js`)
 
 ### ตรวจไอเท็มและสูตรคราฟต์ (ใช้เวลาประมาณ 15 นาที ในโลก Creative)
 
