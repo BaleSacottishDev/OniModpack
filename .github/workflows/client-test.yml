@@ -63,6 +63,33 @@ jobs:
           if (typeof DF_RECRUIT_PATROLS !== 'undefined') DF_RECRUIT_PATROLS.TEST = true
           else console.error('[Dragonfall] recruits patrols FAILED: CI test hook cannot see DF_RECRUIT_PATROLS')
           JS
+          # Vampire race -> Vampirism bridge: one minute in the world, give the test player the Vampire race through the
+          # Neo Origins API (same originChanged path as the picker and the dice), then check Vampirism made them a vampire.
+          cat > run/kubejs/server_scripts/zz_ci_vampire_race_test.js <<'JS'
+          let dfCiVampireStep = 0
+          function dfCiVampireRace(player) {
+            let RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+            let api = Java.loadClass('com.cyberday1.neoorigins.api.NeoOriginsAPI')
+            if (dfCiVampireStep === 0) {
+              dfCiVampireStep = 1
+              let result = api.setOrigin(player, RL.parse('neoorigins:origin'), RL.parse('neoorigins:vampire'))
+              console.info(`[Dragonfall] vampire origin CI: setOrigin -> ${result}`)
+              return
+            }
+            dfCiVampireStep = 2
+            let h = Java.loadClass('de.teamlapen.vampirism.api.VampirismAPI').factionPlayerHandler(player)
+            let isVampire = h.isInFaction(Java.loadClass('de.teamlapen.vampirism.api.VReference').VAMPIRE_FACTION)
+            if (isVampire) console.info(`[Dragonfall] vampire origin CI ok: Vampirism vampire level ${h.getCurrentLevel()}`)
+            else console.error('[Dragonfall] vampire origin bridge FAILED: CI player got the Vampire race but is not a Vampirism vampire')
+          }
+          PlayerEvents.tick(event => {
+            if (dfCiVampireStep >= 2) return
+            let t = event.player.tickCount
+            if ((dfCiVampireStep === 0 && t === 1200) || (dfCiVampireStep === 1 && t === 1300)) {
+              try { dfCiVampireRace(event.player) } catch (e) { dfCiVampireStep = 2; console.error(`[Dragonfall] vampire origin bridge FAILED: CI hook: ${e}`) }
+            }
+          })
+          JS
           # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
           # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 3 minutes in the world (patrols get tried first).
           cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
@@ -124,13 +151,15 @@ jobs:
           echo "$hud" | grep -q 'line skipped' && echo "::warning::HUD skipped a line (see the log above)"
           true
 
-      - name: Check Neo Origins vampire race guard
+      - name: Check Vampire race -> Vampirism bridge
         if: always()
         run: |
           vg="$(grep -hE '\[Dragonfall\] vampire origin' run/logs/kubejs/server.log run/logs/latest.log 2>/dev/null | sed -E 's/^.*\[Dragonfall\]/[Dragonfall]/' | sort -u)"
-          echo "${vg:-<no vampire origin guard lines>}"
-          echo "$vg" | grep -q 'vampire origin guard loaded' || { echo "::error::vampire race guard did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"; exit 1; }
-          if echo "$vg" | grep -q 'vampire origin guard FAILED'; then echo "::error::vampire race guard failed while checking a player"; exit 1; fi
+          echo "${vg:-<no vampire origin lines>}"
+          echo "$vg" | grep -q 'vampire origin bridge loaded' || { echo "::error::vampire race bridge did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"; exit 1; }
+          if echo "$vg" | grep -q 'vampire origin bridge FAILED'; then echo "::error::vampire race bridge failed"; exit 1; fi
+          echo "$vg" | grep -q 'became a Vampirism vampire' || { echo "::error::picking the Vampire race did not make the player a Vampirism vampire"; exit 1; }
+          echo "$vg" | grep -q 'vampire origin CI ok' || { echo "::error::CI player is not a Vampirism vampire after picking the Vampire race"; exit 1; }
 
       - name: Upload client logs
         if: always()
