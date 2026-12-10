@@ -77,6 +77,7 @@ echo "$sc" | grep -qE 'mod spawner false' || fail "Recruits' own patrol spawner 
 echo "$sc" | grep -qiE 'recruits patrols (FAILED|failed)' && fail "Recruits caravan-free patrol spawner failed"
 echo "$sc" | grep -q 'vampire origin bridge loaded' || fail "Vampire race -> Vampirism bridge did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"
 echo "$sc" | grep -q 'vampire origin bridge FAILED' && fail "Vampire race -> Vampirism bridge failed"
+echo "$sc" | grep -q 'race data ok' || fail "Vampire Hunter race / roll-every-race layer did not load (dragonfall_vampire_origin.js race data check)"
 echo "$sc" | grep -q 'turned the Vampire race back on' || fail "an old world's vampire = false was not turned back on (dragonfall_vampire_origin.js)"
 grep -qE '^\s*vampire\s*=\s*true' "$lvl/serverconfig/neoorigins/content.toml" || fail "the world's serverconfig content.toml still hides the Vampire race"
 echo "$sc" | grep -q 'origin temperature ok' || fail "race heat/cold tolerances did not load for Survive (pack/kubejs/server_scripts/dragonfall_origin_temperature.js)"

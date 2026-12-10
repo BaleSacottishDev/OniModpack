@@ -118,6 +118,33 @@ jobs:
             }
           })
           JS
+          # Vampire Hunter race (v0.10.14): after the Frostborn check, give the player the Vampire Hunter race and check
+          # Vampirism made them a hunter.
+          cat > run/kubejs/server_scripts/zz_ci_hunter_race_test.js <<'JS'
+          let dfCiHunterStep = 0
+          function dfCiHunter(player) {
+            let RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+            if (dfCiHunterStep === 0) {
+              dfCiHunterStep = 1
+              let api = Java.loadClass('com.cyberday1.neoorigins.api.NeoOriginsAPI')
+              let result = api.setOrigin(player, RL.parse('neoorigins:origin'), RL.parse('dragonfall' + ':vampire_hunter'))
+              console.info(`[Dragonfall] vampire origin CI: setOrigin vampire_hunter -> ${result}`)
+              return
+            }
+            dfCiHunterStep = 2
+            let h = Java.loadClass('de.teamlapen.vampirism.api.VampirismAPI').factionPlayerHandler(player)
+            let isHunter = h.isInFaction(Java.loadClass('de.teamlapen.vampirism.api.VReference').HUNTER_FACTION)
+            if (isHunter) console.info(`[Dragonfall] vampire origin CI hunter ok: Vampirism hunter level ${h.getCurrentLevel()}`)
+            else console.error('[Dragonfall] vampire origin bridge FAILED: CI player got the Vampire Hunter race but is not a Vampirism hunter')
+          }
+          PlayerEvents.tick(event => {
+            if (dfCiHunterStep >= 2) return
+            let t = event.player.tickCount
+            if ((dfCiHunterStep === 0 && t === 1800) || (dfCiHunterStep === 1 && t === 1900)) {
+              try { dfCiHunter(event.player) } catch (e) { dfCiHunterStep = 2; console.error(`[Dragonfall] vampire origin bridge FAILED: CI hunter hook: ${e}`) }
+            }
+          })
+          JS
           # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
           # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 3 minutes in the world (patrols get tried first).
           cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
@@ -188,6 +215,8 @@ jobs:
           if echo "$vg" | grep -q 'vampire origin bridge FAILED'; then echo "::error::vampire race bridge failed"; exit 1; fi
           echo "$vg" | grep -q 'became a Vampirism vampire' || { echo "::error::picking the Vampire race did not make the player a Vampirism vampire"; exit 1; }
           echo "$vg" | grep -q 'vampire origin CI ok' || { echo "::error::CI player is not a Vampirism vampire after picking the Vampire race"; exit 1; }
+          echo "$vg" | grep -q 'left the vampire race and is human again' || { echo "::error::switching from the Vampire race to Frostborn did not make the player human again"; exit 1; }
+          echo "$vg" | grep -q 'vampire origin CI hunter ok' || { echo "::error::CI player is not a Vampirism hunter after picking the Vampire Hunter race"; exit 1; }
 
       - name: Check race heat/cold tolerance
         if: always()
