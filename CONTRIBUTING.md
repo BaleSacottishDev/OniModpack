@@ -17,6 +17,9 @@
 3. ทุกครั้งที่แก้อะไรที่กระทบตัวแพ็ค ให้ **เพิ่มเลขเวอร์ชันใน `pack/pack.toml`**
 4. push ขึ้น GitHub แล้ว **GitHub Actions จะ build, บูตเซิร์ฟเวอร์ทดสอบ, ปล่อย Release และส่งแพ็คไปให้เซิร์ฟเวอร์อัปเดตเอง**
 5. ห้าม commit token / password / อีเมลส่วนตัว (ดูข้อ 9)
+6. ถ้าใช้ AI agent (Claude Code หรือ Codex) ช่วยทำงาน ให้ทำตาม gate: `/master` → `/planner` → `/build` → `/tester` → `/endlog`
+   สถานะงานอยู่ใน `docsAgent/STATE.md` กฎอยู่ใน [`docsAgent/AGENT_RULES.md`](docsAgent/AGENT_RULES.md)
+   (agent จะไม่แก้ไฟล์จนกว่าเราอนุมัติแผน และจะไม่ push จนกว่าเราสั่ง) ตรวจแบบออฟไลน์ก่อน push ได้ด้วย `tools/agent_check.sh`
 
 ---
 
@@ -210,7 +213,7 @@ repo เป็น public ใช้ Actions ได้ฟรี ไม่จำก
 
 ### Client smoke test (`.github/workflows/client-test.yml`)
 
-บูตตัวเกมฝั่ง client จริงแบบไม่มีจอ (HeadlessMC) พร้อมมอด client ทุกตัว เข้าโลก แล้วเช็กว่าไม่ crash และ script ของแพ็ค (HUD, patrol ของ Recruits, กันเผ่าแวมไพร์) ทำงาน
+บูตตัวเกมฝั่ง client จริงแบบไม่มีจอ (HeadlessMC) พร้อมมอด client ทุกตัว เข้าโลก แล้วเช็กว่าไม่ crash และ script ของแพ็ค (HUD, patrol ของ Recruits, เผ่าแวมไพร์ → Vampirism) ทำงาน
 
 - **ไม่ได้รันทุก push** ต้องสั่งรันเอง 2 วิธี:
   - เพิ่มบรรทัดท้ายไฟล์ `ci/client-test.txt` (เช่น `v0.11.0 เพิ่มมอด X`) แล้ว push หรือ

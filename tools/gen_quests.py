@@ -424,18 +424,20 @@ ARMORY = dict(file='armory', title='Side Chapter: Armory, Magic and Companions',
  ])
 
 # ---- side chapter: Bloodline of the Night (Vampirism; v0.10.8) ----
-# Vampires come only from Vampirism: Neo Origins' Vampire race is hidden (config/neoorigins/content.toml) and
-# players who had it are moved off it (dragonfall_vampire_origin.js). Pick ONE line: vampire or hunter.
+# Vampires come only from Vampirism. Neo Origins' Vampire race has no powers of its own (kubejs/data override);
+# picking it makes the player a Vampirism vampire (dragonfall_vampire_origin.js, v0.10.11). Pick ONE line: vampire or hunter.
 NIGHT = dict(file='bloodline', title='Side Chapter: Bloodline of the Night', icon='vampirism:vampire_fang', side=True,
-  sub='Become a vampire or hunt them: Vampirism is the only way to vampirism', final=None, quests=[
+  sub='Become a vampire or hunt them: every vampire is a Vampirism vampire', final=None, quests=[
   Q('night_intro', 'Bloodline of the Night', 'vampirism:vampire_fang',
-    ['In this world, vampires come from one place only: the Vampirism curse (the Neo Origins Vampire race is gone)',
+    ['In this world every vampire is a Vampirism vampire: be born one by picking the Vampire race, or catch the curse later',
+     'Hunters too: pick the Vampire Hunter race to start as a Vampirism hunter, or swear the oath later',
      'Pick &lONE&r of the two lines: walk the night as a vampire, or hunt them as a vampire hunter',
      'Vampires drink blood instead of eating, burn in the sun and get strong skills. The pack keeps vampires free of thirst, body temperature and stamina loss (Survive)',
      '&cOnce you complete one line\'s first quest, the other line is locked&r'], [C()], [XP(100)], ['origin'], 0, 0, 'gear', max_deps=1),
   # vampire line (top)
   Q('v_curse', 'The Sanguine Curse', 'vampirism:vampire_book',
-    ['Get bitten by a vampire (they roam at night and in Vampire Forests) or use a Sanguinare injection',
+    ['Picked the Vampire race? You are already a vampire: just press the checkmark',
+     'Otherwise get bitten by a vampire (they roam at night and in Vampire Forests) or use a Sanguinare injection',
      'When the Sanguinare Vampiris effect ends you become a vampire. Then press the checkmark'], [C()], [XP(200)], ['night_intro'], 2, -2),
   Q('v_blood', 'First Taste', 'vampirism:blood_bottle',
     ['Your hunger bar is now a blood bar. Bite animals or villagers (default key: V) to drink',
@@ -459,7 +461,8 @@ NIGHT = dict(file='bloodline', title='Side Chapter: Bloodline of the Night', ico
     [C()], [LV(20)], ['v_baron', 'act4_done'], 14, -2, 'hexagon'),
   # hunter line (bottom)
   Q('h_oath', 'Hunter\'s Oath', 'vampirism:hunter_intel_0',
-    ['Become a vampire hunter: talk to a Hunter Trainer in a hunter camp, or use a Garlic injection',
+    ['Picked the Vampire Hunter race? You are already a hunter: just press the checkmark',
+     'Otherwise become a vampire hunter: talk to a Hunter Trainer in a hunter camp, or use a Garlic injection',
      'You cannot be both a vampire and a hunter. Press the checkmark once you are a hunter'], [C()], [XP(200)], ['night_intro'], 2, 2),
   Q('h_garlic', 'Garlic Harvest', 'vampirism:garlic', ['Garlic hurts vampires. Grow or find Garlic'],
     [I('vampirism:garlic', 16)], [XP(200)], ['h_oath'], 4, 1),

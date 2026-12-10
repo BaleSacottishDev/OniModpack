@@ -65,6 +65,88 @@ jobs:
           if (typeof DF_RECRUIT_PATROLS !== 'undefined') DF_RECRUIT_PATROLS.TEST = true
           else console.error('[Dragonfall] recruits patrols FAILED: CI test hook cannot see DF_RECRUIT_PATROLS')
           JS
+          # Vampire race -> Vampirism bridge: one minute in the world, give the test player the Vampire race through the
+          # Neo Origins API (same originChanged path as the picker and the dice), then check Vampirism made them a vampire.
+          cat > run/kubejs/server_scripts/zz_ci_vampire_race_test.js <<'JS'
+          let dfCiVampireStep = 0
+          function dfCiVampireRace(player) {
+            let RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+            let api = Java.loadClass('com.cyberday1.neoorigins.api.NeoOriginsAPI')
+            if (dfCiVampireStep === 0) {
+              dfCiVampireStep = 1
+              let result = api.setOrigin(player, RL.parse('neoorigins:origin'), RL.parse('neoorigins:vampire'))
+              console.info(`[Dragonfall] vampire origin CI: setOrigin -> ${result}`)
+              return
+            }
+            dfCiVampireStep = 2
+            let h = Java.loadClass('de.teamlapen.vampirism.api.VampirismAPI').factionPlayerHandler(player)
+            let isVampire = h.isInFaction(Java.loadClass('de.teamlapen.vampirism.api.VReference').VAMPIRE_FACTION)
+            if (isVampire) console.info(`[Dragonfall] vampire origin CI ok: Vampirism vampire level ${h.getCurrentLevel()}`)
+            else console.error('[Dragonfall] vampire origin bridge FAILED: CI player got the Vampire race but is not a Vampirism vampire')
+          }
+          PlayerEvents.tick(event => {
+            if (dfCiVampireStep >= 2) return
+            let t = event.player.tickCount
+            if ((dfCiVampireStep === 0 && t === 1200) || (dfCiVampireStep === 1 && t === 1300)) {
+              try { dfCiVampireRace(event.player) } catch (e) { dfCiVampireStep = 2; console.error(`[Dragonfall] vampire origin bridge FAILED: CI hook: ${e}`) }
+            }
+          })
+          JS
+          # Race heat/cold tolerance (dragonfall_origin_temperature.js): after the vampire test, switch the player to
+          # Frostborn and check Survive's tolerance attributes (default 2; Frostborn heat -1 -> 1, cold +5 -> 7).
+          cat > run/kubejs/server_scripts/zz_ci_origin_temperature_test.js <<'JS'
+          let dfCiTempStep = 0
+          function dfCiTemp(player) {
+            let RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+            if (dfCiTempStep === 0) {
+              dfCiTempStep = 1
+              let api = Java.loadClass('com.cyberday1.neoorigins.api.NeoOriginsAPI')
+              let result = api.setOrigin(player, RL.parse('neoorigins:origin'), RL.parse('neoorigins:frostborn'))
+              console.info(`[Dragonfall] origin temperature CI: setOrigin frostborn -> ${result}`)
+              return
+            }
+            dfCiTempStep = 2
+            let reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ATTRIBUTE
+            let heat = player.getAttributeValue(reg.getHolder(RL.parse('survive' + ':generic.heat_resistance')).get())
+            let cold = player.getAttributeValue(reg.getHolder(RL.parse('survive' + ':generic.cold_resistance')).get())
+            if (Math.abs(heat - 1) < 0.01 && Math.abs(cold - 7) < 0.01) console.info(`[Dragonfall] origin temperature CI ok: Frostborn heat ${heat} cold ${cold}`)
+            else console.error(`[Dragonfall] origin temperature FAILED: CI Frostborn has heat ${heat} cold ${cold}, expected 1 and 7`)
+          }
+          PlayerEvents.tick(event => {
+            if (dfCiTempStep >= 2) return
+            let t = event.player.tickCount
+            if ((dfCiTempStep === 0 && t === 1500) || (dfCiTempStep === 1 && t === 1600)) {
+              try { dfCiTemp(event.player) } catch (e) { dfCiTempStep = 2; console.error(`[Dragonfall] origin temperature FAILED: CI hook: ${e}`) }
+            }
+          })
+          JS
+          # Vampire Hunter race (v0.10.14): after the Frostborn check, give the player the Vampire Hunter race and check
+          # Vampirism made them a hunter.
+          cat > run/kubejs/server_scripts/zz_ci_hunter_race_test.js <<'JS'
+          let dfCiHunterStep = 0
+          function dfCiHunter(player) {
+            let RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+            if (dfCiHunterStep === 0) {
+              dfCiHunterStep = 1
+              let api = Java.loadClass('com.cyberday1.neoorigins.api.NeoOriginsAPI')
+              let result = api.setOrigin(player, RL.parse('neoorigins:origin'), RL.parse('dragonfall' + ':vampire_hunter'))
+              console.info(`[Dragonfall] vampire origin CI: setOrigin vampire_hunter -> ${result}`)
+              return
+            }
+            dfCiHunterStep = 2
+            let h = Java.loadClass('de.teamlapen.vampirism.api.VampirismAPI').factionPlayerHandler(player)
+            let isHunter = h.isInFaction(Java.loadClass('de.teamlapen.vampirism.api.VReference').HUNTER_FACTION)
+            if (isHunter) console.info(`[Dragonfall] vampire origin CI hunter ok: Vampirism hunter level ${h.getCurrentLevel()}`)
+            else console.error('[Dragonfall] vampire origin bridge FAILED: CI player got the Vampire Hunter race but is not a Vampirism hunter')
+          }
+          PlayerEvents.tick(event => {
+            if (dfCiHunterStep >= 2) return
+            let t = event.player.tickCount
+            if ((dfCiHunterStep === 0 && t === 1800) || (dfCiHunterStep === 1 && t === 1900)) {
+              try { dfCiHunter(event.player) } catch (e) { dfCiHunterStep = 2; console.error(`[Dragonfall] vampire origin bridge FAILED: CI hunter hook: ${e}`) }
+            }
+          })
+          JS
           # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
           # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 3 minutes in the world (patrols get tried first).
           cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
@@ -126,13 +208,25 @@ jobs:
           echo "$hud" | grep -q 'line skipped' && echo "::warning::HUD skipped a line (see the log above)"
           true
 
-      - name: Check Neo Origins vampire race guard
+      - name: Check Vampire race -> Vampirism bridge
         if: always()
         run: |
           vg="$(grep -hE '\[Dragonfall\] vampire origin' run/logs/kubejs/server.log run/logs/latest.log 2>/dev/null | sed -E 's/^.*\[Dragonfall\]/[Dragonfall]/' | sort -u)"
-          echo "${vg:-<no vampire origin guard lines>}"
-          echo "$vg" | grep -q 'vampire origin guard loaded' || { echo "::error::vampire race guard did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"; exit 1; }
-          if echo "$vg" | grep -q 'vampire origin guard FAILED'; then echo "::error::vampire race guard failed while checking a player"; exit 1; fi
+          echo "${vg:-<no vampire origin lines>}"
+          echo "$vg" | grep -q 'vampire origin bridge loaded' || { echo "::error::vampire race bridge did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"; exit 1; }
+          if echo "$vg" | grep -q 'vampire origin bridge FAILED'; then echo "::error::vampire race bridge failed"; exit 1; fi
+          echo "$vg" | grep -q 'became a Vampirism vampire' || { echo "::error::picking the Vampire race did not make the player a Vampirism vampire"; exit 1; }
+          echo "$vg" | grep -q 'vampire origin CI ok' || { echo "::error::CI player is not a Vampirism vampire after picking the Vampire race"; exit 1; }
+          echo "$vg" | grep -q 'left the vampire race and is human again' || { echo "::error::switching from the Vampire race to Frostborn did not make the player human again"; exit 1; }
+          echo "$vg" | grep -q 'vampire origin CI hunter ok' || { echo "::error::CI player is not a Vampirism hunter after picking the Vampire Hunter race"; exit 1; }
+
+      - name: Check race heat/cold tolerance
+        if: always()
+        run: |
+          ot="$(grep -hE '\[Dragonfall\] origin temperature' run/logs/kubejs/server.log run/logs/latest.log 2>/dev/null | sed -E 's/^.*\[Dragonfall\]/[Dragonfall]/' | sort -u)"
+          echo "${ot:-<no origin temperature lines>}"
+          if echo "$ot" | grep -q 'origin temperature FAILED'; then echo "::error::race heat/cold tolerance failed (pack/kubejs/server_scripts/dragonfall_origin_temperature.js)"; exit 1; fi
+          echo "$ot" | grep -q 'origin temperature CI ok' || { echo "::error::Frostborn did not get its Survive heat/cold tolerance"; exit 1; }
 
       - name: Upload client logs
         if: always()
