@@ -1,6 +1,6 @@
 # PLAN-20261210-02 — เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + ข้อความปฏิเสธความรับผิดชอบ
 
-สถานะ: draft
+สถานะ: built
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: เลขถัดจากเลขสุดท้ายของ PR #12 (น่าจะ 0.11.4 ถ้า PR #12 ออกเป็น 0.11.3) เช็กอีกครั้งก่อน push (main อยู่ 0.10.15 แต่ server mirror และ release ล่าสุดอยู่ 0.11.2 จาก PR #12 ที่ยังไม่ merge; patch เพราะเปลี่ยนแค่ชื่อที่แสดง) push หลัง PR #12 merge เท่านั้น
@@ -20,13 +20,13 @@
 
 ## Tasks
 
-- [ ] T1: `README.md` เปลี่ยนหัวเรื่องบรรทัด 1 เป็น `# Onitensei Empires` และเพิ่มหัวข้อ "ข้อตกลงการใช้งาน" (ข้อความด้านบน) ใต้ย่อหน้าแนะนำ
+- [x] T1: `README.md` เปลี่ยนหัวเรื่องบรรทัด 1 เป็น `# Onitensei Empires` และเพิ่มหัวข้อ "ข้อตกลงการใช้งาน" (ข้อความด้านบน) ใต้ย่อหน้าแนะนำ
 - [ ] T2: ตั้ง GitHub About (repo description) ผ่าน `gh api -X PATCH repos/BaleSacottishDev/OniModpack -f description=…` เป็น
       `Onitensei Empires — มอดแพ็ค Minecraft 1.21.1 NeoForge แนวผจญภัยปราบบอส สร้างไว้เล่นกับเพื่อน แจกฟรี ไม่แสวงหากำไร`
       (ตอนนี้ช่อง description ว่างอยู่ ทำตอน `/tester … push` หลังคนตกลง เพราะเห็นได้ทันทีบนหน้า repo สาธารณะ)
-- [ ] T3: `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็นเลขถัดจาก PR #12 (น่าจะ 0.11.4) (Q1 ตอบแล้ว: เปลี่ยน) ต้อง rebase บน main หลัง PR #12 merge
-- [ ] T3b: ชื่อไฟล์ release จะกลายเป็น `Onitensei-Empires-<ver>*.mrpack/.zip` จึงแก้ที่อ้างชื่อไฟล์เดิม: `.github/workflows/build.yml` บรรทัด 94 (ข้อความ release notes), `docs/TESTING.md` บรรทัด 18-31 และ 69, `docs/ADMIN-PANEL.md` บรรทัด 16, `CONTRIBUTING.md` บรรทัด 272
-- [ ] T4: รัน `tools/agent_check.sh` ให้ผ่าน
+- [x] T3: `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็นเลขถัดจาก PR #12 (น่าจะ 0.11.4) (Q1 ตอบแล้ว: เปลี่ยน) ต้อง rebase บน main หลัง PR #12 merge
+- [x] T3b: ชื่อไฟล์ release จะกลายเป็น `Onitensei-Empires-<ver>*.mrpack/.zip` จึงแก้ที่อ้างชื่อไฟล์เดิม: `.github/workflows/build.yml` บรรทัด 94 (ข้อความ release notes), `docs/TESTING.md` บรรทัด 18-31 และ 69, `docs/ADMIN-PANEL.md` บรรทัด 16, `CONTRIBUTING.md` บรรทัด 272
+- [x] T4: รัน `tools/agent_check.sh` ให้ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
@@ -58,3 +58,12 @@
 - Q3: คำอธิบาย GitHub About ตาม T2 โอเคไหม
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+รอบ 1 (2026-12-10):
+- อนุมัติโดย Sacottish 2026-12-10 (ถ้อยคำ disclaimer, About, แก้ข้อความใน build.yml, รอ push หลัง PR #12 merge)
+- agent_check: ผ่าน (SKIP: packwiz ไม่มีในเครื่อง)
+- generator ที่รัน: ไม่มี (agent_check รันเช็กแล้วไม่มี diff)
+- เวอร์ชัน: 0.10.15 → 0.11.4 (ชั่วคราว ต้องเช็กเลขของ PR #12 ตอน rebase ก่อน push)
+- ไฟล์ที่แก้: README.md, pack/pack.toml, .github/workflows/build.yml (ชื่อ release + ชื่อไฟล์ใน notes), docs/TESTING.md, docs/ADMIN-PANEL.md, CONTRIBUTING.md
+- T2 (GitHub About) ยังไม่ทำ จะทำตอน push
+- ต้องตรวจ: release ใหม่มีไฟล์ชื่อ Onitensei-Empires-*, Prism import แล้วชื่อ instance เป็น Onitensei Empires, เซิร์ฟเวอร์อัปเดตปกติ
