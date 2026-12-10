@@ -190,11 +190,12 @@ if (DF_BlessAPI) {
   }
   PlayerEvents.loggedIn(event => {
     let player = event.player
+    // quest points earned before a Blessing is picked wait here (fails silently once it exists)
+    player.server.runCommandSilent('scoreboard objectives add df_bless_pending dummy')
     player.server.scheduleInTicks(40, () => dfBlessingSyncSafe(player))
     player.server.scheduleInTicks(100, () => dfBlessingPromptSafe(player, false))
   })
   ServerEvents.loaded(event => {
-    event.server.runCommandSilent('scoreboard objectives add df_bless_pending dummy')
     try {
       dfBlessingCheckData()
     } catch (e) {

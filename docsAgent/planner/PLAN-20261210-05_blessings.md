@@ -111,3 +111,4 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 - แก้ (v0.12.2, ฝั่ง server ไม่ต้อง build jar ใหม่): `dragonfall_blessings.js` เปิด picker เฉพาะ layer Blessing ด้วย `neoorigins gui <player> dragonfall:blessing` 2 วินาทีหลัง Class เปลี่ยนเมื่อ dice อยู่ใน mode "done" และ 5 วินาทีหลัง login ถ้ามีเผ่า + Class แต่ยังไม่มี Blessing
 - D2 (ภาพจากผู้ใช้): เควส "Receive Your Blessing" ให้ +1 Blessing skill point ก่อนเลือกพร แต้มหายเพราะยังไม่มี tag `df_blessing_<id>` แก้: `blessing_point_<n>.mcfunction` เก็บแต้มไว้ใน scoreboard `df_bless_pending` เมื่อยังไม่มี tag `df_blessed`; `dragonfall_blessings.js` จ่ายแต้มที่ค้างเข้าต้นเมื่อเลือกพร (gen_blessings.py)
 - หมายเหตุ: หน้า Skills ว่าง ("There doesn't seem to be anything here") เมื่อยังไม่ได้เลือกพร เป็นพฤติกรรมตามแบบ (ต้นทั้งหมดล็อกจนกว่าจะเลือกพร)
+- D2 fix: ServerEvents.loaded had no server (NPE in smoke test); the df_bless_pending objective is created on login instead
