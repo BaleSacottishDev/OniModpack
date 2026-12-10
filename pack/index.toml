@@ -90,11 +90,11 @@ hash = "d6fefb99d3ec41ac3a9a8b46a3347defd44e2335de68a6c36da84f6b0fc6bec4"
 
 [[files]]
 file = "config/neoorigins/content.toml"
-hash = "3de569247b8357403a94a3ee9a78e832461ef99fb6209318f2a842f483a9070f"
+hash = "64e99ebe5f9561878ff264e086d220de539d2d12f73a3bb1a413a57a4e0161c2"
 
 [[files]]
 file = "defaultconfigs/neoorigins/content.toml"
-hash = "3de569247b8357403a94a3ee9a78e832461ef99fb6209318f2a842f483a9070f"
+hash = "64e99ebe5f9561878ff264e086d220de539d2d12f73a3bb1a413a57a4e0161c2"
 
 [[files]]
 file = "kubejs/client_scripts/dragonfall_acts.js"
@@ -382,7 +382,7 @@ hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/neoorigins/origins/origins/vampire.json"
-hash = "ec0f128cf4a98745c7c9ec217ce17c447d9dcc7701cf09128c6434afaba66d8c"
+hash = "daa88d044288b0db95e4f2d02db7e0c9bf79832260dc7fe07a6f95fd270b5ead"
 
 [[files]]
 file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
