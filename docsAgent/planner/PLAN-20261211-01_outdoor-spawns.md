@@ -43,8 +43,8 @@ Revenant group 5–8 -> 1–3, weight unchanged at 25. Disable random hordes (`h
 - [x] T2: Add a deterministic spawn-rule generator and generate Born in Chaos biome modifier overrides and reusable habitat tags. No manual edits to generator-owned output.
 - [x] T3: Add minimal Bones Uprising and Graveyard config overrides, preserving unrelated defaults and existing exclusions. Verify partial configuration loading and restart requirements; use complete validated defaults if partial configs are unsupported.
 - [x] T4: Add balance/test documentation and bump pack version. Refresh packwiz metadata using packwiz; run the relevant existing generators and tools/agent_check.sh.
-- [ ] T5: Tester guide: verify plains are calmer, themed encounters still exist, Born Nether/shore rules unchanged, vanilla night threats remain, no broken boss/quest availability. Run build/server and client smoke tests; record actual evidence, never invent game results.
-- [ ] T6: At tester gate use standing authorization to commit/push the dev branch and create a draft PR, never main/merge. Back up and apply the update to the user's local stopped profile for a full day/night test. Push can publish the live server mirror; this is already authorized by the user's standing update/push request.
+- [x] T5: Tester guide: verify plains are calmer, themed encounters still exist, Born Nether/shore rules unchanged, vanilla night threats remain, no broken boss/quest availability. Run build/server and client smoke tests; record actual evidence, never invent game results.
+- [x] T6: At tester gate use standing authorization to commit/push the dev branch and create a draft PR, never main/merge. Back up and apply the update to the user's local stopped profile for a full day/night test. Push can publish the live server mirror; this is already authorized by the user's standing update/push request.
 
 ## Files to edit
 
@@ -82,3 +82,5 @@ Not started. Read-only audit completed against installed v0.12.4 configs and JAR
 Approval recorded: user said "Approve" on 2026-12-11. Approved -> building. Full validated config defaults will preserve unrelated fields.
 
 Build round 1 (2026-12-11): Gate 2 built -> Gate 3 testing. tools/agent_check.sh: ALL PASSED, no SKIP. Spawn generator --verify-jar confirmed all 41 original IDs/weights/groups against pinned Born in Chaos 1.7.6; second generation produced identical hashes. Every mandatory habitat biome/tag was verified in the Minecraft 1.21.1 client data. NeoForge 21.1.268 source confirms AND holder-set JSON syntax. Bones TOML parsed; Graveyard JSON5 parsed and its diff changes only Revenant min/max and the horde switch. Full existing configs preserve unrelated defaults. Existing Bones badlands exclusions retained, making dark forest the guaranteed effective habitat. No world/entity cleanup performed.
+
+Tester result (2026-12-11): Build/server smoke run 48632051093 PASS; client smoke run 48632051084 PASS. Draft PR #21. Installed v0.12.5 into the stopped local profile with backups and byte verification of 50 changed files. Human day/night balance checks remain pending, so plan stays testing. No merge or main push.

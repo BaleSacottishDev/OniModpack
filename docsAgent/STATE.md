@@ -39,3 +39,5 @@
 PR #12 reserves v0.11.3. User approved PLAN-20261210-02 including Java companion and CI filename scope; tester push/CI/ready authorization is recorded in the plan.
 
 Version reservation: 0.12.5 for PLAN-20261211-01 (testing; verify concurrent reservations before build).
+
+2026-12-11: PLAN-20261211-01, v0.12.5, draft PR #21. Offline checks + build/server/client CI passed; local game updated with backups. Human day/night balance test pending; plan remains testing.
