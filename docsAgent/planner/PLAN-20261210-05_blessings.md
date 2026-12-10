@@ -105,3 +105,7 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 ### 2026-12-10 merge main (v0.11.5, PR #19) -> v0.12.1
 - v0.12.0 published to the mirror 10 s after v0.11.5, so the server lost the dice-face change. Merged main into the branch (kept companion jar 1.2.2 from main, regenerated pack/index.toml) and bumped to 0.12.1 so the server gets both.
 - client-test.yml: `sudo apt-get update` before mc-runtime-test (runner image ubuntu-26.04 20261207 had stale apt lists; x11-xserver-utils "no installation candidate"). CI-only, out of plan file list.
+
+### Defect D1 (2026-12-10, ผู้ใช้ทดสอบในเกม v0.12.1): สุ่ม origin + class แล้วไม่มีหน้าเลือก Blessing
+- สาเหตุ: companion dice (DiceClient.receive, mode "done") สั่ง `setScreen(null)` หลัง commit เผ่า + Class ทำให้ picker ของ Neo Origins ไม่แสดง layer Blessing ต่อ
+- แก้ (v0.12.2, ฝั่ง server ไม่ต้อง build jar ใหม่): `dragonfall_blessings.js` เปิด picker เฉพาะ layer Blessing ด้วย `neoorigins gui <player> dragonfall:blessing` 2 วินาทีหลัง Class เปลี่ยนเมื่อ dice อยู่ใน mode "done" และ 5 วินาทีหลัง login ถ้ามีเผ่า + Class แต่ยังไม่มี Blessing

@@ -846,7 +846,7 @@ hash = "8f7f83db706f88a6eb6741bc74f22b5465eeaefc3d2478d41a3f03bb868a14d5"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "459691966f8c5b4962477d0c4e48fd2248a094cc637b75f02e7df3b9d59ece59"
+hash = "2128c92d07235a284118120f282e06a69ebc17a0a0cd369dde62f3fa7e582753"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
