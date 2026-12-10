@@ -58,5 +58,5 @@
 - ตรวจ hull: จุด n=4..44 ได้ 2n−4 หน้าครบทุกค่า (สคริปต์ Python อัลกอริทึมเดียวกัน) จึงรองรับ D4..D84
 - เวอร์ชัน: 0.11.4 → 0.11.5; companion 1.2.1 → 1.2.2
 - ไฟล์ที่แก้: DiceMesh.java (`of(sides)` + cache, ขนาดตัวเลขตามจำนวนหน้า), FateScreen.java, build.gradle, neoforge.mods.toml, README ของลูกเต๋า, `.github/workflows/build.yml` (ชื่อ jar 1.2.1 → 1.2.2 ในขั้น build companion), `pack/pack.toml`, `pack/index.toml`, jar, `ci/client-test.txt`, test guide ของ PLAN-02
-- พบนอก scope: หน้าจอลูกเต๋ายังเขียนหัวว่า "DRAGONFALL KINGDOM" (FateScreen) ยังไม่แก้ รอถาม
+- หัวจอลูกเต๋า "DRAGONFALL KINGDOM" → "ONITENSEI EMPIRES" (ผู้ขออนุมัติเพิ่ม 2026-12-10)
 - ต้องตรวจในเกม: ลูกเต๋า Origin มี 56 หน้า ตัวเลข 1–56 ครบไม่ซ้ำ อ่านออก; Class D20 เหมือนเดิม

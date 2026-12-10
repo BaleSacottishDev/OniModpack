@@ -97,7 +97,7 @@ public final class FateScreen extends Screen {
         if(detailPanel!=null){detailPanel.render(g);g.drawCenteredString(font,"Viewing details costs no rolls",width/2,height-52,0xB8B3A8);super.render(g,mouseX,mouseY,partial);return;}
         int left=Math.max(10,width/2-230),right=width-left;
         g.fill(left,14,right,15,0xFF9E855A);g.fill(left,height-52,right,height-51,0xFF796446);
-        g.drawCenteredString(font,"DRAGONFALL KINGDOM",width/2,23,0xB6A584);
+        g.drawCenteredString(font,"ONITENSEI EMPIRES",width/2,23,0xB6A584);
         g.drawCenteredString(font,"Choose Your Fate",width/2,39,0xF1DFB9);
         boolean rolled=state!=null&&state.rolls()>0;
         if(!rolled){
