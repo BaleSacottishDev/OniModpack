@@ -6,7 +6,7 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (CI กำลังรัน, PR #17)
-- Active plan: PLAN-20261210-01 (testing)
+- Active plan: PLAN-20261210-01 (testing), PLAN-20261210-02 (draft)
 - เวอร์ชันแพ็กล่าสุดบน main: 0.10.9
 - เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.1 #12
 
@@ -15,6 +15,7 @@
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
 | PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | testing | claude/enchant-fx | Claude | 2026-12-10 |
+| PLAN-20261210-02 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | draft | claude/project-thread-ncninr | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
 

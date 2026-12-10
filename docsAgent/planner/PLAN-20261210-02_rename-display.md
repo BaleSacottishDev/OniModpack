@@ -1,0 +1,55 @@
+# PLAN-20261210-02 — เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + ข้อความปฏิเสธความรับผิดชอบ
+
+สถานะ: draft
+วันที่: 2026-12-10
+ผู้ขอ: Sacottish
+เวอร์ชันเป้าหมาย: ไม่ bump (แก้แค่ README และคำอธิบาย repo บน GitHub ไม่กระทบผู้เล่น) ถ้า Q1 ตอบให้เปลี่ยน `pack.toml` ด้วย จะเป็น 0.10.16 (patch)
+
+## เป้าหมาย
+
+หน้า repo บน GitHub แสดงชื่อแพ็กเป็น **Onitensei Empires** แทน "อาณาจักรมังกรเหล็ก — Dragonfall Kingdom" และมีข้อความแจ้งว่า
+
+> มอดแพ็คนี้สร้างไว้เล่นกับเพื่อนเท่านั้น ทีมผู้สร้างไม่รับประกันว่าจะไม่มีปัญหาระหว่างเล่น
+> สร้างขึ้นเพื่อความบันเทิง ตัวมอดแพ็คแจกฟรี ไม่มีการขายหรือเก็บเงินจากใคร
+> อัดคลิปหรือสตรีมการเล่นลง YouTube ได้ตามปกติ (รวมถึงคลิปที่มีรายได้) ตามแนวทางการใช้งานของ Mojang
+> มอดแต่ละตัวเป็นลิขสิทธิ์ของผู้สร้างมอดนั้น ๆ ดูรายชื่อใน docs/MODLIST.md
+
+(ถ้อยคำสุดท้ายแก้ได้ตอนอนุมัติ)
+
+ไม่เปลี่ยน: ชื่อไฟล์, id `dragonfall:*` ใน KubeJS, ชื่อสคริปต์ `dragonfall_*.js`, ระบบอัปเดตเซิร์ฟเวอร์ (`server/`, `scripts/publish-pack.sh`), เควส
+
+## Tasks
+
+- [ ] T1: `README.md` เปลี่ยนหัวเรื่องบรรทัด 1 เป็น `# Onitensei Empires` และเพิ่มหัวข้อ "ข้อตกลงการใช้งาน" (ข้อความด้านบน) ใต้ย่อหน้าแนะนำ
+- [ ] T2: ตั้ง GitHub About (repo description) ผ่าน `gh api -X PATCH repos/BaleSacottishDev/OniModpack -f description=…` เป็น
+      `Onitensei Empires — มอดแพ็ค Minecraft 1.21.1 NeoForge แนวผจญภัยปราบบอส สร้างไว้เล่นกับเพื่อน แจกฟรี ไม่แสวงหากำไร`
+      (ตอนนี้ช่อง description ว่างอยู่ ทำตอน `/tester … push` หลังคนตกลง เพราะเห็นได้ทันทีบนหน้า repo สาธารณะ)
+- [ ] T3: (เฉพาะถ้า Q1 = ใช่) `pack/pack.toml` `name = "Onitensei Empires"` + bump `version` เป็น 0.10.16
+- [ ] T4: รัน `tools/agent_check.sh` ให้ผ่าน
+
+## ไฟล์ที่จะแตะ
+
+- `README.md` — หัวเรื่อง + หัวข้อข้อตกลงการใช้งาน
+- GitHub repo setting: description (ไม่ใช่ไฟล์)
+- `pack/pack.toml` — เฉพาะถ้า Q1 = ใช่
+
+## กระทบโลก/เซิร์ฟเวอร์เดิม
+
+- README / description: ไม่กระทบเลย
+- ถ้าเปลี่ยน `pack.toml` `name`: โลกและ auto-updater ไม่พัง (updater เทียบแค่ `version`) แต่
+  - ชื่อไฟล์ release เปลี่ยนจาก `Dragonfall-Kingdom-0.10.x.mrpack` เป็น `Onitensei-Empires-0.10.x.mrpack` (`scripts/build.sh` ใช้ `name`)
+  - ชื่อ instance ใน Prism ของคนที่ import ใหม่จะเปลี่ยน (ของเดิมไม่เปลี่ยนเอง)
+  - เป็น release ใหม่ที่ push แล้วขึ้นเซิร์ฟเวอร์จริง
+
+## ความเสี่ยง
+
+- R1: ข้อความ "ไม่แสวงหากำไร" อาจถูกตีความว่าห้ามทำคลิปมีรายได้ จึงเขียนให้ชัดว่าหมายถึงตัวแพ็กไม่เก็บเงิน และคลิปทำได้ตาม Mojang Usage Guidelines
+- R2: ชื่อเดิม "Dragonfall Kingdom" ยังอยู่ในเอกสารอื่น (`docs/THEME.md`, `CONTRIBUTING.md`, `AGENTS.md`, `server/README-SERVER.md`, คอมเมนต์สคริปต์, ข้อความ commit ของ mirror) ซึ่งแผนนี้ไม่แตะ
+
+## คำถาม Q (คนต้องตอบก่อน approved)
+
+- Q1: เปลี่ยนชื่อใน `pack/pack.toml` (ชื่อที่ launcher แสดง + ชื่อไฟล์ release) ด้วยไหม? แนะนำ: **ยังไม่เปลี่ยน** ในรอบนี้ ทำแยกเป็นแผนถัดไปพร้อมไล่เปลี่ยนเอกสารอื่น (R2)
+- Q2: ถ้อยคำข้อตกลงการใช้งานด้านบนโอเคไหม
+- Q3: คำอธิบาย GitHub About ตาม T2 โอเคไหม
+
+## บันทึก build (จะเพิ่มตอน /build)
