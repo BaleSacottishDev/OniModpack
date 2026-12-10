@@ -381,6 +381,106 @@ file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/tear_po
 hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
+file = "kubejs/data/neoorigins/origins/powers/abyssal_coldsweat_cold_resist.json"
+hash = "925d6beaa71add73df177c181ef25f61b2ff1e216a0c9c370c152028c301c5ec"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/avian_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/blazeling_coldsweat_cold_weakness.json"
+hash = "8659834308f86b5cc3c28cad53cb845ec387d3c3d6c89677da997036d6dd99bc"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/blazeling_coldsweat_heat_resist.json"
+hash = "6aeb636ab71d477238154def2dc0a01b39f704c40e6e4eff59dbb4528a79fd4f"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/cave_dragon_coldsweat_heat_resist.json"
+hash = "fe91cf830f4b8d71f90f88fe43a0d482d4cab97694f258a4cfd645e0c4b0a297"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/cinderborn_coldsweat_cold_weakness.json"
+hash = "bb2ec49387107ea6e2403b21356fd70f74246312857818830af8653ec2ab4989"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/cinderborn_coldsweat_heat_resist.json"
+hash = "fe91cf830f4b8d71f90f88fe43a0d482d4cab97694f258a4cfd645e0c4b0a297"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/enderian_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/enderite_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/fire_mage_coldsweat_cold_weakness.json"
+hash = "bb2ec49387107ea6e2403b21356fd70f74246312857818830af8653ec2ab4989"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/fire_mage_coldsweat_heat_resist.json"
+hash = "fe91cf830f4b8d71f90f88fe43a0d482d4cab97694f258a4cfd645e0c4b0a297"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/frostborn_coldsweat_cold_resist.json"
+hash = "a08dee3368b238979b74afaa95eb8e8ca90c57f1f628502b8758cee8a740ad25"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/frostborn_coldsweat_heat_weakness.json"
+hash = "2482502ad0da042d04e321925da5a72010a5cc6ac531d2b53313ed75fa5969a7"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/kraken_coldsweat_cold_resist.json"
+hash = "925d6beaa71add73df177c181ef25f61b2ff1e216a0c9c370c152028c301c5ec"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/merling_coldsweat_cold_resist.json"
+hash = "925d6beaa71add73df177c181ef25f61b2ff1e216a0c9c370c152028c301c5ec"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/piglin_coldsweat_cold_weakness.json"
+hash = "bb2ec49387107ea6e2403b21356fd70f74246312857818830af8653ec2ab4989"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/piglin_coldsweat_heat_resist.json"
+hash = "1ba56dc937170a1e11f9ba96524b3373287a08b67f7cdaff2c5a98c873f77bad"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/sculkborn_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/sea_dragon_coldsweat_cold_resist.json"
+hash = "925d6beaa71add73df177c181ef25f61b2ff1e216a0c9c370c152028c301c5ec"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/sea_dragon_coldsweat_heat_weakness.json"
+hash = "a17ab79d401a096b1a539163e726d5361d9d3ed52c6dd5a24dfe7abee15d1c91"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/siren_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/strider_coldsweat_cold_weakness.json"
+hash = "8659834308f86b5cc3c28cad53cb845ec387d3c3d6c89677da997036d6dd99bc"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/strider_coldsweat_heat_resist.json"
+hash = "6aeb636ab71d477238154def2dc0a01b39f704c40e6e4eff59dbb4528a79fd4f"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/warden_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
+file = "kubejs/data/neoorigins/origins/powers/windwalker_coldsweat_cold_resist.json"
+hash = "31a642fbed2e704fe46c9b37eb32ad1f0b99b961430e8fb44316a4534c3b3ba4"
+
+[[files]]
 file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
 hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
@@ -407,6 +507,10 @@ hash = "0a14c83a9dff1907808a9a8d7eb962cdee9e2eae62cf9434e069e7813d4f269d"
 [[files]]
 file = "kubejs/server_scripts/dragonfall_log_spam_fixes.js"
 hash = "fdc94796a0b9d4bd3ffa579e7d9db9c791d892135453fa14f9b1a456183f1745"
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_origin_temperature.js"
+hash = "625e027304cafc51fed6345679c0b99adcca111280c4657ebc910f899edd3894"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recipe_probe.js"
