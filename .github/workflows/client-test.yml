@@ -158,10 +158,10 @@ jobs:
             if (mc.player == null) return
             if (++dfCiWorldTicks < 3600) return
             const screen = mc.screen
-            if (screen != null && String(screen).indexOf('OriginSelectionScreen') >= 0) {
+            if (screen != null && ['OriginSelectionScreen', 'PickerScreen', 'FateScreen'].some(name => String(screen).indexOf(name) >= 0)) {
               mc.setScreen(null)
               dfCiClosed = true
-              console.info('[Dragonfall CI] closed the Neo Origins picker so mc-runtime-test can finish')
+              console.info('[Dragonfall CI] closed the first-join picker so mc-runtime-test can finish')
             }
           })
           JS

@@ -93,6 +93,10 @@ file = "config/neoorigins/content.toml"
 hash = "6f09de515d914114c7f3243d4b4de2923b1e5fa676614b49da85a448dad7df07"
 
 [[files]]
+file = "config/xaerohud.txt"
+hash = "c65a854f97e040be431aa46c354402b18595f6e38a6d07524ff384ef28200608"
+
+[[files]]
 file = "defaultconfigs/neoorigins/content.toml"
 hash = "6f09de515d914114c7f3243d4b4de2923b1e5fa676614b49da85a448dad7df07"
 
@@ -450,7 +454,7 @@ hash = "55d1c8a9b62103626a201d960ba044445d21c2a190fd9ca4637243ab76d7f415"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
-hash = "b2711d743a8951fb129b099017c74a8c28df302165bfe38a7c60629b688349c0"
+hash = "06ed6d03259097cff623de2dc86db2d71d7a4a8924552d5c27c597af0cd80c3c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
@@ -918,6 +922,10 @@ metafile = true
 file = "mods/domum-ornamentum.pw.toml"
 hash = "9d93dfc367eb58ff112a7ea21959b8c8864890d0a0b5f9d825fa67dba9262471"
 metafile = true
+
+[[files]]
+file = "mods/dragonfall_character_dice-1.2.1.jar"
+hash = "fb5f2952b14a8d7c47d17e54e100e737d64073cab18228896529ca10ec142d84"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"

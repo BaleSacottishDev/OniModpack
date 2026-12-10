@@ -3,7 +3,7 @@ name: Build modpack
 on:
   push:
     branches: ["main", "claude/**", "dev/**"]
-    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", ".github/workflows/**"]
+    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", "compat/character-dice/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,14 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+
+      - name: Build character dice companion from source
+        run: |
+          gradle -p compat/character-dice --no-daemon build
+          cp compat/character-dice/build/libs/dragonfall_character_dice-1.2.1.jar pack/mods/
 
       - name: Install packwiz
         run: |

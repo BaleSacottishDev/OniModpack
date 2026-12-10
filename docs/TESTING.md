@@ -45,7 +45,7 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] `/summon iceandfire:fire_dragon` → มังกรมีโมเดล/อนิเมชันปกติ
 - [ ] Iron's Spells: ถือ spell book กด R เลือกคาถาได้
 - [ ] กด Video Settings → มีหน้าตั้งค่า Sodium, Shader Packs → เปิด Complementary ได้ (ถ้ากระตุกปิดไว้ก่อน)
-- [ ] Minimap Xaero แสดงมุมขวาบน
+- [ ] Minimap Xaero แสดงมุมซ้ายบน ใต้ข้อความ Day/Act โดยไม่ซ้อนกัน
 - [ ] HUD มุมซ้ายบน: `Day N  hh:mm  ฤดู`, `Act ...  x/y` กด F1 แล้วหายไป (ตั้งค่าที่ `kubejs/client_scripts/dragonfall_hud.js`)
 - [ ] Creating Space: วาง Rocket Engineer Table ได้, `/execute in creatingspace:the_moon run tp @s ~ 200 ~` แล้วไปดวงจันทร์ได้ (ทดสอบใน Creative)
 - [ ] โต๊ะเอนชานต์: คลิกขวาแล้วขึ้นหน้าจอ Apotheosis (มีแถบ Eterna/Quanta/Arcana) กดเอนชานต์แล้วมีตัวอักษรลอยเข้าหาโต๊ะ ตามด้วยแสงวาบและเสียง ลองทั้งโต๊ะธรรมดาและโต๊ะ Apothic ขั้นสูง (`kubejs/server_scripts/dragonfall_enchant_fx.js`)
@@ -109,3 +109,21 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - MineColonies ล็อกเวอร์ชัน release 1.1.1420 (ไม่ใช้ snapshot) — dependency ทั้ง 4 ตัวผ่านเงื่อนไขเวอร์ชันแล้ว
 - Ice and Fire CE ใช้ไฟล์จาก CurseForge (2.2.2) เพราะบน Modrinth มีแค่ 2.1-beta
 - เควสของ FTB Quests รุ่น 1.21 อาจย้ายชื่อ/คำอธิบายเควสไปไว้ในไฟล์ภาษา (`quests/lang/`) ตอนโหลดครั้งแรก ซึ่งเป็นเรื่องปกติ
+
+## Character dice (v0.11.0)
+
+- [ ] New player: Normal opens the original Origin/Class picker.
+- [ ] Random: D54 Origin + D20 Class, supplied sound, settle at 3s, motion at 4s, highlight at 6s.
+- [ ] Second roll requires confirmation and replaces both results; no third roll.
+- [ ] Restart/reconnect preserves results and used chances.
+- [ ] Accept applies both choices and closes the screen. Existing characters keep the original flow.
+- [ ] Same companion JAR is installed on dedicated server and clients.
+
+### v0.11.1 follow-up checks
+
+- [ ] Normal picker Back returns to Normal/Random before confirming an Origin; no roll consumed.
+- [ ] Original Random button uses the animated two-chance flow.
+- [ ] At 6s summaries slide in from both sides over 0.8s; buttons enable after settling.
+- [ ] Both View Details buttons show powers/keybinds; scroll and Back to Results preserve the pair and counter.
+- [ ] Summaries slide out before reroll; third roll stays unavailable.
+- [ ] New players get no free Origin Orb. Existing orbs remain in inventory.
