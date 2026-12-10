@@ -1,6 +1,6 @@
 # PLAN-20261210-01 — อนิเมชันหลังเอนชานต์ (ทุกโต๊ะที่ตั้งค่าไว้) แทน bridge ของ PR #3
 
-สถานะ: building
+สถานะ: built
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: 0.10.13 (จองไว้ ดู Q1) เป็น patch เพราะเป็นเอฟเฟกต์กับ config ไม่ได้เพิ่มหรือลบมอด
@@ -27,14 +27,14 @@
 
 ## Tasks
 
-- [ ] T1: สร้าง `pack/kubejs/server_scripts/dragonfall_enchant_fx.js` มีส่วน CONFIG (`enabled`, `tables`, `sound`, `particles`, `burstParticle`, `showMessage`, `range`) และค่าเริ่มต้นสำหรับ `minecraft:enchanting_table` กับ `apothic_enchanting:apothic_enchanting_table` ทั้งคู่ใช้ menu `apothic_enchanting:enchanting_table` พร้อม `minecraft:enchantment` เผื่อใช้ไม่มี Apothic
-- [ ] T2: ตอน `ServerEvents.loaded` ให้สคริปต์ตรวจ id ใน config เทียบกับ registry (BLOCK, MENU, SOUND_EVENT, PARTICLE_TYPE) ถ้า id ไหนไม่มี ให้ log `[Dragonfall] missing enchant_fx id: …` เพื่อให้ server smoke test ล้มเมื่อ id ผิด แบบเดียวกับ `dragonfall_boss_scaling.js`
-- [ ] T3: `tools/gen_selfcheck.py` ข้าม `dragonfall_enchant_fx.js` เพราะ id ในไฟล์นี้ไม่ใช่ไอเท็ม และสคริปต์ตรวจเองแล้วใน T2 จากนั้นรัน `python3 tools/gen_selfcheck.py`
-- [ ] T4: `pack/config/handson_vanilla.properties`: `enchanting_table=false` และแก้คอมเมนต์ที่อธิบายกลับด้านให้ถูก
-- [ ] T5: `docs/TESTING.md` เพิ่มข้อเช็กในเกม (เอนชานต์ที่โต๊ะธรรมดาและโต๊ะ Apothic แล้วมีเสียง อนุภาค และข้อความ, แถบ Eterna/Quanta/Arcana ยังอยู่)
-- [ ] T6: bump `version` ใน `pack/pack.toml` (ตาม Q1)
-- [ ] T7: เพิ่มบรรทัดใน `ci/client-test.txt` เพราะแตะ config ฝั่ง client (Hands-On)
-- [ ] T8: `(cd pack && packwiz refresh)` ถ้ามี packwiz ไม่มีก็ให้ CI ทำ แล้วรัน `tools/agent_check.sh` ให้ผ่าน
+- [x] T1: สร้าง `pack/kubejs/server_scripts/dragonfall_enchant_fx.js` มีส่วน CONFIG (`enabled`, `tables`, `sound`, `particles`, `burstParticle`, `showMessage`, `range`) และค่าเริ่มต้นสำหรับ `minecraft:enchanting_table` กับ `apothic_enchanting:apothic_enchanting_table` ทั้งคู่ใช้ menu `apothic_enchanting:enchanting_table` พร้อม `minecraft:enchantment` เผื่อใช้ไม่มี Apothic
+- [x] T2: ตอน `ServerEvents.loaded` ให้สคริปต์ตรวจ id ใน config เทียบกับ registry (BLOCK, MENU, SOUND_EVENT, PARTICLE_TYPE) ถ้า id ไหนไม่มี ให้ log `[Dragonfall] missing enchant_fx id: …` เพื่อให้ server smoke test ล้มเมื่อ id ผิด แบบเดียวกับ `dragonfall_boss_scaling.js`
+- [x] T3: `tools/gen_selfcheck.py` ข้าม `dragonfall_enchant_fx.js` เพราะ id ในไฟล์นี้ไม่ใช่ไอเท็ม และสคริปต์ตรวจเองแล้วใน T2 จากนั้นรัน `python3 tools/gen_selfcheck.py`
+- [x] T4: `pack/config/handson_vanilla.properties`: `enchanting_table=false` และแก้คอมเมนต์ที่อธิบายกลับด้านให้ถูก
+- [x] T5: `docs/TESTING.md` เพิ่มข้อเช็กในเกม (เอนชานต์ที่โต๊ะธรรมดาและโต๊ะ Apothic แล้วมีเสียง อนุภาค และข้อความ, แถบ Eterna/Quanta/Arcana ยังอยู่)
+- [x] T6: bump `version` ใน `pack/pack.toml` (ตาม Q1)
+- [x] T7: เพิ่มบรรทัดใน `ci/client-test.txt` เพราะแตะ config ฝั่ง client (Hands-On)
+- [x] T8: `(cd pack && packwiz refresh)` ถ้ามี packwiz ไม่มีก็ให้ CI ทำ แล้วรัน `tools/agent_check.sh` ให้ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
@@ -78,4 +78,14 @@
 - Q5: branch ใหม่จาก `main`: `claude/enchant-fx` (บันทึก docsAgent อยู่บน PR #13 จนกว่าจะ merge)
 - อนุมัติ: 2026-12-10 15:04 (ตอบ Q ครบพร้อม "ทำได้เลย")
 
-## บันทึก build (จะเพิ่มตอน /build)
+## บันทึก build
+
+รอบ 1 (2026-12-10) branch `claude/enchant-fx` (จาก main 0.10.9, ยังไม่ commit/push):
+- agent_check: ผ่าน (SKIP: packwiz ไม่มีในเครื่อง agent, CI refresh index ให้)
+- generator ที่รัน: `tools/gen_selfcheck.py` (ไม่มี diff ใน `dragonfall_selfcheck.js` เพราะไฟล์ใหม่ถูกข้าม)
+- เวอร์ชัน: 0.10.9 → 0.10.13
+- ไฟล์ที่แก้: `pack/kubejs/server_scripts/dragonfall_enchant_fx.js` (ใหม่), `tools/gen_selfcheck.py`, `pack/config/handson_vanilla.properties`, `docs/TESTING.md`, `pack/pack.toml`, `ci/client-test.txt`
+- ตัดสินใจระหว่าง build: เสียง `sound` เปลี่ยนเป็น amethyst resonate เพราะโต๊ะเล่นเสียงเอนชานต์ของตัวเองอยู่แล้ว; error ตอนโหลดใช้ข้อความ `[Dragonfall] missing enchant_fx setup` เพื่อให้ smoke test ล้ม (smoke test ไม่ได้ grep คำอื่น และ `scripts/` เป็น scope อ่อนไหว ไม่แตะ)
+- Java overload ใช้ signature เต็ม: `ServerLevel.sendParticles(...9 args)`, `Level.playSound(Player,double x3,SoundEvent,SoundSource,float,float)`
+- ต้องตรวจในเกม: เอนชานต์ที่โต๊ะธรรมดา + โต๊ะ Apothic ขั้นสูง มีอนิเมชัน, หน้าจอ Apothic ยังเปิดปกติ, ไม่มี `[Dragonfall] enchant fx failed` ใน `logs/kubejs/server.log`
+- หมายเหตุ: `tools/agent_check.sh` ยังอยู่แค่ใน PR #13 ตอน build ใช้สำเนาจาก branch นั้นรัน
