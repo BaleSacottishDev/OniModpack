@@ -6,83 +6,83 @@ hash = "f9448aa2e31862aaaf3e94de80526c22c39f11b6c3dba8fa1ee995477bacf1eb"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "9dc2cc90c8db97e68c165aee085bdab1d792cbfd23aa457dea7c78e4dee2d6d7"
+hash = "f13a92e2791590e9b6277ac21414d4e8c06770ba179594ae4a3dab199ebaa3cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act1_wanderer.snbt"
-hash = "abb12aeb3ff55b6dc065cc7d72f69b91388a9fd175d3156047fc0c7db37b2741"
+hash = "61143966c40b714e953c65a741bfe7382c5c40f92ab6a1b592225048a71b0ddd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act2_wilds.snbt"
-hash = "4a0110fd77a8f70a148a4de7d2600779ed38d77dd0d832b505bb7df972a59fce"
+hash = "d648da416cbdf02f1904ad8d9c13d7de2566f4869456647b3e66f55dc4ffbd91"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act3_depths.snbt"
-hash = "33368ef7ce3b517dc308b4444422516c2bed22b2b8e08a7f51d7bdd02f5e75ff"
+hash = "9292b7cf010433bb9fb6d46d04e201a35577e716279e2dd5b20377619c90137a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act4_fire_sky.snbt"
-hash = "705e21943b1bf4be9bd82a0df928fc0d8a4107f963992581e1bbf30c250796c8"
+hash = "f1d15390f8a694f72d58b99959926880d2f2ef5e5639182e3fe69b35116a3039"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
-hash = "67b0385abb68c802110bb940df8c03b092e0a3d16b181235bcb7cb330fe7635d"
+hash = "c3b08b5ce5826a2670a75528bf9f39462bf2dc99a4a45ba6180c001fdf23125a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bloodline.snbt"
-hash = "7a64c6a5981a3a69877a329298f28e543c607444d2ff686159ea516afa065f2a"
+hash = "f963d9d74efd27c8db276d7d01660c265638fe47443d0141dcccff14664ed53e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
-hash = "1f28455f33d78c513ca7423f1d384ed945d5045377d3c22695a63c6524c976ec"
+hash = "8d85142b66b3414019eff8957ef740009afe233114902dfe7808b9b738f061f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bounty_board.snbt"
-hash = "c0b82d987cd11fbec4ca48b62048ebf7294d10e851e59a19b009bdccdbaa5cf0"
+hash = "7aa25b4e6322803703a7bb66cb762d56ffe04f687d216956a21a59d51c245d77"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_founding.snbt"
-hash = "c055f0696c26d021108c15dcc2dca873f5b190c82582c8d8cc2eee7d8d487516"
+hash = "78789b95a724908e862d519fd90cc04d0bc2b9193d872b3cad4ffb0c7c01508b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_cogs.snbt"
-hash = "f032f785cb29bdf6ebf70fa84c19b8f18df756478e987d8072589eecf685bd41"
+hash = "4b1ce1d104f8cb66478c7ce91eb6657d5e16c08e7b844a6ef38f33efb5ae27e8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era3_brass_arcane.snbt"
-hash = "7ca1d0341ec9685df8bc67abe04f792cbcfdf874094263d5e79f1f0c08100a37"
+hash = "1d0f401a67e20657e4b0d846009eaa808610666a03712484161ba0104cc98720"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era4_steam_rail.snbt"
-hash = "476cf1feb54d117fdc2f56ee50c9313df75a36ebb74139be9f02e6b27c9c0a01"
+hash = "759b97cbb0419d3738414884a35cf35b0cc17e815f6a30ef3b3c5b4c851881db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era5_sky.snbt"
-hash = "358b51b65d4bbbf5e0b9ec3f2e5bd3c0e900ad570bd28097d77500b083a2400f"
+hash = "ef289d5c74ab30a68b4130246140b5292dae80a1a2a1a44a58450776ccf862d9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_dragons.snbt"
-hash = "fa4db2017d0053a32fc5c9163a630ee0e495a514d213d0215e64a1dcfa02c838"
+hash = "27e214e716ab32c7d36afeadd53e5ea910739603b0fb5707964c4de8ef7fc216"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era7_electric.snbt"
-hash = "65babbdb2dd81164b14dd35a4e65a6c4f094fc9aed8fa81d80a2d150f9b209ac"
+hash = "bfece991d8bfa6804b616b2abc485523b9336ddef602d8f5845507104b004c39"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era8_space.snbt"
-hash = "7068f8506f6bf4606054f4a08c87b726d55ca4a11d194e2aa67533130a879a40"
+hash = "7813aabc8769fe0e98d42722cca9b90956f38b746d26688e768bcb009a35f583"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/factions.snbt"
-hash = "456f9f2264a5d60343c3f858928f595f8033813d2982f95ad9ff8fd9f2a4061f"
+hash = "b11905a94239443702641a9ea096b73600dd5dfd7871c92f933a6a4425c467f0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market.snbt"
-hash = "5a389e3fb9c8a816009ad6c0fff7bc740664349c10e47a3c95941f8b9c0911c8"
+hash = "615a5457df55fffe91dec2b87f297a742972acd0f4c785004e139a420f540523"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "a593b436e01c19a5a3f6b0568b3ea8fcfd4cc64e8898356a16f869e836b025ef"
+hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
 [[files]]
 file = "config/handson_vanilla.properties"
@@ -102,7 +102,7 @@ hash = "6f09de515d914114c7f3243d4b4de2923b1e5fa676614b49da85a448dad7df07"
 
 [[files]]
 file = "kubejs/client_scripts/dragonfall_acts.js"
-hash = "929264b420c5f51aa3c9f59ae4755a312183595ddbe8e854b42b429d73ea37cd"
+hash = "d64c0c205e6c81bf2f10f22366bbbe35e0822d2cdec25dc0ce70a16cb52148ce"
 
 [[files]]
 file = "kubejs/client_scripts/dragonfall_hud.js"
@@ -126,207 +126,207 @@ hash = "44a93a16e9fe7e94e36f21a7117da9cca5c964c9518913d33957f0842cef7c2d"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/arcane_chili.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/aurora_ice_cream.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/breeze_cream_cone.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/ghoulash.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/salt_soaked_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/sinigang.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/soft_serve_sniffer_egg.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/spider_bisque.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/spider_bubble_tea.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/taro_milk_tea.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/dungeonsdelight/survive_modifiers/consumables/items/trial_freakshake.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/endersdelight/survive_modifiers/consumables/items/amberveiled_curry.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/endersdelight/survive_modifiers/consumables/items/chicken_curry.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/endersdelight/survive_modifiers/consumables/items/veil_of_flames_risotto.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/apple_cider.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/baked_cod_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/beef_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/bone_broth.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/chicken_soup.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/fish_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/fruit_salad.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/hot_cocoa.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/melon_juice.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/melon_popsicle.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/mixed_salad.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/noodle_soup.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/onion_soup.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/pumpkin_soup.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/vegetable_soup.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/brandy.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/ice_wine.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/mojito.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/rum.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/vodka.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/watermelon_juice.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/whiskey.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_twilight/survive_modifiers/consumables/items/liangshan_ice_cone.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/absolut_vodka.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/cola.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/cool_tea.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/gin_tonic.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/highball.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/jack_daniel.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/johnnie_walker.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/long_island_iced_tea.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/maotai.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/pina_colada.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/skyy_vodka.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/smirnoff_red_vodka.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/spiryt_vodka.json"
-hash = "43a66a39c84d0c2f0b1790821ef76106c398d400b8fddbbf9596720660c01557"
+hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/survive_modifiers/consumables/items/tonic_water.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/malum/tags/item/soul_shatter_capable_weapon.json"
@@ -350,47 +350,47 @@ hash = "d3a1757d723d291fb06f933930cc3aca965f6c33d47ef40eec0a62f95b8200fd"
 
 [[files]]
 file = "kubejs/data/minecraft/survive_modifiers/consumables/items/mushroom_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/minecraft/survive_modifiers/consumables/items/rabbit_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/bullet_pepper.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/hot_wings.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/plate_of_cold_striderloaf.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/spicy_curry.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/spicy_hoglin_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/spicy_noodle_soup.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/spicy_skewer.json"
-hash = "2bcd8e36fcebd7e3f4b9d16bca5ce8d06ecfc5c71b4e62e6abb5138da4d8c609"
+hash = "c7b3c4a461feb2df6274d277a6e3d3fdc9edb5b85bcbfee61926e8e22b635f8d"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/strider_stew.json"
-hash = "2d234645922b4c48be5e47ba5fa726c02413a202e3f47ec2801a7a999e4f9713"
+hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
 file = "kubejs/data/mynethersdelight/survive_modifiers/consumables/items/tear_popsicle.json"
-hash = "653ea4e38c08989039c8b1b951c25d2e5b51b76802a37f8da5be6971fc64e63e"
+hash = "5bc0f7da10fefc1b69dd2af6baf11618554f7ee835810ca6ded30a071c823983"
 
 [[files]]
 file = "kubejs/data/neoorigins/origins/origin_layers/origin.json"
@@ -402,7 +402,7 @@ hash = "daa88d044288b0db95e4f2d02db7e0c9bf79832260dc7fe07a6f95fd270b5ead"
 
 [[files]]
 file = "kubejs/data/smc/survive_modifiers/consumables/items/ice_tea.json"
-hash = "165b194030fae7410f1708dc04cbb0ec6cf2c0d62710f149673ffbd946ba85f1"
+hash = "841c0401a57c83a53b7ada0d03b58c730d5990f60ac0a0e48196ff0a97629c46"
 
 [[files]]
 file = "kubejs/data/survive/recipe/purified_water_bottle_cooking.json"
@@ -414,11 +414,11 @@ hash = "0be102222fcacf9ebc2b180ab614ba425f4e10811df767fff7e8688b6f837879"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
-hash = "a013900ce9d532f7a36b2de1c04506937d518dfd7287ba8d5e4b5c4edc03b4c5"
+hash = "92e4014be389a587e3c2bdf9c95e4b63a92e4b43f62d4ad565b64bfbcc93313b"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
-hash = "7127b3da9d9deb2cf3947b69591ccdd14703728151147631d04cb1118554fa1b"
+hash = "ff54cd1c66c55401c335c990e7fc2ff5d5d8755b2a4862e992cead0775dea23a"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_enchant_fx.js"
@@ -450,7 +450,7 @@ hash = "c4c7ddd3b33da9cba6e2c9ddb06ac2d53e1048080ec71e3a664e4af2868b3608"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "e0e8dcbf8572d1ebefa8a36e455de7fce184d30845313c4b806562ef2b1d7943"
+hash = "55d1c8a9b62103626a201d960ba044445d21c2a190fd9ca4637243ab76d7f415"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
@@ -925,7 +925,7 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.1.jar"
-hash = "3fdd3f0a18e14d946eccc5d6393f5da52824d15522fe0fdb1d6f5982f426fdc5"
+hash = "fb5f2952b14a8d7c47d17e54e100e737d64073cab18228896529ca10ec142d84"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
