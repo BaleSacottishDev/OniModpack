@@ -101,3 +101,7 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 - id ที่ใช้เช็กจาก jar จริงแล้ว: attribute ของ Pufferfish's Attributes 0.8.4, Apothic Attributes, Iron's Spells; operation/field ของ Pufferfish 0.19.2 (docs + jar); Neo Origins 2.2.44 layer fold, `starting_equipment`, API `getOrigin`; ไอเท็มเริ่มเกม/ไอคอนเข้า selfcheck แล้ว
 - จำลอง logic ของ `dragonfall_blessings.js` ด้วย node (เลือก/เปลี่ยน class/เปลี่ยนพร/ล้างพร) ได้คำสั่งตามที่ตั้งใจ
 - ต้องตรวจในเกม: หน้าเลือกชั้น Blessing ขึ้นหลัง class (ทั้งเลือกเองและลูกเต๋า), ได้ของเริ่มเกม, ต้นไม้เปิดเฉพาะพรตัวเอง, Sigil ปลดเมื่อ class ตรง และ capstone ซื้อได้เฉพาะตอนนั้น, `skills unlock/lock/reset` และ `category erase` ทำงานกับต้นที่ล็อก, XP เข้าแต่ละพร (ฆ่าประชิด/ยิง/เวท/ฮีล/สัตว์เลี้ยงฆ่า/ขุดแร่/อาหาร/ตกปลา), แต้มจากเควสต์, Farmer/Rancher ขึ้นในหน้าเลือกและลูกเต๋า (D22), หน้าตาต้นไม้และสมดุลค่า
+
+### 2026-12-10 merge main (v0.11.5, PR #19) -> v0.12.1
+- v0.12.0 published to the mirror 10 s after v0.11.5, so the server lost the dice-face change. Merged main into the branch (kept companion jar 1.2.2 from main, regenerated pack/index.toml) and bumped to 0.12.1 so the server gets both.
+- client-test.yml: `sudo apt-get update` before mc-runtime-test (runner image ubuntu-26.04 20261207 had stale apt lists; x11-xserver-utils "no installation candidate"). CI-only, out of plan file list.

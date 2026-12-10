@@ -18,8 +18,16 @@ public final class DiceMesh {
         normals=Arrays.stream(faces).map(f->unit(add(add(vertices[f[0]],vertices[f[1]]),vertices[f[2]]))).toArray(double[][]::new);
     }
     public static DiceMesh clazz(){double p=(1+Math.sqrt(5))/2;double[][] raw={{-1,p,0},{1,p,0},{-1,-p,0},{1,-p,0},{0,-1,p},{0,1,p},{0,-1,-p},{0,1,-p},{p,0,-1},{p,0,1},{-p,0,-1},{-p,0,1}};return new DiceMesh(Arrays.stream(raw).map(DiceMesh::unit).toArray(double[][]::new),new int[][]{{0,11,5},{0,5,1},{0,1,7},{0,7,10},{0,10,11},{1,5,9},{5,11,4},{11,10,2},{10,7,6},{7,1,8},{3,9,4},{3,4,2},{3,2,6},{3,6,8},{3,8,9},{4,9,5},{2,4,11},{6,2,10},{8,6,7},{9,8,1}});}
-    public static DiceMesh origin(){double[][] raw=new double[29][];for(int i=0;i<29;i++){double y=1-2*(i+.5)/29,r=Math.sqrt(1-y*y),a=i*Math.PI*(3-Math.sqrt(5));raw[i]=new double[]{r*Math.cos(a),y,r*Math.sin(a)};}List<int[]> faces=new ArrayList<>();
-        for(int a=0;a<27;a++)for(int b=a+1;b<28;b++)for(int c=b+1;c<29;c++){double[] n=cross(sub(raw[b],raw[a]),sub(raw[c],raw[a]));boolean pos=false,neg=false;for(int j=0;j<29;j++){if(j==a||j==b||j==c)continue;double d=dot(n,sub(raw[j],raw[a]));pos|=d>1e-7;neg|=d< -1e-7;if(pos&&neg)break;}if(!(pos&&neg))faces.add(dot(n,raw[a])>0?new int[]{a,b,c}:new int[]{a,c,b});}if(faces.size()!=54)throw new IllegalStateException("D54 hull");return new DiceMesh(raw,faces.toArray(int[][]::new));}
+    private static final Map<Integer,DiceMesh> CACHE=new HashMap<>();
+    /** A die whose face count matches the pool: icosahedron for 20, otherwise the convex hull of n=(faces+4)/2
+     *  evenly spread sphere points (a triangulated hull of n points has 2n-4 faces). Odd pools get one extra face,
+     *  whose number wraps. Built once per size. */
+    public static DiceMesh of(int sides){
+        int faces=Math.max(4,sides+(sides&1));
+        return CACHE.computeIfAbsent(faces,f->f==20?clazz():hull(f));
+    }
+    private static DiceMesh hull(int faceCount){int n=(faceCount+4)/2;double[][] raw=new double[n][];for(int i=0;i<n;i++){double y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*Math.PI*(3-Math.sqrt(5));raw[i]=new double[]{r*Math.cos(a),y,r*Math.sin(a)};}List<int[]> faces=new ArrayList<>();
+        for(int a=0;a<n-2;a++)for(int b=a+1;b<n-1;b++)for(int c=b+1;c<n;c++){double[] nv=cross(sub(raw[b],raw[a]),sub(raw[c],raw[a]));boolean pos=false,neg=false;for(int j=0;j<n;j++){if(j==a||j==b||j==c)continue;double d=dot(nv,sub(raw[j],raw[a]));pos|=d>1e-7;neg|=d< -1e-7;if(pos&&neg)break;}if(!(pos&&neg))faces.add(dot(nv,raw[a])>0?new int[]{a,b,c}:new int[]{a,c,b});}if(faces.size()!=faceCount)throw new IllegalStateException("D"+faceCount+" hull has "+faces.size()+" faces");return new DiceMesh(raw,faces.toArray(int[][]::new));}
     public void draw(GuiGraphics g,Font font,float cx,float cy,float size,double seconds,int value,int sides,boolean started,boolean highlight){
         double t=Math.min(1,Math.max(0,seconds/3)),remain=started&&t<1?Math.pow(1-t,2.2):0;
         double q=started&&seconds>=4&&seconds<6?(seconds-4)/2:0,lift=Math.pow(Math.sin(q*Math.PI),2),rock=Math.sin(q*Math.PI*3)*Math.sin(q*Math.PI);
@@ -36,7 +44,7 @@ public final class DiceMesh {
             for(int edge=0;edge<3;edge++)line(buffer,matrix,p[edge],p[(edge+1)%3],.65f,0xFFB39B67);
         }
         BufferUploader.drawWithShader(buffer.buildOrThrow());RenderSystem.enableDepthTest();
-        for(int i:visible){int[] f=faces[i];double[] n=rotate(normals[i],ax,ay,az),center=mul(add(add(points[f[0]],points[f[1]]),points[f[2]]),1d/3),up=unit(sub(points[f[0]],center)),right=unit(cross(up,n));double factor=faces.length==54?.13:.18;
+        for(int i:visible){int[] f=faces[i];double[] n=rotate(normals[i],ax,ay,az),center=mul(add(add(points[f[0]],points[f[1]]),points[f[2]]),1d/3),up=unit(sub(points[f[0]],center)),right=unit(cross(up,n));double factor=Math.max(.11,Math.min(.18,.18-(faces.length-20)*(.05/34)));
             float[] p=project(center,x,y,scale),px=project(add(center,mul(right,factor)),x,y,scale),py=project(add(center,mul(up,factor)),x,y,scale);
             Matrix4f transform=new Matrix4f().m00((px[0]-p[0])/5).m01((px[1]-p[1])/5).m10(-(py[0]-p[0])/5).m11(-(py[1]-p[1])/5);
             String number=value==0?(i==0?"?":String.valueOf(i+1)):String.valueOf((i+value-1)%Math.max(1,sides)+1);

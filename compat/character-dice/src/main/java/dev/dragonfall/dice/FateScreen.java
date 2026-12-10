@@ -25,7 +25,6 @@ public final class FateScreen extends Screen {
     private int shownRolls=0;
     private long animationStart=0;
     private String message="Connecting to fate…";
-    private final DiceMesh originMesh=DiceMesh.origin(),classMesh=DiceMesh.clazz();
     private SimpleSoundInstance sound;
     public FateScreen(){this(false,false);}
     public FateScreen(boolean returningFromNormal,boolean autoRoll){super(Component.literal("Choose Your Fate"));this.returningFromNormal=returningFromNormal;this.autoRoll=autoRoll;}
@@ -98,13 +97,13 @@ public final class FateScreen extends Screen {
         if(detailPanel!=null){detailPanel.render(g);g.drawCenteredString(font,"Viewing details costs no rolls",width/2,height-52,0xB8B3A8);super.render(g,mouseX,mouseY,partial);return;}
         int left=Math.max(10,width/2-230),right=width-left;
         g.fill(left,14,right,15,0xFF9E855A);g.fill(left,height-52,right,height-51,0xFF796446);
-        g.drawCenteredString(font,"DRAGONFALL KINGDOM",width/2,23,0xB6A584);
+        g.drawCenteredString(font,"ONITENSEI EMPIRES",width/2,23,0xB6A584);
         g.drawCenteredString(font,"Choose Your Fate",width/2,39,0xF1DFB9);
         boolean rolled=state!=null&&state.rolls()>0;
         if(!rolled){
             int cy=height/2-10;
             g.renderItem(Items.BOOK.getDefaultInstance(),width/2-88,cy-40);
-            DiceMesh.clazz().draw(g,font,width/2+80,cy-25,24,0,0,20,false,false);
+            DiceMesh.of(20).draw(g,font,width/2+80,cy-25,24,0,0,20,false,false);
             g.drawCenteredString(font,"Normal",width/2-80,cy,0xF1DFB9);g.drawCenteredString(font,"Random",width/2+80,cy,0xF1DFB9);
             g.drawCenteredString(font,"Choose your Origin",width/2-80,cy+17,0xB8B3A8);g.drawCenteredString(font,"Two chances",width/2+80,cy+17,0xB8B3A8);
             g.drawCenteredString(font,"and Class yourself",width/2-80,cy+29,0xB8B3A8);g.drawCenteredString(font,"One Origin + Class per roll",width/2+80,cy+29,0xB8B3A8);
@@ -116,8 +115,8 @@ public final class FateScreen extends Screen {
             int cy=(int)(Math.max(94,height/2-5)+(68+smallSize-Math.max(94,height/2-5))*p);
             int labelY=(int)(64-9*p);
             g.drawCenteredString(font,"Origin · D"+state.originCount(),x1,labelY,0xE4D7BC);g.drawCenteredString(font,"Class · D"+state.classCount(),x2,labelY,0xE4D7BC);
-            originMesh.draw(g,font,x1,cy,size,time,state.originRoll(),state.originCount(),true,highlight);
-            classMesh.draw(g,font,x2,cy,size,time,state.classRoll(),state.classCount(),true,highlight);
+            DiceMesh.of(state.originCount()).draw(g,font,x1,cy,size,time,state.originRoll(),state.originCount(),true,highlight);
+            DiceMesh.of(state.classCount()).draw(g,font,x2,cy,size,time,state.classRoll(),state.classCount(),true,highlight);
             int below=(int)(cy+size+16),color=highlight?0xFFE3A3:0xBBC2CE;
             if(p==0){g.drawCenteredString(font,time<3?"Rolling…":String.valueOf(state.originRoll()),x1,below,color);
             g.drawCenteredString(font,time<3?"Rolling…":String.valueOf(state.classRoll()),x2,below,color);}

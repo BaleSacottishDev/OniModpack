@@ -38,7 +38,7 @@ jobs:
       - name: Build character dice companion from source
         run: |
           gradle -p compat/character-dice --no-daemon build
-          cp compat/character-dice/build/libs/dragonfall_character_dice-1.2.1.jar pack/mods/
+          cp compat/character-dice/build/libs/dragonfall_character_dice-1.2.2.jar pack/mods/
 
       - name: Install packwiz
         run: |

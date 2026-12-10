@@ -14,7 +14,7 @@ premature acceptance, and the ordinary choose-origin packet while Random is acti
 Acceptance uses Neo Origins' own selection handler, preserving equipment,
 power application, first-selection events and spawn handling.
 
-The random tables use every eligible entry of the Origin and Class layers in datapack order, without a size cap. Disabled, unchoosable and excluded-from-random entries are filtered first. The dice labels and result numbers use the actual server pool size (currently 59 Origins and 20 Classes with this pack's defaults). Normal selection retains all available options.
+The random tables use every eligible entry of the Origin and Class layers in datapack order, without a size cap. Disabled, unchoosable and excluded-from-random entries are filtered first. The dice labels and result numbers use the actual server pool size (currently 56 Origins and 20 Classes with this pack's defaults: Neo Origins' three dragon origins need Dragon Survival, which the pack does not include, and Farmer/Rancher are classic-mode only). Each die is drawn with exactly as many faces as its pool (an icosahedron for 20, otherwise a convex hull with that many triangular faces; an odd pool gets one extra face whose number wraps). Normal selection retains all available options.
 Unique-origin servers require reservation support and currently refuse Random
 with an explanatory message rather than allow duplicate claims.
 
