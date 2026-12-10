@@ -36,3 +36,5 @@ v0.10.9 retest 5: with the vampire race guard fix merged
 v0.10.10 move minimap below the top-left Day/Act HUD
 v0.11.0 animated first-join Origin/Class dice and server-persisted two-roll limit
 v0.11.1 reversible Normal picker, unified Random flow, sliding summaries and full details
+
+v0.11.2 looping supplied main-menu video and soundtrack, menu-only vanilla music suppression

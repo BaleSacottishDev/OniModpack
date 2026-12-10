@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.107'
 }
-version = '1.1.0'
+version = '1.2.0'
 group = 'dev.dragonfall'
 base { archivesName = 'dragonfall_character_dice' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -14,9 +14,14 @@ neoForge {
     }
     mods { dragonfall_dice { sourceSet sourceSets.main } }
 }
-repositories { maven { url = 'https://api.modrinth.com/maven' } }
+repositories { mavenCentral(); maven { url = 'https://api.modrinth.com/maven' } }
 configurations { neoOriginsDev }
 dependencies {
+    implementation 'org.jcodec:jcodec:0.2.5'
+    additionalRuntimeClasspath 'org.jcodec:jcodec:0.2.5'
+    jarJar('org.jcodec:jcodec:0.2.5') {
+        version { strictly '[0.2.5,0.3)'; prefer '0.2.5' }
+    }
     compileOnly 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'
     neoOriginsDev 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'
 }

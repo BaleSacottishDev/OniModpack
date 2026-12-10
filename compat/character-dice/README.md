@@ -35,7 +35,7 @@ gradle --no-daemon runClient
 ```
 
 `runClient` downloads the pinned Neo Origins dependency to the isolated dev
-`run/mods/` folder. No third-party JAR is committed or bundled in this mod.
+`run/mods/` folder. JCodec 0.2.5 is embedded as a library for client-side video decoding.
 The Java sources and generated pack-made JAR are tracked in this repository.
 
 Manual validation: new world -> Random -> first roll -> second roll -> accept;
@@ -59,3 +59,11 @@ At the six-second reveal, Origin and Class summaries slide in from opposite side
 New players no longer receive a free Origin Orb from the first-login script. Existing inventories and purchased orbs are not altered.
 
 Validation for v0.11.1: Java 21 build passed; isolated Minecraft verified Normal -> Back, Normal's Random -> shared dice flow, both full detail pages and return without spending a chance, final reroll, exhausted budget and acceptance. Checked the compact result layout after restart. The updated starter override registers no login item grant. Full-pack and dedicated-server CI remain required.
+
+## v0.11.2 main-menu video
+
+The supplied 55-second clip loops behind the original main-menu controls. Its soundtrack loops on the Music channel, respecting the player's Music and Master sliders. Vanilla menu music is suppressed only on the title screen. Opening another screen stops playback; returning restarts it. Gameplay music is unchanged. Decode runs on a background thread and drops late frames to follow the soundtrack clock. Failed playback falls back to the vanilla panorama and music.
+
+The source clip was converted with FFmpeg to 960x540, 30 fps baseline H.264 (libx264 CRF 18, no audio) and its soundtrack to stereo Ogg Vorbis quality 5. Both converted assets are bundled, so playback works offline without external software. JCodec is distributed under its BSD license; see the bundled license notice.
+
+Validation: Java 21 build passed. Isolated NeoForge client loaded the menu video and soundtrack without decoder errors, with the original buttons intact. Full-pack client and dedicated-server smoke checks are requested through CI.
