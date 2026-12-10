@@ -1,10 +1,17 @@
-# อาณาจักรมังกรเหล็ก — Dragonfall Kingdom
+# Onitensei Empires
 
 มอดแพ็ค Minecraft **1.21.1 NeoForge** (21.1.268) แนว **ผจญภัยและปราบบอส**: เส้นทางหลัก 6 องก์ พาคุณบุกดันเจี้ยน
 มิติใต้ดิน Aether และ Nether ปราบบอสจาก Mowzie's Mobs, Bosses'Rise, Cataclysm, Bosses of Mass Destruction ฯลฯ
 ล่ามังกรจาก **Ice and Fire: Community Edition** และปิดท้ายด้วยบอสวันสิ้นโลก
 ส่วน **การสร้างอาณาจักร** (MineColonies, Create, เรือเหาะ, ไฟฟ้า, อวกาศกับ Creating Space) เป็นสายเควสเสริม ทำหรือไม่ทำก็ได้
 โลกผสมแฟนตาซีกับไซไฟ มีเผ่าให้ผู้เล่นเลือก (Neo Origins) และเผ่า/ฝ่ายต่าง ๆ ในโลก (Kobolds, Mowzie's Mobs, Illager Invasion, Villager Recruits)
+
+## ข้อตกลงการใช้งาน
+
+- มอดแพ็คนี้สร้างไว้เล่นกับเพื่อนเท่านั้น ทีมผู้สร้างไม่รับประกันว่าจะไม่มีปัญหาระหว่างเล่น
+- สร้างขึ้นเพื่อความบันเทิง ตัวมอดแพ็คแจกฟรี ไม่มีการขายหรือเก็บเงินจากใคร
+- อัดคลิปหรือสตรีมการเล่นลง YouTube ได้ตามปกติ (รวมถึงคลิปที่มีรายได้) ตาม [แนวทางการใช้งานของ Mojang](https://www.minecraft.net/en-us/usage-guidelines)
+- มอดแต่ละตัวเป็นลิขสิทธิ์ของผู้สร้างมอดนั้น ๆ ดูรายชื่อและผู้สร้างใน [docs/MODLIST.md](docs/MODLIST.md)
 
 - รายชื่อมอดทั้งหมด (233 รายการ ล็อกเวอร์ชันแล้ว): [docs/MODLIST.md](docs/MODLIST.md)
 - ธีม เนื้อเรื่อง และเส้นทางเควส: [docs/THEME.md](docs/THEME.md)

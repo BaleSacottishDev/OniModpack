@@ -269,7 +269,7 @@ push ─► Build modpack ─► ทดสอบเซิร์ฟเวอร�
 **แนะนำ: Prism Launcher + ไฟล์ `.mrpack`**
 
 1. ลง [Prism Launcher](https://prismlauncher.org/) (ฟรี) และเพิ่มบัญชี Microsoft
-2. *Add Instance → Import* → เลือก `Dragonfall-Kingdom-<ver>.mrpack` (Prism โหลดมอดเอง)
+2. *Add Instance → Import* → เลือก `Onitensei-Empires-<ver>.mrpack` (Prism โหลดมอดเอง)
    ถ้าบางมอดโหลดไม่ได้ ใช้ `-full.mrpack` แทน (ฝังไฟล์ของ CurseForge มาด้วย)
 3. *Edit → Settings → Java*: ตั้ง Java 21, Memory min 4096 MB / max 8192 MB
 4. เปิดเกม ครั้งแรกช้า 2-5 นาทีเป็นเรื่องปกติ

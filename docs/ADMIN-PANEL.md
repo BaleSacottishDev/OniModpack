@@ -13,7 +13,7 @@
 ## ติดตั้ง (Windows)
 
 1. ติดตั้ง Java 21 (เช่น [Temurin 21](https://adoptium.net/temurin/releases/?version=21))
-2. แตกไฟล์ `Dragonfall-Kingdom-<เวอร์ชัน>-server.zip` ไว้ในโฟลเดอร์ เช่น `D:\mc\dragonfall`
+2. แตกไฟล์ `Onitensei-Empires-<เวอร์ชัน>-server.zip` ไว้ในโฟลเดอร์ เช่น `D:\mc\dragonfall`
 3. ดาวน์โหลด MCSManager: https://download.mcsmanager.com/mcsmanager_windows_release.zip
    แตกไฟล์แล้วดับเบิลคลิก `start.bat` (หน้าต่างดำต้องเปิดค้างไว้)
 4. เปิดเบราว์เซอร์ไปที่ http://localhost:23333 สร้างบัญชีแอดมิน ตั้งรหัสผ่านให้ยาก
