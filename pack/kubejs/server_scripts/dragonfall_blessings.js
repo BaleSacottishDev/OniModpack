@@ -60,6 +60,15 @@ function dfBlessSigils(player, info, unlock) {
   }
 }
 
+// quest points earned before a Blessing was picked (scoreboard df_bless_pending, see blessing_point_<n>.mcfunction)
+function dfBlessPayPending(player, want) {
+  let pending = `execute as ${player.username} if score @s df_bless_pending matches 1.. run`
+  for (let i = 0; i < 30; i++) {
+    dfBlessCmd(player, `${pending} puffish_skills points add @s dragonfall:${want} 1`)
+    dfBlessCmd(player, `${pending} scoreboard players remove @s df_bless_pending 1`)
+  }
+}
+
 function dfBlessingSync(player) {
   let data = player.persistentData
   let name = player.username
@@ -86,9 +95,14 @@ function dfBlessingSync(player) {
       console.info(`[Dragonfall] blessings: ${name} took ${want}`)
     }
   }
-  if (want === '') return
+  if (want === '') {
+    player.removeTag('df_blessed')
+    return
+  }
   dfBlessCmd(player, `puffish_skills category unlock ${name} dragonfall:${want}`)
   player.addTag('df_blessing_' + want)
+  player.addTag('df_blessed')
+  dfBlessPayPending(player, want)
   let aff = dfBlessAffinity(info, dfBlessLayerPick(player, DF_CLASS_LAYER), dfBlessLayerPick(player, DF_RACE_LAYER))
   let hadAff = data.getBoolean(DF_BLESSING_AFF_KEY)
   if (aff && !hadAff) {
@@ -180,6 +194,7 @@ if (DF_BlessAPI) {
     player.server.scheduleInTicks(100, () => dfBlessingPromptSafe(player, false))
   })
   ServerEvents.loaded(event => {
+    event.server.runCommandSilent('scoreboard objectives add df_bless_pending dummy')
     try {
       dfBlessingCheckData()
     } catch (e) {
