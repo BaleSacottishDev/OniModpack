@@ -137,6 +137,26 @@ function dfCheckRaceData() {
   console.info(`[Dragonfall] vampire origin: race data ok (Vampire Hunter loaded, all ${layer.getAvailableOriginIds().size()} races can be rolled)`)
 }
 
+// A world created before v0.10.11 has `vampire = false` in <world>/serverconfig/neoorigins/content.toml (copied from
+// defaultconfigs back when the race was hidden), and that per-world file wins over config/. Turn it back on once at
+// server start so old worlds show the race without editing files by hand. The value is set before anyone joins, so
+// the config NeoForge syncs to clients already has it.
+function dfEnableVampireRaceInWorld() {
+  let toggle = Java.loadClass('com.cyberday1.neoorigins.config.ContentTogglesConfig').ORIGIN_TOGGLES.get('vampire')
+  if (toggle == null || toggle.get()) return
+  toggle.set(true)
+  toggle.save()
+  console.info('[Dragonfall] vampire origin: turned the Vampire race back on in this world (serverconfig content.toml)')
+}
+
+ServerEvents.loaded(event => {
+  try {
+    dfEnableVampireRaceInWorld()
+  } catch (e) {
+    console.error(`[Dragonfall] vampire origin bridge FAILED: could not turn the Vampire race on in this world: ${e}`)
+  }
+})
+
 if (DF_VampirismAPI) {
   if (typeof NeoOriginsEvents === 'undefined') {
     console.error('[Dragonfall] vampire origin bridge FAILED: NeoOriginsEvents (Neo Origins KubeJS events) not found')
