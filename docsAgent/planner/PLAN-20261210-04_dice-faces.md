@@ -1,6 +1,6 @@
 # PLAN-20261210-04 — ลูกเต๋ามีหน้าเท่าจำนวนจริง (Origin D56, Class ตามจำนวนคลาสจริง)
 
-สถานะ: draft
+สถานะ: built
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: 0.11.5 (ปัจจุบัน 0.11.4, patch เพราะแก้หน้าตาลูกเต๋าใน companion mod) companion 1.2.1 → 1.2.2
@@ -20,12 +20,12 @@
 ## Tasks
 
 
-- [ ] T1: `DiceMesh.of(int sides)` ใช้กับทั้งลูกเต๋า Origin และ Class: สร้าง convex hull จากจุดบนทรงกลม n = (sides+4)/2 จุด ได้ 2n−4 = sides หน้า (sides คู่) ถ้า sides คี่ ใช้ sides+1 หน้าแล้วหน้าที่เกินแสดงเลขซ้ำแบบวน; คำนวณ hull ครั้งเดียวต่อจำนวนหน้า (cache) ไม่ใช่ทุกเฟรม; ขนาดตัวเลขบนหน้าปรับตามจำนวนหน้า แทนเงื่อนไข `faces.length==54`
-- [ ] T2: `FateScreen`: สร้าง originMesh ตาม `state.originCount()` เมื่อได้ผลจากเซิร์ฟเวอร์ และ classMesh ตาม `state.classCount()` (ก่อนทอยใช้ค่าเริ่มต้น 56 / 22); ให้ตัวเลขบนหน้าเรียง 1..sides ครบทุกหน้า โดยหน้าหน้าสุดเป็นผลที่ทอยได้
-- [ ] T3: `compat/character-dice/README.md` และ `docsAgent/tester/PLAN-20261210-02_TEST.md`: แก้ 59 → 56 Origins (มังกร 3 ตัวต้องใช้ Dragon Survival) และเขียน Classes ตามจำนวนจริงจากเซิร์ฟเวอร์
-- [ ] T4: companion version 1.2.1 → 1.2.2 (`neoforge.mods.toml`) และ bump `pack/pack.toml` เป็น 0.11.5
-- [ ] T5: เพิ่มบรรทัดใน `ci/client-test.txt` (แตะมอดฝั่ง client)
-- [ ] T6: `tools/agent_check.sh` ผ่าน; CI `character-dice-build.yml` build jar ใหม่
+- [x] T1: `DiceMesh.of(int sides)` ใช้กับทั้งลูกเต๋า Origin และ Class: สร้าง convex hull จากจุดบนทรงกลม n = (sides+4)/2 จุด ได้ 2n−4 = sides หน้า (sides คู่) ถ้า sides คี่ ใช้ sides+1 หน้าแล้วหน้าที่เกินแสดงเลขซ้ำแบบวน; คำนวณ hull ครั้งเดียวต่อจำนวนหน้า (cache) ไม่ใช่ทุกเฟรม; ขนาดตัวเลขบนหน้าปรับตามจำนวนหน้า แทนเงื่อนไข `faces.length==54`
+- [x] T2: `FateScreen`: สร้าง originMesh ตาม `state.originCount()` เมื่อได้ผลจากเซิร์ฟเวอร์ และ classMesh ตาม `state.classCount()` (ก่อนทอยใช้ค่าเริ่มต้น 56 / 22); ให้ตัวเลขบนหน้าเรียง 1..sides ครบทุกหน้า โดยหน้าหน้าสุดเป็นผลที่ทอยได้
+- [x] T3: `compat/character-dice/README.md` และ `docsAgent/tester/PLAN-20261210-02_TEST.md`: แก้ 59 → 56 Origins (มังกร 3 ตัวต้องใช้ Dragon Survival) และเขียน Classes ตามจำนวนจริงจากเซิร์ฟเวอร์
+- [x] T4: companion version 1.2.1 → 1.2.2 (`neoforge.mods.toml`) และ bump `pack/pack.toml` เป็น 0.11.5
+- [x] T5: เพิ่มบรรทัดใน `ci/client-test.txt` (แตะมอดฝั่ง client)
+- [x] T6: `tools/agent_check.sh` ผ่าน; CI `character-dice-build.yml` build jar ใหม่
 
 ## ไฟล์ที่จะแตะ
 
@@ -50,3 +50,13 @@
 - Q1: อนุมัติแผนนี้ไหม (ลูกเต๋าทั้งสองลูกมีหน้าตามจำนวนจริง: Origin D56, Class D20 ตอนนี้ / D22 หลังเปิดคลาส)
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+รอบ 1 (2026-12-10):
+- อนุมัติโดย Sacottish 2026-12-10 19:16 (เวลาไทย)
+- agent_check: ผ่านทุกข้อ; `packwiz refresh` รันในเครื่องแล้ว (index ชี้ jar 1.2.2)
+- build: `gradle build` ใน compat/character-dice ผ่าน (Java 21) → `pack/mods/dragonfall_character_dice-1.2.2.jar`
+- ตรวจ hull: จุด n=4..44 ได้ 2n−4 หน้าครบทุกค่า (สคริปต์ Python อัลกอริทึมเดียวกัน) จึงรองรับ D4..D84
+- เวอร์ชัน: 0.11.4 → 0.11.5; companion 1.2.1 → 1.2.2
+- ไฟล์ที่แก้: DiceMesh.java (`of(sides)` + cache, ขนาดตัวเลขตามจำนวนหน้า), FateScreen.java, build.gradle, neoforge.mods.toml, README ของลูกเต๋า, `.github/workflows/build.yml` (ชื่อ jar 1.2.1 → 1.2.2 ในขั้น build companion), `pack/pack.toml`, `pack/index.toml`, jar, `ci/client-test.txt`, test guide ของ PLAN-02
+- พบนอก scope: หน้าจอลูกเต๋ายังเขียนหัวว่า "DRAGONFALL KINGDOM" (FateScreen) ยังไม่แก้ รอถาม
+- ต้องตรวจในเกม: ลูกเต๋า Origin มี 56 หน้า ตัวเลข 1–56 ครบไม่ซ้ำ อ่านออก; Class D20 เหมือนเดิม
