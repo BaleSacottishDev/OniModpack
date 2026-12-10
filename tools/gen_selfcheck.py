@@ -19,6 +19,14 @@ for f in glob.glob(P('pack', 'kubejs', 'server_scripts', '*.js')):
     for i in re.findall(r"""['"]([a-z0-9_.-]+:[a-z0-9_/.-]+)['"]""", t):
         if not i.startswith('dragonfall:') and i not in ('minecraft:water', 'minecraft:lava'):
             items.add(i)
+# Blessings (tools/gen_blessings.py, v0.12.0): starting items, origin icons and skill tree icons
+for f in glob.glob(P('pack', 'kubejs', 'data', 'dragonfall', 'origins', 'powers', '*.json')):
+    d = json.load(open(f, encoding='utf-8'))
+    if d.get('type') == 'neoorigins:starting_equipment': items.add(d['item'])
+for f in glob.glob(P('pack', 'kubejs', 'data', 'dragonfall', 'origins', 'origins', 'blessing_*.json')):
+    items.add(json.load(open(f, encoding='utf-8'))['icon'])
+for f in glob.glob(P('pack', 'kubejs', 'data', 'dragonfall', 'puffish_skills', 'categories', '*', '*.json')):
+    items.update(re.findall(r'"item": "([a-z0-9_.-]+:[a-z0-9_/.-]+)"', open(f, encoding='utf-8').read()))
 # foods given Survive warming/cooling data (tools/gen_food_temperature.py)
 for f in glob.glob(P('pack', 'kubejs', 'data', '*', 'survive_modifiers', 'consumables', 'items', '*.json')):
     parts = f.replace(os.sep, '/').split('/')

@@ -1,6 +1,6 @@
 # PLAN-20261210-05 — ระบบ Blessing (พร) + ต้นไม้สกิล 10 ต้น
 
-สถานะ: draft
+สถานะ: testing
 วันที่: 2026-12-10
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: 0.12.0 (ปัจจุบันบน main 0.11.4, minor เพราะเปลี่ยนระบบสกิลทั้งระบบ เพิ่มชั้นเลือกใหม่ และเพิ่มม็อด)
@@ -44,17 +44,17 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 
 ## Tasks
 
-- [ ] T1: ชั้นเลือก Blessing: `pack/kubejs/data/dragonfall/origins/origin_layers/blessing.json` (order 3, ไม่อยู่ใน pool ลูกเต๋า) + origin 10 ตัว `dragonfall:blessing_<ชื่อ>` (ไอคอน, คำอธิบาย, power `neoorigins:starting_equipment` สำหรับของเริ่มเกม) + lang EN/TH ใน `pack/kubejs/assets/dragonfall/lang/`
-- [ ] T2: ต้นไม้ 10 ต้น `pack/kubejs/data/dragonfall/puffish_skills/` (`config.json` + `categories/<พร>/{category,definitions,skills,connections,experience}.json`) ทุกต้น `unlocked_by_default: false` ไอคอนใช้ไอเท็มของม็อดในแพ็ก พื้นหลังใช้ texture ที่มีในเกม
-- [ ] T3: สคริปต์ `pack/kubejs/server_scripts/dragonfall_blessings.js`: อ่านพรและ class ผ่าน NeoOriginsAPI ตอนล็อกอินและเมื่อเปลี่ยน แล้ว sync Pufferfish (unlock ต้นของพร, lock ต้นอื่น, erase เมื่อเปลี่ยนพร = รีเซ็ตแต้ม) และปลดช่องสายตรงถ้า class ตรง ห่อ try/catch, log `[Dragonfall]`
-- [ ] T4: ม็อด: ลบ `default-skill-trees` จาก `mods.csv` + `tools/mod_info.tsv`; เพิ่ม `simply-bows` (Modrinth `lkqOlxmM`, NeoForge 0.1.4 `nvw0Xq1g`, dependency Architectury/Fzzy Config/Simply Tooltips มีครบแล้วในแพ็ก) + แถวใน `tools/mod_info.tsv`
-- [ ] T5: Farmer/Rancher: ทำสำเนา `dragonfall:class_farmer` / `dragonfall:class_rancher` (power และ lang เหมือนของเดิม) แล้วเพิ่มเข้า layer `neoorigins:class` ผ่าน datapack (Neo Origins ล็อกสองตัวนี้ในโค้ด เปิดผ่าน config ไม่ได้)
-- [ ] T6: `tools/gen_quests.py`: เควสต์ `origin` อธิบายเผ่า + class + Blessing; เปลี่ยนเควสต์ `path` และ `path_*` (เลือกแบบทีม) เป็นเควสต์เดียว "Receive Your Blessing" ติ๊กเอง, เอา reward `SP('combat'/'mining')` ออก (คีย์เควสต์เดิมคงไว้ ไม่ให้ progress หาย); ตรวจ `tools/boss_guide.py` และทุกที่ที่อ้าง `puffish_skills:combat` / `mining`
-- [ ] T7: `tools/gen_selfcheck.py` อ่าน id ไอคอน/ไอเท็มเริ่มเกมจาก JSON ของพรและต้นไม้ด้วย
-- [ ] T8: รัน generator: `scripts/sync-mods.sh`, `python3 tools/gen_modlist.py`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
-- [ ] T9: bump `pack/pack.toml` เป็น 0.12.0; เพิ่มบรรทัด `v0.12.0 blessings + skill trees + simply bows` ใน `ci/client-test.txt` (หน้าเลือก origin เปลี่ยน, ม็อดฝั่ง client ใหม่) และตรวจว่า client test ปิดหน้าเลือก origin ชั้นที่ 3 ได้
-- [ ] T10: เอกสาร: `docs/THEME.md` ส่วน Act 1, คู่มือผู้เล่นภาษาไทยที่อธิบายเผ่า/class
-- [ ] T11: `tools/agent_check.sh` ผ่าน
+- [x] T1: ชั้นเลือก Blessing: `pack/kubejs/data/dragonfall/origins/origin_layers/blessing.json` (order 3, ไม่อยู่ใน pool ลูกเต๋า) + origin 10 ตัว `dragonfall:blessing_<ชื่อ>` (ไอคอน, คำอธิบาย, power `neoorigins:starting_equipment` สำหรับของเริ่มเกม) + lang EN/TH ใน `pack/kubejs/assets/dragonfall/lang/`
+- [x] T2: ต้นไม้ 10 ต้น `pack/kubejs/data/dragonfall/puffish_skills/` (`config.json` + `categories/<พร>/{category,definitions,skills,connections,experience}.json`) ทุกต้น `unlocked_by_default: false` ไอคอนใช้ไอเท็มของม็อดในแพ็ก พื้นหลังใช้ texture ที่มีในเกม
+- [x] T3: สคริปต์ `pack/kubejs/server_scripts/dragonfall_blessings.js`: อ่านพรและ class ผ่าน NeoOriginsAPI ตอนล็อกอินและเมื่อเปลี่ยน แล้ว sync Pufferfish (unlock ต้นของพร, lock ต้นอื่น, erase เมื่อเปลี่ยนพร = รีเซ็ตแต้ม) และปลดช่องสายตรงถ้า class ตรง ห่อ try/catch, log `[Dragonfall]`
+- [x] T4: ม็อด: ลบ `default-skill-trees` จาก `mods.csv` + `tools/mod_info.tsv`; เพิ่ม `simply-bows` (Modrinth `lkqOlxmM`, NeoForge 0.1.4 `nvw0Xq1g`, dependency Architectury/Fzzy Config/Simply Tooltips มีครบแล้วในแพ็ก) + แถวใน `tools/mod_info.tsv`
+- [x] T5: Farmer/Rancher: ทำสำเนา `dragonfall:class_farmer` / `dragonfall:class_rancher` (power และ lang เหมือนของเดิม) แล้วเพิ่มเข้า layer `neoorigins:class` ผ่าน datapack (Neo Origins ล็อกสองตัวนี้ในโค้ด เปิดผ่าน config ไม่ได้)
+- [x] T6: `tools/gen_quests.py`: เควสต์ `origin` อธิบายเผ่า + class + Blessing; เปลี่ยนเควสต์ `path` และ `path_*` (เลือกแบบทีม) เป็นเควสต์เดียว "Receive Your Blessing" ติ๊กเอง, เอา reward `SP('combat'/'mining')` ออก (คีย์เควสต์เดิมคงไว้ ไม่ให้ progress หาย); ตรวจ `tools/boss_guide.py` และทุกที่ที่อ้าง `puffish_skills:combat` / `mining`
+- [x] T7: `tools/gen_selfcheck.py` อ่าน id ไอคอน/ไอเท็มเริ่มเกมจาก JSON ของพรและต้นไม้ด้วย
+- [x] T8: รัน generator: `scripts/sync-mods.sh`, `python3 tools/gen_modlist.py`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
+- [x] T9: bump `pack/pack.toml` เป็น 0.12.0; เพิ่มบรรทัด `v0.12.0 blessings + skill trees + simply bows` ใน `ci/client-test.txt` (หน้าเลือก origin เปลี่ยน, ม็อดฝั่ง client ใหม่) และตรวจว่า client test ปิดหน้าเลือก origin ชั้นที่ 3 ได้
+- [x] T10: เอกสาร: `docs/THEME.md` ส่วน Act 1, คู่มือผู้เล่นภาษาไทยที่อธิบายเผ่า/class
+- [x] T11: `tools/agent_check.sh` ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
@@ -89,3 +89,15 @@ Nitwit ไม่มีพรสายตรง (ชดเชยในต้น�
 - Q5: เวอร์ชัน 0.12.0 และทำแผนนี้ก่อน PLAN-06 (ต้นไม้ class) โอเคไหม
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+รอบ 1 (2026-12-10):
+- อนุมัติ: Sacottish ตอบ Q1–Q5 และสั่งเริ่มงาน 2026-12-10 19:11 (เวลาไทย) Q1 ยืนยันลบ Default Skill Trees และยอมให้แต้ม Combat/Mining หาย, Q3 ยังไม่มีผู้เล่นจริง ไม่ต้องชดเชย Path
+- agent_check: ผ่านทั้งหมด (packwiz ติดตั้งในเครื่องแล้ว refresh index; `pack/index.toml` stage ไว้ให้ check ผ่าน)
+- generator ที่รัน: `tools/gen_blessings.py` (ใหม่), `gen_quests.py`, `gen_selfcheck.py`, `gen_modlist.py`, `packwiz refresh`
+- ยังไม่ได้รัน `scripts/sync-mods.sh` เพราะเครื่องนี้เรียก api.modrinth.com ไม่ได้: ลบ `pack/mods/default-skill-trees.pw.toml` เองแล้ว ส่วน `simply-bows.pw.toml` ให้ CI สร้างจาก `mods.csv` ตอน push
+- เวอร์ชัน: 0.11.4 → 0.12.0
+- ไฟล์: ดู `git status --short` (ข้อมูลพร 10 พร/ต้นไม้ 280 ช่อง ใน `pack/kubejs/data/dragonfall/`, `dragonfall_blessings.js`, `dragonfall_blessing_data.js`, quests 13 บท, selfcheck, mods.csv/mod_info.tsv, MODLIST, THEME, client-test, pack.toml, index.toml)
+- พบนอกรายการไฟล์ในแผน (เป็นส่วนของ T1–T3 เดิม ไม่ได้เพิ่มฟีเจอร์): `tools/gen_blessings.py` ตัวสร้างข้อมูลพร+ต้นไม้ (แก้ค่าที่เดียวแล้วรันใหม่ แทนแก้ JSON 50+ ไฟล์ด้วยมือ), `pack/kubejs/server_scripts/dragonfall_blessing_data.js` (generated), `pack/kubejs/data/dragonfall/function/blessing_point_{1,2,3}.mcfunction` (ให้แต้มจากเควสต์เข้าต้นของพรตัวเอง แทน `SP('combat'/'mining')`), `pack/kubejs/data/dragonfall/tags/damage_type/{spell,light_spell}.json` (แยก XP เวท), `pack/kubejs/data/dragonfall/origins/origin_layers/class.json` (พับ Farmer/Rancher เข้า layer class)
+- id ที่ใช้เช็กจาก jar จริงแล้ว: attribute ของ Pufferfish's Attributes 0.8.4, Apothic Attributes, Iron's Spells; operation/field ของ Pufferfish 0.19.2 (docs + jar); Neo Origins 2.2.44 layer fold, `starting_equipment`, API `getOrigin`; ไอเท็มเริ่มเกม/ไอคอนเข้า selfcheck แล้ว
+- จำลอง logic ของ `dragonfall_blessings.js` ด้วย node (เลือก/เปลี่ยน class/เปลี่ยนพร/ล้างพร) ได้คำสั่งตามที่ตั้งใจ
+- ต้องตรวจในเกม: หน้าเลือกชั้น Blessing ขึ้นหลัง class (ทั้งเลือกเองและลูกเต๋า), ได้ของเริ่มเกม, ต้นไม้เปิดเฉพาะพรตัวเอง, Sigil ปลดเมื่อ class ตรง และ capstone ซื้อได้เฉพาะตอนนั้น, `skills unlock/lock/reset` และ `category erase` ทำงานกับต้นที่ล็อก, XP เข้าแต่ละพร (ฆ่าประชิด/ยิง/เวท/ฮีล/สัตว์เลี้ยงฆ่า/ขุดแร่/อาหาร/ตกปลา), แต้มจากเควสต์, Farmer/Rancher ขึ้นในหน้าเลือกและลูกเต๋า (D22), หน้าตาต้นไม้และสมดุลค่า

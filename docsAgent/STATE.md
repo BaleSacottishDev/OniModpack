@@ -6,7 +6,7 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (PR #12 integration CI; prior PR #17 row retained)
-- Active plan: PLAN-20261210-02 (testing, PR #12), PLAN-20261210-03 (testing, PR #12 merged แล้ว), PLAN-20261210-05 (draft), PLAN-20261210-06 (draft)
+- Active plan: PLAN-20261210-02 (testing, PR #12), PLAN-20261210-03 (testing, PR #12 merged แล้ว), PLAN-20261210-05 (testing, push อนุมัติ 2026-12-10), PLAN-20261210-06 (draft)
 - เวอร์ชันแพ็กล่าสุดบน main: 0.10.9
 - เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.12.0 PLAN-20261210-05
 
@@ -17,7 +17,7 @@
 | PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | testing | dev/animated-origin-dice | Codex | 2026-12-10 |
 | PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | testing | claude/enchant-fx | Claude | 2026-12-10 |
 | PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
-| PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
+| PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | testing | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 | PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม

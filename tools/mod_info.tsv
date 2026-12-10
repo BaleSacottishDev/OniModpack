@@ -127,6 +127,7 @@ better-combat	Better Combat	ZsoltMolnarrr	ระบบโจมตีแบบ�
 epic-knights-shields-armor-and-weapons	Epic Knights	Magistu	ชุดเกราะ โล่ และอาวุธยุคกลาง
 epic-knights-bettercombat-compatibility	Epic Knights x Better Combat Rework	SaltyCodes	ท่าโจมตี Better Combat สำหรับอาวุธ Epic Knights
 simply-swords	Simply Swords	Chronos_Sacaria	หอก ง้าว จักร คาตานะ ค้อนใหญ่ เรเปียร์ และอาวุธพิเศษหายาก
+simply-bows	Simply Bows	Sweenus	ธนูพิเศษสไตล์เดียวกับ Simply Swords แต่ละคันมีความสามารถเฉพาะ (ของสาย Blessing of the Hunt)
 simplycataclysm	Simply Swords: Cataclysm	Cephelo	เชื่อม Simply Swords กับวัสดุจาก Cataclysm
 cgs	Create: Gunsmithing	jetug	ปืนสายสตีมพังก์ที่ผลิตด้วย Create
 cataclysm-x-bettercombat-compat	Cataclysm x Better Combat Compat	rymusov	ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm
@@ -213,7 +214,6 @@ yungs-better-strongholds	YUNG's Better Strongholds	YUNGNICKYOUNG	ป้อมป
 dungeons-and-taverns	Dungeons and Taverns	nova_wostra	เพิ่มดันเจี้ยน โรงเตี๊ยม และสิ่งก่อสร้างผจญภัยหลายแบบทั่วโลก
 explorers-compass	Explorer's Compass	Chaosyr	เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย
 attributes	Pufferfish's Attributes	Pufferfish	ไลบรารีค่าสถานะเพิ่มเติม (ต้องใช้กับ Default Skill Trees)
-default-skill-trees	Default Skill Trees	Pufferfish	ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้
 diegesis	Diegesis	Pocky	ไลบรารีหน้าจอแบบลงมือทำในโลก (ใช้กับ Hands-On Vanilla)
 hands-on-vanilla	Hands-On Vanilla	Pocky	คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว โต๊ะเอนชานต์ของ Apotheosis ใช้ได้ผ่านมอดเชื่อม Hands-On Apothic ที่แพ็คทำเอง)
 familiarslib	FamiliarsLib	Alshanex	ไลบรารีของ Alshanex's Familiars

@@ -126,7 +126,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Bosses'Rise](https://modrinth.com/project/q2bV1Tm1) | Block Factory | บอสสไตล์ souls-like ท่าโจมตีหลายเฟส ต่อสู้อลังการ | 2.1.2 | both | modrinth |
 | [Bones Uprising](https://www.curseforge.com/projects/1777071) | Bones | โครงกระดูกนักรบ ยาม พลธนู และอาวุธ/เกราะ Sacronit | 1.1.0 | both | curseforge |
 
-## Combat & weapons (การต่อสู้และอาวุธ) (8)
+## Combat & weapons (การต่อสู้และอาวุธ) (9)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -134,12 +134,13 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Epic Knights](https://modrinth.com/project/L6jvzao4) | Magistu | ชุดเกราะ โล่ และอาวุธยุคกลาง | 10.17 | both | modrinth |
 | [Epic Knights x Better Combat Rework](https://modrinth.com/project/q3sK3Quf) | SaltyCodes | ท่าโจมตี Better Combat สำหรับอาวุธ Epic Knights | 1.0.1 | both | modrinth |
 | [Simply Swords](https://modrinth.com/project/bK3Ubu9p) | Chronos_Sacaria | หอก ง้าว จักร คาตานะ ค้อนใหญ่ เรเปียร์ และอาวุธพิเศษหายาก | 1.70.2-1.21.1 | both | modrinth |
+| [Simply Bows](https://modrinth.com/project/lkqOlxmM) | Sweenus | ธนูพิเศษสไตล์เดียวกับ Simply Swords แต่ละคันมีความสามารถเฉพาะ (ของสาย Blessing of the Hunt) | 0.1.4 | both | modrinth |
 | [Simply Swords: Cataclysm](https://modrinth.com/project/iAWmQpER) | Cephelo | เชื่อม Simply Swords กับวัสดุจาก Cataclysm | 1.0.2+1.21.1+neoforge | both | modrinth |
 | [Create: Gunsmithing](https://modrinth.com/project/7KCNsGPM) | jetug | ปืนสายสตีมพังก์ที่ผลิตด้วย Create | 1.4.9 | both | modrinth |
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (12)
+## Gameplay (11)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -153,7 +154,6 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.10.7.8 | both | modrinth |
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 | [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
-| [Default Skill Trees](https://modrinth.com/project/4w7YR25f) | Pufferfish | ต้นไม้สกิลมาตรฐานของ Pufferfish's Skills (สายต่อสู้ ขุด ฯลฯ) เก็บ XP แล้วอัปสกิลได้ | 1.1 | both | modrinth |
 | [Icarus](https://modrinth.com/project/Dw7M6XKW) | Kilobyte | ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra | 4.8.1+NeoForge | both | modrinth |
 
 ## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (12)
