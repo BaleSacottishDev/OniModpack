@@ -1360,7 +1360,7 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.1.jar"
-hash = "5a8f0523ebf7f029a2a331cbde3e3ed52574b32528bcaa6387551f8fe66aa1c6"
+hash = "983a2a3bbd03b3b454a03cda8dc9daf221cfefba7057266d6fb641625446c332"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -1854,6 +1854,11 @@ metafile = true
 [[files]]
 file = "mods/simple-backups.pw.toml"
 hash = "95852dac201a784091aaccc2249151b527a418935e78b8cafd276384eea532d5"
+metafile = true
+
+[[files]]
+file = "mods/simply-bows.pw.toml"
+hash = "ad41fd0b054eeba3c09ca483c07e1578df6ab1b26c09265c0497abee1dbc7db8"
 metafile = true
 
 [[files]]
