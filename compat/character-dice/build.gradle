@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+version = '1.0.0'
+group = 'dev.dragonfall'
+base { archivesName = 'dragonfall_character_dice' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.268'
+    runs {
+        client { client(); gameDirectory = file('run') }
+        server { server(); programArgument '--nogui'; gameDirectory = file('server-run') }
+    }
+    mods { dragonfall_dice { sourceSet sourceSets.main } }
+}
+repositories { maven { url = 'https://api.modrinth.com/maven' } }
+configurations { neoOriginsDev }
+dependencies {
+    compileOnly 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'
+    neoOriginsDev 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'
+}
+tasks.register('prepareNeoOriginsDev', Copy) {
+    from configurations.neoOriginsDev
+    into layout.projectDirectory.dir('run/mods')
+}
+tasks.named('prepareClientRun') { dependsOn 'prepareNeoOriginsDev' }

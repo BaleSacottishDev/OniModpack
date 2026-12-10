@@ -1,0 +1,10 @@
+{
+  "roll": {
+    "sounds": [
+      {
+        "name": "dragonfall_dice:roll",
+        "stream": false
+      }
+    ]
+  }
+}

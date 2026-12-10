@@ -1,0 +1,53 @@
+# Dragonfall Character Dice
+
+NeoForge 1.21.1 companion mod for the pack's pinned Neo Origins 2.2.44.
+Install the same JAR on clients and dedicated servers. Existing characters and
+Orb/admin reselection keep the original Neo Origins picker.
+
+First-time players choose Normal (the original picker) or Random. Random consumes
+one of two full Origin + Class rolls. The second pair replaces the first; a
+confirmation click is required. Normal cannot be selected after rolling.
+
+The server chooses and persists the pair before responding. Choices and the
+consumed budget survive disconnects and respawns. It rejects a third roll,
+premature acceptance, and the ordinary choose-origin packet while Random is active.
+Acceptance uses Neo Origins' own selection handler, preserving equipment,
+power application, first-selection events and spawn handling.
+
+The random tables use the first 54 eligible entries of the Origin layer and the
+first 20 eligible entries of the Class layer in datapack order. Disabled,
+unchoosable and excluded-from-random entries are filtered first. Smaller pools
+display their actual size. Normal selection retains all available options.
+Unique-origin servers require reservation support and currently refuse Random
+with an explanatory message rather than allow duplicate claims.
+
+The supplied audio is converted to Ogg Vorbis. Dice stop at 3 seconds, gently
+lift and rock between 4 and 6 seconds, then highlight the same saved result at
+6 seconds. Rejoining shows the saved pair and remaining budget.
+
+## Build and development
+
+Requires JDK 21 and Gradle 8.10.2:
+
+```sh
+gradle --no-daemon build
+gradle --no-daemon runClient
+```
+
+`runClient` downloads the pinned Neo Origins dependency to the isolated dev
+`run/mods/` folder. No third-party JAR is committed or bundled in this mod.
+The Java sources and generated pack-made JAR are tracked in this repository.
+
+Manual validation: new world -> Random -> first roll -> second roll -> accept;
+reconnect during a roll; verify third-roll refusal; respawn; new world -> Normal;
+verify an existing character does not enter this flow. A dedicated server and
+the full pack's client smoke test are still required before treating a build
+as fully multiplayer-validated.
+
+## Validation recorded for 0.11.0
+
+- Gradle build passed on Java 21.
+- Isolated Minecraft client with Neo Origins 2.2.44 loaded successfully.
+- Visually verified crisp dice, text and names after disabling the inherited screen blur.
+- First roll, confirmation, final roll, disabled third-roll button, persistence across two client restarts, and acceptance into the world passed.
+- Dedicated-server/full-pack multiplayer validation remains assigned to CI and in-game testing.

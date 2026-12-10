@@ -108,3 +108,12 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - MineColonies ล็อกเวอร์ชัน release 1.1.1420 (ไม่ใช้ snapshot) — dependency ทั้ง 4 ตัวผ่านเงื่อนไขเวอร์ชันแล้ว
 - Ice and Fire CE ใช้ไฟล์จาก CurseForge (2.2.2) เพราะบน Modrinth มีแค่ 2.1-beta
 - เควสของ FTB Quests รุ่น 1.21 อาจย้ายชื่อ/คำอธิบายเควสไปไว้ในไฟล์ภาษา (`quests/lang/`) ตอนโหลดครั้งแรก ซึ่งเป็นเรื่องปกติ
+
+## Character dice (v0.11.0)
+
+- [ ] New player: Normal opens the original Origin/Class picker.
+- [ ] Random: D54 Origin + D20 Class, supplied sound, settle at 3s, motion at 4s, highlight at 6s.
+- [ ] Second roll requires confirmation and replaces both results; no third roll.
+- [ ] Restart/reconnect preserves results and used chances.
+- [ ] Accept applies both choices and closes the screen. Existing characters keep the original flow.
+- [ ] Same companion JAR is installed on dedicated server and clients.
