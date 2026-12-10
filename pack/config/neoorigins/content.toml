@@ -2,8 +2,8 @@
 # kubejs/data/neoorigins/origins/origins/vampire.json (no base Neo Origins powers, only Essence Evolution bonuses). Picking it makes the player
 # a Vampirism vampire instead (kubejs/server_scripts/dragonfall_vampire_origin.js), so the two vampire
 # systems never stack. Neo Origins fills in every other key with its defaults.
-# A world created before v0.10.11 keeps `vampire = false` in <world>/serverconfig/neoorigins/content.toml:
-# set it to true there (or delete that file) to show the race in that world.
+# A world created before v0.10.11 has `vampire = false` in <world>/serverconfig/neoorigins/content.toml;
+# dragonfall_vampire_origin.js turns it back on at server start (v0.10.12).
 
 [origins]
 	vampire = true
