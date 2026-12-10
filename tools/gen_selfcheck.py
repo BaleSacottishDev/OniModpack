@@ -14,6 +14,7 @@ for f in glob.glob(P('pack', 'config', 'ftbquests', 'quests', '**', '*.snbt'), r
 for f in glob.glob(P('pack', 'kubejs', 'server_scripts', '*.js')):
     if f.endswith(('dragonfall_selfcheck.js', 'dragonfall_tag_fixes.js', 'dragonfall_boss_scaling.js', 'dragonfall_recipe_probe.js')): continue  # tag fixes name tags/biomes, boss scaling names entities (it checks them itself), the recipe probe builds odd test stacks
     if f.endswith(('dragonfall_coins.js', 'dragonfall_dimension_lock.js')): continue  # entity/dimension ids from the quests, checked there
+    if f.endswith('dragonfall_enchant_fx.js'): continue  # block/menu/sound/particle ids, the script checks them itself on load
     t = open(f, encoding='utf-8').read()
     for i in re.findall(r"""['"]([a-z0-9_.-]+:[a-z0-9_/.-]+)['"]""", t):
         if not i.startswith('dragonfall:') and i not in ('minecraft:water', 'minecraft:lava'):

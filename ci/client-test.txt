@@ -37,3 +37,4 @@ v0.10.11 Vampire race makes the player a Vampirism vampire (CI sets the race and
 v0.10.11 retest: Vampire race keeps Neo Origins evolution tier bonuses (attack, speed, fire resistance)
 v0.10.12 every race but Human has its own Survive heat/cold tolerance (CI checks Frostborn)
 v0.10.14 every race can be rolled; new Vampire Hunter race (CI checks vampire -> human -> hunter)
+v0.10.15 enchant animation, Hands-On enchanting table off

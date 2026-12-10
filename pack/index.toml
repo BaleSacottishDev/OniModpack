@@ -86,7 +86,7 @@ hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
 [[files]]
 file = "config/handson_vanilla.properties"
-hash = "d6fefb99d3ec41ac3a9a8b46a3347defd44e2335de68a6c36da84f6b0fc6bec4"
+hash = "522e9f73df560c661c5a17a79ecf353866c7252df8c1aa8d4e4b26050684e0ef"
 
 [[files]]
 file = "config/neoorigins/content.toml"
@@ -415,6 +415,10 @@ hash = "92e4014be389a587e3c2bdf9c95e4b63a92e4b43f62d4ad565b64bfbcc93313b"
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
 hash = "ff54cd1c66c55401c335c990e7fc2ff5d5d8755b2a4862e992cead0775dea23a"
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_enchant_fx.js"
+hash = "73e499ef0cd30d643b5f6b5cd7e08b40c4a2a150b13165054918bb0ffe65de8a"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
