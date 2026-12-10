@@ -5,17 +5,18 @@
 
 ## ตอนนี้
 
-- Gate ปัจจุบัน: 3 (CI กำลังรัน, PR #17)
-- Active plan: PLAN-20261210-01 (testing), PLAN-20261210-02 (built, รอ PR #12 merge ก่อน push)
+- Gate ปัจจุบัน: 3 (PR #12 integration CI; prior PR #17 row retained)
+- Active plan: PLAN-20261210-02 (testing, PR #12), PLAN-20261210-03 (built, push หลัง PR #12 merge)
 - เวอร์ชันแพ็กล่าสุดบน main: 0.10.9
-- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12 (คาดว่า), 0.11.4 PLAN-20261210-02 (เช็กก่อน push)
+- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03
 
 ## ตารางแผน
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
+| PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | testing | dev/animated-origin-dice | Codex | 2026-12-10 |
 | PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | testing | claude/enchant-fx | Claude | 2026-12-10 |
-| PLAN-20261210-02 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | built | claude/project-thread-ncninr | Claude | 2026-12-10 |
+| PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | built | claude/project-thread-ncninr | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
 
@@ -30,3 +31,5 @@
 | วันที่ | สรุป |
 |---|---|
 | 2026-12-10 | ตั้ง workflow แบบ gate (`.claude/commands/`, `docsAgent/`, `tools/agent_check.sh`) |
+
+PR #12 reserves v0.11.3. User approved PLAN-20261210-02 including Java companion and CI filename scope; tester push/CI/ready authorization is recorded in the plan.

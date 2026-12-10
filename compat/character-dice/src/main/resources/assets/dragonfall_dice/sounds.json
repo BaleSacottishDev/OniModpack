@@ -1,0 +1,18 @@
+{
+  "roll": {
+    "sounds": [
+      {
+        "name": "dragonfall_dice:roll",
+        "stream": false
+      }
+    ]
+  },
+  "menu_theme": {
+    "sounds": [
+      {
+        "name": "dragonfall_dice:menu_theme",
+        "stream": true
+      }
+    ]
+  }
+}

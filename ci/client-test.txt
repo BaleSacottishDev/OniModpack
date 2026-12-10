@@ -33,8 +33,16 @@ v0.10.9 retest 3: HUD season line (log why it was missing)
 v0.10.9 retest 4: HUD season line (level.dimension is a property)
 v0.10.8 retest: vampire race guard redeclaration fix
 v0.10.9 retest 5: with the vampire race guard fix merged
+v0.10.10 move minimap below the top-left Day/Act HUD
+v0.11.0 animated first-join Origin/Class dice and server-persisted two-roll limit
+v0.11.1 reversible Normal picker, unified Random flow, sliding summaries and full details
+
+v0.11.2 looping supplied main-menu video and soundtrack, menu-only vanilla music suppression
 v0.10.11 Vampire race makes the player a Vampirism vampire (CI sets the race and checks the faction)
 v0.10.11 retest: Vampire race keeps Neo Origins evolution tier bonuses (attack, speed, fire resistance)
 v0.10.12 every race but Human has its own Survive heat/cold tolerance (CI checks Frostborn)
 v0.10.14 every race can be rolled; new Vampire Hunter race (CI checks vampire -> human -> hunter)
 v0.10.15 enchant animation, Hands-On enchanting table off
+
+v0.11.3 main v0.10.15 integration: all 59 rollable origins, Vampire/Hunter/temperature retained, compressed video
+v0.11.3 integration retest: close FateScreen and current NeoOrigins PickerScreen after all gameplay probes
