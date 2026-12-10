@@ -210,7 +210,7 @@ repo เป็น public ใช้ Actions ได้ฟรี ไม่จำก
 
 ### Client smoke test (`.github/workflows/client-test.yml`)
 
-บูตตัวเกมฝั่ง client จริงแบบไม่มีจอ (HeadlessMC) พร้อมมอด client ทุกตัว เข้าโลก แล้วเช็กว่าไม่ crash และ script ของแพ็ค (HUD, patrol ของ Recruits, กันเผ่าแวมไพร์) ทำงาน
+บูตตัวเกมฝั่ง client จริงแบบไม่มีจอ (HeadlessMC) พร้อมมอด client ทุกตัว เข้าโลก แล้วเช็กว่าไม่ crash และ script ของแพ็ค (HUD, patrol ของ Recruits, เผ่าแวมไพร์ → Vampirism) ทำงาน
 
 - **ไม่ได้รันทุก push** ต้องสั่งรันเอง 2 วิธี:
   - เพิ่มบรรทัดท้ายไฟล์ `ci/client-test.txt` (เช่น `v0.11.0 เพิ่มมอด X`) แล้ว push หรือ

@@ -70,8 +70,8 @@ echo "$sc" | grep -q '\[Dragonfall\] missing' && fail "quests/recipes reference 
 echo "$sc" | grep -q 'caravan-free spawner on' || fail "Recruits caravan-free patrol spawner did not start (pack/kubejs/server_scripts/dragonfall_recruits_patrols.js)"
 echo "$sc" | grep -qE 'mod spawner false' || fail "Recruits' own patrol spawner is still on: its caravans crash the server (fillMuleInventory)"
 echo "$sc" | grep -qiE 'recruits patrols (FAILED|failed)' && fail "Recruits caravan-free patrol spawner failed"
-echo "$sc" | grep -q 'vampire origin guard loaded' || fail "Neo Origins vampire race guard did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"
-echo "$sc" | grep -q 'vampire origin guard FAILED' && fail "Neo Origins vampire race guard failed"
+echo "$sc" | grep -q 'vampire origin bridge loaded' || fail "Vampire race -> Vampirism bridge did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"
+echo "$sc" | grep -q 'vampire origin bridge FAILED' && fail "Vampire race -> Vampirism bridge failed"
 echo "$sc" | grep -q 'boss scaling self-test ok' || fail "boss scaling self-test did not pass (pack/kubejs/server_scripts/dragonfall_boss_scaling.js)"
 echo "================ recipe crash probe ================"
 grep -hE '\[Dragonfall\] crash probe' logs/kubejs/server.log "$LOG" smoke-console.log 2>/dev/null | sed -E 's/^\[[^]]*\] ?(\[[^]]*\] ?)*//' | sort -u | head -n 60
