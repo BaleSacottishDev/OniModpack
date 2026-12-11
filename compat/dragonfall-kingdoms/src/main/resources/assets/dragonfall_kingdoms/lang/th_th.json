@@ -42,5 +42,10 @@
   "dir.dragonfall_kingdoms.s": "ใต้",
   "dir.dragonfall_kingdoms.sw": "ตะวันตกเฉียงใต้",
   "dir.dragonfall_kingdoms.w": "ตะวันตก",
-  "dir.dragonfall_kingdoms.nw": "ตะวันตกเฉียงเหนือ"
+  "dir.dragonfall_kingdoms.nw": "ตะวันตกเฉียงเหนือ",
+  "msg.dragonfall_kingdoms.rep_changed": "ชื่อเสียงกับ%s %s (รวม %s, สถานะ %s)",
+  "msg.dragonfall_kingdoms.can_join": "ชื่อเสียงของคุณกับ%s ถึงเกณฑ์แล้ว ยืนในดินแดนแล้วพิมพ์ /kingdoms join %s เพื่อเป็นพลเมือง",
+  "msg.dragonfall_kingdoms.entered": "คุณเข้าสู่ดินแดนของ%s สถานะ: %s ชื่อเสียง: %s",
+  "msg.dragonfall_kingdoms.soldier_refuses": "ทหารของ%s ไม่รับคำสั่งจากคุณ",
+  "gui.dragonfall_kingdoms.merchant_title": "%s (%s, ชื่อเสียง %s)"
 }

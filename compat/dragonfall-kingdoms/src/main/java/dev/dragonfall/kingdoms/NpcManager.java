@@ -41,16 +41,17 @@ public final class NpcManager {
         guard(data, def, soldiers, near);
 
         long now = level.getGameTime();
-        boolean firstFill = folk.isEmpty() && soldiers.isEmpty();
-        if (!firstFill && now - s.lastTopUp < KConfig.NPC_RESPAWN_SECONDS.get() * 20L) return;
-        s.lastTopUp = now;
         double scale = KConfig.NPC_SCALE.get();
         int folkCap = (int) Math.round(def.maxTownsfolk() * scale);
         int soldierCap = (int) Math.round(def.maxSoldiers() * scale);
         if (s.population < folkCap) folkCap = (int) s.population;
         if (s.army < soldierCap) soldierCap = (int) s.army;
-        int folkBatch = firstFill ? folkCap : Math.max(1, folkCap / 4);
-        int soldierBatch = firstFill ? soldierCap : Math.max(1, soldierCap / 4);
+        // A town that is mostly empty (just arrived, first visit) fills a few at a time every 2 s instead of all at once.
+        boolean filling = folk.size() < folkCap / 2 || soldiers.size() < soldierCap / 2;
+        if (!filling && now - s.lastTopUp < KConfig.NPC_RESPAWN_SECONDS.get() * 20L) return;
+        s.lastTopUp = now;
+        int folkBatch = Math.min(3, Math.max(1, folkCap / 4));
+        int soldierBatch = Math.min(3, Math.max(1, soldierCap / 4));
         RandomSource rnd = level.getRandom();
         boolean hasMerchant = folk.stream().anyMatch(n -> n.role() == KingdomNpc.ROLE_MERCHANT);
         for (int i = 0; i < folkBatch && folk.size() + i < folkCap; i++) {

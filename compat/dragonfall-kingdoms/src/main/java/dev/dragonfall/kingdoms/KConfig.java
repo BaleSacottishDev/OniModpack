@@ -10,6 +10,7 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue NEW_WORLD_MAX_AGE_TICKS;
     public static final ModConfigSpec.IntValue MIN_KINGDOM_SPACING;
     public static final ModConfigSpec.IntValue BLOCKS_PER_TICK;
+    public static final ModConfigSpec.IntValue BUILD_MS_PER_TICK;
     public static final ModConfigSpec.IntValue BUILD_TRIGGER_DISTANCE;
     public static final ModConfigSpec.DoubleValue NPC_SCALE;
     public static final ModConfigSpec.IntValue NPC_RESPAWN_SECONDS;
@@ -30,7 +31,8 @@ public final class KConfig {
         AUTO_PLACE_EXISTING_WORLDS = b.comment("Also place them automatically in a world that was already played (normally use /kingdoms place instead)").define("autoPlaceExistingWorlds", false);
         NEW_WORLD_MAX_AGE_TICKS = b.comment("A world younger than this (game time) counts as new").defineInRange("newWorldMaxAgeTicks", 24000, 0, Integer.MAX_VALUE);
         MIN_KINGDOM_SPACING = b.comment("Minimum distance in blocks between two kingdom centres").defineInRange("minKingdomSpacing", 1500, 200, 100000);
-        BLOCKS_PER_TICK = b.comment("How many blueprint blocks are placed per server tick while a town is being built").defineInRange("blocksPerTick", 400, 16, 20000);
+        BLOCKS_PER_TICK = b.comment("How many blueprint blocks are placed per server tick while a town is being built").defineInRange("blocksPerTick", 250, 16, 20000);
+        BUILD_MS_PER_TICK = b.comment("Most milliseconds per tick the town builder may use").defineInRange("buildMsPerTick", 8, 1, 50);
         BUILD_TRIGGER_DISTANCE = b.comment("Unfinished towns build only while a player is within this many blocks (0 = build whenever the chunks are loaded by the builder itself)").defineInRange("buildTriggerDistance", 0, 0, 10000);
         b.pop();
         b.push("npcs");

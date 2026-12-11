@@ -42,5 +42,10 @@
   "dir.dragonfall_kingdoms.s": "south",
   "dir.dragonfall_kingdoms.sw": "south-west",
   "dir.dragonfall_kingdoms.w": "west",
-  "dir.dragonfall_kingdoms.nw": "north-west"
+  "dir.dragonfall_kingdoms.nw": "north-west",
+  "msg.dragonfall_kingdoms.rep_changed": "Reputation with %s %s (total %s, status %s)",
+  "msg.dragonfall_kingdoms.can_join": "Your reputation with %s is high enough. Stand in its land and type /kingdoms join %s to become a citizen",
+  "msg.dragonfall_kingdoms.entered": "You entered the land of %s. Status: %s, reputation: %s",
+  "msg.dragonfall_kingdoms.soldier_refuses": "The soldiers of %s don't take orders from you",
+  "gui.dragonfall_kingdoms.merchant_title": "%s (%s, reputation %s)"
 }

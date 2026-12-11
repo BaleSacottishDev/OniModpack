@@ -92,7 +92,7 @@ public final class TownBuilder {
         }
         if (p.origin().getY() == TownPlanner.UNSET_Y) {
             int ground = groundY(level, p.origin().getX(), p.origin().getZ(), sx, sz);
-            BlockPos origin = new BlockPos(p.origin().getX(), ground + 1 - bp.getPrimaryBlockOffset().getY(), p.origin().getZ());
+            BlockPos origin = new BlockPos(p.origin().getX(), ground - groundLayer(bp), p.origin().getZ());
             p = new KingdomsData.Planned(p.blueprint(), origin);
             s.layout.set(s.buildIndex, p);
             data.setDirty();
@@ -101,7 +101,9 @@ public final class TownBuilder {
         int n = blocks.size();
         int budget = KConfig.BLOCKS_PER_TICK.get();
         int work = budget * 4; // also bounds the cheap "already right" checks
+        long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L; // also a time cap, block updates can be slow in a big pack
         while (budget > 0 && work-- > 0 && s.blockCursor < n * 2) {
+            if ((work & 31) == 0 && System.nanoTime() > deadline) break;
             int pass = s.blockCursor / n;
             BlockInfo info = blocks.get(s.blockCursor % n);
             s.blockCursor++;
@@ -120,6 +122,35 @@ public final class TownBuilder {
         s.buildIndex++;
         s.blockCursor = 0;
         data.setDirty();
+    }
+
+    private static final java.util.Set<String> TERRAIN = java.util.Set.of("grass_block", "dirt", "podzol", "coarse_dirt", "dirt_path",
+            "mycelium", "rooted_dirt", "moss_block", "sand", "red_sand", "gravel", "snow_block", "mud");
+
+    /**
+     * The blueprint layer that sits at ground level (its top surface = the world's ground block).
+     * Uses the blueprint's "groundlevel" tag like Structurize does; without it, the layer (up to the hut's) that
+     * holds the most grass/dirt-like blocks; without those, the layer just under the hut block.
+     */
+    static int groundLayer(Blueprint bp) {
+        int anchor = bp.getPrimaryBlockOffset().getY();
+        try {
+            BlockPos tag = com.ldtteam.structurize.blueprints.v1.BlueprintTagUtils.getFirstPosForTag(bp, "groundlevel");
+            if (tag != null) return Math.max(0, Math.min(bp.getSizeY() - 1, anchor + tag.getY()));
+        } catch (Throwable ignored) {
+            // older/newer Structurize: fall through to the heuristic
+        }
+        int[] terrain = new int[anchor + 2];
+        for (BlockInfo info : bp.getBlockInfoAsList()) {
+            int y = info.getPos().getY();
+            if (y > anchor + 1 || info.getState() == null) continue;
+            if (TERRAIN.contains(BuiltInRegistries.BLOCK.getKey(info.getState().getBlock()).getPath())) terrain[y]++;
+        }
+        int best = -1;
+        for (int y = 0; y < terrain.length; y++) {
+            if (terrain[y] >= 10 && (best < 0 || terrain[y] >= terrain[best])) best = y;
+        }
+        return best >= 0 ? best : Math.max(0, anchor - 1);
     }
 
     /** Median surface height under the footprint (top solid block, leaves ignored). */

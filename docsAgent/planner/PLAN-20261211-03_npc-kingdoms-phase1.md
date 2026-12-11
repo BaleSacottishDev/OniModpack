@@ -109,3 +109,13 @@ Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quest
   - T6: claim ของ Recruits ครอบแค่ใจกลาง 7x7 chunk (Recruits จำกัด 50 chunk ต่อ claim); เขตปกครอง/ชายแดนใช้ระบบของมอดเอง
   - T5: ยังไม่เช็กการทับโครงสร้างอื่น (หมู่บ้าน ฯลฯ) ตอนเลือกที่ตั้ง; เลือกตามความราบ/น้ำ/biome เท่านั้น
   - Log คำเตือน vanilla "Tried to load a DUMMY block entity" ขึ้นบ้างตอน generate chunk รอบเมือง (มาจาก world gen ไม่ใช่ error ของมอด)
+
+รอบ 2 (2026-12-11), แก้จากผลทดสอบ kingdoms.1:
+- A3 ตึกจม: หาชั้นพื้นของ blueprint จากแท็ก `groundlevel` (แบบ Structurize) หรือชั้นที่มีดิน/หญ้ามากที่สุด แทนการวางตาม hut
+- B5: กันวาง/ทุบในใจกลางและวาง Town Hall ในดินแดน สำหรับทุกคนที่ไม่ใช่ creative (เดิมยกเว้น op ทำให้ทดสอบใน single player ผ่านไม่ได้)
+- D2/E3: แสดง actionbar ทุกครั้งที่ชื่อเสียงเปลี่ยน (เปลี่ยนเท่าไหร่ รวม สถานะ), ชื่อหน้าพ่อค้าแสดงสถานะ+ชื่อเสียง, บอกวิธี `/kingdoms join` เมื่อถึงเกณฑ์
+- ทหารของเมือง: ผู้เล่นที่ไม่ใช่ creative คลิกไม่ได้ (เดิมจ้างไปเป็นของตัวเองได้)
+- B1/B2: เข้าเมืองแล้วส่งข้อความในแชทด้วย + log `[Dragonfall] kingdoms: <ชื่อ> zone ...` ไว้ตรวจ
+- A5: NPC เกิดทีละไม่เกิน 3 ต่อชนิดทุก 2 วินาที, สร้างตึกไม่เกิน 250 บล็อกและ 8 ms ต่อ tick (config `buildMsPerTick`)
+- ทดสอบเซิร์ฟเวอร์ในเครื่อง: 4 เมืองสร้างเสร็จ max 16 ms/tick ไม่มี error
+- เวอร์ชัน: 0.14.0-kingdoms.1 → 0.14.0-kingdoms.2

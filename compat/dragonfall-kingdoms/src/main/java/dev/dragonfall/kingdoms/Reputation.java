@@ -41,9 +41,23 @@ public final class Reputation {
 
     public static void set(KingdomsData data, ServerPlayer p, KingdomDef def, int value) {
         Status before = status(data, p, def);
+        int old = get(data, p, def);
         data.reputation.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(def.id(), value);
         data.setDirty();
+        if (value != old) {
+            int d = value - old;
+            p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.rep_changed", def.name(),
+                    (d > 0 ? "+" : "") + d, value, status(data, p, def).label()), true);
+        }
         announce(data, p, def, before);
+        joinHint(data, p, def);
+    }
+
+    /** Tells a stranger once their reputation is enough to swear in. */
+    public static void joinHint(KingdomsData data, ServerPlayer p, KingdomDef def) {
+        if (def.joinable() && status(data, p, def) == Status.STRANGER && get(data, p, def) >= KConfig.REP_CITIZEN.get()) {
+            p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_join", def.name(), def.id()));
+        }
     }
 
     public static void add(KingdomsData data, ServerPlayer p, KingdomDef def, int delta) {

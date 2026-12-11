@@ -141,6 +141,7 @@ public final class ServerEvents {
         String key = hit == null ? "" : hit.def().id() + ":" + (hit.zone() == Kingdoms.Zone.BUFFER ? "b" : "t");
         String before = lastZone.put(p.getUUID(), key);
         if (key.equals(before) || before == null && key.isEmpty()) return;
+        DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} zone {} -> {}", p.getGameProfile().getName(), before, key);
         if (hit == null) {
             p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.left_land"), true);
             return;
@@ -154,12 +155,14 @@ public final class ServerEvents {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 50, 15));
         p.connection.send(new ClientboundSetTitleTextPacket(hit.def().name().copy().withColor(hit.def().color())));
         p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("msg.dragonfall_kingdoms.your_status", st.label())));
+        p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.entered", hit.def().name(), st.label(), Reputation.get(data, p, hit.def())));
+        Reputation.joinHint(data, p, hit.def());
     }
 
     // --- territory rules ---
 
     private static boolean mayBuildInCore(ServerPlayer p, KingdomsData data, KingdomDef def) {
-        return p.hasPermissions(2) || Reputation.status(data, p, def) == Status.RULER;
+        return p.isCreative() || Reputation.status(data, p, def) == Status.RULER;
     }
 
     @SubscribeEvent
@@ -184,7 +187,7 @@ public final class ServerEvents {
             if (hit.zone() == Kingdoms.Zone.BUFFER) {
                 Reputation.add(data, p, hit.def(), KConfig.REP_BUFFER_COLONY.get());
                 p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_buffer", hit.def().name()));
-            } else if (!p.hasPermissions(2)) {
+            } else if (!p.isCreative()) {
                 e.setCanceled(true);
                 p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
             }
@@ -205,6 +208,25 @@ public final class ServerEvents {
             Kingdoms.Hit hit = Kingdoms.at(server, level, pos);
             return hit != null && hit.zone() == Kingdoms.Zone.CORE;
         });
+    }
+
+    /** Kingdom soldiers belong to the kingdom: players can't hire, mount or command them. */
+    @SubscribeEvent
+    public static void onInteractEntity(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (!e.getTarget().getTags().contains(NpcManager.SOLDIER_TAG) || e.getEntity().isCreative()) return;
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+        if (e.getEntity() instanceof ServerPlayer p && e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
+            KingdomDef def = kingdomOf(e.getTarget());
+            if (def != null) p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.soldier_refuses", def.name()), true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onInteractEntitySpecific(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific e) {
+        if (!e.getTarget().getTags().contains(NpcManager.SOLDIER_TAG) || e.getEntity().isCreative()) return;
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
     }
 
     // --- reputation from violence ---
