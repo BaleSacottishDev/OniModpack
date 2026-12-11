@@ -1,6 +1,6 @@
 # PLAN-20261211-05 — NPC Kingdoms add-on, phase 2 (economy and governance)
 
-สถานะ: built
+สถานะ: done
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish (thread "Build NPC kingdoms add-on": "จบงานเฟส 1 และ เริ่ม เฟส 2 ได้เลย")
 Branch: claude/project-thread-517jou (continues from PLAN-20261211-03, 0.14.0-kingdoms.5; never main unless the user orders it)
@@ -36,7 +36,7 @@ Out of scope (later): visible caravans and robbing them, raids, diplomacy, war, 
 - [x] T11: Docs: `docs/KINGDOMS.md` (economy, taxes, nobility, events, admin commands).
 - [x] T12: bump `pack/pack.toml` to `0.14.0-kingdoms.7`.
 - [x] T13: local dedicated-server test (sim step 30 days on a new world: numbers stay bounded, events fire, no tick spikes), `tools/agent_check.sh` passes.
-- [ ] T14: client test by the human with the pre-release `.mrpack` (no `ci/client-test.txt` line).
+- [x] T14: client test by the human with the pre-release `.mrpack` (no `ci/client-test.txt` line).
 
 ## ไฟล์ที่จะแตะ
 
@@ -80,3 +80,7 @@ Out of scope (later): visible caravans and robbing them, raids, diplomacy, war, 
 - หมายเหตุ: โลกที่สร้างก่อนเฟส 2 มี config `nobleFrom = 500` ค้างใน serverconfig ให้แก้เป็น 800 เอง (โลกใหม่ได้ 800)
 - ต้องตรวจในเกม: ภาษีขึ้นหลังออนไลน์ 20 นาที, `/kingdoms pay` หักเหรียญและทอนถูก, ราคาพ่อค้าเปลี่ยนตามคลัง, ขายของตอน event ขาดแคลนได้แต้มรับใช้, petition ขุนนาง, toast advancement + เควสบท Kingdoms of the Realm ติ๊กเอง, ข่าว event ในแชต
 
+
+## ผลทดสอบ
+
+2026-12-12: ผู้ใช้ทดสอบในเกม (singleplayer, 0.14.0-kingdoms.7) ผ่านครบ 20 ข้อตาม `docsAgent/tester/PLAN-20261211-05_TEST.md` → done
