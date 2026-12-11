@@ -72,15 +72,18 @@ public final class TownBuilder {
             return;
         }
         KingdomsData.Planned p = s.layout.get(s.buildIndex);
+        long tA = System.nanoTime();
         Blueprint bp = Blueprints.load(def.style(), p.blueprint(), level.registryAccess());
+        long tLoad = System.nanoTime() - tA;
         if (bp == null) {
             nextBuilding(data, s);
             return;
         }
         int sx = bp.getSizeX(), sz = bp.getSizeZ();
         // keep the footprint's chunks loaded and wait (without blocking) until they are generated
-        int minCX = p.origin().getX() >> 4, maxCX = (p.origin().getX() + sx - 1) >> 4;
-        int minCZ = p.origin().getZ() >> 4, maxCZ = (p.origin().getZ() + sz - 1) >> 4;
+        // (plus the slope ring around it, or the third pass would load chunks on the main thread)
+        int minCX = (p.origin().getX() - BLEND) >> 4, maxCX = (p.origin().getX() + sx - 1 + BLEND) >> 4;
+        int minCZ = (p.origin().getZ() - BLEND) >> 4, maxCZ = (p.origin().getZ() + sz - 1 + BLEND) >> 4;
         ChunkPos mid = new ChunkPos((minCX + maxCX) >> 1, (minCZ + maxCZ) >> 1);
         // the smallest square of full chunks that covers the footprint
         int radius = Math.max(Math.max(maxCX - mid.x, mid.x - minCX), Math.max(maxCZ - mid.z, mid.z - minCZ));
@@ -97,13 +100,16 @@ public final class TownBuilder {
             s.layout.set(s.buildIndex, p);
             data.setDirty();
         }
+        long tB = System.nanoTime();
+        long tPre = tB - tA;
         List<BlockInfo> blocks = bp.getBlockInfoAsList();
+        long tList = System.nanoTime() - tB;
         int n = blocks.size();
         int budget = KConfig.BLOCKS_PER_TICK.get();
         int work = budget * 4; // also bounds the cheap "already right" checks
         long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L; // also a time cap, block updates can be slow in a big pack
         while (budget > 0 && work-- > 0 && s.blockCursor < n * 2) {
-            if ((work & 31) == 0 && System.nanoTime() > deadline) break;
+            if (System.nanoTime() > deadline) break;
             int pass = s.blockCursor / n;
             BlockInfo info = blocks.get(s.blockCursor % n);
             s.blockCursor++;
@@ -114,8 +120,77 @@ public final class TownBuilder {
             BlockPos pos = p.origin().offset(info.getPos());
             if (place(level, pos, state, info, info.getPos().getY() == 0)) budget--;
         }
+        long tLoop = System.nanoTime() - tB;
+        // third pass: slope the ground around the footprint so buildings don't stand on cliffs or pillars
+        if (s.blockCursor >= n * 2) {
+            int ground = p.origin().getY() + groundLayer(bp);
+            int[][] ring = ring(sx, sz);
+            while (budget > 0 && s.blockCursor < n * 2 + ring.length) {
+                if (System.nanoTime() > deadline) break;
+                int[] c = ring[s.blockCursor - n * 2];
+                s.blockCursor++;
+                budget -= blend(level, p.origin().getX() + c[0], p.origin().getZ() + c[1], ground, c[2]);
+            }
+        }
+        long total = System.nanoTime() - tA;
+        if (total > 50_000_000L) {
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow build tick {} ms ({} {}: load {} pre {} list {} loop {} ms, cursor {})", total / 1_000_000, s.id, p.blueprint(), tLoad / 1_000_000, tPre / 1_000_000, tList / 1_000_000, tLoop / 1_000_000, s.blockCursor);
+        }
         data.setDirty();
-        if (s.blockCursor >= n * 2) nextBuilding(data, s);
+        if (s.blockCursor >= n * 2 + ring(sx, sz).length) nextBuilding(data, s);
+    }
+
+    private static final int BLEND = 5;
+    private static final int MAX_BLEND_DEPTH = 12;
+
+    /** Columns around a footprint (relative x, z, distance 1..BLEND), nearest ring first. */
+    private static int[][] ring(int sx, int sz) {
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        for (int d = 1; d <= BLEND; d++) {
+            for (int x = -d; x < sx + d; x++) {
+                for (int z = -d; z < sz + d; z++) {
+                    int dx = x < 0 ? -x : Math.max(0, x - sx + 1), dz = z < 0 ? -z : Math.max(0, z - sz + 1);
+                    if (Math.max(dx, dz) == d) out.add(new int[]{x, z, d});
+                }
+            }
+        }
+        return out.toArray(new int[0][]);
+    }
+
+    /** Natural ground that may be dug away or covered; anything else (other buildings, ores in walls) stops the column. */
+    private static boolean natural(BlockState st) {
+        return st.isAir() || st.canBeReplaced() || st.is(net.minecraft.tags.BlockTags.DIRT) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                || st.is(net.minecraft.tags.BlockTags.SAND) || st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(Blocks.GRAVEL)
+                || st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.CLAY) || st.is(Blocks.TERRACOTTA);
+    }
+
+    /** Moves one column's surface to within d blocks of the building's ground level. Returns blocks changed. */
+    private static int blend(ServerLevel level, int x, int z, int ground, int d) {
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+        int changed = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, top, z);
+        if (top > ground + d) {
+            int limit = Math.max(ground + d, top - MAX_BLEND_DEPTH);
+            for (int y = top; y > limit; y--) {
+                m.setY(y);
+                BlockState st = level.getBlockState(m);
+                if (!natural(st)) return changed;
+                if (!st.isAir()) { level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS); changed++; }
+            }
+            m.setY(limit);
+            if (level.getBlockState(m).is(Blocks.DIRT) || level.getBlockState(m).is(Blocks.STONE)) { level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS); changed++; }
+        } else if (top < ground - d) {
+            int limit = Math.min(ground - d, top + MAX_BLEND_DEPTH);
+            if (level.getBlockState(m).is(Blocks.GRASS_BLOCK)) { level.setBlock(m, Blocks.DIRT.defaultBlockState(), FLAGS); changed++; }
+            for (int y = top + 1; y <= limit; y++) {
+                m.setY(y);
+                BlockState st = level.getBlockState(m);
+                if (!st.canBeReplaced()) return changed;
+                level.setBlock(m, y == limit ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.DIRT.defaultBlockState(), FLAGS);
+                changed++;
+            }
+        }
+        return Math.max(1, changed);
     }
 
     private static void nextBuilding(KingdomsData data, KingdomsData.State s) {

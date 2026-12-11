@@ -9,6 +9,40 @@ public final class Compat {
     public static final boolean ORIGINS = ModList.get().isLoaded("neoorigins");
     public static final boolean VAMPIRISM = ModList.get().isLoaded("vampirism");
     public static final boolean RECRUITS = ModList.get().isLoaded("recruits");
+    public static final boolean MINECOLONIES = ModList.get().isLoaded("minecolonies");
+    private static boolean hooked;
+
+    /** A colony MineColonies just founded: id, dimension, center (town hall) and owner (may be null). */
+    public record NewColony(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos center, java.util.UUID owner) {}
+
+    /** Registers listeners on other mods' event buses once (server start, when their APIs are ready). */
+    public static void hookOnce(java.util.function.Consumer<NewColony> colonyCreated) {
+        if (hooked) return;
+        hooked = true;
+        if (RECRUITS) {
+            try {
+                RecruitsCompat.registerHireGuard();
+            } catch (Throwable t) {
+                DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits hire guard failed: {}", t.toString());
+            }
+        }
+        if (MINECOLONIES) {
+            try {
+                MineColoniesCompat.onColonyCreated(c -> colonyCreated.accept(new NewColony(c.id(), c.dim(), c.center(), c.owner())));
+            } catch (Throwable t) {
+                DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: MineColonies colony hook failed: {}", t.toString());
+            }
+        }
+    }
+
+    public static void deleteColony(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim) {
+        if (!MINECOLONIES) return;
+        try {
+            MineColoniesCompat.delete(id, dim);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: deleting colony {} failed: {}", id, t.toString());
+        }
+    }
 
     public static String origin(Player p) {
         if (!ORIGINS) return null;

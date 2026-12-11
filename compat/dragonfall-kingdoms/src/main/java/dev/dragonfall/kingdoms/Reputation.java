@@ -50,7 +50,7 @@ public final class Reputation {
                     (d > 0 ? "+" : "") + d, value, status(data, p, def).label()), true);
         }
         announce(data, p, def, before);
-        joinHint(data, p, def);
+        if (old < KConfig.REP_CITIZEN.get()) joinHint(data, p, def); // only when it just got high enough
     }
 
     /** Tells a stranger once their reputation is enough to swear in. */

@@ -40,12 +40,62 @@ final class RecruitsCompat {
         }
         ChatFormatting color = nearest(def.color());
         pt.setColor(color);
-        if (fm.getFactionByStringID(team) == null) {
-            Tag banner = new ItemStack(Items.WHITE_BANNER).save(level.registryAccess());
-            fm.addTeam(team, displayName, leaderId(def), displayName, banner instanceof CompoundTag c ? c : new CompoundTag(), (byte) 0, color);
-            fm.save(level);
-            fm.broadcastFactionsToAll(level);
+        byte unit = unitColor(def.color());
+        Tag bannerTag = new ItemStack(banner(def.color())).save(level.registryAccess());
+        CompoundTag banner = bannerTag instanceof CompoundTag c ? c : new CompoundTag();
+        var f = fm.getFactionByStringID(team);
+        if (f == null) {
+            fm.addTeam(team, displayName, leaderId(def), displayName, banner, unit, color);
+        } else if (f.getUnitColor() != unit) {
+            f.setUnitColor(unit); // older worlds had white, which made the claim panel unreadable
+            f.setBanner(banner);
+        } else {
+            return;
         }
+        fm.save(level);
+        fm.broadcastFactionsToAll(level);
+    }
+
+    /** Recruits' unit colours (FactionEditScreen.unitColors); the claim panel is filled with it under white text, so light ones are left out. */
+    private static final int[][] UNIT_COLORS = {{1, 0x000000}, {3, 0x808080}, {4, 0x404040}, {5, 0x337B9A}, {6, 0x335C9A}, {7, 0x15253E},
+            {8, 0x269C08}, {9, 0x008000}, {10, 0x0E3903}, {11, 0xB91515}, {12, 0x941010}, {13, 0x4A0808}, {14, 0x8C4C18}, {15, 0x5E3B1D},
+            {16, 0x3F2713}, {17, 0x009696}, {18, 0x174444}, {19, 0x0B2222}, {21, 0xE56A11}, {23, 0x570265}, {24, 0xDD9A19}};
+
+    private static long dist(int a, int b) {
+        long dr = ((a >> 16) & 255) - ((b >> 16) & 255), dg = ((a >> 8) & 255) - ((b >> 8) & 255), db = (a & 255) - (b & 255);
+        return dr * dr + dg * dg + db * db;
+    }
+
+    static byte unitColor(int rgb) {
+        int best = UNIT_COLORS[0][0];
+        long bestD = Long.MAX_VALUE;
+        for (int[] u : UNIT_COLORS) {
+            long d = dist(u[1], rgb);
+            if (d < bestD) { bestD = d; best = u[0]; }
+        }
+        return (byte) best;
+    }
+
+    private static net.minecraft.world.item.Item banner(int rgb) {
+        net.minecraft.world.item.DyeColor best = net.minecraft.world.item.DyeColor.WHITE;
+        long bestD = Long.MAX_VALUE;
+        for (net.minecraft.world.item.DyeColor c : net.minecraft.world.item.DyeColor.values()) {
+            long d = dist(c.getTextureDiffuseColor() & 0xFFFFFF, rgb);
+            if (d < bestD) { bestD = d; best = c; }
+        }
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(best.getName() + "_banner"));
+    }
+
+    /** Kingdom soldiers can't be hired: Recruits opens the hire screen on the client, so the hire itself is stopped here. */
+    static void registerHireGuard() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((com.talhanation.recruits.RecruitEvent.Hired e) -> {
+            if (!e.getRecruit().getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) return;
+            if (e.getPlayer() != null && e.getPlayer().isCreative()) return;
+            e.setCanceled(true);
+            if (e.getPlayer() != null) {
+                e.getPlayer().displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dragonfall_kingdoms.soldier_refuses_any"), true);
+            }
+        });
     }
 
     static void claimCore(ServerLevel level, KingdomDef def, BlockPos center, String displayName) {

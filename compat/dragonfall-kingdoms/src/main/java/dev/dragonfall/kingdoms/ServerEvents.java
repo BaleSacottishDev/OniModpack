@@ -48,9 +48,16 @@ public final class ServerEvents {
         KingdomCommands.register(e.getDispatcher());
     }
 
+    private static final java.util.List<dev.dragonfall.kingdoms.compat.Compat.NewColony> newColonies = new java.util.ArrayList<>();
+
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent e) {
         MinecraftServer server = e.getServer();
+        dev.dragonfall.kingdoms.compat.Compat.hookOnce(c -> {
+            synchronized (newColonies) {
+                newColonies.add(c);
+            }
+        });
         try {
             KingdomsData data = KingdomsData.get(server);
             if (data.autoPlacementDone || KingdomDefs.all().isEmpty()) return;
@@ -83,6 +90,7 @@ public final class ServerEvents {
         KingdomsData data = KingdomsData.get(server);
         if (pendingAutoPlace) autoPlaceStep(server, data);
         if (data.kingdoms.isEmpty()) return;
+        checkNewColonies(server, data);
         try {
             TownBuilder.tick(level, data);
         } catch (Exception ex) {
@@ -159,6 +167,47 @@ public final class ServerEvents {
         Reputation.joinHint(data, p, hit.def());
     }
 
+    /**
+     * MineColonies founds a colony through its own build-tool/GUI flow, which ignores a cancelled place event.
+     * A colony founded inside a kingdom's land (not its border) is removed again the next tick and the town hall returned.
+     */
+    private static void checkNewColonies(MinecraftServer server, KingdomsData data) {
+        java.util.List<dev.dragonfall.kingdoms.compat.Compat.NewColony> todo;
+        synchronized (newColonies) {
+            if (newColonies.isEmpty()) return;
+            todo = new java.util.ArrayList<>(newColonies);
+            newColonies.clear();
+        }
+        for (var c : todo) {
+            ServerLevel level = server.getLevel(c.dim());
+            if (level == null || c.center() == null) continue;
+            Kingdoms.Hit hit = Kingdoms.at(server, level, c.center());
+            if (hit == null) continue;
+            ServerPlayer owner = c.owner() == null ? null : server.getPlayerList().getPlayer(c.owner());
+            if (hit.zone() == Kingdoms.Zone.BUFFER) {
+                if (owner != null) {
+                    Reputation.add(data, owner, hit.def(), KConfig.REP_BUFFER_COLONY.get());
+                    owner.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_buffer", hit.def().name()));
+                }
+                continue;
+            }
+            if (owner != null && owner.isCreative()) continue;
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: colony {} at {} is inside {}, removing it", c.id(), c.center().toShortString(), hit.def().id());
+            dev.dragonfall.kingdoms.compat.Compat.deleteColony(c.id(), c.dim());
+            var hall = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecolonies", "blockhuttownhall"));
+            if (level.getBlockState(c.center()).is(hall)) {
+                level.removeBlock(c.center(), false);
+                net.minecraft.world.item.ItemStack back = new net.minecraft.world.item.ItemStack(hall.asItem());
+                if (owner != null) {
+                    if (!owner.getInventory().add(back)) owner.drop(back, false);
+                } else {
+                    net.minecraft.world.level.block.Block.popResource(level, c.center(), back);
+                }
+            }
+            if (owner != null) owner.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
+        }
+    }
+
     // --- territory rules ---
 
     private static boolean mayBuildInCore(ServerPlayer p, KingdomsData data, KingdomDef def) {
@@ -184,10 +233,7 @@ public final class ServerEvents {
         KingdomsData data = KingdomsData.get(p.server);
         String id = BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).toString();
         if (id.equals("minecolonies:blockhuttownhall")) {
-            if (hit.zone() == Kingdoms.Zone.BUFFER) {
-                Reputation.add(data, p, hit.def(), KConfig.REP_BUFFER_COLONY.get());
-                p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_buffer", hit.def().name()));
-            } else if (!p.isCreative()) {
+            if (hit.zone() != Kingdoms.Zone.BUFFER && !p.isCreative()) {
                 e.setCanceled(true);
                 p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
             }
