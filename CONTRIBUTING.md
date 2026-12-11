@@ -178,8 +178,9 @@ python3 tools/gen_selfcheck.py   # ให้ self-check รู้จักไอ
 repo นี้ทำงานแบบนี้:
 
 - งานแต่ละชิ้นทำใน branch ของตัวเอง (ของ Claude ชื่อ `claude/...`, ของคนให้ใช้ `dev/<เรื่อง>` เพราะ CI รันเฉพาะ `main`, `claude/**`, `dev/**`)
-- **แค่ push ขึ้น branch ก็ build และปล่อย Release (แบบ pre-release) แล้ว** ไม่ต้องรอ merge
-- แล้วเปิด PR เข้า `main` เพื่อเก็บงานเข้าเส้นหลัก
+- แต่ละคนมี branch รวมงานของตัวเอง: **`dev/sacottish`** (Sacottish + Claude) และ **`dev/yermirr`** (yermirr + Codex) เปิด PR เข้า branch ของตัวเอง ไม่เข้า `main` ตรง ๆ
+- **แค่ push ขึ้น branch ก็ build และปล่อย Release (แบบ pre-release) แล้ว** แต่ **เฉพาะ `main` เท่านั้นที่ส่งเข้าเซิร์ฟเวอร์จริง** เซิร์ฟเวอร์จึงเท่ากับ `main` เสมอ
+- เมื่อทั้งสอง branch ยืนยันว่าเล่นได้แล้ว ค่อย merge เข้า `main`
 
 **สถานะตอนเขียนคู่มือนี้ (9 ธ.ค. 2026):**
 
