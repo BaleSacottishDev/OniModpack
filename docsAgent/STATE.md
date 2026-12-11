@@ -6,9 +6,9 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (PLAN-20261210-05 testing, PR #20; PLAN-20261210-04 merge แล้วใน #19)
-- Active plan: PLAN-20261210-05 (testing, PR #20), PLAN-20261210-06 (draft); PLAN-20261210-02/-03/-04 merge แล้ว รอผลทดสอบในเกม
+- Active plan: PLAN-20261210-05 (testing, PR #20), PLAN-20261210-06 (draft), PLAN-20261211-02 (draft); PLAN-20261210-02/-03/-04 merge แล้ว รอผลทดสอบในเกม
 - เวอร์ชันแพ็กล่าสุดบน main: 0.11.5
-- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05
+- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05, 0.12.5 PLAN-20261211-02 (ชั่วคราว)
 
 ## ตารางแผน
 
@@ -20,6 +20,7 @@
 | PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
 | PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | testing | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 | PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
+| PLAN-20261211-02 | Pre-generate โลก (Chunky) + world border ลดแล็กตอนบิน | draft | claude/project-thread-q7w53d | Claude | 2026-12-11 |
 
 ## งานค้าง / ต้องติดตาม
 
