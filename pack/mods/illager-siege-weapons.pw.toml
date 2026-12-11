@@ -1,0 +1,13 @@
+name = "Illager Siege Weapons"
+filename = "illager_siege_weapons-1.0.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/48wSZ5DR/versions/faqzzhHf/illager_siege_weapons-1.0.0-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "b21f79b2a9a43a2ea2b38d4c8fe7691b82b47a50df5cb73faca3fdcefd0d770ab11835f2347c7347ab3d08e1986490f003b10f0b68956c64b4d602635a06a7a0"
+
+[update]
+[update.modrinth]
+mod-id = "48wSZ5DR"
+version = "faqzzhHf"

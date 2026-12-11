@@ -873,6 +873,30 @@ file = "kubejs/data/farmersdelight/survive_modifiers/consumables/items/vegetable
 hash = "396380747a6d9ad2cfa8b0198f67e075219ff1f88bf497c1126830d4e5d824f8"
 
 [[files]]
+file = "kubejs/data/illager_siege_weapons/worldgen/structure_set/ballista.json"
+hash = "1341eee553853924d4bb99fb3f236702ab7be6f5d74b344c46c5eadf7feb069c"
+
+[[files]]
+file = "kubejs/data/illager_siege_weapons/worldgen/structure_set/battering_ram.json"
+hash = "12f582a7ae2990dd93720bcca50b1a82b45a88757fafc193f44ec4603d789eff"
+
+[[files]]
+file = "kubejs/data/illager_siege_weapons/worldgen/structure_set/catapult.json"
+hash = "03929c596505a427a8fd20362a7a71617b90a0c02fa8d77a45410e32ea15a72f"
+
+[[files]]
+file = "kubejs/data/illager_siege_weapons/worldgen/structure_set/reinforced_battering_ram.json"
+hash = "f73d485b7c9633846a28e1e77e8c20121622bceef86de2a6823fd025d75197aa"
+
+[[files]]
+file = "kubejs/data/illager_siege_weapons/worldgen/structure_set/siege_tower.json"
+hash = "335027b29f0c57e0e975c40d604a570c94af7658edac178402aed551b1102509"
+
+[[files]]
+file = "kubejs/data/illager_siege_weapons/worldgen/structure_set/trebuchet.json"
+hash = "2af1144453491d9bd012e9a0facc6ee2d5d77dd258d97e6acd94dc5b00b908cf"
+
+[[files]]
 file = "kubejs/data/kaleidoscope_tavern/survive_modifiers/consumables/items/brandy.json"
 hash = "75307592a28092607102b9456303d58d5c0f3e6e6c22ecf00318e77f0fdda9cc"
 
@@ -1560,7 +1584,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "f6ebfe0245bfc637e2fc0b59097f0d52e6e4676e413871b582844b9ca94aff02"
+hash = "0b97a83e3c4de54cca94e1e95c358222e247f26d0e5b486963f0ae5cebb9f244"
+
+[[files]]
+file = "mods/dragonfall_kingdoms-0.1.0.jar"
+hash = "73e56284162274d0ea1ac2f82ccc38950d4327f55b5224972735d32d9ca81505"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -1759,6 +1787,11 @@ metafile = true
 [[files]]
 file = "mods/illager-invasion.pw.toml"
 hash = "bf9baef8bb1145e580ae8ee57b285e22838e943c56a96ffb424fd02bf99c468e"
+metafile = true
+
+[[files]]
+file = "mods/illager-siege-weapons.pw.toml"
+hash = "ceb086ea2f80cae1f74aa20f79f68228ca1a9b3f781c4c799e0fb9349099c59c"
 metafile = true
 
 [[files]]
