@@ -14,7 +14,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | built | claude/project-thread-517jou | Claude | 2026-12-11 |
+| PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | draft | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-03 | NPC Kingdoms add-on เฟส 1 (รากฐาน) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-04 | Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) + mirror จาก main เท่านั้น | testing | claude/project-thread-egzflw | Claude | 2026-12-11 |
@@ -38,6 +38,7 @@
 
 | วันที่ | สรุป |
 |---|---|
+| 2026-12-11 | PLAN-20261211-06 done: kingdoms.6 ปิดป้าย claim ของ Recruits + ลดภาระ NPC, FPS ในเมืองบนเครื่องเพื่อน 17-20 → ~50 |
 | 2026-12-11 | NPC Kingdoms เฟส 1 จบ (PLAN-20261211-03 done, 0.14.0-kingdoms.5, PR #23 → dev/sacottish); เริ่มวางแผนเฟส 2 (PLAN-20261211-05) |
 | 2026-12-11 | สร้าง branch รวมงาน `dev/sacottish` และ `dev/yermirr` จาก main v0.12.5; PLAN-20261211-04 (draft) |
 | 2026-12-10 | ตั้ง workflow แบบ gate (`.claude/commands/`, `docsAgent/`, `tools/agent_check.sh`) |

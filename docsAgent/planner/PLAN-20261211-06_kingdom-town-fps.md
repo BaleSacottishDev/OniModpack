@@ -1,6 +1,6 @@
 # PLAN-20261211-06 — Higher client FPS inside kingdom towns
 
-สถานะ: built
+สถานะ: done
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish ("เรา optimize ได้มั้ย โฟกัสไปที่เรื่องนั้น")
 Branch: claude/project-thread-517jou (never main unless the user orders it)
@@ -26,7 +26,7 @@ Cause: Recruits' claim info panel listens to `RenderGuiLayerEvent.Post`, which f
 - [x] T2: Add-on client guard: cancel Recruits `ClientOverlayEvent.RenderPre` when the current claim belongs to a kingdom (`dfk_*` / `dfkl_*` factions), so the panel is skipped in kingdom land even if a player's local config re-enables it. Guarded by `ModList.isLoaded("recruits")`.
 - [x] T3: Add-on NPCs: townsfolk more than 48 blocks from every player run their AI every 4th tick and stop wandering; default caps lowered (townsfolk 14→8, soldiers 14→10 per kingdom; still config/JSON).
 - [x] T4: bump `pack/pack.toml` to `0.14.0-kingdoms.6`; local dedicated-server run (no errors, NPCs spawn, MSPT unchanged or lower); `tools/agent_check.sh` passes.
-- [ ] T5: The friend re-tests FPS in town with the pre-release and sends a new spark profile.
+- [x] T5: The friend re-tests FPS in town with the pre-release and sends a new spark profile.
 
 ## ไฟล์ที่จะแตะ
 
@@ -56,3 +56,4 @@ Cause: Recruits' claim info panel listens to `RenderGuiLayerEvent.Post`, which f
 - ไฟล์ที่แก้: `pack/config/recruits-client.toml` (ใหม่, Recruits defaults + `DisableClaimGUIOverlay = true`), `client/RecruitsOverlayGuard.java` (ใหม่), `client/ClientSetup.java`, `KingdomNpc.java` (ปิด MOVE/LOOK goals เมื่อไม่มีผู้เล่นใน 48 บล็อก, เช็กทุก 20 tick), JSON ของ 4 อาณาจักร (townsfolk 8, soldiers 10; อิลเลเจอร์ 2/14 จาก 2/20)
 - ทดสอบเซิร์ฟเวอร์ในเครื่อง (โลกใหม่): วางเมืองและคำนวณอาณาเขตครบ ไม่มี error ใหม่; ตัวกันป้ายเป็นโค้ดฝั่ง client ทดสอบบนเซิร์ฟไม่ได้ (compile ผ่าน, ห่อ try/catch)
 - ต้องตรวจในเกม: ในเขตเมืองไม่มีกล่องชื่อเขตของ Recruits, เฟรมในเมืองบนเครื่องเพื่อน + spark profile ใหม่
+- ผลทดสอบในเกม (ผู้ใช้ยืนยัน 2026-12-11): เครื่องเพื่อนได้ราว 50 FPS ในเมือง (เดิม 17-20) เท่ากับนอกเมือง → ผ่าน
