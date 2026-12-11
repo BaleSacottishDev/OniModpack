@@ -22,6 +22,7 @@ public final class Compat {
         if (RECRUITS) {
             try {
                 RecruitsCompat.registerHireGuard();
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: Recruits hire guard on");
             } catch (Throwable t) {
                 DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits hire guard failed: {}", t.toString());
             }
@@ -29,6 +30,7 @@ public final class Compat {
         if (MINECOLONIES) {
             try {
                 MineColoniesCompat.onColonyCreated(c -> colonyCreated.accept(new NewColony(c.id(), c.dim(), c.center(), c.owner())));
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: MineColonies colony guard on");
             } catch (Throwable t) {
                 DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: MineColonies colony hook failed: {}", t.toString());
             }

@@ -138,7 +138,9 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
             offers = buildOffers(def, st);
             if (offers.isEmpty()) return InteractionResult.CONSUME;
             setTradingPlayer(sp);
-            openTradingScreen(sp, Component.translatable("gui.dragonfall_kingdoms.merchant_title", getDisplayName(), st.label(), Reputation.get(data, sp, def)), 1);
+            int pct = (int) Math.round(st.priceFactor * 100);
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} trades with {} merchant as {} (prices {}%)", sp.getGameProfile().getName(), def.id(), st, pct);
+            openTradingScreen(sp, Component.translatable("gui.dragonfall_kingdoms.merchant_title", getDisplayName(), st.label(), pct), 1);
             return InteractionResult.CONSUME;
         }
         sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.npc_greeting", def.name(), st.label()));

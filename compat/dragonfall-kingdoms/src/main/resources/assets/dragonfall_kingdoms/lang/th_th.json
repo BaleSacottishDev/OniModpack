@@ -47,6 +47,6 @@
   "msg.dragonfall_kingdoms.can_join": "ชื่อเสียงของคุณกับ%s ถึงเกณฑ์แล้ว ยืนในดินแดนแล้วพิมพ์ /kingdoms join %s เพื่อเป็นพลเมือง",
   "msg.dragonfall_kingdoms.entered": "คุณเข้าสู่ดินแดนของ%s สถานะ: %s ชื่อเสียง: %s",
   "msg.dragonfall_kingdoms.soldier_refuses": "ทหารของ%s ไม่รับคำสั่งจากคุณ",
-  "gui.dragonfall_kingdoms.merchant_title": "%s (%s, ชื่อเสียง %s)",
+  "gui.dragonfall_kingdoms.merchant_title": "%s (%s, ราคา %s%%)",
   "msg.dragonfall_kingdoms.soldier_refuses_any": "ทหารของอาณาจักรไม่รับจ้าง"
 }

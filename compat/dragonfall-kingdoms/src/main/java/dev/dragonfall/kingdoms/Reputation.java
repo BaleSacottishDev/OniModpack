@@ -53,9 +53,16 @@ public final class Reputation {
         if (old < KConfig.REP_CITIZEN.get()) joinHint(data, p, def); // only when it just got high enough
     }
 
-    /** Tells a stranger once their reputation is enough to swear in. */
+    private static final Map<String, Long> lastHint = new HashMap<>();
+
+    /** Tells a stranger their reputation is enough to swear in; at most once per 10 minutes per kingdom. */
     public static void joinHint(KingdomsData data, ServerPlayer p, KingdomDef def) {
+        String key = p.getUUID() + ":" + def.id();
+        long now = p.serverLevel().getGameTime();
+        Long last = lastHint.get(key);
+        if (last != null && now - last < 12000 && now >= last) return;
         if (def.joinable() && status(data, p, def) == Status.STRANGER && get(data, p, def) >= KConfig.REP_CITIZEN.get()) {
+            lastHint.put(key, now);
             p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_join", def.name(), def.id()));
         }
     }

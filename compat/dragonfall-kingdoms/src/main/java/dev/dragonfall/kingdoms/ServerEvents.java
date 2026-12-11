@@ -81,6 +81,10 @@ public final class ServerEvents {
         pendingAutoPlace = false;
         search = null;
         autoTried.clear();
+        TownPlanner.clearCache();
+        synchronized (deniedHalls) {
+            deniedHalls.clear();
+        }
     }
 
     @SubscribeEvent
@@ -91,6 +95,7 @@ public final class ServerEvents {
         if (pendingAutoPlace) autoPlaceStep(server, data);
         if (data.kingdoms.isEmpty()) return;
         checkNewColonies(server, data);
+        removeDeniedHalls(server);
         try {
             TownBuilder.tick(level, data);
         } catch (Exception ex) {
@@ -208,6 +213,33 @@ public final class ServerEvents {
         }
     }
 
+    private record DeniedHall(net.minecraft.resources.ResourceKey<Level> dim, BlockPos pos, UUID player) {}
+    private static final java.util.List<DeniedHall> deniedHalls = new java.util.ArrayList<>();
+
+    /** MineColonies may set the town hall block itself even when the place event is cancelled: take it out again. */
+    private static void removeDeniedHalls(MinecraftServer server) {
+        java.util.List<DeniedHall> todo;
+        synchronized (deniedHalls) {
+            if (deniedHalls.isEmpty()) return;
+            todo = new java.util.ArrayList<>(deniedHalls);
+            deniedHalls.clear();
+        }
+        var hall = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecolonies", "blockhuttownhall"));
+        for (DeniedHall d : todo) {
+            ServerLevel level = server.getLevel(d.dim());
+            if (level == null || !level.getBlockState(d.pos()).is(hall)) continue;
+            level.removeBlock(d.pos(), false);
+            ServerPlayer p = server.getPlayerList().getPlayer(d.player());
+            net.minecraft.world.item.ItemStack back = new net.minecraft.world.item.ItemStack(hall.asItem());
+            if (p != null && !p.isCreative()) {
+                if (!p.getInventory().add(back)) p.drop(back, false);
+            } else if (p == null) {
+                net.minecraft.world.level.block.Block.popResource(level, d.pos(), back);
+            }
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: removed a town hall placed at {} inside a kingdom", d.pos().toShortString());
+        }
+    }
+
     // --- territory rules ---
 
     private static boolean mayBuildInCore(ServerPlayer p, KingdomsData data, KingdomDef def) {
@@ -235,6 +267,9 @@ public final class ServerEvents {
         if (id.equals("minecolonies:blockhuttownhall")) {
             if (hit.zone() != Kingdoms.Zone.BUFFER && !p.isCreative()) {
                 e.setCanceled(true);
+                synchronized (deniedHalls) {
+                    deniedHalls.add(new DeniedHall(level.dimension(), pos.immutable(), p.getUUID()));
+                }
                 p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
             }
             return;

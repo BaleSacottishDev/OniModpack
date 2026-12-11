@@ -125,7 +125,8 @@ public final class TownBuilder {
         if (s.blockCursor >= n * 2) {
             int ground = p.origin().getY() + groundLayer(bp);
             int[][] ring = ring(sx, sz);
-            while (budget > 0 && s.blockCursor < n * 2 + ring.length) {
+            int cols = 0;
+            while (budget > 0 && s.blockCursor < n * 2 + ring.length && cols++ < 64) {
                 if (System.nanoTime() > deadline) break;
                 int[] c = ring[s.blockCursor - n * 2];
                 s.blockCursor++;

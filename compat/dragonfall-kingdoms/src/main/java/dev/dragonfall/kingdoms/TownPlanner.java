@@ -87,7 +87,7 @@ public final class TownPlanner {
                     bestScore = s.score;
                     best = new BlockPos(x, s.y, z);
                 }
-                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2) done = true; // good enough
+                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.structures == 0) done = true; // good enough
             }
             return done;
         }
@@ -102,7 +102,42 @@ public final class TownPlanner {
         }
     }
 
-    private record Site(double score, int y, int heightDiff, boolean biomeMatch) {}
+    private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures) {}
+
+    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
+
+    /** Structure sets with at least one above-ground structure (villages, outposts, mod ruins), cached per server. */
+    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets(ServerLevel level) {
+        if (surfaceSets == null) {
+            surfaceSets = new ArrayList<>();
+            level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
+                boolean surface = h.value().structures().stream().anyMatch(e -> {
+                    var step = e.structure().value().step();
+                    return step == net.minecraft.world.level.levelgen.GenerationStep.Decoration.SURFACE_STRUCTURES;
+                });
+                if (surface) surfaceSets.add(h);
+            });
+        }
+        return surfaceSets;
+    }
+
+    static void clearCache() {
+        surfaceSets = null;
+    }
+
+    /** How many surface structure sets may start within radius of (x, z): the town would build over them. */
+    static int structuresNear(ServerLevel level, int x, int z, int radius) {
+        var state = level.getChunkSource().getGeneratorState();
+        int cx = x >> 4, cz = z >> 4, r = (radius >> 4) + 1, n = 0;
+        for (var h : surfaceSets(level)) {
+            try {
+                if (state.hasStructureChunkInRange(h, cx, cz, r)) n++;
+            } catch (Exception ignored) {
+                // odd placement types from other mods
+            }
+        }
+        return n;
+    }
 
     private static Site evaluate(ServerLevel level, ChunkGenerator gen, RandomState rs, KingdomDef def, int x, int z) {
         int r = Math.max(24, def.coreRadius() / 2);
@@ -127,8 +162,9 @@ public final class TownPlanner {
         int diff = max - min;
         boolean match = matches(biome, def.biomes());
         if (diff > def.maxHeightDiff() * 2) return null;
-        double score = (match ? 100 : 0) - diff * 4.0;
-        return new Site(score, centerY, diff, match);
+        int structures = structuresNear(level, x, z, def.coreRadius() + 24);
+        double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0;
+        return new Site(score, centerY, diff, match, structures);
     }
 
     static boolean matches(Holder<Biome> biome, List<String> wanted) {
