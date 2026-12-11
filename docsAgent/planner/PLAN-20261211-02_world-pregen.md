@@ -3,7 +3,7 @@
 สถานะ: draft
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish
-เวอร์ชันเป้าหมาย: 0.12.5 (ปัจจุบัน 0.12.4 บน main, patch เพราะเพิ่มมอดฝั่งเซิร์ฟเวอร์ 1 ตัว + config + เอกสาร ไม่กระทบ gameplay) ถ้ามีแผนอื่นจอง 0.12.5 ไปก่อนให้เลื่อนเป็นเลขถัดไปตอน /build
+เวอร์ชันเป้าหมาย: 0.12.6 (ปัจจุบัน 0.12.5 บน main, patch เพราะเพิ่มมอดฝั่งเซิร์ฟเวอร์ 1 ตัว + config + เอกสาร ไม่กระทบ gameplay) ถ้ามีแผนอื่นจอง 0.12.5 ไปก่อนให้เลื่อนเป็นเลขถัดไปตอน /build
 
 ## เป้าหมาย
 
@@ -50,7 +50,7 @@
 - [ ] T4: เขียน `docs/PREGEN.md` (ไทย) คู่มือแอดมิน: คำสั่ง Chunky ทีละมิติ, ดูความคืบหน้า, หยุด/ทำต่อ, ขยายทีหลัง, เช็กดิสก์ก่อนเริ่ม, คำเตือนเรื่อง backup (R2), ทำไมไม่ใช้ Noisium/C2ME, ภาคผนวก: ตั้ง `/worldborder` ถ้าเปลี่ยนใจทีหลัง (เรือเหาะ Aeronautics อาจไม่ชน border ต้องทดสอบ)
 - [ ] T5: ลิงก์ `docs/PREGEN.md` จาก `docs/ADMIN-PANEL.md` และเพิ่มหนึ่งบรรทัดใน section Server auto-update ของ `AGENTS.md`
 - [ ] T6: รัน `scripts/sync-mods.sh` (สร้าง `pack/mods/chunky.pw.toml`, gen_selfcheck), `python3 tools/gen_modlist.py`, `(cd pack && packwiz refresh)`
-- [ ] T7: bump `version` ใน `pack/pack.toml` เป็น 0.12.5
+- [ ] T7: bump `version` ใน `pack/pack.toml` เป็น 0.12.6 (เช็กเลขล่าสุดของ dev/sacottish ตอน build); PR เข้า `dev/sacottish` ไม่ใช่ main
 - [ ] T8: ไม่ต้องแก้ `ci/client-test.txt` (ม็อดฝั่งเซิร์ฟเวอร์ ไม่ลงใน client)
 - [ ] T9: รัน `tools/agent_check.sh` ให้ผ่าน
 
