@@ -15,7 +15,7 @@
   "territory_radius": 200,
   "buffer_radius": 200,
   "max_townsfolk": 2,
-  "max_soldiers": 20,
+  "max_soldiers": 14,
   "population": 900,
   "army": 700,
   "joinable": false,

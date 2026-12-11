@@ -13,5 +13,16 @@ public final class ClientSetup {
         e.registerEntityRenderer(DragonfallKingdoms.TOWNSFOLK.get(), KingdomNpcRenderer::new);
     }
 
+    @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+        if (net.neoforged.fml.ModList.get().isLoaded("recruits")) {
+            try {
+                RecruitsOverlayGuard.register();
+            } catch (Throwable t) {
+                DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits overlay guard failed: {}", t.toString());
+            }
+        }
+    }
+
     private ClientSetup() {}
 }

@@ -238,5 +238,23 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
             tradingPlayer = null;
         }
         if (tradingPlayer != null) getNavigation().stop();
+        if (!level().isClientSide && (tickCount + getId()) % 20 == 0) updateIdle();
+    }
+
+    private boolean idle;
+
+    /** Far from every player (48 blocks): no walking or looking around, so far townsfolk cost almost nothing. */
+    private void updateIdle() {
+        boolean far = level().getNearestPlayer(this, 48.0) == null;
+        if (far == idle) return;
+        idle = far;
+        if (far) {
+            goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+            goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
+            getNavigation().stop();
+        } else {
+            goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+            goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
+        }
     }
 }
