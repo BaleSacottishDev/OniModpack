@@ -1,4 +1,4 @@
-# PLAN-20261211-02 — NPC Kingdoms add-on, phase 1 (foundation)
+# PLAN-20261211-03 — NPC Kingdoms add-on, phase 1 (foundation)
 
 สถานะ: draft
 วันที่: 2026-12-11
