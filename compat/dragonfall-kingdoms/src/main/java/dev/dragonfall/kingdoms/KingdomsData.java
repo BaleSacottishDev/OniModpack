@@ -33,6 +33,13 @@ public final class KingdomsData extends SavedData {
         public long population;
         public long army;
         public long lastTopUp;
+        /** Governed land as chunk longs (core included), found by LandPlanner; empty until it ran. */
+        public final java.util.Set<Long> land = new java.util.HashSet<>();
+        /** The town core: chunks of land within the core radius plus every building's chunks. */
+        public final java.util.Set<Long> core = new java.util.HashSet<>();
+        /** Border chunks around the land (not saved, rebuilt from land). */
+        public final java.util.Set<Long> border = new java.util.HashSet<>();
+        public boolean landReady() { return !land.isEmpty(); }
 
         State(String id) { this.id = id; }
 
@@ -53,6 +60,8 @@ public final class KingdomsData extends SavedData {
             t.putBoolean("built", built);
             t.putLong("population", population);
             t.putLong("army", army);
+            t.putLongArray("land", land.stream().mapToLong(Long::longValue).toArray());
+            t.putLongArray("core", core.stream().mapToLong(Long::longValue).toArray());
             return t;
         }
 
@@ -68,6 +77,8 @@ public final class KingdomsData extends SavedData {
             s.built = t.getBoolean("built");
             s.population = t.getLong("population");
             s.army = t.getLong("army");
+            for (long c : t.getLongArray("land")) s.land.add(c);
+            for (long c : t.getLongArray("core")) s.core.add(c);
             return s;
         }
 

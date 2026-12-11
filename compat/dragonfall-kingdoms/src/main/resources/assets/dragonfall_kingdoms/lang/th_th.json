@@ -18,7 +18,7 @@
   "msg.dragonfall_kingdoms.your_status": "สถานะของคุณ: %s",
   "msg.dragonfall_kingdoms.protected": "ที่นี่คือใจกลางของ%s ห้ามสร้างหรือทุบบล็อก",
   "msg.dragonfall_kingdoms.colony_buffer": "คุณตั้งอาณานิคมที่ชายแดนของ%s พวกเขาไม่พอใจ",
-  "msg.dragonfall_kingdoms.colony_denied": "ดินแดนนี้เป็นของ%s ไปตั้งอาณานิคมที่ไกลกว่านี้",
+  "msg.dragonfall_kingdoms.colony_denied": "ดินแดนนี้เป็นของ%s ต้องออกไปอีกประมาณ %s บล็อก (ให้พ้นเขตสีเทาบนแผนที่ Recruits) ถึงจะตั้งอาณานิคมได้",
   "cmd.dragonfall_kingdoms.unknown": "ไม่รู้จักอาณาจักรหรือสถานะนี้",
   "cmd.dragonfall_kingdoms.not_placed": "ยังไม่มีในโลกนี้",
   "cmd.dragonfall_kingdoms.where": "ห่างประมาณ %s บล็อก ทาง%s",
@@ -48,5 +48,6 @@
   "msg.dragonfall_kingdoms.entered": "คุณเข้าสู่ดินแดนของ%s สถานะ: %s ชื่อเสียง: %s",
   "msg.dragonfall_kingdoms.soldier_refuses": "ทหารของ%s ไม่รับคำสั่งจากคุณ",
   "gui.dragonfall_kingdoms.merchant_title": "%s (%s, ราคา %s%%)",
-  "msg.dragonfall_kingdoms.soldier_refuses_any": "ทหารของอาณาจักรไม่รับจ้าง"
+  "msg.dragonfall_kingdoms.soldier_refuses_any": "ทหารของอาณาจักรไม่รับจ้าง",
+  "cmd.dragonfall_kingdoms.rep_line": "%s กับ%s: ชื่อเสียง %s (%s)"
 }

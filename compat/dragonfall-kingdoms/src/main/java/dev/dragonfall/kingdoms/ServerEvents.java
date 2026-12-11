@@ -60,6 +60,12 @@ public final class ServerEvents {
         });
         try {
             KingdomsData data = KingdomsData.get(server);
+            for (KingdomsData.State s : data.kingdoms.values()) {
+                KingdomDef def = KingdomDefs.get(s.id);
+                if (def == null || !s.placed()) continue;
+                if (s.landReady()) LandPlanner.rebuildBorder(s, def);
+                else LandPlanner.start(server.overworld(), data, s, def); // worlds from before terrain-based land
+            }
             if (data.autoPlacementDone || KingdomDefs.all().isEmpty()) return;
             boolean isNew = server.overworld().getGameTime() <= KConfig.NEW_WORLD_MAX_AGE_TICKS.get();
             if ((isNew && KConfig.AUTO_PLACE_NEW_WORLDS.get()) || KConfig.AUTO_PLACE_EXISTING_WORLDS.get()) {
@@ -81,6 +87,7 @@ public final class ServerEvents {
         pendingAutoPlace = false;
         search = null;
         autoTried.clear();
+        LandPlanner.clear();
         TownPlanner.clearCache();
         synchronized (deniedHalls) {
             deniedHalls.clear();
@@ -96,6 +103,12 @@ public final class ServerEvents {
         if (data.kingdoms.isEmpty()) return;
         checkNewColonies(server, data);
         removeDeniedHalls(server);
+        try {
+            LandPlanner.tick(level, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: land search failed: {}", ex.toString());
+            LandPlanner.clear();
+        }
         try {
             TownBuilder.tick(level, data);
         } catch (Exception ex) {
@@ -209,7 +222,7 @@ public final class ServerEvents {
                     net.minecraft.world.level.block.Block.popResource(level, c.center(), back);
                 }
             }
-            if (owner != null) owner.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
+            if (owner != null) owner.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name(), Kingdoms.blocksToLeave(hit, c.center())));
         }
     }
 
@@ -270,7 +283,7 @@ public final class ServerEvents {
                 synchronized (deniedHalls) {
                     deniedHalls.add(new DeniedHall(level.dimension(), pos.immutable(), p.getUUID()));
                 }
-                p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
+                p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name(), Kingdoms.blocksToLeave(hit, pos)));
             }
             return;
         }

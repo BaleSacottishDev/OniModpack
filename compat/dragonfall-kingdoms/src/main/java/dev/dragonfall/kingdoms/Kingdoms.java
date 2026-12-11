@@ -14,6 +14,13 @@ public final class Kingdoms {
 
     public record Hit(KingdomDef def, KingdomsData.State state, Zone zone) {}
 
+    /** How many more blocks from the centre until the governed land ends (where colonies are allowed). */
+    public static int blocksToLeave(Hit hit, BlockPos pos) {
+        if (hit.state().landReady()) return LandPlanner.blocksToLeave(hit.state(), pos);
+        double dx = pos.getX() - hit.state().center.getX(), dz = pos.getZ() - hit.state().center.getZ();
+        return Math.max(1, (int) Math.ceil(hit.def().territoryRadius() - Math.sqrt(dx * dx + dz * dz)) + 1);
+    }
+
     /** Places every kingdom that has no site yet. Returns how many were placed. */
     public static int placeAll(MinecraftServer server) {
         int n = 0;
@@ -47,7 +54,10 @@ public final class Kingdoms {
         data.setDirty();
         String display = def.factionName(); // the dedicated server has no mod lang files
         Compat.ensureFaction(level, def, display);
-        Compat.claimCore(level, def, center, display);
+        s.land.clear();
+        s.core.clear();
+        s.border.clear();
+        LandPlanner.start(level, data, s, def);
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} placed at {} {} with {} buildings (site {} ms, layout {} ms)", def.id(), center.getX(), center.getZ(),
                 s.layout.size(), (t1 - t0) / 1_000_000, (System.nanoTime() - t1) / 1_000_000);
         return true;
@@ -70,6 +80,17 @@ public final class Kingdoms {
             KingdomDef def = KingdomDefs.get(s.id);
             if (def == null) continue;
             double d = Math.hypot(pos.getX() - s.center.getX(), pos.getZ() - s.center.getZ());
+            if (s.landReady()) {
+                long ch = net.minecraft.world.level.ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4);
+                Zone z = s.core.contains(ch) ? Zone.CORE : s.land.contains(ch) ? Zone.TERRITORY : s.border.contains(ch) ? Zone.BUFFER : null;
+                // land beats someone else's border; otherwise the closer centre wins
+                double rank = z == null ? 0 : (z == Zone.BUFFER ? 1e9 : 0) + d;
+                if (z != null && rank < bestD) {
+                    bestD = rank;
+                    best = new Hit(def, s, z);
+                }
+                continue;
+            }
             Zone z = d <= def.coreRadius() ? Zone.CORE
                     : d <= def.territoryRadius() ? Zone.TERRITORY
                     : d <= def.territoryRadius() + def.bufferRadius() ? Zone.BUFFER : null;

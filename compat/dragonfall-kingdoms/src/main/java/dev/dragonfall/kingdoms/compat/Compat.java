@@ -75,10 +75,11 @@ public final class Compat {
         }
     }
 
-    public static void claimCore(net.minecraft.server.level.ServerLevel level, dev.dragonfall.kingdoms.KingdomDef def, net.minecraft.core.BlockPos center, String displayName) {
+    public static void claimLand(net.minecraft.server.level.ServerLevel level, dev.dragonfall.kingdoms.KingdomDef def, dev.dragonfall.kingdoms.KingdomsData.State s, String displayName) {
         if (!RECRUITS || !def.usesRecruits()) return;
         try {
-            RecruitsCompat.claimCore(level, def, center, displayName);
+            ensureFaction(level, def, displayName);
+            RecruitsCompat.claimLand(level, def, s, displayName);
         } catch (Throwable t) {
             DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits claim for {} failed: {}", def.id(), t.toString());
         }

@@ -11,6 +11,8 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue MIN_KINGDOM_SPACING;
     public static final ModConfigSpec.IntValue BLOCKS_PER_TICK;
     public static final ModConfigSpec.IntValue BUILD_MS_PER_TICK;
+    public static final ModConfigSpec.IntValue LAND_CHUNKS;
+    public static final ModConfigSpec.IntValue LAND_CLIFF;
     public static final ModConfigSpec.IntValue BUILD_TRIGGER_DISTANCE;
     public static final ModConfigSpec.DoubleValue NPC_SCALE;
     public static final ModConfigSpec.IntValue NPC_RESPAWN_SECONDS;
@@ -33,6 +35,8 @@ public final class KConfig {
         MIN_KINGDOM_SPACING = b.comment("Minimum distance in blocks between two kingdom centres").defineInRange("minKingdomSpacing", 1500, 200, 100000);
         BLOCKS_PER_TICK = b.comment("How many blueprint blocks are placed per server tick while a town is being built").defineInRange("blocksPerTick", 250, 16, 20000);
         BUILD_MS_PER_TICK = b.comment("Most milliseconds per tick the town builder may use").defineInRange("buildMsPerTick", 8, 1, 50);
+        LAND_CHUNKS = b.comment("Chunks of land each kingdom governs (0 = the area of a circle with the kingdom's territory radius)").defineInRange("landChunks", 0, 0, 100000);
+        LAND_CLIFF = b.comment("Land stops where the ground between two neighbouring chunks rises or falls more than this many blocks (a cliff)").defineInRange("landCliffHeight", 12, 2, 400);
         BUILD_TRIGGER_DISTANCE = b.comment("Unfinished towns build only while a player is within this many blocks (0 = build whenever the chunks are loaded by the builder itself)").defineInRange("buildTriggerDistance", 0, 0, 10000);
         b.pop();
         b.push("npcs");

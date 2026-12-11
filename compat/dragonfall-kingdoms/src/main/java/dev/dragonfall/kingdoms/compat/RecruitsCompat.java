@@ -22,30 +22,38 @@ import java.util.UUID;
 /** Villager Recruits integration. Recruits has no formal API: this uses its public managers (pinned to 1.15.2). */
 final class RecruitsCompat {
     /** Half-width in chunks of the core claim: 7x7 = 49 chunks, inside Recruits' 50-chunk claim limit. */
-    private static final int CLAIM_HALF = 3;
 
     static UUID leaderId(KingdomDef def) {
         return UUID.nameUUIDFromBytes(("dragonfall_kingdoms:" + def.id()).getBytes());
     }
 
     static void ensureFaction(ServerLevel level, KingdomDef def, String displayName) {
+        ensureFaction(level, def.teamId(), displayName, leaderId(def), def.color(), unitColor(def.color()));
+        // the outer land gets its own (grey) faction so the Recruits map shows town and land in different colours
+        ensureFaction(level, landsTeam(def), displayName + " Lands", UUID.nameUUIDFromBytes(("dragonfall_kingdoms:lands:" + def.id()).getBytes()), 0x808080, (byte) 3);
+    }
+
+    static String landsTeam(KingdomDef def) {
+        String t = "dfkl_" + def.id();
+        return t.length() > 16 ? t.substring(0, 16) : t;
+    }
+
+    private static void ensureFaction(ServerLevel level, String team, String displayName, UUID leader, int rgb, byte unit) {
         var fm = FactionEvents.recruitsFactionManager;
         if (fm == null) return;
-        String team = def.teamId();
         PlayerTeam pt = level.getScoreboard().getPlayerTeam(team);
         if (pt == null) {
             pt = level.getScoreboard().addPlayerTeam(team);
             pt.setDisplayName(net.minecraft.network.chat.Component.literal(displayName));
             pt.setAllowFriendlyFire(false);
         }
-        ChatFormatting color = nearest(def.color());
+        ChatFormatting color = nearest(rgb);
         pt.setColor(color);
-        byte unit = unitColor(def.color());
-        Tag bannerTag = new ItemStack(banner(def.color())).save(level.registryAccess());
+        Tag bannerTag = new ItemStack(banner(rgb)).save(level.registryAccess());
         CompoundTag banner = bannerTag instanceof CompoundTag c ? c : new CompoundTag();
         var f = fm.getFactionByStringID(team);
         if (f == null) {
-            fm.addTeam(team, displayName, leaderId(def), displayName, banner, unit, color);
+            fm.addTeam(team, displayName, leader, displayName, banner, unit, color);
         } else if (f.getUnitColor() != unit) {
             f.setUnitColor(unit); // older worlds had white, which made the claim panel unreadable
             f.setBanner(banner);
@@ -98,25 +106,48 @@ final class RecruitsCompat {
         });
     }
 
-    static void claimCore(ServerLevel level, KingdomDef def, BlockPos center, String displayName) {
+    /**
+     * Two Recruits claims from the land LandPlanner found: the town core (kingdom colour, no building) and the rest
+     * of the land (grey "Lands" faction, building allowed; colonies are stopped by the add-on). Replaces older claims.
+     */
+    static void claimLand(ServerLevel level, KingdomDef def, dev.dragonfall.kingdoms.KingdomsData.State s, String displayName) {
         var cm = ClaimEvents.recruitsClaimManager;
         var fm = FactionEvents.recruitsFactionManager;
         if (cm == null || fm == null) return;
         RecruitsFaction faction = fm.getFactionByStringID(def.teamId());
+        RecruitsFaction lands = fm.getFactionByStringID(landsTeam(def));
         if (faction == null) return;
-        ChunkPos c = new ChunkPos(center);
-        if (cm.getClaim(c) != null) return;
-        RecruitsClaim claim = new RecruitsClaim(displayName, faction);
-        claim.setCenter(c);
-        for (int dx = -CLAIM_HALF; dx <= CLAIM_HALF; dx++)
-            for (int dz = -CLAIM_HALF; dz <= CLAIM_HALF; dz++) {
-                ChunkPos p = new ChunkPos(c.x + dx, c.z + dz);
-                if (cm.getClaim(p) == null) claim.addChunk(p);
+        for (RecruitsClaim old : new java.util.ArrayList<>(cm.getAllClaims())) {
+            String o = old.getOwnerFactionStringID();
+            if (def.teamId().equals(o) || landsTeam(def).equals(o)) cm.removeClaim(old);
+        }
+        ChunkPos c = new ChunkPos(s.center);
+        RecruitsClaim core = new RecruitsClaim(displayName, faction);
+        core.setCenter(c);
+        RecruitsClaim land = lands == null ? null : new RecruitsClaim(displayName + " Lands", lands);
+        ChunkPos landCenter = null;
+        double best = Double.MAX_VALUE;
+        for (long l : s.land) {
+            ChunkPos p = new ChunkPos(l);
+            if (cm.getClaim(p) != null) continue;
+            if (s.core.contains(l)) core.addChunk(p);
+            else if (land != null) {
+                land.addChunk(p);
+                double d = Math.hypot(p.x - c.x, p.z - c.z);
+                if (d < best) { best = d; landCenter = p; }
             }
-        claim.setBlockBreakingAllowed(false);
-        claim.setBlockPlacementAllowed(false);
-        claim.setBlockInteractionAllowed(true);
-        cm.addOrUpdateClaim(level, claim);
+        }
+        core.setBlockBreakingAllowed(false);
+        core.setBlockPlacementAllowed(false);
+        core.setBlockInteractionAllowed(true);
+        cm.addOrUpdateClaim(level, core);
+        if (land != null && landCenter != null) {
+            land.setCenter(landCenter);
+            land.setBlockBreakingAllowed(true);
+            land.setBlockPlacementAllowed(true);
+            land.setBlockInteractionAllowed(true);
+            cm.addOrUpdateClaim(level, land);
+        }
         cm.save(level);
         cm.broadcastClaimsToAll(level);
     }

@@ -115,7 +115,11 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         entityData.set(KINGDOM, t.getString("Kingdom"));
         if (t.contains("Skin")) entityData.set(SKIN, t.getString("Skin"));
         entityData.set(ROLE, t.getInt("Role"));
-        if (t.contains("Home")) restrictTo(BlockPos.of(t.getLong("Home")), t.getInt("HomeRadius"));
+        if (t.contains("Home")) {
+            int r = t.getInt("HomeRadius");
+            if (t.getInt("Role") == ROLE_MERCHANT) r = Math.min(r, 12); // merchants from older versions wandered the whole core
+            restrictTo(BlockPos.of(t.getLong("Home")), r);
+        }
     }
 
     @Override

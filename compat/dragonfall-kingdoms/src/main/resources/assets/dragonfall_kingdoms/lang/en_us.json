@@ -18,7 +18,7 @@
   "msg.dragonfall_kingdoms.your_status": "Your standing: %s",
   "msg.dragonfall_kingdoms.protected": "This is the heart of %s. You cannot build or break here.",
   "msg.dragonfall_kingdoms.colony_buffer": "You founded a colony on the border of %s. They are not pleased.",
-  "msg.dragonfall_kingdoms.colony_denied": "This land belongs to %s. Found your colony farther away.",
+  "msg.dragonfall_kingdoms.colony_denied": "This land belongs to %s. Go about %s blocks farther (past the grey area on the Recruits map) to found your colony.",
   "cmd.dragonfall_kingdoms.unknown": "Unknown kingdom or status",
   "cmd.dragonfall_kingdoms.not_placed": "not in this world yet",
   "cmd.dragonfall_kingdoms.where": "about %s blocks %s",
@@ -48,5 +48,6 @@
   "msg.dragonfall_kingdoms.entered": "You entered the land of %s. Status: %s, reputation: %s",
   "msg.dragonfall_kingdoms.soldier_refuses": "The soldiers of %s don't take orders from you",
   "gui.dragonfall_kingdoms.merchant_title": "%s (%s, prices %s%%)",
-  "msg.dragonfall_kingdoms.soldier_refuses_any": "Kingdom soldiers can't be hired"
+  "msg.dragonfall_kingdoms.soldier_refuses_any": "Kingdom soldiers can't be hired",
+  "cmd.dragonfall_kingdoms.rep_line": "%s with %s: reputation %s (%s)"
 }

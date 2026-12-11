@@ -44,7 +44,7 @@ public final class KingdomCommands {
                 .then(Commands.literal("tp").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::tp)))
                 .then(Commands.literal("rep").requires(s -> s.hasPermission(2))
-                        .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("player", EntityArgument.player()).executes(KingdomCommands::showRep)
                                 .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS)
                                         .then(Commands.argument("value", IntegerArgumentType.integer()).executes(KingdomCommands::setRep)))))
                 .then(Commands.literal("status").requires(s -> s.hasPermission(2))
@@ -158,6 +158,7 @@ public final class KingdomCommands {
         KingdomDef def = def(c);
         KingdomsData data = KingdomsData.get(c.getSource().getServer());
         data.kingdoms.remove(def.id());
+        LandPlanner.cancel(def.id());
         data.setDirty();
         c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.reset", def.name()), true);
         return 1;
@@ -172,6 +173,18 @@ public final class KingdomCommands {
             return 0;
         }
         p.teleportTo(p.server.overworld(), s.center.getX() + 0.5, Math.max(s.center.getY(), 64) + 30, s.center.getZ() + 0.5, p.getYRot(), p.getXRot());
+        return 1;
+    }
+
+    /** Admin: one player's reputation and status with every kingdom. */
+    private static int showRep(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        KingdomsData data = KingdomsData.get(p.server);
+        for (KingdomDef def : KingdomDefs.all()) {
+            int rep = Reputation.get(data, p, def);
+            Status st = Reputation.status(data, p, def);
+            c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.rep_line", p.getDisplayName(), def.name(), rep, st.label()), false);
+        }
         return 1;
     }
 

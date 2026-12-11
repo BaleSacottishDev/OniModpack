@@ -102,19 +102,33 @@ public final class NpcManager {
         return null;
     }
 
+    private static final int MERCHANT_RADIUS = 12;
+
+    private static BlockPos spotNear(ServerLevel level, BlockPos c, RandomSource rnd) {
+        for (int i = 0; i < 12; i++) {
+            BlockPos base = c.offset(rnd.nextInt(17) - 8, 0, rnd.nextInt(17) - 8);
+            if (!loaded(level, base)) continue;
+            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
+            if (!level.getFluidState(top.below()).isEmpty() || !level.getFluidState(top).isEmpty()) continue;
+            return top;
+        }
+        return null;
+    }
+
     private static final String[] FOLK_SKINS = {"citizen%s1", "citizen%s2", "citizen%s3", "settler%s1", "settler%s2", "settler%s3"};
     private static final String[] MERCHANT_SKINS = {"crafter%s1", "baker%s1", "blacksmith%s1"};
     private static final String[] TONES = {"_a", "_b", "_d", "_w"};
 
     private static void spawnFolk(ServerLevel level, KingdomDef def, KingdomsData.State s, int role, RandomSource rnd) {
-        BlockPos pos = spot(level, def, s, rnd);
+        boolean merchant = role == KingdomNpc.ROLE_MERCHANT;
+        BlockPos pos = merchant ? spotNear(level, s.center, rnd) : spot(level, def, s, rnd);
         if (pos == null) return;
         KingdomNpc npc = DragonfallKingdoms.TOWNSFOLK.get().create(level);
         if (npc == null) return;
         String[] pool = role == KingdomNpc.ROLE_MERCHANT ? MERCHANT_SKINS : FOLK_SKINS;
         String gender = rnd.nextBoolean() ? "female" : "male";
         String skin = def.skinSet() + "/" + String.format(pool[rnd.nextInt(pool.length)], gender) + TONES[rnd.nextInt(TONES.length)];
-        npc.setup(def, role, skin, s.center, def.coreRadius());
+        npc.setup(def, role, skin, s.center, merchant ? MERCHANT_RADIUS : def.coreRadius()); // the merchant keeps to the town centre
         npc.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, rnd.nextFloat() * 360F, 0F);
         if (role == KingdomNpc.ROLE_MERCHANT) {
             npc.setCustomName(net.minecraft.network.chat.Component.translatable("entity.dragonfall_kingdoms.merchant", def.name()));
