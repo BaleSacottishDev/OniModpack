@@ -16,7 +16,7 @@ Release: https://github.com/BaleSacottishDev/OniModpack/releases/tag/v0.14.0-kin
 ## B. ดินแดน
 
 - [ ] B1 เดินเข้าเมือง: กรอบด้านบนเป็นสีของอาณาจักร (เช่น อัลเดรียสีทอง/ส้ม) อ่านชื่ออาณาจักรออก มีธงสี; ในแชทมี "You entered the land of …"
-- [ ] B2 เดินออก: ข้อความเหนือ hotbar "You left the kingdom's land"; เข้าชายแดน: "Border of …"
+- [ ] B2 เดินออก: ข้อความเหนือ hotbar "You left the kingdom's land"; เข้าชายแดน: "Borderland of …"
 - [ ] B5 วาง Town Hall กลางเมืองแล้วกดสร้างอาณานิคม: อาณานิคมถูกลบภายในไม่ถึง 1 วินาที Town Hall กลับเข้ากระเป๋า มีข้อความ "This land belongs to …"; วางที่ชายแดน (~250-450 บล็อก) สร้างได้ แต่ชื่อเสียงลด
 
 ## C. ทหาร
