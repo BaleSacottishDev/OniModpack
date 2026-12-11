@@ -20,7 +20,7 @@
 | PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
 | PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | testing | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 | PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
-| PLAN-20261211-02 | Pre-generate โลก (Chunky) + world border ลดแล็กตอนบิน | draft | claude/project-thread-q7w53d | Claude | 2026-12-11 |
+| PLAN-20261211-02 | Pre-generate โลก (Chunky) ลดแล็กตอนบิน ไม่มี border | draft | claude/project-thread-q7w53d | Claude | 2026-12-11 |
 
 ## งานค้าง / ต้องติดตาม
 
