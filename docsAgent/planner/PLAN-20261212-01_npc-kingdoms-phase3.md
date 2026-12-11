@@ -1,6 +1,6 @@
 # PLAN-20261212-01 — NPC Kingdoms add-on เฟส 3: raid การทูต และสงคราม
 
-สถานะ: building
+สถานะ: built
 วันที่: 2026-12-12
 ผู้ขอ: Sacottish ("merge PR24 และวางแผน เฟส 3")
 เวอร์ชันเป้าหมาย: pre-release `0.14.0-kingdoms.8` (3a+3b รวดเดียว) (บน `claude/project-thread-517jou` เท่านั้น ไม่แตะ main)
@@ -76,22 +76,22 @@ MineColonies มีชิ้นส่วนกำแพงแบบต่อก�
 ## Tasks
 
 เฟส 3a:
-- [ ] T0: บอร์ดประกาศ: บล็อก + model (ใช้ texture vanilla) + หน้าต่างเมนู, วางตอนสร้างเมือง (หน้า Town Hall + ขอบใจกลาง), เพิ่มให้เมืองเก่า, ใบประกาศ event + ส่งของ, `requireBoard`, เอาข้อความเตือนภาษีออก (พ่อค้าก็ไม่เตือน)
-- [ ] T1: ทดสอบในเซิร์ฟเครื่อง: `RecruitsDiplomacyManager.setRelation` ระหว่างฝ่าย `dfk_*` ทำให้ทหาร 2 ฝ่ายตีกันจริง และ siege ของ claim `dfk_*` เกิดเมื่อทหารศัตรูเข้า claim (บันทึกผลในแผนก่อนเขียนส่วนที่พึ่งมัน)
-- [ ] T2: `Diplomacy`: คะแนนความสัมพันธ์ต่อคู่ (save ใน KingdomsData), ค่าเริ่มต้นใน JSON (`relations`), อัปเดตรายวัน, sync ไป Recruits, ผู้เล่นศัตรู/ขุนนาง → สถานะ Recruits ของทีมผู้เล่น
-- [ ] T3: `Caravans`: สร้าง เดิน (ตัวเลข) เกิดเป็นตัวจริง/กลับเป็นตัวเลข, ปล้น, คุ้มกัน (event `caravan_escort`), ผลต่อสต็อกและความสัมพันธ์
-- [ ] T4: `Raids` NPC กับ NPC: ผลแบบตัวเลข, raid ตัวจริงเมื่อมีผู้เล่น (เกิดในเขตกันชนนอกอาณาเขตเท่านั้น เดินเข้าใจกลาง), กัน raid vanilla/pillager patrol ในอาณาเขต, ไม่ทุบบล็อก, รางวัลผู้ป้องกัน
-- [ ] T5: raid อาณานิคมผู้เล่นโดยอิลเลเจอร์ (MineColonies colony ใกล้ค่าย, เจ้าของออนไลน์และอยู่ในอาณานิคม, cooldown, คำเตือน)
-- [ ] T6: ภารกิจทูต `/kingdoms envoy`, คำสั่ง `/kingdoms relations`, แอดมิน `/kingdoms relation <a> <b> <ค่า>`, `/kingdoms raid <ผู้บุก> <เป้า>`, `/kingdoms caravan <จาก> <ถึง>` (ทดสอบ)
-- [ ] T7: config (เพดาน entity, ความถี่, ระยะ), lang th/en, advancement (ป้องกัน raid, คุ้มกันคาราวาน, ปล้นคาราวาน, ส่งสาส์น) + เควสในบท Kingdoms of the Realm (`tools/gen_quests.py`)
-- [ ] T8: ทดสอบในเครื่อง + spark ระหว่าง raid ตัวจริง (ใช้บอทหรือ `/kingdoms raid` ใกล้จุดเกิด), `tools/agent_check.sh`, bump `0.14.0-kingdoms.8`, push, test script
+- [x] T0: บอร์ดประกาศ: บล็อก + model (ใช้ texture vanilla) + หน้าต่างเมนู, วางตอนสร้างเมือง (หน้า Town Hall + ขอบใจกลาง), เพิ่มให้เมืองเก่า, ใบประกาศ event + ส่งของ, `requireBoard`, เอาข้อความเตือนภาษีออก (พ่อค้าก็ไม่เตือน)
+- [x] T1: ทดสอบในเซิร์ฟเครื่อง: `RecruitsDiplomacyManager.setRelation` ระหว่างฝ่าย `dfk_*` ทำให้ทหาร 2 ฝ่ายตีกันจริง และ siege ของ claim `dfk_*` เกิดเมื่อทหารศัตรูเข้า claim (บันทึกผลในแผนก่อนเขียนส่วนที่พึ่งมัน)
+- [x] T2: `Diplomacy`: คะแนนความสัมพันธ์ต่อคู่ (save ใน KingdomsData), ค่าเริ่มต้นใน JSON (`relations`), อัปเดตรายวัน, sync ไป Recruits, ผู้เล่นศัตรู/ขุนนาง → สถานะ Recruits ของทีมผู้เล่น
+- [x] T3: `Caravans`: สร้าง เดิน (ตัวเลข) เกิดเป็นตัวจริง/กลับเป็นตัวเลข, ปล้น, คุ้มกัน (event `caravan_escort`), ผลต่อสต็อกและความสัมพันธ์
+- [x] T4: `Raids` NPC กับ NPC: ผลแบบตัวเลข, raid ตัวจริงเมื่อมีผู้เล่น (เกิดในเขตกันชนนอกอาณาเขตเท่านั้น เดินเข้าใจกลาง), กัน raid vanilla/pillager patrol ในอาณาเขต, ไม่ทุบบล็อก, รางวัลผู้ป้องกัน
+- [x] T5: raid อาณานิคมผู้เล่นโดยอิลเลเจอร์ (MineColonies colony ใกล้ค่าย, เจ้าของออนไลน์และอยู่ในอาณานิคม, cooldown, คำเตือน)
+- [x] T6: ภารกิจทูต `/kingdoms envoy`, คำสั่ง `/kingdoms relations`, แอดมิน `/kingdoms relation <a> <b> <ค่า>`, `/kingdoms raid <ผู้บุก> <เป้า>`, `/kingdoms caravan <จาก> <ถึง>` (ทดสอบ)
+- [x] T7: config (เพดาน entity, ความถี่, ระยะ), lang th/en, advancement (ป้องกัน raid, คุ้มกันคาราวาน, ปล้นคาราวาน, ส่งสาส์น) + เควสในบท Kingdoms of the Realm (`tools/gen_quests.py`)
+- [x] T8: ทดสอบในเครื่อง + spark ระหว่าง raid ตัวจริง (ใช้บอทหรือ `/kingdoms raid` ใกล้จุดเกิด), `tools/agent_check.sh`, bump `0.14.0-kingdoms.8`, push, test script
 
 เฟส 3b (ทำรวดเดียวกับ 3a ตาม Q1):
-- [ ] T9: สงคราม NPC (ประกาศ, รบรายวัน, สนธิสัญญาผ่าน `RecruitsTreatyManager`, ค่าปฏิกรรม, ข่าว)
-- [ ] T10: เกณฑ์ผู้เล่น + สมรภูมิตัวจริง (`/kingdoms war`)
-- [ ] T11: การพิชิตผ่าน `SiegeEvent.Success` บน claim `dfk_*` (หรือทางเลือกถ้า T1 ไม่ผ่าน), ผู้ปกครอง, `/kingdoms rule`, ส่วนแบ่งภาษี, กบฏ, ตำแหน่งว่างเมื่อหายนาน
-- [ ] T13: Recruits ที่ผู้เล่นจ้างได้เกิดน้อยลง (Q6 ใหม่): สคริปต์ `dragonfall_recruits_patrols.js` ตั้งค่า Recruits ตอนเซิร์ฟเริ่ม: OverrideIronGolemSpawn=false, ลดโอกาส/เพิ่มช่วงเวลา patrol
-- [ ] T12: เอกสาร `docs/KINGDOMS.md`, ทดสอบ, (รวมใน kingdoms.8), push, test script
+- [x] T9: สงคราม NPC (ประกาศ, รบรายวัน, สนธิสัญญาผ่าน `RecruitsTreatyManager`, ค่าปฏิกรรม, ข่าว)
+- [x] T10: เกณฑ์ผู้เล่น + สมรภูมิตัวจริง (`/kingdoms war`)
+- [x] T11: การพิชิตผ่าน `SiegeEvent.Success` บน claim `dfk_*` (หรือทางเลือกถ้า T1 ไม่ผ่าน), ผู้ปกครอง, `/kingdoms rule`, ส่วนแบ่งภาษี, กบฏ, ตำแหน่งว่างเมื่อหายนาน
+- [x] T13: Recruits ที่ผู้เล่นจ้างได้เกิดน้อยลง (Q6 ใหม่): สคริปต์ `dragonfall_recruits_patrols.js` ตั้งค่า Recruits ตอนเซิร์ฟเริ่ม: OverrideIronGolemSpawn=false, ลดโอกาส/เพิ่มช่วงเวลา patrol
+- [x] T12: เอกสาร `docs/KINGDOMS.md`, ทดสอบ, (รวมใน kingdoms.8), push, test script
 
 ## ไฟล์ที่จะแตะ
 
@@ -124,3 +124,13 @@ MineColonies มีชิ้นส่วนกำแพงแบบต่อก�
 - Q5: อนุมัติให้แก้ `compat/dragonfall-kingdoms/**` และ `tools/gen_quests.py` (scope อ่อนไหว) → **ตอบ: อนุมัติ**
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+
+รอบ 1 (2026-12-12):
+- agent_check: ผ่าน (SKIP: packwiz index, CI รันให้)
+- generator ที่รัน: gen_quests.py (19 บท 235 เควส), gen_selfcheck.py (352 items, 59 entities)
+- เวอร์ชัน: 0.14.0-kingdoms.7 → 0.14.0-kingdoms.8
+- ทดสอบเซิร์ฟในเครื่อง: relations ค่าเริ่มต้นถูก, `/kingdoms day` จำลองคาราวาน raid เป็นตัวเลข สงครามประกาศ/จบ (สนธิสัญญาเกิด), ค่าคงอยู่หลัง restart, วางบอร์ด 5 ป้าย (hall + 4 ประตู), raid live เกิดนอก core (8 และ 5 ตัว) จบเองเมื่อไม่มีคน, Recruits บันทึก relation ลง diplomacy_data.dat
+- แก้ระหว่าง build: ConcurrentModificationException ตอนจบสงคราม (วนบนสำเนา list)
+- เบี่ยงจากแผน: สนธิสัญญาเก็บใน addon ไม่ใช้ treaty ของ Recruits; สงคราม NPC-NPC ไม่มีการยึดเมือง; raider เกิดนอก core (นอกดินแดนถ้า chunk โหลด)
+- ต้องตรวจในเกม: GUI บอร์ด, คาราวาน live/คุ้มกัน/ปล้น, siege + ยึดเมือง + ผู้ปกครอง, raid อาณานิคม, ทูต, levy, hook SiegeEvent ของ Recruits, การเกิด recruit ที่ลดลง

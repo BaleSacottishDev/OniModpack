@@ -174,6 +174,38 @@ final class RecruitsCompat {
         return best;
     }
 
+    static void setRelation(ServerLevel level, String a, String b, String stance) {
+        var dm = FactionEvents.recruitsDiplomacyManager;
+        if (dm == null) return;
+        var st = switch (stance) {
+            case "ALLY" -> com.talhanation.recruits.world.RecruitsDiplomacyManager.DiplomacyStatus.ALLY;
+            case "HOSTILE" -> com.talhanation.recruits.world.RecruitsDiplomacyManager.DiplomacyStatus.ENEMY;
+            default -> com.talhanation.recruits.world.RecruitsDiplomacyManager.DiplomacyStatus.NEUTRAL;
+        };
+        if (dm.getRelation(a, b) == st && dm.getRelation(b, a) == st) return;
+        dm.setRelation(a, b, st, level);
+        dm.setRelation(b, a, st, level);
+        dm.save(level);
+        dm.broadcastDiplomacyMapToAll(level);
+    }
+
+    static boolean isLeader(net.minecraft.world.entity.player.Player p, String team) {
+        var fm = FactionEvents.recruitsFactionManager;
+        if (fm == null) return false;
+        RecruitsFaction f = fm.getFactionByStringID(team);
+        return f != null && p.getUUID().equals(f.getTeamLeaderUUID());
+    }
+
+    static void onSiegeSuccess(java.util.function.BiConsumer<String, java.util.List<UUID>> handler) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((com.talhanation.recruits.SiegeEvent.Success e) -> {
+            RecruitsClaim c = e.getClaim();
+            if (c == null) return;
+            java.util.List<UUID> leaders = new java.util.ArrayList<>();
+            if (c.attackingParties != null) for (RecruitsFaction f : c.attackingParties) if (f != null && f.getTeamLeaderUUID() != null) leaders.add(f.getTeamLeaderUUID());
+            handler.accept(c.getOwnerFactionStringID(), leaders);
+        });
+    }
+
     private RecruitsCompat() {}
 
     static java.util.UUID owner(net.minecraft.world.entity.Entity e) {

@@ -91,5 +91,10 @@
     "tax_per_100": 0,
     "upkeep_per_100": 12,
     "raid_per_100": 15
+  },
+  "relations": {
+    "human_kingdom": -80,
+    "dwarven_federation": -80,
+    "night_dynasty": -80
   }
 }

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,hall=true": {
+      "model": "dragonfall_kingdoms:block/notice_board_hall"
+    },
+    "facing=north,hall=false": {
+      "model": "dragonfall_kingdoms:block/notice_board"
+    },
+    "facing=east,hall=true": {
+      "model": "dragonfall_kingdoms:block/notice_board_hall",
+      "y": 90
+    },
+    "facing=east,hall=false": {
+      "model": "dragonfall_kingdoms:block/notice_board",
+      "y": 90
+    },
+    "facing=south,hall=true": {
+      "model": "dragonfall_kingdoms:block/notice_board_hall",
+      "y": 180
+    },
+    "facing=south,hall=false": {
+      "model": "dragonfall_kingdoms:block/notice_board",
+      "y": 180
+    },
+    "facing=west,hall=true": {
+      "model": "dragonfall_kingdoms:block/notice_board_hall",
+      "y": 270
+    },
+    "facing=west,hall=false": {
+      "model": "dragonfall_kingdoms:block/notice_board",
+      "y": 270
+    }
+  }
+}

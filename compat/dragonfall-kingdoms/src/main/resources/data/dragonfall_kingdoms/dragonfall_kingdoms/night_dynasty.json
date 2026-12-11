@@ -129,5 +129,10 @@
     "tax_per_100": 14,
     "upkeep_per_100": 22,
     "raid_per_100": 0
+  },
+  "relations": {
+    "human_kingdom": -40,
+    "dwarven_federation": 0,
+    "illager_horde": -80
   }
 }

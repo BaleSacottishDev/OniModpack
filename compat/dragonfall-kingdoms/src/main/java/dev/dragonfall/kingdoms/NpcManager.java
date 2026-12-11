@@ -37,8 +37,10 @@ public final class NpcManager {
         AABB box = new AABB(s.center).inflate(def.territoryRadius(), 96, def.territoryRadius());
         List<KingdomNpc> folk = level.getEntitiesOfClass(KingdomNpc.class, box, e -> e.kingdom().equals(def.id()));
         String tag = soldierTag(def);
-        List<Mob> soldiers = level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag));
+        List<Mob> soldiers = level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(Raids.TAG) && !e.getTags().contains(Caravans.TAG));
         guard(data, def, soldiers, near);
+        Boards.ensure(level, data, s, def);
+        if (Rule.holding(s)) return; // a besieger holds the centre: no reinforcements
 
         long now = level.getGameTime();
         double scale = KConfig.NPC_SCALE.get();

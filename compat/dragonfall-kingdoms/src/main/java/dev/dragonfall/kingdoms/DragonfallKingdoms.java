@@ -28,8 +28,15 @@ public final class DragonfallKingdoms {
             () -> EntityType.Builder.<KingdomNpc>of(KingdomNpc::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build(MODID + ":townsfolk"));
 
+    private static final net.neoforged.neoforge.registries.DeferredRegister.Blocks BLOCKS = net.neoforged.neoforge.registries.DeferredRegister.createBlocks(MODID);
+    public static final net.neoforged.neoforge.registries.DeferredBlock<NoticeBoardBlock> NOTICE_BOARD = BLOCKS.register("notice_board",
+            () -> new NoticeBoardBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .sound(net.minecraft.world.level.block.SoundType.WOOD)));
+
     public DragonfallKingdoms(IEventBus modBus, ModContainer container) {
         ENTITIES.register(modBus);
+        BLOCKS.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, KConfig.SPEC);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(TOWNSFOLK.get(), KingdomNpc.createAttributes().build()));
         NeoForge.EVENT_BUS.register(ServerEvents.class);

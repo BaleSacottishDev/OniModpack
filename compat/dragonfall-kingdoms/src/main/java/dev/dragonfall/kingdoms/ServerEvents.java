@@ -50,9 +50,23 @@ public final class ServerEvents {
 
     private static final java.util.List<dev.dragonfall.kingdoms.compat.Compat.NewColony> newColonies = new java.util.ArrayList<>();
 
+    private static boolean siegeHooked;
+
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent e) {
         MinecraftServer server = e.getServer();
+        if (!siegeHooked) {
+            siegeHooked = true;
+            dev.dragonfall.kingdoms.compat.Compat.onSiegeSuccess((team, leaders) -> {
+                MinecraftServer sv = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+                if (sv != null) sv.execute(() -> Rule.onRecruitsSiege(sv, team, leaders));
+            });
+        }
+        try {
+            Diplomacy.sync(server, KingdomsData.get(server));
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: diplomacy sync failed: {}", ex.toString());
+        }
         dev.dragonfall.kingdoms.compat.Compat.hookOnce(c -> {
             synchronized (newColonies) {
                 newColonies.add(c);
@@ -89,6 +103,8 @@ public final class ServerEvents {
         autoTried.clear();
         LandPlanner.clear();
         TownPlanner.clearCache();
+        Raids.clear();
+        Caravans.clear();
         synchronized (deniedHalls) {
             deniedHalls.clear();
         }
@@ -129,6 +145,7 @@ public final class ServerEvents {
         if (t % 20 == 10) {
             for (ServerPlayer p : server.getPlayerList().getPlayers()) territoryMessage(server, data, p);
         }
+        phase3(level, data, t);
         long day = level.getDayTime() / 24000L;
         if (lastDay >= 0 && day > lastDay) Economy.dailyAll(server);
         if (t % 20 == 5) {
@@ -141,6 +158,21 @@ public final class ServerEvents {
             }
         }
         lastDay = day;
+    }
+
+    private static void phase3(ServerLevel level, KingdomsData data, int t) {
+        try {
+            if (t % 20 == 15) Raids.tick(level, data);
+            if (t % 40 == 25) {
+                Caravans.tick(level, data);
+                Caravans.cleanOrphans(level);
+                Rule.tick(level, data);
+            }
+            if (t % 100 == 35) Raids.battleTick(level, data);
+            if (t % 600 == 45) Raids.colonyTick(level, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raids/caravans/rule failed: {}", ex.toString());
+        }
     }
 
     /** Searches a site a few candidates per tick, then places that kingdom; each kingdom is tried once per server start. */
@@ -323,6 +355,11 @@ public final class ServerEvents {
     /** Kingdom soldiers belong to the kingdom: players can't hire, mount or command them. */
     @SubscribeEvent
     public static void onInteractEntity(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (e.getTarget().getTags().contains(Caravans.TAG) && !e.getEntity().isCreative()) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+            return;
+        }
         if (!e.getTarget().getTags().contains(NpcManager.SOLDIER_TAG) || e.getEntity().isCreative()) return;
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
@@ -334,17 +371,37 @@ public final class ServerEvents {
 
     @SubscribeEvent
     public static void onInteractEntitySpecific(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific e) {
-        if (!e.getTarget().getTags().contains(NpcManager.SOLDIER_TAG) || e.getEntity().isCreative()) return;
+        if (!(e.getTarget().getTags().contains(NpcManager.SOLDIER_TAG) || e.getTarget().getTags().contains(Caravans.TAG)) || e.getEntity().isCreative()) return;
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
     }
 
     // --- reputation from violence ---
 
+    /** The player behind a kill: the player, or the owner of a tamed animal / recruit that did it. */
+    private static ServerPlayer killer(net.minecraft.world.damagesource.DamageSource src, MinecraftServer server) {
+        Entity a = src.getEntity();
+        if (a instanceof ServerPlayer p) return p;
+        if (a == null) return null;
+        UUID owner = a instanceof OwnableEntity o ? o.getOwnerUUID() : dev.dragonfall.kingdoms.compat.Compat.recruitOwner(a);
+        return owner == null ? null : server.getPlayerList().getPlayer(owner);
+    }
+
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent e) {
         LivingEntity dead = e.getEntity();
         if (dead.level().isClientSide) return;
+        if (dead.level() instanceof ServerLevel sl) {
+            try {
+                ServerPlayer k = killer(e.getSource(), sl.getServer());
+                if (dead.getTags().contains(Caravans.PACK_TAG)) Caravans.onPackDeath(sl, dead, k);
+                if (dead.getTags().contains(Raids.TAG)) Raids.onRaiderDeath(dead, k);
+                KingdomDef sd = kingdomOf(dead);
+                if (sd != null && !(dead instanceof KingdomNpc) && !dead.getTags().contains(Raids.TAG)) Rule.onSoldierKilled(KingdomsData.get(sl.getServer()), sd, k);
+            } catch (Exception ex) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: death hook failed: {}", ex.toString());
+            }
+        }
         KingdomDef def = kingdomOf(dead);
         if (def == null) return;
         if (dead.level() instanceof ServerLevel level) {
@@ -399,6 +456,44 @@ public final class ServerEvents {
         if (ownerEntity != null && (victim.isAlliedTo(ownerEntity) || ownerEntity.isAlliedTo(victim))) return true;
         // Recruits keep their owner in their own field
         return owner.equals(dev.dragonfall.kingdoms.compat.Compat.recruitOwner(victim));
+    }
+
+    /**
+     * Raiders and caravans left in the world by a restart go (their raid/caravan lives on as numbers), and vanilla
+     * raids and pillager patrols do not spawn inside a kingdom's land (the horde's own land excepted).
+     */
+    @SubscribeEvent
+    public static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        Entity ent = e.getEntity();
+        var tags = ent.getTags();
+        if (e.loadedFromDisk()) {
+            if (tags.contains(Raids.TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
+            return;
+        }
+        if (!(ent instanceof net.minecraft.world.entity.raid.Raider) || level != level.getServer().overworld()) return;
+        for (String t : tags) if (t.startsWith("dfk")) return;
+        try {
+            Kingdoms.Hit hit = Kingdoms.at(level.getServer(), level, ent.blockPosition());
+            if (hit != null && hit.zone() != Kingdoms.Zone.BUFFER && !hit.def().isHorde()) e.setCanceled(true);
+        } catch (Exception ignored) {
+            // no kingdom data yet
+        }
+    }
+
+    @SubscribeEvent
+    public static void onGrief(net.neoforged.neoforge.event.entity.EntityMobGriefingEvent e) {
+        if (e.getEntity() != null && e.getEntity().getTags().contains(Raids.TAG)) e.setCanGrief(false);
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        try {
+            Diplomacy.syncPlayer(p.server, KingdomsData.get(p.server), p);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: player diplomacy sync failed: {}", ex.toString());
+        }
     }
 
     @SubscribeEvent

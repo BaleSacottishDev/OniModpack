@@ -14,6 +14,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
@@ -21,8 +22,11 @@ import java.util.Locale;
 
 /**
  * /kingdoms list | info <id> | join <id> | leave <id> | pay <id> | petition <id> | events | news on|off
+ *          | relations | rule <id> tax <percent>   (join/leave/pay/petition are for operators when requireBoard is on)
  * admin: /kingdoms place [id] [pos] | reset <id> | tp <id> | rep <player> <id> <value> | status <player> <id> <status>
  *        | sim <id> [step <days>] | event <id> <kind> [days] | debt <player> <id> <value> | service <player> <id> <value>
+ *        | day [count] | relation <a> <b> <value> | raid <attacker> <target> | raid colony | caravan <from> <to>
+ *        | war <a> <b> | peace <a> <b> | boards <id> | conquer <id> | depose <id>
  */
 public final class KingdomCommands {
     private static final SimpleCommandExceptionType UNKNOWN = new SimpleCommandExceptionType(Component.translatable("cmd.dragonfall_kingdoms.unknown"));
@@ -39,6 +43,33 @@ public final class KingdomCommands {
                 .then(Commands.literal("pay").then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::pay)))
                 .then(Commands.literal("petition").then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::petition)))
                 .then(Commands.literal("events").executes(KingdomCommands::events))
+                .then(Commands.literal("relations").executes(KingdomCommands::relations))
+                .then(Commands.literal("rule").then(Commands.argument("id", StringArgumentType.word()).suggests(IDS)
+                        .then(Commands.literal("tax").then(Commands.argument("percent", IntegerArgumentType.integer(50, 150)).executes(KingdomCommands::ruleTax)))))
+                .then(Commands.literal("day").requires(s -> s.hasPermission(2)).executes(c -> day(c, 1))
+                        .then(Commands.argument("count", IntegerArgumentType.integer(1, 60)).executes(c -> day(c, IntegerArgumentType.getInteger(c, "count")))))
+                .then(Commands.literal("relation").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
+                                .then(Commands.argument("value", IntegerArgumentType.integer(-100, 100)).executes(KingdomCommands::setRelation)))))
+                .then(Commands.literal("raid").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("colony").executes(KingdomCommands::raidColony))
+                        .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
+                                .executes(KingdomCommands::raid).then(Commands.literal("live").executes(KingdomCommands::raidLive)))))
+                .then(Commands.literal("caravan").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
+                                .executes(KingdomCommands::caravan))))
+                .then(Commands.literal("war").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
+                                .executes(c -> war(c, true)))))
+                .then(Commands.literal("peace").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
+                                .executes(c -> war(c, false)))))
+                .then(Commands.literal("boards").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::boards)))
+                .then(Commands.literal("conquer").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::conquer)))
+                .then(Commands.literal("depose").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::depose)))
                 .then(Commands.literal("news")
                         .then(Commands.literal("on").executes(c -> news(c, true)))
                         .then(Commands.literal("off").executes(c -> news(c, false))))
@@ -144,41 +175,24 @@ public final class KingdomCommands {
     private static int join(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         KingdomDef def = def(c);
-        KingdomsData data = KingdomsData.get(p.server);
-        if (!def.joinable()) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.join_closed", def.name()));
+        if (!boardAllowed(c)) return 0;
+        Component fail = Boards.join(KingdomsData.get(p.server), p, def);
+        if (fail != null) {
+            c.getSource().sendFailure(fail);
             return 0;
         }
-        Status st = Reputation.status(data, p, def);
-        if (st.ordinal() >= Status.CITIZEN.ordinal()) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.already", st.label()));
-            return 0;
-        }
-        int rep = Reputation.get(data, p, def);
-        if (st == Status.ENEMY || rep < KConfig.REP_CITIZEN.get()) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.join_need", KConfig.REP_CITIZEN.get(), rep));
-            return 0;
-        }
-        Kingdoms.Hit hit = Kingdoms.at(p.server, p.serverLevel(), p.blockPosition());
-        if (hit == null || hit.def() != def || hit.zone() == Kingdoms.Zone.BUFFER) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.join_there", def.name()));
-            return 0;
-        }
-        Reputation.setRank(data, p, def, Status.CITIZEN);
         return 1;
     }
 
     private static int leave(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         KingdomDef def = def(c);
-        KingdomsData data = KingdomsData.get(p.server);
-        if (Reputation.status(data, p, def).ordinal() < Status.CITIZEN.ordinal()) return 0;
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
-        if (pk.debt > 0) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.leave_debt", pk.debt));
+        if (!boardAllowed(c)) return 0;
+        Component fail = Boards.leave(KingdomsData.get(p.server), p, def);
+        if (fail != null) {
+            c.getSource().sendFailure(fail);
             return 0;
         }
-        Reputation.setRank(data, p, def, Status.STRANGER);
         return 1;
     }
 
@@ -260,38 +274,24 @@ public final class KingdomCommands {
     private static int pay(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         KingdomDef def = def(c);
-        KingdomsData data = KingdomsData.get(p.server);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
-        if (pk.debt <= 0) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.no_debt", def.name()));
+        if (!boardAllowed(c)) return 0;
+        Component fail = Boards.pay(KingdomsData.get(p.server), p, def);
+        if (fail != null) {
+            c.getSource().sendFailure(fail);
             return 0;
         }
-        long paid = Economy.pay(p.server, data, p, def);
-        if (paid <= 0) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.no_coins", pk.debt));
-            return 0;
-        }
-        c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.paid", paid, def.name(), pk.debt), false);
-        return (int) Math.min(Integer.MAX_VALUE, paid);
+        return 1;
     }
 
     private static int petition(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         KingdomDef def = def(c);
-        KingdomsData data = KingdomsData.get(p.server);
-        Status st = Reputation.status(data, p, def);
-        if (st != Status.CITIZEN) {
-            c.getSource().sendFailure(Component.translatable(st.ordinal() > Status.CITIZEN.ordinal() ? "cmd.dragonfall_kingdoms.already" : "cmd.dragonfall_kingdoms.petition_citizen", st.label()));
+        if (!boardAllowed(c)) return 0;
+        Component fail = Boards.petition(KingdomsData.get(p.server), p, def);
+        if (fail != null) {
+            c.getSource().sendFailure(fail);
             return 0;
         }
-        int rep = Reputation.get(data, p, def);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
-        if (rep < KConfig.REP_NOBLE.get() || pk.service < KConfig.NOBLE_SERVICE.get() || pk.debt > 0) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.petition_need", KConfig.REP_NOBLE.get(), rep,
-                    KConfig.NOBLE_SERVICE.get(), pk.service, pk.debt));
-            return 0;
-        }
-        Economy.petition(data, p, def);
         return 1;
     }
 
@@ -377,6 +377,146 @@ public final class KingdomCommands {
         }
         data.setDirty();
         c.getSource().sendSuccess(() -> Component.literal((debt ? "debt " : "service ") + p.getGameProfile().getName() + " " + def.id() + " = " + v), true);
+        return 1;
+    }
+
+    /** With requireBoard on, players use the notice boards; operators keep the commands for testing. */
+    private static boolean boardAllowed(CommandContext<CommandSourceStack> c) {
+        if (!KConfig.REQUIRE_BOARD.get() || c.getSource().hasPermission(2)) return true;
+        c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.use_board"));
+        return false;
+    }
+
+    private static KingdomDef defArg(CommandContext<CommandSourceStack> c, String name) throws CommandSyntaxException {
+        KingdomDef d = KingdomDefs.get(StringArgumentType.getString(c, name));
+        if (d == null) throw UNKNOWN.create();
+        return d;
+    }
+
+    private static int relations(CommandContext<CommandSourceStack> c) {
+        MinecraftServer server = c.getSource().getServer();
+        KingdomsData data = KingdomsData.get(server);
+        var all = Diplomacy.placed(data);
+        for (int i = 0; i < all.size(); i++) {
+            for (int j = i + 1; j < all.size(); j++) {
+                KingdomDef a = all.get(i), b = all.get(j);
+                int v = Diplomacy.get(data, a.id(), b.id());
+                Component extra = Diplomacy.atWar(data, a.id(), b.id()) != null ? Component.translatable("cmd.dragonfall_kingdoms.at_war")
+                        : Diplomacy.hasTreaty(data, a.id(), b.id()) ? Component.translatable("cmd.dragonfall_kingdoms.treaty", data.treaties.get(KingdomsData.pair(a.id(), b.id())) - data.day)
+                        : Component.empty();
+                c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.relation_line", a.name(), b.name(), v,
+                        Diplomacy.stanceLabel(Diplomacy.stance(data, a.id(), b.id())), extra), false);
+            }
+        }
+        for (KingdomsData.Caravan cv : data.caravans) {
+            KingdomDef f = KingdomDefs.get(cv.from), t = KingdomDefs.get(cv.to);
+            if (f == null || t == null) continue;
+            int pct = (int) Math.round(cv.progress * 100);
+            c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.caravan_line", f.name(), t.name(), pct,
+                    Component.translatable("band.dragonfall_kingdoms.goods_" + cv.tag), cv.live.isEmpty() ? Component.empty() : Component.translatable("cmd.dragonfall_kingdoms.caravan_live")), false);
+        }
+        return all.size();
+    }
+
+    private static int ruleTax(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        boolean ruler = c.getSource().getEntity() instanceof ServerPlayer p && p.getUUID().equals(s.ruler);
+        if (!ruler && !c.getSource().hasPermission(2)) {
+            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.not_ruler", def.name()));
+            return 0;
+        }
+        Rule.setTax(data, s, IntegerArgumentType.getInteger(c, "percent"));
+        c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.tax_set", def.name(), s.baseTax), true);
+        return 1;
+    }
+
+    private static int day(CommandContext<CommandSourceStack> c, int n) {
+        for (int i = 0; i < n; i++) Economy.dailyAll(c.getSource().getServer());
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        c.getSource().sendSuccess(() -> Component.literal("kingdom day " + data.day + " (" + n + " run), wars " + data.wars.size() + ", caravans " + data.caravans.size()), true);
+        return n;
+    }
+
+    private static int setRelation(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef a = defArg(c, "a"), b = defArg(c, "b");
+        int v = IntegerArgumentType.getInteger(c, "value");
+        Diplomacy.set(c.getSource().getServer(), KingdomsData.get(c.getSource().getServer()), a.id(), b.id(), v);
+        c.getSource().sendSuccess(() -> Component.literal("relation " + a.id() + " / " + b.id() + " = " + v), true);
+        return 1;
+    }
+
+    private static int raid(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef a = defArg(c, "a"), b = defArg(c, "b");
+        boolean live = Raids.raid(c.getSource().getServer(), KingdomsData.get(c.getSource().getServer()), a, b);
+        c.getSource().sendSuccess(() -> Component.literal("raid " + a.id() + " -> " + b.id() + (live ? " (live)" : " (settled as numbers: nobody in its land or no loaded spot)")), true);
+        return 1;
+    }
+
+    /** Test: a live raid now, whoever is in the target's land (raiders still need loaded chunks outside its core). */
+    private static int raidLive(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef a = defArg(c, "a"), b = defArg(c, "b");
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(b.id());
+        boolean ok = s.placed() && Raids.startLive(c.getSource().getServer(), data, Raids.Kind.KINGDOM, a, b.id(), b.name(), s.center, 0);
+        if (!ok) c.getSource().sendFailure(Component.literal("no live raid: no loaded spot outside the core of " + b.id()));
+        else c.getSource().sendSuccess(() -> Component.literal("live raid " + a.id() + " -> " + b.id()), true);
+        return ok ? 1 : 0;
+    }
+
+    private static int raidColony(CommandContext<CommandSourceStack> c) {
+        boolean ok = Raids.colonyRaidNear(c.getSource().getServer().overworld(), KingdomsData.get(c.getSource().getServer()), BlockPos.containing(c.getSource().getPosition()));
+        if (!ok) c.getSource().sendFailure(Component.literal("no colony found, no horde placed, or no loaded spot 32-64 blocks from the colony"));
+        else c.getSource().sendSuccess(() -> Component.literal("illager raid on the nearest colony started"), true);
+        return ok ? 1 : 0;
+    }
+
+    private static int caravan(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef a = defArg(c, "a"), b = defArg(c, "b");
+        var cv = Caravans.start(c.getSource().getServer(), KingdomsData.get(c.getSource().getServer()), a, b);
+        if (cv == null) {
+            c.getSource().sendFailure(Component.literal("no caravan: a kingdom is not placed or has no stock"));
+            return 0;
+        }
+        c.getSource().sendSuccess(() -> Component.literal("caravan " + cv.id + " " + a.id() + " -> " + b.id() + " with " + cv.amount + " " + cv.tag + " (walks live when a player is within 96 blocks of it)"), true);
+        return 1;
+    }
+
+    private static int war(CommandContext<CommandSourceStack> c, boolean start) throws CommandSyntaxException {
+        KingdomDef a = defArg(c, "a"), b = defArg(c, "b");
+        MinecraftServer server = c.getSource().getServer();
+        KingdomsData data = KingdomsData.get(server);
+        KingdomsData.War w = Diplomacy.atWar(data, a.id(), b.id());
+        if (start) {
+            if (w == null) Diplomacy.declare(server, data, a, b);
+        } else if (w != null) {
+            w.scoreA = w.scoreB = 0;
+            Diplomacy.end(server, data, w);
+        }
+        c.getSource().sendSuccess(() -> Component.literal((start ? "war " : "peace ") + a.id() + " / " + b.id()), true);
+        return 1;
+    }
+
+    private static int boards(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        Boards.ensure(c.getSource().getServer().overworld(), data, s, def);
+        c.getSource().sendSuccess(() -> Component.literal(def.id() + " boards: " + s.boards.size() + " " + s.boards.keySet().stream().map(BlockPos::toShortString).toList()), false);
+        return s.boards.size();
+    }
+
+    private static int conquer(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        KingdomDef def = def(c);
+        Rule.conquer(p.server, KingdomsData.get(p.server), def, p);
+        return 1;
+    }
+
+    private static int depose(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        Rule.depose(c.getSource().getServer(), KingdomsData.get(c.getSource().getServer()), def, "admin");
         return 1;
     }
 

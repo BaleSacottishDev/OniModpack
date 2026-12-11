@@ -31,5 +31,19 @@ final class MineColoniesCompat {
         IColonyManager.getInstance().deleteColonyByDimension(id, false, dim);
     }
 
+    static java.util.List<NewColony> colonies(Level level) {
+        java.util.List<NewColony> out = new java.util.ArrayList<>();
+        for (IColony c : IColonyManager.getInstance().getColonies(level)) {
+            UUID owner = null;
+            try {
+                owner = c.getPermissions().getOwner();
+            } catch (Throwable ignored) {
+                // no owner
+            }
+            out.add(new NewColony(c.getID(), c.getDimension(), c.getCenter(), owner));
+        }
+        return out;
+    }
+
     private MineColoniesCompat() {}
 }

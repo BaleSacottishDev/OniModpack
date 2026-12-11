@@ -8,8 +8,14 @@
 //  2. this script runs the same spawner instead (same interval, chance, placement and patrol kinds), minus the caravan
 // Set DF_RECRUIT_PATROLS.ENABLED = false to have no recruit patrols at all. Remove this file once Recruits fixes
 // the bug, then set ShouldRecruitPatrolsSpawn back to true in serverconfig/recruits-server.toml of the world.
+// Fewer hireable recruits (2026-12-12): patrols every INTERVAL_MINUTES with CHANCE (Recruits' own defaults are 30 and 15),
+// and villages spawn iron golems again instead of recruits (VILLAGE_RECRUITS = false writes OverrideIronGolemSpawn).
+// Noble villagers still sell recruits. Set INTERVAL_MINUTES / CHANCE to 0 to use the values in recruits-server.toml.
 const DF_RECRUIT_PATROLS = {
   ENABLED: true,
+  INTERVAL_MINUTES: 60,
+  CHANCE: 8,
+  VILLAGE_RECRUITS: false,
   // the client smoke test (.github/workflows/client-test.yml) sets TEST = true from an extra script so that a patrol
   // is tried every 20 seconds near the test player, and each attempt says why it did or did not spawn
   TEST: false,
@@ -36,11 +42,13 @@ function dfRpNote(msg) {
 }
 
 function dfRpInterval() {
-  return DF_RECRUIT_PATROLS.TEST ? 400 : 1200 * DF_RP_CONFIG.RecruitPatrolSpawnInterval.get()
+  if (DF_RECRUIT_PATROLS.TEST) return 400
+  return 1200 * (DF_RECRUIT_PATROLS.INTERVAL_MINUTES > 0 ? DF_RECRUIT_PATROLS.INTERVAL_MINUTES : DF_RP_CONFIG.RecruitPatrolSpawnInterval.get())
 }
 
 function dfRpChance() {
-  return DF_RECRUIT_PATROLS.TEST ? 100 : DF_RP_CONFIG.RecruitPatrolsSpawnChance.get()
+  if (DF_RECRUIT_PATROLS.TEST) return 100
+  return DF_RECRUIT_PATROLS.CHANCE > 0 ? DF_RECRUIT_PATROLS.CHANCE : DF_RP_CONFIG.RecruitPatrolsSpawnChance.get()
 }
 
 // set() writes the config file, but NeoForge keeps returning the cached old value until clearCache() is called
@@ -48,6 +56,16 @@ function dfRpDisableModSpawner() {
   const v = DF_RP_CONFIG.ShouldRecruitPatrolsSpawn
   if (v.get() === true || String(v.get()) === 'true') {
     v.set(false)
+    v.clearCache()
+  }
+  return v.get()
+}
+
+// villages: recruits instead of iron golems (Recruits default true); a boolean, so set() is safe from JS
+function dfRpVillageRecruits() {
+  const v = DF_RP_CONFIG.OverrideIronGolemSpawn
+  if (String(v.get()) !== String(DF_RECRUIT_PATROLS.VILLAGE_RECRUITS)) {
+    v.set(DF_RECRUIT_PATROLS.VILLAGE_RECRUITS)
     v.clearCache()
   }
   return v.get()
@@ -98,12 +116,18 @@ function dfRpTick(server) {
 
 ServerEvents.loaded(event => {
   const modSpawner = dfRpDisableModSpawner()
+  let villageRecruits = 'unchanged'
+  try {
+    villageRecruits = dfRpVillageRecruits()
+  } catch (e) {
+    console.error(`[Dragonfall] recruits village spawn setting failed: ${e}`)
+  }
   const missing = ['func_221244_a', 'func_226559_a_'].concat(DF_RP_KINDS).filter(m => typeof DF_RP_SPAWN[m] !== 'function')
   if (missing.length > 0) {
     dfRpFailed = true
     console.error(`[Dragonfall] recruits patrols FAILED: RecruitsPatrolSpawn has no ${missing.join(', ')} (Recruits updated?)`)
   }
-  console.info(`[Dragonfall] recruits patrols: mod spawner ${modSpawner}, caravan-free spawner ${DF_RECRUIT_PATROLS.ENABLED && !dfRpFailed ? 'on' : 'off'}, every ${DF_RP_CONFIG.RecruitPatrolSpawnInterval.get()} min, chance ${dfRpChance()}${DF_RECRUIT_PATROLS.TEST ? ' (TEST mode)' : ''}`)
+  console.info(`[Dragonfall] recruits patrols: mod spawner ${modSpawner}, caravan-free spawner ${DF_RECRUIT_PATROLS.ENABLED && !dfRpFailed ? 'on' : 'off'}, every ${dfRpInterval() / 1200} min, chance ${dfRpChance()}, village recruits ${villageRecruits}${DF_RECRUIT_PATROLS.TEST ? ' (TEST mode)' : ''}`)
 })
 
 ServerEvents.tick(event => {

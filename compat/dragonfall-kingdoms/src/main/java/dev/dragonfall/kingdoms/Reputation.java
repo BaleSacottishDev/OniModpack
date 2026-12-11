@@ -63,7 +63,7 @@ public final class Reputation {
         if (last != null && now - last < 12000 && now >= last) return;
         if (def.joinable() && status(data, p, def) == Status.STRANGER && get(data, p, def) >= KConfig.REP_CITIZEN.get()) {
             lastHint.put(key, now);
-            p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_join", def.name(), def.id()));
+            p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_join", def.name()));
         }
     }
 
