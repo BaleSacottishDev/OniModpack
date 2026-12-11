@@ -1,6 +1,6 @@
 # PLAN-20261211-03 — NPC Kingdoms add-on, phase 1 (foundation)
 
-สถานะ: built
+สถานะ: done
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish (project thread "Build NPC kingdoms add-on"; approved design direction and "แตก branch จาก main (v0.12.5)")
 Branch: claude/project-thread-517jou (from main f0c673e, v0.12.5)
