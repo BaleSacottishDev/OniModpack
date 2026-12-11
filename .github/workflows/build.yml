@@ -66,8 +66,9 @@ jobs:
 
       - name: Build client + server packs
         env:
-          # where start.bat checks for updates (the public pack mirror, see scripts/publish-pack.sh)
-          PACK_URL: https://raw.githubusercontent.com/${{ env.PACK_MIRROR_REPO }}/${{ env.PACK_MIRROR_BRANCH }}/pack.toml
+          # where start.bat checks for updates (the public pack mirror, see scripts/publish-pack.sh).
+          # Only main's server zip auto-updates: a test pre-release would otherwise "update" itself back to main's pack.
+          PACK_URL: ${{ github.ref == 'refs/heads/main' && format('https://raw.githubusercontent.com/{0}/{1}/pack.toml', env.PACK_MIRROR_REPO, env.PACK_MIRROR_BRANCH) || '' }}
         run: scripts/build.sh all
 
       - name: Smoke test - boot dedicated server
