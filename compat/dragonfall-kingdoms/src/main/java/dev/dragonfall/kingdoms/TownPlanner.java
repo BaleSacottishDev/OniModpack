@@ -1,0 +1,234 @@
+package dev.dragonfall.kingdoms;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * Picks a site for a kingdom on its distance ring and lays out its buildings.
+ * Everything here reads the world generator's noise only, so no chunk is generated.
+ */
+public final class TownPlanner {
+    /** y marker of a building whose ground height is decided when the builder reaches it. */
+    public static final int UNSET_Y = -30000;
+    private static final int ATTEMPTS = 64;
+    private static final int GAP = 3;
+
+    /** Finds a site in one go (admin command). */
+    public static BlockPos findSite(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
+        SiteSearch search = new SiteSearch(level, def, others);
+        while (!search.step(ATTEMPTS)) {
+            // runs to completion
+        }
+        return search.result();
+    }
+
+    /** A site search that can be spread over several ticks (a few noise samples per tick). */
+    public static final class SiteSearch {
+        private final ServerLevel level;
+        private final KingdomDef def;
+        private final List<BlockPos> others;
+        private final ChunkGenerator gen;
+        private final RandomState rs;
+        private final RandomSource rnd;
+        private final BlockPos spawn;
+        private final int spacing;
+        private int tries;
+        private boolean done;
+        private BlockPos best;
+        private double bestScore = Double.NEGATIVE_INFINITY;
+        private BlockPos fallback;
+
+        public SiteSearch(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
+            this.level = level;
+            this.def = def;
+            this.others = new ArrayList<>(others);
+            this.gen = level.getChunkSource().getGenerator();
+            this.rs = level.getChunkSource().randomState();
+            this.rnd = RandomSource.create(level.getSeed() ^ def.id().hashCode() * 0x9E3779B97F4A7C15L);
+            this.spawn = level.getSharedSpawnPos();
+            this.spacing = KConfig.MIN_KINGDOM_SPACING.get();
+        }
+
+        public KingdomDef def() { return def; }
+
+        /** Tries up to n candidates. Returns true when the search is finished. */
+        public boolean step(int n) {
+            for (int k = 0; k < n && !done; k++) {
+                if (tries++ >= ATTEMPTS) { done = true; break; }
+                double angle = rnd.nextDouble() * Math.PI * 2;
+                int dist = def.minDistance() + (def.maxDistance() > def.minDistance() ? rnd.nextInt(def.maxDistance() - def.minDistance() + 1) : 0);
+                int x = spawn.getX() + (int) Math.round(Math.cos(angle) * dist);
+                int z = spawn.getZ() + (int) Math.round(Math.sin(angle) * dist);
+                boolean tooClose = false;
+                for (BlockPos o : others) {
+                    if (Math.hypot(o.getX() - x, o.getZ() - z) < spacing) { tooClose = true; break; }
+                }
+                if (tooClose) continue;
+                if (fallback == null) fallback = new BlockPos(x, 0, z);
+                Site s = evaluate(level, gen, rs, def, x, z);
+                if (s == null) continue;
+                if (s.score > bestScore) {
+                    bestScore = s.score;
+                    best = new BlockPos(x, s.y, z);
+                }
+                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.structures == 0) done = true; // good enough
+            }
+            return done;
+        }
+
+        public BlockPos result() {
+            if (best == null && fallback != null) {
+                DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: no good site for {}, using a rough one", def.id());
+                int y = gen.getBaseHeight(fallback.getX(), fallback.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                best = new BlockPos(fallback.getX(), y, fallback.getZ());
+            }
+            return best;
+        }
+    }
+
+    private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures) {}
+
+    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
+
+    /** Structure sets with at least one above-ground structure (villages, outposts, mod ruins), cached per server. */
+    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets(ServerLevel level) {
+        if (surfaceSets == null) {
+            surfaceSets = new ArrayList<>();
+            level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
+                boolean surface = h.value().structures().stream().anyMatch(e -> {
+                    var step = e.structure().value().step();
+                    return step == net.minecraft.world.level.levelgen.GenerationStep.Decoration.SURFACE_STRUCTURES;
+                });
+                if (surface) surfaceSets.add(h);
+            });
+        }
+        return surfaceSets;
+    }
+
+    static void clearCache() {
+        surfaceSets = null;
+    }
+
+    /** How many surface structure sets may start within radius of (x, z): the town would build over them. */
+    static int structuresNear(ServerLevel level, int x, int z, int radius) {
+        var state = level.getChunkSource().getGeneratorState();
+        int cx = x >> 4, cz = z >> 4, r = (radius >> 4) + 1, n = 0;
+        for (var h : surfaceSets(level)) {
+            try {
+                if (state.hasStructureChunkInRange(h, cx, cz, r)) n++;
+            } catch (Exception ignored) {
+                // odd placement types from other mods
+            }
+        }
+        return n;
+    }
+
+    private static Site evaluate(ServerLevel level, ChunkGenerator gen, RandomState rs, KingdomDef def, int x, int z) {
+        int r = Math.max(24, def.coreRadius() / 2);
+        int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE, centerY = 0;
+        // centre + four corners: enough to reject slopes and water at a fifth of the cost of a full grid
+        int[][] samples = {{0, 0}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
+        for (int[] sm : samples) {
+            {
+                int dx = sm[0], dz = sm[1];
+                int sx = x + dx * r, sz = z + dz * r;
+                int surface = gen.getBaseHeight(sx, sz, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                int floor = gen.getBaseHeight(sx, sz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+                if (surface - floor > 1) return null; // water
+                min = Math.min(min, surface);
+                max = Math.max(max, surface);
+                if (dx == 0 && dz == 0) centerY = surface;
+            }
+        }
+        if (centerY <= gen.getSeaLevel()) return null;
+        Holder<Biome> biome = gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(centerY), QuartPos.fromBlock(z), rs.sampler());
+        if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) return null;
+        int diff = max - min;
+        boolean match = matches(biome, def.biomes());
+        if (diff > def.maxHeightDiff() * 2) return null;
+        int structures = structuresNear(level, x, z, def.coreRadius() + 24);
+        double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0;
+        return new Site(score, centerY, diff, match, structures);
+    }
+
+    static boolean matches(Holder<Biome> biome, List<String> wanted) {
+        for (String w : wanted) {
+            try {
+                if (w.startsWith("#")) {
+                    if (biome.is(TagKey.create(Registries.BIOME, ResourceLocation.parse(w.substring(1))))) return true;
+                } else if (biome.is(ResourceKey.create(Registries.BIOME, ResourceLocation.parse(w)))) {
+                    return true;
+                }
+            } catch (Exception ignored) {
+                // a bad id in a datapack must not stop placement
+            }
+        }
+        return wanted.isEmpty();
+    }
+
+    /** Town hall in the middle, the other buildings packed around it inside the core radius. */
+    public static List<KingdomsData.Planned> layout(ServerLevel level, KingdomDef def, BlockPos center) {
+        List<KingdomsData.Planned> out = new ArrayList<>();
+        List<int[]> used = new ArrayList<>(); // minX, minZ, maxX, maxZ (inclusive)
+        int limit = def.coreRadius() - 4;
+        List<int[]> candidates = new ArrayList<>();
+        for (int dx = -limit; dx <= limit; dx += 4) {
+            for (int dz = -limit; dz <= limit; dz += 4) {
+                if (dx * dx + dz * dz <= limit * limit) candidates.add(new int[] {dx, dz});
+            }
+        }
+        candidates.sort((a, b) -> Integer.compare(a[0] * a[0] + a[1] * a[1], b[0] * b[0] + b[1] * b[1]));
+        var registries = level.registryAccess();
+        for (String path : def.buildings()) {
+            int[] size = Blueprints.size(def.style(), path, registries);
+            if (size == null) continue;
+            boolean placed = false;
+            for (int[] c : candidates) {
+                int minX = center.getX() + c[0] - size[0] / 2;
+                int minZ = center.getZ() + c[1] - size[2] / 2;
+                int maxX = minX + size[0] - 1, maxZ = minZ + size[2] - 1;
+                if (!inside(center, minX, minZ, maxX, maxZ, limit)) continue;
+                boolean clash = false;
+                for (int[] u : used) {
+                    if (minX - GAP <= u[2] && maxX + GAP >= u[0] && minZ - GAP <= u[3] && maxZ + GAP >= u[1]) { clash = true; break; }
+                }
+                if (clash) continue;
+                used.add(new int[] {minX, minZ, maxX, maxZ});
+                out.add(new KingdomsData.Planned(path, new BlockPos(minX, UNSET_Y, minZ)));
+                placed = true;
+                break;
+            }
+            if (!placed) DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: no room for {} in {}", path, def.id());
+        }
+        return out;
+    }
+
+    private static boolean inside(BlockPos c, int minX, int minZ, int maxX, int maxZ, int r) {
+        long r2 = (long) r * r;
+        for (int x : new int[] {minX, maxX}) {
+            for (int z : new int[] {minZ, maxZ}) {
+                long dx = x - c.getX(), dz = z - c.getZ();
+                if (dx * dx + dz * dz > r2) return false;
+            }
+        }
+        return true;
+    }
+
+    private TownPlanner() {}
+}

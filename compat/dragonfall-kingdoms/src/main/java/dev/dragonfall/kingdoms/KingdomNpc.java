@@ -1,0 +1,260 @@
+package dev.dragonfall.kingdoms;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
+import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.Level;
+
+import java.util.Optional;
+
+/**
+ * A kingdom's townsperson. Looks like a MineColonies citizen (texture chosen on spawn), walks around
+ * the town and, when its role is merchant, trades for Numismatics coins at prices set by the player's status.
+ */
+public class KingdomNpc extends PathfinderMob implements Merchant {
+    public static final int ROLE_TOWNSFOLK = 0;
+    public static final int ROLE_MERCHANT = 1;
+
+    private static final EntityDataAccessor<String> KINGDOM = SynchedEntityData.defineId(KingdomNpc.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SKIN = SynchedEntityData.defineId(KingdomNpc.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(KingdomNpc.class, EntityDataSerializers.INT);
+
+    /** Coin items and their value in spurs, largest first. */
+    private static final String[][] COINS = {
+            {"numismatics:sun", "4096"}, {"numismatics:crown", "512"}, {"numismatics:cog", "64"},
+            {"numismatics:sprocket", "16"}, {"numismatics:bevel", "8"}, {"numismatics:spur", "1"}};
+
+    private Player tradingPlayer;
+    private MerchantOffers offers = new MerchantOffers();
+
+    public KingdomNpc(EntityType<? extends KingdomNpc> type, Level level) {
+        super(type, level);
+        setPersistenceRequired();
+        if (getNavigation() instanceof GroundPathNavigation nav) nav.setCanOpenDoors(true);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return PathfinderMob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+        super.defineSynchedData(b);
+        b.define(KINGDOM, "");
+        b.define(SKIN, "medieval/citizenmale1_a");
+        b.define(ROLE, ROLE_TOWNSFOLK);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new PanicGoal(this, 1.4));
+        goalSelector.addGoal(2, new OpenDoorGoal(this, true));
+        goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.8));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+    }
+
+    public void setup(KingdomDef def, int role, String skin, BlockPos home, int homeRadius) {
+        entityData.set(KINGDOM, def.id());
+        entityData.set(ROLE, role);
+        entityData.set(SKIN, skin);
+        restrictTo(home, homeRadius);
+    }
+
+    public String kingdom() { return entityData.get(KINGDOM); }
+    public String skin() { return entityData.get(SKIN); }
+    public int role() { return entityData.get(ROLE); }
+    public boolean female() { return skin().contains("female"); }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag t) {
+        super.addAdditionalSaveData(t);
+        t.putString("Kingdom", kingdom());
+        t.putString("Skin", skin());
+        t.putInt("Role", role());
+        if (hasRestriction()) {
+            t.putLong("Home", getRestrictCenter().asLong());
+            t.putInt("HomeRadius", (int) getRestrictRadius());
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag t) {
+        super.readAdditionalSaveData(t);
+        entityData.set(KINGDOM, t.getString("Kingdom"));
+        if (t.contains("Skin")) entityData.set(SKIN, t.getString("Skin"));
+        entityData.set(ROLE, t.getInt("Role"));
+        if (t.contains("Home")) {
+            int r = t.getInt("HomeRadius");
+            if (t.getInt("Role") == ROLE_MERCHANT) r = Math.min(r, 12); // merchants from older versions wandered the whole core
+            restrictTo(BlockPos.of(t.getLong("Home")), r);
+        }
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return false;
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!(player instanceof ServerPlayer sp) || hand != InteractionHand.MAIN_HAND) return InteractionResult.sidedSuccess(level().isClientSide);
+        KingdomDef def = KingdomDefs.get(kingdom());
+        if (def == null) return InteractionResult.PASS;
+        KingdomsData data = KingdomsData.get(sp.server);
+        Status st = Reputation.status(data, sp, def);
+        if (st == Status.ENEMY) {
+            sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.npc_refuses", def.name()));
+            return InteractionResult.CONSUME;
+        }
+        if (role() == ROLE_MERCHANT && tradingPlayer == null) {
+            offers = buildOffers(def, st);
+            if (offers.isEmpty()) return InteractionResult.CONSUME;
+            setTradingPlayer(sp);
+            int pct = (int) Math.round(st.priceFactor * 100);
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} trades with {} merchant as {} (prices {}%)", sp.getGameProfile().getName(), def.id(), st, pct);
+            openTradingScreen(sp, Component.translatable("gui.dragonfall_kingdoms.merchant_title", getDisplayName(), st.label(), pct), 1);
+            return InteractionResult.CONSUME;
+        }
+        sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.npc_greeting", def.name(), st.label()));
+        Reputation.joinHint(data, sp, def);
+        return InteractionResult.CONSUME;
+    }
+
+    private static MerchantOffers buildOffers(KingdomDef def, Status st) {
+        MerchantOffers out = new MerchantOffers();
+        for (KingdomDef.Trade t : def.trades()) {
+            Item item = BuiltInRegistries.ITEM.getOptional(t.item()).orElse(null);
+            if (item == null || item == Items.AIR) continue;
+            if (t.buy()) {
+                int price = Math.max(1, (int) Math.ceil(t.price() * st.priceFactor));
+                ItemCost[] cost = coinsCost(price);
+                if (cost == null) continue;
+                out.add(new MerchantOffer(cost[0], Optional.ofNullable(cost[1]), new ItemStack(item, t.count()), 0, Integer.MAX_VALUE, 0, 0.0F));
+            } else {
+                // the kingdom buys from the player: citizens get the full price, others less
+                int price = Math.max(1, (int) Math.floor(t.price() / st.priceFactor));
+                ItemStack pay = coinsResult(price);
+                if (pay == null) continue;
+                out.add(new MerchantOffer(new ItemCost(item, t.count()), Optional.empty(), pay, 0, Integer.MAX_VALUE, 0, 0.0F));
+            }
+        }
+        return out;
+    }
+
+    private static Item coin(String id) {
+        return BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(id)).orElse(null);
+    }
+
+    /** Up to two coin stacks that cover the price (rounded up to the second coin). */
+    static ItemCost[] coinsCost(int price) {
+        if (coin(COINS[5][0]) == null) {
+            return new ItemCost[] {new ItemCost(Items.EMERALD, Math.min(64, Math.max(1, price / 8))), null};
+        }
+        for (int i = 0; i < COINS.length; i++) {
+            int v = Integer.parseInt(COINS[i][1]);
+            if (price < v && i < COINS.length - 1) continue;
+            int n = Math.min(64, price / v);
+            int rest = price - n * v;
+            ItemCost a = new ItemCost(coin(COINS[i][0]), n);
+            if (rest <= 0) return new ItemCost[] {a, null};
+            for (int j = i + 1; j < COINS.length; j++) {
+                int w = Integer.parseInt(COINS[j][1]);
+                if (rest >= w || j == COINS.length - 1) {
+                    return new ItemCost[] {a, new ItemCost(coin(COINS[j][0]), Math.min(64, (rest + w - 1) / w))};
+                }
+            }
+            return new ItemCost[] {a, null};
+        }
+        return null;
+    }
+
+    /** The largest coin that fits the price, as many as it divides (rounded down). */
+    static ItemStack coinsResult(int price) {
+        if (coin(COINS[5][0]) == null) return new ItemStack(Items.EMERALD, Math.min(64, Math.max(1, price / 8)));
+        for (String[] c : COINS) {
+            int v = Integer.parseInt(c[1]);
+            if (price >= v) return new ItemStack(coin(c[0]), Math.min(64, price / v));
+        }
+        return null;
+    }
+
+    // --- Merchant ---
+    @Override public void setTradingPlayer(Player p) { tradingPlayer = p; }
+    @Override public Player getTradingPlayer() { return tradingPlayer; }
+    @Override public MerchantOffers getOffers() { return offers; }
+    @Override public void overrideOffers(MerchantOffers o) { offers = o; }
+    @Override public int getVillagerXp() { return 0; }
+    @Override public void overrideXp(int xp) {}
+    @Override public boolean showProgressBar() { return false; }
+    @Override public SoundEvent getNotifyTradeSound() { return SoundEvents.VILLAGER_YES; }
+    @Override public boolean isClientSide() { return level().isClientSide; }
+    @Override public void notifyTradeUpdated(ItemStack stack) {}
+
+    @Override
+    public void notifyTrade(MerchantOffer offer) {
+        offer.increaseUses();
+        if (tradingPlayer instanceof ServerPlayer sp) {
+            KingdomDef def = KingdomDefs.get(kingdom());
+            if (def != null) Reputation.add(KingdomsData.get(sp.server), sp, def, KConfig.REP_TRADE.get());
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (tradingPlayer != null && (!tradingPlayer.isAlive() || tradingPlayer.distanceToSqr(this) > 64 || !(tradingPlayer.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu))) {
+            tradingPlayer = null;
+        }
+        if (tradingPlayer != null) getNavigation().stop();
+        if (!level().isClientSide && (tickCount + getId()) % 20 == 0) updateIdle();
+    }
+
+    private boolean idle;
+
+    /** Far from every player (48 blocks): no walking or looking around, so far townsfolk cost almost nothing. */
+    private void updateIdle() {
+        boolean far = level().getNearestPlayer(this, 48.0) == null;
+        if (far == idle) return;
+        idle = far;
+        if (far) {
+            goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+            goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
+            getNavigation().stop();
+        } else {
+            goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+            goalSelector.enableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK);
+        }
+    }
+}

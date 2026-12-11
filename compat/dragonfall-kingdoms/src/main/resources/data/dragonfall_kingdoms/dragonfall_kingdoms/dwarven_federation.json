@@ -1,0 +1,118 @@
+{
+  "faction_name": "Ironpeak Dwarven Federation",
+  "order": 2,
+  "style": "truedwarven",
+  "min_distance": 1800,
+  "max_distance": 2200,
+  "biomes": [
+    "#minecraft:is_mountain",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:meadow",
+    "minecraft:stony_shore"
+  ],
+  "max_height_diff": 14,
+  "core_radius": 100,
+  "territory_radius": 250,
+  "buffer_radius": 200,
+  "max_townsfolk": 8,
+  "max_soldiers": 10,
+  "population": 800,
+  "army": 260,
+  "joinable": true,
+  "soldier_source": "recruits",
+  "soldier_types": [
+    "recruits:recruit_shieldman",
+    "recruits:crossbowman",
+    "recruits:recruit"
+  ],
+  "skin_set": "default",
+  "color": "0xB87333",
+  "start_reputation": 0,
+  "origin_reputation": {
+    "neoorigins:dwarf": 60,
+    "neoorigins:stoneguard": 30,
+    "neoorigins:golem": 20,
+    "neoorigins:caveborn": 20,
+    "neoorigins:iron_monk": 15
+  },
+  "vampirism_reputation": {
+    "vampirism:vampire": -30
+  },
+  "buildings": [
+    "fundamentals/townhall3",
+    "fundamentals/tavern1",
+    "fundamentals/residence3",
+    "fundamentals/residence2",
+    "craftsmanship/storage/warehouse2",
+    "craftsmanship/metallurgy/blacksmith2",
+    "craftsmanship/metallurgy/blacksmith3",
+    "craftsmanship/luxury/baker2",
+    "military/barracks2",
+    "military/guardtower2",
+    "agriculture/horticulture/farmer2",
+    "decorations/deco/pond"
+  ],
+  "trades": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 4,
+      "price": 16,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 16,
+      "price": 8,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 16,
+      "price": 4,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:iron_pickaxe",
+      "count": 1,
+      "price": 64,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:anvil",
+      "count": 1,
+      "price": 160,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:diamond_pickaxe",
+      "count": 1,
+      "price": 512,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:raw_iron",
+      "count": 8,
+      "price": 16,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:raw_gold",
+      "count": 4,
+      "price": 20,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 8,
+      "price": 10,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:bread",
+      "count": 8,
+      "price": 6,
+      "type": "sell"
+    }
+  ]
+}

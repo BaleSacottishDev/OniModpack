@@ -1,0 +1,123 @@
+{
+  "faction_name": "Kingdom of Aldria",
+  "order": 1,
+  "style": "medievaloak",
+  "min_distance": 800,
+  "max_distance": 1000,
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "#minecraft:is_forest"
+  ],
+  "max_height_diff": 6,
+  "core_radius": 100,
+  "territory_radius": 250,
+  "buffer_radius": 200,
+  "max_townsfolk": 8,
+  "max_soldiers": 10,
+  "population": 1200,
+  "army": 320,
+  "joinable": true,
+  "soldier_source": "recruits",
+  "soldier_types": [
+    "recruits:recruit",
+    "recruits:recruit_shieldman",
+    "recruits:bowman",
+    "recruits:crossbowman"
+  ],
+  "skin_set": "medieval",
+  "color": "0xE8C547",
+  "start_reputation": 10,
+  "origin_reputation": {
+    "neoorigins:human": 20,
+    "dragonfall:vampire_hunter": 25,
+    "neoorigins:vampire": -60,
+    "neoorigins:revenant": -40,
+    "neoorigins:skeleton": -40,
+    "neoorigins:necromancer": -40,
+    "neoorigins:wraith": -30
+  },
+  "vampirism_reputation": {
+    "vampirism:vampire": -80,
+    "vampirism:hunter": 25
+  },
+  "buildings": [
+    "fundamentals/townhall3",
+    "decorations/misc/towncenter",
+    "fundamentals/tavern1",
+    "fundamentals/residence3",
+    "fundamentals/residence2",
+    "fundamentals/residence3",
+    "craftsmanship/storage/warehouse2",
+    "craftsmanship/luxury/baker2",
+    "craftsmanship/metallurgy/blacksmith2",
+    "military/barracks2",
+    "military/guardtower2",
+    "military/guardtower2",
+    "agriculture/horticulture/farmer2",
+    "decorations/misc/bigwell1"
+  ],
+  "trades": [
+    {
+      "item": "minecraft:bread",
+      "count": 6,
+      "price": 8,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 4,
+      "price": 12,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:arrow",
+      "count": 16,
+      "price": 8,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:shield",
+      "count": 1,
+      "price": 48,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:iron_sword",
+      "count": 1,
+      "price": 64,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:saddle",
+      "count": 1,
+      "price": 96,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 16,
+      "price": 4,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:bread",
+      "count": 8,
+      "price": 6,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 8,
+      "price": 8,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 4,
+      "price": 12,
+      "type": "sell"
+    }
+  ]
+}

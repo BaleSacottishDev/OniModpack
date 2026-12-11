@@ -1,0 +1,114 @@
+{
+  "faction_name": "The Night Dynasty",
+  "order": 3,
+  "style": "medievaldarkoak",
+  "min_distance": 3300,
+  "max_distance": 3700,
+  "biomes": [
+    "minecraft:dark_forest",
+    "vampirism:vampire_forest",
+    "#minecraft:is_taiga",
+    "minecraft:swamp"
+  ],
+  "max_height_diff": 8,
+  "core_radius": 100,
+  "territory_radius": 250,
+  "buffer_radius": 200,
+  "max_townsfolk": 8,
+  "max_soldiers": 10,
+  "population": 600,
+  "army": 400,
+  "joinable": true,
+  "soldier_source": "recruits",
+  "soldier_types": [
+    "recruits:recruit",
+    "recruits:bowman",
+    "recruits:recruit_shieldman"
+  ],
+  "skin_set": "undead",
+  "color": "0x8B1E3F",
+  "start_reputation": -60,
+  "origin_reputation": {
+    "neoorigins:vampire": 110,
+    "neoorigins:revenant": 40,
+    "neoorigins:wraith": 40,
+    "neoorigins:necromancer": 40,
+    "neoorigins:skeleton": 30,
+    "dragonfall:vampire_hunter": -100,
+    "neoorigins:human": -10
+  },
+  "vampirism_reputation": {
+    "vampirism:vampire": 110,
+    "vampirism:hunter": -100
+  },
+  "buildings": [
+    "fundamentals/townhall3",
+    "decorations/misc/bigwell1",
+    "fundamentals/tavern1",
+    "fundamentals/residence3",
+    "fundamentals/residence2",
+    "fundamentals/residence3",
+    "craftsmanship/storage/warehouse2",
+    "craftsmanship/metallurgy/blacksmith2",
+    "military/barracks2",
+    "military/guardtower2",
+    "military/guardtower2",
+    "agriculture/horticulture/farmer2"
+  ],
+  "trades": [
+    {
+      "item": "vampirism:blood_bottle",
+      "count": 4,
+      "price": 8,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 2,
+      "price": 48,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 4,
+      "price": 32,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 8,
+      "price": 16,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "count": 8,
+      "price": 16,
+      "type": "buy"
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "count": 16,
+      "price": 4,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:bone",
+      "count": 16,
+      "price": 6,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:spider_eye",
+      "count": 8,
+      "price": 6,
+      "type": "sell"
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 4,
+      "price": 24,
+      "type": "sell"
+    }
+  ]
+}

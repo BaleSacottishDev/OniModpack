@@ -1,6 +1,6 @@
 # Mod list
 
-233 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+234 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -18,12 +18,13 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [MineColonies](https://www.curseforge.com/projects/245506) | LDTTeam (Raycoms, OrionOnline, someaddon) | สร้างอาณานิคมที่ชาวบ้านทำงานจริง อัปเกรด Town Hall ไปทีละขั้น | 1.1.1420 | both | curseforge |
 | [Sable](https://modrinth.com/project/T9PomCSv) | ryanhcode | ไลบรารีโครงสร้างบล็อกที่เคลื่อนที่ได้ (sub-level) ซึ่ง Aeronautics ใช้ | 2.0.6+mc1.21.1 | both | modrinth |
 
-## Races & factions (เผ่าและฝ่ายต่าง ๆ) (9)
+## Races & factions (เผ่าและฝ่ายต่าง ๆ) (10)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Guard Villagers](https://modrinth.com/project/H1sntfo8) | seymourimadeit | เพิ่มทหารยามประจำหมู่บ้าน ช่วยป้องกันมอนสเตอร์และการบุกของ Illager | 2.4.13 | both | modrinth |
 | [Illager Invasion](https://modrinth.com/project/jSV9w0J5) | Fuzs | Illager แบบใหม่ เช่น Firecaller, Necromancer, Sorcerer และบอส Invoker (พอร์ตจาก Illager Expansion) | v21.1.6-1.21.1-NeoForge | both | modrinth |
+| [Illager Siege Weapons](https://modrinth.com/project/48wSZ5DR) | SuperWarioModTeam | อาวุธล้อมเมืองของ Illager (เครื่องยิงหิน บัลลิสตา ไม้กระทุ้งประตู หอคอยล้อม) เกิดเป็นค่ายในโลก แพ็กปรับให้เกิดห่างกันมาก (ราว 1 แห่งต่อ 1,500 บล็อก) | 1.0.0 | both | modrinth |
 | [Kobolds](https://modrinth.com/project/ufaxN0Ay) | Jusey1 | เผ่ามนุษย์กิ้งก่าตัวเล็กอาศัยใต้ดิน ค้าขายกับผู้เล่นได้ และชอบอเมทิสต์ | 4.0.3 | both | modrinth |
 | [Mowzie's Mobs](https://modrinth.com/project/BFbX9xcm) | BobMowzie | สัตว์และบอสที่ AI โดดเด่น เช่น เผ่า Umvuthana กับ Umvuthi, Ferrous Wroughtnaut, Frostmaw | 1.8.2 | both | modrinth |
 | [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.44+1.21.1 | both | modrinth |

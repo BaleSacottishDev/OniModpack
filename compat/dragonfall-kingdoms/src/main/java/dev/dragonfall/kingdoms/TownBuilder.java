@@ -1,0 +1,312 @@
+package dev.dragonfall.kingdoms;
+
+import com.ldtteam.structurize.blueprints.v1.Blueprint;
+import com.ldtteam.structurize.util.BlockInfo;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Pastes a kingdom's buildings a few hundred blocks per tick. Progress (building index + block cursor)
+ * is saved, so a restart continues where it stopped. Chunks are loaded with a short-lived ticket and
+ * the builder waits until they are ready instead of generating them on the main thread.
+ */
+public final class TownBuilder {
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("dragonfall_kingdoms", Comparator.comparingLong(ChunkPos::toLong), 100);
+    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+    private static final int MAX_FILL_DOWN = 8;
+    private static long busyNanos, maxNanos, busyTicks;
+
+    /** Works on one unfinished kingdom per call. Returns true while something is left to build. */
+    public static boolean tick(ServerLevel level, KingdomsData data) {
+        for (KingdomsData.State s : data.kingdoms.values()) {
+            if (!s.placed() || s.built) continue;
+            KingdomDef def = KingdomDefs.get(s.id);
+            if (def == null) continue;
+            int trigger = KConfig.BUILD_TRIGGER_DISTANCE.get();
+            if (trigger > 0 && !playerNear(level, s.center, trigger)) continue;
+            long t0 = System.nanoTime();
+            step(level, data, s, def);
+            long dt = System.nanoTime() - t0;
+            busyNanos += dt;
+            maxNanos = Math.max(maxNanos, dt);
+            busyTicks++;
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean playerNear(ServerLevel level, BlockPos c, int dist) {
+        double d2 = (double) dist * dist;
+        for (var p : level.players()) {
+            double dx = p.getX() - c.getX(), dz = p.getZ() - c.getZ();
+            if (dx * dx + dz * dz <= d2) return true;
+        }
+        return false;
+    }
+
+    private static void step(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        if (s.buildIndex >= s.layout.size()) {
+            s.built = true;
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished building ({} buildings, {} ticks, avg {} ms, max {} ms per tick)", s.id, s.layout.size(),
+                    busyTicks, busyTicks == 0 ? 0 : busyNanos / busyTicks / 1_000_000, maxNanos / 1_000_000);
+            busyNanos = 0;
+            maxNanos = 0;
+            busyTicks = 0;
+            return;
+        }
+        KingdomsData.Planned p = s.layout.get(s.buildIndex);
+        long tA = System.nanoTime();
+        Blueprint bp = Blueprints.load(def.style(), p.blueprint(), level.registryAccess());
+        long tLoad = System.nanoTime() - tA;
+        if (bp == null) {
+            nextBuilding(data, s);
+            return;
+        }
+        int sx = bp.getSizeX(), sz = bp.getSizeZ();
+        // keep the footprint's chunks loaded and wait (without blocking) until they are generated
+        // (plus the slope ring around it, or the third pass would load chunks on the main thread)
+        int minCX = (p.origin().getX() - BLEND) >> 4, maxCX = (p.origin().getX() + sx - 1 + BLEND) >> 4;
+        int minCZ = (p.origin().getZ() - BLEND) >> 4, maxCZ = (p.origin().getZ() + sz - 1 + BLEND) >> 4;
+        ChunkPos mid = new ChunkPos((minCX + maxCX) >> 1, (minCZ + maxCZ) >> 1);
+        // the smallest square of full chunks that covers the footprint
+        int radius = Math.max(Math.max(maxCX - mid.x, mid.x - minCX), Math.max(maxCZ - mid.z, mid.z - minCZ));
+        if (level.getGameTime() % 20 == 0 || s.blockCursor == 0) level.getChunkSource().addRegionTicket(TICKET, mid, radius, mid);
+        for (int x = minCX; x <= maxCX; x++) {
+            for (int z = minCZ; z <= maxCZ; z++) {
+                if (level.getChunkSource().getChunkNow(x, z) == null) return; // hasChunk() is true before generation ends
+            }
+        }
+        if (p.origin().getY() == TownPlanner.UNSET_Y) {
+            int ground = groundY(level, p.origin().getX(), p.origin().getZ(), sx, sz);
+            BlockPos origin = new BlockPos(p.origin().getX(), ground - groundLayer(bp), p.origin().getZ());
+            p = new KingdomsData.Planned(p.blueprint(), origin);
+            s.layout.set(s.buildIndex, p);
+            data.setDirty();
+        }
+        long tB = System.nanoTime();
+        long tPre = tB - tA;
+        List<BlockInfo> blocks = bp.getBlockInfoAsList();
+        long tList = System.nanoTime() - tB;
+        int n = blocks.size();
+        int budget = KConfig.BLOCKS_PER_TICK.get();
+        int work = budget * 4; // also bounds the cheap "already right" checks
+        long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L; // also a time cap, block updates can be slow in a big pack
+        while (budget > 0 && work-- > 0 && s.blockCursor < n * 2) {
+            if (System.nanoTime() > deadline) break;
+            int pass = s.blockCursor / n;
+            BlockInfo info = blocks.get(s.blockCursor % n);
+            s.blockCursor++;
+            BlockState state = info.getState();
+            if (state == null) continue;
+            boolean late = needsSupport(state);
+            if ((pass == 0) == late) continue;
+            BlockPos pos = p.origin().offset(info.getPos());
+            if (place(level, pos, state, info, info.getPos().getY() == 0)) budget--;
+        }
+        long tLoop = System.nanoTime() - tB;
+        // third pass: slope the ground around the footprint so buildings don't stand on cliffs or pillars
+        if (s.blockCursor >= n * 2) {
+            int ground = p.origin().getY() + groundLayer(bp);
+            int[][] ring = ring(sx, sz);
+            int cols = 0;
+            while (budget > 0 && s.blockCursor < n * 2 + ring.length && cols++ < 64) {
+                if (System.nanoTime() > deadline) break;
+                int[] c = ring[s.blockCursor - n * 2];
+                s.blockCursor++;
+                budget -= blend(level, p.origin().getX() + c[0], p.origin().getZ() + c[1], ground, c[2]);
+            }
+        }
+        long total = System.nanoTime() - tA;
+        if (total > 50_000_000L) {
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow build tick {} ms ({} {}: load {} pre {} list {} loop {} ms, cursor {})", total / 1_000_000, s.id, p.blueprint(), tLoad / 1_000_000, tPre / 1_000_000, tList / 1_000_000, tLoop / 1_000_000, s.blockCursor);
+        }
+        data.setDirty();
+        if (s.blockCursor >= n * 2 + ring(sx, sz).length) nextBuilding(data, s);
+    }
+
+    private static final int BLEND = 5;
+    private static final int MAX_BLEND_DEPTH = 12;
+
+    /** Columns around a footprint (relative x, z, distance 1..BLEND), nearest ring first. */
+    private static int[][] ring(int sx, int sz) {
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        for (int d = 1; d <= BLEND; d++) {
+            for (int x = -d; x < sx + d; x++) {
+                for (int z = -d; z < sz + d; z++) {
+                    int dx = x < 0 ? -x : Math.max(0, x - sx + 1), dz = z < 0 ? -z : Math.max(0, z - sz + 1);
+                    if (Math.max(dx, dz) == d) out.add(new int[]{x, z, d});
+                }
+            }
+        }
+        return out.toArray(new int[0][]);
+    }
+
+    /** Natural ground that may be dug away or covered; anything else (other buildings, ores in walls) stops the column. */
+    private static boolean natural(BlockState st) {
+        return st.isAir() || st.canBeReplaced() || st.is(net.minecraft.tags.BlockTags.DIRT) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                || st.is(net.minecraft.tags.BlockTags.SAND) || st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(Blocks.GRAVEL)
+                || st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.CLAY) || st.is(Blocks.TERRACOTTA);
+    }
+
+    /** Moves one column's surface to within d blocks of the building's ground level. Returns blocks changed. */
+    private static int blend(ServerLevel level, int x, int z, int ground, int d) {
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+        int changed = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, top, z);
+        if (top > ground + d) {
+            int limit = Math.max(ground + d, top - MAX_BLEND_DEPTH);
+            for (int y = top; y > limit; y--) {
+                m.setY(y);
+                BlockState st = level.getBlockState(m);
+                if (!natural(st)) return changed;
+                if (!st.isAir()) { level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS); changed++; }
+            }
+            m.setY(limit);
+            if (level.getBlockState(m).is(Blocks.DIRT) || level.getBlockState(m).is(Blocks.STONE)) { level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS); changed++; }
+        } else if (top < ground - d) {
+            int limit = Math.min(ground - d, top + MAX_BLEND_DEPTH);
+            if (level.getBlockState(m).is(Blocks.GRASS_BLOCK)) { level.setBlock(m, Blocks.DIRT.defaultBlockState(), FLAGS); changed++; }
+            for (int y = top + 1; y <= limit; y++) {
+                m.setY(y);
+                BlockState st = level.getBlockState(m);
+                if (!st.canBeReplaced()) return changed;
+                level.setBlock(m, y == limit ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.DIRT.defaultBlockState(), FLAGS);
+                changed++;
+            }
+        }
+        return Math.max(1, changed);
+    }
+
+    private static void nextBuilding(KingdomsData data, KingdomsData.State s) {
+        s.buildIndex++;
+        s.blockCursor = 0;
+        data.setDirty();
+    }
+
+    private static final java.util.Set<String> TERRAIN = java.util.Set.of("grass_block", "dirt", "podzol", "coarse_dirt", "dirt_path",
+            "mycelium", "rooted_dirt", "moss_block", "sand", "red_sand", "gravel", "snow_block", "mud");
+
+    /**
+     * The blueprint layer that sits at ground level (its top surface = the world's ground block).
+     * Uses the blueprint's "groundlevel" tag like Structurize does; without it, the layer (up to the hut's) that
+     * holds the most grass/dirt-like blocks; without those, the layer just under the hut block.
+     */
+    static int groundLayer(Blueprint bp) {
+        int anchor = bp.getPrimaryBlockOffset().getY();
+        try {
+            BlockPos tag = com.ldtteam.structurize.blueprints.v1.BlueprintTagUtils.getFirstPosForTag(bp, "groundlevel");
+            if (tag != null) return Math.max(0, Math.min(bp.getSizeY() - 1, anchor + tag.getY()));
+        } catch (Throwable ignored) {
+            // older/newer Structurize: fall through to the heuristic
+        }
+        int[] terrain = new int[anchor + 2];
+        for (BlockInfo info : bp.getBlockInfoAsList()) {
+            int y = info.getPos().getY();
+            if (y > anchor + 1 || info.getState() == null) continue;
+            if (TERRAIN.contains(BuiltInRegistries.BLOCK.getKey(info.getState().getBlock()).getPath())) terrain[y]++;
+        }
+        int best = -1;
+        for (int y = 0; y < terrain.length; y++) {
+            if (terrain[y] >= 10 && (best < 0 || terrain[y] >= terrain[best])) best = y;
+        }
+        return best >= 0 ? best : Math.max(0, anchor - 1);
+    }
+
+    /** Median surface height under the footprint (top solid block, leaves ignored). */
+    private static int groundY(ServerLevel level, int x0, int z0, int sx, int sz) {
+        int[] hs = new int[9];
+        int i = 0;
+        for (int a = 0; a < 3; a++) {
+            for (int b = 0; b < 3; b++) {
+                int x = x0 + (sx - 1) * a / 2, z = z0 + (sz - 1) * b / 2;
+                hs[i++] = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            }
+        }
+        Arrays.sort(hs);
+        return hs[4];
+    }
+
+    /** Torches, doors, plants, carpets and the like go in the second pass, after their support exists. */
+    private static boolean needsSupport(BlockState state) {
+        if (state.isAir()) return false;
+        if (!state.getFluidState().isEmpty()) return true;
+        if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) return true;
+        return !state.canOcclude() && state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty();
+    }
+
+    private static boolean place(ServerLevel level, BlockPos pos, BlockState state, BlockInfo info, boolean bottom) {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        String ns = id.getNamespace(), path = id.getPath();
+        if (ns.equals("structurize")) {
+            switch (path) {
+                case "blocksubstitution":
+                    return false; // keep whatever the world has
+                case "blocksolidsubstitution":
+                    state = Blocks.DIRT.defaultBlockState();
+                    if (!level.getBlockState(pos).canBeReplaced()) return false;
+                    break;
+                case "blockfluidsubstitution":
+                    state = Blocks.WATER.defaultBlockState();
+                    break;
+                case "blocktagsubstitution":
+                    state = Blocks.AIR.defaultBlockState();
+                    break;
+                default:
+                    break;
+            }
+        } else if (ns.equals("minecolonies") && (path.startsWith("blockhut") || path.equals("blockconstructiontape")
+                || path.equals("blockwaypoint") || path.contains("decorationcontroller") || path.equals("blockpostbox"))) {
+            // colony-only blocks would need a real colony
+            state = Blocks.AIR.defaultBlockState();
+        }
+        if (level.getBlockState(pos) == state) return false;
+        if (!level.setBlock(pos, state, FLAGS)) return false;
+        if (bottom && !state.isAir()) fillBelow(level, pos.below());
+        if (info.hasTileEntityData() && state.hasBlockEntity()) {
+            BlockEntity be = level.getBlockEntity(pos);
+            if (be != null) {
+                try {
+                    CompoundTag t = info.getTileEntityData().copy();
+                    t.remove("Items"); // no free loot in kingdom chests
+                    t.putInt("x", pos.getX());
+                    t.putInt("y", pos.getY());
+                    t.putInt("z", pos.getZ());
+                    be.loadWithComponents(t, level.registryAccess());
+                    be.setChanged();
+                } catch (Exception e) {
+                    DragonfallKingdoms.LOG.debug("[Dragonfall] kingdoms: block entity at {} skipped: {}", pos, e.toString());
+                }
+            }
+        }
+        return true;
+    }
+
+    /** Stops buildings from floating over a dip: fills air/water under the bottom layer. */
+    private static void fillBelow(ServerLevel level, BlockPos pos) {
+        for (int i = 0; i < MAX_FILL_DOWN; i++) {
+            BlockState below = level.getBlockState(pos);
+            if (!below.canBeReplaced()) return;
+            level.setBlock(pos, i < 2 ? Blocks.DIRT.defaultBlockState() : Blocks.STONE.defaultBlockState(), FLAGS);
+            pos = pos.below();
+        }
+    }
+
+    private TownBuilder() {}
+}
