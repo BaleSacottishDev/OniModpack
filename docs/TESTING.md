@@ -127,3 +127,14 @@ log ทั้งหมดโหลดได้จาก artifact `server-smoke-t
 - [ ] Both View Details buttons show powers/keybinds; scroll and Back to Results preserve the pair and counter.
 - [ ] Summaries slide out before reroll; third roll stays unavailable.
 - [ ] New players get no free Origin Orb. Existing orbs remain in inventory.
+
+## Outdoor spawn balance (v0.12.5)
+
+- Compare ordinary plains and a dark forest through a full day/night cycle, with equal difficulty and similar loaded area. Existing mobs are not cleared by this update. Record visible mob types/counts rather than judging spawn weights as percentages.
+- Verify Born in Chaos encounters still occur in their assigned habitats: forest (spiders/hounds/lumberjack/swarmer), marsh (flies/decaying zombies), cold (Krampus), water (fish/fisherman), forest (pumpkins), haunted dark forest/swamp/badlands (remaining undead/spirits). All modified biome selections intersect the Overworld. Mod-specific placement/time/season checks still apply.
+- Confirm Bone Imp, Firelight, Seared Spirit and Thornshell Crab retain their original biome rules, and vanilla mobs/Mowzie mobs/patrols retain their settings. Summoned combat reinforcements are unchanged.
+- Bones Uprising uses weights 20/10/20 and groups 1–2. Dark forest is the mandatory valid fallback. Badlands remain excluded by the original blacklist; optional modded forest IDs can extend habitat when present.
+- Graveyard Revenants use groups 1–3; random horde events are disabled. Structures and encounters placed within them remain available.
+- Check server/client logs for unknown biome tags, failed datapack loading or config corrections. Restart to apply COMMON configs on both sides. Human density/difficulty testing is required; smoke tests do not measure encounter balance.
+
+Regenerate biome overrides with `python tools/gen_spawn_rules.py`; optionally audit pinned source inputs with `--verify-jar <Born-in-Chaos-1.7.6.jar>`.
