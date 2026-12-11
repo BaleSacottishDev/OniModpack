@@ -101,6 +101,10 @@ file = "config/neoorigins/content.toml"
 hash = "6f09de515d914114c7f3243d4b4de2923b1e5fa676614b49da85a448dad7df07"
 
 [[files]]
+file = "config/recruits-client.toml"
+hash = "997c4be5c44d2ecc8e766368ee930d0654bed408960b30cafff44558ff2f3a00"
+
+[[files]]
 file = "config/xaerohud.txt"
 hash = "c65a854f97e040be431aa46c354402b18595f6e38a6d07524ff384ef28200608"
 
@@ -1584,11 +1588,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "ad1efcb1f48a3983a1d1e3e3b0816d400dbb189404c4282c56eb5a6ac969cfa7"
+hash = "249626ff3f5d4691dff69a3b9041f9ad752eaee002eaef401422ca7e479108e7"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "06a038781b6a356334fd9a2a24657886205e71283d0627a2b211cb26694baeab"
+hash = "6edc3c95269ea026a5c6b7612f872ecc3b75e9dfca01a76e8e60460f7aee739f"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
