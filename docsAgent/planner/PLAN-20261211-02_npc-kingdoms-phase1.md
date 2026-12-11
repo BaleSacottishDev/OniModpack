@@ -1,0 +1,88 @@
+# PLAN-20261211-02 — NPC Kingdoms add-on, phase 1 (foundation)
+
+สถานะ: draft
+วันที่: 2026-12-11
+ผู้ขอ: Sacottish (project thread "Build NPC kingdoms add-on"; approved design direction and "แตก branch จาก main (v0.12.5)")
+Branch: claude/project-thread-517jou (from main f0c673e, v0.12.5)
+Design doc: https://claude.ai/artifact/1weVA9oajm7KKsUbX6AGbR
+เวอร์ชันเป้าหมาย: test builds `0.13.0-kingdoms.N` (pre-release only, never the server mirror). Final release to main = 0.13.0 after all phases pass (minor: new system). Reserve 0.13.0 in STATE.
+
+## เป้าหมาย
+
+A new pack-made Java mod `dragonfall_kingdoms` (in `compat/dragonfall-kingdoms/`) that adds 4 NPC kingdoms to the world. Phase 1 is the playable foundation, no economy simulation yet:
+
+- 4 kingdoms, defined as data (JSON in the mod, overridable by datapack): Human Kingdom (friendly, ~800-1,000 blocks from spawn), Dwarven Guild Federation (neutral, ~2,000, mountains), Night Dynasty / vampires (hostile but joinable, ~3,500, dark forest/swamp), Illager Horde / barbarians (shared threat, capital 2,500-3,500 + small camps). Placeholder names; final Thai names chosen later (Q-free, data only).
+- Placement: random point on each kingdom's distance ring around world spawn (any direction, by seed), min ~1,500 blocks between kingdoms, flat-ish land, preferred biomes, no overlap with other structures. Auto-placement only in a **new** world (or when enabled in config); existing worlds use admin command `/kingdoms place <id> [x z]`.
+- Buildings: MineColonies blueprints only (no custom buildings). Each kingdom uses a different MineColonies style available in the pack's MineColonies 1.1.1420 (style list verified at build time). Pasted gradually (block budget per tick).
+- Territory: core (~100 blocks) protected (non-members cannot break/place), governed territory (~250, claimed through Recruits claims), buffer (+200, warning + reputation penalty for founding a colony there). Placing a MineColonies town hall inside a kingdom's territory is cancelled.
+- NPCs: at most ~30 live NPCs per kingdom (config), soldiers are Recruits units in a Recruits faction per kingdom; townsfolk are lightweight vanilla-based NPCs. Kingdom data stores large abstract numbers (population/army in hundreds or thousands); live NPCs are representatives. Phase 1 stores and displays the numbers; reinforcement waves come in phase 3.
+- Player status per kingdom: enemy / stranger (default) / citizen / noble / ruler, driven by reputation. Starting reputation from Neo Origins race and Vampirism faction (vampire player = stranger at Night Dynasty, hunter = enemy). Phase 1: rep gains/losses from killing kingdom NPCs/soldiers, trading, joining as citizen (command/charter); noble/ruler reachable by admin command only (earned paths in phase 2/3).
+- Shop: one merchant per kingdom using the pack coin item (`dragonfall:coins` items as used by `dragonfall_coins.js`), prices scaled by status.
+- HUD: entering/leaving territory shows a title/actionbar "Entering the lands of …" + your status (server-sent, no client script).
+- Dragon friendly fire: cancel direct damage (breath, bite, stomp) from a tamed Ice and Fire dragon to players, recruits and pets in the owner's Recruits faction/team. Fire left on the ground is not covered (agreed).
+- Commands: `/kingdoms list|info|status`, admin `/kingdoms place|remove|rep set|status set|reload`.
+- Illager Siege Weapons 1.0.0 (Modrinth, NeoForge 1.21.1, no deps, worldgen structures with illager guards) added to the pack to give the Illager Horde siege engines in the world (user: "ถ้ามีใช้ได้").
+- Test releases are clearly labelled and never reach the live server.
+
+Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quests chapter (phase 2); raids, diplomacy, war/siege integration, conquest (phase 3); staged town growth (phase 4). World pre-generation is a separate thread.
+
+## Tasks
+
+- [ ] T1: CI safety first. `.github/workflows/build.yml`: run "Publish pack for auto-updating servers" only when `github.ref == 'refs/heads/main'`; when the version contains `-kingdoms`, release name `[ทดสอบ Addon อาณาจักร] Onitensei Empires v…` and a warning line at the top of the body. Verify `scripts/build.sh`/`publish-pack.sh` handle a version string with a `-kingdoms.N` suffix (read only; change only if they break).
+- [ ] T2: New mod skeleton `compat/dragonfall-kingdoms/` (NeoForge 21.1.268, moddev 2.0.107, Java 21, like `compat/character-dice`), modid `dragonfall_kingdoms`, LICENSE, README. compileOnly: Villager Recruits 1.15.2, Vampirism 1.10.13, Neo Origins 2.2.44 (Modrinth maven); MineColonies 1.1.1420 + Structurize 1.0.840 via cursemaven (CurseForge-only mods). Optional mods (Vampirism, Neo Origins, Ice and Fire) accessed behind `ModList.isLoaded` guards.
+- [ ] T3: New workflow `.github/workflows/kingdoms-build.yml` modelled on `compat-build.yml`: build the jar, copy into `pack/mods/`, `packwiz refresh`, commit `[skip ci]`.
+- [ ] T4: Kingdom data model + JSON definitions (4 kingdoms: id, placeholder names th/en, style, distance ring, biome prefs, territory radii, NPC caps, starting relations, race/faction rep modifiers, shop table). `SavedData` for kingdom state (position, abstract population/army numbers, placement progress) and per-player reputation/status.
+- [ ] T5: Placement: site search on the ring (flatness, biome, structure overlap), new-world auto-placement (config default: on for new worlds, off for existing), admin `/kingdoms place`. Gradual blueprint pasting of the MineColonies style buildings with a per-tick block budget, resumable across restarts.
+- [ ] T6: Territory: core protection events, Recruits claim creation for the governed territory, buffer warnings, cancel MineColonies town-hall placement inside territory, enter/leave title + status.
+- [ ] T7: NPCs: Recruits faction per kingdom + soldier spawning up to cap; townsfolk NPCs up to cap; respawn slowly from the abstract numbers. Illager Horde uses Illager Invasion units instead of Recruits.
+- [ ] T8: Reputation/status: thresholds, starting values from Neo Origins race and Vampirism faction, rep changes (kill/trade/join), citizen join, Illager Horde special case (no citizenship), commands.
+- [ ] T9: Merchants with coin prices scaled by status.
+- [ ] T10: Dragon friendly-fire guard (`LivingIncomingDamageEvent`, Ice and Fire tamed dragon owner vs victim's team/faction).
+- [ ] T11: Add Illager Siege Weapons to `mods.csv` (modrinth, project 48wSZ5DR, version faqzzhHf, side both) + `tools/mod_info.tsv`; run `scripts/sync-mods.sh` and `python3 tools/gen_modlist.py`.
+- [ ] T12: Config (TOML server config): distances, radii, NPC caps, block budget, auto-place toggle, rep thresholds.
+- [ ] T13: Docs: `docs/THEME.md` section for the kingdoms; admin guide `docs/KINGDOMS.md` (commands, config, existing-world placement).
+- [ ] T14: bump `pack/pack.toml` version to `0.13.0-kingdoms.1`.
+- [ ] T15: run generators (`scripts/sync-mods.sh`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`) and `tools/agent_check.sh` until it passes. Local Java compile is attempted; if cursemaven is blocked in the agent network the MineColonies-dependent classes are compiled only by CI (see Q2).
+- [ ] T16: Client test: not triggered automatically (no `ci/client-test.txt` line); the human tests the client with the pre-release `.mrpack` in Prism.
+
+## ไฟล์ที่จะแตะ
+
+- `.github/workflows/build.yml` — mirror publish only on main; test-release labelling (sensitive)
+- `.github/workflows/kingdoms-build.yml` — new (sensitive)
+- `compat/dragonfall-kingdoms/**` — new mod source (sensitive)
+- `pack/mods/dragonfall_kingdoms-*.jar` + its packwiz metadata — written by CI (T3)
+- `mods.csv`, `tools/mod_info.tsv` — Illager Siege Weapons
+- `pack/mods/*.pw.toml`, `pack/index.toml` — generated by `scripts/sync-mods.sh` / packwiz
+- `docs/MODLIST.md` — generated
+- `pack/kubejs/server_scripts/dragonfall_selfcheck.js` — generated, if ids change
+- `pack/config/dragonfall_kingdoms-server.toml` or `pack/defaultconfigs/` — defaults if they differ from code defaults
+- `docs/THEME.md`, `docs/KINGDOMS.md`
+- `pack/pack.toml` — version only
+- `docsAgent/STATE.md`, this plan
+
+## กระทบโลก/เซิร์ฟเวอร์เดิม
+
+- Test builds do not reach the live server (T1). Nothing changes on the server until a later merge to main.
+- When eventually shipped: kingdoms auto-place only in new worlds; existing worlds need an admin command. Buildings are pasted into the world (worldgen-like), so placement is permanent; removal command clears kingdom data but not blocks (to decide in phase 4).
+- Illager Siege Weapons adds worldgen structures in new chunks only (sensitive scope: worldgen mod). Already generated chunks are unaffected.
+- Removing the add-on later would leave Recruits factions/claims it created and the pasted buildings.
+
+## ความเสี่ยง
+
+- R1: MineColonies/Structurize are CurseForge-only; their jars cannot be fetched in the agent network (cursemaven/forgecdn blocked). Code that touches them may only compile in CI, slowing iteration.
+- R2: Recruits has no formal API; we call public classes (`RecruitsFactionManager`, `RecruitsClaimManager`, `RecruitsDiplomacyManager`, `ClaimEvent`). A Recruits update can break this; pin 1.15.2.
+- R3: Pasting MineColonies blueprints outside a real colony: blueprint loading/paste API must be verified; huts may expect a colony and show warnings when clicked. Fallback: strip hut blocks to their decorative equivalent when pasting.
+- R4: Placement in modded worldgen (Towns and Towers, Cataclysm structures, etc.) may fail to find flat spots; search widens and logs `[Dragonfall] kingdom ... placement failed`.
+- R5: Server performance when a kingdom is pasted; per-tick budget + spark measurement in the test guide.
+- R6: Illager Siege Weapons is All-Rights-Reserved licensed but explicitly allows modpack use (Modrinth page); spawn frequency unknown, may need a config/datapack override.
+- R7: Version string `0.13.0-kingdoms.N` in tooling (build.sh, publish-pack.sh, agent_check.sh) not tested yet.
+
+## คำถาม Q (คนต้องตอบก่อน approved)
+
+- Q1 (sensitive scope `compat/**`, `.github/workflows/**`): approve the new Java mod `compat/dragonfall-kingdoms/`, the new workflow `kingdoms-build.yml`, and the `build.yml` change so only `main` publishes to the server mirror?
+- Q2: MineColonies jars cannot be downloaded in this agent environment. Either (a) allow `cursemaven.com` in the environment's network settings so the mod compiles locally, or (b) accept that MineColonies-dependent code compiles only in CI. Recommended: (a).
+- Q3 (sensitive scope worldgen): approve adding Illager Siege Weapons 1.0.0 (adds illager siege-engine structures in Plains, Snowy Plains, Desert, Savanna, Taiga; new chunks only)?
+- Q4: Phase 1 towns are not real MineColonies colonies (no colony owner, no MineColonies citizen AI); they are MineColonies buildings + lightweight NPCs + Recruits soldiers, which keeps NPCs within ~30 and avoids needing a fake owner. OK?
+- Q5: Mod side: server-side logic but installed on both client and server (side `both`) like the other compat mods. OK?
+
+## บันทึก build (จะเพิ่มตอน /build)

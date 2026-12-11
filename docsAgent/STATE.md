@@ -6,14 +6,15 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (PLAN-20261211-01 outdoor spawn testing; prior plan rows retained)
-- Active plan: PLAN-20261211-01 (testing; outdoor spawn balance). Prior plan rows retained.
-- เวอร์ชันแพ็กล่าสุดบน main: 0.11.5
+- Active plan: PLAN-20261211-02 (draft; NPC Kingdoms add-on phase 1, waiting for human approval). PLAN-20261211-01 (testing; outdoor spawn balance). Prior plan rows retained.
+- เวอร์ชันแพ็กล่าสุดบน main: 0.12.5
 - เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05
 
 ## ตารางแผน
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
+| PLAN-20261211-02 | NPC Kingdoms add-on เฟส 1 (รากฐาน) | draft | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-01 | Calmer outdoor spawns | testing | dev/outdoor-spawns | Codex | 2026-12-11 |
 | PLAN-20261210-04 | ลูกเต๋า Origin มีหน้าเท่าจำนวนเผ่าจริง (D56) | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
 | PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | testing | dev/animated-origin-dice | Codex | 2026-12-10 |
@@ -41,3 +42,5 @@ PR #12 reserves v0.11.3. User approved PLAN-20261210-02 including Java companion
 Version reservation: 0.12.5 for PLAN-20261211-01 (testing; verify concurrent reservations before build).
 
 2026-12-11: PLAN-20261211-01, v0.12.5, draft PR #21. Offline checks + build/server/client CI passed; local game updated with backups. Human day/night balance test pending; plan remains testing.
+
+Version reservation: 0.13.0 for PLAN-20261211-02 and its later phases (test pre-releases `0.13.0-kingdoms.N` from claude/project-thread-517jou, never published to the server mirror).
