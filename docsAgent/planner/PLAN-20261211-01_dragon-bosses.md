@@ -91,6 +91,7 @@
 - R4: AI บินของ entity ขนาดใหญ่ชนภูเขา/ต้นไม้ ใช้ระบบบินแบบง่าย (บินสูงเหนือพื้น ทะลุใบไม้) เพื่อไม่ติด
 - R5: ชื่อ/ไอเท็มชนกับ Ice and Fire (เช่น `fire_dragon_egg`) ใช้ namespace `dragonfall_dragons:` และชื่อสายพันธุ์ของเราเอง
 - R6: `compat/**` และ `.github/workflows/**` เป็น scope อ่อนไหว (ดู Q1)
+- R7: ตอนนี้ push branch `claude/**` ที่ bump version จะส่งเข้า server mirror จริง ห้าม push 0.13.0 จนกว่าจะจำกัดการ publish ไว้ที่ `main` (งานของเธรด add-on) หรือคนอนุมัติ
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
