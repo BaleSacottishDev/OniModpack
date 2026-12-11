@@ -40,6 +40,18 @@ public final class KingdomsData extends SavedData {
         /** Border chunks around the land (not saved, rebuilt from land). */
         public final java.util.Set<Long> border = new java.util.HashSet<>();
         public boolean landReady() { return !land.isEmpty(); }
+        // --- economy (phase 2); ecoReady false = a world from phase 1, Economy fills the defaults on the first day
+        public boolean ecoReady;
+        public long treasury;
+        public long food;
+        public long materials;
+        public int satisfaction = 60;
+        public int prosperity;
+        /** Tax rate in percent of the base rate (events raise or cut it). */
+        public int taxRate = 100;
+        /** Economy days run so far (events end on these days, so /kingdoms sim step works too). */
+        public long ecoDay;
+        public final List<Event> events = new ArrayList<>();
 
         State(String id) { this.id = id; }
 
@@ -62,6 +74,17 @@ public final class KingdomsData extends SavedData {
             t.putLong("army", army);
             t.putLongArray("land", land.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("core", core.stream().mapToLong(Long::longValue).toArray());
+            t.putBoolean("ecoReady", ecoReady);
+            t.putLong("treasury", treasury);
+            t.putLong("food", food);
+            t.putLong("materials", materials);
+            t.putInt("satisfaction", satisfaction);
+            t.putInt("prosperity", prosperity);
+            t.putInt("taxRate", taxRate);
+            t.putLong("ecoDay", ecoDay);
+            ListTag ev = new ListTag();
+            for (Event e : events) ev.add(e.save());
+            t.put("events", ev);
             return t;
         }
 
@@ -79,13 +102,101 @@ public final class KingdomsData extends SavedData {
             s.army = t.getLong("army");
             for (long c : t.getLongArray("land")) s.land.add(c);
             for (long c : t.getLongArray("core")) s.core.add(c);
+            s.ecoReady = t.getBoolean("ecoReady");
+            s.treasury = t.getLong("treasury");
+            s.food = t.getLong("food");
+            s.materials = t.getLong("materials");
+            if (t.contains("satisfaction")) s.satisfaction = t.getInt("satisfaction");
+            s.prosperity = t.getInt("prosperity");
+            if (t.contains("taxRate")) s.taxRate = t.getInt("taxRate");
+            s.ecoDay = t.getLong("ecoDay");
+            for (Tag e : t.getList("events", Tag.TAG_COMPOUND)) s.events.add(Event.load((CompoundTag) e));
             return s;
         }
 
         public boolean placed() { return center != null; }
     }
 
+    /** A running kingdom event: kind (see Economy.EventKind), the day it ends, progress toward its goal and who helped. */
+    public static final class Event {
+        public String kind;
+        public long endsDay;
+        public long goal;
+        public long progress;
+        public final Map<UUID, Long> helpers = new HashMap<>();
+        public final java.util.Set<UUID> rewarded = new java.util.HashSet<>();
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putString("kind", kind);
+            t.putLong("endsDay", endsDay);
+            t.putLong("goal", goal);
+            t.putLong("progress", progress);
+            CompoundTag h = new CompoundTag();
+            helpers.forEach((u, v) -> h.putLong(u.toString(), v));
+            t.put("helpers", h);
+            ListTag r = new ListTag();
+            for (UUID u : rewarded) r.add(net.minecraft.nbt.StringTag.valueOf(u.toString()));
+            t.put("rewarded", r);
+            return t;
+        }
+
+        static Event load(CompoundTag t) {
+            Event e = new Event();
+            e.kind = t.getString("kind");
+            e.endsDay = t.getLong("endsDay");
+            e.goal = t.getLong("goal");
+            e.progress = t.getLong("progress");
+            CompoundTag h = t.getCompound("helpers");
+            for (String k : h.getAllKeys()) e.helpers.put(UUID.fromString(k), h.getLong(k));
+            for (Tag x : t.getList("rewarded", Tag.TAG_STRING)) e.rewarded.add(UUID.fromString(x.getAsString()));
+            return e;
+        }
+    }
+
+    /** One player's dealings with one kingdom beyond reputation: taxes, service, visits. */
+    public static final class PlayerK {
+        public long debt;        // spurs owed
+        public int daysOwed;     // tax days not paid in full
+        public int taxDays;      // tax days charged so far
+        public int paidDays;     // tax days settled so far
+        public int service;      // service points (events helped)
+        public boolean visited;
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putLong("debt", debt);
+            t.putInt("daysOwed", daysOwed);
+            t.putInt("taxDays", taxDays);
+            t.putInt("paidDays", paidDays);
+            t.putInt("service", service);
+            t.putBoolean("visited", visited);
+            return t;
+        }
+
+        static PlayerK load(CompoundTag t) {
+            PlayerK k = new PlayerK();
+            k.debt = t.getLong("debt");
+            k.daysOwed = t.getInt("daysOwed");
+            k.taxDays = t.getInt("taxDays");
+            k.paidDays = t.getInt("paidDays");
+            k.service = t.getInt("service");
+            k.visited = t.getBoolean("visited");
+            return k;
+        }
+    }
+
     public final Map<String, State> kingdoms = new LinkedHashMap<>();
+    /** player -> kingdom -> taxes, service and visits. */
+    public final Map<UUID, Map<String, PlayerK>> players = new HashMap<>();
+    /** player -> ticks played since the last tax day (taxes only count while online). */
+    public final Map<UUID, Integer> onlineTicks = new HashMap<>();
+    /** Players who turned kingdom news off. */
+    public final java.util.Set<UUID> newsOff = new java.util.HashSet<>();
+
+    public PlayerK player(UUID u, String kingdom) {
+        return players.computeIfAbsent(u, x -> new HashMap<>()).computeIfAbsent(kingdom, x -> new PlayerK());
+    }
     /** player -> kingdom -> reputation. An entry exists once the starting value was applied. */
     public final Map<UUID, Map<String, Integer>> reputation = new HashMap<>();
     /** player -> kingdom -> granted rank (citizen / noble / ruler). */
@@ -116,6 +227,19 @@ public final class KingdomsData extends SavedData {
         });
         tag.put("ranks", rk);
         tag.putBoolean("autoPlacementDone", autoPlacementDone);
+        CompoundTag pl = new CompoundTag();
+        players.forEach((u, m) -> {
+            CompoundTag pm = new CompoundTag();
+            m.forEach((k, v) -> pm.put(k, v.save()));
+            pl.put(u.toString(), pm);
+        });
+        tag.put("players", pl);
+        CompoundTag on = new CompoundTag();
+        onlineTicks.forEach((u, v) -> on.putInt(u.toString(), v));
+        tag.put("onlineTicks", on);
+        ListTag no = new ListTag();
+        for (UUID u : newsOff) no.add(net.minecraft.nbt.StringTag.valueOf(u.toString()));
+        tag.put("newsOff", no);
         return tag;
     }
 
@@ -142,6 +266,16 @@ public final class KingdomsData extends SavedData {
             d.ranks.put(UUID.fromString(k), m);
         }
         d.autoPlacementDone = tag.getBoolean("autoPlacementDone");
+        CompoundTag pl = tag.getCompound("players");
+        for (String k : pl.getAllKeys()) {
+            CompoundTag pm = pl.getCompound(k);
+            Map<String, PlayerK> m = new HashMap<>();
+            for (String kid : pm.getAllKeys()) m.put(kid, PlayerK.load(pm.getCompound(kid)));
+            d.players.put(UUID.fromString(k), m);
+        }
+        CompoundTag on = tag.getCompound("onlineTicks");
+        for (String k : on.getAllKeys()) d.onlineTicks.put(UUID.fromString(k), on.getInt(k));
+        for (Tag x : tag.getList("newsOff", Tag.TAG_STRING)) d.newsOff.add(UUID.fromString(x.getAsString()));
         return d;
     }
 

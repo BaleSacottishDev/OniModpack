@@ -1,6 +1,6 @@
 # PLAN-20261211-05 — NPC Kingdoms add-on, phase 2 (economy and governance)
 
-สถานะ: draft
+สถานะ: built
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish (thread "Build NPC kingdoms add-on": "จบงานเฟส 1 และ เริ่ม เฟส 2 ได้เลย")
 Branch: claude/project-thread-517jou (continues from PLAN-20261211-03, 0.14.0-kingdoms.5; never main unless the user orders it)
@@ -23,19 +23,19 @@ Out of scope (later): visible caravans and robbing them, raids, diplomacy, war, 
 
 ## Tasks
 
-- [ ] T1: `KingdomsData.State`: treasury, food, materials, satisfaction, prosperity, tax rate, active events (save/load, defaults for worlds from phase 1). Per-player: tax debt, days owed, service points, news toggle, visited kingdoms.
-- [ ] T2: Kingdom JSON: `economy` block per kingdom (food/material production and need per 100 people, starting treasury, base tax, upkeep per 100 soldiers, trade tags per merchant item). Dwarves produce materials and need food; Humans produce food; Night Dynasty needs food, produces goods; Illager Horde has no tax/citizens and lives on raiding (numbers only).
-- [ ] T3: `Economy.dailyTick` replacing `Kingdoms.dailyGrowth`: production, consumption, tax income (abstract population + real citizens' payments), upkeep, satisfaction, prosperity → population/army growth with caps. Bounded numbers, no negative stocks, logged once per day per kingdom at debug level.
-- [ ] T4: Player tax: daily debt for citizens/nobles, `/kingdoms pay <id>` (takes Numismatics coins from inventory, gives change), pay at the merchant (a "Pay taxes" trade line when debt > 0), overdue reputation loss and demotion, chat reminders at most once per in-game day.
-- [ ] T5: Nobility: service points, `/kingdoms petition <id>`, stipend, tax discount; lang lines.
-- [ ] T6: Dynamic merchant prices from stock levels; selling raises the stock; offers refresh when stock changes; status factor kept.
-- [ ] T7: Events engine: 5 events with trigger, duration, effects, help action, rewards; news to visitors; `/kingdoms events`, `/kingdoms news on|off`.
-- [ ] T8: Commands: extend `/kingdoms info`; admin `/kingdoms sim <id> [step <days>]`, `/kingdoms debt <player> <id> <value>`, `/kingdoms service <player> <id> <value>`.
-- [ ] T9: Advancements (`data/dragonfall_kingdoms/advancement/…`, impossible criteria granted from code) + FTB Quests side chapter in `tools/gen_quests.py`; run `python3 tools/gen_quests.py` and `python3 tools/gen_selfcheck.py`.
-- [ ] T10: Config: tax amounts, debt limits, noble threshold and stipend, event chances, price elasticity; th/en lang.
-- [ ] T11: Docs: `docs/KINGDOMS.md` (economy, taxes, nobility, events, admin commands).
-- [ ] T12: bump `pack/pack.toml` to `0.14.0-kingdoms.6`.
-- [ ] T13: local dedicated-server test (sim step 30 days on a new world: numbers stay bounded, events fire, no tick spikes), `tools/agent_check.sh` passes.
+- [x] T1: `KingdomsData.State`: treasury, food, materials, satisfaction, prosperity, tax rate, active events (save/load, defaults for worlds from phase 1). Per-player: tax debt, days owed, service points, news toggle, visited kingdoms.
+- [x] T2: Kingdom JSON: `economy` block per kingdom (food/material production and need per 100 people, starting treasury, base tax, upkeep per 100 soldiers, trade tags per merchant item). Dwarves produce materials and need food; Humans produce food; Night Dynasty needs food, produces goods; Illager Horde has no tax/citizens and lives on raiding (numbers only).
+- [x] T3: `Economy.dailyTick` replacing `Kingdoms.dailyGrowth`: production, consumption, tax income (abstract population + real citizens' payments), upkeep, satisfaction, prosperity → population/army growth with caps. Bounded numbers, no negative stocks, logged once per day per kingdom at debug level.
+- [x] T4: Player tax: daily debt for citizens/nobles, `/kingdoms pay <id>` (takes Numismatics coins from inventory, gives change), pay at the merchant (a "Pay taxes" trade line when debt > 0), overdue reputation loss and demotion, chat reminders at most once per in-game day.
+- [x] T5: Nobility: service points, `/kingdoms petition <id>`, stipend, tax discount; lang lines.
+- [x] T6: Dynamic merchant prices from stock levels; selling raises the stock; offers refresh when stock changes; status factor kept.
+- [x] T7: Events engine: 5 events with trigger, duration, effects, help action, rewards; news to visitors; `/kingdoms events`, `/kingdoms news on|off`.
+- [x] T8: Commands: extend `/kingdoms info`; admin `/kingdoms sim <id> [step <days>]`, `/kingdoms debt <player> <id> <value>`, `/kingdoms service <player> <id> <value>`.
+- [x] T9: Advancements (`data/dragonfall_kingdoms/advancement/…`, impossible criteria granted from code) + FTB Quests side chapter in `tools/gen_quests.py`; run `python3 tools/gen_quests.py` and `python3 tools/gen_selfcheck.py`.
+- [x] T10: Config: tax amounts, debt limits, noble threshold and stipend, event chances, price elasticity; th/en lang.
+- [x] T11: Docs: `docs/KINGDOMS.md` (economy, taxes, nobility, events, admin commands).
+- [x] T12: bump `pack/pack.toml` to `0.14.0-kingdoms.7`.
+- [x] T13: local dedicated-server test (sim step 30 days on a new world: numbers stay bounded, events fire, no tick spikes), `tools/agent_check.sh` passes.
 - [ ] T14: client test by the human with the pre-release `.mrpack` (no `ci/client-test.txt` line).
 
 ## ไฟล์ที่จะแตะ
@@ -62,10 +62,21 @@ Out of scope (later): visible caravans and robbing them, raids, diplomacy, war, 
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
-- Q1: ภาษีพลเมือง 8 spur ต่อวันในเกม (ขุนนางครึ่งเดียว) โอเคไหม (บอสหลักให้ 2-4 cog = 128-256 spur, ขนมปัง 6 ชิ้นราคา 8 spur)
+- Q1: ภาษีพลเมือง 8 spur ต่อวันในเกม (ขุนนางครึ่งเดียว) โอเคไหม (บอสหลักให้ 2-4 cog = 128-256 spur, ขนมปัง 6 ชิ้นราคา 8 spur) → **ตอบ: ใช้เหรียญ Numismatics เดิม ภาษี 8 spur ตกลง**
 - Q2: หนี้ภาษีนับเฉพาะเวลาที่ผู้เล่นออนไลน์ (แนะนำ) หรือนับตลอดแม้ออฟไลน์ → **ตอบ: นับเฉพาะตอนออนไลน์**
 - Q3: เงื่อนไขขุนนาง → **ตอบ: ชื่อเสียง ≥ 800 และช่วย event ครบ 5 ครั้ง** แล้วใช้ `/kingdoms petition`
 - Q4: คาราวานที่มองเห็นได้และปล้นได้ ย้ายไปทำพร้อม raid ในเฟส 3 (แนะนำ เพราะใช้ระบบเดียวกัน) ตกลงไหม → **ตอบ: ย้ายไปเฟส 3 และวิเคราะห์ภาระเซิร์ฟ/แล็คในแผนเฟส 3**
 - Q5: อนุมัติให้แก้ `compat/dragonfall-kingdoms/**` และ `tools/gen_quests.py` (scope อ่อนไหว) → **ตอบ: อนุมัติ**
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+รอบ 1 (2026-12-11):
+- agent_check: ผ่าน (SKIP: packwiz index, CI ทำ) เทียบ origin/dev/sacottish
+- generator ที่รัน: `python3 tools/gen_quests.py` (บทใหม่ `realms.snbt`), `python3 tools/gen_selfcheck.py`
+- เวอร์ชัน: 0.14.0-kingdoms.6 → 0.14.0-kingdoms.7
+- ไฟล์ที่แก้: `compat/dragonfall-kingdoms/**` (Economy.java, Advancements.java ใหม่; KingdomsData, KingdomDef, KingdomNpc, KingdomCommands, Reputation, ServerEvents, Kingdoms, KConfig; JSON 4 เมือง + `economy` และแท็กของ; advancement 9 ไฟล์; lang th/en), `tools/gen_quests.py`, `pack/config/ftbquests/quests/chapters/realms.snbt`, `docs/KINGDOMS.md`, `pack/pack.toml`
+- ทดสอบในเครื่อง: dedicated server โลกใหม่ วาง 4 เมือง + อาณาเขตครบ, `/kingdoms sim <id> step 30` x3 ทุกเมือง (90 วัน) ตัวเลขอยู่ในขอบเขต ไม่มีค่าติดลบ คนแคระ/ราชวงศ์ราตรีนำเข้าอาหารด้วยเงินคลังเมื่อต่ำกว่า 30% และเกิด event ขาดแคลนเป็นครั้งคราว ไม่มี "Can't keep up", ไม่มี error ใหม่
+- ต่างจากแผน: จ่ายภาษีด้วย `/kingdoms pay` เท่านั้น (พ่อค้าเตือนพร้อมลิงก์คำสั่งแทนการมีรายการ "จ่ายภาษี" ในหน้าค้าขาย); ราคาอัปเดตเมื่อเปิดหน้าพ่อค้าใหม่; เพิ่มคำสั่งแอดมิน `/kingdoms event <id> <kind> [วัน]` ไว้ทดสอบ; เพิ่มการนำเข้าอาหาร/วัตถุดิบด้วยเงินคลัง (2 spur/หน่วย) เพื่อไม่ให้เมืองขาดตลอดเวลา
+- หมายเหตุ: โลกที่สร้างก่อนเฟส 2 มี config `nobleFrom = 500` ค้างใน serverconfig ให้แก้เป็น 800 เอง (โลกใหม่ได้ 800)
+- ต้องตรวจในเกม: ภาษีขึ้นหลังออนไลน์ 20 นาที, `/kingdoms pay` หักเหรียญและทอนถูก, ราคาพ่อค้าเปลี่ยนตามคลัง, ขายของตอน event ขาดแคลนได้แต้มรับใช้, petition ขุนนาง, toast advancement + เควสบท Kingdoms of the Realm ติ๊กเอง, ข่าว event ในแชต
+

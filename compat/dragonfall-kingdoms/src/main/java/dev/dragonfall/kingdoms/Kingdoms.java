@@ -102,17 +102,5 @@ public final class Kingdoms {
         return best;
     }
 
-    /** Once per in-game day: the abstract numbers grow slowly, up to 3x the starting size. */
-    public static void dailyGrowth(MinecraftServer server) {
-        KingdomsData data = KingdomsData.get(server);
-        for (KingdomsData.State s : data.kingdoms.values()) {
-            KingdomDef def = KingdomDefs.get(s.id);
-            if (def == null || !s.placed()) continue;
-            s.population = Math.min(def.population() * 3, Math.max(s.population + 1, Math.round(s.population * 1.005)));
-            s.army = Math.min(def.army() * 3, Math.max(s.army + 1, Math.round(s.army * 1.003)));
-        }
-        data.setDirty();
-    }
-
     private Kingdoms() {}
 }

@@ -577,6 +577,35 @@ MARKET = dict(file='market', title='Market', icon='numismatics:cog', side=True, 
  ])
 SIDES = [BOUNTY, MARKET] + SIDES
 
+# ---- side chapter: the NPC kingdoms of the Dragonfall Kingdoms add-on (compat/dragonfall-kingdoms, phase 2) ----
+# Tasks are the add-on's advancements (granted from its code); /kingdoms list shows where the kingdoms are.
+KA = lambda path: A('dragonfall_kingdoms:' + path)
+REALMS = dict(file='realms', title='Side Chapter: Kingdoms of the Realm', icon='minecolonies:blockhuttownhall', side=True, group='world',
+  sub='Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times and rise to nobility', final=None, quests=[
+  Q('realm_intro', 'Kingdoms of the Realm', 'minecolonies:blockhuttownhall',
+    ['Four kingdoms already rule parts of the world: Aldria (humans), the Dwarven Federation, the Night Dynasty and the Illager Horde',
+     'Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom\'s land'],
+    [KA('root')], [XP(100)], [], 0, 0, 'gear'),
+  Q('realm_aldria', 'Aldria', 'minecraft:white_banner', ['Visit the Kingdom of Aldria (humans, farmland)'], [KA('visit_human_kingdom')], [COIN('bevel', 2)], ['realm_intro'], 2, -2),
+  Q('realm_dwarves', 'Under the Mountain', 'minecraft:iron_pickaxe', ['Visit the Dwarven Federation (miners and smiths, always hungry)'], [KA('visit_dwarven_federation')], [COIN('bevel', 2)], ['realm_intro'], 2, -1),
+  Q('realm_night', 'The Night Court', 'minecraft:red_banner', ['Visit the Night Dynasty (vampires; vampires and hunters are welcomed very differently)'], [KA('visit_night_dynasty')], [COIN('bevel', 2)], ['realm_intro'], 2, 1),
+  Q('realm_horde', 'Into the Horde', 'minecraft:crossbow', ['Find the camp of the Illager Horde. It takes no citizens and raids its neighbours: go armed'], [KA('visit_illager_horde')], [COIN('sprocket', 2)], ['realm_intro'], 2, 2),
+  Q('realm_citizen', 'Sworn In', 'minecraft:name_tag',
+    ['Raise your reputation with a kingdom to 50 (trade with its merchant, help it), stand in its land and type /kingdoms join <kingdom>',
+     'Citizens pay 8 spur of taxes per day played (/kingdoms pay <kingdom>) and get fair prices'],
+    [KA('citizen')], [COIN('cog', 1)], ['realm_aldria', 'realm_dwarves', 'realm_night'], 4, 0),
+  Q('realm_helper', 'A Friend in Need', 'minecraft:bread',
+    ['Kingdoms fall into food or material shortages. Sell the goods they need to their merchant while it lasts',
+     'Turn news on with /kingdoms news on, and see running events with /kingdoms events'],
+    [KA('helped_event')], [COIN('cog', 1), XP(300)], ['realm_citizen'], 6, -1),
+  Q('realm_taxes', 'Model Citizen', 'numismatics:cog', ['Pay 7 days of taxes in full'], [KA('taxes_7')], [COIN('cog', 2)], ['realm_citizen'], 6, 1),
+  Q('realm_noble', 'Of Noble Blood', 'minecraft:golden_helmet',
+    ['With 800 reputation, 5 service points (events helped) and no tax debt, type /kingdoms petition <kingdom>',
+     'Nobles pay half the tax, get 15% lower prices and a daily stipend from the treasury'],
+    [KA('noble')], [COIN('crown', 1), LV(10)], ['realm_helper', 'realm_taxes'], 8, 0, 'hexagon'),
+ ])
+SIDES = SIDES + [REALMS]
+
 # ---- chapter groups: main story stays on top (no group), side lines are folded into groups ----
 GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('kingdom', 'Kingdom (Optional)')]
 FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'

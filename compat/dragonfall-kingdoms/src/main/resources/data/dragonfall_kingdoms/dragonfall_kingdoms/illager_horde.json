@@ -50,31 +50,46 @@
       "item": "minecraft:crossbow",
       "count": 1,
       "price": 48,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:emerald",
       "count": 4,
       "price": 32,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:totem_of_undying",
       "count": 1,
       "price": 1024,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:iron_ingot",
       "count": 8,
       "price": 24,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     },
     {
       "item": "minecraft:gunpowder",
       "count": 8,
       "price": 12,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     }
-  ]
+  ],
+  "economy": {
+    "food_make": 8,
+    "food_need": 4,
+    "material_make": 4,
+    "material_need": 4,
+    "treasury": 2000,
+    "tax_per_100": 0,
+    "upkeep_per_100": 12,
+    "raid_per_100": 15
+  }
 }

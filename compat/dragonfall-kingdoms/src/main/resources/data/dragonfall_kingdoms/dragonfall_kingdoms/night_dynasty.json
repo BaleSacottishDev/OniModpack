@@ -60,55 +60,74 @@
       "item": "vampirism:blood_bottle",
       "count": 4,
       "price": 8,
-      "type": "buy"
+      "type": "buy",
+      "tag": "food"
     },
     {
       "item": "minecraft:ender_pearl",
       "count": 2,
       "price": 48,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:obsidian",
       "count": 4,
       "price": 32,
-      "type": "buy"
+      "type": "buy",
+      "tag": "material"
     },
     {
       "item": "minecraft:nether_wart",
       "count": 8,
       "price": 16,
-      "type": "buy"
+      "type": "buy",
+      "tag": "material"
     },
     {
       "item": "minecraft:glowstone_dust",
       "count": 8,
       "price": 16,
-      "type": "buy"
+      "type": "buy",
+      "tag": "material"
     },
     {
       "item": "minecraft:rotten_flesh",
       "count": 16,
       "price": 4,
-      "type": "sell"
+      "type": "sell",
+      "tag": "food"
     },
     {
       "item": "minecraft:bone",
       "count": 16,
       "price": 6,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     },
     {
       "item": "minecraft:spider_eye",
       "count": 8,
       "price": 6,
-      "type": "sell"
+      "type": "sell",
+      "tag": "goods"
     },
     {
       "item": "minecraft:gold_ingot",
       "count": 4,
       "price": 24,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     }
-  ]
+  ],
+  "economy": {
+    "food_make": 6,
+    "food_need": 5,
+    "material_make": 6,
+    "material_need": 4,
+    "treasury": 5000,
+    "tax_per_100": 14,
+    "upkeep_per_100": 22,
+    "raid_per_100": 0
+  }
 }

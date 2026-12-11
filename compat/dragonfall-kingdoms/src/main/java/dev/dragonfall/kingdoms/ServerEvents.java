@@ -130,7 +130,16 @@ public final class ServerEvents {
             for (ServerPlayer p : server.getPlayerList().getPlayers()) territoryMessage(server, data, p);
         }
         long day = level.getDayTime() / 24000L;
-        if (lastDay >= 0 && day > lastDay) Kingdoms.dailyGrowth(server);
+        if (lastDay >= 0 && day > lastDay) Economy.dailyAll(server);
+        if (t % 20 == 5) {
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                try {
+                    Economy.onlineTick(server, data, p, 20);
+                } catch (Exception ex) {
+                    DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: taxes failed: {}", ex.toString());
+                }
+            }
+        }
         lastDay = day;
     }
 
@@ -178,6 +187,13 @@ public final class ServerEvents {
             return;
         }
         if (before != null && before.startsWith(hit.def().id() + ":t")) return;
+        KingdomsData.PlayerK pk = data.player(p.getUUID(), hit.def().id());
+        if (!pk.visited) {
+            pk.visited = true;
+            data.setDirty();
+            Advancements.grant(p, "root");
+            Advancements.grant(p, "visit_" + hit.def().id());
+        }
         p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 50, 15));
         p.connection.send(new ClientboundSetTitleTextPacket(hit.def().name().copy().withColor(hit.def().color())));
         p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("msg.dragonfall_kingdoms.your_status", st.label())));

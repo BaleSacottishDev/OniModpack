@@ -1,0 +1,115 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "realms"
+	group: "D1C7157F1269A7DC"
+	icon: { count: 1, id: "minecolonies:blockhuttownhall" }
+	id: "3331E374101510CD"
+	order_index: 18
+	quest_links: [ ]
+	subtitle: ["Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times and rise to nobility"]
+	title: "Side Chapter: Kingdoms of the Realm"
+	quests: [
+		{
+			id: "FA1C8076CF919746"
+			title: "Kingdoms of the Realm"
+			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			description: ["Four kingdoms already rule parts of the world: Aldria (humans), the Dwarven Federation, the Night Dynasty and the Illager Horde", "Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom's land"]
+			dependencies: []
+			tasks: [{ id: "2B8DAD3B0604D0C4", type: "advancement", advancement: "dragonfall_kingdoms:root", criterion: "" }]
+			rewards: [{ id: "6747BF7D89AC199B", type: "xp", xp: 100 }]
+		}
+		{
+			id: "C85594825176A376"
+			title: "Aldria"
+			icon: { count: 1, id: "minecraft:white_banner" }
+			x: 2.0d
+			y: -2.0d
+			description: ["Visit the Kingdom of Aldria (humans, farmland)"]
+			dependencies: ["FA1C8076CF919746"]
+			tasks: [{ id: "D20BF20EDE17F307", type: "advancement", advancement: "dragonfall_kingdoms:visit_human_kingdom", criterion: "" }]
+			rewards: [{ id: "3B21658A33EFD357", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "D1D38A93895BDBE3"
+			title: "Under the Mountain"
+			icon: { count: 1, id: "minecraft:iron_pickaxe" }
+			x: 2.0d
+			y: -1.0d
+			description: ["Visit the Dwarven Federation (miners and smiths, always hungry)"]
+			dependencies: ["FA1C8076CF919746"]
+			tasks: [{ id: "2231BE3BE13ABFED", type: "advancement", advancement: "dragonfall_kingdoms:visit_dwarven_federation", criterion: "" }]
+			rewards: [{ id: "FBCA51E131392035", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "0AFF939E67AB31BC"
+			title: "The Night Court"
+			icon: { count: 1, id: "minecraft:red_banner" }
+			x: 2.0d
+			y: 1.0d
+			description: ["Visit the Night Dynasty (vampires; vampires and hunters are welcomed very differently)"]
+			dependencies: ["FA1C8076CF919746"]
+			tasks: [{ id: "634E7B2FD883DDC5", type: "advancement", advancement: "dragonfall_kingdoms:visit_night_dynasty", criterion: "" }]
+			rewards: [{ id: "C7695FC74D51CE80", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "07BCF7E92A2C3961"
+			title: "Into the Horde"
+			icon: { count: 1, id: "minecraft:crossbow" }
+			x: 2.0d
+			y: 2.0d
+			description: ["Find the camp of the Illager Horde. It takes no citizens and raids its neighbours: go armed"]
+			dependencies: ["FA1C8076CF919746"]
+			tasks: [{ id: "657F6C66B5B9D513", type: "advancement", advancement: "dragonfall_kingdoms:visit_illager_horde", criterion: "" }]
+			rewards: [{ id: "60129CC97EC9213F", type: "item", item: { count: 2, id: "numismatics:sprocket" } }]
+		}
+		{
+			id: "94F4EA283B4F070F"
+			title: "Sworn In"
+			icon: { count: 1, id: "minecraft:name_tag" }
+			x: 4.0d
+			y: 0.0d
+			description: ["Raise your reputation with a kingdom to 50 (trade with its merchant, help it), stand in its land and type /kingdoms join <kingdom>", "Citizens pay 8 spur of taxes per day played (/kingdoms pay <kingdom>) and get fair prices"]
+			dependencies: ["C85594825176A376", "D1D38A93895BDBE3", "0AFF939E67AB31BC"]
+			tasks: [{ id: "5877F0C5A5E6D870", type: "advancement", advancement: "dragonfall_kingdoms:citizen", criterion: "" }]
+			rewards: [{ id: "C4782D71D17F86FC", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "71269ABA0C6E91A6"
+			title: "A Friend in Need"
+			icon: { count: 1, id: "minecraft:bread" }
+			x: 6.0d
+			y: -1.0d
+			description: ["Kingdoms fall into food or material shortages. Sell the goods they need to their merchant while it lasts", "Turn news on with /kingdoms news on, and see running events with /kingdoms events"]
+			dependencies: ["94F4EA283B4F070F"]
+			tasks: [{ id: "4ED502376CD7183D", type: "advancement", advancement: "dragonfall_kingdoms:helped_event", criterion: "" }]
+			rewards: [{ id: "F96A3C3245B8B6D1", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "5486642B41EEB42A", type: "xp", xp: 300 }]
+		}
+		{
+			id: "DD0F016A3B4D549F"
+			title: "Model Citizen"
+			icon: { count: 1, id: "numismatics:cog" }
+			x: 6.0d
+			y: 1.0d
+			description: ["Pay 7 days of taxes in full"]
+			dependencies: ["94F4EA283B4F070F"]
+			tasks: [{ id: "4B87AE5E9E28DA43", type: "advancement", advancement: "dragonfall_kingdoms:taxes_7", criterion: "" }]
+			rewards: [{ id: "DF41AA389D6015EF", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "D3AE9443E61FB264"
+			title: "Of Noble Blood"
+			icon: { count: 1, id: "minecraft:golden_helmet" }
+			x: 8.0d
+			y: 0.0d
+			shape: "hexagon"
+			description: ["With 800 reputation, 5 service points (events helped) and no tax debt, type /kingdoms petition <kingdom>", "Nobles pay half the tax, get 15% lower prices and a daily stipend from the treasury"]
+			dependencies: ["71269ABA0C6E91A6", "DD0F016A3B4D549F"]
+			tasks: [{ id: "5A67754EE0D6E936", type: "advancement", advancement: "dragonfall_kingdoms:noble", criterion: "" }]
+			rewards: [{ id: "079BF9A83F023055", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "86D0D6F373D6B750", type: "xp_levels", xp_levels: 10 }]
+		}
+	]
+}

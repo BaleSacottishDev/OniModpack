@@ -63,61 +63,81 @@
       "item": "minecraft:bread",
       "count": 6,
       "price": 8,
-      "type": "buy"
+      "type": "buy",
+      "tag": "food"
     },
     {
       "item": "minecraft:cooked_beef",
       "count": 4,
       "price": 12,
-      "type": "buy"
+      "type": "buy",
+      "tag": "food"
     },
     {
       "item": "minecraft:arrow",
       "count": 16,
       "price": 8,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:shield",
       "count": 1,
       "price": 48,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:iron_sword",
       "count": 1,
       "price": 64,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:saddle",
       "count": 1,
       "price": 96,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:wheat",
       "count": 16,
       "price": 4,
-      "type": "sell"
+      "type": "sell",
+      "tag": "food"
     },
     {
       "item": "minecraft:bread",
       "count": 8,
       "price": 6,
-      "type": "sell"
+      "type": "sell",
+      "tag": "food"
     },
     {
       "item": "minecraft:leather",
       "count": 8,
       "price": 8,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     },
     {
       "item": "minecraft:iron_ingot",
       "count": 4,
       "price": 12,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     }
-  ]
+  ],
+  "economy": {
+    "food_make": 14,
+    "food_need": 9,
+    "material_make": 3,
+    "material_need": 4,
+    "treasury": 3000,
+    "tax_per_100": 10,
+    "upkeep_per_100": 20,
+    "raid_per_100": 0
+  }
 }
