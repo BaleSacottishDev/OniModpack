@@ -13,7 +13,7 @@ Kingdoms get a running economy that players can feel and act on. Everything runs
 
 - **Simulation per kingdom**: treasury (coins), food stock, materials stock, satisfaction (0-100), prosperity points. Daily: population produces and eats food, the kingdom's trade profile produces or needs materials, taxes come in, army upkeep goes out, satisfaction moves with food, tax rate and events. Prosperity grows the abstract population/army (replaces the flat daily growth of phase 1). No building growth yet (phase 4).
 - **Player taxes**: citizens owe a daily tax in coins (default 8 spur per in-game day, noble half). It builds up as debt; paid with `/kingdoms pay <id>` from the inventory or at the merchant. Debt older than 3 in-game days costs reputation each day; above 10 days the player drops back to stranger. Players who are not citizens pay nothing.
-- **Nobility earned in game**: reputation ≥ 500 + service points ≥ 3 (one per event helped or large delivery) → `/kingdoms petition <id>` makes the player a noble. Noble perks: price 85% (exists), tax 50%, daily stipend paid from the treasury (default 4 spur, only when the treasury can pay). Ruler stays admin-only until phase 3 (conquest/succession).
+- **Nobility earned in game**: reputation ≥ 800 + service points ≥ 5 (one per event helped or large delivery) → `/kingdoms petition <id>` makes the player a noble. Noble perks: price 85% (exists), tax 50%, daily stipend paid from the treasury (default 4 spur, only when the treasury can pay). Ruler stays admin-only until phase 3 (conquest/succession).
 - **Supply and demand prices**: each merchant trade is tagged food / material / goods. Buy price rises when that stock is short and falls when it is full; selling to the kingdom raises its stock and the price it pays drops as the stock fills. Status factor still applies on top.
 - **Events (economy + light politics)**: food shortage, material shortage, market festival, tax raise, tax cut. Each has a trigger from the simulation, a duration (1-3 in-game days), an effect on prices/satisfaction, and a way to help (sell the needed goods, pay). Helping gives reputation and 1 service point. Announced in chat to players who have visited that kingdom (toggle `/kingdoms news off`), listed in `/kingdoms info` and `/kingdoms events`.
 - **Info**: `/kingdoms info <id>` shows treasury band, food/material level, satisfaction, active events, your tax debt and service points. Admin `/kingdoms sim <id>` shows exact numbers; `/kingdoms sim <id> step [days]` runs days at once for testing.
@@ -63,9 +63,9 @@ Out of scope (later): visible caravans and robbing them, raids, diplomacy, war, 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
 - Q1: ภาษีพลเมือง 8 spur ต่อวันในเกม (ขุนนางครึ่งเดียว) โอเคไหม (บอสหลักให้ 2-4 cog = 128-256 spur, ขนมปัง 6 ชิ้นราคา 8 spur)
-- Q2: หนี้ภาษีนับเฉพาะเวลาที่ผู้เล่นออนไลน์ (แนะนำ) หรือนับตลอดแม้ออฟไลน์
-- Q3: เป็นขุนนางเองด้วย `/kingdoms petition` เมื่อชื่อเสียง ≥ 500 และช่วย event ครบ 3 ครั้ง (แนะนำ) หรือต้องทำเควสพิเศษก่อน
-- Q4: คาราวานที่มองเห็นได้และปล้นได้ ย้ายไปทำพร้อม raid ในเฟส 3 (แนะนำ เพราะใช้ระบบเดียวกัน) ตกลงไหม
-- Q5: อนุมัติให้แก้ `compat/dragonfall-kingdoms/**` และ `tools/gen_quests.py` (scope อ่อนไหว)
+- Q2: หนี้ภาษีนับเฉพาะเวลาที่ผู้เล่นออนไลน์ (แนะนำ) หรือนับตลอดแม้ออฟไลน์ → **ตอบ: นับเฉพาะตอนออนไลน์**
+- Q3: เงื่อนไขขุนนาง → **ตอบ: ชื่อเสียง ≥ 800 และช่วย event ครบ 5 ครั้ง** แล้วใช้ `/kingdoms petition`
+- Q4: คาราวานที่มองเห็นได้และปล้นได้ ย้ายไปทำพร้อม raid ในเฟส 3 (แนะนำ เพราะใช้ระบบเดียวกัน) ตกลงไหม → **ตอบ: ย้ายไปเฟส 3 และวิเคราะห์ภาระเซิร์ฟ/แล็คในแผนเฟส 3**
+- Q5: อนุมัติให้แก้ `compat/dragonfall-kingdoms/**` และ `tools/gen_quests.py` (scope อ่อนไหว) → **ตอบ: อนุมัติ**
 
 ## บันทึก build (จะเพิ่มตอน /build)
