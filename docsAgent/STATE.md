@@ -6,7 +6,7 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (PLAN-20261211-01 outdoor spawn testing; prior plan rows retained)
-- Active plan: PLAN-20261211-03 (done; NPC Kingdoms add-on phase 1 passed in-game test round 4 on 0.14.0-kingdoms.4 and round 5 (terrain-based land, map zones) on 0.14.0-kingdoms.5, next: PR into dev/sacottish). PLAN-20261211-01 (testing; outdoor spawn balance). Prior plan rows retained.
+- Active plan: PLAN-20261211-05 (draft; NPC Kingdoms phase 2, economy and governance). PLAN-20261211-03 done (phase 1 passed in-game rounds 4-5 on 0.14.0-kingdoms.5; PR #23 into dev/sacottish awaits merge). PLAN-20261211-01 (testing; outdoor spawn balance). Prior plan rows retained.
 - เวอร์ชันแพ็กล่าสุดบน main: 0.12.5
 - เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05
 
@@ -14,6 +14,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
+| PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | draft | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-03 | NPC Kingdoms add-on เฟส 1 (รากฐาน) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-04 | Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) + mirror จาก main เท่านั้น | testing | claude/project-thread-egzflw | Claude | 2026-12-11 |
 | PLAN-20261211-01 | Calmer outdoor spawns | testing | dev/outdoor-spawns | Codex | 2026-12-11 |
@@ -36,6 +37,7 @@
 
 | วันที่ | สรุป |
 |---|---|
+| 2026-12-11 | NPC Kingdoms เฟส 1 จบ (PLAN-20261211-03 done, 0.14.0-kingdoms.5, PR #23 → dev/sacottish); เริ่มวางแผนเฟส 2 (PLAN-20261211-05) |
 | 2026-12-11 | สร้าง branch รวมงาน `dev/sacottish` และ `dev/yermirr` จาก main v0.12.5; PLAN-20261211-04 (draft) |
 | 2026-12-10 | ตั้ง workflow แบบ gate (`.claude/commands/`, `docsAgent/`, `tools/agent_check.sh`) |
 
