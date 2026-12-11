@@ -105,5 +105,46 @@ public final class Compat {
         }
     }
 
+    /** Recruits diplomacy between two factions: stance ALLY / NEUTRAL / HOSTILE (= ENEMY). Both directions. */
+    public static void setRelation(net.minecraft.server.level.ServerLevel level, String a, String b, String stance) {
+        if (!RECRUITS) return;
+        try {
+            RecruitsCompat.setRelation(level, a, b, stance);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits relation {} {} failed: {}", a, b, t.toString());
+        }
+    }
+
+    /** Same for a player's own Recruits faction, only when the player leads it. */
+    public static void setPlayerFactionRelation(net.minecraft.server.level.ServerLevel level, Player p, String team, String kingdomTeam, String stance) {
+        if (!RECRUITS) return;
+        try {
+            if (RecruitsCompat.isLeader(p, team)) RecruitsCompat.setRelation(level, team, kingdomTeam, stance);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits relation {} {} failed: {}", team, kingdomTeam, t.toString());
+        }
+    }
+
+    /** Hooks Recruits' siege success (claim conquered) once. handler gets (claim owner team, attacking leader UUIDs). */
+    public static void onSiegeSuccess(java.util.function.BiConsumer<String, java.util.List<java.util.UUID>> handler) {
+        if (!RECRUITS) return;
+        try {
+            RecruitsCompat.onSiegeSuccess(handler);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits siege hook failed: {}", t.toString());
+        }
+    }
+
+    /** Player colonies (MineColonies) in a level: id, centre, owner. Empty without MineColonies. */
+    public static java.util.List<NewColony> colonies(net.minecraft.server.level.ServerLevel level) {
+        if (!MINECOLONIES) return java.util.List.of();
+        try {
+            return MineColoniesCompat.colonies(level).stream().map(c -> new NewColony(c.id(), c.dim(), c.center(), c.owner())).toList();
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: listing colonies failed: {}", t.toString());
+            return java.util.List.of();
+        }
+    }
+
     private Compat() {}
 }

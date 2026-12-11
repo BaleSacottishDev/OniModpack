@@ -52,6 +52,24 @@ public final class KingdomsData extends SavedData {
         /** Economy days run so far (events end on these days, so /kingdoms sim step works too). */
         public long ecoDay;
         public final List<Event> events = new ArrayList<>();
+        // --- phase 3: notice boards, rule by a player, sieges
+        /** Notice boards placed in this town (pos -> true for the town hall board). */
+        public final Map<BlockPos, Boolean> boards = new LinkedHashMap<>();
+        /** Player who conquered and rules the kingdom, or null (NPC rule). */
+        public UUID ruler;
+        public String rulerName = "";
+        /** Real time (ms) the ruler was last seen online. */
+        public long rulerSeen;
+        /** Tax rate in percent the ruler set (the base rate events move from). */
+        public int baseTax = 100;
+        /** Spurs owed to the ruler (their share of the kingdom's income), collected at the town hall board. */
+        public long rulerPurse;
+        public int unrestDays;
+        // a running siege (not saved: a restart ends it)
+        public UUID siegeBy;
+        public int siegeKills;
+        public int siegeHoldTicks;
+        public long siegeLastSeen;
 
         State(String id) { this.id = id; }
 
@@ -85,6 +103,20 @@ public final class KingdomsData extends SavedData {
             ListTag ev = new ListTag();
             for (Event e : events) ev.add(e.save());
             t.put("events", ev);
+            ListTag bl = new ListTag();
+            boards.forEach((pos, hall) -> {
+                CompoundTag b = new CompoundTag();
+                b.put("pos", NbtUtils.writeBlockPos(pos));
+                b.putBoolean("hall", hall);
+                bl.add(b);
+            });
+            t.put("boards", bl);
+            if (ruler != null) t.putUUID("ruler", ruler);
+            t.putString("rulerName", rulerName);
+            t.putLong("rulerSeen", rulerSeen);
+            t.putInt("baseTax", baseTax);
+            t.putLong("rulerPurse", rulerPurse);
+            t.putInt("unrestDays", unrestDays);
             return t;
         }
 
@@ -111,6 +143,16 @@ public final class KingdomsData extends SavedData {
             if (t.contains("taxRate")) s.taxRate = t.getInt("taxRate");
             s.ecoDay = t.getLong("ecoDay");
             for (Tag e : t.getList("events", Tag.TAG_COMPOUND)) s.events.add(Event.load((CompoundTag) e));
+            for (Tag e : t.getList("boards", Tag.TAG_COMPOUND)) {
+                CompoundTag b = (CompoundTag) e;
+                NbtUtils.readBlockPos(b, "pos").ifPresent(pos -> s.boards.put(pos, b.getBoolean("hall")));
+            }
+            if (t.hasUUID("ruler")) s.ruler = t.getUUID("ruler");
+            s.rulerName = t.getString("rulerName");
+            s.rulerSeen = t.getLong("rulerSeen");
+            if (t.contains("baseTax")) s.baseTax = t.getInt("baseTax");
+            s.rulerPurse = t.getLong("rulerPurse");
+            s.unrestDays = t.getInt("unrestDays");
             return s;
         }
 
@@ -162,6 +204,7 @@ public final class KingdomsData extends SavedData {
         public int paidDays;     // tax days settled so far
         public int service;      // service points (events helped)
         public boolean visited;
+        public long envoyDay = -100;
 
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
@@ -171,6 +214,7 @@ public final class KingdomsData extends SavedData {
             t.putInt("paidDays", paidDays);
             t.putInt("service", service);
             t.putBoolean("visited", visited);
+            t.putLong("envoyDay", envoyDay);
             return t;
         }
 
@@ -182,11 +226,103 @@ public final class KingdomsData extends SavedData {
             k.paidDays = t.getInt("paidDays");
             k.service = t.getInt("service");
             k.visited = t.getBoolean("visited");
+            if (t.contains("envoyDay")) k.envoyDay = t.getLong("envoyDay");
             return k;
         }
     }
 
     public final Map<String, State> kingdoms = new LinkedHashMap<>();
+
+    // --- phase 3: diplomacy, wars, caravans, raids
+    /** Days since phase 3 started counting (one per in-game day). */
+    public long day;
+    /** "a|b" (sorted ids) -> relation score -100..100. */
+    public final Map<String, Integer> relations = new HashMap<>();
+    /** "a|b" -> the day a peace treaty ends. */
+    public final Map<String, Long> treaties = new HashMap<>();
+    public final List<War> wars = new ArrayList<>();
+    public final List<Caravan> caravans = new ArrayList<>();
+    public int nextCaravanId = 1;
+    /** "dimension#colonyId" -> day of the last illager raid on that colony. */
+    public final Map<String, Long> colonyRaids = new HashMap<>();
+    /** player -> kingdom id whose war levy they joined. */
+    public final Map<UUID, String> levy = new HashMap<>();
+
+    public static String pair(String a, String b) {
+        return a.compareTo(b) < 0 ? a + "|" + b : b + "|" + a;
+    }
+
+    public static final class War {
+        public String a, b;
+        public long startDay;
+        public int scoreA, scoreB;
+        public long armyA, armyB;
+        public long lastBattleDay = -1;
+
+        public boolean involves(String k) { return a.equals(k) || b.equals(k); }
+        public String other(String k) { return a.equals(k) ? b : a; }
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putString("a", a);
+            t.putString("b", b);
+            t.putLong("start", startDay);
+            t.putInt("sa", scoreA);
+            t.putInt("sb", scoreB);
+            t.putLong("aa", armyA);
+            t.putLong("ab", armyB);
+            t.putLong("lb", lastBattleDay);
+            return t;
+        }
+
+        static War load(CompoundTag t) {
+            War w = new War();
+            w.a = t.getString("a");
+            w.b = t.getString("b");
+            w.startDay = t.getLong("start");
+            w.scoreA = t.getInt("sa");
+            w.scoreB = t.getInt("sb");
+            w.armyA = t.getLong("aa");
+            w.armyB = t.getLong("ab");
+            w.lastBattleDay = t.getLong("lb");
+            return w;
+        }
+    }
+
+    /** Goods on the road between two kingdoms. progress 0..1 along the straight line from -> to. */
+    public static final class Caravan {
+        public int id;
+        public String from, to, tag;
+        public long amount, value;
+        public double progress;
+        /** Live entities while a player is near (not saved). */
+        public final List<UUID> live = new ArrayList<>();
+        public final java.util.Set<UUID> escorts = new java.util.HashSet<>();
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putInt("id", id);
+            t.putString("from", from);
+            t.putString("to", to);
+            t.putString("tag", tag);
+            t.putLong("amount", amount);
+            t.putLong("value", value);
+            t.putDouble("progress", progress);
+            return t;
+        }
+
+        static Caravan load(CompoundTag t) {
+            Caravan c = new Caravan();
+            c.id = t.getInt("id");
+            c.from = t.getString("from");
+            c.to = t.getString("to");
+            c.tag = t.getString("tag");
+            c.amount = t.getLong("amount");
+            c.value = t.getLong("value");
+            c.progress = t.getDouble("progress");
+            return c;
+        }
+    }
     /** player -> kingdom -> taxes, service and visits. */
     public final Map<UUID, Map<String, PlayerK>> players = new HashMap<>();
     /** player -> ticks played since the last tax day (taxes only count while online). */
@@ -240,6 +376,26 @@ public final class KingdomsData extends SavedData {
         ListTag no = new ListTag();
         for (UUID u : newsOff) no.add(net.minecraft.nbt.StringTag.valueOf(u.toString()));
         tag.put("newsOff", no);
+        tag.putLong("day", day);
+        CompoundTag rel = new CompoundTag();
+        relations.forEach(rel::putInt);
+        tag.put("relations", rel);
+        CompoundTag tr = new CompoundTag();
+        treaties.forEach(tr::putLong);
+        tag.put("treaties", tr);
+        ListTag wl = new ListTag();
+        for (War w : wars) wl.add(w.save());
+        tag.put("wars", wl);
+        ListTag cl = new ListTag();
+        for (Caravan c : caravans) cl.add(c.save());
+        tag.put("caravans", cl);
+        tag.putInt("nextCaravanId", nextCaravanId);
+        CompoundTag cr = new CompoundTag();
+        colonyRaids.forEach(cr::putLong);
+        tag.put("colonyRaids", cr);
+        CompoundTag lv = new CompoundTag();
+        levy.forEach((u, k) -> lv.putString(u.toString(), k));
+        tag.put("levy", lv);
         return tag;
     }
 
@@ -276,6 +432,18 @@ public final class KingdomsData extends SavedData {
         CompoundTag on = tag.getCompound("onlineTicks");
         for (String k : on.getAllKeys()) d.onlineTicks.put(UUID.fromString(k), on.getInt(k));
         for (Tag x : tag.getList("newsOff", Tag.TAG_STRING)) d.newsOff.add(UUID.fromString(x.getAsString()));
+        d.day = tag.getLong("day");
+        CompoundTag rel = tag.getCompound("relations");
+        for (String k : rel.getAllKeys()) d.relations.put(k, rel.getInt(k));
+        CompoundTag tr = tag.getCompound("treaties");
+        for (String k : tr.getAllKeys()) d.treaties.put(k, tr.getLong(k));
+        for (Tag e : tag.getList("wars", Tag.TAG_COMPOUND)) d.wars.add(War.load((CompoundTag) e));
+        for (Tag e : tag.getList("caravans", Tag.TAG_COMPOUND)) d.caravans.add(Caravan.load((CompoundTag) e));
+        d.nextCaravanId = Math.max(1, tag.getInt("nextCaravanId"));
+        CompoundTag cr = tag.getCompound("colonyRaids");
+        for (String k : cr.getAllKeys()) d.colonyRaids.put(k, cr.getLong(k));
+        CompoundTag lv = tag.getCompound("levy");
+        for (String k : lv.getAllKeys()) d.levy.put(UUID.fromString(k), lv.getString(k));
         return d;
     }
 

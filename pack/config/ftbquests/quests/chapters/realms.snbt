@@ -7,7 +7,7 @@
 	id: "3331E374101510CD"
 	order_index: 18
 	quest_links: [ ]
-	subtitle: ["Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times and rise to nobility"]
+	subtitle: ["Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times, rise to nobility, defend, fight their wars or take a throne"]
 	title: "Side Chapter: Kingdoms of the Realm"
 	quests: [
 		{
@@ -72,7 +72,7 @@
 			icon: { count: 1, id: "minecraft:name_tag" }
 			x: 4.0d
 			y: 0.0d
-			description: ["Raise your reputation with a kingdom to 50 (trade with its merchant, help it), stand in its land and type /kingdoms join <kingdom>", "Citizens pay 8 spur of taxes per day played (/kingdoms pay <kingdom>) and get fair prices"]
+			description: ["Raise your reputation with a kingdom to 50 (trade with its merchant, help it), then swear in at the notice board by its town hall", "Citizens pay 8 spur of taxes per day played and get fair prices. Nobody reminds you: check what you owe and pay at a notice board (town hall or the edge of town)"]
 			dependencies: ["C85594825176A376", "D1D38A93895BDBE3", "0AFF939E67AB31BC"]
 			tasks: [{ id: "5877F0C5A5E6D870", type: "advancement", advancement: "dragonfall_kingdoms:citizen", criterion: "" }]
 			rewards: [{ id: "C4782D71D17F86FC", type: "item", item: { count: 1, id: "numismatics:cog" } }]
@@ -83,7 +83,7 @@
 			icon: { count: 1, id: "minecraft:bread" }
 			x: 6.0d
 			y: -1.0d
-			description: ["Kingdoms fall into food or material shortages. Sell the goods they need to their merchant while it lasts", "Turn news on with /kingdoms news on, and see running events with /kingdoms events"]
+			description: ["Kingdoms fall into food or material shortages. Hand in the goods they need at a notice board, or sell them to the merchant, while it lasts", "Running events are posted on the notice boards; /kingdoms events lists them all"]
 			dependencies: ["94F4EA283B4F070F"]
 			tasks: [{ id: "4ED502376CD7183D", type: "advancement", advancement: "dragonfall_kingdoms:helped_event", criterion: "" }]
 			rewards: [{ id: "F96A3C3245B8B6D1", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "5486642B41EEB42A", type: "xp", xp: 300 }]
@@ -106,10 +106,66 @@
 			x: 8.0d
 			y: 0.0d
 			shape: "hexagon"
-			description: ["With 800 reputation, 5 service points (events helped) and no tax debt, type /kingdoms petition <kingdom>", "Nobles pay half the tax, get 15% lower prices and a daily stipend from the treasury"]
+			description: ["With 800 reputation, 5 service points (events helped) and no tax debt, petition at the town hall notice board", "Nobles pay half the tax, get 15% lower prices and a daily stipend from the treasury"]
 			dependencies: ["71269ABA0C6E91A6", "DD0F016A3B4D549F"]
 			tasks: [{ id: "5A67754EE0D6E936", type: "advancement", advancement: "dragonfall_kingdoms:noble", criterion: "" }]
 			rewards: [{ id: "079BF9A83F023055", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "86D0D6F373D6B750", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "3115190E5FDE2040"
+			title: "Envoy"
+			icon: { count: 1, id: "minecraft:paper" }
+			x: 4.0d
+			y: -2.0d
+			description: ["Take a sealed letter from a town hall notice board to a notice board of another kingdom (one a day)", "Both kingdoms like you better, and they like each other a little better too"]
+			dependencies: ["FA1C8076CF919746"]
+			tasks: [{ id: "33CB077DBEA05269", type: "advancement", advancement: "dragonfall_kingdoms:envoy", criterion: "" }]
+			rewards: [{ id: "29BEC6B3A44CE252", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "C006A581F821F0A6"
+			title: "Safe Roads"
+			icon: { count: 1, id: "minecraft:chest" }
+			x: 6.0d
+			y: -3.0d
+			description: ["Friendly kingdoms send caravans (pack mules and guards) along the road between their towns", "Walk with one until it arrives. Robbing one instead costs 150 reputation with its owner (enemy at once) and 30 with its allies"]
+			dependencies: ["3115190E5FDE2040"]
+			tasks: [{ id: "767FE47DC3251C56", type: "advancement", advancement: "dragonfall_kingdoms:escort_caravan", criterion: "" }]
+			rewards: [{ id: "4D66E2EB4332EB1D", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "FF6E11D2C2797A9F", type: "xp", xp: 200 }]
+		}
+		{
+			id: "F950828718ECB101"
+			title: "Hold the Line"
+			icon: { count: 1, id: "minecraft:shield" }
+			x: 6.0d
+			y: 2.0d
+			description: ["Hostile kingdoms raid each other. When war horns sound in a town you are in, fight the raiders off", "The Illager Horde also raids player colonies near its camp, at most once every 13 days and only while someone is near"]
+			dependencies: ["94F4EA283B4F070F"]
+			tasks: [{ id: "889E0C7F355D9C1A", type: "advancement", advancement: "dragonfall_kingdoms:defend_raid", criterion: "" }]
+			rewards: [{ id: "5EF6C6BE3D0FD220", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "5857C0242A3E7E57", type: "xp", xp: 300 }]
+		}
+		{
+			id: "6280EA1E8CEBAE27"
+			title: "To Victory"
+			icon: { count: 1, id: "minecraft:golden_sword" }
+			x: 8.0d
+			y: 2.0d
+			description: ["When your kingdom is at war, join its levy at a notice board and enter the enemy's land to fight a battle beside its soldiers", "If your kingdom wins the war the levy is paid"]
+			dependencies: ["F950828718ECB101"]
+			tasks: [{ id: "8BD2465D1E5689F5", type: "advancement", advancement: "dragonfall_kingdoms:war_victory", criterion: "" }]
+			rewards: [{ id: "9917FF7B9E4789EC", type: "item", item: { count: 1, id: "numismatics:crown" } }]
+		}
+		{
+			id: "B06E5D95E3CBDB0A"
+			title: "Usurper"
+			icon: { count: 1, id: "minecraft:golden_helmet" }
+			x: 10.0d
+			y: 2.0d
+			shape: "hexagon"
+			description: ["An enemy of a kingdom who reaches its town centre lays siege: defeat 15 of its soldiers, then hold the centre for 60 seconds", "The conqueror rules: sets the tax and takes a share of the income at the town hall board. A rebellion, a lost war or two weeks away ends the rule"]
+			dependencies: ["6280EA1E8CEBAE27"]
+			tasks: [{ id: "170394BE05CFB965", type: "advancement", advancement: "dragonfall_kingdoms:conquer", criterion: "" }]
+			rewards: [{ id: "118805E3396B3AFC", type: "item", item: { count: 2, id: "numismatics:crown" } }, { id: "BC56F1B8A4F98730", type: "xp_levels", xp_levels: 15 }]
 		}
 	]
 }

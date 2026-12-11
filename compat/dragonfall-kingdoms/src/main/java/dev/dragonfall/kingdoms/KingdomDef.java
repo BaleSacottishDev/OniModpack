@@ -34,7 +34,8 @@ public record KingdomDef(
         List<String> buildings,
         List<Trade> trades,
         String factionName,
-        Eco eco) {
+        Eco eco,
+        Map<String, Integer> relations) {
 
     /** A shop line. price is in Numismatics spurs; buy = the kingdom sells to the player. */
     public record Trade(ResourceLocation item, int count, int price, boolean buy, String tag) {}
@@ -55,6 +56,11 @@ public record KingdomDef(
 
     public Component name() {
         return Component.translatable("kingdom.dragonfall_kingdoms." + id);
+    }
+
+    /** The illager horde (never joinable) raids everyone; it is the "native" soldier kingdom. */
+    public boolean isHorde() {
+        return !joinable() && !usesRecruits();
     }
 
     public boolean usesRecruits() {
@@ -80,6 +86,9 @@ public record KingdomDef(
         Map<String, Integer> vamp = new LinkedHashMap<>();
         JsonObject vr = GsonHelper.getAsJsonObject(o, "vampirism_reputation", new JsonObject());
         for (var e : vr.entrySet()) vamp.put(e.getKey(), e.getValue().getAsInt());
+        Map<String, Integer> rel = new LinkedHashMap<>();
+        JsonObject rl = GsonHelper.getAsJsonObject(o, "relations", new JsonObject());
+        for (var e : rl.entrySet()) rel.put(e.getKey(), e.getValue().getAsInt());
         List<Trade> trades = new ArrayList<>();
         for (JsonElement e : GsonHelper.getAsJsonArray(o, "trades", new JsonArray())) {
             JsonObject t = e.getAsJsonObject();
@@ -104,6 +113,7 @@ public record KingdomDef(
                 GsonHelper.getAsInt(o, "start_reputation", 0),
                 origin, vamp, buildings, trades,
                 GsonHelper.getAsString(o, "faction_name", id),
-                Eco.parse(GsonHelper.getAsJsonObject(o, "economy", new JsonObject())));
+                Eco.parse(GsonHelper.getAsJsonObject(o, "economy", new JsonObject())),
+                rel);
     }
 }

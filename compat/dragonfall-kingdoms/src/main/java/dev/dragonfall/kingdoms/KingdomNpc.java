@@ -142,10 +142,6 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
             return InteractionResult.CONSUME;
         }
         if (role() == ROLE_MERCHANT && tradingPlayer == null) {
-            KingdomsData.PlayerK pk = data.player(sp.getUUID(), def.id());
-            if (pk.debt > 0) {
-                sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.merchant_debt", pk.debt, Economy.command("/kingdoms pay " + def.id())));
-            }
             offers = buildOffers(data, def, st);
             if (offers.isEmpty()) return InteractionResult.CONSUME;
             setTradingPlayer(sp);

@@ -138,7 +138,7 @@ public final class Economy {
     static void nobleHint(KingdomsData data, ServerPlayer p, KingdomDef def) {
         if (Reputation.status(data, p, def) != Status.CITIZEN) return;
         if (Reputation.get(data, p, def) < KConfig.REP_NOBLE.get() || data.player(p.getUUID(), def.id()).service < KConfig.NOBLE_SERVICE.get()) return;
-        p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_petition", def.name(), command("/kingdoms petition " + def.id())));
+        p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_petition", def.name()));
     }
 
     // ---------------------------------------------------------------- daily simulation
@@ -165,6 +165,27 @@ public final class Economy {
                 DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: economy day of {} failed: {}", s.id, ex.toString());
             }
         }
+        data.day++;
+        try {
+            Diplomacy.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: diplomacy day failed: {}", ex.toString());
+        }
+        try {
+            Caravans.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: caravan day failed: {}", ex.toString());
+        }
+        try {
+            Raids.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raid day failed: {}", ex.toString());
+        }
+        try {
+            Rule.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: rule day failed: {}", ex.toString());
+        }
         data.setDirty();
     }
 
@@ -179,6 +200,11 @@ public final class Economy {
         s.materials = clamp(s.materials + pop * e.materialMake() / 100 - pop * e.materialNeed() / 100, 0, cap);
         long income = pop * e.taxPer100() / 100 * s.taxRate / 100 + army * e.raidPer100() / 100;
         long upkeep = army * e.upkeepPer100() / 100;
+        if (s.ruler != null) {
+            long share = income * KConfig.RULER_SHARE.get() / 100;
+            s.rulerPurse += share;
+            income -= share;
+        }
         s.treasury = Math.max(0, s.treasury + income - upkeep);
         // imports from abroad (2 spurs a unit) keep a low stock near 30% while the treasury can pay
         s.food += importStock(s, s.food, cap);
@@ -201,7 +227,7 @@ public final class Economy {
             if (ev.endsDay > s.ecoDay) continue;
             it.remove();
             EventKind k = EventKind.of(ev.kind);
-            if (k == EventKind.TAX_RAISE || k == EventKind.TAX_CUT) s.taxRate = 100;
+            if (k == EventKind.TAX_RAISE || k == EventKind.TAX_CUT) s.taxRate = s.baseTax;
             if (k != null) news(server, data, def, Component.translatable("news.dragonfall_kingdoms.ended", def.name(), k.label()));
         }
         // events start (at most one per day)
@@ -234,8 +260,8 @@ public final class Economy {
         ev.endsDay = s.ecoDay + days;
         ev.goal = k.tag != null ? Math.max(32, cap(s) * 3 / 10) : 0;
         s.events.add(ev);
-        if (k == EventKind.TAX_RAISE) s.taxRate = 150;
-        if (k == EventKind.TAX_CUT) s.taxRate = 50;
+        if (k == EventKind.TAX_RAISE) s.taxRate = s.baseTax * 3 / 2;
+        if (k == EventKind.TAX_CUT) s.taxRate = s.baseTax / 2;
         data.setDirty();
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: event {} in {} for {} day(s)", k.key(), def.id(), days);
         news(server, data, def, Component.translatable("news.dragonfall_kingdoms." + k.key(), def.name(), days, ev.goal));
@@ -250,6 +276,12 @@ public final class Economy {
             KingdomsData.PlayerK pk = m == null ? null : m.get(def.id());
             if (pk != null && pk.visited) p.sendSystemMessage(line);
         }
+    }
+
+    /** Chat news to every online player who did not turn news off (wars, conquests). */
+    static void newsAll(MinecraftServer server, KingdomsData data, Component msg) {
+        Component line = Component.translatable("news.dragonfall_kingdoms.prefix").withStyle(ChatFormatting.GOLD).append(" ").append(msg);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (!data.newsOff.contains(p.getUUID())) p.sendSystemMessage(line);
     }
 
     // ---------------------------------------------------------------- taxes
@@ -292,9 +324,8 @@ public final class Economy {
             p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.debt_demoted", def.name()).withStyle(ChatFormatting.RED));
             return;
         }
+        // no reminder: a citizen checks the notice board (town hall or a gate) for what they owe
         if (pk.daysOwed > KConfig.DEBT_GRACE_DAYS.get()) Reputation.add(data, p, def, KConfig.REP_DEBT_PER_DAY.get());
-        p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.tax_due", def.name(), amount, pk.debt, pk.daysOwed,
-                command("/kingdoms pay " + def.id())));
     }
 
     /** Pays as much of the debt as the coins in the inventory cover. Returns spurs paid. */
