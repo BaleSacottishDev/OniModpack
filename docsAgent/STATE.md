@@ -43,4 +43,4 @@ Version reservation: 0.12.5 for PLAN-20261211-01 (testing; verify concurrent res
 
 2026-12-11: PLAN-20261211-01, v0.12.5, draft PR #21. Offline checks + build/server/client CI passed; local game updated with backups. Human day/night balance test pending; plan remains testing.
 
-Version reservation: 0.13.0 for PLAN-20261211-03 and its later phases (test pre-releases `0.13.0-kingdoms.N` from claude/project-thread-517jou, never published to the server mirror).
+Version reservation: 0.14.0 for PLAN-20261211-03 and its later phases (test pre-releases `0.14.0-kingdoms.N` from claude/project-thread-517jou, never published to the server mirror).

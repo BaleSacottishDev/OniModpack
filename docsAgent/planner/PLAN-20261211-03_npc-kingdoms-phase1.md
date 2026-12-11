@@ -5,7 +5,7 @@
 ผู้ขอ: Sacottish (project thread "Build NPC kingdoms add-on"; approved design direction and "แตก branch จาก main (v0.12.5)")
 Branch: claude/project-thread-517jou (from main f0c673e, v0.12.5)
 Design doc: https://claude.ai/artifact/1weVA9oajm7KKsUbX6AGbR
-เวอร์ชันเป้าหมาย: test builds `0.13.0-kingdoms.N` (pre-release only, never the server mirror). Final release to main = 0.13.0 after all phases pass (minor: new system). Reserve 0.13.0 in STATE.
+เวอร์ชันเป้าหมาย: test builds `0.14.0-kingdoms.N` (pre-release only, never the server mirror). Final release to main = 0.14.0 after all phases pass (minor: new system; 0.13.0 is taken by PLAN-20261211-01 dragon bosses). Reserve 0.14.0 in STATE.
 
 ## เป้าหมาย
 
@@ -41,7 +41,7 @@ Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quest
 - [ ] T11: Add Illager Siege Weapons to `mods.csv` (modrinth, project 48wSZ5DR, version faqzzhHf, side both) + `tools/mod_info.tsv`; run `scripts/sync-mods.sh` and `python3 tools/gen_modlist.py`.
 - [ ] T12: Config (TOML server config): distances, radii, NPC caps, block budget, auto-place toggle, rep thresholds.
 - [ ] T13: Docs: `docs/THEME.md` section for the kingdoms; admin guide `docs/KINGDOMS.md` (commands, config, existing-world placement).
-- [ ] T14: bump `pack/pack.toml` version to `0.13.0-kingdoms.1`.
+- [ ] T14: bump `pack/pack.toml` version to `0.14.0-kingdoms.1`.
 - [ ] T15: run generators (`scripts/sync-mods.sh`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`) and `tools/agent_check.sh` until it passes. Local Java compile is attempted; if cursemaven is blocked in the agent network the MineColonies-dependent classes are compiled only by CI (see Q2).
 - [ ] T16: Client test: not triggered automatically (no `ci/client-test.txt` line); the human tests the client with the pre-release `.mrpack` in Prism.
 
@@ -75,7 +75,7 @@ Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quest
 - R4: Placement in modded worldgen (Towns and Towers, Cataclysm structures, etc.) may fail to find flat spots; search widens and logs `[Dragonfall] kingdom ... placement failed`.
 - R5: Server performance when a kingdom is pasted; per-tick budget + spark measurement in the test guide.
 - R6: Illager Siege Weapons is All-Rights-Reserved licensed but explicitly allows modpack use (Modrinth page); spawn frequency unknown, may need a config/datapack override.
-- R7: Version string `0.13.0-kingdoms.N` in tooling (build.sh, publish-pack.sh, agent_check.sh) not tested yet.
+- R7: Version string `0.14.0-kingdoms.N` in tooling (build.sh, publish-pack.sh, agent_check.sh) not tested yet.
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
