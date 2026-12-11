@@ -79,6 +79,8 @@ public final class Reputation {
         else m.put(def.id(), rank);
         if (rank == Status.ENEMY) set(data, p, def, Math.min(get(data, p, def), KConfig.REP_ENEMY.get()));
         data.setDirty();
+        if (rank == Status.CITIZEN || rank == Status.NOBLE || rank == Status.RULER) Advancements.grant(p, "citizen");
+        if (rank == Status.NOBLE || rank == Status.RULER) Advancements.grant(p, "noble");
         announce(data, p, def, before);
     }
 

@@ -25,6 +25,17 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue REP_ATTACK;
     public static final ModConfigSpec.IntValue REP_BUFFER_COLONY;
     public static final ModConfigSpec.BooleanValue DRAGON_FRIENDLY_FIRE_GUARD;
+    public static final ModConfigSpec.IntValue TAX_CITIZEN;
+    public static final ModConfigSpec.IntValue TAX_NOBLE;
+    public static final ModConfigSpec.IntValue TAX_DAY_TICKS;
+    public static final ModConfigSpec.IntValue DEBT_GRACE_DAYS;
+    public static final ModConfigSpec.IntValue DEBT_DEMOTE_DAYS;
+    public static final ModConfigSpec.IntValue REP_DEBT_PER_DAY;
+    public static final ModConfigSpec.IntValue NOBLE_SERVICE;
+    public static final ModConfigSpec.IntValue NOBLE_STIPEND;
+    public static final ModConfigSpec.IntValue REP_EVENT_HELP;
+    public static final ModConfigSpec.DoubleValue EVENT_CHANCE;
+    public static final ModConfigSpec.DoubleValue PRICE_ELASTICITY;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -46,12 +57,25 @@ public final class KConfig {
         b.push("reputation");
         REP_ENEMY = b.comment("At or below this a player is an enemy").defineInRange("enemyAtOrBelow", -100, -100000, 0);
         REP_CITIZEN = b.comment("Reputation needed to swear in as a citizen").defineInRange("citizenFrom", 50, 0, 100000);
-        REP_NOBLE = b.comment("Reputation needed for nobility (phase 1: admin grants only)").defineInRange("nobleFrom", 500, 0, 100000);
+        REP_NOBLE = b.comment("Reputation needed to petition for nobility (with nobleService service points)").defineInRange("nobleFrom", 800, 0, 100000);
         REP_KILL_NPC = b.defineInRange("killTownsfolk", -40, -100000, 0);
         REP_KILL_SOLDIER = b.defineInRange("killSoldier", -25, -100000, 0);
         REP_ATTACK = b.defineInRange("attackTownsfolk", -5, -100000, 0);
         REP_TRADE = b.defineInRange("trade", 1, 0, 1000);
         REP_BUFFER_COLONY = b.comment("Founding a MineColonies colony in a kingdom's buffer zone").defineInRange("colonyInBuffer", -30, -100000, 0);
+        b.pop();
+        b.push("economy");
+        TAX_CITIZEN = b.comment("Spurs a citizen owes each tax day").defineInRange("taxCitizen", 8, 0, 100000);
+        TAX_NOBLE = b.comment("Spurs a noble owes each tax day").defineInRange("taxNoble", 4, 0, 100000);
+        TAX_DAY_TICKS = b.comment("Ticks a player must be online for one tax day (24000 = one Minecraft day, 20 minutes)").defineInRange("taxDayTicks", 24000, 1200, 10000000);
+        DEBT_GRACE_DAYS = b.comment("Tax days a debt may stay unpaid before reputation starts to drop").defineInRange("debtGraceDays", 3, 0, 1000);
+        DEBT_DEMOTE_DAYS = b.comment("Unpaid tax days after which a citizen or noble drops back to stranger").defineInRange("debtDemoteDays", 10, 1, 1000);
+        REP_DEBT_PER_DAY = b.comment("Reputation lost each tax day past the grace days").defineInRange("repDebtPerDay", -5, -100000, 0);
+        NOBLE_SERVICE = b.comment("Service points (events helped) needed to petition for nobility").defineInRange("nobleService", 5, 0, 1000);
+        NOBLE_STIPEND = b.comment("Spurs a noble receives each tax day from the kingdom's treasury").defineInRange("nobleStipend", 4, 0, 100000);
+        REP_EVENT_HELP = b.comment("Reputation for helping a kingdom event").defineInRange("repEventHelp", 15, 0, 100000);
+        EVENT_CHANCE = b.comment("Base chance per kingdom per day that a random event (festival, tax change) starts").defineInRange("eventChance", 0.15, 0.0, 1.0);
+        PRICE_ELASTICITY = b.comment("How far stock levels move merchant prices (0.5 = from 50% to 150%)").defineInRange("priceElasticity", 0.5, 0.0, 0.9);
         b.pop();
         b.push("dragons");
         DRAGON_FRIENDLY_FIRE_GUARD = b.comment("Tamed Ice and Fire dragons do no direct damage to their owner's team, recruits and pets").define("friendlyFireGuard", true);

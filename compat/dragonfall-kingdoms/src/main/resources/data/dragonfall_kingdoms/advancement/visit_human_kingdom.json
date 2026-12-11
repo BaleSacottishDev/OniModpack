@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:white_banner"
+    },
+    "title": {
+      "translate": "advancements.dragonfall_kingdoms.visit_human_kingdom.title"
+    },
+    "description": {
+      "translate": "advancements.dragonfall_kingdoms.visit_human_kingdom.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "dragonfall_kingdoms:root"
+}

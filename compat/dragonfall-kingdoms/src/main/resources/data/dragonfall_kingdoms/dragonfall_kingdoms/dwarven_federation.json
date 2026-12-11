@@ -58,61 +58,81 @@
       "item": "minecraft:iron_ingot",
       "count": 4,
       "price": 16,
-      "type": "buy"
+      "type": "buy",
+      "tag": "material"
     },
     {
       "item": "minecraft:coal",
       "count": 16,
       "price": 8,
-      "type": "buy"
+      "type": "buy",
+      "tag": "material"
     },
     {
       "item": "minecraft:torch",
       "count": 16,
       "price": 4,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:iron_pickaxe",
       "count": 1,
       "price": 64,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:anvil",
       "count": 1,
       "price": 160,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:diamond_pickaxe",
       "count": 1,
       "price": 512,
-      "type": "buy"
+      "type": "buy",
+      "tag": "goods"
     },
     {
       "item": "minecraft:raw_iron",
       "count": 8,
       "price": 16,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     },
     {
       "item": "minecraft:raw_gold",
       "count": 4,
       "price": 20,
-      "type": "sell"
+      "type": "sell",
+      "tag": "material"
     },
     {
       "item": "minecraft:cooked_beef",
       "count": 8,
       "price": 10,
-      "type": "sell"
+      "type": "sell",
+      "tag": "food"
     },
     {
       "item": "minecraft:bread",
       "count": 8,
       "price": 6,
-      "type": "sell"
+      "type": "sell",
+      "tag": "food"
     }
-  ]
+  ],
+  "economy": {
+    "food_make": 9,
+    "food_need": 9,
+    "material_make": 12,
+    "material_need": 5,
+    "treasury": 4000,
+    "tax_per_100": 12,
+    "upkeep_per_100": 20,
+    "raid_per_100": 0
+  }
 }

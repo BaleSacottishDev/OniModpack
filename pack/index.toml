@@ -85,6 +85,10 @@ file = "config/ftbquests/quests/chapters/market.snbt"
 hash = "615a5457df55fffe91dec2b87f297a742972acd0f4c785004e139a420f540523"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/realms.snbt"
+hash = "65846167a92e31046cd4780425286c7bea241926dca7a165511b7c4ad8f92d5a"
+
+[[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
 
@@ -1118,7 +1122,7 @@ hash = "c4c7ddd3b33da9cba6e2c9ddb06ac2d53e1048080ec71e3a664e4af2868b3608"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "c3de9afa98864762b64eddee50973861bf5a9269cb6f61ed4d37e86dba71c448"
+hash = "530bd8777549f39cf744578f2a8e57cbe089755ea5f6734aff8491e037cc404a"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
@@ -1588,11 +1592,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "f07af7bb763457232f966e2ada09c32298e9ad840ece0eec3e454ec234a7de0e"
+hash = "2ced96b1425facef09a6e115f6983c5756c13f28a7bccec3cc5aed8f35347a5e"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "c23516c0feb005f5a4be2583a8debe2875c1cc6e9999ed20a252b83801ae8093"
+hash = "ed052ca04b82b3a97ba6739bf25a96bd6fa6391697051b10e4324c3bda6713a6"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"

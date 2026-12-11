@@ -49,12 +49,15 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
     private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(KingdomNpc.class, EntityDataSerializers.INT);
 
     /** Coin items and their value in spurs, largest first. */
-    private static final String[][] COINS = {
+    static final String[][] COINS = {
             {"numismatics:sun", "4096"}, {"numismatics:crown", "512"}, {"numismatics:cog", "64"},
             {"numismatics:sprocket", "16"}, {"numismatics:bevel", "8"}, {"numismatics:spur", "1"}};
 
     private Player tradingPlayer;
     private MerchantOffers offers = new MerchantOffers();
+    /** The kingdom trade behind each offer (same order) and the price it was offered at. */
+    private final java.util.List<KingdomDef.Trade> offerTrades = new java.util.ArrayList<>();
+    private final java.util.List<Integer> offerPrices = new java.util.ArrayList<>();
 
     public KingdomNpc(EntityType<? extends KingdomNpc> type, Level level) {
         super(type, level);
@@ -139,7 +142,11 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
             return InteractionResult.CONSUME;
         }
         if (role() == ROLE_MERCHANT && tradingPlayer == null) {
-            offers = buildOffers(def, st);
+            KingdomsData.PlayerK pk = data.player(sp.getUUID(), def.id());
+            if (pk.debt > 0) {
+                sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.merchant_debt", pk.debt, Economy.command("/kingdoms pay " + def.id())));
+            }
+            offers = buildOffers(data, def, st);
             if (offers.isEmpty()) return InteractionResult.CONSUME;
             setTradingPlayer(sp);
             int pct = (int) Math.round(st.priceFactor * 100);
@@ -152,28 +159,52 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         return InteractionResult.CONSUME;
     }
 
-    private static MerchantOffers buildOffers(KingdomDef def, Status st) {
+    private MerchantOffers buildOffers(KingdomsData data, KingdomDef def, Status st) {
         MerchantOffers out = new MerchantOffers();
+        offerTrades.clear();
+        offerPrices.clear();
+        KingdomsData.State s = data.state(def.id());
+        if (!s.ecoReady) Economy.init(s, def);
         for (KingdomDef.Trade t : def.trades()) {
             Item item = BuiltInRegistries.ITEM.getOptional(t.item()).orElse(null);
             if (item == null || item == Items.AIR) continue;
             if (t.buy()) {
-                int price = Math.max(1, (int) Math.ceil(t.price() * st.priceFactor));
+                int price = Economy.buyPrice(s, t, st);
                 ItemCost[] cost = coinsCost(price);
                 if (cost == null) continue;
-                out.add(new MerchantOffer(cost[0], Optional.ofNullable(cost[1]), new ItemStack(item, t.count()), 0, Integer.MAX_VALUE, 0, 0.0F));
+                // out of stock: shown but locked (uses = max)
+                int max = Economy.available(s, t, price) ? Integer.MAX_VALUE : 0;
+                MerchantOffer o = new MerchantOffer(cost[0], Optional.ofNullable(cost[1]), new ItemStack(item, t.count()), 0, Math.max(1, max), 0, 0.0F);
+                if (max == 0) o.setToOutOfStock();
+                out.add(o);
             } else {
-                // the kingdom buys from the player: citizens get the full price, others less
-                int price = Math.max(1, (int) Math.floor(t.price() / st.priceFactor));
+                // the kingdom buys from the player: citizens get the full price, others less; it needs coins in its treasury
+                int price = Economy.sellPrice(s, t, st);
                 ItemStack pay = coinsResult(price);
                 if (pay == null) continue;
-                out.add(new MerchantOffer(new ItemCost(item, t.count()), Optional.empty(), pay, 0, Integer.MAX_VALUE, 0, 0.0F));
+                MerchantOffer o = new MerchantOffer(new ItemCost(item, t.count()), Optional.empty(), pay, 0, Integer.MAX_VALUE, 0, 0.0F);
+                if (!Economy.available(s, t, price)) o.setToOutOfStock();
+                out.add(o);
+                price = coinValue(pay); // what is actually paid (coins round down)
+                offerTrades.add(t);
+                offerPrices.add(price);
+                continue;
             }
+            offerTrades.add(t);
+            offerPrices.add(Economy.buyPrice(s, t, st));
         }
         return out;
     }
 
-    private static Item coin(String id) {
+    private static int coinValue(ItemStack st) {
+        for (String[] c : COINS) {
+            Item it = coin(c[0]);
+            if (it != null && st.is(it)) return Integer.parseInt(c[1]) * st.getCount();
+        }
+        return 0;
+    }
+
+    static Item coin(String id) {
         return BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(id)).orElse(null);
     }
 
@@ -227,7 +258,17 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         offer.increaseUses();
         if (tradingPlayer instanceof ServerPlayer sp) {
             KingdomDef def = KingdomDefs.get(kingdom());
-            if (def != null) Reputation.add(KingdomsData.get(sp.server), sp, def, KConfig.REP_TRADE.get());
+            if (def == null) return;
+            KingdomsData data = KingdomsData.get(sp.server);
+            int i = offers.indexOf(offer);
+            if (i >= 0 && i < offerTrades.size()) {
+                try {
+                    Economy.traded(sp.server, data, def, sp, offerTrades.get(i), offerPrices.get(i));
+                } catch (Exception ex) {
+                    DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: trade bookkeeping failed: {}", ex.toString());
+                }
+            }
+            Reputation.add(data, sp, def, KConfig.REP_TRADE.get());
         }
     }
 
