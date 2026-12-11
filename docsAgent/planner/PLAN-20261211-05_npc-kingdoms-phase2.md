@@ -5,7 +5,7 @@
 ผู้ขอ: Sacottish (thread "Build NPC kingdoms add-on": "จบงานเฟส 1 และ เริ่ม เฟส 2 ได้เลย")
 Branch: claude/project-thread-517jou (continues from PLAN-20261211-03, 0.14.0-kingdoms.5; never main unless the user orders it)
 Design doc: https://claude.ai/artifact/1weVA9oajm7KKsUbX6AGbR (sections "เศรษฐกิจ ภาษี และการเติบโต", "สถานะผู้เล่น", "เควส")
-เวอร์ชันเป้าหมาย: test builds `0.14.0-kingdoms.6` onward (pre-release only). Final release stays 0.14.0 after all phases.
+เวอร์ชันเป้าหมาย: test builds `0.14.0-kingdoms.7` onward (pre-release only). Final release stays 0.14.0 after all phases.
 
 ## เป้าหมาย
 
