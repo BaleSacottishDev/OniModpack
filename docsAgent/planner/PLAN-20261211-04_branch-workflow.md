@@ -1,6 +1,6 @@
 # PLAN-20261211-04 — Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) และ mirror จาก main เท่านั้น
 
-สถานะ: draft
+สถานะ: testing
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: ไม่ bump (ไม่กระทบผู้เล่น แตะแค่ workflow และเอกสาร)
@@ -59,4 +59,12 @@ dev/yermirr-* (Codex)    --PR-->  dev/yermirr    --+
 - Q3: แผนนี้เข้า `dev/sacottish` ก่อนตาม flow ใหม่ หรือเข้า `main` ตรง ๆ ครั้งเดียว (แนะนำ: เข้า main ตรง เพราะตัวกัน mirror ต้องอยู่บน main ถึงจะมีผล และไม่ bump เวอร์ชันจึงไม่มีอะไรไปถึงผู้เล่น)
 - Q4: yermirr ตกลงใช้ `dev/yermirr` และเปิด PR เข้า branch นั้นแทน main หรือยัง
 
+## การตัดสินใจของคน (2026-12-11)
+
+- ไม่ลบ branch เก่า ใช้แค่ `dev/sacottish` และ `dev/yermirr` เวลาพัฒนา
+- "ต้องการให้ server กับ main เท่ากัน และเล่นได้ปกติ" และกดอนุมัติ "แก้ build.yml + เปิด PR" เข้า main (Q1, Q3)
+- scope ที่ทำ: T1 (mirror จาก main เท่านั้น) + บันทึก branch ใน AGENTS.md/CONTRIBUTING.md ยังไม่ทำ T2-T4
+
 ## บันทึก build (จะเพิ่มตอน /build)
+
+- 2026-12-11: build.yml mirror step gated on `refs/heads/main`; AGENTS.md + CONTRIBUTING.md document dev/sacottish, dev/yermirr. agent_check ALL PASSED. Pushed and PR into main (user approved "แก้ build.yml + เปิด PR").

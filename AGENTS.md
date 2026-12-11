@@ -93,13 +93,14 @@ The agent environment usually cannot launch Minecraft; rely on CI and say what s
 
 ## Branches, PRs, releases
 
-- Work on a branch: `claude/**` or `dev/**` (CI only runs on those and `main`). Open a PR into `main`.
-- **Pushing a branch already builds and publishes**: a GitHub pre-release `v<version>` and (if the server smoke test passes and the version is not lower) the server mirror. Treat every push of a version bump as a release to the live server.
+- Each developer has a long-lived integration branch: **`dev/sacottish`** (Sacottish and Claude) and **`dev/yermirr`** (yermirr and Codex). Do feature work on `claude/**` or `dev/**` (CI only runs on those and `main`) and open the PR into your developer branch, not `main`.
+- `main` = the released, playable pack. Developer branches are merged into `main` only after both are confirmed working.
+- **Pushing a branch builds a GitHub pre-release `v<version>`. Only `main` publishes to the server mirror** (live server), so the server always equals `main`.
 - Agents must never merge, approve, force-push others' branches, or push to `main` directly.
 
 ## CI (`.github/workflows/`, public repo, Actions are free)
 
-- `build.yml` (on changes to `mods.csv`, `pack/**`, `server/**`, `scripts/**`, workflows): sync-mods → commit metadata → `build.sh all` → **server smoke test** (boots the server; fails on crash, mixin errors, missing deps, broken KubeJS recipes, unknown quest/recipe ids) → `publish-pack.sh` → GitHub Release. Logs: artifact `server-smoke-test-logs`.
+- `build.yml` (on changes to `mods.csv`, `pack/**`, `server/**`, `scripts/**`, workflows): sync-mods → commit metadata → `build.sh all` → **server smoke test** (boots the server; fails on crash, mixin errors, missing deps, broken KubeJS recipes, unknown quest/recipe ids) → `publish-pack.sh` (`main` only) → GitHub Release. Logs: artifact `server-smoke-test-logs`.
 - `client-test.yml`: boots the real client headless (HeadlessMC + mc-runtime-test, up to ~75 min), joins a world, checks HUD, Recruits patrols and the vampire guard. **Runs only when `ci/client-test.txt` changes** (append a line like `v0.11.0 <what changed>`) or by manual dispatch. Line 1 of that file is a space-separated list of `.pw.toml` names to exclude (keep it empty normally; use it to bisect a crashing mod). Logs: `client-test-logs`. Run it whenever client-side mods or `client_scripts/` change.
 - `compat-build.yml`: builds `compat/handson-apothic` and commits the jar into `pack/mods/`.
 - `keybind-scan.yml`: scans default key bindings of all client mods into `ci/keybinds-scan.tsv`.
