@@ -1,0 +1,72 @@
+package dev.dragonfall.kingdoms;
+
+import dev.dragonfall.kingdoms.compat.Compat;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Per-player reputation with each kingdom and the status it gives. */
+public final class Reputation {
+
+    public static int get(KingdomsData data, ServerPlayer p, KingdomDef def) {
+        Map<String, Integer> m = data.reputation.computeIfAbsent(p.getUUID(), u -> new HashMap<>());
+        Integer v = m.get(def.id());
+        if (v == null) {
+            v = starting(p, def);
+            m.put(def.id(), v);
+            data.setDirty();
+        }
+        return v;
+    }
+
+    /** Kingdom base value + race (Neo Origins) + Vampirism faction modifiers. */
+    public static int starting(ServerPlayer p, KingdomDef def) {
+        int v = def.startRep();
+        String origin = Compat.origin(p);
+        if (origin != null) v += def.originRep().getOrDefault(origin, 0);
+        String faction = Compat.vampirismFaction(p);
+        if (faction != null) v += def.vampirismRep().getOrDefault(faction, 0);
+        return v;
+    }
+
+    public static Status status(KingdomsData data, ServerPlayer p, KingdomDef def) {
+        int rep = get(data, p, def);
+        if (rep <= KConfig.REP_ENEMY.get()) return Status.ENEMY;
+        Map<String, Status> ranks = data.ranks.get(p.getUUID());
+        Status rank = ranks == null ? null : ranks.get(def.id());
+        return rank != null ? rank : Status.STRANGER;
+    }
+
+    public static void set(KingdomsData data, ServerPlayer p, KingdomDef def, int value) {
+        Status before = status(data, p, def);
+        data.reputation.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(def.id(), value);
+        data.setDirty();
+        announce(data, p, def, before);
+    }
+
+    public static void add(KingdomsData data, ServerPlayer p, KingdomDef def, int delta) {
+        if (delta == 0) return;
+        set(data, p, def, get(data, p, def) + delta);
+    }
+
+    public static void setRank(KingdomsData data, ServerPlayer p, KingdomDef def, Status rank) {
+        Status before = status(data, p, def);
+        Map<String, Status> m = data.ranks.computeIfAbsent(p.getUUID(), u -> new HashMap<>());
+        if (rank == null || rank == Status.STRANGER || rank == Status.ENEMY) m.remove(def.id());
+        else m.put(def.id(), rank);
+        if (rank == Status.ENEMY) set(data, p, def, Math.min(get(data, p, def), KConfig.REP_ENEMY.get()));
+        data.setDirty();
+        announce(data, p, def, before);
+    }
+
+    private static void announce(KingdomsData data, ServerPlayer p, KingdomDef def, Status before) {
+        Status after = status(data, p, def);
+        if (after != before) {
+            p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.status_changed", def.name(), after.label()));
+        }
+    }
+
+    private Reputation() {}
+}

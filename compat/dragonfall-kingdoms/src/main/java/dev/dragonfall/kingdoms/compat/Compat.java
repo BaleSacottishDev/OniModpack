@@ -1,0 +1,72 @@
+package dev.dragonfall.kingdoms.compat;
+
+import dev.dragonfall.kingdoms.DragonfallKingdoms;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.fml.ModList;
+
+/** Safe entry points to optional mods: each mod's classes are touched only when it is loaded. */
+public final class Compat {
+    public static final boolean ORIGINS = ModList.get().isLoaded("neoorigins");
+    public static final boolean VAMPIRISM = ModList.get().isLoaded("vampirism");
+    public static final boolean RECRUITS = ModList.get().isLoaded("recruits");
+
+    public static String origin(Player p) {
+        if (!ORIGINS) return null;
+        try {
+            return OriginsCompat.origin(p);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading Neo Origins failed: {}", t.toString());
+            return null;
+        }
+    }
+
+    public static String vampirismFaction(Player p) {
+        if (!VAMPIRISM) return null;
+        try {
+            return VampirismCompat.faction(p);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading Vampirism failed: {}", t.toString());
+            return null;
+        }
+    }
+
+    public static void ensureFaction(net.minecraft.server.level.ServerLevel level, dev.dragonfall.kingdoms.KingdomDef def, String displayName) {
+        if (!RECRUITS || !def.usesRecruits()) return;
+        try {
+            RecruitsCompat.ensureFaction(level, def, displayName);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits faction for {} failed: {}", def.id(), t.toString());
+        }
+    }
+
+    public static void claimCore(net.minecraft.server.level.ServerLevel level, dev.dragonfall.kingdoms.KingdomDef def, net.minecraft.core.BlockPos center, String displayName) {
+        if (!RECRUITS || !def.usesRecruits()) return;
+        try {
+            RecruitsCompat.claimCore(level, def, center, displayName);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits claim for {} failed: {}", def.id(), t.toString());
+        }
+    }
+
+    public static boolean enlist(net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.Mob mob, dev.dragonfall.kingdoms.KingdomDef def) {
+        if (!RECRUITS || !def.usesRecruits()) return false;
+        try {
+            return RecruitsCompat.enlist(level, mob, def);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: enlisting a recruit for {} failed: {}", def.id(), t.toString());
+            return false;
+        }
+    }
+
+    /** Owner of a Villager Recruits soldier, or null. */
+    public static java.util.UUID recruitOwner(net.minecraft.world.entity.Entity e) {
+        if (!RECRUITS) return null;
+        try {
+            return RecruitsCompat.owner(e);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private Compat() {}
+}

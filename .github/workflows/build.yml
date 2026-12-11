@@ -3,7 +3,7 @@ name: Build modpack
 on:
   push:
     branches: ["main", "claude/**", "dev/**"]
-    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", "compat/character-dice/**", ".github/workflows/**"]
+    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", "compat/character-dice/**", "compat/dragonfall-kingdoms/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,12 @@ jobs:
         run: |
           gradle -p compat/character-dice --no-daemon build
           cp compat/character-dice/build/libs/dragonfall_character_dice-1.2.2.jar pack/mods/
+
+      - name: Build NPC kingdoms add-on from source
+        run: |
+          gradle -p compat/dragonfall-kingdoms --no-daemon build
+          rm -f pack/mods/dragonfall_kingdoms-*.jar
+          cp compat/dragonfall-kingdoms/build/libs/dragonfall_kingdoms-*.jar pack/mods/
 
       - name: Install packwiz
         run: |
@@ -79,26 +85,36 @@ jobs:
           if-no-files-found: ignore
 
       # only after the server booted: servers using start.bat pick this up on their next start
+      # only main reaches the live server; other branches get a GitHub pre-release only
       - name: Publish pack for auto-updating servers
-        if: env.HAS_MIRROR_TOKEN == 'true'
+        if: env.HAS_MIRROR_TOKEN == 'true' && github.ref == 'refs/heads/main'
         env:
           PACK_MIRROR_TOKEN: ${{ secrets.PACK_MIRROR_TOKEN || secrets.ONITENSEI }}
         run: scripts/publish-pack.sh
 
       - name: Read pack version
         id: ver
-        run: echo "version=$(grep -E '^version = ' pack/pack.toml | sed -E 's/.*"(.*)"/\1/')" >> "$GITHUB_OUTPUT"
+        run: |
+          v="$(grep -E '^version = ' pack/pack.toml | sed -E 's/.*"(.*)"/\1/')"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          # test builds of the NPC kingdoms add-on carry a -kingdoms.N suffix
+          case "$v" in
+            *-kingdoms*) echo "title=[ทดสอบ Addon อาณาจักร] Onitensei Empires v$v" >> "$GITHUB_OUTPUT"
+                         echo "note=**เวอร์ชันทดสอบ Addon อาณาจักร ไม่ใช่ release ของ main และไม่ได้ส่งเข้าเซิร์ฟเวอร์จริง** ใช้ทดสอบ single player ใน instance แยกเท่านั้น" >> "$GITHUB_OUTPUT" ;;
+            *) echo "title=Onitensei Empires v$v" >> "$GITHUB_OUTPUT"; echo "note=" >> "$GITHUB_OUTPUT" ;;
+          esac
 
       # GitHub Releases are served from a fast CDN and each file downloads separately
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
-          name: Onitensei Empires v${{ steps.ver.outputs.version }}
+          name: ${{ steps.ver.outputs.title }}
           target_commitish: ${{ github.sha }}
           prerelease: true
           overwrite_files: true
           body: |
+            ${{ steps.ver.outputs.note }}
             **Prism Launcher (แนะนำ):** `Onitensei-Empires-${{ steps.ver.outputs.version }}.mrpack` (ไฟล์เล็ก Prism ดาวน์โหลดมอดเอง)
             ถ้า Prism ดาวน์โหลดมอดบางตัวไม่ได้ ใช้ `-full.mrpack` แทน
             **CurseForge app:** `-curseforge.zip`

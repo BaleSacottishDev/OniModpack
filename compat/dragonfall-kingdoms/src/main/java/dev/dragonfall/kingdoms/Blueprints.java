@@ -1,0 +1,71 @@
+package dev.dragonfall.kingdoms;
+
+import com.ldtteam.structurize.blueprints.v1.Blueprint;
+import com.ldtteam.structurize.blueprints.v1.BlueprintUtil;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.neoforged.fml.ModList;
+
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Reads the blueprints that ship inside the MineColonies jar (blueprints/minecolonies/<style>/<path>.blueprint). */
+public final class Blueprints {
+    private static final int CACHE = 6;
+    private static final Map<String, Blueprint> cache = new LinkedHashMap<>(16, 0.75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Blueprint> e) {
+            return size() > CACHE;
+        }
+    };
+    /** sizes are kept forever: they are tiny and needed for every layout. */
+    private static final Map<String, int[]> sizes = new LinkedHashMap<>();
+
+    public static synchronized Blueprint load(String style, String path, HolderLookup.Provider registries) {
+        String key = style + "/" + path;
+        Blueprint bp = cache.get(key);
+        if (bp != null) return bp;
+        try {
+            var mod = ModList.get().getModFileById("minecolonies");
+            if (mod == null) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: MineColonies is not loaded, cannot read blueprint {}", key);
+                return null;
+            }
+            Path file = mod.getFile().findResource("blueprints", "minecolonies", style, path + ".blueprint");
+            if (!Files.exists(file)) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] missing blueprint minecolonies/{}", key);
+                return null;
+            }
+            CompoundTag tag;
+            try (InputStream in = Files.newInputStream(file)) {
+                tag = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
+            }
+            bp = BlueprintUtil.readBlueprintFromNBT(tag, registries);
+            if (bp == null) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: blueprint {} could not be parsed", key);
+                return null;
+            }
+            cache.put(key, bp);
+            sizes.put(key, new int[] {bp.getSizeX(), bp.getSizeY(), bp.getSizeZ()});
+            return bp;
+        } catch (Exception e) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: reading blueprint {} failed: {}", key, e.toString());
+            return null;
+        }
+    }
+
+    /** {sizeX, sizeY, sizeZ} or null when the blueprint is missing. */
+    public static synchronized int[] size(String style, String path, HolderLookup.Provider registries) {
+        String key = style + "/" + path;
+        int[] s = sizes.get(key);
+        if (s != null) return s;
+        return load(style, path, registries) == null ? null : sizes.get(key);
+    }
+
+    private Blueprints() {}
+}

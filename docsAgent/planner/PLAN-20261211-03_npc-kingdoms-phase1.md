@@ -1,6 +1,6 @@
 # PLAN-20261211-03 — NPC Kingdoms add-on, phase 1 (foundation)
 
-สถานะ: approved
+สถานะ: built
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish (project thread "Build NPC kingdoms add-on"; approved design direction and "แตก branch จาก main (v0.12.5)")
 Branch: claude/project-thread-517jou (from main f0c673e, v0.12.5)
@@ -28,22 +28,22 @@ Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quest
 
 ## Tasks
 
-- [ ] T1: CI safety first. `.github/workflows/build.yml`: run "Publish pack for auto-updating servers" only when `github.ref == 'refs/heads/main'`; when the version contains `-kingdoms`, release name `[ทดสอบ Addon อาณาจักร] Onitensei Empires v…` and a warning line at the top of the body. Verify `scripts/build.sh`/`publish-pack.sh` handle a version string with a `-kingdoms.N` suffix (read only; change only if they break).
-- [ ] T2: New mod skeleton `compat/dragonfall-kingdoms/` (NeoForge 21.1.268, moddev 2.0.107, Java 21, like `compat/character-dice`), modid `dragonfall_kingdoms`, LICENSE, README. compileOnly: Villager Recruits 1.15.2, Vampirism 1.10.13, Neo Origins 2.2.44 (Modrinth maven); MineColonies 1.1.1420 + Structurize 1.0.840 via cursemaven (CurseForge-only mods). Optional mods (Vampirism, Neo Origins, Ice and Fire) accessed behind `ModList.isLoaded` guards.
-- [ ] T3: New workflow `.github/workflows/kingdoms-build.yml` modelled on `compat-build.yml`: build the jar, copy into `pack/mods/`, `packwiz refresh`, commit `[skip ci]`.
-- [ ] T4: Kingdom data model + JSON definitions (4 kingdoms: id, placeholder names th/en, style, distance ring, biome prefs, territory radii, NPC caps, starting relations, race/faction rep modifiers, shop table). `SavedData` for kingdom state (position, abstract population/army numbers, placement progress) and per-player reputation/status.
-- [ ] T5: Placement: site search on the ring (flatness, biome, structure overlap), new-world auto-placement (config default: on for new worlds, off for existing), admin `/kingdoms place`. Gradual blueprint pasting of the MineColonies style buildings with a per-tick block budget, resumable across restarts.
-- [ ] T6: Territory: core protection events, Recruits claim creation for the governed territory, buffer warnings, cancel MineColonies town-hall placement inside territory, enter/leave title + status.
-- [ ] T7: NPCs: Recruits faction per kingdom + soldier spawning up to cap; townsfolk NPCs up to cap; respawn slowly from the abstract numbers. Illager Horde uses Illager Invasion units instead of Recruits.
-- [ ] T8: Reputation/status: thresholds, starting values from Neo Origins race and Vampirism faction, rep changes (kill/trade/join), citizen join, Illager Horde special case (no citizenship), commands.
-- [ ] T9: Merchants with coin prices scaled by status.
-- [ ] T10: Dragon friendly-fire guard (`LivingIncomingDamageEvent`, Ice and Fire tamed dragon owner vs victim's team/faction).
-- [ ] T11: Add Illager Siege Weapons to `mods.csv` (modrinth, project 48wSZ5DR, version faqzzhHf, side both) + `tools/mod_info.tsv`; run `scripts/sync-mods.sh` and `python3 tools/gen_modlist.py`.
-- [ ] T12: Config (TOML server config): distances, radii, NPC caps, block budget, auto-place toggle, rep thresholds.
-- [ ] T13: Docs: `docs/THEME.md` section for the kingdoms; admin guide `docs/KINGDOMS.md` (commands, config, existing-world placement).
-- [ ] T14: bump `pack/pack.toml` version to `0.14.0-kingdoms.1`.
-- [ ] T15: run generators (`scripts/sync-mods.sh`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`) and `tools/agent_check.sh` until it passes. Local Java compile is attempted; if cursemaven is blocked in the agent network the MineColonies-dependent classes are compiled only by CI (see Q2).
-- [ ] T16: Client test: not triggered automatically (no `ci/client-test.txt` line); the human tests the client with the pre-release `.mrpack` in Prism.
+- [x] T1: CI safety first. `.github/workflows/build.yml`: run "Publish pack for auto-updating servers" only when `github.ref == 'refs/heads/main'`; when the version contains `-kingdoms`, release name `[ทดสอบ Addon อาณาจักร] Onitensei Empires v…` and a warning line at the top of the body. Verify `scripts/build.sh`/`publish-pack.sh` handle a version string with a `-kingdoms.N` suffix (read only; change only if they break).
+- [x] T2: New mod skeleton `compat/dragonfall-kingdoms/` (NeoForge 21.1.268, moddev 2.0.107, Java 21, like `compat/character-dice`), modid `dragonfall_kingdoms`, LICENSE, README. compileOnly: Villager Recruits 1.15.2, Vampirism 1.10.13, Neo Origins 2.2.44 (Modrinth maven); MineColonies 1.1.1420 + Structurize 1.0.840 via cursemaven (CurseForge-only mods). Optional mods (Vampirism, Neo Origins, Ice and Fire) accessed behind `ModList.isLoaded` guards.
+- [x] T3: New workflow `.github/workflows/kingdoms-build.yml` modelled on `compat-build.yml`: build the jar, copy into `pack/mods/`, `packwiz refresh`, commit `[skip ci]`.
+- [x] T4: Kingdom data model + JSON definitions (4 kingdoms: id, placeholder names th/en, style, distance ring, biome prefs, territory radii, NPC caps, starting relations, race/faction rep modifiers, shop table). `SavedData` for kingdom state (position, abstract population/army numbers, placement progress) and per-player reputation/status.
+- [x] T5: Placement: site search on the ring (flatness, biome, structure overlap), new-world auto-placement (config default: on for new worlds, off for existing), admin `/kingdoms place`. Gradual blueprint pasting of the MineColonies style buildings with a per-tick block budget, resumable across restarts.
+- [x] T6: Territory: core protection events, Recruits claim creation for the governed territory, buffer warnings, cancel MineColonies town-hall placement inside territory, enter/leave title + status.
+- [x] T7: NPCs: Recruits faction per kingdom + soldier spawning up to cap; townsfolk NPCs up to cap; respawn slowly from the abstract numbers. Illager Horde uses Illager Invasion units instead of Recruits.
+- [x] T8: Reputation/status: thresholds, starting values from Neo Origins race and Vampirism faction, rep changes (kill/trade/join), citizen join, Illager Horde special case (no citizenship), commands.
+- [x] T9: Merchants with coin prices scaled by status.
+- [x] T10: Dragon friendly-fire guard (`LivingIncomingDamageEvent`, Ice and Fire tamed dragon owner vs victim's team/faction).
+- [x] T11: Add Illager Siege Weapons to `mods.csv` (modrinth, project 48wSZ5DR, version faqzzhHf, side both) + `tools/mod_info.tsv`; run `scripts/sync-mods.sh` and `python3 tools/gen_modlist.py`.
+- [x] T12: Config (TOML server config): distances, radii, NPC caps, block budget, auto-place toggle, rep thresholds.
+- [x] T13: Docs: `docs/THEME.md` section for the kingdoms; admin guide `docs/KINGDOMS.md` (commands, config, existing-world placement).
+- [x] T14: bump `pack/pack.toml` version to `0.14.0-kingdoms.1`.
+- [x] T15: run generators (`scripts/sync-mods.sh`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`) and `tools/agent_check.sh` until it passes. Local Java compile is attempted; if cursemaven is blocked in the agent network the MineColonies-dependent classes are compiled only by CI (see Q2).
+- [x] T16: Client test: not triggered automatically (no `ci/client-test.txt` line); the human tests the client with the pre-release `.mrpack` in Prism.
 
 ## ไฟล์ที่จะแตะ
 
@@ -93,4 +93,19 @@ Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quest
 - Q4: use MineColonies assets almost entirely -> blueprints 100%, decoration blocks from MineColonies/Domum Ornamentum, townsfolk rendered with MineColonies citizen model/skins referenced from the MineColonies jar at runtime (no copied assets), fallback vanilla villager look; soldiers stay Recruits
 - Q5: โอเค (side both)
 
-## บันทึก build (จะเพิ่มตอน /build)
+## บันทึก build
+
+รอบ 1 (2026-12-11):
+- agent_check: ผ่าน (SKIP: packwiz ไม่มีในเครื่อง agent, CI รัน sync-mods/refresh ให้)
+- generator ที่รัน: `python3 tools/gen_modlist.py` (docs/MODLIST.md), `python3 tools/gen_selfcheck.py` (ไม่มี diff), `scripts/sync-mods.sh` ไม่ได้รัน (ไม่มี packwiz; CI รัน)
+- เวอร์ชัน: 0.12.5 -> 0.14.0-kingdoms.1
+- ไฟล์ที่แก้: `.github/workflows/build.yml`, `mods.csv`, `tools/mod_info.tsv`, `pack/pack.toml`, `docs/MODLIST.md`, `docs/THEME.md`, `docs/KINGDOMS.md` (ใหม่), `pack/kubejs/data/illager_siege_weapons/worldgen/structure_set/*.json` (ใหม่ 6 ไฟล์), `compat/dragonfall-kingdoms/**` (ใหม่: 21 ไฟล์ Java, 4 JSON อาณาจักร, lang en_us/th_th, build files, README, LICENSE, .gitignore)
+- compile ในเครื่อง: ผ่าน (`gradle build`, compileOnly ต้องเพิ่ม BlockUI 1.0.209 เพราะ Blueprint ของ Structurize อ้าง `com.ldtteam.common`)
+- ทดสอบเซิร์ฟในเครื่อง (`runServer` + MineColonies/Structurize/BlockUI/Domum/Recruits, ไม่ใช่ทั้งแพ็ก): โลกใหม่วางครบ 4 อาณาจักรในระยะที่กำหนด, สร้างตึกเสร็จใน ~45 วินาที (builder สูงสุด 8 ms/tick, ไม่มี "Can't keep up" หลังแก้), Recruits faction + claim ถูกสร้าง, `/kingdoms info` และ error path ใช้ได้ผ่าน RCON, summon townsfolk แล้วข้อมูล Skin/Kingdom ถูกบันทึก, ตรวจไฟล์ region แล้วมีบล็อกตึก MineColonies/Domum จริง
+- แก้ระหว่าง build: `ServerChunkCache.hasChunk()` เป็น true ก่อน chunk generate เสร็จ ทำให้ main thread ค้าง 1-1.8 วินาที -> เปลี่ยนเป็น `getChunkNow()`; การหาที่ตั้งเมืองกระจายเป็น 2 จุดต่อ tick
+- ต้องตรวจในเกม: หน้าตา NPC (โมเดล/สกินพลเมือง MineColonies), title ตอนเข้า/ออกดินแดน, พ่อค้า + ราคาเหรียญตามสถานะ, ทหาร Recruits/อิลเลเจอร์เกิดและไล่ตีศัตรู, `/kingdoms join`, ห้ามทุบ/วางในใจกลาง, Town Hall MineColonies ในดินแดนถูกห้าม, มังกรเชื่องไม่ทำดาเมจเพื่อน, ความถี่ค่าย Illager Siege Weapons (`/locate structure illager_siege_weapons:catapult` ฯลฯ)
+- หมายเหตุ:
+  - ต่างจากแผน T3: ไม่ได้สร้าง `kingdoms-build.yml` แยก แต่ build ใน `build.yml` แบบเดียวกับ character-dice (jar ถูกคัดลอกเข้า `pack/mods/` แล้ว CI commit ให้) เพราะต้องได้ jar ก่อน packwiz refresh และ smoke test ในรอบเดียวกัน
+  - T6: claim ของ Recruits ครอบแค่ใจกลาง 7x7 chunk (Recruits จำกัด 50 chunk ต่อ claim); เขตปกครอง/ชายแดนใช้ระบบของมอดเอง
+  - T5: ยังไม่เช็กการทับโครงสร้างอื่น (หมู่บ้าน ฯลฯ) ตอนเลือกที่ตั้ง; เลือกตามความราบ/น้ำ/biome เท่านั้น
+  - Log คำเตือน vanilla "Tried to load a DUMMY block entity" ขึ้นบ้างตอน generate chunk รอบเมือง (มาจาก world gen ไม่ใช่ error ของมอด)

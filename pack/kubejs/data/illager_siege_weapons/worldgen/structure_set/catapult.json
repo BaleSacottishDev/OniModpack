@@ -1,0 +1,34 @@
+{
+  "structures": [
+    {
+      "structure": "illager_siege_weapons:ballista",
+      "weight": 1
+    },
+    {
+      "structure": "illager_siege_weapons:battering_ram",
+      "weight": 1
+    },
+    {
+      "structure": "illager_siege_weapons:catapult",
+      "weight": 1
+    },
+    {
+      "structure": "illager_siege_weapons:reinforced_battering_ram",
+      "weight": 1
+    },
+    {
+      "structure": "illager_siege_weapons:siege_tower",
+      "weight": 1
+    },
+    {
+      "structure": "illager_siege_weapons:trebuchet",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 64,
+    "salt": 1503502356
+  }
+}

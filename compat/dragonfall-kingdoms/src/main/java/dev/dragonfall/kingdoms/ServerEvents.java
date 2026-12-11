@@ -1,0 +1,278 @@
+package dev.dragonfall.kingdoms;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/** Game-bus listeners: placement on start, the builder and NPC ticks, territory rules, reputation and the dragon guard. */
+public final class ServerEvents {
+    private static final Map<UUID, String> lastZone = new HashMap<>();
+    private static long lastDay = -1;
+    private static boolean pendingAutoPlace;
+    private static TownPlanner.SiteSearch search;
+    private static final java.util.Set<String> autoTried = new java.util.HashSet<>();
+
+    @SubscribeEvent
+    public static void onReload(AddReloadListenerEvent e) {
+        e.addListener(new KingdomDefs());
+    }
+
+    @SubscribeEvent
+    public static void onCommands(RegisterCommandsEvent e) {
+        KingdomCommands.register(e.getDispatcher());
+    }
+
+    @SubscribeEvent
+    public static void onStarted(ServerStartedEvent e) {
+        MinecraftServer server = e.getServer();
+        try {
+            KingdomsData data = KingdomsData.get(server);
+            if (data.autoPlacementDone || KingdomDefs.all().isEmpty()) return;
+            boolean isNew = server.overworld().getGameTime() <= KConfig.NEW_WORLD_MAX_AGE_TICKS.get();
+            if ((isNew && KConfig.AUTO_PLACE_NEW_WORLDS.get()) || KConfig.AUTO_PLACE_EXISTING_WORLDS.get()) {
+                pendingAutoPlace = true; // spread over ticks by autoPlaceStep, so the start does not stall
+            } else {
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: existing world, not placing automatically (use /kingdoms place)");
+                data.autoPlacementDone = true;
+                data.setDirty();
+            }
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: placement on start failed: {}", ex.toString());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStopped(ServerStoppedEvent e) {
+        lastZone.clear();
+        lastDay = -1;
+        pendingAutoPlace = false;
+        search = null;
+        autoTried.clear();
+    }
+
+    @SubscribeEvent
+    public static void onTick(ServerTickEvent.Post e) {
+        MinecraftServer server = e.getServer();
+        ServerLevel level = server.overworld();
+        KingdomsData data = KingdomsData.get(server);
+        if (pendingAutoPlace) autoPlaceStep(server, data);
+        if (data.kingdoms.isEmpty()) return;
+        try {
+            TownBuilder.tick(level, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: builder failed: {}", ex.toString());
+        }
+        int t = server.getTickCount();
+        if (t % 40 == 0) {
+            for (KingdomsData.State s : data.kingdoms.values()) {
+                KingdomDef def = KingdomDefs.get(s.id);
+                if (def == null) continue;
+                try {
+                    NpcManager.tick(level, data, s, def);
+                } catch (Exception ex) {
+                    DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: NPC upkeep of {} failed: {}", s.id, ex.toString());
+                }
+            }
+        }
+        if (t % 20 == 10) {
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) territoryMessage(server, data, p);
+        }
+        long day = level.getDayTime() / 24000L;
+        if (lastDay >= 0 && day > lastDay) Kingdoms.dailyGrowth(server);
+        lastDay = day;
+    }
+
+    /** Searches a site a few candidates per tick, then places that kingdom; each kingdom is tried once per server start. */
+    private static void autoPlaceStep(MinecraftServer server, KingdomsData data) {
+        if (search == null) {
+            for (KingdomDef def : KingdomDefs.all()) {
+                KingdomsData.State st = data.kingdoms.get(def.id());
+                if ((st != null && st.placed()) || !autoTried.add(def.id())) continue;
+                search = new TownPlanner.SiteSearch(server.overworld(), def, Kingdoms.otherCenters(data, def.id()));
+                return;
+            }
+            pendingAutoPlace = false;
+            autoTried.clear();
+            data.autoPlacementDone = true;
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: automatic placement finished");
+            return;
+        }
+        if (!search.step(2)) return;
+        KingdomDef def = search.def();
+        BlockPos site = search.result();
+        search = null;
+        try {
+            if (site == null || !Kingdoms.place(server, def, site)) data.kingdoms.remove(def.id());
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: placing {} failed: {}", def.id(), ex.toString());
+            data.kingdoms.remove(def.id());
+        }
+    }
+
+    private static void territoryMessage(MinecraftServer server, KingdomsData data, ServerPlayer p) {
+        Kingdoms.Hit hit = Kingdoms.at(server, p.serverLevel(), p.blockPosition());
+        String key = hit == null ? "" : hit.def().id() + ":" + (hit.zone() == Kingdoms.Zone.BUFFER ? "b" : "t");
+        String before = lastZone.put(p.getUUID(), key);
+        if (key.equals(before) || before == null && key.isEmpty()) return;
+        if (hit == null) {
+            p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.left_land"), true);
+            return;
+        }
+        Status st = Reputation.status(data, p, hit.def());
+        if (hit.zone() == Kingdoms.Zone.BUFFER) {
+            p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.border", hit.def().name()), true);
+            return;
+        }
+        if (before != null && before.startsWith(hit.def().id() + ":t")) return;
+        p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 50, 15));
+        p.connection.send(new ClientboundSetTitleTextPacket(hit.def().name().copy().withColor(hit.def().color())));
+        p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("msg.dragonfall_kingdoms.your_status", st.label())));
+    }
+
+    // --- territory rules ---
+
+    private static boolean mayBuildInCore(ServerPlayer p, KingdomsData data, KingdomDef def) {
+        return p.hasPermissions(2) || Reputation.status(data, p, def) == Status.RULER;
+    }
+
+    @SubscribeEvent
+    public static void onBreak(BlockEvent.BreakEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        Kingdoms.Hit hit = Kingdoms.at(p.server, level, e.getPos());
+        if (hit == null || hit.zone() != Kingdoms.Zone.CORE) return;
+        if (mayBuildInCore(p, KingdomsData.get(p.server), hit.def())) return;
+        e.setCanceled(true);
+        p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.protected", hit.def().name()), true);
+    }
+
+    @SubscribeEvent
+    public static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        BlockPos pos = e.getPos();
+        Kingdoms.Hit hit = Kingdoms.at(p.server, level, pos);
+        if (hit == null) return;
+        KingdomsData data = KingdomsData.get(p.server);
+        String id = BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).toString();
+        if (id.equals("minecolonies:blockhuttownhall")) {
+            if (hit.zone() == Kingdoms.Zone.BUFFER) {
+                Reputation.add(data, p, hit.def(), KConfig.REP_BUFFER_COLONY.get());
+                p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_buffer", hit.def().name()));
+            } else if (!p.hasPermissions(2)) {
+                e.setCanceled(true);
+                p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.colony_denied", hit.def().name()));
+            }
+            return;
+        }
+        if (hit.zone() == Kingdoms.Zone.CORE && !mayBuildInCore(p, data, hit.def())) {
+            e.setCanceled(true);
+            p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.protected", hit.def().name()), true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onExplosion(ExplosionEvent.Detonate e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        MinecraftServer server = level.getServer();
+        if (level != server.overworld()) return;
+        e.getAffectedBlocks().removeIf(pos -> {
+            Kingdoms.Hit hit = Kingdoms.at(server, level, pos);
+            return hit != null && hit.zone() == Kingdoms.Zone.CORE;
+        });
+    }
+
+    // --- reputation from violence ---
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent e) {
+        LivingEntity dead = e.getEntity();
+        if (dead.level().isClientSide) return;
+        KingdomDef def = kingdomOf(dead);
+        if (def == null) return;
+        if (dead.level() instanceof ServerLevel level) {
+            KingdomsData data = KingdomsData.get(level.getServer());
+            KingdomsData.State s = data.kingdoms.get(def.id());
+            if (s != null) {
+                if (dead instanceof KingdomNpc) s.population = Math.max(0, s.population - 1);
+                else s.army = Math.max(0, s.army - 1);
+                data.setDirty();
+            }
+            if (e.getSource().getEntity() instanceof ServerPlayer p) {
+                Reputation.add(data, p, def, dead instanceof KingdomNpc ? KConfig.REP_KILL_NPC.get() : KConfig.REP_KILL_SOLDIER.get());
+            }
+        }
+    }
+
+    private static KingdomDef kingdomOf(Entity e) {
+        if (e instanceof KingdomNpc n) return KingdomDefs.get(n.kingdom());
+        if (!e.getTags().contains(NpcManager.SOLDIER_TAG)) return null;
+        for (String t : e.getTags()) {
+            if (t.startsWith("dfk_soldier_")) return KingdomDefs.get(t.substring("dfk_soldier_".length()));
+        }
+        return null;
+    }
+
+    @SubscribeEvent
+    public static void onDamage(LivingIncomingDamageEvent e) {
+        LivingEntity victim = e.getEntity();
+        Level level = victim.level();
+        if (level.isClientSide) return;
+        Entity attacker = e.getSource().getEntity();
+        if (attacker == null) return;
+        if (KConfig.DRAGON_FRIENDLY_FIRE_GUARD.get() && dragonFriendlyFire(attacker, victim)) {
+            e.setCanceled(true);
+            return;
+        }
+        if (victim instanceof KingdomNpc npc && attacker instanceof ServerPlayer p) {
+            KingdomDef def = KingdomDefs.get(npc.kingdom());
+            if (def != null) Reputation.add(KingdomsData.get(p.server), p, def, KConfig.REP_ATTACK.get());
+        }
+    }
+
+    /** True when a tamed Ice and Fire creature would hit its owner, the owner's team or the owner's own pets/recruits. */
+    static boolean dragonFriendlyFire(Entity attacker, LivingEntity victim) {
+        if (!"iceandfire".equals(BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType()).getNamespace())) return false;
+        if (!(attacker instanceof TamableAnimal dragon) || !dragon.isTame()) return false;
+        UUID owner = dragon.getOwnerUUID();
+        if (owner == null) return false;
+        if (victim.getUUID().equals(owner)) return true;
+        if (victim instanceof OwnableEntity o && owner.equals(o.getOwnerUUID())) return true;
+        LivingEntity ownerEntity = dragon.getOwner();
+        if (ownerEntity != null && (victim.isAlliedTo(ownerEntity) || ownerEntity.isAlliedTo(victim))) return true;
+        // Recruits keep their owner in their own field
+        return owner.equals(dev.dragonfall.kingdoms.compat.Compat.recruitOwner(victim));
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        lastZone.remove(e.getEntity().getUUID());
+    }
+
+    private ServerEvents() {}
+}
