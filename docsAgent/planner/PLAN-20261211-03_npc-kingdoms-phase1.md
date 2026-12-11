@@ -1,6 +1,6 @@
 # PLAN-20261211-03 — NPC Kingdoms add-on, phase 1 (foundation)
 
-สถานะ: draft
+สถานะ: approved
 วันที่: 2026-12-11
 ผู้ขอ: Sacottish (project thread "Build NPC kingdoms add-on"; approved design direction and "แตก branch จาก main (v0.12.5)")
 Branch: claude/project-thread-517jou (from main f0c673e, v0.12.5)
@@ -84,5 +84,13 @@ Out of scope (later plans): economy/taxes/treasury simulation, events, FTB quest
 - Q3 (sensitive scope worldgen): approve adding Illager Siege Weapons 1.0.0 (adds illager siege-engine structures in Plains, Snowy Plains, Desert, Savanna, Taiga; new chunks only)?
 - Q4: Phase 1 towns are not real MineColonies colonies (no colony owner, no MineColonies citizen AI); they are MineColonies buildings + lightweight NPCs + Recruits soldiers, which keeps NPCs within ~30 and avoids needing a fake owner. OK?
 - Q5: Mod side: server-side logic but installed on both client and server (side `both`) like the other compat mods. OK?
+
+## คำตอบ Q (Sacottish, 2026-12-11 12:51 +07)
+
+- Q1: ใช่ (approved new mod, new workflow, build.yml mirror restriction)
+- Q2: cursemaven.com + forgecdn hosts allowed in the agent environment (approval card)
+- Q3: อนุมัติ แต่ต้องคุมไม่ให้เกิดเยอะจนรกโลก -> T11 also lowers Illager Siege Weapons spawn frequency via datapack override of its structure sets if possible, and the test guide counts them
+- Q4: use MineColonies assets almost entirely -> blueprints 100%, decoration blocks from MineColonies/Domum Ornamentum, townsfolk rendered with MineColonies citizen model/skins referenced from the MineColonies jar at runtime (no copied assets), fallback vanilla villager look; soldiers stay Recruits
+- Q5: โอเค (side both)
 
 ## บันทึก build (จะเพิ่มตอน /build)
