@@ -50,6 +50,7 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue THREAT_REWARD_DRAGON, THREAT_REWARD_LAIR, THREAT_REWARD_INFEST;
     public static final ModConfigSpec.IntValue MAX_RAIDERS;
     public static final ModConfigSpec.IntValue RAID_SECONDS;
+    public static final ModConfigSpec.IntValue BATTLE_COOLDOWN;
     public static final ModConfigSpec.IntValue COLONY_RAID_DAYS;
     public static final ModConfigSpec.IntValue COLONY_RAID_RANGE;
     public static final ModConfigSpec.DoubleValue COLONY_RAID_CHANCE;
@@ -122,6 +123,7 @@ public final class KConfig {
         RAID_CHANCE = b.comment("Chance per hostile kingdom per day that it raids a neighbour").defineInRange("raidChance", 0.15, 0.0, 1.0);
         MAX_RAIDERS = b.comment("Most live raiders in one raid").defineInRange("maxRaiders", 12, 1, 64);
         RAID_SECONDS = b.comment("A live raid ends after this many seconds").defineInRange("raidSeconds", 300, 30, 3600);
+        BATTLE_COOLDOWN = b.comment("Seconds between two levy battles of the same war").defineInRange("battleCooldown", 120, 10, 3600);
         COLONY_RAID_DAYS = b.comment("Days between two illager raids on the same player colony").defineInRange("colonyRaidDays", 13, 1, 365);
         COLONY_RAID_RANGE = b.comment("Only colonies within this many blocks of the illager camp are raided (0 = any)").defineInRange("colonyRaidRange", 4000, 0, 100000);
         COLONY_RAID_CHANCE = b.comment("Chance per 30 seconds while a player is near a colony that is due a raid").defineInRange("colonyRaidChance", 0.03, 0.0, 1.0);

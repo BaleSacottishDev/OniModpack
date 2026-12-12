@@ -388,8 +388,11 @@ public final class Raids {
     private static void finish(ServerLevel level, KingdomsData data, Live r, boolean attackerWon) {
         MinecraftServer server = level.getServer();
         KingdomDef a = KingdomDefs.get(r.attacker);
-        Component msg = Component.translatable(attackerWon ? "msg.dragonfall_kingdoms.raid_won" : "msg.dragonfall_kingdoms.raid_beaten",
-                a == null ? Component.literal("?") : a.name(), r.targetName).withStyle(attackerWon ? ChatFormatting.RED : ChatFormatting.GREEN);
+        Component msg = r.kind == Kind.BATTLE
+                ? Component.translatable(attackerWon ? "msg.dragonfall_kingdoms.battle_won" : "msg.dragonfall_kingdoms.battle_lost",
+                        a == null ? Component.literal("?") : a.name(), r.targetName).withStyle(ChatFormatting.GOLD)
+                : Component.translatable(attackerWon ? "msg.dragonfall_kingdoms.raid_won" : "msg.dragonfall_kingdoms.raid_beaten",
+                        a == null ? Component.literal("?") : a.name(), r.targetName).withStyle(attackerWon ? ChatFormatting.RED : ChatFormatting.GREEN);
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(r.goal.getX(), p.getY(), r.goal.getZ()) < 256 * 256) p.sendSystemMessage(msg);
         KingdomDef t = KingdomDefs.get(r.target);
         if (r.kind == Kind.KINGDOM && a != null && t != null) outcome(server, data, a, t, attackerWon);
@@ -502,7 +505,7 @@ public final class Raids {
             }
             String key = w.a + "|" + w.b;
             long now = level.getGameTime();
-            long wait = 6000 - (now - lastBattle.getOrDefault(key, -100000L));
+            long wait = KConfig.BATTLE_COOLDOWN.get() * 20L - (now - lastBattle.getOrDefault(key, -100000L));
             if (wait > 0) {
                 p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.battle_wait", (wait + 19) / 20), true);
                 continue;

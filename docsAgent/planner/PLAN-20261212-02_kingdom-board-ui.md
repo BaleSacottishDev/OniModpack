@@ -96,3 +96,11 @@
 - ถนนถึงใจกลาง วิ่งข้างบอร์ด (ทดสอบ: dirt_path x775-777 ที่ z540) บันทึกใน `paved2`
 - `TownPlanner.wet` เลี่ยงเมืองบนทะเล, ทหารเสริมระหว่างล้อมเมือง
 - agent_check: ผ่าน
+
+รอบ 5 (2026-12-12, kingdoms.13, แก้ผลทดสอบ kingdoms.12):
+- C5: log ผู้ใช้ทั้ง 4 เมือง "no good site, using a rough one" (wet เข้มเกิน + village reject) → wet เป็น hard rule อย่างเดียว ที่เหลือเป็นคะแนน, ATTEMPTS 160; ทดสอบโลกใหม่ในเครื่อง: 4 เมืองวางได้ ไม่มี rough
+- A9: layout เว้น road cross (ROAD_HALF 5), บอร์ดประตูวางบนแกน
+- ศพ/ของ: `Corpses` ยกเลิก corpse:corpse ที่เกิดใกล้ทหารเมืองที่เพิ่งตาย + LivingDropsEvent ยกเลิก
+- นับฆ่าตอนล้อม: รวม BATTLE_TAG + getKillCredit
+- BATTLE_COOLDOWN 120 s, ข้อความ battle_won/lost
+- agent_check: ผ่าน
