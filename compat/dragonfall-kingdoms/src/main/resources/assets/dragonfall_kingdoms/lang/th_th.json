@@ -317,5 +317,12 @@
   "cmd.dragonfall_kingdoms.board_gate": "ประตู %s",
   "cmd.dragonfall_kingdoms.lairs_line": "ภัยในดินแดน: %s",
   "cmd.dragonfall_kingdoms.caravan_at": "คาราวาน %s: %s -> %s เดินมาแล้ว %s%% ตอนนี้อยู่ใกล้ %s (คลิกเพื่อวาร์ป)",
-  "cmd.dragonfall_kingdoms.no_caravans": "ไม่มีคาราวานกำลังเดินทาง"
+  "cmd.dragonfall_kingdoms.no_caravans": "ไม่มีคาราวานกำลังเดินทาง",
+  "soldier.dragonfall_kingdoms.human_kingdom": "ทหารอัลเดรีย",
+  "soldier.dragonfall_kingdoms.dwarven_federation": "ผู้พิทักษ์ยอดเขาเหล็ก",
+  "soldier.dragonfall_kingdoms.night_dynasty": "บริวารราชวงศ์ราตรี",
+  "soldier.dragonfall_kingdoms.illager_horde": "นักรบป่าหมอก",
+  "msg.dragonfall_kingdoms.battle_start": "ปะทะ! ทหารเกณฑ์ของ %s เข้าปะทะกับ %s ตรงนี้: ฝ่ายเรา %s คน ฝ่ายศัตรู %s คน",
+  "msg.dragonfall_kingdoms.battle_wait": "ทหารเกณฑ์กำลังรวมพล การรบครั้งถัดไปในอีก %s วินาที",
+  "msg.dragonfall_kingdoms.battle_busy": "%s กำลังรบอยู่ใกล้ๆ แล้ว"
 }

@@ -69,6 +69,8 @@ public final class KingdomsData extends SavedData {
         public final List<int[]> lairs = new ArrayList<>();
         public final List<String> lairIds = new ArrayList<>();
         public boolean lairsScanned;
+        /** Gate boards that already got their path (kingdoms.11). */
+        public final java.util.Set<Long> paved = new java.util.HashSet<>();
         // a running siege (not saved: a restart ends it)
         public UUID siegeBy;
         public int siegeKills;
@@ -130,6 +132,7 @@ public final class KingdomsData extends SavedData {
             }
             t.put("lairs", lr);
             t.putBoolean("lairsScanned", lairsScanned);
+            t.putLongArray("paved", paved.stream().mapToLong(Long::longValue).toArray());
             return t;
         }
 
@@ -175,6 +178,7 @@ public final class KingdomsData extends SavedData {
                 }
             }
             s.lairsScanned = t.getBoolean("lairsScanned");
+            for (long v : t.getLongArray("paved")) s.paved.add(v);
             return s;
         }
 

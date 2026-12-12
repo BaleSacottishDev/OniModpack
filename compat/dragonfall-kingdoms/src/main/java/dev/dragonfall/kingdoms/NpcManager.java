@@ -37,7 +37,8 @@ public final class NpcManager {
         AABB box = new AABB(s.center).inflate(def.territoryRadius(), 96, def.territoryRadius());
         List<KingdomNpc> folk = level.getEntitiesOfClass(KingdomNpc.class, box, e -> e.kingdom().equals(def.id()));
         String tag = soldierTag(def);
-        List<Mob> soldiers = level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(Raids.TAG) && !e.getTags().contains(Caravans.TAG));
+        List<Mob> soldiers = level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(Raids.TAG) && !e.getTags().contains(Raids.BATTLE_TAG) && !e.getTags().contains(Caravans.TAG));
+        for (Mob m : soldiers) if (!m.getTags().contains(NAMED_TAG)) nameSoldier(m, def);
         guard(data, def, soldiers, near);
         Boards.ensure(level, data, s, def);
         try {
@@ -167,10 +168,34 @@ public final class NpcManager {
         mob.setPersistenceRequired();
         mob.addTag(SOLDIER_TAG);
         mob.addTag(soldierTag(def));
+        nameSoldier(mob, def);
         if (mob instanceof PathfinderMob pm) pm.restrictTo(s.center, def.territoryRadius());
         if (!level.addFreshEntity(mob)) return;
         Compat.enlist(level, mob, def);
     }
+
+    /** /kingdoms refresh: the look-after part of the upkeep, for a loaded town with nobody near. */
+    static int refresh(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        if (!s.placed() || !s.built || !loaded(level, s.center)) return 0;
+        AABB box = new AABB(s.center).inflate(def.territoryRadius(), 96, def.territoryRadius());
+        String tag = soldierTag(def);
+        int n = 0;
+        for (Mob m : level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(NAMED_TAG))) {
+            nameSoldier(m, def);
+            n++;
+        }
+        Boards.ensure(level, data, s, def);
+        return n;
+    }
+
+    /** Kingdom soldiers carry the kingdom's name, so they aren't mistaken for hireable recruits (shown when looked at). */
+    public static void nameSoldier(Mob mob, KingdomDef def) {
+        mob.setCustomName(net.minecraft.network.chat.Component.translatable("soldier.dragonfall_kingdoms." + def.id()).withColor(def.color()));
+        mob.setCustomNameVisible(false);
+        mob.addTag(NAMED_TAG);
+    }
+
+    private static final String NAMED_TAG = "dfk_named";
 
     /** True only for a fully generated, loaded chunk (Level.isLoaded is also true while it is still generating). */
     static boolean loaded(ServerLevel level, BlockPos pos) {

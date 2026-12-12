@@ -56,6 +56,8 @@ public final class KingdomCommands {
                         .then(Commands.literal("colony").executes(KingdomCommands::raidColony))
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
                                 .executes(KingdomCommands::raid).then(Commands.literal("live").executes(KingdomCommands::raidLive)))))
+                .then(Commands.literal("refresh").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::refresh)))
                 .then(Commands.literal("caravan").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("list").executes(KingdomCommands::caravanList))
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
@@ -496,6 +498,17 @@ public final class KingdomCommands {
         if (!ok) c.getSource().sendFailure(Component.literal("no colony found, no horde placed, or no loaded spot 32-64 blocks from the colony"));
         else c.getSource().sendSuccess(() -> Component.literal("illager raid on the nearest colony started"), true);
         return ok ? 1 : 0;
+    }
+
+    /** Boards, paths and soldier names of a loaded town, without waiting for a player to walk in. */
+    private static int refresh(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        ServerLevel level = c.getSource().getServer().overworld();
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        int n = NpcManager.refresh(level, data, s, def);
+        c.getSource().sendSuccess(() -> Component.literal(def.id() + ": boards " + s.boards.size() + ", paved " + s.paved.size() + ", soldiers named " + n), true);
+        return 1;
     }
 
     private static int caravanList(CommandContext<CommandSourceStack> c) {
