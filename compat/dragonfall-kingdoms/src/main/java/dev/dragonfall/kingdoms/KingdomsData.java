@@ -32,6 +32,9 @@ public final class KingdomsData extends SavedData {
         public boolean built;
         public boolean cleared;    // trees inside the town cleared after building
         public int clearCursor;    // next chunk to clear
+        public boolean flattened;  // town ground levelled before building
+        public int flatCursor;     // next column to level
+        public int flatY = Integer.MIN_VALUE;
         public long population;
         public long army;
         public long lastTopUp;
@@ -98,6 +101,9 @@ public final class KingdomsData extends SavedData {
             t.putBoolean("built", built);
             t.putBoolean("cleared", cleared);
             t.putInt("clearCursor", clearCursor);
+            t.putBoolean("flattened", flattened);
+            t.putInt("flatCursor", flatCursor);
+            t.putInt("flatY", flatY);
             t.putLong("population", population);
             t.putLong("army", army);
             t.putLongArray("land", land.stream().mapToLong(Long::longValue).toArray());
@@ -152,6 +158,10 @@ public final class KingdomsData extends SavedData {
             s.built = t.getBoolean("built");
             s.cleared = t.getBoolean("cleared");
             s.clearCursor = t.getInt("clearCursor");
+            // towns saved before kingdoms.17 that already started building are never levelled
+            s.flattened = t.contains("flattened") ? t.getBoolean("flattened") : (s.built || s.buildIndex > 0 || s.blockCursor > 0);
+            s.flatCursor = t.getInt("flatCursor");
+            s.flatY = t.contains("flatY") ? t.getInt("flatY") : Integer.MIN_VALUE;
             s.population = t.getLong("population");
             s.army = t.getLong("army");
             for (long c : t.getLongArray("land")) s.land.add(c);

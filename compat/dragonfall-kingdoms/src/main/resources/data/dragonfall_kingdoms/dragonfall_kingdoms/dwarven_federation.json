@@ -40,7 +40,7 @@
     "vampirism:vampire": -30
   },
   "buildings": [
-    "fundamentals/townhall3",
+    "fundamentals/townhall3", "medievaloak:decorations/misc/citysquare",
     "fundamentals/tavern1",
     "fundamentals/residence3",
     "fundamentals/residence2",

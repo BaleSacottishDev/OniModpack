@@ -292,7 +292,7 @@ public final class TownPlanner {
                 int maxX = minX + size[0] - 1, maxZ = minZ + size[2] - 1;
                 if (!inside(center, minX, minZ, maxX, maxZ, limit)) continue;
                 // the four roads (gate boards to the centre) run in a cross 11 blocks wide: only the town hall may sit on it
-                if (!first && (minX <= center.getX() + ROAD_HALF && maxX >= center.getX() - ROAD_HALF
+                if (!first && !plaza(path) && (minX <= center.getX() + ROAD_HALF && maxX >= center.getX() - ROAD_HALF
                         || minZ <= center.getZ() + ROAD_HALF && maxZ >= center.getZ() - ROAD_HALF)) continue;
                 boolean clash = false;
                 for (int[] u : used) {
@@ -308,6 +308,11 @@ public final class TownPlanner {
             first = false;
         }
         return out;
+    }
+
+    /** The central square (citysquare / towncenter): sits beside the town hall, on the road cross, where the roads meet it. */
+    static boolean plaza(String path) {
+        return path.endsWith("decorations/misc/citysquare") || path.endsWith("decorations/misc/towncenter");
     }
 
     private static boolean inside(BlockPos c, int minX, int minZ, int maxX, int maxZ, int r) {
