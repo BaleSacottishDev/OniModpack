@@ -30,6 +30,8 @@ public final class TownPlanner {
     private static final int GAP = 3;
     /** Half width of the road cross kept free of buildings (roads run 2-4 blocks beside the axis, boards on it). */
     public static final int ROAD_HALF = 5;
+    /** Space kept round the town hall for its ring road (road 3 wide, 2 blocks out from the walls). */
+    public static final int HALL_RING = 5;
 
     /** Finds a site in one go (admin command). */
     public static BlockPos findSite(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
@@ -282,7 +284,25 @@ public final class TownPlanner {
         candidates.sort((a, b) -> Integer.compare(a[0] * a[0] + a[1] * a[1], b[0] * b[0] + b[1] * b[1]));
         var registries = level.registryAccess();
         boolean first = true;
-        for (String path : def.buildings()) {
+        // the square sits on the crossroads at the centre, the town hall just north of it with a road all round it
+        // (kingdoms.18, the layout the pack's author drew); the rest fill in around them, nearest first
+        List<String> paths = new ArrayList<>(def.buildings());
+        int plazaAt = -1;
+        for (int i = 1; i < paths.size(); i++) if (plaza(paths.get(i))) { plazaAt = i; break; }
+        int[] hallSize = paths.isEmpty() ? null : Blueprints.size(def.style(), paths.get(0), registries);
+        int[] plazaSize = plazaAt < 0 ? null : Blueprints.size(def.style(), paths.get(plazaAt), registries);
+        if (hallSize != null && plazaSize != null) {
+            int pMinX = center.getX() - plazaSize[0] / 2, pMinZ = center.getZ() - plazaSize[2] / 2;
+            int hMinX = center.getX() - hallSize[0] / 2, hMaxZ = pMinZ - 1 - HALL_RING, hMinZ = hMaxZ - hallSize[2] + 1;
+            out.add(new KingdomsData.Planned(paths.get(0), new BlockPos(hMinX, UNSET_Y, hMinZ)));
+            out.add(new KingdomsData.Planned(paths.get(plazaAt), new BlockPos(pMinX, UNSET_Y, pMinZ)));
+            used.add(new int[] {hMinX - HALL_RING, hMinZ - HALL_RING, hMinX + hallSize[0] - 1 + HALL_RING, hMaxZ + HALL_RING});
+            used.add(new int[] {pMinX, pMinZ, pMinX + plazaSize[0] - 1, pMinZ + plazaSize[2] - 1});
+            paths.remove(plazaAt);
+            paths.remove(0);
+            first = false;
+        }
+        for (String path : paths) {
             int[] size = Blueprints.size(def.style(), path, registries);
             if (size == null) continue;
             boolean placed = false;

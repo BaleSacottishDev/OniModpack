@@ -55,8 +55,16 @@ public final class Boards {
         int gates = (int) s.boards.values().stream().filter(h -> !h).count();
         if (hasHall && gates >= 4) return;
         if (!hasHall) {
-            BlockPos at = groundSpot(level, s.center, 5, 14, s.center.getY(), 4);
-            if (at != null) place(level, data, s, def, at, true, facing(s.center, at));
+            int[] hb = hallBox(level, s, def);
+            if (hb != null) {
+                // on the ring road between the hall's front and the square, facing the square
+                BlockPos front = new BlockPos((hb[0] + hb[2]) / 2 + 3, s.center.getY(), hb[3] + 3);
+                BlockPos at = groundSpot(level, front, 0, 4, Integer.MIN_VALUE, 0);
+                if (at != null) place(level, data, s, def, at, true, Direction.SOUTH);
+            } else {
+                BlockPos at = groundSpot(level, s.center, 5, 14, s.center.getY(), 4);
+                if (at != null) place(level, data, s, def, at, true, facing(s.center, at));
+            }
         }
         if (gates < 4) {
             int r = Math.max(24, Math.min(def.coreRadius() - 10, 70));
@@ -76,6 +84,17 @@ public final class Boards {
         }
     }
 
+    /** minX, minZ, maxX, maxZ, y of the town hall when it stands north of the square (kingdoms.18 layout), else null. */
+    static int[] hallBox(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        if (s.layout.isEmpty()) return null;
+        KingdomsData.Planned h = s.layout.get(0);
+        int[] size = Blueprints.size(def.style(), h.blueprint(), level.registryAccess());
+        if (size == null) return null;
+        int cx = h.origin().getX() + size[0] / 2, cz = h.origin().getZ() + size[2] / 2;
+        if (Math.hypot(cx - s.center.getX(), cz - s.center.getZ()) < 8) return null; // older towns: the hall is the centre
+        return new int[] {h.origin().getX(), h.origin().getZ(), h.origin().getX() + size[0] - 1, h.origin().getZ() + size[2] - 1, h.origin().getY()};
+    }
+
     private static int notices(KingdomsData.State s) {
         return Math.min(3, s.events.size());
     }
@@ -90,7 +109,7 @@ public final class Boards {
             if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) continue;
             if (st.getValue(NoticeBoardBlock.HALF) != DoubleBlockHalf.LOWER) continue;
             // the town hall board faces away from the hall, toward the square (boards before kingdoms.12 faced the hall)
-            Direction face = e.getValue() ? facing(s.center, pos) : st.getValue(NoticeBoardBlock.FACING);
+            Direction face = e.getValue() ? (hallBox(level, s, def) != null ? Direction.SOUTH : facing(s.center, pos)) : st.getValue(NoticeBoardBlock.FACING);
             if (st.getValue(NoticeBoardBlock.NOTICES) != n || st.getValue(NoticeBoardBlock.BANNER) != banner || st.getValue(NoticeBoardBlock.FACING) != face) {
                 st = st.setValue(NoticeBoardBlock.NOTICES, n).setValue(NoticeBoardBlock.BANNER, banner).setValue(NoticeBoardBlock.FACING, face);
                 level.setBlock(pos, st, 3);
@@ -127,8 +146,49 @@ public final class Boards {
      * Each gate board gets a dirt path once: a small square in front of it and a 3-wide road running out of town
      * and all the way in to the town centre (kingdoms.12). Only grass and dirt become path, so town floors and structures stay untouched.
      */
+    /** One road column: dirt path on natural ground, a plank deck on water. */
+    private static void paveCell(ServerLevel level, BlockPos col, int refY) {
+        BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
+        if (Math.abs(top.getY() - refY) > 16) return;
+        BlockPos ground = top.below();
+        if (level.getFluidState(ground).is(net.minecraft.tags.FluidTags.WATER)) {
+            if (level.getBlockState(top).isAir()) level.setBlock(ground, net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState(), 2);
+            return;
+        }
+        if (!natural(level.getBlockState(ground))) return;
+        BlockState over = level.getBlockState(top);
+        if (!over.isAir()) {
+            if (!over.canBeReplaced() || !over.getFluidState().isEmpty()) return;
+            level.setBlock(top, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            if (level.getBlockState(top.above()).canBeReplaced() && level.getBlockState(top.above()).getFluidState().isEmpty())
+                level.setBlock(top.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+        }
+        level.setBlock(ground, net.minecraft.world.level.block.Blocks.DIRT_PATH.defaultBlockState(), 2);
+    }
+
+    /** The road all round the town hall (kingdoms.18 layout), joining the north road to the square. */
+    private static void paveRing(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        int[] hb = hallBox(level, s, def);
+        if (hb == null) return;
+        long key = new BlockPos(hb[0], 0, hb[1]).asLong() ^ 0x5A5A5A5AL;
+        if (s.paved.contains(key)) return;
+        int minX = hb[0] - 4, maxX = hb[2] + 4, minZ = hb[1] - 4, maxZ = hb[3] + 4;
+        for (int x = minX; x <= maxX; x++)
+            for (int z = minZ; z <= maxZ; z++)
+                if (!NpcManager.loaded(level, new BlockPos(x, 0, z))) return;
+        for (int x = minX; x <= maxX; x++)
+            for (int z = minZ; z <= maxZ; z++) {
+                boolean inner = x >= hb[0] - 1 && x <= hb[2] + 1 && z >= hb[1] - 1 && z <= hb[3] + 1;
+                if (!inner) paveCell(level, new BlockPos(x, 0, z), hb[4] + 1);
+            }
+        s.paved.add(key);
+        data.setDirty();
+    }
+
     private static void pave(ServerLevel level, KingdomsData data, KingdomsData.State s) {
         if (!s.cleared && KConfig.CLEAR_RADIUS.get() > 0) return; // trees first, or trunks leave gaps in the road
+        KingdomDef kdef = KingdomDefs.get(s.id);
+        if (kdef != null) paveRing(level, data, s, kdef);
         for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
             if (e.getValue()) continue;
             BlockPos at = e.getKey();
