@@ -75,8 +75,8 @@ public final class Boards {
                 BlockPos at = null;
                 // on the axis itself (the road cross), sliding in or out, so the road beside it stays straight
                 for (int k = 0; k <= 10 && at == null; k++) {
-                    at = groundSpot(level, s.center.relative(d, r + k), 0, 0, Integer.MIN_VALUE, 0);
-                    if (at == null && k > 0) at = groundSpot(level, s.center.relative(d, r - k), 0, 0, Integer.MIN_VALUE, 0);
+                    at = groundSpot(level, s.center.relative(d, r + k).relative(d.getClockWise(), 2), 0, 0, Integer.MIN_VALUE, 0);
+                    if (at == null && k > 0) at = groundSpot(level, s.center.relative(d, r - k).relative(d.getClockWise(), 2), 0, 0, Integer.MIN_VALUE, 0);
                 }
                 if (at == null) at = groundSpot(level, want, 0, 8, Integer.MIN_VALUE, 0);
                 if (at != null) place(level, data, s, def, at, false, d);
@@ -137,7 +137,10 @@ public final class Boards {
 
     /** Natural ground a path may replace; built floors (stone, planks) are left as they are. */
     private static boolean natural(BlockState b) {
-        return b.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || b.is(net.minecraft.world.level.block.Blocks.DIRT)
+        return b.is(net.minecraft.tags.BlockTags.SAND) || b.is(net.minecraft.tags.BlockTags.TERRACOTTA) || b.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK)
+                || b.is(net.minecraft.world.level.block.Blocks.GRAVEL) || b.is(net.minecraft.world.level.block.Blocks.MUD) || b.is(net.minecraft.world.level.block.Blocks.MOSS_BLOCK)
+                || (b.is(net.minecraft.tags.BlockTags.DIRT) && !b.is(net.minecraft.world.level.block.Blocks.DIRT_PATH))
+                || b.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || b.is(net.minecraft.world.level.block.Blocks.DIRT)
                 || b.is(net.minecraft.world.level.block.Blocks.COARSE_DIRT) || b.is(net.minecraft.world.level.block.Blocks.PODZOL)
                 || b.is(net.minecraft.world.level.block.Blocks.MYCELIUM) || b.is(net.minecraft.world.level.block.Blocks.ROOTED_DIRT);
     }
@@ -189,6 +192,7 @@ public final class Boards {
         if (!s.cleared && KConfig.CLEAR_RADIUS.get() > 0) return; // trees first, or trunks leave gaps in the road
         KingdomDef kdef = KingdomDefs.get(s.id);
         if (kdef != null) paveRing(level, data, s, kdef);
+        boolean hallLayout = kdef != null && hallBox(level, s, kdef) != null;
         for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
             if (e.getValue()) continue;
             BlockPos at = e.getKey();
@@ -197,36 +201,20 @@ public final class Boards {
             if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) continue;
             Direction out = st.getValue(NoticeBoardBlock.FACING);
             Direction side = out.getClockWise();
+            int reach = (int) Math.round(Math.sqrt(at.distSqr(new BlockPos(s.center.getX(), at.getY(), s.center.getZ())))) + 12;
+            // kingdoms.19: every road is 3 wide and centred on the town's axis, so all four meet the square straight;
+            // the board stands beside it. With the hall north of the square, the north side has only the hall's ring road.
             boolean ok = true;
-            int inward = (int) Math.round(Math.sqrt(at.distSqr(new BlockPos(s.center.getX(), at.getY(), s.center.getZ())))) - 4;
-            // the road runs beside the board (3 wide, 2-4 blocks to its side), never through it;
-            // a small square joins the front of the board to the road
-            for (int f = -Math.max(14, inward); f <= 12 && ok; f++) {
-                boolean square = f >= 1 && f <= 2;
-                for (int w = square ? -1 : 2; w <= 4; w++) {
-                    BlockPos col = at.relative(out, f).relative(side, w);
-                    if (!NpcManager.loaded(level, col)) { ok = false; break; }
-                    if (f == 0 && w == 0) continue;
-                    BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
-                    if (Math.abs(top.getY() - at.getY()) > 16) continue;
-                    BlockPos ground = top.below();
-                    if (level.getFluidState(ground).is(net.minecraft.tags.FluidTags.WATER)) {
-                        // a plank deck at water level keeps the road from breaking at streams and ponds
-                        if (level.getBlockState(top).isAir()) level.setBlock(ground, net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState(), 2);
-                        continue;
+            if (!(hallLayout && out == Direction.NORTH)) {
+                for (int f = 4; f <= reach && ok; f++) {
+                    for (int w = -1; w <= 1; w++) {
+                        BlockPos col = s.center.relative(out, f).relative(side, w);
+                        if (!NpcManager.loaded(level, col)) { ok = false; break; }
+                        paveCell(level, col, at.getY());
                     }
-                    if (!natural(level.getBlockState(ground))) continue;
-                    BlockState over = level.getBlockState(top);
-                    if (!over.isAir()) {
-                        if (!over.canBeReplaced() || !over.getFluidState().isEmpty()) continue;
-                        level.setBlock(top, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
-                        if (level.getBlockState(top.above()).canBeReplaced() && level.getBlockState(top.above()).getFluidState().isEmpty())
-                            level.setBlock(top.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
-                    }
-                    level.setBlock(ground, net.minecraft.world.level.block.Blocks.DIRT_PATH.defaultBlockState(), 2);
                 }
             }
-            if (!ok) continue;
+            if (!ok) { DragonfallKingdoms.LOG.debug("[Dragonfall] kingdoms: road from {} waits for chunks", at.toShortString()); continue; }
             s.paved.add(at.asLong());
             data.setDirty();
         }
