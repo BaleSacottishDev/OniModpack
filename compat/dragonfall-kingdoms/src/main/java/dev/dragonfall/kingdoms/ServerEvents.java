@@ -406,10 +406,10 @@ public final class ServerEvents {
             try {
                 ServerPlayer k = killer(e.getSource(), sl.getServer());
                 if (dead.getTags().contains(Caravans.PACK_TAG)) Caravans.onPackDeath(sl, dead, k);
-                if (dead.getTags().contains(Raids.TAG)) Raids.onRaiderDeath(dead, k);
+                if (dead.getTags().contains(Raids.TAG) || dead.getTags().contains(Raids.BATTLE_TAG)) Raids.onRaiderDeath(dead, k);
                 Threats.onKill(sl, dead, k);
                 KingdomDef sd = kingdomOf(dead);
-                if (sd != null && !(dead instanceof KingdomNpc) && !dead.getTags().contains(Raids.TAG)) Rule.onSoldierKilled(KingdomsData.get(sl.getServer()), sd, k);
+                if (sd != null && !(dead instanceof KingdomNpc) && !dead.getTags().contains(Raids.TAG) && !dead.getTags().contains(Raids.BATTLE_TAG)) Rule.onSoldierKilled(KingdomsData.get(sl.getServer()), sd, k);
             } catch (Exception ex) {
                 DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: death hook failed: {}", ex.toString());
             }
@@ -480,7 +480,7 @@ public final class ServerEvents {
         Entity ent = e.getEntity();
         var tags = ent.getTags();
         if (e.loadedFromDisk()) {
-            if (tags.contains(Raids.TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
+            if (tags.contains(Raids.TAG) || tags.contains(Raids.BATTLE_TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
             return;
         }
         if (!(ent instanceof net.minecraft.world.entity.raid.Raider) || level != level.getServer().overworld()) return;
@@ -495,7 +495,7 @@ public final class ServerEvents {
 
     @SubscribeEvent
     public static void onGrief(net.neoforged.neoforge.event.entity.EntityMobGriefingEvent e) {
-        if (e.getEntity() != null && e.getEntity().getTags().contains(Raids.TAG)) e.setCanGrief(false);
+        if (e.getEntity() != null && (e.getEntity().getTags().contains(Raids.TAG) || e.getEntity().getTags().contains(Raids.BATTLE_TAG))) e.setCanGrief(false);
     }
 
     @SubscribeEvent

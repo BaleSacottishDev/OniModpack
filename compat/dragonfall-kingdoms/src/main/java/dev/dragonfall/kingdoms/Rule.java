@@ -66,7 +66,7 @@ public final class Rule {
             boolean atCenter = p.distanceToSqr(s.center.getX(), p.getY(), s.center.getZ()) < SIEGE_RADIUS * SIEGE_RADIUS;
             String tag = NpcManager.soldierTag(def);
             boolean defended = !level.getEntitiesOfClass(Mob.class, new AABB(s.center).inflate(SIEGE_RADIUS, 16, SIEGE_RADIUS),
-                    m -> m.isAlive() && m.getTags().contains(tag) && !m.getTags().contains(Raids.TAG)).isEmpty();
+                    m -> m.isAlive() && m.getTags().contains(tag) && !m.getTags().contains(Raids.TAG) && !m.getTags().contains(Raids.BATTLE_TAG)).isEmpty();
             if (atCenter && !defended) s.siegeHoldTicks += 40;
             int need = KConfig.SIEGE_HOLD_SECONDS.get() * 20;
             p.displayClientMessage(Component.translatable(defended ? "msg.dragonfall_kingdoms.siege_defended" : atCenter ? "msg.dragonfall_kingdoms.siege_hold" : "msg.dragonfall_kingdoms.siege_go_center",

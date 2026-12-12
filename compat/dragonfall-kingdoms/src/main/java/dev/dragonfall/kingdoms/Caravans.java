@@ -175,6 +175,7 @@ public final class Caravans {
             mob.addTag(ID_TAG + c.id);
             mob.addTag(NpcManager.SOLDIER_TAG);
             mob.addTag(NpcManager.soldierTag(from));
+            NpcManager.nameSoldier(mob, from);
             if (level.addFreshEntity(mob)) {
                 Compat.enlist(level, mob, from);
                 ids.add(mob.getUUID());

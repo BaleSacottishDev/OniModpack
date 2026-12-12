@@ -50,6 +50,7 @@ public final class Boards {
         // forget boards that are gone (only checked where the chunk is loaded)
         s.boards.entrySet().removeIf(e -> NpcManager.loaded(level, e.getKey()) && !level.getBlockState(e.getKey()).is(board));
         refreshLook(level, s, def);
+        pave(level, data, s);
         boolean hasHall = s.boards.containsValue(true);
         int gates = (int) s.boards.values().stream().filter(h -> !h).count();
         if (hasHall && gates >= 4) return;
@@ -103,6 +104,53 @@ public final class Boards {
         s.boards.put(at.immutable(), hall);
         data.setDirty();
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} board for {} at {}", hall ? "town hall" : "gate", s.id, at.toShortString());
+    }
+
+    /** Natural ground a path may replace; built floors (stone, planks) are left as they are. */
+    private static boolean natural(BlockState b) {
+        return b.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || b.is(net.minecraft.world.level.block.Blocks.DIRT)
+                || b.is(net.minecraft.world.level.block.Blocks.COARSE_DIRT) || b.is(net.minecraft.world.level.block.Blocks.PODZOL)
+                || b.is(net.minecraft.world.level.block.Blocks.MYCELIUM) || b.is(net.minecraft.world.level.block.Blocks.ROOTED_DIRT);
+    }
+
+    /**
+     * Each gate board gets a dirt path once: a small square in front of it and a 3-wide road running out of town
+     * and back toward the centre. Only grass and dirt become path, so town floors and structures stay untouched.
+     */
+    private static void pave(ServerLevel level, KingdomsData data, KingdomsData.State s) {
+        for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
+            if (e.getValue()) continue;
+            BlockPos at = e.getKey();
+            if (s.paved.contains(at.asLong()) || !NpcManager.loaded(level, at)) continue;
+            BlockState st = level.getBlockState(at);
+            if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) continue;
+            Direction out = st.getValue(NoticeBoardBlock.FACING);
+            Direction side = out.getClockWise();
+            boolean ok = true;
+            for (int f = -14; f <= 12 && ok; f++) {
+                int half = f >= 1 && f <= 3 ? 2 : 1;
+                for (int w = -half; w <= half; w++) {
+                    BlockPos col = at.relative(out, f).relative(side, w);
+                    if (!NpcManager.loaded(level, col)) { ok = false; break; }
+                    if (f == 0 && w == 0) continue;
+                    BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
+                    if (Math.abs(top.getY() - at.getY()) > 2) continue;
+                    BlockPos ground = top.below();
+                    if (!natural(level.getBlockState(ground))) continue;
+                    BlockState over = level.getBlockState(top);
+                    if (!over.isAir()) {
+                        if (!over.canBeReplaced() || !over.getFluidState().isEmpty()) continue;
+                        level.setBlock(top, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                        if (level.getBlockState(top.above()).canBeReplaced() && level.getBlockState(top.above()).getFluidState().isEmpty())
+                            level.setBlock(top.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                    }
+                    level.setBlock(ground, net.minecraft.world.level.block.Blocks.DIRT_PATH.defaultBlockState(), 2);
+                }
+            }
+            if (!ok) continue;
+            s.paved.add(at.asLong());
+            data.setDirty();
+        }
     }
 
     private static Direction facing(BlockPos from, BlockPos to) {

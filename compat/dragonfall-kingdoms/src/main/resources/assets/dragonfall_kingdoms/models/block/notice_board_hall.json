@@ -4,7 +4,7 @@
  "textures": {
   "post": "minecraft:block/stripped_dark_oak_log",
   "panel": "minecraft:block/dark_oak_planks",
-  "roof": "minecraft:block/spruce_planks",
+  "roof": "dragonfall_kingdoms:block/notice_roof",
   "paper": "dragonfall_kingdoms:block/notice_paper",
   "cloth": "dragonfall_kingdoms:block/notice_cloth",
   "pin": "minecraft:block/red_concrete",
@@ -371,7 +371,8 @@
       0,
       16,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "south": {
      "texture": "#roof",
@@ -380,7 +381,8 @@
       0,
       16,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "east": {
      "texture": "#roof",
@@ -389,7 +391,8 @@
       0,
       6,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "west": {
      "texture": "#roof",
@@ -398,7 +401,8 @@
       0,
       6,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "up": {
      "texture": "#roof",
@@ -407,7 +411,8 @@
       0,
       16,
       6
-     ]
+     ],
+     "tintindex": 0
     },
     "down": {
      "texture": "#roof",
@@ -416,7 +421,8 @@
       0,
       16,
       6
-     ]
+     ],
+     "tintindex": 0
     }
    }
   },
@@ -439,7 +445,8 @@
       0,
       16,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "south": {
      "texture": "#roof",
@@ -448,7 +455,8 @@
       0,
       16,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "east": {
      "texture": "#roof",
@@ -457,7 +465,8 @@
       0,
       4,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "west": {
      "texture": "#roof",
@@ -466,7 +475,8 @@
       0,
       4,
       1.5
-     ]
+     ],
+     "tintindex": 0
     },
     "up": {
      "texture": "#roof",
@@ -475,7 +485,8 @@
       0,
       16,
       4
-     ]
+     ],
+     "tintindex": 0
     },
     "down": {
      "texture": "#roof",
@@ -484,7 +495,8 @@
       0,
       16,
       4
-     ]
+     ],
+     "tintindex": 0
     }
    }
   },

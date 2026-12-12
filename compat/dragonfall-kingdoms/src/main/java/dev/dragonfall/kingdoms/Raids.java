@@ -34,6 +34,8 @@ import java.util.UUID;
 public final class Raids {
     public static final String TAG = "dfk_raider";
     private static final String ID_TAG = "dfk_raid_";
+    /** Enemy soldiers raised for a levy battle; not town soldiers, so they don't count for sieges or the garrison. */
+    public static final String BATTLE_TAG = "dfk_battle_def";
 
     public enum Kind { KINGDOM, COLONY, BATTLE }
 
@@ -45,7 +47,9 @@ public final class Raids {
         Component targetName;
         BlockPos goal;
         final List<UUID> raiders = new ArrayList<>();
+        final List<UUID> defenders = new ArrayList<>();
         int spawned;
+        int defSpawned;
         long started;
         int idle;
         final Map<UUID, Integer> kills = new HashMap<>();
@@ -134,9 +138,15 @@ public final class Raids {
 
     /** Spawns raiders outside the target's core (outside its land when those chunks are loaded) walking to goal. */
     static boolean startLive(MinecraftServer server, KingdomsData data, Kind kind, KingdomDef a, String target, Component targetName, BlockPos goal, int extra) {
+        return startLive(server, data, kind, a, target, targetName, goal, extra, null);
+    }
+
+    static boolean startLive(MinecraftServer server, KingdomsData data, Kind kind, KingdomDef a, String target, Component targetName, BlockPos goal, int extra, ServerPlayer near) {
         ServerLevel level = server.overworld();
         if (a.soldierTypes().isEmpty()) return false;
-        BlockPos at = spawnPoint(level, kind, target, goal);
+        double side = level.getRandom().nextDouble() * Math.PI * 2;
+        if (near != null) goal = near.blockPosition();
+        BlockPos at = near != null ? spotNear(level, near.blockPosition(), side) : spawnPoint(level, kind, target, goal);
         if (at == null) {
             DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: no loaded spot for a {} raid on {}", a.id(), target);
             return false;
@@ -154,27 +164,10 @@ public final class Raids {
         r.started = level.getGameTime();
         RandomSource rnd = level.getRandom();
         for (int i = 0; i < count; i++) {
-            ResourceLocation id = a.soldierTypes().get(rnd.nextInt(a.soldierTypes().size()));
-            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
-            if (type == null) continue;
-            Entity e = type.create(level);
-            if (!(e instanceof Mob mob)) {
-                if (e != null) e.discard();
-                continue;
-            }
-            BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.offset(rnd.nextInt(7) - 3, 0, rnd.nextInt(7) - 3));
-            mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, rnd.nextFloat() * 360, 0);
-            try {
-                mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
-            } catch (Exception ignored) {
-                // fine without
-            }
-            mob.setPersistenceRequired();
+            Mob mob = soldier(level, a, at, rnd);
+            if (mob == null) continue;
             mob.addTag(TAG);
             mob.addTag(ID_TAG + r.id);
-            mob.addTag(NpcManager.SOLDIER_TAG);
-            mob.addTag(NpcManager.soldierTag(a));
-            if (mob instanceof net.minecraft.world.entity.raid.Raider raider) raider.setCanJoinRaid(false);
             if (level.addFreshEntity(mob)) {
                 Compat.enlist(level, mob, a);
                 r.raiders.add(mob.getUUID());
@@ -182,11 +175,70 @@ public final class Raids {
         }
         if (r.raiders.isEmpty()) return false;
         r.spawned = r.raiders.size();
+        KingdomDef t = KingdomDefs.get(target);
+        if (kind == Kind.BATTLE && near != null && t != null && !t.soldierTypes().isEmpty()) {
+            // the enemy answers from the other side of the player, so the clash happens in front of them
+            BlockPos dat = spotNear(level, near.blockPosition(), side + Math.PI);
+            if (dat == null) dat = at;
+            for (int i = 0; i < count; i++) {
+                Mob mob = soldier(level, t, dat, rnd);
+                if (mob == null) continue;
+                mob.addTag(BATTLE_TAG);
+                mob.addTag(ID_TAG + r.id);
+                if (level.addFreshEntity(mob)) {
+                    Compat.enlist(level, mob, t);
+                    r.defenders.add(mob.getUUID());
+                }
+            }
+        }
+        r.defSpawned = r.defenders.size();
         live.add(r);
-        Component msg = Component.translatable("msg.dragonfall_kingdoms.raid_start", a.name(), targetName, r.spawned).withStyle(ChatFormatting.RED);
+        Component msg = kind == Kind.BATTLE
+                ? Component.translatable("msg.dragonfall_kingdoms.battle_start", a.name(), targetName, r.spawned, r.defenders.size()).withStyle(ChatFormatting.GOLD)
+                : Component.translatable("msg.dragonfall_kingdoms.raid_start", a.name(), targetName, r.spawned).withStyle(ChatFormatting.RED);
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(goal.getX(), p.getY(), goal.getZ()) < 256 * 256) p.sendSystemMessage(msg);
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: live {} raid {} by {} on {} with {} raiders from {}", kind, r.id, a.id(), target, r.spawned, at.toShortString());
         return true;
+    }
+
+    private static Mob soldier(ServerLevel level, KingdomDef def, BlockPos at, RandomSource rnd) {
+        ResourceLocation id = def.soldierTypes().get(rnd.nextInt(def.soldierTypes().size()));
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
+        if (type == null) return null;
+        Entity e = type.create(level);
+        if (!(e instanceof Mob mob)) {
+            if (e != null) e.discard();
+            return null;
+        }
+        BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.offset(rnd.nextInt(7) - 3, 0, rnd.nextInt(7) - 3));
+        mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, rnd.nextFloat() * 360, 0);
+        try {
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
+        } catch (Exception ignored) {
+            // fine without
+        }
+        mob.setPersistenceRequired();
+        mob.addTag(NpcManager.SOLDIER_TAG);
+        mob.addTag(NpcManager.soldierTag(def));
+        NpcManager.nameSoldier(mob, def);
+        if (mob instanceof net.minecraft.world.entity.raid.Raider raider) raider.setCanJoinRaid(false);
+        return mob;
+    }
+
+    /** Dry ground 14-26 blocks from a player, in the given direction (tries the nearby angles too). */
+    private static BlockPos spotNear(ServerLevel level, BlockPos center, double angle) {
+        for (int r = 18; r >= 10; r -= 4) {
+            for (int i = 0; i < 7; i++) {
+                double ang = angle + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * 0.35;
+                BlockPos base = center.offset((int) Math.round(Math.cos(ang) * r), 0, (int) Math.round(Math.sin(ang) * r));
+                if (!level.isPositionEntityTicking(base)) continue;
+                BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
+                if (!level.getFluidState(top.below()).isEmpty()) continue;
+                if (Math.abs(top.getY() - center.getY()) > 12) continue;
+                return top;
+            }
+        }
+        return null;
     }
 
     private static BlockPos spawnPoint(ServerLevel level, Kind kind, String target, BlockPos goal) {
@@ -226,6 +278,10 @@ public final class Raids {
                 if (step(level, data, r)) it.remove();
             } catch (Exception ex) {
                 DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raid {} failed: {}", r.id, ex.toString());
+                for (UUID u : r.defenders) {
+                    Entity e = level.getEntity(u);
+                    if (e != null) e.discard();
+                }
                 for (UUID u : r.raiders) {
                     Entity e = level.getEntity(u);
                     if (e != null) e.discard();
@@ -242,16 +298,37 @@ public final class Raids {
             if (e instanceof Mob m && m.isAlive()) alive.add(m);
             else if (e == null || !e.isAlive()) it.remove();
         }
+        List<Mob> defs = new ArrayList<>();
+        for (Iterator<UUID> it = r.defenders.iterator(); it.hasNext(); ) {
+            Entity e = level.getEntity(it.next());
+            if (e instanceof Mob m && m.isAlive()) defs.add(m);
+            else if (e == null || !e.isAlive()) it.remove();
+        }
         boolean anyone = false;
         for (ServerPlayer p : level.players()) if (!p.isSpectator() && p.distanceToSqr(r.goal.getX(), p.getY(), r.goal.getZ()) < 192 * 192) anyone = true;
         r.idle = anyone ? 0 : r.idle + 1;
         long age = level.getGameTime() - r.started;
         boolean timeUp = age > KConfig.RAID_SECONDS.get() * 20L;
-        if (alive.isEmpty() || timeUp || r.idle > 30) {
-            boolean attackerWon = !alive.isEmpty() && alive.size() * 10 >= r.spawned * 4;
+        boolean battle = r.kind == Kind.BATTLE && r.defSpawned > 0;
+        if (alive.isEmpty() || timeUp || r.idle > 30 || battle && defs.isEmpty()) {
+            boolean attackerWon = battle
+                    ? !alive.isEmpty() && (defs.isEmpty() || alive.size() * r.defSpawned > defs.size() * r.spawned)
+                    : !alive.isEmpty() && alive.size() * 10 >= r.spawned * 4;
             for (Mob m : alive) m.discard();
+            for (Mob m : defs) m.discard();
             finish(level, data, r, attackerWon);
             return true;
+        }
+        for (Mob m : defs) {
+            LivingEntity tgt = m.getTarget();
+            if (tgt != null && tgt.isAlive() && tgt.distanceToSqr(m) < 40 * 40) continue;
+            Mob best = null;
+            double bd = 48 * 48;
+            for (Mob a : alive) {
+                double d = a.distanceToSqr(m);
+                if (d < bd) { bd = d; best = a; }
+            }
+            if (best != null) m.setTarget(best);
         }
         for (Mob m : alive) {
             LivingEntity tgt = m.getTarget();
@@ -418,14 +495,21 @@ public final class Raids {
                 continue;
             }
             Kingdoms.Hit hit = Kingdoms.at(level.getServer(), level, p.blockPosition());
-            if (hit == null || !hit.def().id().equals(w.other(k)) || hit.zone() == Kingdoms.Zone.BUFFER || busy(hit.def().id())) continue;
+            if (hit == null || !hit.def().id().equals(w.other(k)) || hit.zone() == Kingdoms.Zone.BUFFER || p.isSpectator()) continue;
+            if (busy(hit.def().id())) {
+                p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.battle_busy", hit.def().name()), true);
+                continue;
+            }
             String key = w.a + "|" + w.b;
             long now = level.getGameTime();
-            if (now - lastBattle.getOrDefault(key, -100000L) < 6000) continue;
+            long wait = 6000 - (now - lastBattle.getOrDefault(key, -100000L));
+            if (wait > 0) {
+                p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.battle_wait", (wait + 19) / 20), true);
+                continue;
+            }
             KingdomDef mine = KingdomDefs.get(k);
             if (mine == null) continue;
-            lastBattle.put(key, now);
-            startLive(level.getServer(), data, Kind.BATTLE, mine, hit.def().id(), hit.def().name(), hit.state().center, 0);
+            if (startLive(level.getServer(), data, Kind.BATTLE, mine, hit.def().id(), hit.def().name(), hit.state().center, 0, p)) lastBattle.put(key, now);
         }
     }
 
