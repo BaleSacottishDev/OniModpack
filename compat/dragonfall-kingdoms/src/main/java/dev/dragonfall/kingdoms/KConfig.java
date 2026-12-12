@@ -44,6 +44,9 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue WAR_MAX_DAYS;
     public static final ModConfigSpec.IntValue TREATY_DAYS;
     public static final ModConfigSpec.DoubleValue RAID_CHANCE;
+    public static final ModConfigSpec.DoubleValue THREAT_CHANCE;
+    public static final ModConfigSpec.IntValue THREAT_DAYS, LAIR_KILLS, INFEST_KILLS, INFEST_AT;
+    public static final ModConfigSpec.IntValue THREAT_REWARD_DRAGON, THREAT_REWARD_LAIR, THREAT_REWARD_INFEST;
     public static final ModConfigSpec.IntValue MAX_RAIDERS;
     public static final ModConfigSpec.IntValue RAID_SECONDS;
     public static final ModConfigSpec.IntValue COLONY_RAID_DAYS;
@@ -121,6 +124,16 @@ public final class KConfig {
         COLONY_RAID_DAYS = b.comment("Days between two illager raids on the same player colony").defineInRange("colonyRaidDays", 13, 1, 365);
         COLONY_RAID_RANGE = b.comment("Only colonies within this many blocks of the illager camp are raided (0 = any)").defineInRange("colonyRaidRange", 4000, 0, 100000);
         COLONY_RAID_CHANCE = b.comment("Chance per 30 seconds while a player is near a colony that is due a raid").defineInRange("colonyRaidChance", 0.03, 0.0, 1.0);
+        b.pop();
+        b.push("threats");
+        THREAT_CHANCE = b.comment("Chance per day per known dragon roost / monster lair in a kingdom's land that it posts a notice to clear it").defineInRange("threatChance", 0.2, 0.0, 1.0);
+        THREAT_DAYS = b.comment("Days a dragon or lair notice stays up").defineInRange("threatDays", 5, 1, 60);
+        LAIR_KILLS = b.comment("Monster kills near a lair that clear it (killing its Ice and Fire beast clears it at once)").defineInRange("lairKills", 12, 1, 1000);
+        INFEST_KILLS = b.comment("Monster kills in a kingdom's land that end an infestation").defineInRange("infestKills", 20, 1, 1000);
+        INFEST_AT = b.comment("Monsters around a town (core + 64 blocks) that start an infestation notice").defineInRange("infestAt", 24, 1, 1000);
+        THREAT_REWARD_DRAGON = b.comment("Spurs shared by the slayers of a roost's dragon").defineInRange("rewardDragon", 256, 0, 100000);
+        THREAT_REWARD_LAIR = b.comment("Spurs shared by those who cleared a lair").defineInRange("rewardLair", 96, 0, 100000);
+        THREAT_REWARD_INFEST = b.comment("Spurs shared by those who ended an infestation").defineInRange("rewardInfest", 48, 0, 100000);
         b.pop();
         b.push("caravans");
         CARAVAN_CHANCE = b.comment("Chance per friendly pair per day that a caravan sets out").defineInRange("caravanChance", 0.3, 0.0, 1.0);

@@ -13,6 +13,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -56,6 +57,7 @@ public final class KingdomCommands {
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
                                 .executes(KingdomCommands::raid).then(Commands.literal("live").executes(KingdomCommands::raidLive)))))
                 .then(Commands.literal("caravan").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("list").executes(KingdomCommands::caravanList))
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
                                 .executes(KingdomCommands::caravan))))
                 .then(Commands.literal("war").requires(s -> s.hasPermission(2))
@@ -160,6 +162,30 @@ public final class KingdomCommands {
                         ? Component.translatable("cmd.dragonfall_kingdoms.event_goal_line", k.label(), left, ev.progress, ev.goal)
                         : Component.translatable("cmd.dragonfall_kingdoms.event_line", k.label(), left), false);
             }
+        }
+        if (s != null && !s.boards.isEmpty()) {
+            net.minecraft.network.chat.MutableComponent list = Component.empty();
+            boolean first = true;
+            for (var e : s.boards.entrySet()) {
+                if (!first) list.append(", ");
+                first = false;
+                BlockPos bp = e.getKey();
+                String xyz = bp.getX() + " " + bp.getY() + " " + bp.getZ();
+                list.append(Component.translatable(e.getValue() ? "cmd.dragonfall_kingdoms.board_hall" : "cmd.dragonfall_kingdoms.board_gate", xyz)
+                        .withStyle(st -> src.hasPermission(2)
+                                ? st.withColor(net.minecraft.ChatFormatting.AQUA).withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/tp @s " + bp.getX() + " " + (bp.getY() + 1) + " " + (bp.getZ() + 2)))
+                                : st.withColor(net.minecraft.ChatFormatting.AQUA)));
+            }
+            src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.boards_line", list), false);
+        }
+        if (s != null && !s.lairs.isEmpty()) {
+            net.minecraft.network.chat.MutableComponent list = Component.empty();
+            for (int i = 0; i < s.lairs.size(); i++) {
+                if (i > 0) list.append(", ");
+                int[] l = s.lairs.get(i);
+                list.append(Component.translatable("structure." + s.lairIds.get(i).replace(':', '.'))).append(" " + l[0] + " " + l[1]);
+            }
+            src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.lairs_line", list), false);
         }
         if (src.getEntity() instanceof ServerPlayer p) {
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.your_rep", Reputation.get(data, p, def), Reputation.status(data, p, def).label()), false);
@@ -470,6 +496,28 @@ public final class KingdomCommands {
         if (!ok) c.getSource().sendFailure(Component.literal("no colony found, no horde placed, or no loaded spot 32-64 blocks from the colony"));
         else c.getSource().sendSuccess(() -> Component.literal("illager raid on the nearest colony started"), true);
         return ok ? 1 : 0;
+    }
+
+    private static int caravanList(CommandContext<CommandSourceStack> c) {
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        int n = 0;
+        for (KingdomsData.Caravan cv : data.caravans) {
+            KingdomDef f = KingdomDefs.get(cv.from), t = KingdomDefs.get(cv.to);
+            KingdomsData.State sf = data.kingdoms.get(cv.from), st = data.kingdoms.get(cv.to);
+            if (f == null || t == null || sf == null || st == null || !sf.placed() || !st.placed()) continue;
+            BlockPos at = Caravans.where(sf, st, cv.progress);
+            ServerLevel level = c.getSource().getServer().overworld();
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+            if (y <= level.getMinBuildHeight()) y = 100;
+            int fy = y;
+            int pct = (int) Math.round(cv.progress * 100);
+            c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.caravan_at", cv.id, f.name(), t.name(), pct, at.getX() + " " + fy + " " + at.getZ())
+                    .withStyle(x -> x.withColor(net.minecraft.ChatFormatting.AQUA).withClickEvent(new net.minecraft.network.chat.ClickEvent(
+                            net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/tp @s " + at.getX() + " " + (fy + 1) + " " + at.getZ()))), false);
+            n++;
+        }
+        if (n == 0) c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.no_caravans"), false);
+        return n;
     }
 
     private static int caravan(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

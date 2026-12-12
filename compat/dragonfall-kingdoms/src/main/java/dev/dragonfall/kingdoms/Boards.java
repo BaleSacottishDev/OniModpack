@@ -21,8 +21,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
+
+import dev.dragonfall.kingdoms.net.BoardAction;
+import dev.dragonfall.kingdoms.net.BoardView;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,18 +43,19 @@ import java.util.Map;
 public final class Boards {
     // ---------------------------------------------------------------- placement
 
-    /** Places missing boards of a built town whose chunks are loaded. Called from the NPC upkeep (player near). */
+    /** Places missing boards of a built town whose chunks are loaded and keeps their look current. Called from the NPC upkeep. */
     static void ensure(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
         if (!s.placed() || !s.built) return;
-        BlockState board = DragonfallKingdoms.NOTICE_BOARD.get().defaultBlockState();
+        Block board = DragonfallKingdoms.NOTICE_BOARD.get();
         // forget boards that are gone (only checked where the chunk is loaded)
-        s.boards.entrySet().removeIf(e -> NpcManager.loaded(level, e.getKey()) && !level.getBlockState(e.getKey()).is(board.getBlock()));
+        s.boards.entrySet().removeIf(e -> NpcManager.loaded(level, e.getKey()) && !level.getBlockState(e.getKey()).is(board));
+        refreshLook(level, s, def);
         boolean hasHall = s.boards.containsValue(true);
         int gates = (int) s.boards.values().stream().filter(h -> !h).count();
         if (hasHall && gates >= 4) return;
         if (!hasHall) {
             BlockPos at = groundSpot(level, s.center, 5, 14, s.center.getY(), 4);
-            if (at != null) place(level, data, s, at, true, facing(at, s.center));
+            if (at != null) place(level, data, s, def, at, true, facing(at, s.center));
         }
         if (gates < 4) {
             int r = Math.max(24, Math.min(def.coreRadius() - 10, 70));
@@ -57,14 +64,42 @@ public final class Boards {
                 boolean have = s.boards.entrySet().stream().anyMatch(e -> !e.getValue() && e.getKey().distSqr(want) < 30 * 30);
                 if (have || !NpcManager.loaded(level, want)) continue;
                 BlockPos at = groundSpot(level, want, 0, 8, Integer.MIN_VALUE, 0);
-                if (at != null) place(level, data, s, at, false, d);
+                if (at != null) place(level, data, s, def, at, false, d);
             }
         }
     }
 
-    private static void place(ServerLevel level, KingdomsData data, KingdomsData.State s, BlockPos at, boolean hall, Direction facing) {
-        BlockState st = DragonfallKingdoms.NOTICE_BOARD.get().defaultBlockState().setValue(NoticeBoardBlock.FACING, facing).setValue(NoticeBoardBlock.HALL, hall);
+    private static int notices(KingdomsData.State s) {
+        return Math.min(3, s.events.size());
+    }
+
+    /** Upper half, pinned notices and banner colour of every loaded board (also upgrades boards from older versions). */
+    private static void refreshLook(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        int n = notices(s), banner = NoticeBoardBlock.bannerFor(def.color());
+        for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
+            BlockPos pos = e.getKey();
+            if (!NpcManager.loaded(level, pos)) continue;
+            BlockState st = level.getBlockState(pos);
+            if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) continue;
+            if (st.getValue(NoticeBoardBlock.HALF) != DoubleBlockHalf.LOWER) continue;
+            if (st.getValue(NoticeBoardBlock.NOTICES) != n || st.getValue(NoticeBoardBlock.BANNER) != banner) {
+                st = st.setValue(NoticeBoardBlock.NOTICES, n).setValue(NoticeBoardBlock.BANNER, banner);
+                level.setBlock(pos, st, 3);
+            }
+            BlockPos up = pos.above();
+            BlockState above = level.getBlockState(up);
+            if (!above.is(DragonfallKingdoms.NOTICE_BOARD.get()) && above.canBeReplaced()) {
+                level.setBlock(up, st.setValue(NoticeBoardBlock.HALF, DoubleBlockHalf.UPPER), 3);
+            }
+        }
+    }
+
+    private static void place(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def, BlockPos at, boolean hall, Direction facing) {
+        BlockState st = DragonfallKingdoms.NOTICE_BOARD.get().defaultBlockState().setValue(NoticeBoardBlock.FACING, facing)
+                .setValue(NoticeBoardBlock.HALL, hall).setValue(NoticeBoardBlock.NOTICES, notices(s))
+                .setValue(NoticeBoardBlock.BANNER, NoticeBoardBlock.bannerFor(def.color()));
         level.setBlock(at, st, 3);
+        level.setBlock(at.above(), st.setValue(NoticeBoardBlock.HALF, DoubleBlockHalf.UPPER), 3);
         s.boards.put(at.immutable(), hall);
         data.setDirty();
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} board for {} at {}", hall ? "town hall" : "gate", s.id, at.toShortString());
@@ -76,7 +111,7 @@ public final class Boards {
         return dz > 0 ? Direction.SOUTH : Direction.NORTH;
     }
 
-    /** A free spot on solid ground within [rMin, rMax] of c; with wantY set, only near that height (not on a roof). */
+    /** A free spot (two blocks of air) on solid ground within [rMin, rMax] of c; with wantY set, only near that height. */
     private static BlockPos groundSpot(ServerLevel level, BlockPos c, int rMin, int rMax, int wantY, int maxDy) {
         for (int r = rMin; r <= rMax; r++) {
             for (int i = 0; i < 16; i++) {
@@ -86,7 +121,7 @@ public final class Boards {
                 BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
                 if (wantY != Integer.MIN_VALUE && Math.abs(top.getY() - wantY) > maxDy) continue;
                 if (!level.getFluidState(top.below()).isEmpty() || !level.getBlockState(top.below()).isFaceSturdy(level, top.below(), Direction.UP)) continue;
-                if (!level.getBlockState(top).canBeReplaced() || !level.getBlockState(top.above()).isAir()) continue;
+                if (!level.getBlockState(top).canBeReplaced() || !level.getBlockState(top.above()).isAir() || !level.getBlockState(top.above(2)).isAir()) continue;
                 return top;
             }
         }
@@ -187,6 +222,9 @@ public final class Boards {
 
     // ---------------------------------------------------------------- the window
 
+    /** What a board shows a player, plus the server side of its buttons ("tab/entry/button" -> action). */
+    record Built(BoardView view, Map<String, Runnable> actions) {}
+
     static void open(ServerPlayer p, BlockPos pos, boolean hall) {
         Kingdoms.Hit hit = Kingdoms.at(p.server, p.serverLevel(), pos);
         if (hit == null) {
@@ -199,16 +237,268 @@ public final class Boards {
             p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.npc_refuses", def.name()));
             return;
         }
+        if (p.connection.hasChannel(BoardView.TYPE)) {
+            PacketDistributor.sendToPlayer(p, build(p, def, pos, hall).view());
+            return;
+        }
         Component title = Component.translatable(hall ? "board.dragonfall_kingdoms.title_hall" : "board.dragonfall_kingdoms.title_gate", def.name());
         p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new Menu(id, inv, def, pos, hall), title));
     }
 
+    /** A button on the board screen. Checked again here: the board must be near and still belong to the kingdom. */
+    public static void act(ServerPlayer p, BoardAction a) {
+        if (p.distanceToSqr(a.pos().getX() + 0.5, a.pos().getY() + 0.5, a.pos().getZ() + 0.5) > 64) return;
+        BlockState st = p.serverLevel().getBlockState(a.pos());
+        if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) return;
+        Kingdoms.Hit hit = Kingdoms.at(p.server, p.serverLevel(), a.pos());
+        if (hit == null) return;
+        KingdomDef def = hit.def();
+        KingdomsData data = KingdomsData.get(p.server);
+        if (Reputation.status(data, p, def) == Status.ENEMY) return;
+        boolean hall = st.getValue(NoticeBoardBlock.HALL);
+        Runnable r = build(p, def, a.pos(), hall).actions().get(a.tab() + "/" + a.entry() + "/" + a.button());
+        if (r != null) {
+            try {
+                r.run();
+            } catch (Exception ex) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: board action failed: {}", ex.toString());
+            }
+        }
+        PacketDistributor.sendToPlayer(p, build(p, def, a.pos(), hall).view());
+    }
+
+    private static void say(ServerPlayer p, Component failure) {
+        if (failure != null) p.sendSystemMessage(failure.copy().withStyle(ChatFormatting.RED));
+    }
+
+    private static ItemStack coinIcon(long n) {
+        Item spur = KingdomNpc.coin("numismatics:spur");
+        ItemStack st = new ItemStack(spur == null ? Items.GOLD_NUGGET : spur);
+        st.setCount((int) Math.max(1, Math.min(99, n)));
+        return st;
+    }
+
+    /** Builder for one entry. */
+    private static final class E {
+        final String key;
+        Component title, tag = Component.empty(), side = Component.empty(), primary = Component.empty(), secondary = Component.empty();
+        final List<Component> lines = new ArrayList<>(), labels = new ArrayList<>();
+        final List<ItemStack> items = new ArrayList<>();
+        Runnable onPrimary, onSecondary;
+        boolean primaryOn = true, secondaryOn = true;
+
+        E(String key, Component title) {
+            this.key = key;
+            this.title = title;
+        }
+
+        E line(Component c) { lines.add(c); return this; }
+        E tag(Component c) { tag = c; return this; }
+        E side(Component title) { side = title; return this; }
+        E item(ItemStack st, Component label) { items.add(st); labels.add(label); return this; }
+        E primary(Component label, boolean on, Runnable r) { primary = label; primaryOn = on; onPrimary = r; return this; }
+        E secondary(Component label, boolean on, Runnable r) { secondary = label; secondaryOn = on; onSecondary = r; return this; }
+
+        BoardView.Entry done(String tab, Map<String, Runnable> actions) {
+            if (onPrimary != null) actions.put(tab + "/" + key + "/0", onPrimary);
+            if (onSecondary != null) actions.put(tab + "/" + key + "/1", onSecondary);
+            return new BoardView.Entry(key, title, tag, lines, side, items, labels, primary, primaryOn && onPrimary != null, secondary, secondaryOn && onSecondary != null);
+        }
+    }
+
+    private static MutableComponent t(String key, Object... args) {
+        return Component.translatable("board.dragonfall_kingdoms." + key, args);
+    }
+
+    static Built build(ServerPlayer player, KingdomDef def, BlockPos pos, boolean hall) {
+        MinecraftServer server = player.server;
+        KingdomsData data = KingdomsData.get(server);
+        KingdomsData.State s = data.state(def.id());
+        if (!s.ecoReady) Economy.init(s, def);
+        Status st = Reputation.status(data, player, def);
+        int rep = Reputation.get(data, player, def);
+        KingdomsData.PlayerK pk = data.player(player.getUUID(), def.id());
+        Map<String, Runnable> actions = new HashMap<>();
+        List<BoardView.Tab> tabs = new ArrayList<>();
+        KingdomsData.War war = Diplomacy.warOf(data, def.id());
+        KingdomDef foe = war == null ? null : KingdomDefs.get(war.other(def.id()));
+        boolean citizen = st == Status.CITIZEN || st == Status.NOBLE || st == Status.RULER;
+
+        // --- town
+        List<BoardView.Entry> town = new ArrayList<>();
+        E ov = new E("overview", def.name().copy().withColor(def.color())).tag(st.label())
+                .line(t("treasury", Economy.treasuryBand(s, def)))
+                .line(t("stocks", Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material"))))
+                .line(t("mood", s.satisfaction, s.taxRate))
+                .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)));
+        if (foe != null) ov.line(t("at_war", foe.name()).withStyle(ChatFormatting.RED));
+        ov.side(t("side_you")).item(new ItemStack(Items.NAME_TAG), t("you", st.label(), rep));
+        if (pk.service > 0) ov.item(new ItemStack(Items.EXPERIENCE_BOTTLE), t("services", pk.service));
+        town.add(ov.done("town", actions));
+        if (hall && def.joinable()) {
+            if (st.ordinal() < Status.CITIZEN.ordinal()) {
+                town.add(new E("citizen", t("join")).tag(t("tag_rep", KConfig.REP_CITIZEN.get()))
+                        .line(t("join_desc")).line(t("join_need", KConfig.REP_CITIZEN.get(), rep))
+                        .side(t("side_needs")).item(new ItemStack(Items.NAME_TAG), t("rep_value", KConfig.REP_CITIZEN.get()))
+                        .primary(t("btn_join"), rep >= KConfig.REP_CITIZEN.get(), () -> say(player, join(data, player, def)))
+                        .done("town", actions));
+            } else {
+                town.add(new E("citizen", t("leave")).tag(st.label())
+                        .line(t("leave_desc"))
+                        .primary(t("btn_leave"), st != Status.RULER, () -> say(player, leave(data, player, def)))
+                        .done("town", actions));
+            }
+            if (st.ordinal() <= Status.CITIZEN.ordinal()) {
+                town.add(new E("noble", t("petition")).tag(t("tag_rep", KConfig.REP_NOBLE.get()))
+                        .line(t("petition_desc"))
+                        .line(t("petition_need", KConfig.REP_NOBLE.get(), rep, KConfig.NOBLE_SERVICE.get(), pk.service))
+                        .side(t("side_needs")).item(new ItemStack(Items.NAME_TAG), t("rep_value", KConfig.REP_NOBLE.get()))
+                        .item(new ItemStack(Items.EXPERIENCE_BOTTLE), t("services", KConfig.NOBLE_SERVICE.get()))
+                        .primary(t("btn_petition"), st == Status.CITIZEN, () -> say(player, petition(data, player, def)))
+                        .done("town", actions));
+            }
+        }
+        if (hall && st == Status.RULER && player.getUUID().equals(s.ruler)) {
+            town.add(new E("ruler", t("purse")).tag(t("tag_ruler"))
+                    .line(t("purse_lore", s.rulerPurse)).line(t("tax_now", s.baseTax))
+                    .side(t("side_purse")).item(coinIcon(s.rulerPurse), t("spurs", s.rulerPurse))
+                    .primary(t("btn_collect"), s.rulerPurse > 0, () -> {
+                        if (s.rulerPurse > 0) {
+                            Economy.giveCoins(player, s.rulerPurse);
+                            player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.purse_taken", s.rulerPurse));
+                            s.rulerPurse = 0;
+                            data.setDirty();
+                        }
+                    })
+                    .done("town", actions));
+            town.add(new E("taxrate", t("tax_rate")).tag(t("tag_percent", s.baseTax))
+                    .line(t("tax_now", s.baseTax))
+                    .primary(t("tax_up"), s.baseTax < 150, () -> Rule.setTax(data, s, s.baseTax + 10))
+                    .secondary(t("tax_down"), s.baseTax > 50, () -> Rule.setTax(data, s, s.baseTax - 10))
+                    .done("town", actions));
+        }
+        tabs.add(new BoardView.Tab("town", new ItemStack(Items.WRITABLE_BOOK), t("tab_town"), st.label(), town));
+
+        // --- taxes
+        List<BoardView.Entry> taxes = new ArrayList<>();
+        long have = Economy.coinsIn(player);
+        E pay = new E("pay", t("pay")).tag(pk.debt > 0 ? t("tag_owed", pk.debt) : t("tag_paid"));
+        if (pk.debt > 0) pay.line(t("debt", pk.debt, pk.daysOwed).withStyle(ChatFormatting.DARK_RED));
+        else pay.line(citizen ? t("no_debt") : t("tax_stranger"));
+        pay.line(t("tax_rate_line", s.taxRate)).line(t("tax_desc"));
+        pay.side(t("side_cost")).item(coinIcon(pk.debt), t("pay_owed", pk.debt)).item(coinIcon(have), t("pay_coins", have));
+        pay.primary(t("btn_pay"), pk.debt > 0 && have > 0, () -> say(player, pay(data, player, def)));
+        taxes.add(pay.done("taxes", actions));
+        tabs.add(new BoardView.Tab("taxes", coinIcon(1), t("tab_taxes"), pk.debt > 0 ? t("tag_owed", pk.debt) : t("tag_paid"), taxes));
+
+        // --- notices (events and threats)
+        List<BoardView.Entry> notes = new ArrayList<>();
+        int i = 0;
+        for (KingdomsData.Event ev : new ArrayList<>(s.events)) {
+            Economy.EventKind k = Economy.EventKind.of(ev.kind);
+            if (k == null) continue;
+            long left = Math.max(0, ev.endsDay - s.ecoDay);
+            E n = new E("ev" + (i++), k.label().copy()).tag(t("days_left", left)).line(Component.translatable("notice.dragonfall_kingdoms." + k.key()));
+            if (k.tag != null) {
+                n.line(t("progress", ev.progress, ev.goal));
+                n.side(t("side_wanted"));
+                for (KingdomDef.Trade tr : def.trades()) {
+                    if (tr.buy() || !k.tag.equals(tr.tag())) continue;
+                    Item item = BuiltInRegistries.ITEM.getOptional(tr.item()).orElse(null);
+                    if (item == null || n.items.size() >= 4) continue;
+                    n.item(new ItemStack(item, Math.max(1, Math.min(99, tr.count()))), t("price_each", Economy.sellPrice(s, tr, st)));
+                }
+                n.primary(t("btn_hand_in"), true, () -> say(player, handIn(data, player, def, ev)));
+            } else if (k.threat) {
+                n.line(t("progress_kills", ev.progress, ev.goal));
+                n.line(t("threat_where", ev.x, ev.z, (int) Math.round(Math.sqrt(player.distanceToSqr(ev.x, player.getY(), ev.z)))));
+                if (!ev.what.isEmpty() && ev.what.contains(":")) n.line(t("threat_what", Component.translatable("structure." + ev.what.replace(':', '.'))));
+                long reward = switch (k) {
+                    case DRAGON_ROOST -> KConfig.THREAT_REWARD_DRAGON.get();
+                    case MONSTER_LAIR -> KConfig.THREAT_REWARD_LAIR.get();
+                    default -> KConfig.THREAT_REWARD_INFEST.get();
+                };
+                n.side(t("side_reward")).item(coinIcon(reward), t("spurs_shared", reward))
+                        .item(new ItemStack(Items.NAME_TAG), t("rep_plus", KConfig.REP_EVENT_HELP.get()));
+            } else {
+                n.line(t("notice_only"));
+            }
+            notes.add(n.done("notices", actions));
+        }
+        if (notes.isEmpty()) notes.add(new E("none", t("no_notices")).line(t("no_notices_desc")).done("notices", actions));
+        tabs.add(new BoardView.Tab("notices", new ItemStack(Items.MAP), t("tab_notices"), t("tag_open", s.events.size()), notes));
+
+        // --- diplomacy
+        List<BoardView.Entry> dip = new ArrayList<>();
+        E rel = new E("relations", t("relations"));
+        for (KingdomDef o : Diplomacy.placed(data)) {
+            if (o == def) continue;
+            rel.line(t("relation_line", o.name(), Diplomacy.get(data, def.id(), o.id()), Diplomacy.stanceLabel(Diplomacy.stance(data, def.id(), o.id()))));
+        }
+        dip.add(rel.done("diplomacy", actions));
+        String[] letter = Diplomacy.letterIn(player);
+        if (letter != null && letter[1].equals(def.id())) {
+            dip.add(new E("deliver", t("deliver")).line(t("deliver_desc"))
+                    .side(t("side_reward")).item(coinIcon(20), t("spurs", 20)).item(new ItemStack(Items.NAME_TAG), t("rep_plus", KConfig.REP_ENVOY.get()))
+                    .primary(t("btn_deliver"), true, () -> { if (!Diplomacy.deliver(server, data, player, def)) say(player, t("no_letter")); })
+                    .done("diplomacy", actions));
+        } else if (hall && !def.isHorde()) {
+            dip.add(new E("envoy", t("envoy")).line(t("envoy_lore"))
+                    .side(t("side_reward")).item(coinIcon(20), t("spurs", 20)).item(new ItemStack(Items.NAME_TAG), t("rep_plus", KConfig.REP_ENVOY.get()))
+                    .primary(t("btn_envoy"), rep >= 0, () -> {
+                        if (rep < 0) { say(player, t("envoy_rep")); return; }
+                        KingdomDef to = Diplomacy.envoy(server, data, player, def);
+                        if (to == null) say(player, t("envoy_none"));
+                        else player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.envoy_take", to.name()).withStyle(ChatFormatting.GOLD));
+                    })
+                    .done("diplomacy", actions));
+        }
+        tabs.add(new BoardView.Tab("diplomacy", new ItemStack(Items.SHIELD), t("tab_diplomacy"), foe != null ? t("tag_war") : t("tag_peace"), dip));
+
+        // --- army
+        List<BoardView.Entry> army = new ArrayList<>();
+        if (foe != null) {
+            boolean in = def.id().equals(data.levy.get(player.getUUID()));
+            army.add(new E("levy", in ? t("levy_in") : t("levy")).tag(t("at_war", foe.name()))
+                    .line(t("levy_lore")).line(citizen ? Component.empty() : t("levy_citizens"))
+                    .primary(in ? t("btn_levy_leave") : t("btn_levy"), citizen, () -> {
+                        if (def.id().equals(data.levy.get(player.getUUID()))) data.levy.remove(player.getUUID());
+                        else {
+                            data.levy.put(player.getUUID(), def.id());
+                            player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.levy_joined", def.name()).withStyle(ChatFormatting.GOLD));
+                        }
+                        data.setDirty();
+                    })
+                    .done("army", actions));
+        } else {
+            army.add(new E("peace", t("army_peace")).line(t("army_peace_desc")).line(t("army_size", s.army)).done("army", actions));
+        }
+        tabs.add(new BoardView.Tab("army", new ItemStack(Items.IRON_SWORD), t("tab_army"), foe != null ? t("tag_war") : t("tag_peace"), army));
+
+        // --- news
+        boolean off = data.newsOff.contains(player.getUUID());
+        List<BoardView.Entry> news = new ArrayList<>();
+        news.add(new E("news", off ? t("news_off_title") : t("news_on_title")).line(t("news_desc"))
+                .primary(off ? t("btn_news_on") : t("btn_news_off"), true, () -> {
+                    if (data.newsOff.contains(player.getUUID())) data.newsOff.remove(player.getUUID());
+                    else data.newsOff.add(player.getUUID());
+                    data.setDirty();
+                })
+                .done("news", actions));
+        tabs.add(new BoardView.Tab("news", new ItemStack(off ? Items.GRAY_DYE : Items.BELL), t("tab_news"), off ? t("tag_off") : t("tag_on"), news));
+
+        Component title = Component.translatable(hall ? "board.dragonfall_kingdoms.title_hall" : "board.dragonfall_kingdoms.title_gate", def.name());
+        Component header = pk.debt > 0 ? t("header_debt", st.label(), rep, pk.debt) : t("header", st.label(), rep);
+        return new Built(new BoardView(pos, hall, def.color(), title, header, tabs), actions);
+    }
+
+    /** Fallback for a client without this mod's screen: every entry is a slot, clicking it presses its first button. */
     static final class Menu extends ChestMenu {
         private final SimpleContainer box;
         private final KingdomDef def;
         private final BlockPos pos;
         private final boolean hall;
-        private final Map<Integer, Runnable> actions = new HashMap<>();
+        private final Map<Integer, Runnable> slots = new HashMap<>();
         private ServerPlayer player;
 
         Menu(int id, Inventory inv, KingdomDef def, BlockPos pos, boolean hall) {
@@ -240,7 +530,7 @@ public final class Boards {
         @Override
         public void clicked(int slot, int button, ClickType type, Player p) {
             if (player != null && slot >= 0 && slot < 27 && type == ClickType.PICKUP) {
-                Runnable r = actions.get(slot);
+                Runnable r = slots.get(slot);
                 if (r != null) {
                     try {
                         r.run();
@@ -253,137 +543,26 @@ public final class Boards {
             sendAllDataToRemote(); // undo what the client predicted
         }
 
-        private void say(Component failure) {
-            if (failure != null) player.sendSystemMessage(failure.copy().withStyle(ChatFormatting.RED));
-        }
-
         private void refresh() {
-            actions.clear();
+            slots.clear();
             box.clearContent();
-            MinecraftServer server = player.server;
-            KingdomsData data = KingdomsData.get(server);
-            KingdomsData.State s = data.state(def.id());
-            if (!s.ecoReady) Economy.init(s, def);
-            Status st = Reputation.status(data, player, def);
-            int rep = Reputation.get(data, player, def);
-            KingdomsData.PlayerK pk = data.player(player.getUUID(), def.id());
-
-            List<Component> info = new ArrayList<>();
-            info.add(Component.translatable("board.dragonfall_kingdoms.you", st.label(), rep));
-            if (pk.debt > 0) info.add(Component.translatable("board.dragonfall_kingdoms.debt", pk.debt, pk.daysOwed).withStyle(ChatFormatting.RED));
-            else if (st == Status.CITIZEN || st == Status.NOBLE) info.add(Component.translatable("board.dragonfall_kingdoms.no_debt").withStyle(ChatFormatting.GREEN));
-            info.add(Component.translatable("board.dragonfall_kingdoms.treasury", Economy.treasuryBand(s, def)));
-            info.add(Component.translatable("board.dragonfall_kingdoms.stocks", Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material"))));
-            info.add(Component.translatable("board.dragonfall_kingdoms.mood", s.satisfaction, s.taxRate));
-            info.add(Component.translatable("board.dragonfall_kingdoms.ruled_by", s.ruler == null ? Component.translatable("board.dragonfall_kingdoms.crown") : Component.literal(s.rulerName)));
-            KingdomsData.War war = Diplomacy.warOf(data, def.id());
-            if (war != null) {
-                KingdomDef foe = KingdomDefs.get(war.other(def.id()));
-                if (foe != null) info.add(Component.translatable("board.dragonfall_kingdoms.at_war", foe.name()).withStyle(ChatFormatting.RED));
-            }
-            put(4, Items.WRITABLE_BOOK, def.name().copy().withColor(def.color()), info, null);
-
-            // row 2: actions
-            if (hall) {
-                if (st.ordinal() < Status.CITIZEN.ordinal()) {
-                    put(10, Items.EMERALD, Component.translatable("board.dragonfall_kingdoms.join"),
-                            List.of(Component.translatable("board.dragonfall_kingdoms.join_need", KConfig.REP_CITIZEN.get(), rep)),
-                            () -> say(join(data, player, def)));
-                } else {
-                    put(10, Items.BARRIER, Component.translatable("board.dragonfall_kingdoms.leave"), List.of(), () -> say(leave(data, player, def)));
+            Built b = build(player, def, pos, hall);
+            int slot = 0;
+            for (BoardView.Tab tab : b.view().tabs()) {
+                for (BoardView.Entry e : tab.entries()) {
+                    if (slot >= 27) break;
+                    ItemStack st = tab.icon().copyWithCount(1);
+                    st.set(DataComponents.CUSTOM_NAME, e.title().copy().withStyle(x -> x.withItalic(false)));
+                    List<Component> lore = new ArrayList<>();
+                    for (Component c : e.lines()) lore.add(c.copy().withStyle(x -> x.withItalic(false).withColor(x.getColor() == null ? net.minecraft.network.chat.TextColor.fromLegacyFormat(ChatFormatting.GRAY) : x.getColor())));
+                    if (e.primaryOn()) lore.add(e.primary().copy().withStyle(ChatFormatting.YELLOW));
+                    st.set(DataComponents.LORE, new ItemLore(lore));
+                    box.setItem(slot, st);
+                    Runnable r = b.actions().get(tab.key() + "/" + e.key() + "/0");
+                    if (r != null && e.primaryOn()) slots.put(slot, r);
+                    slot++;
                 }
-                put(11, Items.GOLDEN_HELMET, Component.translatable("board.dragonfall_kingdoms.petition"),
-                        List.of(Component.translatable("board.dragonfall_kingdoms.petition_need", KConfig.REP_NOBLE.get(), rep, KConfig.NOBLE_SERVICE.get(), pk.service)),
-                        () -> say(petition(data, player, def)));
             }
-            put(hall ? 12 : 10, Items.GOLD_NUGGET, Component.translatable("board.dragonfall_kingdoms.pay"),
-                    List.of(Component.translatable("board.dragonfall_kingdoms.pay_owed", pk.debt), Component.translatable("board.dragonfall_kingdoms.pay_coins", Economy.coinsIn(player))),
-                    () -> say(pay(data, player, def)));
-            List<Component> rel = new ArrayList<>();
-            for (KingdomDef o : Diplomacy.placed(data)) {
-                if (o == def) continue;
-                rel.add(Component.translatable("board.dragonfall_kingdoms.relation_line", o.name(), Diplomacy.get(data, def.id(), o.id()),
-                        Diplomacy.stanceLabel(Diplomacy.stance(data, def.id(), o.id()))));
-            }
-            put(hall ? 13 : 11, Items.SHIELD, Component.translatable("board.dragonfall_kingdoms.relations"), rel, null);
-
-            String[] letter = Diplomacy.letterIn(player);
-            if (letter != null && letter[1].equals(def.id())) {
-                put(hall ? 14 : 12, Items.FILLED_MAP, Component.translatable("board.dragonfall_kingdoms.deliver"), List.of(),
-                        () -> { if (!Diplomacy.deliver(server, data, player, def)) say(Component.translatable("board.dragonfall_kingdoms.no_letter")); });
-            } else if (hall && !def.isHorde()) {
-                put(14, Items.PAPER, Component.translatable("board.dragonfall_kingdoms.envoy"),
-                        List.of(Component.translatable("board.dragonfall_kingdoms.envoy_lore")),
-                        () -> {
-                            if (rep < 0) { say(Component.translatable("board.dragonfall_kingdoms.envoy_rep")); return; }
-                            KingdomDef to = Diplomacy.envoy(server, data, player, def);
-                            if (to == null) say(Component.translatable("board.dragonfall_kingdoms.envoy_none"));
-                            else player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.envoy_take", to.name()).withStyle(ChatFormatting.GOLD));
-                        });
-            }
-            if (war != null && (st == Status.CITIZEN || st == Status.NOBLE || st == Status.RULER)) {
-                boolean in = def.id().equals(data.levy.get(player.getUUID()));
-                put(hall ? 15 : 13, Items.IRON_SWORD, Component.translatable(in ? "board.dragonfall_kingdoms.levy_in" : "board.dragonfall_kingdoms.levy"),
-                        List.of(Component.translatable("board.dragonfall_kingdoms.levy_lore")),
-                        () -> {
-                            if (def.id().equals(data.levy.get(player.getUUID()))) data.levy.remove(player.getUUID());
-                            else {
-                                data.levy.put(player.getUUID(), def.id());
-                                player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.levy_joined", def.name()).withStyle(ChatFormatting.GOLD));
-                            }
-                            data.setDirty();
-                        });
-            }
-            boolean off = data.newsOff.contains(player.getUUID());
-            put(hall ? 16 : 14, off ? Items.GRAY_DYE : Items.BELL, Component.translatable(off ? "board.dragonfall_kingdoms.news_off" : "board.dragonfall_kingdoms.news_on"), List.of(),
-                    () -> {
-                        if (data.newsOff.contains(player.getUUID())) data.newsOff.remove(player.getUUID());
-                        else data.newsOff.add(player.getUUID());
-                        data.setDirty();
-                    });
-
-            // row 3: event notices, ruler controls
-            int slot = 18;
-            for (KingdomsData.Event ev : new ArrayList<>(s.events)) {
-                Economy.EventKind k = Economy.EventKind.of(ev.kind);
-                if (k == null || slot > 22) continue;
-                long left = Math.max(0, ev.endsDay - s.ecoDay);
-                List<Component> lore = new ArrayList<>();
-                lore.add(Component.translatable("board.dragonfall_kingdoms.days_left", left));
-                if (k.tag != null) {
-                    lore.add(Component.translatable("board.dragonfall_kingdoms.progress", ev.progress, ev.goal));
-                    lore.add(Component.translatable("board.dragonfall_kingdoms.hand_in_hint").withStyle(ChatFormatting.YELLOW));
-                }
-                put(slot++, k.tag == null ? Items.PAPER : Items.MAP, k.label().copy(), lore, k.tag == null ? null : () -> say(handIn(data, player, def, ev)));
-            }
-            if (slot == 18) put(18, Items.PAPER, Component.translatable("board.dragonfall_kingdoms.no_notices"), List.of(), null);
-            if (hall && st == Status.RULER && player.getUUID().equals(s.ruler)) {
-                put(24, Items.GOLD_INGOT, Component.translatable("board.dragonfall_kingdoms.purse"),
-                        List.of(Component.translatable("board.dragonfall_kingdoms.purse_lore", s.rulerPurse)),
-                        () -> {
-                            if (s.rulerPurse > 0) {
-                                Economy.giveCoins(player, s.rulerPurse);
-                                player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.purse_taken", s.rulerPurse));
-                                s.rulerPurse = 0;
-                                data.setDirty();
-                            }
-                        });
-                put(25, Items.RED_DYE, Component.translatable("board.dragonfall_kingdoms.tax_down"),
-                        List.of(Component.translatable("board.dragonfall_kingdoms.tax_now", s.baseTax)), () -> Rule.setTax(data, s, s.baseTax - 10));
-                put(26, Items.LIME_DYE, Component.translatable("board.dragonfall_kingdoms.tax_up"),
-                        List.of(Component.translatable("board.dragonfall_kingdoms.tax_now", s.baseTax)), () -> Rule.setTax(data, s, s.baseTax + 10));
-            }
-        }
-
-        private void put(int slot, Item item, Component name, List<Component> lore, Runnable action) {
-            ItemStack st = new ItemStack(item);
-            MutableComponent n = name.copy().withStyle(x -> x.withItalic(false));
-            st.set(DataComponents.CUSTOM_NAME, n);
-            List<Component> l = new ArrayList<>();
-            for (Component c : lore) l.add(c.copy().withStyle(x -> x.withItalic(false).withColor(x.getColor() == null ? net.minecraft.network.chat.TextColor.fromLegacyFormat(ChatFormatting.GRAY) : x.getColor())));
-            st.set(DataComponents.LORE, new ItemLore(l));
-            box.setItem(slot, st);
-            if (action != null) actions.put(slot, action);
         }
     }
 

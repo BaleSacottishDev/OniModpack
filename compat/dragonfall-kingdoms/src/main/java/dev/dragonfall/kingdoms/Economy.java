@@ -21,18 +21,23 @@ import java.util.Locale;
  */
 public final class Economy {
     public enum EventKind {
-        FOOD_SHORTAGE("food"), MATERIAL_SHORTAGE("material"), FESTIVAL(null), TAX_RAISE(null), TAX_CUT(null);
+        FOOD_SHORTAGE("food"), MATERIAL_SHORTAGE("material"), FESTIVAL(null), TAX_RAISE(null), TAX_CUT(null),
+        DRAGON_ROOST(null, true), MONSTER_LAIR(null, true), INFESTATION(null, true);
 
         /** Merchant tag the event is about (shortages), or null. */
         public final String tag;
+        /** A threat: solved by killing (see {@link Threats}), not by trading. */
+        public final boolean threat;
 
-        EventKind(String tag) { this.tag = tag; }
+        EventKind(String tag) { this(tag, false); }
+
+        EventKind(String tag, boolean threat) { this.tag = tag; this.threat = threat; }
 
         public String key() { return name().toLowerCase(Locale.ROOT); }
 
         public Component label() { return Component.translatable("event.dragonfall_kingdoms." + key()); }
 
-        static EventKind of(String s) {
+        public static EventKind of(String s) {
             try { return valueOf(s); } catch (Exception e) { return null; }
         }
     }
@@ -124,7 +129,7 @@ public final class Economy {
     }
 
     /** Service point, reputation, toast. */
-    static void helped(KingdomsData data, KingdomDef def, ServerPlayer p, EventKind k) {
+    public static void helped(KingdomsData data, KingdomDef def, ServerPlayer p, EventKind k) {
         KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
         pk.service++;
         data.setDirty();
@@ -180,6 +185,11 @@ public final class Economy {
             Raids.daily(server, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raid day failed: {}", ex.toString());
+        }
+        try {
+            Threats.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: threat day failed: {}", ex.toString());
         }
         try {
             Rule.daily(server, data);
@@ -258,17 +268,18 @@ public final class Economy {
         KingdomsData.Event ev = new KingdomsData.Event();
         ev.kind = k.name();
         ev.endsDay = s.ecoDay + days;
-        ev.goal = k.tag != null ? Math.max(32, cap(s) * 3 / 10) : 0;
+        ev.goal = k.tag != null ? Math.max(32, cap(s) * 3 / 10) : k.threat ? Threats.goal(k) : 0;
+        if (k.threat) Threats.locate(s, def, k, ev);
         s.events.add(ev);
         if (k == EventKind.TAX_RAISE) s.taxRate = s.baseTax * 3 / 2;
         if (k == EventKind.TAX_CUT) s.taxRate = s.baseTax / 2;
         data.setDirty();
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: event {} in {} for {} day(s)", k.key(), def.id(), days);
-        news(server, data, def, Component.translatable("news.dragonfall_kingdoms." + k.key(), def.name(), days, ev.goal));
+        news(server, data, def, Component.translatable("news.dragonfall_kingdoms." + k.key(), def.name(), days, ev.goal, ev.x, ev.z));
     }
 
     /** Chat news to players who visited the kingdom and did not turn news off. */
-    static void news(MinecraftServer server, KingdomsData data, KingdomDef def, Component msg) {
+    public static void news(MinecraftServer server, KingdomsData data, KingdomDef def, Component msg) {
         Component line = Component.translatable("news.dragonfall_kingdoms.prefix").withStyle(ChatFormatting.GOLD).append(" ").append(msg);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (data.newsOff.contains(p.getUUID())) continue;
@@ -367,7 +378,7 @@ public final class Economy {
         return 0;
     }
 
-    static long coinsIn(ServerPlayer p) {
+    public static long coinsIn(ServerPlayer p) {
         long sum = 0;
         for (ItemStack st : p.getInventory().items) sum += (long) value(st) * st.getCount();
         return sum;
@@ -380,7 +391,7 @@ public final class Economy {
     }
 
     /** Gives spurs as the largest coins, dropping what does not fit. */
-    static void giveCoins(ServerPlayer p, long spurs) {
+    public static void giveCoins(ServerPlayer p, long spurs) {
         for (String[] c : KingdomNpc.COINS) {
             Item it = KingdomNpc.coin(c[0]);
             if (it == null) continue;

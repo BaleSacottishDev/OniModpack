@@ -65,6 +65,10 @@ public final class KingdomsData extends SavedData {
         /** Spurs owed to the ruler (their share of the kingdom's income), collected at the town hall board. */
         public long rulerPurse;
         public int unrestDays;
+        /** Dragon roosts, caves and monster lairs found in the kingdom's land: {x, z, kind(0 dragon, 1 lair)} + structure id. */
+        public final List<int[]> lairs = new ArrayList<>();
+        public final List<String> lairIds = new ArrayList<>();
+        public boolean lairsScanned;
         // a running siege (not saved: a restart ends it)
         public UUID siegeBy;
         public int siegeKills;
@@ -117,6 +121,15 @@ public final class KingdomsData extends SavedData {
             t.putInt("baseTax", baseTax);
             t.putLong("rulerPurse", rulerPurse);
             t.putInt("unrestDays", unrestDays);
+            ListTag lr = new ListTag();
+            for (int i = 0; i < lairs.size(); i++) {
+                CompoundTag lt = new CompoundTag();
+                lt.putIntArray("p", lairs.get(i));
+                lt.putString("id", lairIds.get(i));
+                lr.add(lt);
+            }
+            t.put("lairs", lr);
+            t.putBoolean("lairsScanned", lairsScanned);
             return t;
         }
 
@@ -153,6 +166,15 @@ public final class KingdomsData extends SavedData {
             if (t.contains("baseTax")) s.baseTax = t.getInt("baseTax");
             s.rulerPurse = t.getLong("rulerPurse");
             s.unrestDays = t.getInt("unrestDays");
+            for (Tag e : t.getList("lairs", Tag.TAG_COMPOUND)) {
+                CompoundTag l = (CompoundTag) e;
+                int[] a = l.getIntArray("p");
+                if (a.length == 3) {
+                    s.lairs.add(a);
+                    s.lairIds.add(l.getString("id"));
+                }
+            }
+            s.lairsScanned = t.getBoolean("lairsScanned");
             return s;
         }
 
@@ -165,6 +187,9 @@ public final class KingdomsData extends SavedData {
         public long endsDay;
         public long goal;
         public long progress;
+        /** Where a threat is (lair or the kingdom centre); what = structure or mob group id. Unused by other events. */
+        public int x, z;
+        public String what = "";
         public final Map<UUID, Long> helpers = new HashMap<>();
         public final java.util.Set<UUID> rewarded = new java.util.HashSet<>();
 
@@ -174,6 +199,9 @@ public final class KingdomsData extends SavedData {
             t.putLong("endsDay", endsDay);
             t.putLong("goal", goal);
             t.putLong("progress", progress);
+            t.putInt("x", x);
+            t.putInt("z", z);
+            t.putString("what", what);
             CompoundTag h = new CompoundTag();
             helpers.forEach((u, v) -> h.putLong(u.toString(), v));
             t.put("helpers", h);
@@ -189,6 +217,9 @@ public final class KingdomsData extends SavedData {
             e.endsDay = t.getLong("endsDay");
             e.goal = t.getLong("goal");
             e.progress = t.getLong("progress");
+            e.x = t.getInt("x");
+            e.z = t.getInt("z");
+            e.what = t.getString("what");
             CompoundTag h = t.getCompound("helpers");
             for (String k : h.getAllKeys()) e.helpers.put(UUID.fromString(k), h.getLong(k));
             for (Tag x : t.getList("rewarded", Tag.TAG_STRING)) e.rewarded.add(UUID.fromString(x.getAsString()));

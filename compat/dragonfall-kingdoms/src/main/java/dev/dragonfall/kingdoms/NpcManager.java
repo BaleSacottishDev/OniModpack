@@ -40,6 +40,11 @@ public final class NpcManager {
         List<Mob> soldiers = level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(Raids.TAG) && !e.getTags().contains(Caravans.TAG));
         guard(data, def, soldiers, near);
         Boards.ensure(level, data, s, def);
+        try {
+            Threats.watch(level, data, s, def);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: threat watch failed: {}", ex.toString());
+        }
         if (Rule.holding(s)) return; // a besieger holds the centre: no reinforcements
 
         long now = level.getGameTime();

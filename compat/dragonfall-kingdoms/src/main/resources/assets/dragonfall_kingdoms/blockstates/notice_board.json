@@ -1,34 +1,340 @@
 {
-  "variants": {
-    "facing=north,hall=true": {
-      "model": "dragonfall_kingdoms:block/notice_board_hall"
-    },
-    "facing=north,hall=false": {
-      "model": "dragonfall_kingdoms:block/notice_board"
-    },
-    "facing=east,hall=true": {
-      "model": "dragonfall_kingdoms:block/notice_board_hall",
-      "y": 90
-    },
-    "facing=east,hall=false": {
-      "model": "dragonfall_kingdoms:block/notice_board",
-      "y": 90
-    },
-    "facing=south,hall=true": {
-      "model": "dragonfall_kingdoms:block/notice_board_hall",
-      "y": 180
-    },
-    "facing=south,hall=false": {
-      "model": "dragonfall_kingdoms:block/notice_board",
-      "y": 180
-    },
-    "facing=west,hall=true": {
-      "model": "dragonfall_kingdoms:block/notice_board_hall",
-      "y": 270
-    },
-    "facing=west,hall=false": {
-      "model": "dragonfall_kingdoms:block/notice_board",
-      "y": 270
-    }
+ "multipart": [
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "false"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "false",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "false",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "true"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "true",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "true",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "hall": "true",
+    "notices": "3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "false"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "false",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "false",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "true"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "true",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "true",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "hall": "true",
+    "notices": "3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "false"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "false",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "false",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "true"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "true",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "true",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "hall": "true",
+    "notices": "3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "false"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "false",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "false",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_gate_paper2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "true"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "true",
+    "notices": "1|2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "true",
+    "notices": "2|3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "hall": "true",
+    "notices": "3"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_hall_paper3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "upper"
+   },
+   "apply": {
+    "model": "dragonfall_kingdoms:block/notice_board_upper"
+   }
   }
+ ]
 }

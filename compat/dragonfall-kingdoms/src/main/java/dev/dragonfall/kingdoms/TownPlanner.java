@@ -105,6 +105,34 @@ public final class TownPlanner {
     private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures) {}
 
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
+    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets;
+
+    /** Structure sets that hold a village (vanilla tag or a "village" id): a town never goes on top of one. */
+    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets(ServerLevel level) {
+        if (villageSets == null) {
+            villageSets = new ArrayList<>();
+            level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
+                boolean village = h.value().structures().stream().anyMatch(e -> e.structure().is(net.minecraft.tags.StructureTags.VILLAGE)
+                        || e.structure().unwrapKey().map(k -> k.location().getPath().contains("village")).orElse(false));
+                if (village) villageSets.add(h);
+            });
+        }
+        return villageSets;
+    }
+
+    /** A village could start within radius of (x, z). */
+    static boolean villageNear(ServerLevel level, int x, int z, int radius) {
+        var state = level.getChunkSource().getGeneratorState();
+        int cx = x >> 4, cz = z >> 4, r = (radius >> 4) + 1;
+        for (var h : villageSets(level)) {
+            try {
+                if (state.hasStructureChunkInRange(h, cx, cz, r)) return true;
+            } catch (Exception ignored) {
+                // odd placement types from other mods
+            }
+        }
+        return false;
+    }
 
     /** Structure sets with at least one above-ground structure (villages, outposts, mod ruins), cached per server. */
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets(ServerLevel level) {
@@ -123,6 +151,7 @@ public final class TownPlanner {
 
     static void clearCache() {
         surfaceSets = null;
+        villageSets = null;
     }
 
     /** How many surface structure sets may start within radius of (x, z): the town would build over them. */
@@ -162,6 +191,7 @@ public final class TownPlanner {
         int diff = max - min;
         boolean match = matches(biome, def.biomes());
         if (diff > def.maxHeightDiff() * 2) return null;
+        if (villageNear(level, x, z, def.coreRadius() + 32)) return null; // never build over a village
         int structures = structuresNear(level, x, z, def.coreRadius() + 24);
         double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0;
         return new Site(score, centerY, diff, match, structures);
