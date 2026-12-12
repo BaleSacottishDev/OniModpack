@@ -73,9 +73,13 @@ public final class TownPlanner {
         /** Tries up to n candidates. Returns true when the search is finished. */
         public boolean step(int n) {
             for (int k = 0; k < n && !done; k++) {
-                if (tries++ >= ATTEMPTS) { done = true; break; }
+                // still only broken ground after the normal tries: keep looking, in a ring widened by a quarter each side
+                boolean extra = tries >= ATTEMPTS;
+                if (tries++ >= (bestRough > 3.0 || best == null ? ATTEMPTS * 3 : ATTEMPTS)) { done = true; break; }
                 double angle = rnd.nextDouble() * Math.PI * 2;
-                int dist = def.minDistance() + (def.maxDistance() > def.minDistance() ? rnd.nextInt(def.maxDistance() - def.minDistance() + 1) : 0);
+                int lo = def.minDistance(), hi = Math.max(def.minDistance(), def.maxDistance());
+                if (extra) { int pad = Math.max(200, (hi - lo + 1) / 4); lo = Math.max(0, lo - pad); hi = hi + pad; }
+                int dist = lo + (hi > lo ? rnd.nextInt(hi - lo + 1) : 0);
                 int x = spawn.getX() + (int) Math.round(Math.cos(angle) * dist);
                 int z = spawn.getZ() + (int) Math.round(Math.sin(angle) * dist);
                 boolean tooClose = false;
