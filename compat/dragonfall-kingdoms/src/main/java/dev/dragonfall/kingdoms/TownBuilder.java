@@ -33,7 +33,24 @@ public final class TownBuilder {
     private static long busyNanos, maxNanos, busyTicks;
 
     /** Works on one unfinished kingdom per call. Returns true while something is left to build. */
+    private static final java.util.Map<String, Long> SWEEP_AGAIN = new java.util.HashMap<>();
+
     public static boolean tick(ServerLevel level, KingdomsData data) {
+        if (!SWEEP_AGAIN.isEmpty()) {
+            var it = SWEEP_AGAIN.entrySet().iterator();
+            while (it.hasNext()) {
+                var e = it.next();
+                if (level.getGameTime() < e.getValue()) continue;
+                it.remove();
+                KingdomsData.State st = data.kingdoms.get(e.getKey());
+                KingdomDef d = KingdomDefs.get(e.getKey());
+                if (st == null || d == null || !st.placed()) continue;
+                int r = flatRadius(d) + FLAT_FALLOFF;
+                int n = 0;
+                for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(st.center).inflate(r, 64, r))) { item.discard(); n++; }
+                if (n > 0) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} swept {} more dropped items", st.id, n);
+            }
+        }
         for (KingdomsData.State s : data.kingdoms.values()) {
             if (!s.placed() || (s.built && (s.cleared || KConfig.CLEAR_RADIUS.get() <= 0))) continue;
             KingdomDef def = KingdomDefs.get(s.id);
@@ -85,6 +102,7 @@ public final class TownBuilder {
             int swept = 0;
             for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) { item.discard(); swept++; }
             if (swept > 0) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} swept {} dropped items", s.id, swept);
+            SWEEP_AGAIN.put(s.id, level.getGameTime() + 1200); // plants and leaves that lost their support pop off a little later
             DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished building ({} buildings, {} ticks, avg {} ms, max {} ms per tick)", s.id, s.layout.size(),
                     busyTicks, busyTicks == 0 ? 0 : busyNanos / busyTicks / 1_000_000, maxNanos / 1_000_000);
             busyNanos = 0;
@@ -245,14 +263,20 @@ public final class TownBuilder {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int lastChunk = -1;
         boolean firstCol = true; // always finish one column a tick, however slow block changes are in this pack
+        long tStart = System.nanoTime(), tChunk = 0;
+        int cols = 0;
         while (s.clearCursor < total && System.nanoTime() < deadline) {
             int ci = s.clearCursor >> 8;
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
+                long t0 = System.nanoTime();
                 level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
-                if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) break;
+                boolean ready = level.getChunkSource().getChunkNow(cp.x, cp.z) != null;
+                tChunk += System.nanoTime() - t0;
+                if (!ready) break;
                 lastChunk = ci;
             }
+            cols++;
             int local = s.clearCursor & 255;
             int x = cp.getMinBlockX() + (local & 15), z = cp.getMinBlockZ() + (local >> 4);
             s.clearCursor++;
@@ -261,6 +285,9 @@ public final class TownBuilder {
             if (clearColumn(level, m, x, z, !s.built, firstCol ? Long.MAX_VALUE : deadline) < 0) { s.clearCursor--; break; }
             firstCol = false;
         }
+        long tAll = System.nanoTime() - tStart;
+        if (tAll > 50_000_000L)
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow clearing detail {} ms: chunk tickets {} ms, {} columns", tAll / 1_000_000, tChunk / 1_000_000, cols);
         data.setDirty();
     }
 
@@ -315,7 +342,7 @@ public final class TownBuilder {
             level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
             removed++;
         }
-        if (!logs.isEmpty()) removed += dropHangingLeaves(level, logs);
+        if (!logs.isEmpty()) removed += dropHangingLeaves(level, logs, deadline);
         if (removed > 0 && snowY != Integer.MIN_VALUE) {
             m.set(x, snowY, z);
             if (level.getBlockState(m).is(Blocks.SNOW) && !level.getBlockState(m.below()).isFaceSturdy(level, m.below(), net.minecraft.core.Direction.UP))
@@ -325,12 +352,12 @@ public final class TownBuilder {
     }
 
     /** Natural leaves within 6 steps of the removed logs (through other leaves), and the snow on them. */
-    private static int dropHangingLeaves(ServerLevel level, List<BlockPos> logs) {
+    private static int dropHangingLeaves(ServerLevel level, List<BlockPos> logs, long deadline) {
         java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
         java.util.Map<BlockPos, Integer> dist = new java.util.HashMap<>();
         for (BlockPos l : logs) { queue.add(l); dist.put(l, 0); }
         int removed = 0;
-        while (!queue.isEmpty() && dist.size() < 4000) {
+        while (!queue.isEmpty() && dist.size() < 4000 && System.nanoTime() < deadline + 2_000_000L) {
             BlockPos p = queue.poll();
             int d = dist.get(p);
             if (d >= 6) continue;
@@ -417,6 +444,11 @@ public final class TownBuilder {
 
     /** Ground that levelling may cut away. */
     private static boolean cuttable(BlockState st) {
+        if (st.hasBlockEntity()) return false; // chests, spawners... of a ruin: leave them
+        // modded grass, dirt and stone (biome mods) are usually only in the mineable tags
+        if (st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL) || st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_HOE)) return true;
+        if (st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE) && (st.is(net.neoforged.neoforge.common.Tags.Blocks.STONES)
+                || st.is(net.neoforged.neoforge.common.Tags.Blocks.SANDSTONE_BLOCKS) || st.getBlock().getDescriptionId().contains("stone"))) return true;
         return st.isAir() || (st.canBeReplaced() && st.getFluidState().isEmpty()) || st.is(net.minecraft.tags.BlockTags.DIRT)
                 || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(net.minecraft.tags.BlockTags.SAND)
                 || st.is(net.minecraft.tags.BlockTags.TERRACOTTA) || st.is(net.minecraft.tags.BlockTags.LOGS) || st.is(net.minecraft.tags.BlockTags.LEAVES)
