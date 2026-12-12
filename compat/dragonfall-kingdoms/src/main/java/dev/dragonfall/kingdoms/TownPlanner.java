@@ -55,6 +55,7 @@ public final class TownPlanner {
         private BlockPos best;
         private double bestScore = Double.NEGATIVE_INFINITY;
         private BlockPos fallback;
+        private double bestRough;
 
         public SiteSearch(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
             this.level = level;
@@ -88,8 +89,9 @@ public final class TownPlanner {
                 if (s.score > bestScore) {
                     bestScore = s.score;
                     best = new BlockPos(x, s.y, z);
+                    bestRough = s.rough;
                 }
-                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.structures == 0 && s.score > 0) done = true; // good enough
+                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.rough <= 1.5 && s.structures == 0 && s.score > 0) done = true; // good enough
             }
             return done;
         }
@@ -100,11 +102,32 @@ public final class TownPlanner {
                 int y = gen.getBaseHeight(fallback.getX(), fallback.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level, rs);
                 best = new BlockPos(fallback.getX(), y, fallback.getZ());
             }
+            else if (best != null) DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: site for {} after {} tries, roughness {}", def.id(), tries, String.format("%.1f", bestRough));
             return best;
         }
     }
 
-    private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures) {}
+    private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures, double rough) {}
+
+    /**
+     * Average height step between neighbouring points of a 9x9 grid over the town (spacing about r/4):
+     * the five-point check misses hills and ravines between its samples, this catches broken, cliffy ground.
+     */
+    private static double roughness(ServerLevel level, ChunkGenerator gen, RandomState rs, int x, int z, int r) {
+        int n = 9, step = Math.max(6, r / 4);
+        int[][] h = new int[n][n];
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                h[i][j] = gen.getBaseHeight(x + (i - n / 2) * step, z + (j - n / 2) * step, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+        long sum = 0;
+        int pairs = 0;
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) {
+                if (i + 1 < n) { sum += Math.abs(h[i][j] - h[i + 1][j]); pairs++; }
+                if (j + 1 < n) { sum += Math.abs(h[i][j] - h[i][j + 1]); pairs++; }
+            }
+        return (double) sum / pairs;
+    }
 
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets;
@@ -196,8 +219,10 @@ public final class TownPlanner {
         // the rest only lowers the score, so a world with few perfect spots still gets a dry town
         boolean village = villageNear(level, x, z, def.coreRadius() + 32);
         int structures = structuresNear(level, x, z, def.coreRadius() + 24);
-        double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0 - (village ? 400 : 0) - (diff > def.maxHeightDiff() * 2 ? 200 : 0);
-        return new Site(score, centerY, diff, match, structures);
+        double rough = roughness(level, gen, rs, x, z, r);
+        double score = (match ? 100 : 0) - diff * 4.0 - rough * 40.0 - structures * 150.0 - (village ? 400 : 0) - (diff > def.maxHeightDiff() * 2 ? 200 : 0)
+                - (rough > 3.0 ? 300 : 0);
+        return new Site(score, centerY, diff, match, structures, rough);
     }
 
     /**

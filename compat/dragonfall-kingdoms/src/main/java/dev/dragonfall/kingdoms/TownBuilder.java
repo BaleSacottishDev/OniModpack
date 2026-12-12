@@ -261,8 +261,18 @@ public final class TownBuilder {
         m.set(x, top, z);
         BlockState first = level.getBlockState(m);
         if (first.is(Blocks.SNOW) || first.isAir()) { m.setY(--top); first = level.getBlockState(m); }
-        if (!naturalLeaves(first) && !first.is(Blocks.RED_MUSHROOM_BLOCK) && !first.is(Blocks.BROWN_MUSHROOM_BLOCK)) return 0;
         int removed = 0;
+        if (!naturalLeaves(first) && !first.is(Blocks.RED_MUSHROOM_BLOCK) && !first.is(Blocks.BROWN_MUSHROOM_BLOCK)) {
+            // not a tree top (a roof, a branch log...): only take natural leaves out of this column, so no crowns are left
+            // floating once their trunks are gone; leaves placed by blueprints are persistent and stay
+            for (int y = top; y > top - 40; y--) {
+                m.setY(y);
+                BlockState st = level.getBlockState(m);
+                if (naturalLeaves(st) || st.is(Blocks.VINE)) { level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS); removed++; }
+                else if (st.is(Blocks.GRASS_BLOCK) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(Blocks.DIRT)) break;
+            }
+            return removed;
+        }
         for (int y = top; y > top - 40; y--) {
             m.setY(y);
             BlockState st = level.getBlockState(m);
