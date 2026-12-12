@@ -26,8 +26,10 @@ import java.util.List;
 public final class TownPlanner {
     /** y marker of a building whose ground height is decided when the builder reaches it. */
     public static final int UNSET_Y = -30000;
-    private static final int ATTEMPTS = 64;
+    private static final int ATTEMPTS = 160;
     private static final int GAP = 3;
+    /** Half width of the road cross kept free of buildings (roads run 2-4 blocks beside the axis, boards on it). */
+    public static final int ROAD_HALF = 5;
 
     /** Finds a site in one go (admin command). */
     public static BlockPos findSite(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
@@ -87,7 +89,7 @@ public final class TownPlanner {
                     bestScore = s.score;
                     best = new BlockPos(x, s.y, z);
                 }
-                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.structures == 0) done = true; // good enough
+                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.structures == 0 && s.score > 0) done = true; // good enough
             }
             return done;
         }
@@ -190,11 +192,11 @@ public final class TownPlanner {
         if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) return null;
         int diff = max - min;
         boolean match = matches(biome, def.biomes());
-        if (diff > def.maxHeightDiff() * 2) return null;
-        if (villageNear(level, x, z, def.coreRadius() + 32)) return null; // never build over a village
-        if (wet(level, gen, rs, def, x, z)) return null; // no towns standing in the sea
+        if (wet(level, gen, rs, def, x, z)) return null; // never a town standing in the sea or a lake (hard rule)
+        // the rest only lowers the score, so a world with few perfect spots still gets a dry town
+        boolean village = villageNear(level, x, z, def.coreRadius() + 32);
         int structures = structuresNear(level, x, z, def.coreRadius() + 24);
-        double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0;
+        double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0 - (village ? 400 : 0) - (diff > def.maxHeightDiff() * 2 ? 200 : 0);
         return new Site(score, centerY, diff, match, structures);
     }
 
@@ -212,7 +214,7 @@ public final class TownPlanner {
                 int sx = x + (int) Math.round(Math.cos(a) * radii[ri]), sz = z + (int) Math.round(Math.sin(a) * radii[ri]);
                 int surface = gen.getBaseHeight(sx, sz, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
                 int floor = gen.getBaseHeight(sx, sz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
-                if (surface - floor > 1 || surface <= gen.getSeaLevel()) {
+                if (surface - floor > 1) {
                     if (ri < 2) wetTown++;
                     else wetOut++;
                 }
@@ -250,6 +252,7 @@ public final class TownPlanner {
         }
         candidates.sort((a, b) -> Integer.compare(a[0] * a[0] + a[1] * a[1], b[0] * b[0] + b[1] * b[1]));
         var registries = level.registryAccess();
+        boolean first = true;
         for (String path : def.buildings()) {
             int[] size = Blueprints.size(def.style(), path, registries);
             if (size == null) continue;
@@ -259,6 +262,9 @@ public final class TownPlanner {
                 int minZ = center.getZ() + c[1] - size[2] / 2;
                 int maxX = minX + size[0] - 1, maxZ = minZ + size[2] - 1;
                 if (!inside(center, minX, minZ, maxX, maxZ, limit)) continue;
+                // the four roads (gate boards to the centre) run in a cross 11 blocks wide: only the town hall may sit on it
+                if (!first && (minX <= center.getX() + ROAD_HALF && maxX >= center.getX() - ROAD_HALF
+                        || minZ <= center.getZ() + ROAD_HALF && maxZ >= center.getZ() - ROAD_HALF)) continue;
                 boolean clash = false;
                 for (int[] u : used) {
                     if (minX - GAP <= u[2] && maxX + GAP >= u[0] && minZ - GAP <= u[3] && maxZ + GAP >= u[1]) { clash = true; break; }
@@ -270,6 +276,7 @@ public final class TownPlanner {
                 break;
             }
             if (!placed) DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: no room for {} in {}", path, def.id());
+            first = false;
         }
         return out;
     }

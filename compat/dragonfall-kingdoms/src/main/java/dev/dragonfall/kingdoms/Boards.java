@@ -64,7 +64,13 @@ public final class Boards {
                 BlockPos want = s.center.relative(d, r);
                 boolean have = s.boards.entrySet().stream().anyMatch(e -> !e.getValue() && e.getKey().distSqr(want) < 30 * 30);
                 if (have || !NpcManager.loaded(level, want)) continue;
-                BlockPos at = groundSpot(level, want, 0, 8, Integer.MIN_VALUE, 0);
+                BlockPos at = null;
+                // on the axis itself (the road cross), sliding in or out, so the road beside it stays straight
+                for (int k = 0; k <= 10 && at == null; k++) {
+                    at = groundSpot(level, s.center.relative(d, r + k), 0, 0, Integer.MIN_VALUE, 0);
+                    if (at == null && k > 0) at = groundSpot(level, s.center.relative(d, r - k), 0, 0, Integer.MIN_VALUE, 0);
+                }
+                if (at == null) at = groundSpot(level, want, 0, 8, Integer.MIN_VALUE, 0);
                 if (at != null) place(level, data, s, def, at, false, d);
             }
         }

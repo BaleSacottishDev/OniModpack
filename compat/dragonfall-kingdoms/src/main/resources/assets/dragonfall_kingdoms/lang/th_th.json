@@ -324,5 +324,7 @@
   "soldier.dragonfall_kingdoms.illager_horde": "นักรบป่าหมอก",
   "msg.dragonfall_kingdoms.battle_start": "ปะทะ! ทหารเกณฑ์ของ %s เข้าปะทะกับ %s ตรงนี้: ฝ่ายเรา %s คน ฝ่ายศัตรู %s คน",
   "msg.dragonfall_kingdoms.battle_wait": "ทหารเกณฑ์กำลังรวมพล การรบครั้งถัดไปในอีก %s วินาที",
-  "msg.dragonfall_kingdoms.battle_busy": "%s กำลังรบอยู่ใกล้ๆ แล้ว"
+  "msg.dragonfall_kingdoms.battle_busy": "%s กำลังรบอยู่ใกล้ๆ แล้ว",
+  "msg.dragonfall_kingdoms.battle_won": "ทหารเกณฑ์ของ %s ชนะการรบที่ %s",
+  "msg.dragonfall_kingdoms.battle_lost": "ทหารเกณฑ์ของ %s แพ้การรบที่ %s"
 }

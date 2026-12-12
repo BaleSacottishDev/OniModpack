@@ -409,7 +409,10 @@ public final class ServerEvents {
                 if (dead.getTags().contains(Raids.TAG) || dead.getTags().contains(Raids.BATTLE_TAG)) Raids.onRaiderDeath(dead, k);
                 Threats.onKill(sl, dead, k);
                 KingdomDef sd = kingdomOf(dead);
-                if (sd != null && !(dead instanceof KingdomNpc) && !dead.getTags().contains(Raids.TAG) && !dead.getTags().contains(Raids.BATTLE_TAG)) Rule.onSoldierKilled(KingdomsData.get(sl.getServer()), sd, k);
+                // siege: any soldier of the town counts (battle soldiers too), also when fire or a fall finished it
+                ServerPlayer credit = k != null ? k : dead.getKillCredit() instanceof ServerPlayer kc ? kc : null;
+                if (sd != null && !(dead instanceof KingdomNpc) && !dead.getTags().contains(Raids.TAG)) Rule.onSoldierKilled(KingdomsData.get(sl.getServer()), sd, credit);
+                if (sd != null || dead.getTags().contains(Raids.TAG) || dead.getTags().contains(Caravans.TAG)) Corpses.died(sl, dead);
             } catch (Exception ex) {
                 DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: death hook failed: {}", ex.toString());
             }
@@ -479,6 +482,10 @@ public final class ServerEvents {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         Entity ent = e.getEntity();
         var tags = ent.getTags();
+        if (Corpses.isDropOfKingdomSoldier(level, ent)) {
+            e.setCanceled(true);
+            return;
+        }
         if (e.loadedFromDisk()) {
             if (tags.contains(Raids.TAG) || tags.contains(Raids.BATTLE_TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
             return;
@@ -491,6 +498,13 @@ public final class ServerEvents {
         } catch (Exception ignored) {
             // no kingdom data yet
         }
+    }
+
+    /** Kingdom soldiers, raiders and caravan guards leave no loot: no free gear from the town's own garrison. */
+    @SubscribeEvent
+    public static void onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
+        var tags = e.getEntity().getTags();
+        if (tags.contains(NpcManager.SOLDIER_TAG) || tags.contains(Raids.TAG) || tags.contains(Raids.BATTLE_TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
     }
 
     @SubscribeEvent

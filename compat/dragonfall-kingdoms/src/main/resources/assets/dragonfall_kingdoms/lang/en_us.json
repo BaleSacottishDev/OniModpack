@@ -324,5 +324,7 @@
   "soldier.dragonfall_kingdoms.illager_horde": "Mistwood Raider",
   "msg.dragonfall_kingdoms.battle_start": "Battle! The levy of %s clashes with %s right here: %s of ours against %s of theirs.",
   "msg.dragonfall_kingdoms.battle_wait": "The levy regroups. Next battle in %s s",
-  "msg.dragonfall_kingdoms.battle_busy": "%s is already fighting nearby"
+  "msg.dragonfall_kingdoms.battle_busy": "%s is already fighting nearby",
+  "msg.dragonfall_kingdoms.battle_won": "The levy of %s won the battle at %s.",
+  "msg.dragonfall_kingdoms.battle_lost": "The levy of %s lost the battle at %s."
 }
