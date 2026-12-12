@@ -55,7 +55,7 @@ public final class TownBuilder {
             busyNanos += dt;
             maxNanos = Math.max(maxNanos, dt);
             if (dt > 50_000_000L && (!s.cleared || !s.flattened))
-                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} tick {} ms ({})", !s.flattened ? "site preparation" : "tree clearing", dt / 1_000_000, s.id);
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} tick {} ms ({}, {} block changes, chunk {})", !s.flattened ? "site preparation" : "tree clearing", dt / 1_000_000, s.id, lastPrepOps, lastPrepChunk);
             busyTicks++;
             return true;
         }
@@ -382,7 +382,19 @@ public final class TownBuilder {
 
     // ---------------------------------------------------------------- site preparation (kingdoms.20)
 
-    private static final int SWEEP_EVERY = 1200, SWEEP_FOR = 9600;
+    private static final int SWEEP_EVERY = 1200, SWEEP_FOR = 24000, SEAL_DEPTH = 4;
+    private static long lastSlowOpLog;
+    private static int lastPrepOps, lastPrepChunk;
+
+    /** A single block change that took long: which block and where, at most every 10 s (finds the mod that hooks it). */
+    private static void slowOp(KingdomsData.State s, String what, BlockPos pos, BlockState was, long nanos) {
+        if (nanos < 20_000_000L) return;
+        long now = System.currentTimeMillis();
+        if (now - lastSlowOpLog < 10_000) return;
+        lastSlowOpLog = now;
+        DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} of {} at {} {} {} took {} ms ({})", what,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(was.getBlock()), pos.getX(), pos.getY(), pos.getZ(), nanos / 1_000_000, s.id);
+    }
 
     /** Flat area plus the slope ring: the town's build area. */
     static int prepRadius(KingdomDef def) {
@@ -464,7 +476,8 @@ public final class TownBuilder {
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
                 int ground = groundAt(level, x, z);
                 int target = d <= rf ? s.flatY : (int) Math.round(s.flatY + (ground - s.flatY) * ((d - rf) / FLAT_FALLOFF));
-                target = Math.max(ground - cutMax, Math.min(ground + fillMax, target));
+                target = d <= rf ? Math.min(ground + fillMax, target) // the town itself: cut all the way down
+                        : Math.max(ground - cutMax, Math.min(ground + fillMax, target));
                 m.set(x, ground, z);
                 BlockState surf = level.getBlockState(m);
                 s.prepCol = s.flatCursor;
@@ -482,7 +495,9 @@ public final class TownBuilder {
                 BlockState st = level.getBlockState(m);
                 s.prepY--;
                 if (st.isAir() || st.hasBlockEntity()) continue;
+                long o0 = System.nanoTime();
                 level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+                slowOp(s, "cut", m, st, System.nanoTime() - o0);
                 ops++;
             }
             if (out) break;
@@ -493,11 +508,26 @@ public final class TownBuilder {
                 BlockState st = level.getBlockState(m);
                 if (st.hasBlockEntity()) continue;
                 BlockState want = y == s.prepTarget ? cover : fill;
-                if (st != want) { level.setBlock(m, want, FLAGS); ops++; }
+                if (st != want) {
+                    long o0 = System.nanoTime();
+                    level.setBlock(m, want, FLAGS);
+                    slowOp(s, "fill", m, st, System.nanoTime() - o0);
+                    ops++;
+                }
+            }
+            // 3) under the floor: lava, water and cave openings a cut hill top laid bare are sealed
+            for (int y = s.prepTarget - SEAL_DEPTH; y < s.prepTarget && y < Math.min(s.prepGround + 1, s.prepTarget); y++) {
+                m.set(x, y, z);
+                BlockState st = level.getBlockState(m);
+                if (st.hasBlockEntity() || (!st.isAir() && st.getFluidState().isEmpty())) continue;
+                level.setBlock(m, fill, FLAGS);
+                ops++;
             }
             s.flatCursor++;
             s.prepCol = -1;
         }
+        lastPrepOps = ops;
+        lastPrepChunk = lastChunk;
         data.setDirty();
         if (s.flatCursor >= total) {
             s.flattened = true;
