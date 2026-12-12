@@ -28,6 +28,17 @@ if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
   # (fingerprint match via `packwiz curseforge detect`), so the CurseForge app downloads those mods itself.
   # Only jars that are not on CurseForge stay bundled inside the zip.
   CFP="$OUT/cfpack"; rm -rf "$CFP"; cp -r pack "$CFP"
+  # tools/cf_pins.tsv: mods whose Modrinth jar is a different build than the CurseForge file, so detect can't match
+  # them. Point their metadata at the pinned CurseForge file (CurseForge rejects packs that bundle these jars).
+  while IFS=$'\t' read -r slug pid fid cfname _; do
+    case "$slug" in ''|'#'*) continue ;; esac
+    meta="$CFP/mods/$slug.pw.toml"; [ -f "$meta" ] || continue
+    sha1="$(curl -fsSL "https://mediafilez.forgecdn.net/files/$((fid / 1000))/$((fid % 1000))/$cfname" | sha1sum | cut -d' ' -f1)"
+    { grep -E '^name = ' "$meta"; printf 'filename = "%s"\n' "$cfname"; grep -E '^side = ' "$meta"
+      printf '\n[download]\nhash-format = "sha1"\nhash = "%s"\nmode = "metadata:curseforge"\n' "$sha1"
+      printf '\n[update]\n[update.curseforge]\nfile-id = %s\nproject-id = %s\n' "$fid" "$pid"; } > "$meta.new"
+    mv "$meta.new" "$meta"
+  done < "$ROOT/tools/cf_pins.tsv"
   for meta in "$CFP"/mods/*.pw.toml; do
     grep -q '^\[update.modrinth\]' "$meta" || continue
     url="$(grep -E '^url = ' "$meta" | head -n1 | sed -E 's/^url = "(.*)"/\1/')"
@@ -35,6 +46,12 @@ if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
     curl -fsSL -o "$CFP/mods/$fname" "$url" && rm "$meta"
   done
   (cd "$CFP" && "$PACKWIZ" refresh >/dev/null && "$PACKWIZ" curseforge detect && "$PACKWIZ" refresh >/dev/null)
+  # jars made by this pack (compat/, dice) may stay bundled; anything else fails CurseForge's redistribution check
+  for jar in "$CFP"/mods/*.jar; do
+    [ -f "$jar" ] || continue
+    case "$(basename "$jar")" in dragonfall_*|handson_apothic-*) continue ;; esac
+    echo "::warning::$(basename "$jar") is bundled in the CurseForge zip (no CurseForge match); add it to tools/cf_pins.tsv"
+  done
   echo "CurseForge pack: $(grep -l '^\[update.curseforge\]' "$CFP"/mods/*.pw.toml | wc -l) mods linked to CurseForge, $(ls "$CFP"/mods/*.jar 2>/dev/null | wc -l) jars bundled"
   (cd "$CFP" && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")
   rm -rf "$CFP"
