@@ -35,6 +35,21 @@ public final class KingdomsData extends SavedData {
         public boolean flattened;  // town ground levelled before building
         public int flatCursor;     // next column to level
         public int flatY = Integer.MIN_VALUE;
+        /** Structure pieces inside the build area that the town leaves alone (kingdoms.20, only when no clear site was found). */
+        public final List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut = new ArrayList<>();
+        /** Game time until which dropped building litter is swept up now and then (kingdoms.20). */
+        public long sweepUntil;
+        /** Column of the site preparation being worked on, and how far down it got (not saved: a restart redoes the column). */
+        public transient int prepCol = -1, prepY, prepTarget, prepGround;
+        public transient net.minecraft.world.level.block.state.BlockState prepCover;
+
+        /** Inside (or one block next to) a structure piece the town must not touch. */
+        public boolean keptOut(int x, int z) {
+            for (var b : keepOut)
+                if (x >= b.minX() - 1 && x <= b.maxX() + 1 && z >= b.minZ() - 1 && z <= b.maxZ() + 1) return true;
+            return false;
+        }
+
         public long population;
         public long army;
         public long lastTopUp;
@@ -104,6 +119,14 @@ public final class KingdomsData extends SavedData {
             t.putBoolean("flattened", flattened);
             t.putInt("flatCursor", flatCursor);
             t.putInt("flatY", flatY);
+            int[] ko = new int[keepOut.size() * 6];
+            for (int i = 0; i < keepOut.size(); i++) {
+                var b = keepOut.get(i);
+                ko[i * 6] = b.minX(); ko[i * 6 + 1] = b.minY(); ko[i * 6 + 2] = b.minZ();
+                ko[i * 6 + 3] = b.maxX(); ko[i * 6 + 4] = b.maxY(); ko[i * 6 + 5] = b.maxZ();
+            }
+            t.putIntArray("keepOut", ko);
+            t.putLong("sweepUntil", sweepUntil);
             t.putLong("population", population);
             t.putLong("army", army);
             t.putLongArray("land", land.stream().mapToLong(Long::longValue).toArray());
@@ -162,6 +185,10 @@ public final class KingdomsData extends SavedData {
             s.flattened = t.contains("flattened") ? t.getBoolean("flattened") : (s.built || s.buildIndex > 0 || s.blockCursor > 0);
             s.flatCursor = t.getInt("flatCursor");
             s.flatY = t.contains("flatY") ? t.getInt("flatY") : Integer.MIN_VALUE;
+            int[] ko = t.getIntArray("keepOut");
+            for (int i = 0; i + 5 < ko.length; i += 6)
+                s.keepOut.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(ko[i], ko[i + 1], ko[i + 2], ko[i + 3], ko[i + 4], ko[i + 5]));
+            s.sweepUntil = t.getLong("sweepUntil");
             s.population = t.getLong("population");
             s.army = t.getLong("army");
             for (long c : t.getLongArray("land")) s.land.add(c);

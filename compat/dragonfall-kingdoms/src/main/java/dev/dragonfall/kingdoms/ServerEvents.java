@@ -103,6 +103,7 @@ public final class ServerEvents {
         autoTried.clear();
         LandPlanner.clear();
         TownPlanner.clearCache();
+        StructureProbe.clearCache();
         Raids.clear();
         Caravans.clear();
         synchronized (deniedHalls) {
@@ -205,9 +206,10 @@ public final class ServerEvents {
         if (!search.step(2)) return;
         KingdomDef def = search.def();
         BlockPos site = search.result();
+        var keepOut = search.keepOut();
         search = null;
         try {
-            if (site == null || !Kingdoms.place(server, def, site)) data.kingdoms.remove(def.id());
+            if (site == null || !Kingdoms.place(server, def, site, keepOut)) data.kingdoms.remove(def.id());
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: placing {} failed: {}", def.id(), ex.toString());
             data.kingdoms.remove(def.id());

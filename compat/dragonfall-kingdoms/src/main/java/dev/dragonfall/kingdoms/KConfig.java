@@ -13,6 +13,8 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue BUILD_MS_PER_TICK;
     public static final ModConfigSpec.IntValue CLEAR_RADIUS;
     public static final ModConfigSpec.IntValue FLATTEN_DEPTH;
+    public static final ModConfigSpec.IntValue FILL_DEPTH;
+    public static final ModConfigSpec.IntValue MAX_PEAK;
     public static final ModConfigSpec.IntValue LAND_CHUNKS;
     public static final ModConfigSpec.IntValue LAND_CLIFF;
     public static final ModConfigSpec.IntValue BUILD_TRIGGER_DISTANCE;
@@ -80,7 +82,9 @@ public final class KConfig {
         BLOCKS_PER_TICK = b.comment("How many blueprint blocks are placed per server tick while a town is being built").defineInRange("blocksPerTick", 250, 16, 20000);
         BUILD_MS_PER_TICK = b.comment("Most milliseconds per tick the town builder may use").defineInRange("buildMsPerTick", 8, 1, 50);
         CLEAR_RADIUS = b.comment("After a town is built, natural trees within this many blocks of its centre are removed (0 = off)").defineInRange("clearRadius", 72, 0, 160);
-        FLATTEN_DEPTH = b.comment("Before a new town is built its ground is levelled: most blocks cut or filled per column (0 = off)").defineInRange("flattenDepth", 24, 0, 64);
+        FLATTEN_DEPTH = b.comment("Before a new town is built everything above its ground level is cleared and the ground levelled: most blocks cut per column (0 = off, old towns only clear trees)").defineInRange("flattenDepth", 48, 0, 128);
+        FILL_DEPTH = b.comment("Most blocks filled per column when a new town's ground is levelled (deeper hollows stay lower); sites with deeper valleys are avoided").defineInRange("fillDepth", 24, 0, 64);
+        MAX_PEAK = b.comment("A site whose highest point stands more than this many blocks above the town's ground is avoided (a mountain top)").defineInRange("maxPeak", 20, 4, 200);
         LAND_CHUNKS = b.comment("Chunks of land each kingdom governs (0 = the area of a circle with the kingdom's territory radius)").defineInRange("landChunks", 0, 0, 100000);
         LAND_CLIFF = b.comment("Land stops where the ground between two neighbouring chunks rises or falls more than this many blocks (a cliff)").defineInRange("landCliffHeight", 12, 2, 400);
         BUILD_TRIGGER_DISTANCE = b.comment("Unfinished towns build only while a player is within this many blocks (0 = build whenever the chunks are loaded by the builder itself)").defineInRange("buildTriggerDistance", 0, 0, 10000);

@@ -33,21 +33,13 @@ public final class TownBuilder {
     private static long busyNanos, maxNanos, busyTicks;
 
     /** Works on one unfinished kingdom per call. Returns true while something is left to build. */
-    private static final java.util.Map<String, Long> SWEEP_AGAIN = new java.util.HashMap<>();
-
     public static boolean tick(ServerLevel level, KingdomsData data) {
-        if (!SWEEP_AGAIN.isEmpty()) {
-            var it = SWEEP_AGAIN.entrySet().iterator();
-            while (it.hasNext()) {
-                var e = it.next();
-                if (level.getGameTime() < e.getValue()) continue;
-                it.remove();
-                KingdomsData.State st = data.kingdoms.get(e.getKey());
-                KingdomDef d = KingdomDefs.get(e.getKey());
-                if (st == null || d == null || !st.placed()) continue;
-                int r = flatRadius(d) + FLAT_FALLOFF;
-                int n = 0;
-                for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(st.center).inflate(r, 64, r))) { item.discard(); n++; }
+        if (level.getGameTime() % SWEEP_EVERY == 0) {
+            for (KingdomsData.State st : data.kingdoms.values()) {
+                if (st.sweepUntil <= level.getGameTime() || !st.placed()) continue;
+                KingdomDef d = KingdomDefs.get(st.id);
+                if (d == null) continue;
+                int n = sweep(level, st, d);
                 if (n > 0) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} swept {} more dropped items", st.id, n);
             }
         }
@@ -63,7 +55,7 @@ public final class TownBuilder {
             busyNanos += dt;
             maxNanos = Math.max(maxNanos, dt);
             if (dt > 50_000_000L && (!s.cleared || !s.flattened))
-                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} tick {} ms ({})", s.cleared ? "levelling" : "tree clearing", dt / 1_000_000, s.id);
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} tick {} ms ({})", !s.flattened ? "site preparation" : "tree clearing", dt / 1_000_000, s.id);
             busyTicks++;
             return true;
         }
@@ -84,25 +76,26 @@ public final class TownBuilder {
             clearStep(level, data, s, KConfig.CLEAR_RADIUS.get());
             return;
         }
-        // a new town: first take the trees off its whole ground, then level it, then build
-        if (!s.flattened && s.buildIndex == 0 && s.blockCursor == 0 && KConfig.FLATTEN_DEPTH.get() > 0) {
-            if (!s.cleared) {
-                clearStep(level, data, s, Math.max(KConfig.CLEAR_RADIUS.get(), flatRadius(def) + FLAT_FALLOFF));
+        // a new town (kingdoms.20): everything above its ground level is cleared and the ground levelled over the
+        // whole build area, then leaves left hanging at its edge come off, then the buildings go up
+        if (s.buildIndex == 0 && s.blockCursor == 0 && KConfig.FLATTEN_DEPTH.get() > 0) {
+            if (!s.flattened) {
+                prepStep(level, data, s, def);
                 return;
             }
-            flattenStep(level, data, s, def);
-            return;
+            if (!s.cleared) {
+                edgeLeavesStep(level, data, s, def);
+                return;
+            }
         }
         if (s.buildIndex >= s.layout.size()) {
             s.built = true;
             data.setDirty();
-            // drops left by building and levelling (saplings, sticks, flowers, seeds) are swept up once
-            int r = flatRadius(def) + FLAT_FALLOFF;
-            var box = new net.minecraft.world.phys.AABB(s.center).inflate(r, 64, r);
-            int swept = 0;
-            for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) { item.discard(); swept++; }
+            // building litter (saplings, sticks, flowers, seeds, blocks) is swept up now and every minute for 8 minutes;
+            // what monsters drop is left alone
+            int swept = sweep(level, s, def);
             if (swept > 0) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} swept {} dropped items", s.id, swept);
-            SWEEP_AGAIN.put(s.id, level.getGameTime() + 1200); // plants and leaves that lost their support pop off a little later
+            s.sweepUntil = level.getGameTime() + SWEEP_FOR;
             DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished building ({} buildings, {} ticks, avg {} ms, max {} ms per tick)", s.id, s.layout.size(),
                     busyTicks, busyTicks == 0 ? 0 : busyNanos / busyTicks / 1_000_000, maxNanos / 1_000_000);
             busyNanos = 0;
@@ -157,6 +150,7 @@ public final class TownBuilder {
             boolean late = needsSupport(state);
             if ((pass == 0) == late) continue;
             BlockPos pos = p.origin().offset(info.getPos());
+            if (!s.keepOut.isEmpty() && s.keptOut(pos.getX(), pos.getZ())) continue;
             if (place(level, pos, state, info, info.getPos().getY() == 0)) budget--;
         }
         long tLoop = System.nanoTime() - tB;
@@ -169,6 +163,7 @@ public final class TownBuilder {
                 if (System.nanoTime() > deadline) break;
                 int[] c = ring[s.blockCursor - n * 2];
                 s.blockCursor++;
+                if (!s.keepOut.isEmpty() && s.keptOut(p.origin().getX() + c[0], p.origin().getZ() + c[1])) continue;
                 budget -= blend(level, p.origin().getX() + c[0], p.origin().getZ() + c[1], ground, c[2]);
             }
         }
@@ -385,38 +380,74 @@ public final class TownBuilder {
         return Math.max(24, def.coreRadius() - 4 + BLEND);
     }
 
-    /**
-     * The town's ground level: median of the surface over the flat area, read from the chunks the tree clearing
-     * just loaded (the world generator would cost ~200 ms for the same samples).
-     */
-    private static int flatLevel(ServerLevel level, BlockPos c, int r) {
-        int n = 9, step = Math.max(6, r / 5);
-        int[] hs = new int[n * n];
-        int k = 0;
-        for (int a = 0; a < n; a++)
-            for (int b = 0; b < n; b++) {
-                int x = c.getX() + (a - n / 2) * step, z = c.getZ() + (b - n / 2) * step;
-                if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) continue;
-                hs[k++] = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-            }
-        if (k == 0) return c.getY();
-        Arrays.sort(hs, 0, k);
-        return Math.max(hs[k / 2], level.getSeaLevel() + 1);
+    // ---------------------------------------------------------------- site preparation (kingdoms.20)
+
+    private static final int SWEEP_EVERY = 1200, SWEEP_FOR = 9600;
+
+    /** Flat area plus the slope ring: the town's build area. */
+    static int prepRadius(KingdomDef def) {
+        return flatRadius(def) + FLAT_FALLOFF;
     }
 
-    private static void flattenStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        int rf = flatRadius(def), rr = rf + FLAT_FALLOFF;
-        List<ChunkPos> chunks = clearChunks(s.center, rr);
-        if (s.flatY == Integer.MIN_VALUE) {
-            s.flatY = flatLevel(level, s.center, rf);
-            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} levelling its ground to y {} (radius {})", s.id, s.flatY, rf);
+    /** Building litter on the ground of the build area (not what players threw, not monster drops). */
+    static int sweep(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        int r = prepRadius(def) + 8;
+        var box = new net.minecraft.world.phys.AABB(s.center).inflate(r, 96, r);
+        int n = 0;
+        for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) {
+            if (item.getOwner() != null) continue;
+            var it = item.getItem();
+            if (it.getItem() instanceof net.minecraft.world.item.BlockItem || it.is(net.minecraft.world.item.Items.STICK) || it.is(net.minecraft.world.item.Items.APPLE)) {
+                item.discard();
+                n++;
+            }
         }
-        int total = chunks.size() * 256, depth = KConfig.FLATTEN_DEPTH.get();
+        return n;
+    }
+
+    /** Leaves, logs, plants, snow and the like: what stands on the ground, not the ground. */
+    private static boolean onGround(ServerLevel level, BlockPos pos, BlockState st) {
+        if (st.isAir() || !st.getFluidState().isEmpty() || st.hasBlockEntity()) return true;
+        if (st.is(net.minecraft.tags.BlockTags.LOGS) || st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(Blocks.MUSHROOM_STEM)
+                || st.is(Blocks.RED_MUSHROOM_BLOCK) || st.is(Blocks.BROWN_MUSHROOM_BLOCK) || st.is(Blocks.CACTUS) || st.is(Blocks.BAMBOO)
+                || st.is(Blocks.MANGROVE_ROOTS) || st.is(Blocks.BEE_NEST)) return true;
+        return !st.isCollisionShapeFullBlock(level, pos);
+    }
+
+    /** The ground's top block under (x, z): below trees, plants, snow and water. */
+    private static int groundAt(ServerLevel level, int x, int z) {
+        int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, top, z);
+        for (int y = top; y > top - 64 && y > level.getMinBuildHeight(); y--) {
+            m.setY(y);
+            if (!onGround(level, m, level.getBlockState(m))) return y;
+        }
+        return top;
+    }
+
+    /**
+     * Clears and levels the whole build area, a block at a time within the tick's time budget (a single tree or
+     * column can never stall a tick). Inside the flat radius the ground goes to the town's level: everything above
+     * it is removed (rock, trees, plants, snow, water; blocks holding items and structures kept out are left), hollows
+     * below are filled; the slope ring then leans back to the natural ground. Nothing is dropped as items.
+     */
+    private static void prepStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        int rf = flatRadius(def), rr = rf + FLAT_FALLOFF;
+        if (s.flatY == Integer.MIN_VALUE) {
+            Integer y = townLevel(level, s.center, rf);
+            if (y == null) return; // its sample chunks are still generating
+            s.flatY = y;
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} preparing its ground at y {} (flat {} blocks, slope to {})", s.id, s.flatY, rf, rr);
+        }
+        List<ChunkPos> chunks = clearChunks(s.center, rr);
+        int total = chunks.size() * 256;
         long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        int lastChunk = -1;
-        boolean firstCol = true;
-        while (s.flatCursor < total && System.nanoTime() < deadline) {
+        int lastChunk = -1, ops = 0;
+        int cutMax = KConfig.FLATTEN_DEPTH.get(), fillMax = KConfig.FILL_DEPTH.get();
+        while (s.flatCursor < total) {
+            if (ops > 0 && System.nanoTime() > deadline) break;
             int ci = s.flatCursor >> 8;
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
@@ -426,36 +457,137 @@ public final class TownBuilder {
             }
             int local = s.flatCursor & 255;
             int x = cp.getMinBlockX() + (local & 15), z = cp.getMinBlockZ() + (local >> 4);
-            s.flatCursor++;
             double d = Math.hypot(x - s.center.getX(), z - s.center.getZ());
-            if (d > rr) continue;
-            int natural = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-            int target = d <= rf ? s.flatY : (int) Math.round(s.flatY + (natural - s.flatY) * ((d - rf) / FLAT_FALLOFF));
-            target = Math.max(natural - depth, Math.min(natural + depth, target));
-            if (!flatColumn(level, m, x, z, natural, target, firstCol ? Long.MAX_VALUE : deadline)) { s.flatCursor--; break; }
-            firstCol = false;
+            if (d > rr || s.keptOut(x, z)) { s.flatCursor++; s.prepCol = -1; continue; }
+            if (s.prepCol != s.flatCursor) {
+                // a new column: where its ground is, where it should be, and what tops it
+                int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+                int ground = groundAt(level, x, z);
+                int target = d <= rf ? s.flatY : (int) Math.round(s.flatY + (ground - s.flatY) * ((d - rf) / FLAT_FALLOFF));
+                target = Math.max(ground - cutMax, Math.min(ground + fillMax, target));
+                m.set(x, ground, z);
+                BlockState surf = level.getBlockState(m);
+                s.prepCol = s.flatCursor;
+                s.prepY = top;
+                s.prepTarget = target;
+                s.prepGround = ground;
+                s.prepCover = cover(surf);
+                ops++;
+            }
+            // 1) everything above the target level goes (top down, a block at a time)
+            boolean out = false;
+            while (s.prepY > s.prepTarget) {
+                if (ops > 0 && System.nanoTime() > deadline) { out = true; break; }
+                m.set(x, s.prepY, z);
+                BlockState st = level.getBlockState(m);
+                s.prepY--;
+                if (st.isAir() || st.hasBlockEntity()) continue;
+                level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+                ops++;
+            }
+            if (out) break;
+            // 2) the ground: filled up to the target, topped with the column's own surface kind
+            BlockState cover = s.prepCover, fill = filler(cover);
+            for (int y = Math.min(s.prepGround + 1, s.prepTarget); y <= s.prepTarget; y++) {
+                m.set(x, y, z);
+                BlockState st = level.getBlockState(m);
+                if (st.hasBlockEntity()) continue;
+                BlockState want = y == s.prepTarget ? cover : fill;
+                if (st != want) { level.setBlock(m, want, FLAGS); ops++; }
+            }
+            s.flatCursor++;
+            s.prepCol = -1;
         }
         data.setDirty();
         if (s.flatCursor >= total) {
             s.flattened = true;
-            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} ground levelled ({} chunks)", s.id, chunks.size());
+            s.cleared = false;
+            s.clearCursor = 0;
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} ground prepared ({} chunks)", s.id, chunks.size());
         }
     }
 
-    /** Ground that levelling may cut away. */
-    private static boolean cuttable(BlockState st) {
-        if (st.hasBlockEntity()) return false; // chests, spawners... of a ruin: leave them
-        // modded grass, dirt and stone (biome mods) are usually only in the mineable tags
-        if (st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL) || st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_HOE)) return true;
-        if (st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE) && (st.is(net.neoforged.neoforge.common.Tags.Blocks.STONES)
-                || st.is(net.neoforged.neoforge.common.Tags.Blocks.SANDSTONE_BLOCKS) || st.getBlock().getDescriptionId().contains("stone"))) return true;
-        return st.isAir() || (st.canBeReplaced() && st.getFluidState().isEmpty()) || st.is(net.minecraft.tags.BlockTags.DIRT)
-                || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(net.minecraft.tags.BlockTags.SAND)
-                || st.is(net.minecraft.tags.BlockTags.TERRACOTTA) || st.is(net.minecraft.tags.BlockTags.LOGS) || st.is(net.minecraft.tags.BlockTags.LEAVES)
-                || st.is(net.neoforged.neoforge.common.Tags.Blocks.ORES) || st.is(Blocks.GRAVEL) || st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.SNOW)
-                || st.is(Blocks.POWDER_SNOW) || st.is(Blocks.CLAY) || st.is(Blocks.SANDSTONE) || st.is(Blocks.RED_SANDSTONE)
-                || st.is(Blocks.CALCITE) || st.is(Blocks.DRIPSTONE_BLOCK) || st.is(Blocks.POINTED_DRIPSTONE) || st.is(Blocks.PACKED_ICE)
-                || st.is(Blocks.MUD) || st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MOSS_CARPET);
+    /**
+     * The town's ground level: the lower 40% of the ground heights over the flat area (a hill top is cut down rather
+     * than the town built up on fill), read from loaded chunks; null while they are still generating.
+     */
+    private static Integer townLevel(ServerLevel level, BlockPos c, int r) {
+        int n = 9, step = Math.max(6, r / 4);
+        int[] hs = new int[n * n];
+        int k = 0;
+        boolean waiting = false;
+        for (int a = 0; a < n; a++)
+            for (int b = 0; b < n; b++) {
+                int x = c.getX() + (a - n / 2) * step, z = c.getZ() + (b - n / 2) * step;
+                if (Math.hypot(x - c.getX(), z - c.getZ()) > r) continue;
+                ChunkPos cp = new ChunkPos(x >> 4, z >> 4);
+                level.getChunkSource().addRegionTicket(TICKET, cp, 0, cp);
+                if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) { waiting = true; continue; }
+                hs[k++] = groundAt(level, x, z);
+            }
+        if (waiting) return null;
+        if (k == 0) return c.getY();
+        Arrays.sort(hs, 0, k);
+        return Math.max(hs[(k * 2) / 5], level.getSeaLevel() + 1);
+    }
+
+    /**
+     * Leaves just outside the build area whose tree was cut: a leaf further than 6 steps from any log is removed
+     * (instead of decaying into dropped saplings and sticks later), the others get their right distance. Columns are
+     * worked inner to outer, twice, within the tick's time budget.
+     */
+    private static void edgeLeavesStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        int rr = prepRadius(def), ro = rr + 7;
+        List<ChunkPos> chunks = clearChunks(s.center, ro);
+        int total = chunks.size() * 256 * 2;
+        long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        int lastChunk = -1, ops = 0;
+        while (s.clearCursor < total) {
+            if (ops > 0 && System.nanoTime() > deadline) break;
+            int idx = s.clearCursor % (chunks.size() * 256);
+            int ci = idx >> 8;
+            ChunkPos cp = chunks.get(ci);
+            if (ci != lastChunk) {
+                level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
+                if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) break;
+                lastChunk = ci;
+            }
+            int local = idx & 255;
+            int x = cp.getMinBlockX() + (local & 15), z = cp.getMinBlockZ() + (local >> 4);
+            s.clearCursor++;
+            double d = Math.hypot(x - s.center.getX(), z - s.center.getZ());
+            if (d <= rr - 1 || d > ro || s.keptOut(x, z)) continue;
+            int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            for (int y = top; y > top - 40; y--) {
+                m.set(x, y, z);
+                BlockState st = level.getBlockState(m);
+                ops++;
+                if (!naturalLeaves(st) || !st.hasProperty(net.minecraft.world.level.block.LeavesBlock.DISTANCE)) {
+                    if (!st.isAir() && !onGround(level, m, st)) break; // reached the ground
+                    continue;
+                }
+                int best = 7;
+                for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+                    BlockPos q = m.relative(dir);
+                    if (level.getChunkSource().getChunkNow(q.getX() >> 4, q.getZ() >> 4) == null) { best = 1; break; } // unknown: keep it
+                    BlockState n = level.getBlockState(q);
+                    if (n.is(net.minecraft.tags.BlockTags.LOGS)) { best = 1; break; }
+                    if (n.hasProperty(net.minecraft.world.level.block.LeavesBlock.DISTANCE)) best = Math.min(best, n.getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE) + 1);
+                }
+                if (best >= 7) {
+                    level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+                    if (level.getBlockState(m.above()).is(Blocks.SNOW)) level.setBlock(m.above(), Blocks.AIR.defaultBlockState(), FLAGS);
+                } else if (best != st.getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE)) {
+                    level.setBlock(m, st.setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, best), FLAGS);
+                }
+            }
+        }
+        data.setDirty();
+        if (s.clearCursor >= total) {
+            s.cleared = true;
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} cleared its edge ({} chunks)", s.id, chunks.size());
+        }
     }
 
     /** The block a levelled column is topped with: the column's own surface kind, so badlands stay orange and deserts sandy. */
@@ -471,40 +603,6 @@ public final class TownBuilder {
     }
 
     /** false when the tick's time ran out (the column is done again next tick; cutting and filling are repeatable). */
-    private static boolean flatColumn(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int top, int target, long deadline) {
-        if (top == target) return true;
-        m.set(x, top, z);
-        BlockState surf = level.getBlockState(m);
-        if (!surf.getFluidState().isEmpty() || !cuttable(surf) || surf.isAir()) return true; // water, a structure, or nothing to stand on
-        BlockState cover = cover(surf), fill = filler(cover);
-        if (top > target) {
-            for (int y = top + 2; y > target; y--) { // +2: plants and snow on top
-                if (System.nanoTime() > deadline) return false;
-                m.setY(y);
-                BlockState st = level.getBlockState(m);
-                if (st.isAir()) continue;
-                if (!cuttable(st)) return true; // something built: leave the rest of this column
-                level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
-            }
-            m.setY(target);
-            if (cuttable(level.getBlockState(m)) && !level.getBlockState(m).isAir()) level.setBlock(m, cover, FLAGS);
-        } else {
-            m.setY(top);
-            level.setBlock(m, fill, FLAGS);
-            for (int y = top + 1; y <= target; y++) {
-                if (System.nanoTime() > deadline) return false;
-                m.setY(y);
-                BlockState st = level.getBlockState(m);
-                if (!st.isAir() && !(st.canBeReplaced() && st.getFluidState().isEmpty())) return true;
-                level.setBlock(m, y == target ? cover : fill, FLAGS);
-            }
-            m.setY(target + 1);
-            BlockState above = level.getBlockState(m);
-            if (above.canBeReplaced() && above.getFluidState().isEmpty() && !above.isAir()) level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
-        }
-        return true;
-    }
-
     private static void nextBuilding(KingdomsData data, KingdomsData.State s) {
         s.buildIndex++;
         s.blockCursor = 0;

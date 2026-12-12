@@ -93,6 +93,16 @@ public final class KingdomCommands {
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS)
                                         .then(Commands.argument("value", IntegerArgumentType.integer(0)).executes(c -> setPlayerK(c, false))))))
+                .then(Commands.literal("sitecheck").requires(s -> s.hasPermission(2)).executes(c -> siteCheck(c, null))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(c -> siteCheck(c, StringArgumentType.getString(c, "id")))
+                                .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer()).executes(c -> {
+                                    KingdomDef def = KingdomDefs.get(StringArgumentType.getString(c, "id"));
+                                    if (def == null) return 0;
+                                    String line = TownPlanner.nudgeTest(c.getSource().getServer().overworld(), def, IntegerArgumentType.getInteger(c, "x"), IntegerArgumentType.getInteger(c, "z"));
+                                    DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: sitecheck {}", line);
+                                    c.getSource().sendSuccess(() -> Component.literal(line), false);
+                                    return 1;
+                                })))))
                 .then(Commands.literal("place").requires(s -> s.hasPermission(2))
                         .executes(c -> placeAll(c))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS)
@@ -582,4 +592,20 @@ public final class KingdomCommands {
     }
 
     private KingdomCommands() {}
+
+    /** Samples site spots for one kingdom (or all) and reports how many are clear of structures (kingdoms.20). */
+    private static int siteCheck(CommandContext<CommandSourceStack> c, String id) {
+        var level = c.getSource().getServer().overworld();
+        int n = 0;
+        for (KingdomDef def : KingdomDefs.all()) {
+            if (id != null && !def.id().equals(id)) continue;
+            long t0 = System.nanoTime();
+            String line = TownPlanner.siteCheck(level, def, 24) + "\n  (" + (System.nanoTime() - t0) / 1_000_000 + " ms)";
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: sitecheck {}", line.replace("\n", " |"));
+            c.getSource().sendSuccess(() -> Component.literal(line), false);
+            n++;
+        }
+        if (n == 0) c.getSource().sendFailure(Component.literal("unknown kingdom " + id));
+        return n;
+    }
 }
