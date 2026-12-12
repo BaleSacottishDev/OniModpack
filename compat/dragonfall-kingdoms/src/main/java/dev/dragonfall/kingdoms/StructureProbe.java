@@ -37,6 +37,8 @@ public final class StructureProbe {
     /** Pieces whose top is this far below the town's ground are underground (mineshafts, ancient cities): ignored. */
     private static final int BELOW = 6;
 
+    /** Structures narrower than this on both axes are not avoided (blocks). */
+    static final int SMALL_SPAN = 24;
     private static final Map<Long, List<Hit>> CACHE = new HashMap<>();
 
     static void clearCache() {
@@ -84,7 +86,10 @@ public final class StructureProbe {
             StructureStart start = start(level, set, p, seed);
             if (start != null) {
                 String id = start.getStructure() == null ? "?" : level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()) + "";
-                for (StructurePiece piece : start.getPieces()) all.add(new Hit(id, piece.getBoundingBox()));
+                BoundingBox whole = start.getBoundingBox();
+                // a small structure (a camp, a grave, a well) is levelled with the town; only big ones are avoided
+                if (whole.getXSpan() >= SMALL_SPAN || whole.getZSpan() >= SMALL_SPAN)
+                    for (StructurePiece piece : start.getPieces()) all.add(new Hit(id, piece.getBoundingBox()));
             }
             if (CACHE.size() > 20000) CACHE.clear();
             CACHE.put(key, all);
