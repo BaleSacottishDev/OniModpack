@@ -260,15 +260,22 @@ public final class TownBuilder {
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
         m.set(x, top, z);
         BlockState first = level.getBlockState(m);
+        int snowY = first.is(Blocks.SNOW) ? top : Integer.MIN_VALUE;
+        if (snowY == Integer.MIN_VALUE && level.getBlockState(m.above()).is(Blocks.SNOW)) snowY = top + 1; // thin snow is not in the heightmap
         if (first.is(Blocks.SNOW) || first.isAir()) { m.setY(--top); first = level.getBlockState(m); }
         int removed = 0;
+        try {
         if (!naturalLeaves(first) && !first.is(Blocks.RED_MUSHROOM_BLOCK) && !first.is(Blocks.BROWN_MUSHROOM_BLOCK)) {
             // not a tree top (a roof, a branch log...): only take natural leaves out of this column, so no crowns are left
             // floating once their trunks are gone; leaves placed by blueprints are persistent and stay
             for (int y = top; y > top - 40; y--) {
                 m.setY(y);
                 BlockState st = level.getBlockState(m);
-                if (naturalLeaves(st) || st.is(Blocks.VINE)) { level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS); removed++; }
+                if (naturalLeaves(st) || st.is(Blocks.VINE)) {
+                    level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+                    removed++;
+                    if (level.getBlockState(m.above()).is(Blocks.SNOW)) level.setBlock(m.above(), Blocks.AIR.defaultBlockState(), FLAGS);
+                }
                 else if (st.is(Blocks.GRASS_BLOCK) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(Blocks.DIRT)) break;
             }
             return removed;
@@ -285,6 +292,14 @@ public final class TownBuilder {
             removed++;
         }
         return removed;
+        } finally {
+            // a snow layer that sat on leaves would otherwise float where the crown was
+            if (removed > 0 && snowY != Integer.MIN_VALUE) {
+                m.setY(snowY);
+                if (level.getBlockState(m).is(Blocks.SNOW) && !level.getBlockState(m.below()).isFaceSturdy(level, m.below(), net.minecraft.core.Direction.UP))
+                    level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+            }
+        }
     }
 
     private static void nextBuilding(KingdomsData data, KingdomsData.State s) {
