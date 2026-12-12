@@ -187,6 +187,11 @@ public final class NpcManager {
             nameSoldier(m, def);
             n++;
         }
+        // redo the roads (bridges over water) and the tree clearing, for towns built by an older version
+        s.paved.clear();
+        s.cleared = false;
+        s.clearCursor = 0;
+        data.setDirty();
         Boards.ensure(level, data, s, def);
         return n;
     }

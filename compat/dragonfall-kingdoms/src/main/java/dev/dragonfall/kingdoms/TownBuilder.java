@@ -35,7 +35,7 @@ public final class TownBuilder {
     /** Works on one unfinished kingdom per call. Returns true while something is left to build. */
     public static boolean tick(ServerLevel level, KingdomsData data) {
         for (KingdomsData.State s : data.kingdoms.values()) {
-            if (!s.placed() || s.built) continue;
+            if (!s.placed() || (s.built && (s.cleared || KConfig.CLEAR_RADIUS.get() <= 0))) continue;
             KingdomDef def = KingdomDefs.get(s.id);
             if (def == null) continue;
             int trigger = KConfig.BUILD_TRIGGER_DISTANCE.get();
@@ -61,6 +61,10 @@ public final class TownBuilder {
     }
 
     private static void step(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        if (s.built) {
+            clearStep(level, data, s);
+            return;
+        }
         if (s.buildIndex >= s.layout.size()) {
             s.built = true;
             data.setDirty();
@@ -192,6 +196,85 @@ public final class TownBuilder {
             }
         }
         return Math.max(1, changed);
+    }
+
+    // ---------------------------------------------------------------- tree clearing (after the town is built)
+
+    /** Chunks within the clear radius, nearest first. */
+    private static List<ChunkPos> clearChunks(BlockPos c, int r) {
+        List<ChunkPos> out = new java.util.ArrayList<>();
+        int cx = c.getX() >> 4, cz = c.getZ() >> 4, cr = (r >> 4) + 1;
+        for (int x = cx - cr; x <= cx + cr; x++)
+            for (int z = cz - cr; z <= cz + cr; z++) {
+                double dx = Math.max(Math.abs((x << 4) + 8 - c.getX()) - 8, 0), dz = Math.max(Math.abs((z << 4) + 8 - c.getZ()) - 8, 0);
+                if (dx * dx + dz * dz <= (double) r * r) out.add(new ChunkPos(x, z));
+            }
+        out.sort(Comparator.comparingDouble(p -> Math.hypot((p.x << 4) + 8 - c.getX(), (p.z << 4) + 8 - c.getZ())));
+        return out;
+    }
+
+    /** Clears one chunk per tick (waits while it loads). */
+    private static void clearStep(ServerLevel level, KingdomsData data, KingdomsData.State s) {
+        int r = KConfig.CLEAR_RADIUS.get();
+        List<ChunkPos> chunks = clearChunks(s.center, r);
+        if (s.clearCursor >= chunks.size()) {
+            s.cleared = true;
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} cleared trees within {} blocks ({} chunks)", s.id, r, chunks.size());
+            return;
+        }
+        ChunkPos cp = chunks.get(s.clearCursor);
+        level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
+        if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) return;
+        long r2 = (long) r * r;
+        int removed = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++)
+            for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
+                long dx = x - s.center.getX(), dz = z - s.center.getZ();
+                if (dx * dx + dz * dz > r2) continue;
+                removed += clearColumn(level, m, x, z);
+            }
+        s.clearCursor++;
+        data.setDirty();
+        if (removed > 0 && s.clearCursor % 16 == 0)
+            DragonfallKingdoms.LOG.debug("[Dragonfall] kingdom {} clearing {}/{}", s.id, s.clearCursor, chunks.size());
+    }
+
+    private static boolean naturalLeaves(BlockState st) {
+        if (!st.is(net.minecraft.tags.BlockTags.LEAVES)) return false;
+        return !st.hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT) || !st.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT);
+    }
+
+    private static boolean treePart(BlockState st) {
+        return st.is(net.minecraft.tags.BlockTags.LOGS) || naturalLeaves(st) || st.is(Blocks.VINE) || st.is(Blocks.BEE_NEST)
+                || st.is(Blocks.COCOA) || st.is(Blocks.SNOW) || st.is(Blocks.MANGROVE_ROOTS) || st.is(Blocks.MUSHROOM_STEM)
+                || st.is(Blocks.RED_MUSHROOM_BLOCK) || st.is(Blocks.BROWN_MUSHROOM_BLOCK);
+    }
+
+    /**
+     * Removes a tree from one column: only when the column's top is natural (non-persistent) leaves or a mushroom cap,
+     * so roofs and log walls of buildings are never touched. Stops at the ground or at anything that is not part of a tree.
+     */
+    private static int clearColumn(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z) {
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+        m.set(x, top, z);
+        BlockState first = level.getBlockState(m);
+        if (first.is(Blocks.SNOW) || first.isAir()) { m.setY(--top); first = level.getBlockState(m); }
+        if (!naturalLeaves(first) && !first.is(Blocks.RED_MUSHROOM_BLOCK) && !first.is(Blocks.BROWN_MUSHROOM_BLOCK)) return 0;
+        int removed = 0;
+        for (int y = top; y > top - 40; y--) {
+            m.setY(y);
+            BlockState st = level.getBlockState(m);
+            if (st.isAir()) continue;
+            if (!treePart(st)) {
+                if (st.is(Blocks.DIRT) && level.getBlockState(m.above()).isAir()) level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
+                break;
+            }
+            level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+            removed++;
+        }
+        return removed;
     }
 
     private static void nextBuilding(KingdomsData data, KingdomsData.State s) {

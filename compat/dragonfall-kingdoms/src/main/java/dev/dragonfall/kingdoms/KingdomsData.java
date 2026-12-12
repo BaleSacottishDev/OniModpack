@@ -30,6 +30,8 @@ public final class KingdomsData extends SavedData {
         public int buildIndex;     // next building to paste
         public int blockCursor;    // next block inside that building
         public boolean built;
+        public boolean cleared;    // trees inside the town cleared after building
+        public int clearCursor;    // next chunk to clear
         public long population;
         public long army;
         public long lastTopUp;
@@ -94,6 +96,8 @@ public final class KingdomsData extends SavedData {
             t.putInt("buildIndex", buildIndex);
             t.putInt("blockCursor", blockCursor);
             t.putBoolean("built", built);
+            t.putBoolean("cleared", cleared);
+            t.putInt("clearCursor", clearCursor);
             t.putLong("population", population);
             t.putLong("army", army);
             t.putLongArray("land", land.stream().mapToLong(Long::longValue).toArray());
@@ -146,6 +150,8 @@ public final class KingdomsData extends SavedData {
             s.buildIndex = t.getInt("buildIndex");
             s.blockCursor = t.getInt("blockCursor");
             s.built = t.getBoolean("built");
+            s.cleared = t.getBoolean("cleared");
+            s.clearCursor = t.getInt("clearCursor");
             s.population = t.getLong("population");
             s.army = t.getLong("army");
             for (long c : t.getLongArray("land")) s.land.add(c);

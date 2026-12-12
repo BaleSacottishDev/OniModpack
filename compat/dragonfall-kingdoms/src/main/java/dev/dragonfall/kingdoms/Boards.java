@@ -128,6 +128,7 @@ public final class Boards {
      * and all the way in to the town centre (kingdoms.12). Only grass and dirt become path, so town floors and structures stay untouched.
      */
     private static void pave(ServerLevel level, KingdomsData data, KingdomsData.State s) {
+        if (!s.cleared && KConfig.CLEAR_RADIUS.get() > 0) return; // trees first, or trunks leave gaps in the road
         for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
             if (e.getValue()) continue;
             BlockPos at = e.getKey();
@@ -149,6 +150,11 @@ public final class Boards {
                     BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
                     if (Math.abs(top.getY() - at.getY()) > 16) continue;
                     BlockPos ground = top.below();
+                    if (level.getFluidState(ground).is(net.minecraft.tags.FluidTags.WATER)) {
+                        // a plank deck at water level keeps the road from breaking at streams and ponds
+                        if (level.getBlockState(top).isAir()) level.setBlock(ground, net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState(), 2);
+                        continue;
+                    }
                     if (!natural(level.getBlockState(ground))) continue;
                     BlockState over = level.getBlockState(top);
                     if (!over.isAir()) {
