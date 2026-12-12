@@ -108,7 +108,8 @@ public final class Rule {
         s.rulerPurse = 0;
         s.army = Math.max(def.army() / 2, s.army);
         s.satisfaction = Math.max(30, s.satisfaction - 15);
-        if (Reputation.get(data, p, def) < 100) Reputation.set(data, p, def, 100);
+        // straight to ruler: no "now a stranger" / "you can swear in" messages on the way
+        if (Reputation.get(data, p, def) < 100) data.reputation.computeIfAbsent(p.getUUID(), u -> new java.util.HashMap<>()).put(def.id(), 100);
         Reputation.setRank(data, p, def, Status.RULER);
         data.levy.remove(p.getUUID());
         for (KingdomDef o : Diplomacy.placed(data)) if (o != def) Diplomacy.add(server, data, def.id(), o.id(), -20);
