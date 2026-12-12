@@ -494,7 +494,12 @@ public final class TownBuilder {
                 m.set(x, s.prepY, z);
                 BlockState st = level.getBlockState(m);
                 s.prepY--;
-                if (st.isAir() || st.hasBlockEntity()) continue;
+                if (st.isAir()) continue;
+                if (st.hasBlockEntity()) {
+                    if (d > rf) continue; // the slope keeps chests and the like
+                    // a levelled small structure's campfire or chest goes too, without spilling what it holds
+                    net.minecraft.world.Clearable.tryClear(level.getBlockEntity(m));
+                }
                 long o0 = System.nanoTime();
                 level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
                 slowOp(s, "cut", m, st, System.nanoTime() - o0);
