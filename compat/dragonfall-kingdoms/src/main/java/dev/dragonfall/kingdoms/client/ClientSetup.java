@@ -14,6 +14,13 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void colors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block e) {
+        e.register((state, level, pos, tint) -> tint == 0
+                ? net.minecraft.world.item.DyeColor.byId(state.getValue(dev.dragonfall.kingdoms.NoticeBoardBlock.BANNER)).getTextureDiffuseColor()
+                : -1, DragonfallKingdoms.NOTICE_BOARD.get());
+    }
+
+    @SubscribeEvent
     public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
         if (net.neoforged.fml.ModList.get().isLoaded("recruits")) {
             try {

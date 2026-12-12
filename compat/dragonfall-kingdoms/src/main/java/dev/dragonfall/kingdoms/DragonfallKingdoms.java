@@ -31,7 +31,8 @@ public final class DragonfallKingdoms {
     private static final net.neoforged.neoforge.registries.DeferredRegister.Blocks BLOCKS = net.neoforged.neoforge.registries.DeferredRegister.createBlocks(MODID);
     public static final net.neoforged.neoforge.registries.DeferredBlock<NoticeBoardBlock> NOTICE_BOARD = BLOCKS.register("notice_board",
             () -> new NoticeBoardBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
-                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(-1.0F, 3600000.0F)
+                    .lightLevel(s -> s.getValue(NoticeBoardBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER ? 11 : 0).noLootTable().noOcclusion()
                     .sound(net.minecraft.world.level.block.SoundType.WOOD)));
 
     public DragonfallKingdoms(IEventBus modBus, ModContainer container) {
@@ -39,6 +40,7 @@ public final class DragonfallKingdoms {
         BLOCKS.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, KConfig.SPEC);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(TOWNSFOLK.get(), KingdomNpc.createAttributes().build()));
+        modBus.addListener(dev.dragonfall.kingdoms.net.Net::register);
         NeoForge.EVENT_BUS.register(ServerEvents.class);
     }
 }

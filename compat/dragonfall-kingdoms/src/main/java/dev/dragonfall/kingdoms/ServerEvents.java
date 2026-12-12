@@ -396,6 +396,7 @@ public final class ServerEvents {
                 ServerPlayer k = killer(e.getSource(), sl.getServer());
                 if (dead.getTags().contains(Caravans.PACK_TAG)) Caravans.onPackDeath(sl, dead, k);
                 if (dead.getTags().contains(Raids.TAG)) Raids.onRaiderDeath(dead, k);
+                Threats.onKill(sl, dead, k);
                 KingdomDef sd = kingdomOf(dead);
                 if (sd != null && !(dead instanceof KingdomNpc) && !dead.getTags().contains(Raids.TAG)) Rule.onSoldierKilled(KingdomsData.get(sl.getServer()), sd, k);
             } catch (Exception ex) {
