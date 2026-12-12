@@ -161,17 +161,28 @@ public final class ServerEvents {
     }
 
     private static void phase3(ServerLevel level, KingdomsData data, int t) {
+        // each part on its own: one failing must not stop the others (a caravan error used to stop sieges)
+        if (t % 20 == 15) safe("raids", () -> Raids.tick(level, data));
+        if (t % 40 == 25) {
+            safe("caravans", () -> Caravans.tick(level, data));
+            safe("caravan cleanup", () -> Caravans.cleanOrphans(level));
+            safe("rule", () -> Rule.tick(level, data));
+        }
+        if (t % 100 == 35) safe("battles", () -> Raids.battleTick(level, data));
+        if (t % 600 == 45) safe("colony raids", () -> Raids.colonyTick(level, data));
+    }
+
+    private static final java.util.Map<String, Long> lastError = new java.util.HashMap<>();
+
+    private static void safe(String what, Runnable r) {
         try {
-            if (t % 20 == 15) Raids.tick(level, data);
-            if (t % 40 == 25) {
-                Caravans.tick(level, data);
-                Caravans.cleanOrphans(level);
-                Rule.tick(level, data);
-            }
-            if (t % 100 == 35) Raids.battleTick(level, data);
-            if (t % 600 == 45) Raids.colonyTick(level, data);
+            r.run();
         } catch (Exception ex) {
-            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raids/caravans/rule failed: {}", ex.toString());
+            long now = System.currentTimeMillis();
+            if (now - lastError.getOrDefault(what, 0L) > 60000) { // at most once a minute per part
+                lastError.put(what, now);
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: {} failed: {}", what, ex.toString(), ex);
+            }
         }
     }
 
