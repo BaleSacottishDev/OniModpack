@@ -27,6 +27,8 @@ public final class Blueprints {
     private static final Map<String, int[]> sizes = new LinkedHashMap<>();
 
     public static synchronized Blueprint load(String style, String path, HolderLookup.Provider registries) {
+        int colon = path.indexOf(':');
+        if (colon > 0) { style = path.substring(0, colon); path = path.substring(colon + 1); } // "medievaloak:decorations/misc/citysquare"
         String key = style + "/" + path;
         Blueprint bp = cache.get(key);
         if (bp != null) return bp;
@@ -61,6 +63,8 @@ public final class Blueprints {
 
     /** {sizeX, sizeY, sizeZ} or null when the blueprint is missing. */
     public static synchronized int[] size(String style, String path, HolderLookup.Provider registries) {
+        int colon = path.indexOf(':');
+        if (colon > 0) { style = path.substring(0, colon); path = path.substring(colon + 1); }
         String key = style + "/" + path;
         int[] s = sizes.get(key);
         if (s != null) return s;

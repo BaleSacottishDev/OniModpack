@@ -36,7 +36,7 @@
   },
   "vampirism_reputation": {},
   "buildings": [
-    "fundamentals/townhall2",
+    "fundamentals/townhall2", "medievaloak:decorations/misc/citysquare",
     "military/barracks2",
     "military/guardtower2",
     "military/guardtower2",

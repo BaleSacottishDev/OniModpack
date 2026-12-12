@@ -42,7 +42,7 @@
     "vampirism:hunter": -100
   },
   "buildings": [
-    "fundamentals/townhall3",
+    "fundamentals/townhall3", "medievaloak:decorations/misc/citysquare",
     "decorations/misc/bigwell1",
     "fundamentals/tavern1",
     "fundamentals/residence3",
