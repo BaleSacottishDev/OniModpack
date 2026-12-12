@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.dragonfall.kingdoms.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["DragonUtilsMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

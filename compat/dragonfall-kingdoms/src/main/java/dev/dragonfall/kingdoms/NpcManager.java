@@ -54,8 +54,11 @@ public final class NpcManager {
         int soldierCap = (int) Math.round(def.maxSoldiers() * scale);
         if (s.population < folkCap) folkCap = (int) s.population;
         if (s.army < soldierCap) soldierCap = (int) s.army;
+        // Under siege the town keeps sending soldiers (at least 4 standing), so a besieger always has defenders to beat.
+        boolean besieged = s.siegeBy != null;
+        if (besieged) soldierCap = Math.max(soldierCap, 4);
         // A town that is mostly empty (just arrived, first visit) fills a few at a time every 2 s instead of all at once.
-        boolean filling = folk.size() < folkCap / 2 || soldiers.size() < soldierCap / 2;
+        boolean filling = besieged || folk.size() < folkCap / 2 || soldiers.size() < soldierCap / 2;
         if (!filling && now - s.lastTopUp < KConfig.NPC_RESPAWN_SECONDS.get() * 20L) return;
         s.lastTopUp = now;
         int folkBatch = Math.min(3, Math.max(1, folkCap / 4));

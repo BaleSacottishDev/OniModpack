@@ -132,7 +132,7 @@ public final class KingdomsData extends SavedData {
             }
             t.put("lairs", lr);
             t.putBoolean("lairsScanned", lairsScanned);
-            t.putLongArray("paved", paved.stream().mapToLong(Long::longValue).toArray());
+            t.putLongArray("paved2", paved.stream().mapToLong(Long::longValue).toArray());
             return t;
         }
 
@@ -178,7 +178,7 @@ public final class KingdomsData extends SavedData {
                 }
             }
             s.lairsScanned = t.getBoolean("lairsScanned");
-            for (long v : t.getLongArray("paved")) s.paved.add(v);
+            for (long v : t.getLongArray("paved2")) s.paved.add(v);
             return s;
         }
 
