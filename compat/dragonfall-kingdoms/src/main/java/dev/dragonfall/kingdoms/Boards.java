@@ -56,7 +56,7 @@ public final class Boards {
         if (hasHall && gates >= 4) return;
         if (!hasHall) {
             BlockPos at = groundSpot(level, s.center, 5, 14, s.center.getY(), 4);
-            if (at != null) place(level, data, s, def, at, true, facing(at, s.center));
+            if (at != null) place(level, data, s, def, at, true, facing(s.center, at));
         }
         if (gates < 4) {
             int r = Math.max(24, Math.min(def.coreRadius() - 10, 70));
@@ -83,13 +83,17 @@ public final class Boards {
             BlockState st = level.getBlockState(pos);
             if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) continue;
             if (st.getValue(NoticeBoardBlock.HALF) != DoubleBlockHalf.LOWER) continue;
-            if (st.getValue(NoticeBoardBlock.NOTICES) != n || st.getValue(NoticeBoardBlock.BANNER) != banner) {
-                st = st.setValue(NoticeBoardBlock.NOTICES, n).setValue(NoticeBoardBlock.BANNER, banner);
+            // the town hall board faces away from the hall, toward the square (boards before kingdoms.12 faced the hall)
+            Direction face = e.getValue() ? facing(s.center, pos) : st.getValue(NoticeBoardBlock.FACING);
+            if (st.getValue(NoticeBoardBlock.NOTICES) != n || st.getValue(NoticeBoardBlock.BANNER) != banner || st.getValue(NoticeBoardBlock.FACING) != face) {
+                st = st.setValue(NoticeBoardBlock.NOTICES, n).setValue(NoticeBoardBlock.BANNER, banner).setValue(NoticeBoardBlock.FACING, face);
                 level.setBlock(pos, st, 3);
             }
             BlockPos up = pos.above();
             BlockState above = level.getBlockState(up);
-            if (!above.is(DragonfallKingdoms.NOTICE_BOARD.get()) && above.canBeReplaced()) {
+            if (above.is(DragonfallKingdoms.NOTICE_BOARD.get())) {
+                if (above.getValue(NoticeBoardBlock.FACING) != face) level.setBlock(up, st.setValue(NoticeBoardBlock.HALF, DoubleBlockHalf.UPPER), 3);
+            } else if (above.canBeReplaced()) {
                 level.setBlock(up, st.setValue(NoticeBoardBlock.HALF, DoubleBlockHalf.UPPER), 3);
             }
         }
@@ -115,7 +119,7 @@ public final class Boards {
 
     /**
      * Each gate board gets a dirt path once: a small square in front of it and a 3-wide road running out of town
-     * and back toward the centre. Only grass and dirt become path, so town floors and structures stay untouched.
+     * and all the way in to the town centre (kingdoms.12). Only grass and dirt become path, so town floors and structures stay untouched.
      */
     private static void pave(ServerLevel level, KingdomsData data, KingdomsData.State s) {
         for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
@@ -127,14 +131,17 @@ public final class Boards {
             Direction out = st.getValue(NoticeBoardBlock.FACING);
             Direction side = out.getClockWise();
             boolean ok = true;
-            for (int f = -14; f <= 12 && ok; f++) {
-                int half = f >= 1 && f <= 3 ? 2 : 1;
-                for (int w = -half; w <= half; w++) {
+            int inward = (int) Math.round(Math.sqrt(at.distSqr(new BlockPos(s.center.getX(), at.getY(), s.center.getZ())))) - 4;
+            // the road runs beside the board (3 wide, 2-4 blocks to its side), never through it;
+            // a small square joins the front of the board to the road
+            for (int f = -Math.max(14, inward); f <= 12 && ok; f++) {
+                boolean square = f >= 1 && f <= 2;
+                for (int w = square ? -1 : 2; w <= 4; w++) {
                     BlockPos col = at.relative(out, f).relative(side, w);
                     if (!NpcManager.loaded(level, col)) { ok = false; break; }
                     if (f == 0 && w == 0) continue;
                     BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
-                    if (Math.abs(top.getY() - at.getY()) > 2) continue;
+                    if (Math.abs(top.getY() - at.getY()) > 16) continue;
                     BlockPos ground = top.below();
                     if (!natural(level.getBlockState(ground))) continue;
                     BlockState over = level.getBlockState(top);

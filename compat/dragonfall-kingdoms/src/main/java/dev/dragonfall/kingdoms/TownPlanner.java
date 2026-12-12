@@ -192,9 +192,34 @@ public final class TownPlanner {
         boolean match = matches(biome, def.biomes());
         if (diff > def.maxHeightDiff() * 2) return null;
         if (villageNear(level, x, z, def.coreRadius() + 32)) return null; // never build over a village
+        if (wet(level, gen, rs, def, x, z)) return null; // no towns standing in the sea
         int structures = structuresNear(level, x, z, def.coreRadius() + 24);
         double score = (match ? 100 : 0) - diff * 4.0 - structures * 150.0;
         return new Site(score, centerY, diff, match, structures);
+    }
+
+    /**
+     * Two rings (half and nine tenths of the core radius, 12 points each) and the buffer between town and land:
+     * more than 2 of the 24 town points in water, or half the outer points, and the site is a sea or a lake shore.
+     * Only run for sites that passed the cheap checks.
+     */
+    private static boolean wet(ServerLevel level, ChunkGenerator gen, RandomState rs, KingdomDef def, int x, int z) {
+        int wetTown = 0, wetOut = 0;
+        int[] radii = {def.coreRadius() / 2, def.coreRadius() * 9 / 10, def.coreRadius() + 40};
+        for (int ri = 0; ri < radii.length; ri++) {
+            for (int i = 0; i < 12; i++) {
+                double a = Math.PI * 2 * i / 12 + ri * 0.26;
+                int sx = x + (int) Math.round(Math.cos(a) * radii[ri]), sz = z + (int) Math.round(Math.sin(a) * radii[ri]);
+                int surface = gen.getBaseHeight(sx, sz, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                int floor = gen.getBaseHeight(sx, sz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+                if (surface - floor > 1 || surface <= gen.getSeaLevel()) {
+                    if (ri < 2) wetTown++;
+                    else wetOut++;
+                }
+            }
+            if (wetTown > 2) return true;
+        }
+        return wetOut >= 6;
     }
 
     static boolean matches(Holder<Biome> biome, List<String> wanted) {

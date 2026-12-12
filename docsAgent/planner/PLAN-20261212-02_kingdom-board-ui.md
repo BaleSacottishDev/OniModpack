@@ -89,3 +89,10 @@
 - เพิ่ม `/kingdoms refresh <id>`
 - ทดสอบในเครื่อง: refresh วางทางเดินครบ 4 บอร์ดประตู (ตรวจ dirt_path ที่ 773 y 495-515) การรบต้องทดสอบในเกม (ต้องมีผู้เล่น)
 - agent_check: ผ่าน
+
+รอบ 4 (2026-12-12, kingdoms.12, แก้ผลทดสอบ kingdoms.11):
+- มังกร: mixin `DragonUtilsMixin` (@Pseudo, required false) ที่ `DragonUtils.canDragonBreak` → `DragonGuard.protectedAt` ทดสอบกับ Ice and Fire CE จริงในเครื่อง: มังกรในเมือง false, นอกเมือง true
+- บอร์ดศาลาว่าการหันออก + หมุนบอร์ดเดิม (ทดสอบ: 778 74 575 facing=east)
+- ถนนถึงใจกลาง วิ่งข้างบอร์ด (ทดสอบ: dirt_path x775-777 ที่ z540) บันทึกใน `paved2`
+- `TownPlanner.wet` เลี่ยงเมืองบนทะเล, ทหารเสริมระหว่างล้อมเมือง
+- agent_check: ผ่าน
