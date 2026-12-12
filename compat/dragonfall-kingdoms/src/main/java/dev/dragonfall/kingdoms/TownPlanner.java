@@ -34,15 +34,25 @@ public final class TownPlanner {
     public static final int HALL_RING = 5;
 
     /** Finds a site in one go (admin command). */
-    public static BlockPos findSite(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
+    public static SiteSearch findSite(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
         SiteSearch search = new SiteSearch(level, def, others);
         while (!search.step(ATTEMPTS)) {
             // runs to completion
         }
-        return search.result();
+        return search;
     }
 
-    /** A site search that can be spread over several ticks (a few noise samples per tick). */
+    /** The ground a town levels and builds on: its flat area plus the slope ring (TownBuilder's flatRadius + falloff). */
+    public static int buildRadius(KingdomDef def) {
+        return TownBuilder.prepRadius(def);
+    }
+
+    /**
+     * A site search that can be spread over several ticks (a few noise samples per tick). First the ground: dry,
+     * gentle, no high peak; then (kingdoms.20) structures: a candidate whose build area a structure reaches into is
+     * moved away from it (up to 5 nudges), else the next candidate is tried; with none clear, the best one is used
+     * and the structures' boxes are kept out of the building work.
+     */
     public static final class SiteSearch {
         private final ServerLevel level;
         private final KingdomDef def;
@@ -54,10 +64,15 @@ public final class TownPlanner {
         private final int spacing;
         private int tries;
         private boolean done;
-        private BlockPos best;
-        private double bestScore = Double.NEGATIVE_INFINITY;
         private BlockPos fallback;
         private double bestRough;
+        private final List<Cand> cands = new ArrayList<>();
+        private int probed = -1;
+        private BlockPos result;
+        private List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut = new ArrayList<>();
+        private String note = "";
+
+        private record Cand(double score, BlockPos pos, double rough, boolean extra) {}
 
         public SiteSearch(ServerLevel level, KingdomDef def, Collection<BlockPos> others) {
             this.level = level;
@@ -72,54 +87,177 @@ public final class TownPlanner {
 
         public KingdomDef def() { return def; }
 
-        /** Tries up to n candidates. Returns true when the search is finished. */
+        /** Tries up to n ground candidates, or one structure check. Returns true when the search is finished. */
         public boolean step(int n) {
+            if (probed >= 0) return probeStep();
             for (int k = 0; k < n && !done; k++) {
                 // still only broken ground after the normal tries: keep looking, in a ring widened by a quarter each side
                 boolean extra = tries >= ATTEMPTS;
-                if (tries++ >= (bestRough > 3.0 || best == null ? ATTEMPTS * 3 : ATTEMPTS)) { done = true; break; }
+                if (tries++ >= (bestRough > 3.0 || cands.isEmpty() ? ATTEMPTS * 3 : ATTEMPTS)) { done = true; break; }
                 double angle = rnd.nextDouble() * Math.PI * 2;
-                int lo = def.minDistance(), hi = Math.max(def.minDistance(), def.maxDistance());
-                if (extra) { int pad = Math.max(200, (hi - lo + 1) / 4); lo = Math.max(0, lo - pad); hi = hi + pad; }
-                int dist = lo + (hi > lo ? rnd.nextInt(hi - lo + 1) : 0);
+                int[] ring = ring(extra);
+                int dist = ring[0] + (ring[1] > ring[0] ? rnd.nextInt(ring[1] - ring[0] + 1) : 0);
                 int x = spawn.getX() + (int) Math.round(Math.cos(angle) * dist);
                 int z = spawn.getZ() + (int) Math.round(Math.sin(angle) * dist);
-                boolean tooClose = false;
-                for (BlockPos o : others) {
-                    if (Math.hypot(o.getX() - x, o.getZ() - z) < spacing) { tooClose = true; break; }
-                }
-                if (tooClose) continue;
+                if (tooClose(x, z)) continue;
                 if (fallback == null) fallback = new BlockPos(x, 0, z);
                 Site s = evaluate(level, gen, rs, def, x, z);
                 if (s == null) continue;
-                if (s.score > bestScore) {
-                    bestScore = s.score;
-                    best = new BlockPos(x, s.y, z);
-                    bestRough = s.rough;
-                }
-                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.rough <= 1.5 && s.structures == 0 && s.score > 0) done = true; // good enough
+                if (cands.isEmpty() || s.score > cands.get(0).score()) bestRough = s.rough;
+                cands.add(new Cand(s.score, new BlockPos(x, s.y, z), s.rough, extra));
+                cands.sort((a, b) -> Double.compare(b.score(), a.score()));
+                if (cands.size() > 12) cands.remove(cands.size() - 1);
+                if (s.biomeMatch && s.heightDiff <= def.maxHeightDiff() / 2 && s.rough <= 1.5 && s.structures == 0 && s.score > 0 && cands.size() >= 4) done = true; // good enough
             }
-            return done;
+            if (!done) return false;
+            if (cands.isEmpty()) return true;
+            probed = 0;
+            return false;
+        }
+
+        private int[] ring(boolean extra) {
+            int lo = def.minDistance(), hi = Math.max(def.minDistance(), def.maxDistance());
+            if (extra) { int pad = Math.max(200, (hi - lo + 1) / 4); lo = Math.max(0, lo - pad); hi = hi + pad; }
+            return new int[] {lo, hi};
+        }
+
+        private boolean tooClose(int x, int z) {
+            for (BlockPos o : others) if (Math.hypot(o.getX() - x, o.getZ() - z) < spacing) return true;
+            return false;
+        }
+
+        /** One candidate (best first): structures in its build area, nudged away from them. */
+        private boolean probeStep() {
+            int r = buildRadius(def);
+            if (probed >= cands.size()) {
+                // nothing clear: the best site, with the structures' boxes kept out of the work
+                Cand c = cands.get(0);
+                result = c.pos();
+                for (StructureProbe.Hit h : StructureProbe.hits(level, c.pos().getX(), c.pos().getZ(), r, c.pos().getY())) keepOut.add(h.box());
+                note = "no clear site, keeping out of " + keepOut.size() + " structure pieces";
+                return true;
+            }
+            Cand c = cands.get(probed++);
+            StringBuilder why = new StringBuilder();
+            long t0 = System.nanoTime();
+            BlockPos at = nudge(c.pos().getX(), c.pos().getZ(), c.pos().getY(), c.rough(), c.extra(), true, why);
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: structure check for {} candidate {}: {} ({}, {} ms)", def.id(), probed,
+                    at == null ? "not clear" : "clear", why.length() == 0 ? "nothing in the way" : why, (System.nanoTime() - t0) / 1_000_000);
+            if (at == null) return false;
+            result = at;
+            note = why.toString();
+            return true;
+        }
+
+        /**
+         * The site at (x, z), moved away from any structure piece reaching into its build area (up to 5 times);
+         * null when it can't be cleared or the moved site is no longer a good one.
+         */
+        public BlockPos nudge(int x, int z, int y, double rough, boolean extra, boolean checkRing, StringBuilder why) {
+            int r = buildRadius(def);
+            for (int round = 0; round <= 5; round++) {
+                List<StructureProbe.Hit> hits = StructureProbe.hits(level, x, z, r, y);
+                if (hits.isEmpty()) {
+                    if (round > 0) {
+                        // the nudged site must still be a good one
+                        Site s = evaluate(level, gen, rs, def, x, z);
+                        int d = (int) Math.round(Math.hypot(x - spawn.getX(), z - spawn.getZ()));
+                        int[] ring = ring(extra);
+                        if (s == null || s.rough > Math.max(3.0, rough + 1.0) || s.peak > KConfig.MAX_PEAK.get() || s.dip > KConfig.FILL_DEPTH.get()
+                                || checkRing && (d < ring[0] || d > ring[1] || tooClose(x, z))) {
+                            why.append(why.length() == 0 ? "" : ", ").append("moved site not usable");
+                            return null;
+                        }
+                        y = s.y;
+                    }
+                    return new BlockPos(x, y, z);
+                }
+                if (round == 5) break;
+                // move away from the piece that reaches deepest into the town
+                double need = 0, ux = 0, uz = 0;
+                String what = "";
+                for (StructureProbe.Hit h : hits) {
+                    var b = h.box();
+                    double nx = Math.max(b.minX(), Math.min(x, b.maxX())), nz = Math.max(b.minZ(), Math.min(z, b.maxZ()));
+                    double dx = x - nx, dz = z - nz, d = Math.hypot(dx, dz);
+                    if (d < 0.5) { dx = x - (b.minX() + b.maxX()) / 2.0; dz = z - (b.minZ() + b.maxZ()) / 2.0; d = Math.hypot(dx, dz); }
+                    if (d < 0.5) { dx = Math.cos(rnd.nextDouble() * Math.PI * 2); dz = Math.sin(rnd.nextDouble() * Math.PI * 2); d = 1; }
+                    double inside = b.minX() <= x && x <= b.maxX() && b.minZ() <= z && z <= b.maxZ() ? r + Math.max(b.getXSpan(), b.getZSpan()) / 2.0 : r - Math.hypot(x - nx, z - nz);
+                    if (inside + 4 > need) { need = inside + 4; ux = dx / d; uz = dz / d; what = h.id(); }
+                }
+                x += (int) Math.round(ux * need);
+                z += (int) Math.round(uz * need);
+                why.append(why.length() == 0 ? "" : ", ").append("moved ").append(Math.round(need)).append(" blocks away from ").append(what);
+            }
+            why.append(why.length() == 0 ? "" : ", ").append("still structures after 5 moves");
+            return null;
         }
 
         public BlockPos result() {
-            if (best == null && fallback != null) {
+            if (result == null && fallback != null) {
                 DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: no good site for {}, using a rough one", def.id());
                 int y = gen.getBaseHeight(fallback.getX(), fallback.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level, rs);
-                best = new BlockPos(fallback.getX(), y, fallback.getZ());
+                result = new BlockPos(fallback.getX(), y, fallback.getZ());
+                for (StructureProbe.Hit h : StructureProbe.hits(level, result.getX(), result.getZ(), buildRadius(def), y)) keepOut.add(h.box());
             }
-            else if (best != null) DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: site for {} after {} tries, roughness {}", def.id(), tries, String.format("%.1f", bestRough));
-            return best;
+            else if (result != null) DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: site for {} after {} tries, roughness {}{}", def.id(), tries,
+                    String.format("%.1f", bestRough), note.isEmpty() ? "" : " (" + note + ")");
+            return result;
+        }
+
+        /** Structure piece boxes the town must leave alone (only when no clear site was found). */
+        public List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut() {
+            return keepOut;
         }
     }
 
-    private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures, double rough) {}
+    /**
+     * Admin test (/kingdoms sitecheck): random spots on a kingdom's ring; how many have usable ground, how many of
+     * those have no structure reaching into the build area, and which structures were met. Builds nothing.
+     */
+    public static String siteCheck(ServerLevel level, KingdomDef def, int samples) {
+        ChunkGenerator gen = level.getChunkSource().getGenerator();
+        RandomState rs = level.getChunkSource().randomState();
+        RandomSource rnd = RandomSource.create(System.nanoTime());
+        BlockPos spawn = level.getSharedSpawnPos();
+        int r = buildRadius(def), ground = 0, clear = 0;
+        java.util.Map<String, Integer> met = new java.util.HashMap<>();
+        for (int i = 0; i < samples; i++) {
+            double a = rnd.nextDouble() * Math.PI * 2;
+            int lo = def.minDistance(), hi = Math.max(lo, def.maxDistance());
+            int d = lo + (hi > lo ? rnd.nextInt(hi - lo + 1) : 0);
+            int x = spawn.getX() + (int) Math.round(Math.cos(a) * d), z = spawn.getZ() + (int) Math.round(Math.sin(a) * d);
+            Site s = evaluate(level, gen, rs, def, x, z);
+            if (s == null) continue;
+            ground++;
+            java.util.Set<String> here = new java.util.TreeSet<>();
+            for (StructureProbe.Hit h : StructureProbe.hits(level, x, z, r, s.y)) here.add(h.id());
+            if (here.isEmpty()) clear++;
+            for (String id : here) met.merge(id, 1, Integer::sum);
+        }
+        StringBuilder sb = new StringBuilder(def.id() + ": " + samples + " spots, " + ground + " with usable ground, " + clear + " of those clear ("
+                + (ground == 0 ? 0 : clear * 100 / ground) + "%)");
+        met.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(6)
+                .forEach(e -> sb.append("\n  ").append(e.getKey()).append(" x").append(e.getValue()));
+        return sb.toString();
+    }
+
+    /** Admin test: the nudge from (x, z) for a kingdom, ignoring its distance ring. */
+    public static String nudgeTest(ServerLevel level, KingdomDef def, int x, int z) {
+        SiteSearch ss = new SiteSearch(level, def, java.util.List.of());
+        int y = level.getChunkSource().getGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, level.getChunkSource().randomState());
+        StringBuilder why = new StringBuilder();
+        BlockPos at = ss.nudge(x, z, y, 10, false, false, why);
+        return def.id() + " from " + x + " " + z + ": " + (at == null ? "not clear" : "-> " + at.getX() + " " + at.getZ()) + " (" + (why.length() == 0 ? "nothing in the way" : why) + ")";
+    }
+
+    private record Site(double score, int y, int heightDiff, boolean biomeMatch, int structures, double rough, int peak, int dip) {}
 
     /**
      * Average height step between neighbouring points of a 9x9 grid over the town (spacing about r/4):
      * the five-point check misses hills and ravines between its samples, this catches broken, cliffy ground.
      */
-    private static double roughness(ServerLevel level, ChunkGenerator gen, RandomState rs, int x, int z, int r) {
+    private static double roughness(ServerLevel level, ChunkGenerator gen, RandomState rs, int x, int z, int r, int[] peakOut) {
         int n = 9, step = Math.max(6, r / 4);
         int[][] h = new int[n][n];
         for (int i = 0; i < n; i++)
@@ -132,6 +270,19 @@ public final class TownPlanner {
                 if (i + 1 < n) { sum += Math.abs(h[i][j] - h[i + 1][j]); pairs++; }
                 if (j + 1 < n) { sum += Math.abs(h[i][j] - h[i][j + 1]); pairs++; }
             }
+        // kingdoms.20: how far the highest point stands above the town's ground (the lower 40% of the heights) and how
+        // far the lowest lies below it, over the grid plus a ring near the edge of the flat area
+        int ringR = peakOut[1], ringN = ringR > 0 ? 16 : 0;
+        int[] all = new int[n * n + ringN];
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) all[i * n + j] = h[i][j];
+        for (int i = 0; i < ringN; i++) {
+            double a = Math.PI * 2 * i / ringN;
+            all[n * n + i] = gen.getBaseHeight(x + (int) Math.round(Math.cos(a) * ringR), z + (int) Math.round(Math.sin(a) * ringR), Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+        }
+        java.util.Arrays.sort(all);
+        int base = all[(all.length * 2) / 5];
+        peakOut[0] = all[all.length - 1] - base;
+        peakOut[1] = base - all[0];
         return (double) sum / pairs;
     }
 
@@ -225,10 +376,13 @@ public final class TownPlanner {
         // the rest only lowers the score, so a world with few perfect spots still gets a dry town
         boolean village = villageNear(level, x, z, def.coreRadius() + 32);
         int structures = structuresNear(level, x, z, def.coreRadius() + 24);
-        double rough = roughness(level, gen, rs, x, z, r);
+        int[] peak = {0, (def.coreRadius() + 1) * 17 / 20};
+        double rough = roughness(level, gen, rs, x, z, r, peak);
+        // a mountain top would be cut down a long way: avoided unless nothing else is found (kingdoms.20)
         double score = (match ? 100 : 0) - diff * 4.0 - rough * 40.0 - structures * 150.0 - (village ? 400 : 0) - (diff > def.maxHeightDiff() * 2 ? 200 : 0)
-                - (rough > 3.0 ? 300 : 0);
-        return new Site(score, centerY, diff, match, structures, rough);
+                - (rough > 3.0 ? 300 : 0) - (peak[0] > KConfig.MAX_PEAK.get() ? 1000 + peak[0] * 10.0 : 0)
+                - (peak[1] > KConfig.FILL_DEPTH.get() ? 1000 + peak[1] * 10.0 : 0); // or a deep valley that can't be filled flat
+        return new Site(score, centerY, diff, match, structures, rough, peak[0], peak[1]);
     }
 
     /**
@@ -271,7 +425,7 @@ public final class TownPlanner {
     }
 
     /** Town hall in the middle, the other buildings packed around it inside the core radius. */
-    public static List<KingdomsData.Planned> layout(ServerLevel level, KingdomDef def, BlockPos center) {
+    public static List<KingdomsData.Planned> layout(ServerLevel level, KingdomDef def, BlockPos center, List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut) {
         List<KingdomsData.Planned> out = new ArrayList<>();
         List<int[]> used = new ArrayList<>(); // minX, minZ, maxX, maxZ (inclusive)
         int limit = def.coreRadius() - 4;
@@ -317,6 +471,9 @@ public final class TownPlanner {
                 boolean clash = false;
                 for (int[] u : used) {
                     if (minX - GAP <= u[2] && maxX + GAP >= u[0] && minZ - GAP <= u[3] && maxZ + GAP >= u[1]) { clash = true; break; }
+                }
+                for (var b : keepOut) {
+                    if (minX - GAP <= b.maxX() && maxX + GAP >= b.minX() && minZ - GAP <= b.maxZ() && maxZ + GAP >= b.minZ()) { clash = true; break; }
                 }
                 if (clash) continue;
                 used.add(new int[] {minX, minZ, maxX, maxZ});

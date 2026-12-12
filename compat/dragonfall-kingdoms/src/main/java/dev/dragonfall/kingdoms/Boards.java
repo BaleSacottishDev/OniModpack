@@ -137,6 +137,10 @@ public final class Boards {
 
     /** Natural ground a path may replace; built floors (stone, planks) are left as they are. */
     private static boolean natural(BlockState b) {
+        // modded grass, dirt and sand are usually only in the shovel tag (kingdoms.20)
+        if (b.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL) && !b.hasBlockEntity() && !b.is(net.minecraft.world.level.block.Blocks.DIRT_PATH)
+                && !b.is(net.minecraft.world.level.block.Blocks.SNOW) && !b.is(net.minecraft.world.level.block.Blocks.SOUL_SAND) && !b.is(net.minecraft.world.level.block.Blocks.SOUL_SOIL)
+                && b.isSolid()) return true;
         return b.is(net.minecraft.tags.BlockTags.SAND) || b.is(net.minecraft.tags.BlockTags.TERRACOTTA) || b.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK)
                 || b.is(net.minecraft.world.level.block.Blocks.GRAVEL) || b.is(net.minecraft.world.level.block.Blocks.MUD) || b.is(net.minecraft.world.level.block.Blocks.MOSS_BLOCK)
                 || (b.is(net.minecraft.tags.BlockTags.DIRT) && !b.is(net.minecraft.world.level.block.Blocks.DIRT_PATH))
@@ -150,12 +154,23 @@ public final class Boards {
      * and all the way in to the town centre (kingdoms.12). Only grass and dirt become path, so town floors and structures stay untouched.
      */
     /** One road column: dirt path on natural ground, a plank deck on water. */
-    private static void paveCell(ServerLevel level, BlockPos col, int refY) {
+    private static void paveCell(ServerLevel level, KingdomsData.State s, BlockPos col, int refY) {
+        if (s.keptOut(col.getX(), col.getZ())) return; // a structure's ground: the road just stops there
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
         if (Math.abs(top.getY() - refY) > 16) return;
         BlockPos ground = top.below();
-        if (level.getFluidState(ground).is(net.minecraft.tags.FluidTags.WATER)) {
-            if (level.getBlockState(top).isAir()) level.setBlock(ground, net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState(), 2);
+        // deep snow (layers) on the road: cleared down to the ground under it
+        for (int i = 0; i < 2 && level.getBlockState(ground).is(net.minecraft.world.level.block.Blocks.SNOW); i++) {
+            level.setBlock(ground, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            top = ground;
+            ground = ground.below();
+        }
+        BlockState g = level.getBlockState(ground);
+        if (level.getFluidState(ground).is(net.minecraft.tags.FluidTags.WATER) || g.is(net.minecraft.tags.BlockTags.ICE)) {
+            // a plank deck over water and over frozen water
+            if (level.getBlockState(top).isAir() || level.getBlockState(top).is(net.minecraft.world.level.block.Blocks.SNOW))
+                level.setBlock(ground, net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS.defaultBlockState(), 2);
+            if (level.getBlockState(top).is(net.minecraft.world.level.block.Blocks.SNOW)) level.setBlock(top, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
             return;
         }
         if (!natural(level.getBlockState(ground))) return;
@@ -170,28 +185,33 @@ public final class Boards {
     }
 
     /** The road all round the town hall (kingdoms.18 layout), joining the north road to the square. */
-    private static void paveRing(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+    /** False when the time ran out (done again next time). */
+    private static boolean paveRing(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def, long deadline) {
         int[] hb = hallBox(level, s, def);
-        if (hb == null) return;
+        if (hb == null) return true;
         long key = new BlockPos(hb[0], 0, hb[1]).asLong() ^ 0x5A5A5A5AL;
-        if (s.paved.contains(key)) return;
+        if (s.paved.contains(key)) return true;
         int minX = hb[0] - 4, maxX = hb[2] + 4, minZ = hb[1] - 4, maxZ = hb[3] + 4;
         for (int x = minX; x <= maxX; x++)
             for (int z = minZ; z <= maxZ; z++)
-                if (!NpcManager.loaded(level, new BlockPos(x, 0, z))) return;
+                if (!NpcManager.loaded(level, new BlockPos(x, 0, z))) return true;
         for (int x = minX; x <= maxX; x++)
             for (int z = minZ; z <= maxZ; z++) {
+                if (System.nanoTime() > deadline) return false;
                 boolean inner = x >= hb[0] - 1 && x <= hb[2] + 1 && z >= hb[1] - 1 && z <= hb[3] + 1;
-                if (!inner) paveCell(level, new BlockPos(x, 0, z), hb[4] + 1);
+                if (!inner) paveCell(level, s, new BlockPos(x, 0, z), hb[4] + 1);
             }
         s.paved.add(key);
         data.setDirty();
+        return true;
     }
 
     private static void pave(ServerLevel level, KingdomsData data, KingdomsData.State s) {
         if (!s.cleared && KConfig.CLEAR_RADIUS.get() > 0) return; // trees first, or trunks leave gaps in the road
+        // a few roads per call within the builder's time budget, so placing the boards never stalls a tick (kingdoms.20)
+        long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
         KingdomDef kdef = KingdomDefs.get(s.id);
-        if (kdef != null) paveRing(level, data, s, kdef);
+        if (kdef != null && !paveRing(level, data, s, kdef, deadline)) return;
         boolean hallLayout = kdef != null && hallBox(level, s, kdef) != null;
         for (Map.Entry<BlockPos, Boolean> e : s.boards.entrySet()) {
             if (e.getValue()) continue;
@@ -210,7 +230,8 @@ public final class Boards {
                     for (int w = -1; w <= 1; w++) {
                         BlockPos col = s.center.relative(out, f).relative(side, w);
                         if (!NpcManager.loaded(level, col)) { ok = false; break; }
-                        paveCell(level, col, at.getY());
+                        if (System.nanoTime() > deadline) { ok = false; break; } // the rest next time (paving is idempotent)
+                        paveCell(level, s, col, at.getY());
                     }
                 }
             }

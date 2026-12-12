@@ -33,19 +33,37 @@ public final class Kingdoms {
 
     /** Places one kingdom. at == null means: pick a site on its distance ring. */
     public static boolean place(MinecraftServer server, KingdomDef def, BlockPos at) {
+        return place(server, def, at, null);
+    }
+
+    /**
+     * keepOut: structure pieces the town must leave alone (from the site search); null = work them out here
+     * (a site given by an admin is never moved, its structures are just kept out).
+     */
+    public static boolean place(MinecraftServer server, KingdomDef def, BlockPos at, List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut) {
         long t0 = System.nanoTime();
         ServerLevel level = server.overworld();
         KingdomsData data = KingdomsData.get(server);
         KingdomsData.State s = data.state(def.id());
-        BlockPos center = at != null ? at : TownPlanner.findSite(level, def, otherCenters(data, def.id()));
+        BlockPos center = at;
+        if (center == null) {
+            TownPlanner.SiteSearch search = TownPlanner.findSite(level, def, otherCenters(data, def.id()));
+            center = search.result();
+            keepOut = search.keepOut();
+        }
         if (center == null) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: could not find a site for {}", def.id());
             return false;
         }
         long t1 = System.nanoTime();
         s.center = center.immutable();
+        s.keepOut.clear();
+        if (keepOut == null) {
+            for (StructureProbe.Hit h : StructureProbe.hits(level, center.getX(), center.getZ(), TownPlanner.buildRadius(def), center.getY())) s.keepOut.add(h.box());
+        } else s.keepOut.addAll(keepOut);
+        if (!s.keepOut.isEmpty()) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {}: keeping out of {} structure pieces", def.id(), s.keepOut.size());
         s.layout.clear();
-        s.layout.addAll(TownPlanner.layout(level, def, center));
+        s.layout.addAll(TownPlanner.layout(level, def, center, s.keepOut));
         s.buildIndex = 0;
         s.blockCursor = 0;
         s.built = s.layout.isEmpty();
