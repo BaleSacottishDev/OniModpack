@@ -79,6 +79,12 @@ public final class TownBuilder {
         if (s.buildIndex >= s.layout.size()) {
             s.built = true;
             data.setDirty();
+            // drops left by building and levelling (saplings, sticks, flowers, seeds) are swept up once
+            int r = flatRadius(def) + FLAT_FALLOFF;
+            var box = new net.minecraft.world.phys.AABB(s.center).inflate(r, 64, r);
+            int swept = 0;
+            for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) { item.discard(); swept++; }
+            if (swept > 0) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} swept {} dropped items", s.id, swept);
             DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished building ({} buildings, {} ticks, avg {} ms, max {} ms per tick)", s.id, s.layout.size(),
                     busyTicks, busyTicks == 0 ? 0 : busyNanos / busyTicks / 1_000_000, maxNanos / 1_000_000);
             busyNanos = 0;
@@ -238,6 +244,7 @@ public final class TownBuilder {
         long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int lastChunk = -1;
+        boolean firstCol = true; // always finish one column a tick, however slow block changes are in this pack
         while (s.clearCursor < total && System.nanoTime() < deadline) {
             int ci = s.clearCursor >> 8;
             ChunkPos cp = chunks.get(ci);
@@ -251,7 +258,8 @@ public final class TownBuilder {
             s.clearCursor++;
             long dx = x - s.center.getX(), dz = z - s.center.getZ();
             if (dx * dx + dz * dz > r2) continue;
-            clearColumn(level, m, x, z);
+            if (clearColumn(level, m, x, z, !s.built, firstCol ? Long.MAX_VALUE : deadline) < 0) { s.clearCursor--; break; }
+            firstCol = false;
         }
         data.setDirty();
     }
@@ -268,53 +276,77 @@ public final class TownBuilder {
     }
 
     /**
-     * Removes a tree from one column: only when the column's top is natural (non-persistent) leaves or a mushroom cap,
-     * so roofs and log walls of buildings are never touched. Stops at the ground or at anything that is not part of a tree.
+     * Removes a tree from one column: when the column's top is natural (non-persistent) leaves or a mushroom cap, or,
+     * before the town is built (nothing of ours stands yet), a log. Roofs and log walls of a built town are never
+     * touched. Leaves that hung on a removed trunk are taken too (up to 6 blocks out, like leaf decay), so no crown is
+     * left floating and nothing decays into dropped saplings and sticks later.
+     * Returns blocks removed, or -1 when the tick's time ran out (the column is simply done again next tick).
      */
-    private static int clearColumn(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z) {
+    private static int clearColumn(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, boolean preBuild, long deadline) {
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
         m.set(x, top, z);
         BlockState first = level.getBlockState(m);
         int snowY = first.is(Blocks.SNOW) ? top : Integer.MIN_VALUE;
         if (snowY == Integer.MIN_VALUE && level.getBlockState(m.above()).is(Blocks.SNOW)) snowY = top + 1; // thin snow is not in the heightmap
         if (first.is(Blocks.SNOW) || first.isAir()) { m.setY(--top); first = level.getBlockState(m); }
+        boolean treeTop = naturalLeaves(first) || first.is(Blocks.RED_MUSHROOM_BLOCK) || first.is(Blocks.BROWN_MUSHROOM_BLOCK)
+                || (preBuild && first.is(net.minecraft.tags.BlockTags.LOGS));
         int removed = 0;
-        try {
-        if (!naturalLeaves(first) && !first.is(Blocks.RED_MUSHROOM_BLOCK) && !first.is(Blocks.BROWN_MUSHROOM_BLOCK)) {
-            // not a tree top (a roof, a branch log...): only take natural leaves out of this column, so no crowns are left
-            // floating once their trunks are gone; leaves placed by blueprints are persistent and stay
-            for (int y = top; y > top - 40; y--) {
-                m.setY(y);
-                BlockState st = level.getBlockState(m);
+        List<BlockPos> logs = new java.util.ArrayList<>();
+        for (int y = top; y > top - 40; y--) {
+            if (System.nanoTime() > deadline) return -1;
+            m.setY(y);
+            BlockState st = level.getBlockState(m);
+            if (st.isAir()) continue;
+            if (!treeTop) {
+                // not a tree top (a roof...): only natural leaves come out of this column
                 if (naturalLeaves(st) || st.is(Blocks.VINE)) {
                     level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
                     removed++;
                     if (level.getBlockState(m.above()).is(Blocks.SNOW)) level.setBlock(m.above(), Blocks.AIR.defaultBlockState(), FLAGS);
-                }
-                else if (st.is(Blocks.GRASS_BLOCK) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(Blocks.DIRT)) break;
+                } else if (st.is(Blocks.GRASS_BLOCK) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(Blocks.DIRT)) break;
+                continue;
             }
-            return removed;
-        }
-        for (int y = top; y > top - 40; y--) {
-            m.setY(y);
-            BlockState st = level.getBlockState(m);
-            if (st.isAir()) continue;
             if (!treePart(st)) {
                 if (st.is(Blocks.DIRT) && level.getBlockState(m.above()).isAir()) level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
                 break;
             }
+            if (st.is(net.minecraft.tags.BlockTags.LOGS)) logs.add(m.immutable());
             level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
             removed++;
         }
+        if (!logs.isEmpty()) removed += dropHangingLeaves(level, logs);
+        if (removed > 0 && snowY != Integer.MIN_VALUE) {
+            m.set(x, snowY, z);
+            if (level.getBlockState(m).is(Blocks.SNOW) && !level.getBlockState(m.below()).isFaceSturdy(level, m.below(), net.minecraft.core.Direction.UP))
+                level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+        }
         return removed;
-        } finally {
-            // a snow layer that sat on leaves would otherwise float where the crown was
-            if (removed > 0 && snowY != Integer.MIN_VALUE) {
-                m.setY(snowY);
-                if (level.getBlockState(m).is(Blocks.SNOW) && !level.getBlockState(m.below()).isFaceSturdy(level, m.below(), net.minecraft.core.Direction.UP))
-                    level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
+    }
+
+    /** Natural leaves within 6 steps of the removed logs (through other leaves), and the snow on them. */
+    private static int dropHangingLeaves(ServerLevel level, List<BlockPos> logs) {
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        java.util.Map<BlockPos, Integer> dist = new java.util.HashMap<>();
+        for (BlockPos l : logs) { queue.add(l); dist.put(l, 0); }
+        int removed = 0;
+        while (!queue.isEmpty() && dist.size() < 4000) {
+            BlockPos p = queue.poll();
+            int d = dist.get(p);
+            if (d >= 6) continue;
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+                BlockPos q = p.relative(dir);
+                if (dist.containsKey(q) || level.getChunkSource().getChunkNow(q.getX() >> 4, q.getZ() >> 4) == null) continue;
+                BlockState st = level.getBlockState(q);
+                if (!naturalLeaves(st)) continue;
+                dist.put(q, d + 1);
+                level.setBlock(q, Blocks.AIR.defaultBlockState(), FLAGS);
+                removed++;
+                if (level.getBlockState(q.above()).is(Blocks.SNOW)) level.setBlock(q.above(), Blocks.AIR.defaultBlockState(), FLAGS);
+                queue.add(q);
             }
         }
+        return removed;
     }
 
     // ---------------------------------------------------------------- levelling (before the town is built)
@@ -356,6 +388,7 @@ public final class TownBuilder {
         long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int lastChunk = -1;
+        boolean firstCol = true;
         while (s.flatCursor < total && System.nanoTime() < deadline) {
             int ci = s.flatCursor >> 8;
             ChunkPos cp = chunks.get(ci);
@@ -372,7 +405,8 @@ public final class TownBuilder {
             int natural = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
             int target = d <= rf ? s.flatY : (int) Math.round(s.flatY + (natural - s.flatY) * ((d - rf) / FLAT_FALLOFF));
             target = Math.max(natural - depth, Math.min(natural + depth, target));
-            flatColumn(level, m, x, z, natural, target);
+            if (!flatColumn(level, m, x, z, natural, target, firstCol ? Long.MAX_VALUE : deadline)) { s.flatCursor--; break; }
+            firstCol = false;
         }
         data.setDirty();
         if (s.flatCursor >= total) {
@@ -404,18 +438,20 @@ public final class TownBuilder {
         return Blocks.DIRT.defaultBlockState();
     }
 
-    private static void flatColumn(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int top, int target) {
-        if (top == target) return;
+    /** false when the tick's time ran out (the column is done again next tick; cutting and filling are repeatable). */
+    private static boolean flatColumn(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int top, int target, long deadline) {
+        if (top == target) return true;
         m.set(x, top, z);
         BlockState surf = level.getBlockState(m);
-        if (!surf.getFluidState().isEmpty() || !cuttable(surf) || surf.isAir()) return; // water, a structure, or nothing to stand on
+        if (!surf.getFluidState().isEmpty() || !cuttable(surf) || surf.isAir()) return true; // water, a structure, or nothing to stand on
         BlockState cover = cover(surf), fill = filler(cover);
         if (top > target) {
             for (int y = top + 2; y > target; y--) { // +2: plants and snow on top
+                if (System.nanoTime() > deadline) return false;
                 m.setY(y);
                 BlockState st = level.getBlockState(m);
                 if (st.isAir()) continue;
-                if (!cuttable(st)) return; // something built: leave the rest of this column
+                if (!cuttable(st)) return true; // something built: leave the rest of this column
                 level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
             }
             m.setY(target);
@@ -424,15 +460,17 @@ public final class TownBuilder {
             m.setY(top);
             level.setBlock(m, fill, FLAGS);
             for (int y = top + 1; y <= target; y++) {
+                if (System.nanoTime() > deadline) return false;
                 m.setY(y);
                 BlockState st = level.getBlockState(m);
-                if (!st.isAir() && !(st.canBeReplaced() && st.getFluidState().isEmpty())) return;
+                if (!st.isAir() && !(st.canBeReplaced() && st.getFluidState().isEmpty())) return true;
                 level.setBlock(m, y == target ? cover : fill, FLAGS);
             }
             m.setY(target + 1);
             BlockState above = level.getBlockState(m);
             if (above.canBeReplaced() && above.getFluidState().isEmpty() && !above.isAir()) level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS);
         }
+        return true;
     }
 
     private static void nextBuilding(KingdomsData data, KingdomsData.State s) {
