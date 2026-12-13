@@ -18,7 +18,8 @@
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261212-01 | NPC Kingdoms add-on เฟส 3 (raid การทูต สงคราม) | built | claude/project-thread-517jou | Claude | 2026-12-12 |
 | PLAN-20261213-01 | เตรียมพื้นที่เมืองแบบใหม่: เลี่ยงสิ่งปลูกสร้าง เคลียร์และเกลี่ยพื้นทั้งเขตสร้าง | done | claude/project-thread-517jou | Claude | 2026-12-13 |
-| PLAN-20261213-03 | ถนนเข้าตึก ไฟในเมือง อุดช่องกำแพง | draft | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261213-04 | งานเก็บหลังจบทุกเฟส (dev/sacottish) | draft | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261213-03 | ถนนเข้าตึก ไฟในเมือง อุดช่องกำแพง | building | claude/project-thread-517jou | Claude | 2026-12-13 |
 | PLAN-20261213-02 | NPC Kingdoms เฟส 4: ตระกูล = faction, หน้าจอบริหาร, การเติบโต 5 ขั้น | building | claude/project-thread-517jou | Claude | 2026-12-13 |
 | PLAN-20261212-02 | บอร์ดประกาศอาณาจักร: โมเดลใหม่ + UI กระดานติดใบประกาศ | built | claude/project-thread-517jou | Claude | 2026-12-12 |
 | PLAN-20261211-03 | NPC Kingdoms add-on เฟส 1 (รากฐาน) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
