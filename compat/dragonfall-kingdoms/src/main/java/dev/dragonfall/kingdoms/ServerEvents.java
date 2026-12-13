@@ -106,6 +106,7 @@ public final class ServerEvents {
         StructureProbe.clearCache();
         Raids.clear();
         Caravans.clear();
+        Tiers.clear();
         synchronized (deniedHalls) {
             deniedHalls.clear();
         }
@@ -174,6 +175,7 @@ public final class ServerEvents {
             safe("caravans", () -> Caravans.tick(level, data));
             safe("caravan cleanup", () -> Caravans.cleanOrphans(level));
             safe("families", () -> Family.tick(level.getServer(), data));
+            safe("tiers", () -> Tiers.tick(level.getServer(), data));
             safe("rule", () -> Rule.tick(level, data));
         }
         if (t % 100 == 35) safe("battles", () -> Raids.battleTick(level, data));

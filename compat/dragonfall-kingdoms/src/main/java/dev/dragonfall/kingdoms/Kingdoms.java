@@ -18,7 +18,7 @@ public final class Kingdoms {
     public static int blocksToLeave(Hit hit, BlockPos pos) {
         if (hit.state().landReady()) return LandPlanner.blocksToLeave(hit.state(), pos);
         double dx = pos.getX() - hit.state().center.getX(), dz = pos.getZ() - hit.state().center.getZ();
-        return Math.max(1, (int) Math.ceil(hit.def().territoryRadius() - Math.sqrt(dx * dx + dz * dz)) + 1);
+        return Math.max(1, (int) Math.ceil(Tiers.territory(hit.def(), hit.state()) - Math.sqrt(dx * dx + dz * dz)) + 1);
     }
 
     /** Places every kingdom that has no site yet. Returns how many were placed. */
@@ -109,9 +109,10 @@ public final class Kingdoms {
                 }
                 continue;
             }
-            Zone z = d <= def.coreRadius() ? Zone.CORE
-                    : d <= def.territoryRadius() ? Zone.TERRITORY
-                    : d <= def.territoryRadius() + def.bufferRadius() ? Zone.BUFFER : null;
+            int core = Tiers.core(def, s), land = Tiers.territory(def, s);
+            Zone z = d <= core ? Zone.CORE
+                    : d <= land ? Zone.TERRITORY
+                    : d <= land + def.bufferRadius() ? Zone.BUFFER : null;
             if (z != null && d < bestD) {
                 bestD = d;
                 best = new Hit(def, s, z);

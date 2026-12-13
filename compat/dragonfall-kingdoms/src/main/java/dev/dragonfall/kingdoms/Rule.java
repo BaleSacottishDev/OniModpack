@@ -28,7 +28,7 @@ public final class Rule {
         long now = level.getGameTime();
         for (KingdomsData.State s : data.kingdoms.values()) {
             KingdomDef def = KingdomDefs.get(s.id);
-            if (def == null || !s.placed() || !s.built) continue;
+            if (def == null || !s.placed() || !s.ready()) continue;
             if (s.ruler != null && !Family.online(server, data, s.ruler).isEmpty()) {
                 s.rulerSeen = System.currentTimeMillis();
                 data.setDirty();

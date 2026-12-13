@@ -78,7 +78,8 @@ public final class TownBuilder {
         }
         // a new town (kingdoms.20): everything above its ground level is cleared and the ground levelled over the
         // whole build area, then leaves left hanging at its edge come off, then the buildings go up
-        if (s.buildIndex == 0 && s.blockCursor == 0 && KConfig.FLATTEN_DEPTH.get() > 0) {
+        // an upgrade (kingdoms.26) prepares the wider ring the same way before its new buildings go up
+        if ((s.buildIndex == 0 && s.blockCursor == 0 || s.prepInner > 0 && s.blockCursor == 0) && KConfig.FLATTEN_DEPTH.get() > 0) {
             if (!s.flattened) {
                 prepStep(level, data, s, def);
                 return;
@@ -90,6 +91,7 @@ public final class TownBuilder {
         }
         if (s.buildIndex >= s.layout.size()) {
             s.built = true;
+            s.prepInner = 0;
             data.setDirty();
             // building litter (saplings, sticks, flowers, seeds, blocks) is swept up now and every minute for 8 minutes;
             // what monsters drop is left alone
@@ -377,7 +379,12 @@ public final class TownBuilder {
 
     /** Flat out to just past the outermost building and its slope ring; then a slope back to the natural ground. */
     private static int flatRadius(KingdomDef def) {
-        return Math.max(24, def.coreRadius() - 4 + BLEND);
+        return flatRadius(def, 3);
+    }
+
+    /** The same for a town tier (kingdoms.26): a city or capital levels a wider ring. */
+    static int flatRadius(KingdomDef def, int tier) {
+        return Math.max(24, Tiers.core(def, tier) - 4 + BLEND);
     }
 
     // ---------------------------------------------------------------- site preparation (kingdoms.20)
@@ -401,9 +408,19 @@ public final class TownBuilder {
         return flatRadius(def) + FLAT_FALLOFF;
     }
 
+    private static double farCorner(ChunkPos cp, BlockPos c) {
+        double dx = Math.max(Math.abs(cp.getMinBlockX() - c.getX()), Math.abs(cp.getMaxBlockX() - c.getX()));
+        double dz = Math.max(Math.abs(cp.getMinBlockZ() - c.getZ()), Math.abs(cp.getMaxBlockZ() - c.getZ()));
+        return Math.hypot(dx, dz);
+    }
+
+    static int prepRadius(KingdomDef def, int tier) {
+        return flatRadius(def, tier) + FLAT_FALLOFF;
+    }
+
     /** Building litter on the ground of the build area (not what players threw, not monster drops). */
     static int sweep(ServerLevel level, KingdomsData.State s, KingdomDef def) {
-        int r = prepRadius(def) + 8;
+        int r = prepRadius(def, s.tier) + 8;
         var box = new net.minecraft.world.phys.AABB(s.center).inflate(r, 96, r);
         int n = 0;
         for (var item : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) {
@@ -444,7 +461,7 @@ public final class TownBuilder {
      * below are filled; the slope ring then leans back to the natural ground. Nothing is dropped as items.
      */
     private static void prepStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        int rf = flatRadius(def), rr = rf + FLAT_FALLOFF;
+        int rf = flatRadius(def, s.tier), rr = rf + FLAT_FALLOFF;
         if (s.flatY == Integer.MIN_VALUE) {
             Integer y = townLevel(level, s.center, rf);
             if (y == null) return; // its sample chunks are still generating
@@ -463,6 +480,7 @@ public final class TownBuilder {
             int ci = s.flatCursor >> 8;
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
+                if (s.prepInner > 0 && farCorner(cp, s.center) <= s.prepInner) { s.flatCursor = (ci + 1) << 8; s.prepCol = -1; continue; } // the old town
                 level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
                 if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) break; // wait for it to generate
                 lastChunk = ci;
@@ -470,7 +488,7 @@ public final class TownBuilder {
             int local = s.flatCursor & 255;
             int x = cp.getMinBlockX() + (local & 15), z = cp.getMinBlockZ() + (local >> 4);
             double d = Math.hypot(x - s.center.getX(), z - s.center.getZ());
-            if (d > rr) { s.flatCursor++; s.prepCol = -1; continue; }
+            if (d > rr || d <= s.prepInner || !s.guards.isEmpty() && s.guarded(x, z)) { s.flatCursor++; s.prepCol = -1; continue; }
             int kept = s.keepOut.isEmpty() ? Integer.MIN_VALUE : s.keptTop(x, z);
             if (s.prepCol != s.flatCursor) {
                 // a new column: where its ground is, where it should be, and what tops it
@@ -576,7 +594,7 @@ public final class TownBuilder {
      * worked inner to outer, twice, within the tick's time budget.
      */
     private static void edgeLeavesStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        int rr = prepRadius(def), ro = rr + 7;
+        int rr = prepRadius(def, s.tier), ro = rr + 7;
         List<ChunkPos> chunks = clearChunks(s.center, ro);
         int total = chunks.size() * 256 * 2;
         long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
@@ -596,7 +614,7 @@ public final class TownBuilder {
             int x = cp.getMinBlockX() + (local & 15), z = cp.getMinBlockZ() + (local >> 4);
             s.clearCursor++;
             double d = Math.hypot(x - s.center.getX(), z - s.center.getZ());
-            if (d <= rr - 1 || d > ro || s.keptOut(x, z)) continue;
+            if (d <= rr - 1 || d > ro || s.keptOut(x, z) || s.guarded(x, z)) continue;
             int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
             for (int y = top; y > top - 40; y--) {
                 m.set(x, y, z);

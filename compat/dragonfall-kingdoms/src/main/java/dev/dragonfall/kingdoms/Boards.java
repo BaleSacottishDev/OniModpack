@@ -45,7 +45,7 @@ public final class Boards {
 
     /** Places missing boards of a built town whose chunks are loaded and keeps their look current. Called from the NPC upkeep. */
     static void ensure(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        if (!s.placed() || !s.built) return;
+        if (!s.placed() || !s.ready()) return;
         Block board = DragonfallKingdoms.NOTICE_BOARD.get();
         // forget boards that are gone (only checked where the chunk is loaded)
         s.boards.entrySet().removeIf(e -> NpcManager.loaded(level, e.getKey()) && !level.getBlockState(e.getKey()).is(board));
@@ -466,7 +466,8 @@ public final class Boards {
                 .line(t("treasury", Economy.treasuryBand(s, def)))
                 .line(t("stocks", Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material"))))
                 .line(t("mood", s.satisfaction, s.taxRate))
-                .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)));
+                .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)))
+                .line(t("tier_line", Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier), s.tier));
         if (foe != null) ov.line(t("at_war", foe.name()).withStyle(ChatFormatting.RED));
         ov.side(t("side_you")).item(new ItemStack(Items.NAME_TAG), t("you", st.label(), rep));
         if (pk.service > 0) ov.item(new ItemStack(Items.EXPERIENCE_BOTTLE), t("services", pk.service));
@@ -507,6 +508,28 @@ public final class Boards {
                         }
                     })
                     .done("town", actions));
+            {
+                Component why = Tiers.blocker(data, s, def);
+                int to = s.tier + 1;
+                E up = new E("upgrade", t("upgrade")).tag(Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier))
+                        .line(t("upgrade_desc"));
+                if (s.tier < Tiers.MAX) {
+                    up.line(t("upgrade_to", Component.translatable("manage.dragonfall_kingdoms.tier." + to)))
+                            .line(t("upgrade_need", Tiers.prosperityNeed(to), Tiers.armyNeed(def, to), Tiers.cost(to), Tiers.waitDays(s)))
+                            .line(t("upgrade_have", s.prosperity, s.army, s.treasury))
+                            .side(t("side_cost")).item(coinIcon(Tiers.cost(to)), t("spurs", Tiers.cost(to)));
+                }
+                if (why != null) up.line(why.copy().withStyle(ChatFormatting.DARK_RED));
+                up.primary(t("btn_upgrade"), why == null, () -> {
+                    if (Tiers.start(player.getServer(), data, s, def, false))
+                        player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.upgrade_started", def.name()));
+                    else {
+                        Component w = Tiers.blocker(data, s, def);
+                        if (w != null) player.sendSystemMessage(w);
+                    }
+                });
+                town.add(up.done("town", actions));
+            }
             town.add(new E("taxrate", t("tax_rate")).tag(t("tag_percent", s.baseTax))
                     .line(t("tax_now", s.baseTax))
                     .primary(t("tax_up"), s.baseTax < 150, () -> Rule.setTax(data, s, s.baseTax + 10))

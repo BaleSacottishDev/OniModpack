@@ -53,3 +53,4 @@ v0.12.1 merge main v0.11.5 (dice faces) into Blessings; client test re-run on ne
 v0.12.5 outdoor spawn balance: Born habitats/groups, Bones 20/10/20, Graveyard hordes disabled
 v0.14.0-kingdoms.24 NPC kingdoms phase 4a: families (Recruits factions) + management screen (backslash key, FTB Quests link)
 v0.14.0-kingdoms.25 town site search on a background worker (kingdoms.24 client test: 40-78 s server ticks on a new world)
+v0.14.0-kingdoms.26 NPC kingdoms phase 4b round 1: town tiers 3-5 (upgrade ring levelling, more buildings, larger land); structure checks on the add-on's own throttled thread

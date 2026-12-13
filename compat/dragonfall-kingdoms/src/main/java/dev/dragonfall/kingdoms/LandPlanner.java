@@ -47,9 +47,10 @@ public final class LandPlanner {
             this.def = def;
             this.taken = taken;
             int cfg = KConfig.LAND_CHUNKS.get();
-            double r = def.territoryRadius() / 16.0;
-            this.target = cfg > 0 ? cfg : (int) Math.round(Math.PI * r * r);
-            this.maxDist = def.territoryRadius() * 2.0;
+            int land = Tiers.territory(def, s);
+            double r = land / 16.0;
+            this.target = cfg > 0 ? cfg * land * land / Math.max(1, def.territoryRadius() * def.territoryRadius()) : (int) Math.round(Math.PI * r * r);
+            this.maxDist = land * 2.0;
         }
     }
 
@@ -69,6 +70,17 @@ public final class LandPlanner {
     public static void start(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
         Set<Long> taken = new HashSet<>();
         for (KingdomsData.State o : data.kingdoms.values()) if (o != s) taken.addAll(o.land);
+        // a growing town's land stops short of player colonies (kingdoms.26); land it already had stays
+        for (int[] g : s.guards) {
+            int cr = (g[2] >> 4) + 1;
+            for (int x = (g[0] >> 4) - cr; x <= (g[0] >> 4) + cr; x++)
+                for (int z = (g[1] >> 4) - cr; z <= (g[1] >> 4) + cr; z++) {
+                    long l = ChunkPos.asLong(x, z);
+                    if (s.land.contains(l)) continue;
+                    double dx = Math.max(Math.abs((x << 4) + 8 - g[0]) - 8, 0), dz = Math.max(Math.abs((z << 4) + 8 - g[1]) - 8, 0);
+                    if (dx * dx + dz * dz <= (double) g[2] * g[2]) taken.add(l);
+                }
+        }
         Search sr = new Search(s, def, taken);
         // the town itself always belongs to the kingdom, whatever the terrain under it
         sr.forced.add(new ChunkPos(s.center).toLong());
@@ -160,7 +172,7 @@ public final class LandPlanner {
         ChunkPos c = new ChunkPos(s.center);
         for (long l : s.land) {
             ChunkPos p = new ChunkPos(l);
-            if (sr.forced.contains(l) || Math.hypot((p.x - c.x) * 16.0, (p.z - c.z) * 16.0) <= sr.def.coreRadius()) s.core.add(l);
+            if (sr.forced.contains(l) || Math.hypot((p.x - c.x) * 16.0, (p.z - c.z) * 16.0) <= Tiers.core(sr.def, s)) s.core.add(l);
         }
         rebuildBorder(s, sr.def);
         data.setDirty();

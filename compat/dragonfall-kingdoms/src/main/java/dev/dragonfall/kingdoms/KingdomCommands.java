@@ -56,6 +56,9 @@ public final class KingdomCommands {
                         .then(Commands.literal("colony").executes(KingdomCommands::raidColony))
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
                                 .executes(KingdomCommands::raid).then(Commands.literal("live").executes(KingdomCommands::raidLive)))))
+                .then(Commands.literal("grow").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::grow)
+                                .then(Commands.literal("ready").executes(KingdomCommands::growReady))))
                 .then(Commands.literal("refresh").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::refresh)))
                 .then(Commands.literal("caravan").requires(s -> s.hasPermission(2))
@@ -526,6 +529,34 @@ public final class KingdomCommands {
     }
 
     /** Boards, paths and soldier names of a loaded town, without waiting for a player to walk in. */
+    /** Admin test: the next tier now, without its conditions, wait or cost. */
+    private static int grow(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        if (!s.built || s.prepInner > 0 || !Tiers.start(c.getSource().getServer(), data, s, def, true)) {
+            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.grow_failed", def.id()));
+            return 0;
+        }
+        c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.grow_started", def.id(), s.tier + 1), true);
+        return 1;
+    }
+
+    /** Admin test: give the town what the next tier needs (prosperity, army, treasury, no wait), so its ruler can press the button. */
+    private static int growReady(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        int to = Math.min(Tiers.MAX, s.tier + 1);
+        s.prosperity = Math.max(s.prosperity, Tiers.prosperityNeed(to));
+        s.army = Math.max(s.army, Tiers.armyNeed(def, to));
+        s.treasury = Math.max(s.treasury, Tiers.cost(to));
+        s.lastUpgradeDay = 0;
+        data.setDirty();
+        c.getSource().sendSuccess(() -> Component.literal(def.id() + ": ready for tier " + to + " (prosperity " + s.prosperity + ", army " + s.army + ", treasury " + s.treasury + ")"), true);
+        return 1;
+    }
+
     private static int refresh(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         KingdomDef def = def(c);
         ServerLevel level = c.getSource().getServer().overworld();

@@ -99,6 +99,22 @@ public final class KingdomsData extends SavedData {
         public boolean lairsScanned;
         /** Gate boards that already got their path (kingdoms.11). */
         public final java.util.Set<Long> paved = new java.util.HashSet<>();
+        /** Town tier 1-5 (kingdoms.26). Towns saved before tiers existed are tier 3. */
+        public int tier = 3;
+        public long lastUpgradeDay;
+        /** While an upgrade levels a wider ring: columns closer than this are left alone. 0 = level everything. */
+        public int prepInner;
+        /** Player colonies a growing town keeps clear of: x, z, radius. */
+        public final List<int[]> guards = new ArrayList<>();
+        /** Built, or built and growing (an upgrade keeps the old town working: NPCs, boards, sieges). */
+        public boolean ready() { return built || prepInner > 0; }
+        public boolean guarded(int x, int z) {
+            for (int[] g : guards) {
+                long dx = x - g[0], dz = z - g[1];
+                if (dx * dx + dz * dz <= (long) g[2] * g[2]) return true;
+            }
+            return false;
+        }
         // a running siege (not saved: a restart ends it)
         public UUID siegeBy;
         public int siegeKills;
@@ -174,6 +190,12 @@ public final class KingdomsData extends SavedData {
             t.put("lairs", lr);
             t.putBoolean("lairsScanned", lairsScanned);
             t.putLongArray("paved2", paved.stream().mapToLong(Long::longValue).toArray());
+            t.putInt("tier", tier);
+            t.putLong("lastUpgradeDay", lastUpgradeDay);
+            t.putInt("prepInner", prepInner);
+            int[] ga = new int[guards.size() * 3];
+            for (int i = 0; i < guards.size(); i++) System.arraycopy(guards.get(i), 0, ga, i * 3, 3);
+            t.putIntArray("guards", ga);
             return t;
         }
 
@@ -230,6 +252,11 @@ public final class KingdomsData extends SavedData {
             }
             s.lairsScanned = t.getBoolean("lairsScanned");
             for (long v : t.getLongArray("paved2")) s.paved.add(v);
+            if (t.contains("tier")) s.tier = Math.max(1, Math.min(5, t.getInt("tier")));
+            s.lastUpgradeDay = t.getLong("lastUpgradeDay");
+            s.prepInner = t.getInt("prepInner");
+            int[] ga = t.getIntArray("guards");
+            for (int i = 0; i + 2 < ga.length; i += 3) s.guards.add(new int[] {ga[i], ga[i + 1], ga[i + 2]});
             return s;
         }
 

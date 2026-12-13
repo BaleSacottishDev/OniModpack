@@ -166,8 +166,21 @@ public final class StructureProbe {
         ChunkGenerator gen = level.getChunkSource().getGenerator();
         var biomes = structure.biomes();
         java.util.function.Predicate<Holder<Biome>> ok = biomes::contains;
+        long t0 = System.nanoTime();
         StructureStart s = structure.generate(level.registryAccess(), gen, gen.getBiomeSource(), level.getChunkSource().randomState(),
                 level.getStructureManager(), seed, p, 0, level, ok);
+        // on the add-on's own thread: rest as long as the work took, so the check uses at most half a core and
+        // world generation for the players keeps up (kingdoms.26)
+        if (Thread.currentThread().getName().startsWith("Dragonfall-Kingdoms-Planner")) {
+            long ms = Math.min(500, (System.nanoTime() - t0) / 1_000_000);
+            if (ms > 0) {
+                try {
+                    Thread.sleep(ms);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
         return s.isValid() ? s : null;
     }
 

@@ -71,6 +71,9 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue RULER_SHARE;
     public static final ModConfigSpec.IntValue RULER_VACANCY_DAYS;
     public static final ModConfigSpec.IntValue UNREST_DAYS;
+    public static final ModConfigSpec.BooleanValue GROWTH;
+    public static final ModConfigSpec.IntValue GROW_DAYS_RULED, GROW_DAYS_NPC, COLONY_GAP;
+    public static final ModConfigSpec.IntValue T4_PROSPERITY, T4_TREASURY, T4_ARMY, T5_PROSPERITY, T5_TREASURY, T5_ARMY;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -163,6 +166,18 @@ public final class KConfig {
         RULER_SHARE = b.comment("Percent of the kingdom's daily income that goes to its player ruler").defineInRange("rulerShare", 10, 0, 100);
         RULER_VACANCY_DAYS = b.comment("Real days a player ruler may stay away before the throne falls vacant").defineInRange("rulerVacancyDays", 14, 1, 365);
         UNREST_DAYS = b.comment("Unhappy days in a row under a player ruler before a rebellion can break out").defineInRange("unrestDays", 3, 1, 365);
+        b.pop();
+        b.push("growth");
+        GROWTH = b.comment("Towns grow through tiers 3 (town) -> 4 (city) -> 5 (capital): a wider levelled ring, more buildings, more land").define("enabled", true);
+        GROW_DAYS_RULED = b.comment("Days (counted while the server runs) a player-ruled town waits between upgrades").defineInRange("daysRuled", 50, 0, 100000);
+        GROW_DAYS_NPC = b.comment("Days an NPC town waits between upgrades").defineInRange("daysNpc", 100, 0, 100000);
+        COLONY_GAP = b.comment("A growing town's land and levelling stop this many blocks short of a player colony").defineInRange("colonyGap", 32, 0, 1000);
+        T4_PROSPERITY = b.comment("Tier 4: prosperity needed").defineInRange("tier4Prosperity", 60, 0, 100000);
+        T4_TREASURY = b.comment("Tier 4: spurs the upgrade costs from the treasury").defineInRange("tier4Treasury", 2000, 0, 100000000);
+        T4_ARMY = b.comment("Tier 4: army needed, percent of the kingdom's starting army").defineInRange("tier4ArmyPercent", 120, 0, 10000);
+        T5_PROSPERITY = b.comment("Tier 5: prosperity needed").defineInRange("tier5Prosperity", 85, 0, 100000);
+        T5_TREASURY = b.comment("Tier 5: spurs the upgrade costs from the treasury").defineInRange("tier5Treasury", 6000, 0, 100000000);
+        T5_ARMY = b.comment("Tier 5: army needed, percent of the kingdom's starting army").defineInRange("tier5ArmyPercent", 150, 0, 10000);
         b.pop();
         b.push("dragons");
         DRAGON_FRIENDLY_FIRE_GUARD = b.comment("Tamed Ice and Fire dragons do no direct damage to their owner's team, recruits and pets").define("friendlyFireGuard", true);

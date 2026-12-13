@@ -105,7 +105,7 @@ public final class TownPlanner {
                     while (!stepNow(Integer.MAX_VALUE)) {
                         // keep going until a site is chosen
                     }
-                }, net.minecraft.Util.backgroundExecutor());
+                }, Workers.PLANNER);
             }
             if (!job.isDone()) return false;
             try {
@@ -534,6 +534,74 @@ public final class TownPlanner {
             first = false;
         }
         return out;
+    }
+
+    /**
+     * More buildings for a town that moves up a tier (kingdoms.26): placed nearest first around the buildings it
+     * already has, in the ring between inner and the new limit, clear of the road cross, kept-out structures and guarded colonies. A
+     * blueprint level the style lacks falls back to the next lower one.
+     */
+    public static List<KingdomsData.Planned> layoutMore(ServerLevel level, KingdomDef def, BlockPos center, List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut,
+                                                       List<KingdomsData.Planned> existing, List<String> paths, int inner, int limit) {
+        var registries = level.registryAccess();
+        List<int[]> used = new ArrayList<>();
+        for (int i = 0; i < existing.size(); i++) {
+            KingdomsData.Planned p = existing.get(i);
+            int[] sz = Blueprints.size(def.style(), p.blueprint(), registries);
+            if (sz == null) continue;
+            int ring = i == 0 ? HALL_RING : 0;
+            int x = p.origin().getX(), z = p.origin().getZ();
+            used.add(new int[] {x - ring, z - ring, x + sz[0] - 1 + ring, z + sz[2] - 1 + ring});
+        }
+        List<int[]> candidates = new ArrayList<>();
+        for (int dx = -limit; dx <= limit; dx += 4)
+            for (int dz = -limit; dz <= limit; dz += 4)
+                if (dx * dx + dz * dz <= limit * limit && dx * dx + dz * dz >= inner * inner) candidates.add(new int[] {dx, dz});
+        candidates.sort((a, b) -> Integer.compare(a[0] * a[0] + a[1] * a[1], b[0] * b[0] + b[1] * b[1]));
+        List<KingdomsData.Planned> out = new ArrayList<>();
+        for (String want : paths) {
+            String path = want;
+            int[] size = Blueprints.size(def.style(), path, registries);
+            while (size == null) {
+                String lower = lowerLevel(path);
+                if (lower == null) break;
+                path = lower;
+                size = Blueprints.size(def.style(), path, registries);
+            }
+            if (size == null) continue;
+            boolean placed = false;
+            for (int[] c : candidates) {
+                int minX = center.getX() + c[0] - size[0] / 2;
+                int minZ = center.getZ() + c[1] - size[2] / 2;
+                int maxX = minX + size[0] - 1, maxZ = minZ + size[2] - 1;
+                if (!inside(center, minX, minZ, maxX, maxZ, limit)) continue;
+                if (minX <= center.getX() + ROAD_HALF && maxX >= center.getX() - ROAD_HALF
+                        || minZ <= center.getZ() + ROAD_HALF && maxZ >= center.getZ() - ROAD_HALF) continue;
+                boolean clash = false;
+                for (int[] u : used) {
+                    if (minX - GAP <= u[2] && maxX + GAP >= u[0] && minZ - GAP <= u[3] && maxZ + GAP >= u[1]) { clash = true; break; }
+                }
+                if (!clash) for (var b : keepOut) {
+                    if (minX - GAP <= b.maxX() && maxX + GAP >= b.minX() && minZ - GAP <= b.maxZ() && maxZ + GAP >= b.minZ()) { clash = true; break; }
+                }
+                if (clash) continue;
+                used.add(new int[] {minX, minZ, maxX, maxZ});
+                out.add(new KingdomsData.Planned(path, new BlockPos(minX, UNSET_Y, minZ)));
+                placed = true;
+                break;
+            }
+            if (!placed) DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: no room for {} in {} (upgrade)", path, def.id());
+        }
+        return out;
+    }
+
+    /** "x/baker3" -> "x/baker2"; null at level 1 or without a number. */
+    private static String lowerLevel(String path) {
+        int end = path.length(), i = end;
+        while (i > 0 && Character.isDigit(path.charAt(i - 1))) i--;
+        if (i == end) return null;
+        int lvl = Integer.parseInt(path.substring(i));
+        return lvl <= 1 ? null : path.substring(0, i) + (lvl - 1);
     }
 
     /** The central square (citysquare / towncenter): sits beside the town hall, on the road cross, where the roads meet it. */

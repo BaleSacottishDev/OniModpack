@@ -187,6 +187,11 @@ public final class Economy {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raid day failed: {}", ex.toString());
         }
         try {
+            Tiers.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: growth day failed: {}", ex.toString());
+        }
+        try {
             Threats.daily(server, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: threat day failed: {}", ex.toString());
