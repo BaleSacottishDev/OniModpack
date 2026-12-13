@@ -82,3 +82,9 @@
 - ไฟล์: addon (Family, Manage, net/ManageView, net/ManageAction, BoardScreen โหมดบริหาร, ClientSetup ปุ่ม `\`, Reputation/Economy/Rule/Boards/KingdomCommands ใช้ id ตระกูล, KConfig colonyInBuffer -50, lang), tools/gen_quests.py, quests, keybindings.txt, docs/KEYBINDS.md, docs/KINGDOMS.md, ci/client-test.txt
 - เซิร์ฟในเครื่อง: บูตผ่าน, วันจำลอง 3 วันไม่มี error, family tick ไม่ทำอะไรเมื่อ Recruits ยังอ่าน faction ไม่ได้ (คืน null) และยุบตระกูลเมื่อหายไป 3 รอบติดเท่านั้น
 - ต้องตรวจในเกม: หน้าจอบริหาร, ลิงก์ FTB Quests, การเข้า/ออก/ยุบ/เปลี่ยนชื่อ faction (ต้องมีผู้เล่นจริง)
+
+รอบ 2 4a (2026-12-13): kingdoms.25
+- CI client test ของ kingdoms.24 ไม่ผ่าน (ข้อ vampire race / race temperature) เพราะตอนสร้างโลกใหม่การหาที่ตั้งเมืองทำให้ server tick เดียวค้าง 40.8 วินาที (ModernFix watchdog) และเช็กสิ่งปลูกสร้างใช้ 9-78 วินาทีต่อจุด ผู้เล่นทดสอบจึงไม่ถึง 1200 tick ภายในเวลาทดสอบ ปัญหานี้มีมาตั้งแต่ kingdoms.20 (client test ไม่ได้รันตั้งแต่ v0.12.5)
+- แก้: SiteSearch รันบน `Util.backgroundExecutor()` (server thread แค่รอผล), StructureProbe cache เป็น ConcurrentHashMap + งบเวลาเป็น ThreadLocal และเช็กต่อ tick ได้แบบ resumable ถ้าเรียกจาก server thread, cache structure set เผยแพร่ทั้งก้อน
+- เซิร์ฟในเครื่อง (โลกใหม่): 4 เมืองวางที่เดิม ไม่มี "Can't keep up" ไม่มี slow tick, tick query 0.1 ms
+- agent_check: ผ่าน

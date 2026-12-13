@@ -85,12 +85,44 @@ public final class TownPlanner {
             this.spacing = KConfig.MIN_KINGDOM_SPACING.get();
         }
 
+        private int probeTicks;
+        private long probeStart;
+
         public KingdomDef def() { return def; }
 
-        /** Tries up to n ground candidates, or one structure check. Returns true when the search is finished. */
+        private java.util.concurrent.CompletableFuture<Void> job;
+        private volatile boolean async;
+
+        /**
+         * Called every tick on the server thread: the search itself (terrain noise for ~160 spots and the structures
+         * near the best ones, a minute of work on a slow machine) runs on a background worker, so the game keeps its
+         * tick rate. Returns true when the search is finished.
+         */
         public boolean step(int n) {
+            if (job == null) {
+                async = true;
+                job = java.util.concurrent.CompletableFuture.runAsync(() -> {
+                    while (!stepNow(Integer.MAX_VALUE)) {
+                        // keep going until a site is chosen
+                    }
+                }, net.minecraft.Util.backgroundExecutor());
+            }
+            if (!job.isDone()) return false;
+            try {
+                job.join();
+            } catch (Exception ex) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: site search for {} failed: {}", def.id(), ex.toString());
+                done = true;
+            }
+            return true;
+        }
+
+        /** Tries up to n ground candidates, or one structure check. Returns true when the search is finished. */
+        private boolean stepNow(int n) {
             if (probed >= 0) return probeStep();
-            for (int k = 0; k < n && !done; k++) {
+            // ground checks sample the terrain noise (~50-100 ms each on a slow machine): stop after 20 ms, at least one per tick
+            long until = System.nanoTime() + 20_000_000L;
+            for (int k = 0; k < n && !done && (k == 0 || System.nanoTime() < until); k++) {
                 // still only broken ground after the normal tries: keep looking, in a ring widened by a quarter each side
                 boolean extra = tries >= ATTEMPTS;
                 if (tries++ >= (bestRough > 3.0 || cands.isEmpty() ? ATTEMPTS * 3 : ATTEMPTS)) { done = true; break; }
@@ -126,8 +158,20 @@ public final class TownPlanner {
             return false;
         }
 
-        /** One candidate (best first): structures in its build area, nudged away from them. */
+        /** One candidate per call, within a 30 ms budget: an unfinished check simply runs again next tick (the work done is cached). */
         private boolean probeStep() {
+            if (async) return probeStepNow(); // on the background worker: no tick to keep short
+            StructureProbe.budget(System.nanoTime() + 30_000_000L);
+            try {
+                return probeStepNow();
+            } catch (StructureProbe.Pending p) {
+                return false;
+            } finally {
+                StructureProbe.budget(Long.MAX_VALUE);
+            }
+        }
+
+        private boolean probeStepNow() {
             int r = buildRadius(def);
             if (probed >= cands.size()) {
                 // nothing clear: the best site, with the structures' boxes kept out of the work
@@ -137,12 +181,15 @@ public final class TownPlanner {
                 note = "no clear site, keeping out of " + keepOut.size() + " structure pieces";
                 return true;
             }
-            Cand c = cands.get(probed++);
+            Cand c = cands.get(probed);
             StringBuilder why = new StringBuilder();
             long t0 = System.nanoTime();
+            if (probeTicks++ == 0) probeStart = t0;
             BlockPos at = nudge(c.pos().getX(), c.pos().getZ(), c.pos().getY(), c.rough(), c.extra(), true, why);
-            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: structure check for {} candidate {}: {} ({}, {} ms)", def.id(), probed,
-                    at == null ? "not clear" : "clear", why.length() == 0 ? "nothing in the way" : why, (System.nanoTime() - t0) / 1_000_000);
+            probed++;
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: structure check for {} candidate {}: {} ({}, {} ticks, {} ms)", def.id(), probed,
+                    at == null ? "not clear" : "clear", why.length() == 0 ? "nothing in the way" : why, probeTicks, (System.nanoTime() - probeStart) / 1_000_000);
+            probeTicks = 0;
             if (at == null) return false;
             result = at;
             note = why.toString();
@@ -286,18 +333,19 @@ public final class TownPlanner {
         return (double) sum / pairs;
     }
 
-    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
-    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets;
+    private static volatile List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
+    private static volatile List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets;
 
     /** Structure sets that hold a village (vanilla tag or a "village" id): a town never goes on top of one. */
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets(ServerLevel level) {
         if (villageSets == null) {
-            villageSets = new ArrayList<>();
+            List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets = new ArrayList<>();
             level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
                 boolean village = h.value().structures().stream().anyMatch(e -> e.structure().is(net.minecraft.tags.StructureTags.VILLAGE)
                         || e.structure().unwrapKey().map(k -> k.location().getPath().contains("village")).orElse(false));
                 if (village) villageSets.add(h);
             });
+            TownPlanner.villageSets = villageSets;
         }
         return villageSets;
     }
@@ -319,7 +367,7 @@ public final class TownPlanner {
     /** Structure sets with at least one above-ground structure (villages, outposts, mod ruins), cached per server. */
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets(ServerLevel level) {
         if (surfaceSets == null) {
-            surfaceSets = new ArrayList<>();
+            List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets = new ArrayList<>();
             level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
                 boolean surface = h.value().structures().stream().anyMatch(e -> {
                     var step = e.structure().value().step();
@@ -327,6 +375,7 @@ public final class TownPlanner {
                 });
                 if (surface) surfaceSets.add(h);
             });
+            TownPlanner.surfaceSets = surfaceSets; // published whole: the site search runs on a background thread
         }
         return surfaceSets;
     }

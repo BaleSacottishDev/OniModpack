@@ -39,7 +39,28 @@ public final class StructureProbe {
 
     /** Structures narrower than this on both axes are not avoided (blocks). */
     static final int SMALL_SPAN = 24;
-    private static final Map<Long, List<Hit>> CACHE = new HashMap<>();
+    private static final Map<Long, List<Hit>> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Thrown when the time budget ran out before every nearby structure was worked out. What was worked out stays
+     * cached, so calling again next tick picks up where it stopped (a first check on a new world loads hundreds of
+     * structure templates and took over a minute in one tick on a slow machine).
+     */
+    public static final class Pending extends RuntimeException {
+        Pending() {
+            super("structure probe continues next tick", null, false, false);
+        }
+    }
+
+    // per thread: the site search may run on a background worker while the server thread probes too
+    private static final ThreadLocal<long[]> BUDGET = ThreadLocal.withInitial(() -> new long[] {Long.MAX_VALUE, 0});
+
+    /** Limits the next calls on this thread to a time budget (nanoTime deadline); Long.MAX_VALUE = no limit. */
+    public static void budget(long deadlineNanos) {
+        long[] b = BUDGET.get();
+        b[0] = deadlineNanos;
+        b[1] = 0;
+    }
 
     static void clearCache() {
         CACHE.clear();
@@ -70,6 +91,8 @@ public final class StructureProbe {
                         for (int pz = cz - rc; pz <= cz + rc; pz++)
                             if (placement.isStructureChunk(state, px, pz)) collect(level, si, set, new ChunkPos(px, pz), seed, x, z, r, groundY, out);
                 }
+            } catch (Pending p) {
+                throw p;
             } catch (Exception ex) {
                 // an odd placement or structure type of some mod: that set is skipped, the town keeps its other checks
                 DragonfallKingdoms.LOG.debug("[Dragonfall] kingdoms: structure probe skipped a set: {}", ex.toString());
@@ -82,6 +105,10 @@ public final class StructureProbe {
         long key = p.toLong() * 31 + si;
         List<Hit> all = CACHE.get(key);
         if (all == null) {
+            // out of time: stop here, but always work out at least one structure per call so the check moves on
+            long[] budget = BUDGET.get();
+            if (budget[1] != 0 && System.nanoTime() > budget[0]) throw new Pending();
+            budget[1] = 1;
             all = new ArrayList<>();
             StructureStart start = start(level, set, p, seed);
             if (start != null) {

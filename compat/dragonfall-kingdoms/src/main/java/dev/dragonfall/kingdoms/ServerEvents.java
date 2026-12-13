@@ -116,21 +116,27 @@ public final class ServerEvents {
         MinecraftServer server = e.getServer();
         ServerLevel level = server.overworld();
         KingdomsData data = KingdomsData.get(server);
+        long t0 = System.nanoTime();
         if (pendingAutoPlace) autoPlaceStep(server, data);
+        slow("site search", t0);
         if (data.kingdoms.isEmpty()) return;
         checkNewColonies(server, data);
         removeDeniedHalls(server);
+        long t1 = System.nanoTime();
         try {
             LandPlanner.tick(level, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: land search failed: {}", ex.toString());
             LandPlanner.clear();
         }
+        slow("land search", t1);
+        long t2 = System.nanoTime();
         try {
             TownBuilder.tick(level, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: builder failed: {}", ex.toString());
         }
+        slow("builder", t2);
         int t = server.getTickCount();
         if (t % 40 == 0) {
             for (KingdomsData.State s : data.kingdoms.values()) {
@@ -175,6 +181,12 @@ public final class ServerEvents {
     }
 
     private static final java.util.Map<String, Long> lastError = new java.util.HashMap<>();
+
+    /** Logs a phase of the add-on's tick that took over 250 ms (finding what makes a new world lag). */
+    private static void slow(String what, long since) {
+        long ms = (System.nanoTime() - since) / 1_000_000;
+        if (ms > 250) DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} tick {} ms", what, ms);
+    }
 
     private static void safe(String what, Runnable r) {
         try {
