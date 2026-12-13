@@ -74,7 +74,7 @@ public final class TownBuilder {
 
     /** A built town that still has gaps by its gates to wall, streets to pave or lamps to set (kingdoms.29). */
     private static boolean finishing(KingdomsData.State s) {
-        return !s.demolish.isEmpty() || s.gatesTier >= 4 && (s.fortVersion < 2 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
+        return !s.demolish.isEmpty() || s.gatesTier >= 4 && (s.fortVersion < 3 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
     }
 
     private static void step(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
@@ -85,9 +85,9 @@ public final class TownBuilder {
         if (s.built) {
             // kingdoms.29/30: gates of an older version get the gaps beside them filled (also on slopes), and a
             // capital's old city gates come down
-            if (s.gatesTier >= 4 && s.fortVersion < 2) {
+            if (s.gatesTier >= 4 && s.fortVersion < 3) {
                 int retired = Tiers.retireOldForts(level, s, def);
-                s.fortVersion = 2;
+                s.fortVersion = 3;
                 s.walled = false;
                 s.wallCursor = 0;
                 if (retired > 0) { s.streetsDone = false; s.streetCursor = 0; }
@@ -267,7 +267,7 @@ public final class TownBuilder {
             if (size == null) continue;
             int gx = p.origin().getX() + size[0] / 2 - s.center.getX(), gz = p.origin().getZ() + size[2] / 2 - s.center.getZ();
             boolean ns = Blueprints.rotated(bp); // the gate line runs along x for a turned gate, along z otherwise
-            for (int a = -1; a <= 1; a++)
+            for (int a = -3; a <= 3; a++) // the full depth of the gate and its towers (kingdoms.31)
                 for (int t = 3; t <= 10; t++)
                     for (int sg : new int[] {-1, 1})
                         out.add(ns ? new int[] {gx + sg * t, gz + a, 0} : new int[] {gx + a, gz + sg * t, 0});
@@ -312,13 +312,20 @@ public final class TownBuilder {
                 if (x >= b.minX() && x <= b.maxX() && z >= b.minZ() && z <= b.maxZ()) { inside = s.layout.get(i).blueprint().contains("walls/") ? 1 : 2; break; }
             }
             if (inside == 2) continue;
-            int g = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
             int ref = s.flatY != Integer.MIN_VALUE ? s.flatY : s.center.getY() - 1;
+            // the ground under any overhang: the battlements on top of a gate or tower reach over the edge of its
+            // footprint, so the top block there is part of the tower and the gap below it was never walled (kingdoms.31)
+            int g = Math.min(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, ref + 12);
+            m.set(x, g, z);
+            // skip air and anything built above wall height (an overhang), stop at natural ground or a low built block
+            while (g > ref - 16) {
+                BlockState here = level.getBlockState(m);
+                if (!here.isAir() && (natural(here) || g <= ref + WALL_HEIGHT + 1)) break;
+                m.setY(--g);
+            }
             // something built stands here already (a tower, the gate, or this wall from an earlier pass); natural
             // ground is walled at any height, so a gate on a slope gets no gap beside it (kingdoms.30)
-            m.set(x, g, z);
             if (!natural(level.getBlockState(m))) continue;
-            if (g > ref + 12) continue; // a hill top far above the town: leave it
             // foundation: the ground block and whatever is hollow under it
             for (int y = g, n = 0; n < 8; y--, n++) {
                 m.set(x, y, z);
@@ -329,6 +336,7 @@ public final class TownBuilder {
             int top = g + WALL_HEIGHT + (c[2] == 1 && ((c[0] + c[1]) & 1) == 0 ? 1 : 0);
             for (int y = g + 1; y <= top; y++) {
                 m.set(x, y, z);
+                if (!level.getBlockState(m).canBeReplaced()) break; // under a tower's battlements
                 if (level.setBlock(m, y > g + WALL_HEIGHT ? mat[2] : mat[1], FLAGS)) budget--;
             }
         }

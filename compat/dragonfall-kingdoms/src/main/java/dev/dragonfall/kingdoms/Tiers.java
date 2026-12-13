@@ -257,7 +257,7 @@ public final class Tiers {
             s.gatesTier = s.tier;
             s.walled = false;
             s.wallCursor = 0;
-            s.fortVersion = 2;
+            s.fortVersion = 3;
             s.streetsDone = false;
             s.streetCursor = 0;
             s.layout.addAll(forts);
@@ -292,7 +292,7 @@ public final class Tiers {
         List<KingdomsData.Planned> forts = fortifications(level, s, def, to);
         s.layout.addAll(forts);
         s.gatesTier = to;
-        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 2; }
+        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 3; }
         int retired = retireOldForts(level, s, def);
         s.streetsDone = false;
         s.streetCursor = 0;

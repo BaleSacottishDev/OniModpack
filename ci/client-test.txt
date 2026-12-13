@@ -58,3 +58,4 @@ v0.14.0-kingdoms.27 kingdoms: builder waits for neighbour chunks, planner thread
 v0.14.0-kingdoms.28 kingdoms: town gates and towers at tier 4, round town wall at tier 5 (MineColonies wall pieces, rotated blueprints), gate boards move to the new gates
 v0.14.0-kingdoms.29 kingdoms: paths from every building to the main roads, capital ring road, lamp posts (fence + lantern), walls fill the gaps beside the gates
 v0.14.0-kingdoms.30 old capital gates taken down, wall gaps on slopes, gates on town ground level
+v0.14.0-kingdoms.31 wall fills the gaps under gate and tower battlements
