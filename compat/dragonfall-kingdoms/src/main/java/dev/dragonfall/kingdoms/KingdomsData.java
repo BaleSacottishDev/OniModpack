@@ -44,6 +44,14 @@ public final class KingdomsData extends SavedData {
         public transient net.minecraft.world.level.block.state.BlockState prepCover;
 
         /** Inside (or one block next to) a structure piece the town must not touch. */
+        /** The highest top of the structure pieces kept out at (x, z), or Integer.MIN_VALUE where there are none. */
+        public int keptTop(int x, int z) {
+            int top = Integer.MIN_VALUE;
+            for (var b : keepOut)
+                if (x >= b.minX() - 1 && x <= b.maxX() + 1 && z >= b.minZ() - 1 && z <= b.maxZ() + 1) top = Math.max(top, b.maxY());
+            return top;
+        }
+
         public boolean keptOut(int x, int z) {
             for (var b : keepOut)
                 if (x >= b.minX() - 1 && x <= b.maxX() + 1 && z >= b.minZ() - 1 && z <= b.maxZ() + 1) return true;

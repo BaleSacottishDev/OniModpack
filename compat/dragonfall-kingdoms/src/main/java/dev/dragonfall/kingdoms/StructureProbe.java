@@ -86,9 +86,15 @@ public final class StructureProbe {
             StructureStart start = start(level, set, p, seed);
             if (start != null) {
                 String id = start.getStructure() == null ? "?" : level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure()) + "";
-                BoundingBox whole = start.getBoundingBox();
-                // a small structure (a camp, a grave, a well) is levelled with the town; only big ones are avoided
-                if (whole.getXSpan() >= SMALL_SPAN || whole.getZSpan() >= SMALL_SPAN)
+                // a small structure (a camp, a grave, a well) is levelled with the town; only big ones are avoided.
+                // Small = its pieces together cover less ground than SMALL_SPAN x SMALL_SPAN (a camp's tents may be
+                // spread wide, but each is tiny)
+                long area = 0;
+                for (StructurePiece piece : start.getPieces()) {
+                    BoundingBox b = piece.getBoundingBox();
+                    area += (long) b.getXSpan() * b.getZSpan();
+                }
+                if (area >= (long) SMALL_SPAN * SMALL_SPAN)
                     for (StructurePiece piece : start.getPieces()) all.add(new Hit(id, piece.getBoundingBox()));
             }
             if (CACHE.size() > 20000) CACHE.clear();
