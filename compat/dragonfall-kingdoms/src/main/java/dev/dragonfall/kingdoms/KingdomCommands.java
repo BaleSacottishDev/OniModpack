@@ -215,7 +215,10 @@ public final class KingdomCommands {
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.your_dues", pk.debt, pk.daysOwed, pk.service, KConfig.NOBLE_SERVICE.get()), false);
         }
         if (src.hasPermission(2) && s != null && s.placed()) {
-            src.sendSuccess(() -> Component.literal("center " + s.center.toShortString() + ", built " + s.buildIndex + "/" + s.layout.size()), false);
+            String stage = s.built ? "done" : !s.flattened && (s.buildIndex == 0 || s.prepInner > 0) ? "levelling ground"
+                    : !s.cleared && (s.buildIndex == 0 || s.prepInner > 0) ? "clearing leaves"
+                    : s.buildIndex < s.layout.size() ? "building" : s.tier >= 5 && !s.walled ? "building the wall" : "finishing";
+            src.sendSuccess(() -> Component.literal("center " + s.center.toShortString() + ", tier " + s.tier + ", built " + s.buildIndex + "/" + s.layout.size() + " (" + stage + ")"), false);
         }
         return 1;
     }
@@ -534,8 +537,13 @@ public final class KingdomCommands {
         KingdomDef def = def(c);
         KingdomsData data = KingdomsData.get(c.getSource().getServer());
         KingdomsData.State s = data.state(def.id());
-        if (!s.built || s.prepInner > 0 || !Tiers.start(c.getSource().getServer(), data, s, def, true)) {
-            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.grow_failed", def.id()));
+        // the exact reason (kingdoms.28), not one message for all of them
+        Component why = !s.placed() ? Component.translatable("cmd.dragonfall_kingdoms.grow_unplaced")
+                : s.tier >= Tiers.MAX ? Component.translatable("tier.dragonfall_kingdoms.max")
+                : Tiers.busy(s) ? Component.translatable("tier.dragonfall_kingdoms.building") : null;
+        if (why != null || !Tiers.start(c.getSource().getServer(), data, s, def, true)) {
+            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.grow_failed", def.id(),
+                    why != null ? why : Component.translatable("tier.dragonfall_kingdoms.building")));
             return 0;
         }
         c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.grow_started", def.id(), s.tier + 1), true);

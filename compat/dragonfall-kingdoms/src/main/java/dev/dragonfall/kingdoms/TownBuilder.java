@@ -20,6 +20,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Pastes a kingdom's buildings a few hundred blocks per tick. Progress (building index + block cursor)
@@ -89,6 +90,10 @@ public final class TownBuilder {
                 return;
             }
         }
+        if (s.buildIndex >= s.layout.size() && s.tier >= 5 && s.gatesTier >= 5 && !s.walled) {
+            wallStep(level, data, s, def);
+            return;
+        }
         if (s.buildIndex >= s.layout.size()) {
             s.built = true;
             s.prepInner = 0;
@@ -113,7 +118,9 @@ public final class TownBuilder {
             nextBuilding(data, s);
             return;
         }
-        int sx = bp.getSizeX(), sz = bp.getSizeZ();
+        boolean rot = Blueprints.rotated(p.blueprint());
+        int sx0 = bp.getSizeX(), sz0 = bp.getSizeZ();
+        int sx = rot ? sz0 : sx0, sz = rot ? sx0 : sz0;
         // keep the footprint's chunks loaded and wait (without blocking) until they are generated
         // (plus the slope ring around it, or the third pass would load chunks on the main thread)
         int minCX = (p.origin().getX() - BLEND) >> 4, maxCX = (p.origin().getX() + sx - 1 + BLEND) >> 4;
@@ -153,9 +160,14 @@ public final class TownBuilder {
             if (state == null) continue;
             boolean late = needsSupport(state);
             if ((pass == 0) == late) continue;
-            BlockPos pos = p.origin().offset(info.getPos());
+            BlockPos rel = info.getPos();
+            if (rot) { // a quarter turn clockwise: (x, z) -> (sizeZ-1-z, x)
+                rel = new BlockPos(sz0 - 1 - rel.getZ(), rel.getY(), rel.getX());
+                state = state.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
+            }
+            BlockPos pos = p.origin().offset(rel);
             if (!s.keepOut.isEmpty() && s.keptOut(pos.getX(), pos.getZ())) continue;
-            if (place(level, pos, state, info, info.getPos().getY() == 0)) budget--;
+            if (place(level, pos, state, info, rel.getY() == 0)) budget--;
         }
         long tLoop = System.nanoTime() - tB;
         // third pass: slope the ground around the footprint so buildings don't stand on cliffs or pillars
@@ -177,6 +189,87 @@ public final class TownBuilder {
         }
         data.setDirty();
         if (s.blockCursor >= n * 2 + ring(sx, sz).length) nextBuilding(data, s);
+    }
+
+    // ---------------------------------------------------------------- the capital's wall (kingdoms.28)
+
+    static final int WALL_HEIGHT = 5;
+    private static final Map<Integer, int[][]> WALL_COLS = new java.util.HashMap<>();
+
+    /** Columns of a 3-wide ring of radius r (x, z, 1 on the outer band), in order round the circle; the roads stay open. */
+    private static synchronized int[][] wallColumns(int r) {
+        return WALL_COLS.computeIfAbsent(r, k -> {
+            java.util.List<int[]> out = new java.util.ArrayList<>();
+            for (int x = -k - 2; x <= k + 2; x++) {
+                for (int z = -k - 2; z <= k + 2; z++) {
+                    double d = Math.hypot(x, z);
+                    if (d < k - 1.5 || d >= k + 1.5 || Math.abs(x) <= 2 || Math.abs(z) <= 2) continue;
+                    out.add(new int[] {x, z, d >= k + 0.5 ? 1 : 0});
+                }
+            }
+            out.sort(java.util.Comparator.comparingDouble(c -> Math.atan2(c[1], c[0])));
+            return out.toArray(new int[0][]);
+        });
+    }
+
+    /** {foundation, wall, battlement} in the town's style. */
+    private static BlockState[] wallBlocks(String style) {
+        return switch (style) {
+            case "medievaldarkoak" -> new BlockState[] {Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), Blocks.DEEPSLATE_BRICKS.defaultBlockState()};
+            case "nordic" -> new BlockState[] {Blocks.COBBLESTONE.defaultBlockState(), Blocks.SPRUCE_LOG.defaultBlockState(), Blocks.SPRUCE_LOG.defaultBlockState()};
+            default -> new BlockState[] {Blocks.COBBLESTONE.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState()};
+        };
+    }
+
+    /**
+     * Builds the wall between the gate and tower pieces a little at a time: 3 blocks thick, WALL_HEIGHT high above the
+     * ground, battlements on the outer side, a foundation down to solid ground. Leaves out building footprints,
+     * kept-out structures and the area round player colonies.
+     */
+    private static void wallStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        int r = Tiers.gateRadius(def, s.tier);
+        int[][] cols = wallColumns(r);
+        if (s.wallCursor >= cols.length) {
+            s.walled = true;
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished its town wall (radius {})", s.id, r);
+            return;
+        }
+        List<net.minecraft.world.level.levelgen.structure.BoundingBox> boxes = Tiers.layoutBoxes(level, s, def);
+        BlockState[] mat = wallBlocks(def.style());
+        int budget = KConfig.BLOCKS_PER_TICK.get();
+        long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
+        long lastChunk = Long.MIN_VALUE;
+        int cx = s.center.getX(), cz = s.center.getZ();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        while (s.wallCursor < cols.length && budget > 0 && System.nanoTime() < deadline) {
+            int[] c = cols[s.wallCursor];
+            int x = cx + c[0], z = cz + c[1];
+            long ck = ChunkPos.asLong(x >> 4, z >> 4);
+            if (ck != lastChunk) {
+                if (!readyAround(level, new ChunkPos(x >> 4, z >> 4))) break;
+                lastChunk = ck;
+            }
+            s.wallCursor++;
+            if (s.keptOut(x, z) || s.guarded(x, z)) continue;
+            boolean inside = false;
+            for (var b : boxes) if (x >= b.minX() && x <= b.maxX() && z >= b.minZ() && z <= b.maxZ()) { inside = true; break; }
+            if (inside) continue;
+            int g = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            // foundation: the ground block and whatever is hollow under it
+            for (int y = g, n = 0; n < 8; y--, n++) {
+                m.set(x, y, z);
+                BlockState here = level.getBlockState(m);
+                if (n > 0 && !here.canBeReplaced() && here.getFluidState().isEmpty()) break;
+                if (level.setBlock(m, mat[0], FLAGS)) budget--;
+            }
+            int top = g + WALL_HEIGHT + (c[2] == 1 && ((c[0] + c[1]) & 1) == 0 ? 1 : 0);
+            for (int y = g + 1; y <= top; y++) {
+                m.set(x, y, z);
+                if (level.setBlock(m, y > g + WALL_HEIGHT ? mat[2] : mat[1], FLAGS)) budget--;
+            }
+        }
+        data.setDirty();
     }
 
     private static final int BLEND = 5;
@@ -746,8 +839,9 @@ public final class TownBuilder {
                     break;
             }
         } else if (ns.equals("minecolonies") && (path.startsWith("blockhut") || path.equals("blockconstructiontape")
-                || path.equals("blockwaypoint") || path.contains("decorationcontroller") || path.equals("blockpostbox"))) {
-            // colony-only blocks would need a real colony
+                || path.equals("blockwaypoint") || path.contains("decorationcontroller") || path.equals("blockpostbox")
+                || path.startsWith("gate_"))) {
+            // colony-only blocks would need a real colony; kingdom gates (gate_iron / gate_wood) stay open
             state = Blocks.AIR.defaultBlockState();
         }
         if (level.getBlockState(pos) == state) return false;

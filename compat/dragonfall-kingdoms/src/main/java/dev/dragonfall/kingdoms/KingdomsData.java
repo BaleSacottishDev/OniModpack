@@ -104,6 +104,10 @@ public final class KingdomsData extends SavedData {
         public long lastUpgradeDay;
         /** While an upgrade levels a wider ring: columns closer than this are left alone. 0 = level everything. */
         public int prepInner;
+        /** Highest tier whose gates and towers were added to the layout (kingdoms.28), and the tier-5 town wall. */
+        public int gatesTier;
+        public boolean walled;
+        public int wallCursor;
         /** Player colonies a growing town keeps clear of: x, z, radius. */
         public final List<int[]> guards = new ArrayList<>();
         /** Built, or built and growing (an upgrade keeps the old town working: NPCs, boards, sieges). */
@@ -193,6 +197,9 @@ public final class KingdomsData extends SavedData {
             t.putInt("tier", tier);
             t.putLong("lastUpgradeDay", lastUpgradeDay);
             t.putInt("prepInner", prepInner);
+            t.putInt("gatesTier", gatesTier);
+            t.putBoolean("walled", walled);
+            t.putInt("wallCursor", wallCursor);
             int[] ga = new int[guards.size() * 3];
             for (int i = 0; i < guards.size(); i++) System.arraycopy(guards.get(i), 0, ga, i * 3, 3);
             t.putIntArray("guards", ga);
@@ -255,6 +262,9 @@ public final class KingdomsData extends SavedData {
             if (t.contains("tier")) s.tier = Math.max(1, Math.min(5, t.getInt("tier")));
             s.lastUpgradeDay = t.getLong("lastUpgradeDay");
             s.prepInner = t.getInt("prepInner");
+            s.gatesTier = t.getInt("gatesTier");
+            s.walled = t.getBoolean("walled");
+            s.wallCursor = t.getInt("wallCursor");
             int[] ga = t.getIntArray("guards");
             for (int i = 0; i + 2 < ga.length; i += 3) s.guards.add(new int[] {ga[i], ga[i + 1], ga[i + 2]});
             return s;

@@ -26,7 +26,14 @@ public final class Blueprints {
     /** sizes are kept forever: they are tiny and needed for every layout. */
     private static final Map<String, int[]> sizes = new LinkedHashMap<>();
 
+    /** "walls/gate/gate4@90": the piece is pasted turned a quarter clockwise (kingdoms.28). */
+    public static boolean rotated(String path) {
+        return path.endsWith("@90");
+    }
+
+    /** The unrotated blueprint; the caller turns it when {@link #rotated} says so. */
     public static synchronized Blueprint load(String style, String path, HolderLookup.Provider registries) {
+        if (rotated(path)) path = path.substring(0, path.length() - 3);
         int colon = path.indexOf(':');
         if (colon > 0) { style = path.substring(0, colon); path = path.substring(colon + 1); } // "medievaloak:decorations/misc/citysquare"
         String key = style + "/" + path;
@@ -63,6 +70,10 @@ public final class Blueprints {
 
     /** {sizeX, sizeY, sizeZ} or null when the blueprint is missing. */
     public static synchronized int[] size(String style, String path, HolderLookup.Provider registries) {
+        if (rotated(path)) {
+            int[] s = size(style, path.substring(0, path.length() - 3), registries);
+            return s == null ? null : new int[] {s[2], s[1], s[0]};
+        }
         int colon = path.indexOf(':');
         if (colon > 0) { style = path.substring(0, colon); path = path.substring(colon + 1); }
         String key = style + "/" + path;

@@ -109,6 +109,7 @@ public final class Tiers {
 
     /** Every couple of seconds: applies upgrades whose structure check finished. */
     public static void tick(MinecraftServer server, KingdomsData data) {
+        retrofit(server, data);
         if (PENDING.isEmpty()) return;
         var it = PENDING.entrySet().iterator();
         while (it.hasNext()) {
@@ -138,6 +139,98 @@ public final class Tiers {
         PENDING.clear();
     }
 
+    // ---------------------------------------------------------------- gates, towers and the wall (kingdoms.28)
+
+    /** Gates (and the tier-5 wall) stand on this circle round the centre, just inside the levelled ground. */
+    public static int gateRadius(KingdomDef def, int tier) {
+        return core(def, tier) - 3;
+    }
+
+    /** Ground boxes of every planned building (y ignored). */
+    public static List<BoundingBox> layoutBoxes(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        List<BoundingBox> out = new ArrayList<>();
+        for (KingdomsData.Planned p : s.layout) {
+            int[] size = Blueprints.size(def.style(), p.blueprint(), level.registryAccess());
+            if (size == null) continue;
+            out.add(new BoundingBox(p.origin().getX(), -64, p.origin().getZ(), p.origin().getX() + size[0] - 1, 320, p.origin().getZ() + size[2] - 1));
+        }
+        return out;
+    }
+
+    /**
+     * MineColonies gate and tower pieces for a city (tier 4: a gate on each road with a tower either side) or a
+     * capital (tier 5: the same on the wider circle plus 12 towers along the wall). The dwarves borrow the medieval
+     * oak stone pieces (their style has none); the illagers use the nordic palisade. Pieces that would land on a
+     * building, a kept-out structure or near a player colony are left out.
+     */
+    static List<KingdomsData.Planned> fortifications(ServerLevel level, KingdomsData.State s, KingdomDef def, int tier) {
+        List<KingdomsData.Planned> out = new ArrayList<>();
+        if (tier < 4) return out;
+        String gate, tower;
+        if (def.style().equals("nordic")) {
+            gate = "walls/palisade/palisade_gate";
+            tower = "walls/palisade/palisade_corner";
+        } else {
+            String pre = def.style().equals("truedwarven") ? "medievaloak:" : "";
+            gate = pre + "walls/gate/gate" + tier;
+            tower = pre + "walls/tower/tower" + tier;
+        }
+        List<BoundingBox> used = layoutBoxes(level, s, def);
+        used.addAll(s.keepOut);
+        for (int[] g : s.guards) used.add(new BoundingBox(g[0] - g[2], -64, g[1] - g[2], g[0] + g[2], 320, g[1] + g[2]));
+        int r = gateRadius(def, tier), cx = s.center.getX(), cz = s.center.getZ();
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int[] d : dirs) {
+            boolean ns = d[0] == 0; // a gate's passage runs east-west as drawn; north and south gates are turned
+            int gx = cx + d[0] * r, gz = cz + d[1] * r;
+            add(level, def, out, used, gate + (ns ? "@90" : ""), gx, gz);
+            for (int k : new int[] {-7, 7}) add(level, def, out, used, tower, gx + (ns ? k : 0), gz + (ns ? 0 : k));
+        }
+        if (tier >= 5) {
+            for (int i = 0; i < 12; i++) {
+                double a = Math.toRadians(15 + 30 * i);
+                add(level, def, out, used, tower, cx + (int) Math.round(r * Math.cos(a)), cz + (int) Math.round(r * Math.sin(a)));
+            }
+        }
+        return out;
+    }
+
+    private static void add(ServerLevel level, KingdomDef def, List<KingdomsData.Planned> out, List<BoundingBox> used, String path, int x, int z) {
+        int[] size = Blueprints.size(def.style(), path, level.registryAccess());
+        if (size == null) return;
+        int ox = x - size[0] / 2, oz = z - size[2] / 2;
+        BoundingBox box = new BoundingBox(ox, -64, oz, ox + size[0] - 1, 320, oz + size[2] - 1);
+        for (BoundingBox b : used) {
+            if (b.intersects(box)) {
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {}: no room for {} at {} {}", def.id(), path, x, z);
+                return;
+            }
+        }
+        used.add(box);
+        out.add(new KingdomsData.Planned(path, new net.minecraft.core.BlockPos(ox, TownPlanner.UNSET_Y, oz)));
+    }
+
+    /** Towns that reached tier 4-5 before kingdoms.28 get their gates, towers and wall now (no new world needed). */
+    private static void retrofit(MinecraftServer server, KingdomsData data) {
+        ServerLevel level = server.overworld();
+        for (KingdomsData.State s : data.kingdoms.values()) {
+            if (!s.placed() || s.tier < 4 || s.gatesTier >= s.tier || !s.built || s.prepInner > 0 || PENDING.containsKey(s.id)) continue;
+            KingdomDef def = KingdomDefs.get(s.id);
+            if (def == null) continue;
+            List<KingdomsData.Planned> forts = fortifications(level, s, def, s.tier);
+            s.gatesTier = s.tier;
+            if (s.tier >= 5) { s.walled = false; s.wallCursor = 0; }
+            s.layout.addAll(forts);
+            // the ring is levelled already: build straight away, the town keeps working meanwhile
+            s.flattened = true;
+            s.cleared = true;
+            s.prepInner = Math.max(1, core(def, s.tier) - 4);
+            s.built = false;
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {}: adding {} gate and tower pieces{} to the tier {} town", s.id, forts.size(), s.tier >= 5 ? " and the town wall" : "", s.tier);
+        }
+    }
+
     private static void apply(MinecraftServer server, KingdomsData data, KingdomsData.State s, KingdomDef def, List<StructureProbe.Hit> hits, Job job) {
         ServerLevel level = server.overworld();
         int from = s.tier, to = from + 1;
@@ -155,6 +248,11 @@ public final class Tiers {
         s.lastUpgradeDay = Math.max(1, data.day);
         // the old town stays as it is; only the ring outside its buildings is levelled
         s.prepInner = Math.max(0, core(def, from) - 4);
+        // gates and towers first, so the new buildings keep clear of them
+        List<KingdomsData.Planned> forts = fortifications(level, s, def, to);
+        s.layout.addAll(forts);
+        s.gatesTier = to;
+        if (to >= 5) { s.walled = false; s.wallCursor = 0; }
         List<BoundingBox> avoid = new ArrayList<>(s.keepOut);
         for (int[] g : s.guards) avoid.add(new BoundingBox(g[0] - g[2], -64, g[1] - g[2], g[0] + g[2], 320, g[1] + g[2]));
         List<KingdomsData.Planned> more = TownPlanner.layoutMore(level, def, s.center, avoid, s.layout, extraBuildings(def, to), s.prepInner * 3 / 4, core(def, to) - 4);
@@ -168,8 +266,8 @@ public final class Tiers {
         s.clearCursor = 0;
         data.setDirty();
         LandPlanner.start(level, data, s, def);
-        DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} upgraded to tier {} ({} new buildings, {} more structure pieces kept out, {} colonies guarded, {} ms check)",
-                s.id, to, more.size(), added, s.guards.size(), (System.nanoTime() - job.started()) / 1_000_000);
+        DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} upgraded to tier {} ({} gate/tower pieces, {} new buildings, {} more structure pieces kept out, {} colonies guarded, {} ms check)",
+                s.id, to, forts.size(), more.size(), added, s.guards.size(), (System.nanoTime() - job.started()) / 1_000_000);
         Economy.newsAll(server, data, Component.translatable("news.dragonfall_kingdoms.upgraded", def.name(),
                 Component.translatable("manage.dragonfall_kingdoms.tier." + to)).withStyle(ChatFormatting.GOLD));
     }

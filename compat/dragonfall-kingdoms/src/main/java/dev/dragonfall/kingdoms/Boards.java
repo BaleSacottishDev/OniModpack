@@ -49,6 +49,8 @@ public final class Boards {
         Block board = DragonfallKingdoms.NOTICE_BOARD.get();
         // forget boards that are gone (only checked where the chunk is loaded)
         s.boards.entrySet().removeIf(e -> NpcManager.loaded(level, e.getKey()) && !level.getBlockState(e.getKey()).is(board));
+        int r = gateBoardRadius(def, s.tier);
+        if (s.built) moveGateBoards(level, data, s, r);
         refreshLook(level, s, def);
         pave(level, data, s);
         boolean hasHall = s.boards.containsValue(true);
@@ -67,7 +69,6 @@ public final class Boards {
             }
         }
         if (gates < 4) {
-            int r = Math.max(24, Math.min(def.coreRadius() - 10, 70));
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos want = s.center.relative(d, r);
                 boolean have = s.boards.entrySet().stream().anyMatch(e -> !e.getValue() && e.getKey().distSqr(want) < 30 * 30);
@@ -81,6 +82,31 @@ public final class Boards {
                 if (at == null) at = groundSpot(level, want, 0, 8, Integer.MIN_VALUE, 0);
                 if (at != null) place(level, data, s, def, at, false, d);
             }
+        }
+    }
+
+    /** Gate boards stand just inside the town gates of a city or capital, as before in smaller towns. */
+    static int gateBoardRadius(KingdomDef def, int tier) {
+        if (tier >= 4) return Tiers.gateRadius(def, tier) - 7;
+        return Math.max(24, Math.min(def.coreRadius() - 10, 70));
+    }
+
+    /** After a town grew (kingdoms.28): gate boards still at the old edge come down, new ones go up by the gates. */
+    private static void moveGateBoards(ServerLevel level, KingdomsData data, KingdomsData.State s, int r) {
+        Block board = DragonfallKingdoms.NOTICE_BOARD.get();
+        var it = s.boards.entrySet().iterator();
+        while (it.hasNext()) {
+            var e = it.next();
+            BlockPos pos = e.getKey();
+            if (e.getValue() || !NpcManager.loaded(level, pos)) continue;
+            double d = Math.hypot(pos.getX() - s.center.getX(), pos.getZ() - s.center.getZ());
+            if (Math.abs(d - r) <= 8) continue;
+            if (level.getBlockState(pos.above()).is(board)) level.removeBlock(pos.above(), false);
+            if (level.getBlockState(pos).is(board)) level.removeBlock(pos, false);
+            it.remove();
+            s.paved.remove(pos.asLong());
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: moved gate board of {} away from {} (town grew)", s.id, pos.toShortString());
         }
     }
 

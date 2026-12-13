@@ -389,5 +389,6 @@
   "tier.dragonfall_kingdoms.need_army": "Army too small: %s of %s.",
   "tier.dragonfall_kingdoms.need_treasury": "Not enough in the treasury: %s of %s spurs.",
   "cmd.dragonfall_kingdoms.grow_started": "%s: upgrade to tier %s started.",
-  "cmd.dragonfall_kingdoms.grow_failed": "%s can't start an upgrade (already a capital, building, or one is running)."
+  "cmd.dragonfall_kingdoms.grow_failed": "%s can't start an upgrade: %s",
+  "cmd.dragonfall_kingdoms.grow_unplaced": "The town has not been placed yet."
 }

@@ -389,5 +389,6 @@
   "tier.dragonfall_kingdoms.need_army": "กองทัพยังเล็กไป: %s จาก %s",
   "tier.dragonfall_kingdoms.need_treasury": "เงินในคลังไม่พอ: %s จาก %s spur",
   "cmd.dragonfall_kingdoms.grow_started": "%s: เริ่มอัปเกรดเป็นขั้น %s",
-  "cmd.dragonfall_kingdoms.grow_failed": "%s เริ่มอัปเกรดไม่ได้ (เป็นราชธานีแล้ว, ยังสร้างไม่เสร็จ หรือกำลังอัปเกรดอยู่)"
+  "cmd.dragonfall_kingdoms.grow_failed": "%s เริ่มอัปเกรดไม่ได้: %s",
+  "cmd.dragonfall_kingdoms.grow_unplaced": "เมืองยังไม่ถูกวางในโลก"
 }
