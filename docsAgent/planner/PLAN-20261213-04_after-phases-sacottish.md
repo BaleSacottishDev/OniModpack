@@ -38,6 +38,13 @@
 - R1: `dev/yermirr` อาจมีงานที่ชนกับ `pack/pack.toml` หรือ `mods.csv` ตอนรวมเข้า `main`
 - R2: ผู้เล่นใช้ TLauncher จะ import ไม่ครบ ต้องใช้ Prism + `.mrpack`
 
+## ไอเดียเก็บไว้ (ผู้ใช้สั่งเก็บไว้ก่อน 2026-12-13 ยังไม่อนุมัติ)
+
+- I1 ทหาร Recruits กินอัตโนมัติ: ทหารในดินแดนเมืองที่ตระกูลปกครองได้อาหารจากคลังอาหารของเมือง (hunger กลับเต็ม) ทุกไม่กี่นาที นอกดินแดนกินจากช่องตัวเองตามปกติ (Recruits: hunger 0-100, กินเมื่อ <50, ฟื้นเลือดเมื่อ >=70, morale ขึ้นเมื่ออิ่ม+เลือด >85%)
+- I2 บล็อก "คลังเสบียง": รับอาหารทุกชนิด แปลงเป็นค่าอาหารเมือง (State.food) มี item handler ให้ Create funnel/chute/รถไฟส่งเข้าได้ ต้องเช็กว่า Create ส่งเข้าโกดัง MineColonies ได้ไหม
+- I3 มอดกล่องเก็บของ: Ascendra (Forge 1.20.1) หาชื่อมอดเก็บของไม่เจอ (รายชื่อแบ่งหน้า) รอผู้ใช้ส่งรูป/ชื่อ; มีแผน Sophisticated Storage + Create Integration ของอีก thread (พักไว้)
+- I4 ไม่เพิ่มเผ่าเอลฟ์ เพิ่ม Epic Knights: Addon 2.5 (Modrinth `epic-knights-addon`, version ZLkRGFj6, NeoForge 1.21.1, ต้องการ Epic Knights ที่มี 10.17) เกราะเบาใน Epic Knights เดิม: gambeson, chainmail, rusted chainmail, เสื้อ brigandine + หมวก norman/shishak/kettlehat/barbute; Addon มี tunic, puff and slash 16 สี, chained gambeson, light cuman, scale (ยังไม่ได้แกะค่าป้องกัน)
+
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
 - Q1: T4 ให้ merge เข้า `dev/sacottish` ทันทีที่ kingdoms.29 ทดสอบผ่าน หรือรอรวมพร้อม T5 → **ตอบ: รอแก้ปัญหา (T5) ก่อน**
