@@ -180,7 +180,7 @@ public final class Boards {
      * and all the way in to the town centre (kingdoms.12). Only grass and dirt become path, so town floors and structures stay untouched.
      */
     /** One road column: dirt path on natural ground, a plank deck on water. */
-    private static void paveCell(ServerLevel level, KingdomsData.State s, BlockPos col, int refY) {
+    static void paveCell(ServerLevel level, KingdomsData.State s, BlockPos col, int refY) {
         if (s.keptOut(col.getX(), col.getZ())) return; // a structure's ground: the road just stops there
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
         if (Math.abs(top.getY() - refY) > 16) return;
@@ -207,7 +207,8 @@ public final class Boards {
             if (level.getBlockState(top.above()).canBeReplaced() && level.getBlockState(top.above()).getFluidState().isEmpty())
                 level.setBlock(top.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
-        level.setBlock(ground, net.minecraft.world.level.block.Blocks.DIRT_PATH.defaultBlockState(), 2);
+        KingdomDef kd = KingdomDefs.get(s.id);
+        level.setBlock(ground, TownRoads.road(kd == null ? "" : kd.style(), ground.getX(), ground.getZ()), 2);
     }
 
     /** The road all round the town hall (kingdoms.18 layout), joining the north road to the square. */

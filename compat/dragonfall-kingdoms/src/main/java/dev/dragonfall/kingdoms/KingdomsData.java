@@ -108,6 +108,11 @@ public final class KingdomsData extends SavedData {
         public int gatesTier;
         public boolean walled;
         public int wallCursor;
+        /** kingdoms.29: wall version (1 = gaps by the gates filled), streets (ring road, lamps) and paths to buildings. */
+        public int fortVersion;
+        public boolean streetsDone;
+        public int streetCursor;
+        public int roadsBuilt;
         /** Player colonies a growing town keeps clear of: x, z, radius. */
         public final List<int[]> guards = new ArrayList<>();
         /** Built, or built and growing (an upgrade keeps the old town working: NPCs, boards, sieges). */
@@ -200,6 +205,10 @@ public final class KingdomsData extends SavedData {
             t.putInt("gatesTier", gatesTier);
             t.putBoolean("walled", walled);
             t.putInt("wallCursor", wallCursor);
+            t.putInt("fortVersion", fortVersion);
+            t.putBoolean("streetsDone", streetsDone);
+            t.putInt("streetCursor", streetCursor);
+            t.putInt("roadsBuilt", roadsBuilt);
             int[] ga = new int[guards.size() * 3];
             for (int i = 0; i < guards.size(); i++) System.arraycopy(guards.get(i), 0, ga, i * 3, 3);
             t.putIntArray("guards", ga);
@@ -265,6 +274,10 @@ public final class KingdomsData extends SavedData {
             s.gatesTier = t.getInt("gatesTier");
             s.walled = t.getBoolean("walled");
             s.wallCursor = t.getInt("wallCursor");
+            s.fortVersion = t.getInt("fortVersion");
+            s.streetsDone = t.getBoolean("streetsDone");
+            s.streetCursor = t.getInt("streetCursor");
+            s.roadsBuilt = t.getInt("roadsBuilt");
             int[] ga = t.getIntArray("guards");
             for (int i = 0; i + 2 < ga.length; i += 3) s.guards.add(new int[] {ga[i], ga[i + 1], ga[i + 2]});
             return s;

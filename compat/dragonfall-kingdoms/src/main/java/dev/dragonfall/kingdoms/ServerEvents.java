@@ -107,6 +107,7 @@ public final class ServerEvents {
         Raids.clear();
         Caravans.clear();
         Tiers.clear();
+        TownRoads.clear();
         synchronized (deniedHalls) {
             deniedHalls.clear();
         }

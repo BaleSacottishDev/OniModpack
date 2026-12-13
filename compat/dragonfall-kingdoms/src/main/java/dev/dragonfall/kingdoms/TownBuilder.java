@@ -45,7 +45,7 @@ public final class TownBuilder {
             }
         }
         for (KingdomsData.State s : data.kingdoms.values()) {
-            if (!s.placed() || (s.built && (s.cleared || KConfig.CLEAR_RADIUS.get() <= 0))) continue;
+            if (!s.placed() || (s.built && (s.cleared || KConfig.CLEAR_RADIUS.get() <= 0) && !finishing(s))) continue;
             KingdomDef def = KingdomDefs.get(s.id);
             if (def == null) continue;
             int trigger = KConfig.BUILD_TRIGGER_DISTANCE.get();
@@ -72,8 +72,25 @@ public final class TownBuilder {
         return false;
     }
 
+    /** A built town that still has gaps by its gates to wall, streets to pave or lamps to set (kingdoms.29). */
+    private static boolean finishing(KingdomsData.State s) {
+        return s.gatesTier >= 4 && (s.fortVersion < 1 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
+    }
+
     private static void step(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
         if (s.built) {
+            // kingdoms.29: gates of an older version get the gaps beside them filled
+            if (s.gatesTier >= 4 && s.fortVersion < 1) {
+                s.fortVersion = 1;
+                s.walled = false;
+                s.wallCursor = 0;
+                data.setDirty();
+            }
+            if (s.gatesTier >= 4 && !s.walled) {
+                wallStep(level, data, s, def);
+                return;
+            }
+            if (TownRoads.step(level, data, s, def)) return;
             clearStep(level, data, s, KConfig.CLEAR_RADIUS.get());
             return;
         }
@@ -89,10 +106,6 @@ public final class TownBuilder {
                 edgeLeavesStep(level, data, s, def);
                 return;
             }
-        }
-        if (s.buildIndex >= s.layout.size() && s.tier >= 5 && s.gatesTier >= 5 && !s.walled) {
-            wallStep(level, data, s, def);
-            return;
         }
         if (s.buildIndex >= s.layout.size()) {
             s.built = true;
@@ -226,13 +239,38 @@ public final class TownBuilder {
      * ground, battlements on the outer side, a foundation down to solid ground. Leaves out building footprints,
      * kept-out structures and the area round player colonies.
      */
+    /**
+     * Short wall pieces either side of every gate, between it and its towers (kingdoms.29): {dx, dz, 0} from the
+     * centre, only bare columns get filled.
+     */
+    private static int[][] gateSegments(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        for (KingdomsData.Planned p : s.layout) {
+            String bp = p.blueprint();
+            if (!bp.contains("walls/gate/") && !bp.contains("palisade_gate")) continue;
+            int[] size = Blueprints.size(def.style(), bp, level.registryAccess());
+            if (size == null) continue;
+            int gx = p.origin().getX() + size[0] / 2 - s.center.getX(), gz = p.origin().getZ() + size[2] / 2 - s.center.getZ();
+            boolean ns = Blueprints.rotated(bp); // the gate line runs along x for a turned gate, along z otherwise
+            for (int a = -1; a <= 1; a++)
+                for (int t = 3; t <= 10; t++)
+                    for (int sg : new int[] {-1, 1})
+                        out.add(ns ? new int[] {gx + sg * t, gz + a, 0} : new int[] {gx + a, gz + sg * t, 0});
+        }
+        return out.toArray(new int[0][]);
+    }
+
     private static void wallStep(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
         int r = Tiers.gateRadius(def, s.tier);
-        int[][] cols = wallColumns(r);
+        int[][] ring = s.tier >= 5 && s.gatesTier >= 5 ? wallColumns(r) : new int[0][];
+        int[][] segs = gateSegments(level, s, def);
+        int[][] cols = new int[ring.length + segs.length][];
+        System.arraycopy(ring, 0, cols, 0, ring.length);
+        System.arraycopy(segs, 0, cols, ring.length, segs.length);
         if (s.wallCursor >= cols.length) {
             s.walled = true;
             data.setDirty();
-            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished its town wall (radius {})", s.id, r);
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} finished its town wall ({} columns, {} beside the gates)", s.id, ring.length, segs.length);
             return;
         }
         List<net.minecraft.world.level.levelgen.structure.BoundingBox> boxes = Tiers.layoutBoxes(level, s, def);
@@ -252,10 +290,16 @@ public final class TownBuilder {
             }
             s.wallCursor++;
             if (s.keptOut(x, z) || s.guarded(x, z)) continue;
-            boolean inside = false;
-            for (var b : boxes) if (x >= b.minX() && x <= b.maxX() && z >= b.minZ() && z <= b.maxZ()) { inside = true; break; }
-            if (inside) continue;
+            // inside a gate or tower footprint only bare ground is walled (the gaps beside the gate); other buildings are left out
+            int inside = 0;
+            for (int i = 0; i < boxes.size(); i++) {
+                var b = boxes.get(i);
+                if (x >= b.minX() && x <= b.maxX() && z >= b.minZ() && z <= b.maxZ()) { inside = s.layout.get(i).blueprint().contains("walls/") ? 1 : 2; break; }
+            }
+            if (inside == 2) continue;
             int g = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            int ref = s.flatY != Integer.MIN_VALUE ? s.flatY : s.center.getY() - 1;
+            if (g > ref + 1) continue; // something stands here already (a tower, the gate, or this wall from an earlier pass)
             // foundation: the ground block and whatever is hollow under it
             for (int y = g, n = 0; n < 8; y--, n++) {
                 m.set(x, y, z);
@@ -503,7 +547,7 @@ public final class TownBuilder {
     }
 
     /** Keeps the chunk and its neighbours loaded; true once all nine are fully generated (no main-thread loading). */
-    private static boolean readyAround(ServerLevel level, ChunkPos cp) {
+    static boolean readyAround(ServerLevel level, ChunkPos cp) {
         level.getChunkSource().addRegionTicket(TICKET, cp, 2, cp);
         for (int dx = -1; dx <= 1; dx++)
             for (int dz = -1; dz <= 1; dz++)

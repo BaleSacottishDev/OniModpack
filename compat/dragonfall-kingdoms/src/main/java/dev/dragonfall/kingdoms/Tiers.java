@@ -151,7 +151,10 @@ public final class Tiers {
         List<BoundingBox> out = new ArrayList<>();
         for (KingdomsData.Planned p : s.layout) {
             int[] size = Blueprints.size(def.style(), p.blueprint(), level.registryAccess());
-            if (size == null) continue;
+            if (size == null) { // keeps the index in step with s.layout
+                out.add(new BoundingBox(30_000_000, -64, 30_000_000, 30_000_000, 320, 30_000_000));
+                continue;
+            }
             out.add(new BoundingBox(p.origin().getX(), -64, p.origin().getZ(), p.origin().getX() + size[0] - 1, 320, p.origin().getZ() + size[2] - 1));
         }
         return out;
@@ -219,7 +222,11 @@ public final class Tiers {
             if (def == null) continue;
             List<KingdomsData.Planned> forts = fortifications(level, s, def, s.tier);
             s.gatesTier = s.tier;
-            if (s.tier >= 5) { s.walled = false; s.wallCursor = 0; }
+            s.walled = false;
+            s.wallCursor = 0;
+            s.fortVersion = 1;
+            s.streetsDone = false;
+            s.streetCursor = 0;
             s.layout.addAll(forts);
             // the ring is levelled already: build straight away, the town keeps working meanwhile
             s.flattened = true;
@@ -252,7 +259,9 @@ public final class Tiers {
         List<KingdomsData.Planned> forts = fortifications(level, s, def, to);
         s.layout.addAll(forts);
         s.gatesTier = to;
-        if (to >= 5) { s.walled = false; s.wallCursor = 0; }
+        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 1; }
+        s.streetsDone = false;
+        s.streetCursor = 0;
         List<BoundingBox> avoid = new ArrayList<>(s.keepOut);
         for (int[] g : s.guards) avoid.add(new BoundingBox(g[0] - g[2], -64, g[1] - g[2], g[0] + g[2], 320, g[1] + g[2]));
         List<KingdomsData.Planned> more = TownPlanner.layoutMore(level, def, s.center, avoid, s.layout, extraBuildings(def, to), s.prepInner * 3 / 4, core(def, to) - 4);
