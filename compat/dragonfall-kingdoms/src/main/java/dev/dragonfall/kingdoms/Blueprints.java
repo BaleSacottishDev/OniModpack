@@ -33,6 +33,7 @@ public final class Blueprints {
 
     /** The unrotated blueprint; the caller turns it when {@link #rotated} says so. */
     public static synchronized Blueprint load(String style, String path, HolderLookup.Provider registries) {
+        if (path.startsWith("-")) return null; // a retired piece (kingdoms.30)
         if (rotated(path)) path = path.substring(0, path.length() - 3);
         int colon = path.indexOf(':');
         if (colon > 0) { style = path.substring(0, colon); path = path.substring(colon + 1); } // "medievaloak:decorations/misc/citysquare"
@@ -70,6 +71,7 @@ public final class Blueprints {
 
     /** {sizeX, sizeY, sizeZ} or null when the blueprint is missing. */
     public static synchronized int[] size(String style, String path, HolderLookup.Provider registries) {
+        if (path.startsWith("-")) return null;
         if (rotated(path)) {
             int[] s = size(style, path.substring(0, path.length() - 3), registries);
             return s == null ? null : new int[] {s[2], s[1], s[0]};

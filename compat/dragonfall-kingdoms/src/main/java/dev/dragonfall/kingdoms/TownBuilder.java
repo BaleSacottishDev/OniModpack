@@ -74,17 +74,26 @@ public final class TownBuilder {
 
     /** A built town that still has gaps by its gates to wall, streets to pave or lamps to set (kingdoms.29). */
     private static boolean finishing(KingdomsData.State s) {
-        return s.gatesTier >= 4 && (s.fortVersion < 1 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
+        return !s.demolish.isEmpty() || s.gatesTier >= 4 && (s.fortVersion < 2 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
     }
 
     private static void step(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
+        if (!s.demolish.isEmpty()) {
+            demolishStep(level, data, s);
+            return;
+        }
         if (s.built) {
-            // kingdoms.29: gates of an older version get the gaps beside them filled
-            if (s.gatesTier >= 4 && s.fortVersion < 1) {
-                s.fortVersion = 1;
+            // kingdoms.29/30: gates of an older version get the gaps beside them filled (also on slopes), and a
+            // capital's old city gates come down
+            if (s.gatesTier >= 4 && s.fortVersion < 2) {
+                int retired = Tiers.retireOldForts(level, s, def);
+                s.fortVersion = 2;
                 s.walled = false;
                 s.wallCursor = 0;
+                if (retired > 0) { s.streetsDone = false; s.streetCursor = 0; }
                 data.setDirty();
+                DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {}: refilling the wall gaps{}", s.id, retired > 0 ? ", taking down " + retired + " old gate/tower pieces" : "");
+                return;
             }
             if (s.gatesTier >= 4 && !s.walled) {
                 wallStep(level, data, s, def);
@@ -149,8 +158,10 @@ public final class TownBuilder {
                 if (level.getChunkSource().getChunkNow(x, z) == null) return; // hasChunk() is true before generation ends
             }
         }
+        boolean fort = p.blueprint().contains("walls/");
         if (p.origin().getY() == TownPlanner.UNSET_Y) {
-            int ground = groundY(level, p.origin().getX(), p.origin().getZ(), sx, sz);
+            // gates and towers stand on the town's ground level, not sunk into the slope at its edge (kingdoms.30)
+            int ground = fort && s.flatY != Integer.MIN_VALUE ? s.flatY : groundY(level, p.origin().getX(), p.origin().getZ(), sx, sz);
             BlockPos origin = new BlockPos(p.origin().getX(), ground - groundLayer(bp), p.origin().getZ());
             p = new KingdomsData.Planned(p.blueprint(), origin);
             s.layout.set(s.buildIndex, p);
@@ -159,6 +170,7 @@ public final class TownBuilder {
         long tB = System.nanoTime();
         long tPre = tB - tA;
         List<BlockInfo> blocks = bp.getBlockInfoAsList();
+        int fortFloor = fort ? groundLayer(bp) : Integer.MAX_VALUE;
         long tList = System.nanoTime() - tB;
         int n = blocks.size();
         int budget = KConfig.BLOCKS_PER_TICK.get();
@@ -180,6 +192,9 @@ public final class TownBuilder {
             }
             BlockPos pos = p.origin().offset(rel);
             if (!s.keepOut.isEmpty() && s.keptOut(pos.getX(), pos.getZ())) continue;
+            // inside a gate or tower, "keep the world" above the floor would leave the hillside in the passage
+            if (fort && rel.getY() > fortFloor && state.getBlock().builtInRegistryHolder().key().location().getPath().equals("blocksubstitution"))
+                state = Blocks.AIR.defaultBlockState();
             if (place(level, pos, state, info, rel.getY() == 0)) budget--;
         }
         long tLoop = System.nanoTime() - tB;
@@ -299,7 +314,11 @@ public final class TownBuilder {
             if (inside == 2) continue;
             int g = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
             int ref = s.flatY != Integer.MIN_VALUE ? s.flatY : s.center.getY() - 1;
-            if (g > ref + 1) continue; // something stands here already (a tower, the gate, or this wall from an earlier pass)
+            // something built stands here already (a tower, the gate, or this wall from an earlier pass); natural
+            // ground is walled at any height, so a gate on a slope gets no gap beside it (kingdoms.30)
+            m.set(x, g, z);
+            if (!natural(level.getBlockState(m))) continue;
+            if (g > ref + 12) continue; // a hill top far above the town: leave it
             // foundation: the ground block and whatever is hollow under it
             for (int y = g, n = 0; n < 8; y--, n++) {
                 m.set(x, y, z);
@@ -312,6 +331,42 @@ public final class TownBuilder {
                 m.set(x, y, z);
                 if (level.setBlock(m, y > g + WALL_HEIGHT ? mat[2] : mat[1], FLAGS)) budget--;
             }
+        }
+        data.setDirty();
+    }
+
+    /**
+     * Takes down retired gate/tower pieces a little at a time (kingdoms.30): everything above the town's ground
+     * level in each box goes; built blocks on the ground level itself become grass (the streets are paved again).
+     */
+    private static void demolishStep(ServerLevel level, KingdomsData data, KingdomsData.State s) {
+        int budget = KConfig.BLOCKS_PER_TICK.get();
+        long deadline = System.nanoTime() + KConfig.BUILD_MS_PER_TICK.get() * 1_000_000L;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        long lastChunk = Long.MIN_VALUE;
+        while (!s.demolish.isEmpty() && budget > 0 && System.nanoTime() < deadline) {
+            var b = s.demolish.get(0);
+            int w = b.maxX() - b.minX() + 1, d = b.maxZ() - b.minZ() + 1;
+            if (s.demolishCursor >= w * d) {
+                s.demolish.remove(0);
+                s.demolishCursor = 0;
+                if (s.demolish.isEmpty()) DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} took down its old gates", s.id);
+                continue;
+            }
+            int x = b.minX() + s.demolishCursor % w, z = b.minZ() + s.demolishCursor / w;
+            long ck = ChunkPos.asLong(x >> 4, z >> 4);
+            if (ck != lastChunk) {
+                if (!readyAround(level, new ChunkPos(x >> 4, z >> 4))) break;
+                lastChunk = ck;
+            }
+            s.demolishCursor++;
+            if (s.keptOut(x, z) || s.guarded(x, z)) continue;
+            for (int y = b.maxY(); y > b.minY(); y--) {
+                m.set(x, y, z);
+                if (!level.getBlockState(m).isAir() && level.setBlock(m, Blocks.AIR.defaultBlockState(), FLAGS)) budget--;
+            }
+            m.set(x, b.minY(), z);
+            if (!natural(level.getBlockState(m)) && level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS)) budget--;
         }
         data.setDirty();
     }

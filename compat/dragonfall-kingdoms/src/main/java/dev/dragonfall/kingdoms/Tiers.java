@@ -213,6 +213,39 @@ public final class Tiers {
         out.add(new KingdomsData.Planned(path, new net.minecraft.core.BlockPos(ox, TownPlanner.UNSET_Y, oz)));
     }
 
+    /**
+     * Gate and tower pieces left inside the wider circle after a capital upgrade come down (kingdoms.30): they are
+     * renamed "-..." in the layout (indexes stay put) and their boxes, plus the short wall beside each old gate,
+     * go on the town's demolish list. Returns how many pieces were retired.
+     */
+    static int retireOldForts(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        if (s.gatesTier < 5) return 0;
+        int r = gateRadius(def, s.gatesTier), cx = s.center.getX(), cz = s.center.getZ();
+        int ref = s.flatY != Integer.MIN_VALUE ? s.flatY : s.center.getY() - 1;
+        int n = 0;
+        for (int i = 0; i < s.layout.size(); i++) {
+            KingdomsData.Planned p = s.layout.get(i);
+            String bp = p.blueprint();
+            if (!bp.contains("walls/") || bp.startsWith("-")) continue;
+            int[] size = Blueprints.size(def.style(), bp, level.registryAccess());
+            if (size == null) continue;
+            int ox = p.origin().getX(), oz = p.origin().getZ();
+            double mx = ox + size[0] / 2.0, mz = oz + size[2] / 2.0;
+            if (Math.hypot(mx - cx, mz - cz) > r - 10) continue; // on the current circle
+            int top = (p.origin().getY() == TownPlanner.UNSET_Y ? ref : p.origin().getY()) + size[1] + 2;
+            s.demolish.add(new BoundingBox(ox, ref, oz, ox + size[0] - 1, Math.max(top, ref + 8), oz + size[2] - 1));
+            if (bp.contains("walls/gate/") || bp.contains("palisade_gate")) {
+                int gx = (int) mx, gz = (int) mz, h = ref + TownBuilder.WALL_HEIGHT + 3;
+                if (Blueprints.rotated(bp)) s.demolish.add(new BoundingBox(gx - 11, ref, gz - 2, gx + 11, h, gz + 2));
+                else s.demolish.add(new BoundingBox(gx - 2, ref, gz - 11, gx + 2, h, gz + 11));
+            }
+            s.layout.set(i, new KingdomsData.Planned("-" + bp, p.origin()));
+            n++;
+        }
+        if (n > 0) s.demolishCursor = 0;
+        return n;
+    }
+
     /** Towns that reached tier 4-5 before kingdoms.28 get their gates, towers and wall now (no new world needed). */
     private static void retrofit(MinecraftServer server, KingdomsData data) {
         ServerLevel level = server.overworld();
@@ -224,7 +257,7 @@ public final class Tiers {
             s.gatesTier = s.tier;
             s.walled = false;
             s.wallCursor = 0;
-            s.fortVersion = 1;
+            s.fortVersion = 2;
             s.streetsDone = false;
             s.streetCursor = 0;
             s.layout.addAll(forts);
@@ -259,7 +292,8 @@ public final class Tiers {
         List<KingdomsData.Planned> forts = fortifications(level, s, def, to);
         s.layout.addAll(forts);
         s.gatesTier = to;
-        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 1; }
+        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 2; }
+        int retired = retireOldForts(level, s, def);
         s.streetsDone = false;
         s.streetCursor = 0;
         List<BoundingBox> avoid = new ArrayList<>(s.keepOut);
@@ -275,8 +309,8 @@ public final class Tiers {
         s.clearCursor = 0;
         data.setDirty();
         LandPlanner.start(level, data, s, def);
-        DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} upgraded to tier {} ({} gate/tower pieces, {} new buildings, {} more structure pieces kept out, {} colonies guarded, {} ms check)",
-                s.id, to, forts.size(), more.size(), added, s.guards.size(), (System.nanoTime() - job.started()) / 1_000_000);
+        DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} upgraded to tier {} ({} gate/tower pieces, {} new buildings, {} more structure pieces kept out, {} colonies guarded, {} ms check, {} old pieces to take down)",
+                s.id, to, forts.size(), more.size(), added, s.guards.size(), (System.nanoTime() - job.started()) / 1_000_000, retired);
         Economy.newsAll(server, data, Component.translatable("news.dragonfall_kingdoms.upgraded", def.name(),
                 Component.translatable("manage.dragonfall_kingdoms.tier." + to)).withStyle(ChatFormatting.GOLD));
     }

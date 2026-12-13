@@ -57,3 +57,4 @@ v0.14.0-kingdoms.26 NPC kingdoms phase 4b round 1: town tiers 3-5 (upgrade ring 
 v0.14.0-kingdoms.27 kingdoms: builder waits for neighbour chunks, planner thread throttled to a third of a core, placement starts 3 min after a new world opens (kingdoms.26 client test: 20-40 s stalls)
 v0.14.0-kingdoms.28 kingdoms: town gates and towers at tier 4, round town wall at tier 5 (MineColonies wall pieces, rotated blueprints), gate boards move to the new gates
 v0.14.0-kingdoms.29 kingdoms: paths from every building to the main roads, capital ring road, lamp posts (fence + lantern), walls fill the gaps beside the gates
+v0.14.0-kingdoms.30 old capital gates taken down, wall gaps on slopes, gates on town ground level

@@ -110,6 +110,9 @@ public final class KingdomsData extends SavedData {
         public int wallCursor;
         /** kingdoms.29: wall version (1 = gaps by the gates filled), streets (ring road, lamps) and paths to buildings. */
         public int fortVersion;
+        /** Old gate/tower pieces (and the wall beside them) still to take down after an upgrade (kingdoms.30). */
+        public final List<net.minecraft.world.level.levelgen.structure.BoundingBox> demolish = new ArrayList<>();
+        public int demolishCursor;
         public boolean streetsDone;
         public int streetCursor;
         public int roadsBuilt;
@@ -159,6 +162,14 @@ public final class KingdomsData extends SavedData {
                 ko[i * 6 + 3] = b.maxX(); ko[i * 6 + 4] = b.maxY(); ko[i * 6 + 5] = b.maxZ();
             }
             t.putIntArray("keepOut", ko);
+            int[] dm = new int[demolish.size() * 6];
+            for (int i = 0; i < demolish.size(); i++) {
+                var b = demolish.get(i);
+                dm[i * 6] = b.minX(); dm[i * 6 + 1] = b.minY(); dm[i * 6 + 2] = b.minZ();
+                dm[i * 6 + 3] = b.maxX(); dm[i * 6 + 4] = b.maxY(); dm[i * 6 + 5] = b.maxZ();
+            }
+            t.putIntArray("demolish", dm);
+            t.putInt("demolishCursor", demolishCursor);
             t.putLong("sweepUntil", sweepUntil);
             t.putLong("population", population);
             t.putLong("army", army);
@@ -234,6 +245,10 @@ public final class KingdomsData extends SavedData {
             int[] ko = t.getIntArray("keepOut");
             for (int i = 0; i + 5 < ko.length; i += 6)
                 s.keepOut.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(ko[i], ko[i + 1], ko[i + 2], ko[i + 3], ko[i + 4], ko[i + 5]));
+            int[] dm = t.getIntArray("demolish");
+            for (int i = 0; i + 5 < dm.length; i += 6)
+                s.demolish.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(dm[i], dm[i + 1], dm[i + 2], dm[i + 3], dm[i + 4], dm[i + 5]));
+            s.demolishCursor = t.getInt("demolishCursor");
             s.sweepUntil = t.getLong("sweepUntil");
             s.population = t.getLong("population");
             s.army = t.getLong("army");
