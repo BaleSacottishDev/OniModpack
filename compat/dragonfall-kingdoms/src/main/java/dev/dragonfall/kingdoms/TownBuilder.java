@@ -470,7 +470,8 @@ public final class TownBuilder {
             int local = s.flatCursor & 255;
             int x = cp.getMinBlockX() + (local & 15), z = cp.getMinBlockZ() + (local >> 4);
             double d = Math.hypot(x - s.center.getX(), z - s.center.getZ());
-            if (d > rr || s.keptOut(x, z)) { s.flatCursor++; s.prepCol = -1; continue; }
+            if (d > rr) { s.flatCursor++; s.prepCol = -1; continue; }
+            int kept = s.keepOut.isEmpty() ? Integer.MIN_VALUE : s.keptTop(x, z);
             if (s.prepCol != s.flatCursor) {
                 // a new column: where its ground is, where it should be, and what tops it
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
@@ -478,6 +479,8 @@ public final class TownBuilder {
                 int target = d <= rf ? s.flatY : (int) Math.round(s.flatY + (ground - s.flatY) * ((d - rf) / FLAT_FALLOFF));
                 target = d <= rf ? Math.min(ground + fillMax, target) // the town itself: cut all the way down
                         : Math.max(ground - cutMax, Math.min(ground + fillMax, target));
+                // over a structure kept out: only the hill and trees above it go, nothing is filled around it
+                if (kept != Integer.MIN_VALUE) target = Math.max(target, kept + 1);
                 m.set(x, ground, z);
                 BlockState surf = level.getBlockState(m);
                 s.prepCol = s.flatCursor;
@@ -506,6 +509,7 @@ public final class TownBuilder {
                 ops++;
             }
             if (out) break;
+            if (kept != Integer.MIN_VALUE) { s.flatCursor++; s.prepCol = -1; continue; }
             // 2) the ground: filled up to the target, topped with the column's own surface kind
             BlockState cover = s.prepCover, fill = filler(cover);
             for (int y = Math.min(s.prepGround + 1, s.prepTarget); y <= s.prepTarget; y++) {
