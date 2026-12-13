@@ -121,9 +121,11 @@ public final class TownBuilder {
         ChunkPos mid = new ChunkPos((minCX + maxCX) >> 1, (minCZ + maxCZ) >> 1);
         // the smallest square of full chunks that covers the footprint
         int radius = Math.max(Math.max(maxCX - mid.x, mid.x - minCX), Math.max(maxCZ - mid.z, mid.z - minCZ));
-        if (level.getGameTime() % 20 == 0 || s.blockCursor == 0) level.getChunkSource().addRegionTicket(TICKET, mid, radius, mid);
-        for (int x = minCX; x <= maxCX; x++) {
-            for (int z = minCZ; z <= maxCZ; z++) {
+        // one more ring than the footprint: a block change at the edge touches the next chunk, and a chunk that
+        // isn't ready then loads on the main thread (1-2 s ticks in the kingdoms.26 client test)
+        if (level.getGameTime() % 20 == 0 || s.blockCursor == 0) level.getChunkSource().addRegionTicket(TICKET, mid, radius + 1, mid);
+        for (int x = minCX - 1; x <= maxCX + 1; x++) {
+            for (int z = minCZ - 1; z <= maxCZ + 1; z++) {
                 if (level.getChunkSource().getChunkNow(x, z) == null) return; // hasChunk() is true before generation ends
             }
         }
@@ -267,8 +269,7 @@ public final class TownBuilder {
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
                 long t0 = System.nanoTime();
-                level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
-                boolean ready = level.getChunkSource().getChunkNow(cp.x, cp.z) != null;
+                boolean ready = readyAround(level, cp);
                 tChunk += System.nanoTime() - t0;
                 if (!ready) break;
                 lastChunk = ci;
@@ -408,6 +409,15 @@ public final class TownBuilder {
         return flatRadius(def) + FLAT_FALLOFF;
     }
 
+    /** Keeps the chunk and its neighbours loaded; true once all nine are fully generated (no main-thread loading). */
+    private static boolean readyAround(ServerLevel level, ChunkPos cp) {
+        level.getChunkSource().addRegionTicket(TICKET, cp, 2, cp);
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+                if (level.getChunkSource().getChunkNow(cp.x + dx, cp.z + dz) == null) return false;
+        return true;
+    }
+
     private static double farCorner(ChunkPos cp, BlockPos c) {
         double dx = Math.max(Math.abs(cp.getMinBlockX() - c.getX()), Math.abs(cp.getMaxBlockX() - c.getX()));
         double dz = Math.max(Math.abs(cp.getMinBlockZ() - c.getZ()), Math.abs(cp.getMaxBlockZ() - c.getZ()));
@@ -481,8 +491,7 @@ public final class TownBuilder {
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
                 if (s.prepInner > 0 && farCorner(cp, s.center) <= s.prepInner) { s.flatCursor = (ci + 1) << 8; s.prepCol = -1; continue; } // the old town
-                level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
-                if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) break; // wait for it to generate
+                if (!readyAround(level, cp)) break; // wait for it and its neighbours to generate
                 lastChunk = ci;
             }
             int local = s.flatCursor & 255;
@@ -606,8 +615,7 @@ public final class TownBuilder {
             int ci = idx >> 8;
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
-                level.getChunkSource().addRegionTicket(TICKET, cp, 1, cp);
-                if (level.getChunkSource().getChunkNow(cp.x, cp.z) == null) break;
+                if (!readyAround(level, cp)) break;
                 lastChunk = ci;
             }
             int local = idx & 255;

@@ -102,8 +102,10 @@ public final class TownPlanner {
             if (job == null) {
                 async = true;
                 job = java.util.concurrent.CompletableFuture.runAsync(() -> {
-                    while (!stepNow(Integer.MAX_VALUE)) {
-                        // keep going until a site is chosen
+                    while (true) {
+                        long t0 = System.nanoTime();
+                        if (stepNow(Integer.MAX_VALUE)) break;
+                        Workers.rest(t0);
                     }
                 }, Workers.PLANNER);
             }

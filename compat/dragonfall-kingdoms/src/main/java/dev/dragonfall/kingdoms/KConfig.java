@@ -18,6 +18,7 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue LAND_CHUNKS;
     public static final ModConfigSpec.IntValue LAND_CLIFF;
     public static final ModConfigSpec.IntValue BUILD_TRIGGER_DISTANCE;
+    public static final ModConfigSpec.IntValue PLACE_DELAY_SECONDS;
     public static final ModConfigSpec.DoubleValue NPC_SCALE;
     public static final ModConfigSpec.IntValue NPC_RESPAWN_SECONDS;
     public static final ModConfigSpec.IntValue REP_ENEMY;
@@ -90,6 +91,7 @@ public final class KConfig {
         MAX_PEAK = b.comment("A site whose highest point stands more than this many blocks above the town's ground is avoided (a mountain top)").defineInRange("maxPeak", 20, 4, 200);
         LAND_CHUNKS = b.comment("Chunks of land each kingdom governs (0 = the area of a circle with the kingdom's territory radius)").defineInRange("landChunks", 0, 0, 100000);
         LAND_CLIFF = b.comment("Land stops where the ground between two neighbouring chunks rises or falls more than this many blocks (a cliff)").defineInRange("landCliffHeight", 12, 2, 400);
+        PLACE_DELAY_SECONDS = b.comment("Seconds after the server starts before kingdoms are placed on a new world (the first minutes, when the spawn area is generated, stay smooth)").defineInRange("placeDelaySeconds", 180, 0, 3600);
         BUILD_TRIGGER_DISTANCE = b.comment("Unfinished towns build only while a player is within this many blocks (0 = build whenever the chunks are loaded by the builder itself)").defineInRange("buildTriggerDistance", 0, 0, 10000);
         b.pop();
         b.push("npcs");

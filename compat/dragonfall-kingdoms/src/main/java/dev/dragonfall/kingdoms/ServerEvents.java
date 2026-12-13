@@ -204,6 +204,7 @@ public final class ServerEvents {
 
     /** Searches a site a few candidates per tick, then places that kingdom; each kingdom is tried once per server start. */
     private static void autoPlaceStep(MinecraftServer server, KingdomsData data) {
+        if (search == null && server.getTickCount() < KConfig.PLACE_DELAY_SECONDS.get() * 20) return;
         if (search == null) {
             for (KingdomDef def : KingdomDefs.all()) {
                 KingdomsData.State st = data.kingdoms.get(def.id());
