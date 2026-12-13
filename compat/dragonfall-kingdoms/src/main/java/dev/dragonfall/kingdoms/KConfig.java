@@ -101,7 +101,7 @@ public final class KConfig {
         REP_KILL_SOLDIER = b.defineInRange("killSoldier", -25, -100000, 0);
         REP_ATTACK = b.defineInRange("attackTownsfolk", -5, -100000, 0);
         REP_TRADE = b.defineInRange("trade", 1, 0, 1000);
-        REP_BUFFER_COLONY = b.comment("Founding a MineColonies colony in a kingdom's buffer zone").defineInRange("colonyInBuffer", -30, -100000, 0);
+        REP_BUFFER_COLONY = b.comment("Founding a MineColonies colony in a kingdom's buffer zone").defineInRange("colonyInBuffer", -50, -100000, 0);
         b.pop();
         b.push("economy");
         TAX_CITIZEN = b.comment("Spurs a citizen owes each tax day").defineInRange("taxCitizen", 8, 0, 100000);

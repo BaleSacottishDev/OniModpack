@@ -74,6 +74,13 @@ public final class KingdomCommands {
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::conquer)))
                 .then(Commands.literal("depose").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::depose)))
+                .then(Commands.literal("manage").executes(c -> {
+                    Manage.open(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
+                .then(Commands.literal("family").then(Commands.literal("rename")
+                        .then(Commands.literal("yes").executes(c -> familyRename(c, true)))
+                        .then(Commands.literal("no").executes(c -> familyRename(c, false)))))
                 .then(Commands.literal("news")
                         .then(Commands.literal("on").executes(c -> news(c, true)))
                         .then(Commands.literal("off").executes(c -> news(c, false))))
@@ -201,7 +208,7 @@ public final class KingdomCommands {
         }
         if (src.getEntity() instanceof ServerPlayer p) {
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.your_rep", Reputation.get(data, p, def), Reputation.status(data, p, def).label()), false);
-            KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+            KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.your_dues", pk.debt, pk.daysOwed, pk.service, KConfig.NOBLE_SERVICE.get()), false);
         }
         if (src.hasPermission(2) && s != null && s.placed()) {
@@ -405,7 +412,7 @@ public final class KingdomCommands {
         KingdomDef def = def(c);
         int v = IntegerArgumentType.getInteger(c, "value");
         KingdomsData data = KingdomsData.get(p.server);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (debt) {
             pk.debt = v;
             if (v == 0) pk.daysOwed = 0;
@@ -456,11 +463,19 @@ public final class KingdomCommands {
         return all.size();
     }
 
+    private static int familyRename(CommandContext<CommandSourceStack> c, boolean yes) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        Component r = Family.answerRename(c.getSource().getServer(), data, p, yes);
+        c.getSource().sendSuccess(() -> r, false);
+        return 1;
+    }
+
     private static int ruleTax(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         KingdomDef def = def(c);
         KingdomsData data = KingdomsData.get(c.getSource().getServer());
         KingdomsData.State s = data.state(def.id());
-        boolean ruler = c.getSource().getEntity() instanceof ServerPlayer p && p.getUUID().equals(s.ruler);
+        boolean ruler = c.getSource().getEntity() instanceof ServerPlayer p && Family.id(data, p).equals(s.ruler);
         if (!ruler && !c.getSource().hasPermission(2)) {
             c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.not_ruler", def.name()));
             return 0;

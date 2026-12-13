@@ -20,6 +20,22 @@ public final class ClientSetup {
                 : -1, DragonfallKingdoms.NOTICE_BOARD.get());
     }
 
+    /** Opens the kingdom management screen (default: backslash). */
+    public static final net.minecraft.client.KeyMapping MANAGE_KEY = new net.minecraft.client.KeyMapping("key.dragonfall_kingdoms.manage",
+            com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_BACKSLASH, "key.categories.dragonfall_kingdoms");
+
+    @SubscribeEvent
+    public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent e) {
+        e.register(MANAGE_KEY);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post t) -> {
+            while (MANAGE_KEY.consumeClick()) {
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                if (mc.player != null && mc.screen == null && mc.getConnection() != null && mc.getConnection().hasChannel(dev.dragonfall.kingdoms.net.ManageAction.TYPE))
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(dev.dragonfall.kingdoms.net.ManageAction.open());
+            }
+        });
+    }
+
     @SubscribeEvent
     public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
         if (net.neoforged.fml.ModList.get().isLoaded("recruits")) {

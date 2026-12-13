@@ -167,6 +167,7 @@ public final class ServerEvents {
         if (t % 40 == 25) {
             safe("caravans", () -> Caravans.tick(level, data));
             safe("caravan cleanup", () -> Caravans.cleanOrphans(level));
+            safe("families", () -> Family.tick(level.getServer(), data));
             safe("rule", () -> Rule.tick(level, data));
         }
         if (t % 100 == 35) safe("battles", () -> Raids.battleTick(level, data));
@@ -232,7 +233,7 @@ public final class ServerEvents {
             return;
         }
         if (before != null && before.startsWith(hit.def().id() + ":t")) return;
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), hit.def().id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), hit.def().id());
         if (!pk.visited) {
             pk.visited = true;
             data.setDirty();

@@ -425,6 +425,40 @@ public final class KingdomsData extends SavedData {
     public final Map<UUID, Map<String, Status>> ranks = new HashMap<>();
     public boolean autoPlacementDone;
 
+    /** A family = one player Recruits faction. Its reputation, ranks, taxes and rule are kept under its own id. */
+    public static final class FamilyRec {
+        public String faction = "";
+        public String name = "";
+        public String pendingName = "";   // a new faction name waiting for the leader's confirmation
+        public UUID leader;
+        public String leaderName = "";
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putString("faction", faction);
+            t.putString("name", name);
+            t.putString("pendingName", pendingName);
+            if (leader != null) t.putUUID("leader", leader);
+            t.putString("leaderName", leaderName);
+            return t;
+        }
+
+        static FamilyRec load(CompoundTag t) {
+            FamilyRec f = new FamilyRec();
+            f.faction = t.getString("faction");
+            f.name = t.getString("name");
+            f.pendingName = t.getString("pendingName");
+            if (t.hasUUID("leader")) f.leader = t.getUUID("leader");
+            f.leaderName = t.getString("leaderName");
+            return f;
+        }
+    }
+    /** family id -> its record. */
+    public final Map<UUID, FamilyRec> families = new HashMap<>();
+    /** player -> the family they currently belong to (absent = a family of one, keyed by the player's own id). */
+    public final Map<UUID, UUID> familyOf = new HashMap<>();
+    public boolean familiesMigrated;
+
     public State state(String id) {
         return kingdoms.computeIfAbsent(id, State::new);
     }
@@ -449,6 +483,13 @@ public final class KingdomsData extends SavedData {
         });
         tag.put("ranks", rk);
         tag.putBoolean("autoPlacementDone", autoPlacementDone);
+        CompoundTag fam = new CompoundTag();
+        families.forEach((u, f) -> fam.put(u.toString(), f.save()));
+        tag.put("families", fam);
+        CompoundTag fo = new CompoundTag();
+        familyOf.forEach((u, f) -> fo.putUUID(u.toString(), f));
+        tag.put("familyOf", fo);
+        tag.putBoolean("familiesMigrated", familiesMigrated);
         CompoundTag pl = new CompoundTag();
         players.forEach((u, m) -> {
             CompoundTag pm = new CompoundTag();
@@ -508,6 +549,11 @@ public final class KingdomsData extends SavedData {
             d.ranks.put(UUID.fromString(k), m);
         }
         d.autoPlacementDone = tag.getBoolean("autoPlacementDone");
+        CompoundTag fam = tag.getCompound("families");
+        for (String k : fam.getAllKeys()) d.families.put(UUID.fromString(k), FamilyRec.load(fam.getCompound(k)));
+        CompoundTag fo = tag.getCompound("familyOf");
+        for (String k : fo.getAllKeys()) d.familyOf.put(UUID.fromString(k), fo.getUUID(k));
+        d.familiesMigrated = tag.getBoolean("familiesMigrated");
         CompoundTag pl = tag.getCompound("players");
         for (String k : pl.getAllKeys()) {
             CompoundTag pm = pl.getCompound(k);

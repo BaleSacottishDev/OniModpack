@@ -37,6 +37,21 @@ public final class Compat {
         }
     }
 
+    /** A player Recruits faction: its stable id, shown name, leader and member UUIDs. */
+    public record Faction(String id, String name, java.util.UUID leader, String leaderName, java.util.List<java.util.UUID> members) {}
+
+    /** Player factions only (kingdom factions dfk_* / dfkl_* are left out); empty without Recruits. */
+    /** Player factions of Recruits, or null when they can't be read right now (not loaded, error). */
+    public static java.util.List<Faction> factions() {
+        if (!RECRUITS) return null;
+        try {
+            return RecruitsCompat.playerFactions();
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits factions failed: {}", t.toString());
+            return null;
+        }
+    }
+
     public static void deleteColony(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim) {
         if (!MINECOLONIES) return;
         try {
@@ -142,6 +157,21 @@ public final class Compat {
             return MineColoniesCompat.colonies(level).stream().map(c -> new NewColony(c.id(), c.dim(), c.center(), c.owner())).toList();
         } catch (Throwable t) {
             DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: listing colonies failed: {}", t.toString());
+            return java.util.List.of();
+        }
+    }
+
+    public record ColonyInfo(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos center, java.util.UUID owner,
+                             String name, int hall, int citizens, double happiness, int buildings) {}
+
+    /** Player colonies with the numbers the management screen shows (Town Hall level = town tier). */
+    public static java.util.List<ColonyInfo> colonyInfos(net.minecraft.server.level.ServerLevel level) {
+        if (!MINECOLONIES) return java.util.List.of();
+        try {
+            return MineColoniesCompat.infos(level).stream()
+                    .map(c -> new ColonyInfo(c.id(), c.dim(), c.center(), c.owner(), c.name(), c.hall(), c.citizens(), c.happiness(), c.buildings())).toList();
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading colonies failed: {}", t.toString());
             return java.util.List.of();
         }
     }

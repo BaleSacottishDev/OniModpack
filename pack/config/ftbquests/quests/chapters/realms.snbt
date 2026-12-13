@@ -17,7 +17,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			description: ["Four kingdoms already rule parts of the world: Aldria (humans), the Dwarven Federation, the Night Dynasty and the Illager Horde", "Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom's land"]
+			description: ["Four kingdoms already rule parts of the world: Aldria (humans), the Dwarven Federation, the Night Dynasty and the Illager Horde", "Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom's land", "", "Press the backslash key (\\) or click below to open the management screen: your family's kingdoms and MineColonies colonies", "{\"text\":\"[Open the management screen]\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/kingdoms manage\"}}"]
 			dependencies: []
 			tasks: [{ id: "2B8DAD3B0604D0C4", type: "advancement", advancement: "dragonfall_kingdoms:root", criterion: "" }]
 			rewards: [{ id: "6747BF7D89AC199B", type: "xp", xp: 100 }]
@@ -162,7 +162,7 @@
 			x: 10.0d
 			y: 2.0d
 			shape: "hexagon"
-			description: ["An enemy of a kingdom who reaches its town centre lays siege: defeat 15 of its soldiers, then hold the centre for 60 seconds", "The conqueror rules: sets the tax and takes a share of the income at the town hall board. A rebellion, a lost war or two weeks away ends the rule"]
+			description: ["An enemy of a kingdom who reaches its town centre lays siege: defeat 15 of its soldiers, then hold the centre for 60 seconds", "The conqueror rules: sets the tax and takes a share of the income at the town hall board or from the management screen. A rebellion, a lost war or two weeks away ends the rule", "Your Recruits faction is your family: every member shares its standing and rules with you", "{\"text\":\"[Open the management screen]\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/kingdoms manage\"}}"]
 			dependencies: ["6280EA1E8CEBAE27"]
 			tasks: [{ id: "170394BE05CFB965", type: "advancement", advancement: "dragonfall_kingdoms:conquer", criterion: "" }]
 			rewards: [{ id: "118805E3396B3AFC", type: "item", item: { count: 2, id: "numismatics:crown" } }, { id: "BC56F1B8A4F98730", type: "xp_levels", xp_levels: 15 }]

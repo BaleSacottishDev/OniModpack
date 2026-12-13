@@ -281,7 +281,7 @@ public final class Boards {
         Status st = Reputation.status(data, p, def);
         if (st.ordinal() < Status.CITIZEN.ordinal()) return Component.translatable("cmd.dragonfall_kingdoms.not_citizen", def.name());
         if (st == Status.RULER) return Component.translatable("cmd.dragonfall_kingdoms.ruler_cannot_leave");
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (pk.debt > 0) return Component.translatable("cmd.dragonfall_kingdoms.leave_debt", pk.debt);
         Reputation.setRank(data, p, def, Status.STRANGER);
         data.levy.remove(p.getUUID(), def.id());
@@ -289,7 +289,7 @@ public final class Boards {
     }
 
     public static Component pay(KingdomsData data, ServerPlayer p, KingdomDef def) {
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (pk.debt <= 0) return Component.translatable("cmd.dragonfall_kingdoms.no_debt", def.name());
         long paid = Economy.pay(p.server, data, p, def);
         if (paid <= 0) return Component.translatable("cmd.dragonfall_kingdoms.no_coins", pk.debt);
@@ -303,7 +303,7 @@ public final class Boards {
             return Component.translatable(st.ordinal() > Status.CITIZEN.ordinal() ? "cmd.dragonfall_kingdoms.already" : "cmd.dragonfall_kingdoms.petition_citizen", st.label());
         }
         int rep = Reputation.get(data, p, def);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (rep < KConfig.REP_NOBLE.get() || pk.service < KConfig.NOBLE_SERVICE.get() || pk.debt > 0) {
             return Component.translatable("cmd.dragonfall_kingdoms.petition_need", KConfig.REP_NOBLE.get(), rep, KConfig.NOBLE_SERVICE.get(), pk.service, pk.debt);
         }
@@ -453,7 +453,7 @@ public final class Boards {
         if (!s.ecoReady) Economy.init(s, def);
         Status st = Reputation.status(data, player, def);
         int rep = Reputation.get(data, player, def);
-        KingdomsData.PlayerK pk = data.player(player.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, player), def.id());
         Map<String, Runnable> actions = new HashMap<>();
         List<BoardView.Tab> tabs = new ArrayList<>();
         KingdomsData.War war = Diplomacy.warOf(data, def.id());
@@ -494,7 +494,7 @@ public final class Boards {
                         .done("town", actions));
             }
         }
-        if (hall && st == Status.RULER && player.getUUID().equals(s.ruler)) {
+        if (hall && st == Status.RULER && Family.id(data, player).equals(s.ruler)) {
             town.add(new E("ruler", t("purse")).tag(t("tag_ruler"))
                     .line(t("purse_lore", s.rulerPurse)).line(t("tax_now", s.baseTax))
                     .side(t("side_purse")).item(coinIcon(s.rulerPurse), t("spurs", s.rulerPurse))

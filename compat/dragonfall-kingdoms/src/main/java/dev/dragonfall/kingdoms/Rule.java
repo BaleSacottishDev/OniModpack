@@ -29,13 +29,13 @@ public final class Rule {
         for (KingdomsData.State s : data.kingdoms.values()) {
             KingdomDef def = KingdomDefs.get(s.id);
             if (def == null || !s.placed() || !s.built) continue;
-            if (s.ruler != null && server.getPlayerList().getPlayer(s.ruler) != null) {
+            if (s.ruler != null && !Family.online(server, data, s.ruler).isEmpty()) {
                 s.rulerSeen = System.currentTimeMillis();
                 data.setDirty();
             }
             if (s.siegeBy == null) {
                 for (ServerPlayer p : level.players()) {
-                    if (p.isCreative() || p.isSpectator() || p.getUUID().equals(s.ruler)) continue;
+                    if (p.isCreative() || p.isSpectator() || Family.id(data, p).equals(s.ruler)) continue;
                     if (p.distanceToSqr(s.center.getX(), p.getY(), s.center.getZ()) > SIEGE_RADIUS * SIEGE_RADIUS) continue;
                     if (Reputation.status(data, p, def) != Status.ENEMY) continue;
                     s.siegeBy = p.getUUID();
@@ -97,10 +97,11 @@ public final class Rule {
 
     public static void conquer(MinecraftServer server, KingdomsData data, KingdomDef def, ServerPlayer p) {
         KingdomsData.State s = data.state(def.id());
-        if (s.ruler != null && !s.ruler.equals(p.getUUID())) depose(server, data, def, "conquest");
+        java.util.UUID fam = Family.id(data, p);
+        if (s.ruler != null && !s.ruler.equals(fam)) depose(server, data, def, "conquest");
         endSiege(s);
-        s.ruler = p.getUUID();
-        s.rulerName = p.getGameProfile().getName();
+        s.ruler = fam;
+        s.rulerName = Family.name(server, data, fam);
         s.rulerSeen = System.currentTimeMillis();
         s.baseTax = 100;
         s.taxRate = 100;
@@ -109,7 +110,7 @@ public final class Rule {
         s.army = Math.max(def.army() / 2, s.army);
         s.satisfaction = Math.max(30, s.satisfaction - 15);
         // straight to ruler: no "now a stranger" / "you can swear in" messages on the way
-        if (Reputation.get(data, p, def) < 100) data.reputation.computeIfAbsent(p.getUUID(), u -> new java.util.HashMap<>()).put(def.id(), 100);
+        if (Reputation.get(data, p, def) < 100) data.reputation.computeIfAbsent(fam, u -> new java.util.HashMap<>()).put(def.id(), 100);
         Reputation.setRank(data, p, def, Status.RULER);
         data.levy.remove(p.getUUID());
         for (KingdomDef o : Diplomacy.placed(data)) if (o != def) Diplomacy.add(server, data, def.id(), o.id(), -20);
@@ -117,7 +118,7 @@ public final class Rule {
         Compat.claimLand(server.overworld(), def, s, def.factionName());
         Advancements.grant(p, "conquer");
         p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.conquered", def.name()).withStyle(ChatFormatting.GOLD));
-        Economy.newsAll(server, data, Component.translatable("news.dragonfall_kingdoms.conquered", p.getDisplayName(), def.name()).withStyle(ChatFormatting.GOLD));
+        Economy.newsAll(server, data, Component.translatable("news.dragonfall_kingdoms.conquered", Family.label(server, data, fam), def.name()).withStyle(ChatFormatting.GOLD));
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} conquered {}", p.getGameProfile().getName(), def.id());
     }
 
@@ -139,9 +140,8 @@ public final class Rule {
         Map<String, Integer> rep = data.reputation.computeIfAbsent(u, x -> new HashMap<>());
         rep.put(def.id(), "vacancy".equals(reason) || "admin".equals(reason) ? 0 : -150);
         data.setDirty();
-        ServerPlayer p = server.getPlayerList().getPlayer(u);
-        if (p != null) p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.deposed." + reason, def.name()).withStyle(ChatFormatting.RED));
-        Economy.newsAll(server, data, Component.translatable("news.dragonfall_kingdoms.deposed." + reason, Component.literal(name), def.name()));
+        for (ServerPlayer p : Family.online(server, data, u)) p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.deposed." + reason, def.name()).withStyle(ChatFormatting.RED));
+        Economy.newsAll(server, data, Component.translatable("news.dragonfall_kingdoms.deposed." + reason, Family.isFamily(data, u) ? Component.translatable("family.dragonfall_kingdoms.house", name) : Component.literal(name), def.name()));
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} lost the rule of {} ({})", name, def.id(), reason);
     }
 

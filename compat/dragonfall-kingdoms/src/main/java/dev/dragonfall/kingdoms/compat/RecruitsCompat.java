@@ -206,6 +206,22 @@ final class RecruitsCompat {
         });
     }
 
+    static java.util.List<Compat.Faction> playerFactions() {
+        var fm = FactionEvents.recruitsFactionManager;
+        java.util.List<Compat.Faction> out = new java.util.ArrayList<>();
+        if (fm == null) return null; // not loaded yet: callers must not treat this as "no factions"
+        for (RecruitsFaction f : fm.getFactions()) {
+            String id = f.getStringID();
+            if (id == null || id.startsWith("dfk_") || id.startsWith("dfkl_")) continue;
+            java.util.List<UUID> members = new java.util.ArrayList<>();
+            if (f.getMembers() != null) for (var m : f.getMembers()) if (m != null && m.getUUID() != null) members.add(m.getUUID());
+            if (f.getTeamLeaderUUID() != null && !members.contains(f.getTeamLeaderUUID())) members.add(f.getTeamLeaderUUID());
+            String name = f.getTeamDisplayName() == null || f.getTeamDisplayName().isBlank() ? id : f.getTeamDisplayName();
+            out.add(new Compat.Faction(id, name, f.getTeamLeaderUUID(), f.getTeamLeaderName() == null ? "" : f.getTeamLeaderName(), members));
+        }
+        return out;
+    }
+
     private RecruitsCompat() {}
 
     static java.util.UUID owner(net.minecraft.world.entity.Entity e) {

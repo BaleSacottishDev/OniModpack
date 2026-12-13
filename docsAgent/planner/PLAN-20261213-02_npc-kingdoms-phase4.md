@@ -74,3 +74,11 @@
 - Q7: อนุมัติแก้ `compat/dragonfall-kingdoms/**`, `pack/config/defaultoptions/keybindings.txt`, `tools/gen_quests.py` (scope อ่อนไหว) → **ตอบ: อนุมัติ**
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+รอบ 1 4a (2026-12-13):
+- agent_check: ผ่าน (SKIP: packwiz)
+- generator: `tools/gen_quests.py` (ลิงก์หน้าจอบริหารในบท realms)
+- เวอร์ชัน: 0.14.0-kingdoms.23 → 0.14.0-kingdoms.24
+- ไฟล์: addon (Family, Manage, net/ManageView, net/ManageAction, BoardScreen โหมดบริหาร, ClientSetup ปุ่ม `\`, Reputation/Economy/Rule/Boards/KingdomCommands ใช้ id ตระกูล, KConfig colonyInBuffer -50, lang), tools/gen_quests.py, quests, keybindings.txt, docs/KEYBINDS.md, docs/KINGDOMS.md, ci/client-test.txt
+- เซิร์ฟในเครื่อง: บูตผ่าน, วันจำลอง 3 วันไม่มี error, family tick ไม่ทำอะไรเมื่อ Recruits ยังอ่าน faction ไม่ได้ (คืน null) และยุบตระกูลเมื่อหายไป 3 รอบติดเท่านั้น
+- ต้องตรวจในเกม: หน้าจอบริหาร, ลิงก์ FTB Quests, การเข้า/ออก/ยุบ/เปลี่ยนชื่อ faction (ต้องมีผู้เล่นจริง)
