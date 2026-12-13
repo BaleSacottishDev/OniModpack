@@ -321,7 +321,7 @@ public final class TownRoads {
 
     /** {x, z} of the building's lowest door (lower half), or null. */
     private static int[] door(ServerLevel level, KingdomDef def, KingdomsData.Planned p) {
-        if (Blueprints.rotated(p.blueprint())) return null;
+        if (Blueprints.turns(p.blueprint()) != 0) return null;
         Blueprint bp = Blueprints.load(def.style(), p.blueprint(), level.registryAccess());
         if (bp == null) return null;
         int[] best = null;

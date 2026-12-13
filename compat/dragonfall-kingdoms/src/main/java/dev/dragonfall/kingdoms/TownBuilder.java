@@ -74,7 +74,7 @@ public final class TownBuilder {
 
     /** A built town that still has gaps by its gates to wall, streets to pave or lamps to set (kingdoms.29). */
     private static boolean finishing(KingdomsData.State s) {
-        return !s.demolish.isEmpty() || s.gatesTier >= 4 && (s.fortVersion < 3 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
+        return !s.demolish.isEmpty() || s.gatesTier >= 4 && (s.fortVersion < 4 || !s.walled) || !s.streetsDone || s.roadsBuilt < s.layout.size();
     }
 
     private static void step(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
@@ -85,9 +85,15 @@ public final class TownBuilder {
         if (s.built) {
             // kingdoms.29/30: gates of an older version get the gaps beside them filled (also on slopes), and a
             // capital's old city gates come down
-            if (s.gatesTier >= 4 && s.fortVersion < 3) {
+            if (s.gatesTier >= 4 && s.fortVersion < 4) {
                 int retired = Tiers.retireOldForts(level, s, def);
-                s.fortVersion = 3;
+                int turned = Tiers.reorientTowers(level, s, def);
+                s.fortVersion = 4;
+                if (turned > 0) {
+                    s.built = false; // the turned towers go up again (appended to the layout)
+                    s.blockCursor = 0;
+                    retired += turned;
+                }
                 s.walled = false;
                 s.wallCursor = 0;
                 if (retired > 0) { s.streetsDone = false; s.streetCursor = 0; }
@@ -141,6 +147,7 @@ public final class TownBuilder {
             return;
         }
         boolean rot = Blueprints.rotated(p.blueprint());
+        int turns = Blueprints.turns(p.blueprint());
         int sx0 = bp.getSizeX(), sz0 = bp.getSizeZ();
         int sx = rot ? sz0 : sx0, sz = rot ? sx0 : sz0;
         // keep the footprint's chunks loaded and wait (without blocking) until they are generated
@@ -186,9 +193,14 @@ public final class TownBuilder {
             boolean late = needsSupport(state);
             if ((pass == 0) == late) continue;
             BlockPos rel = info.getPos();
-            if (rot) { // a quarter turn clockwise: (x, z) -> (sizeZ-1-z, x)
-                rel = new BlockPos(sz0 - 1 - rel.getZ(), rel.getY(), rel.getX());
-                state = state.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
+            if (turns != 0) { // quarter turns clockwise: once (x, z) -> (sizeZ-1-z, x)
+                int x = rel.getX(), z = rel.getZ();
+                rel = switch (turns) {
+                    case 1 -> new BlockPos(sz0 - 1 - z, rel.getY(), x);
+                    case 2 -> new BlockPos(sx0 - 1 - x, rel.getY(), sz0 - 1 - z);
+                    default -> new BlockPos(z, rel.getY(), sx0 - 1 - x);
+                };
+                state = state.rotate(net.minecraft.world.level.block.Rotation.values()[turns]);
             }
             BlockPos pos = p.origin().offset(rel);
             if (!s.keepOut.isEmpty() && s.keptOut(pos.getX(), pos.getZ())) continue;
@@ -267,10 +279,14 @@ public final class TownBuilder {
             if (size == null) continue;
             int gx = p.origin().getX() + size[0] / 2 - s.center.getX(), gz = p.origin().getZ() + size[2] / 2 - s.center.getZ();
             boolean ns = Blueprints.rotated(bp); // the gate line runs along x for a turned gate, along z otherwise
-            for (int a = -3; a <= 3; a++) // the full depth of the gate and its towers (kingdoms.31)
-                for (int t = 3; t <= 10; t++)
+            // a 3-wide wall along the gate line, and the gaps either side of each tower filled the full depth
+            // (kingdoms.31); the tower's door side stays open (kingdoms.32)
+            for (int a = -3; a <= 3; a++)
+                for (int t = 3; t <= 10; t++) {
+                    if (Math.abs(a) > 1 && t != 4 && t != 10) continue;
                     for (int sg : new int[] {-1, 1})
                         out.add(ns ? new int[] {gx + sg * t, gz + a, 0} : new int[] {gx + a, gz + sg * t, 0});
+                }
         }
         return out.toArray(new int[0][]);
     }

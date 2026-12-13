@@ -187,12 +187,16 @@ public final class Tiers {
             boolean ns = d[0] == 0; // a gate's passage runs east-west as drawn; north and south gates are turned
             int gx = cx + d[0] * r, gz = cz + d[1] * r;
             add(level, def, out, used, gate + (ns ? "@90" : ""), gx, gz);
-            for (int k : new int[] {-7, 7}) add(level, def, out, used, tower, gx + (ns ? k : 0), gz + (ns ? 0 : k));
+            for (int k : new int[] {-7, 7}) {
+                int tx = gx + (ns ? k : 0), tz = gz + (ns ? 0 : k);
+                add(level, def, out, used, tower + facing(tower, tx, tz, cx, cz), tx, tz);
+            }
         }
         if (tier >= 5) {
             for (int i = 0; i < 12; i++) {
                 double a = Math.toRadians(15 + 30 * i);
-                add(level, def, out, used, tower, cx + (int) Math.round(r * Math.cos(a)), cz + (int) Math.round(r * Math.sin(a)));
+                int tx = cx + (int) Math.round(r * Math.cos(a)), tz = cz + (int) Math.round(r * Math.sin(a));
+                add(level, def, out, used, tower + facing(tower, tx, tz, cx, cz), tx, tz);
             }
         }
         return out;
@@ -211,6 +215,46 @@ public final class Tiers {
         }
         used.add(box);
         out.add(new KingdomsData.Planned(path, new net.minecraft.core.BlockPos(ox, TownPlanner.UNSET_Y, oz)));
+    }
+
+    /**
+     * The turn that puts a tower's door towards the town centre (kingdoms.32). MineColonies draws its wall towers
+     * with the door on the +x side; a quarter turn clockwise moves it to +z. Palisade corners have no door.
+     */
+    static String facing(String tower, int x, int z, int cx, int cz) {
+        if (!tower.contains("walls/tower/")) return "";
+        int dx = cx - x, dz = cz - z;
+        if (Math.abs(dx) >= Math.abs(dz)) return dx >= 0 ? "" : "@180";
+        return dz >= 0 ? "@90" : "@270";
+    }
+
+    /**
+     * Towers built before kingdoms.32 all faced east. The ones whose door points away from the centre are retired
+     * (taken down) and a turned copy is added at the end of the layout so the builder puts it up again.
+     */
+    static int reorientTowers(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        int cx = s.center.getX(), cz = s.center.getZ();
+        int ref = s.flatY != Integer.MIN_VALUE ? s.flatY : s.center.getY() - 1;
+        int n = 0, size0 = s.layout.size();
+        for (int i = 0; i < size0; i++) {
+            KingdomsData.Planned p = s.layout.get(i);
+            String bp = p.blueprint();
+            if (bp.startsWith("-") || !bp.contains("walls/tower/")) continue;
+            int[] size = Blueprints.size(def.style(), bp, level.registryAccess());
+            if (size == null) continue;
+            int mx = p.origin().getX() + size[0] / 2, mz = p.origin().getZ() + size[2] / 2;
+            String want = Blueprints.base(bp) + facing(bp, mx, mz, cx, cz);
+            if (want.equals(bp)) continue;
+            int[] ns = Blueprints.size(def.style(), want, level.registryAccess());
+            if (ns == null) continue;
+            int top = (p.origin().getY() == TownPlanner.UNSET_Y ? ref : p.origin().getY()) + size[1] + 2;
+            s.demolish.add(new BoundingBox(p.origin().getX(), ref, p.origin().getZ(), p.origin().getX() + size[0] - 1, Math.max(top, ref + 8), p.origin().getZ() + size[2] - 1));
+            s.layout.set(i, new KingdomsData.Planned("-" + bp, p.origin()));
+            s.layout.add(new KingdomsData.Planned(want, new net.minecraft.core.BlockPos(mx - ns[0] / 2, TownPlanner.UNSET_Y, mz - ns[2] / 2)));
+            n++;
+        }
+        if (n > 0) s.demolishCursor = 0;
+        return n;
     }
 
     /**
@@ -257,7 +301,7 @@ public final class Tiers {
             s.gatesTier = s.tier;
             s.walled = false;
             s.wallCursor = 0;
-            s.fortVersion = 3;
+            s.fortVersion = 4;
             s.streetsDone = false;
             s.streetCursor = 0;
             s.layout.addAll(forts);
@@ -292,7 +336,7 @@ public final class Tiers {
         List<KingdomsData.Planned> forts = fortifications(level, s, def, to);
         s.layout.addAll(forts);
         s.gatesTier = to;
-        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 3; }
+        if (to >= 4) { s.walled = false; s.wallCursor = 0; s.fortVersion = 4; }
         int retired = retireOldForts(level, s, def);
         s.streetsDone = false;
         s.streetCursor = 0;
