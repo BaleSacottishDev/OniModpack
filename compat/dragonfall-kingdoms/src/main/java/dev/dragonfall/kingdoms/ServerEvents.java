@@ -526,6 +526,21 @@ public final class ServerEvents {
         if (tags.contains(NpcManager.SOLDIER_TAG) || tags.contains(Raids.TAG) || tags.contains(Raids.BATTLE_TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
     }
 
+    /** Natural monster spawns inside a town (kingdoms.33): within the walls of a tier 4-5 town, else its core. */
+    @SubscribeEvent
+    public static void onSpawnCheck(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck e) {
+        var type = e.getSpawnType();
+        if (type != net.minecraft.world.entity.MobSpawnType.NATURAL && type != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) return;
+        if (e.getEntity().getType().getCategory() != net.minecraft.world.entity.MobCategory.MONSTER) return;
+        if (!(e.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
+        try {
+            if (!KConfig.TOWN_SPAWN_GUARD.get()) return;
+            if (Kingdoms.inTown(level.getServer(), e.getX(), e.getZ())) e.setResult(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL);
+        } catch (Exception ex) {
+            // never break vanilla spawning
+        }
+    }
+
     @SubscribeEvent
     public static void onGrief(net.neoforged.neoforge.event.entity.EntityMobGriefingEvent e) {
         if (e.getEntity() != null && (e.getEntity().getTags().contains(Raids.TAG) || e.getEntity().getTags().contains(Raids.BATTLE_TAG))) e.setCanGrief(false);

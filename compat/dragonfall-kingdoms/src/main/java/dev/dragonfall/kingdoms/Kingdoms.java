@@ -88,6 +88,20 @@ public final class Kingdoms {
     }
 
     /** The kingdom whose land contains pos (closest one wins), or null. Overworld only. */
+    /** Inside a town's walls (tier 4-5) or its core (tier 1-3): no natural monster spawns there (kingdoms.33). */
+    public static boolean inTown(MinecraftServer server, double x, double z) {
+        KingdomsData data = KingdomsData.get(server);
+        for (KingdomsData.State s : data.kingdoms.values()) {
+            if (!s.placed()) continue;
+            KingdomDef def = KingdomDefs.get(s.id);
+            if (def == null) continue;
+            double r = s.tier >= 4 ? Tiers.gateRadius(def, s.tier) : Tiers.core(def, s);
+            double dx = x - s.center.getX(), dz = z - s.center.getZ();
+            if (dx * dx + dz * dz <= r * r) return true;
+        }
+        return false;
+    }
+
     public static Hit at(MinecraftServer server, ServerLevel level, BlockPos pos) {
         if (level != server.overworld()) return null;
         KingdomsData data = KingdomsData.get(server);

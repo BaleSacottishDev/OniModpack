@@ -77,8 +77,8 @@
   "band.dragonfall_kingdoms.rich": "ร่ำรวย",
   "band.dragonfall_kingdoms.overflowing": "ล้นท้องพระคลัง",
   "cmd.dragonfall_kingdoms.info_eco": "ท้องพระคลัง: %s, อาหาร: %s, วัตถุดิบ: %s, ความพอใจ %s/100, อัตราภาษี %s%%",
-  "cmd.dragonfall_kingdoms.event_goal_line": "%s (เหลือ %s วัน ส่งแล้ว %s/%s)",
-  "cmd.dragonfall_kingdoms.event_line": "%s (เหลือ %s วัน)",
+  "cmd.dragonfall_kingdoms.event_goal_line": "%s (หมดเขตใน %s วัน ส่งแล้ว %s/%s)",
+  "cmd.dragonfall_kingdoms.event_line": "%s (หมดเขตใน %s วัน)",
   "cmd.dragonfall_kingdoms.your_dues": "ภาษีที่คุณค้าง: %s spur (ค้างมา %s วัน) แต้มรับใช้ %s/%s",
   "cmd.dragonfall_kingdoms.leave_debt": "จ่ายภาษีที่ค้าง %s spur ก่อนออกจากการเป็นพลเมือง",
   "cmd.dragonfall_kingdoms.no_debt": "คุณไม่ได้ค้างอะไร %s",
@@ -147,7 +147,7 @@
   "board.dragonfall_kingdoms.levy_lore": "เข้าไปในดินแดนศัตรูเพื่อรบร่วมกับทหารของอาณาจักร",
   "board.dragonfall_kingdoms.news_on": "ข่าวอาณาจักร: เปิด (คลิกเพื่อปิด)",
   "board.dragonfall_kingdoms.news_off": "ข่าวอาณาจักร: ปิด (คลิกเพื่อเปิด)",
-  "board.dragonfall_kingdoms.days_left": "เหลือ %s วัน",
+  "board.dragonfall_kingdoms.days_left": "หมดเขตใน %s วัน",
   "board.dragonfall_kingdoms.progress": "ส่งแล้ว %s / %s",
   "board.dragonfall_kingdoms.hand_in_hint": "คลิกเพื่อส่งของที่พกอยู่ (ได้เงินตามราคาพ่อค้า)",
   "board.dragonfall_kingdoms.no_notices": "วันนี้ไม่มีประกาศ",
@@ -390,5 +390,8 @@
   "tier.dragonfall_kingdoms.need_treasury": "เงินในคลังไม่พอ: %s จาก %s spur",
   "cmd.dragonfall_kingdoms.grow_started": "%s: เริ่มอัปเกรดเป็นขั้น %s",
   "cmd.dragonfall_kingdoms.grow_failed": "%s เริ่มอัปเกรดไม่ได้: %s",
-  "cmd.dragonfall_kingdoms.grow_unplaced": "เมืองยังไม่ถูกวางในโลก"
+  "cmd.dragonfall_kingdoms.grow_unplaced": "เมืองยังไม่ถูกวางในโลก",
+  "cmd.dragonfall_kingdoms.raid_colony_no_horde": "ยังไม่มีเมืองอิลเลเจอร์ในโลกนี้",
+  "cmd.dragonfall_kingdoms.raid_colony_no_colony": "ไม่พบอาณานิคม MineColonies ในโลกนี้",
+  "cmd.dragonfall_kingdoms.raid_colony_no_spot": "ไม่มีจุดที่โหลดอยู่ห่างจากอาณานิคม 32-64 บล็อกให้ผู้บุกเกิด ลองยืนใกล้อาณานิคมแล้วสั่งใหม่"
 }

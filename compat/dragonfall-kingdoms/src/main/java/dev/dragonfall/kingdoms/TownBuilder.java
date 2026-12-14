@@ -627,9 +627,18 @@ public final class TownBuilder {
 
     /** Keeps the chunk and its neighbours loaded; true once all nine are fully generated (no main-thread loading). */
     static boolean readyAround(ServerLevel level, ChunkPos cp) {
-        level.getChunkSource().addRegionTicket(TICKET, cp, 2, cp);
-        for (int dx = -1; dx <= 1; dx++)
-            for (int dz = -1; dz <= 1; dz++)
+        return readyAround(level, cp, 1);
+    }
+
+    /**
+     * True when the chunk and every chunk within ring chunks of it are fully loaded; asks for them otherwise.
+     * Site preparation waits for two rings (kingdoms.33): a cut at a chunk edge relights the neighbour, and a
+     * neighbour whose own neighbours were missing was finished on the main thread (1.5-2.3 s ticks in singleplayer).
+     */
+    static boolean readyAround(ServerLevel level, ChunkPos cp, int ring) {
+        level.getChunkSource().addRegionTicket(TICKET, cp, ring + 1, cp);
+        for (int dx = -ring; dx <= ring; dx++)
+            for (int dz = -ring; dz <= ring; dz++)
                 if (level.getChunkSource().getChunkNow(cp.x + dx, cp.z + dz) == null) return false;
         return true;
     }
@@ -707,7 +716,7 @@ public final class TownBuilder {
             ChunkPos cp = chunks.get(ci);
             if (ci != lastChunk) {
                 if (s.prepInner > 0 && farCorner(cp, s.center) <= s.prepInner) { s.flatCursor = (ci + 1) << 8; s.prepCol = -1; continue; } // the old town
-                if (!readyAround(level, cp)) break; // wait for it and its neighbours to generate
+                if (!readyAround(level, cp, 2)) break; // wait for it and two rings of neighbours to generate
                 lastChunk = ci;
             }
             int local = s.flatCursor & 255;
@@ -916,6 +925,17 @@ public final class TownBuilder {
         for (int y = 0; y < terrain.length; y++) {
             if (terrain[y] >= 10 && (best < 0 || terrain[y] >= terrain[best])) best = y;
         }
+        // pieces anchored at their bottom layer (the nordic palisade) stand on a few layers of "solid substitution"
+        // foundation: their ground is the first layer holding a real block (kingdoms.33, the palisade gate stood
+        // 3 blocks above the wall)
+        int real = Integer.MAX_VALUE;
+        for (BlockInfo info : bp.getBlockInfoAsList()) {
+            if (info.getState() == null || info.getState().isAir()) continue;
+            String path = BuiltInRegistries.BLOCK.getKey(info.getState().getBlock()).getPath();
+            if (path.contains("substitution")) continue;
+            real = Math.min(real, info.getPos().getY());
+        }
+        if (real != Integer.MAX_VALUE && real > anchor + 1) return real;
         return best >= 0 ? best : Math.max(0, anchor - 1);
     }
 

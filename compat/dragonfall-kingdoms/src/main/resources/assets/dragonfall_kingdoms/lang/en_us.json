@@ -77,8 +77,8 @@
   "band.dragonfall_kingdoms.rich": "rich",
   "band.dragonfall_kingdoms.overflowing": "overflowing",
   "cmd.dragonfall_kingdoms.info_eco": "Treasury: %s, food: %s, materials: %s, satisfaction %s/100, tax rate %s%%",
-  "cmd.dragonfall_kingdoms.event_goal_line": "%s (%s day(s) left, delivered %s/%s)",
-  "cmd.dragonfall_kingdoms.event_line": "%s (%s day(s) left)",
+  "cmd.dragonfall_kingdoms.event_goal_line": "%s (due in %s day(s), delivered %s/%s)",
+  "cmd.dragonfall_kingdoms.event_line": "%s (due in %s day(s))",
   "cmd.dragonfall_kingdoms.your_dues": "Your taxes owed: %s spur (unpaid %s day(s)), service points %s/%s",
   "cmd.dragonfall_kingdoms.leave_debt": "Pay your %s spur of taxes before you leave.",
   "cmd.dragonfall_kingdoms.no_debt": "You owe %s nothing.",
@@ -147,7 +147,7 @@
   "board.dragonfall_kingdoms.levy_lore": "Enter the enemy's land to fight a battle with the kingdom's soldiers",
   "board.dragonfall_kingdoms.news_on": "Kingdom news: on (click to turn off)",
   "board.dragonfall_kingdoms.news_off": "Kingdom news: off (click to turn on)",
-  "board.dragonfall_kingdoms.days_left": "%s day(s) left",
+  "board.dragonfall_kingdoms.days_left": "Due in %s day(s)",
   "board.dragonfall_kingdoms.progress": "Delivered %s / %s",
   "board.dragonfall_kingdoms.hand_in_hint": "Click to hand in what you carry (paid at the merchant's price)",
   "board.dragonfall_kingdoms.no_notices": "No notices today",
@@ -390,5 +390,8 @@
   "tier.dragonfall_kingdoms.need_treasury": "Not enough in the treasury: %s of %s spurs.",
   "cmd.dragonfall_kingdoms.grow_started": "%s: upgrade to tier %s started.",
   "cmd.dragonfall_kingdoms.grow_failed": "%s can't start an upgrade: %s",
-  "cmd.dragonfall_kingdoms.grow_unplaced": "The town has not been placed yet."
+  "cmd.dragonfall_kingdoms.grow_unplaced": "The town has not been placed yet.",
+  "cmd.dragonfall_kingdoms.raid_colony_no_horde": "No illager horde town is placed in this world yet.",
+  "cmd.dragonfall_kingdoms.raid_colony_no_colony": "No MineColonies colony found in this world.",
+  "cmd.dragonfall_kingdoms.raid_colony_no_spot": "No loaded spot 32-64 blocks from the colony for the raiders. Stand near the colony and try again."
 }

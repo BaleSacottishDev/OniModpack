@@ -525,8 +525,9 @@ public final class KingdomCommands {
     }
 
     private static int raidColony(CommandContext<CommandSourceStack> c) {
-        boolean ok = Raids.colonyRaidNear(c.getSource().getServer().overworld(), KingdomsData.get(c.getSource().getServer()), BlockPos.containing(c.getSource().getPosition()));
-        if (!ok) c.getSource().sendFailure(Component.literal("no colony found, no horde placed, or no loaded spot 32-64 blocks from the colony"));
+        String why = Raids.colonyRaidNear(c.getSource().getServer().overworld(), KingdomsData.get(c.getSource().getServer()), BlockPos.containing(c.getSource().getPosition()));
+        boolean ok = why == null;
+        if (!ok) c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.raid_colony_" + why));
         else c.getSource().sendSuccess(() -> Component.literal("illager raid on the nearest colony started"), true);
         return ok ? 1 : 0;
     }

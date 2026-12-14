@@ -51,6 +51,7 @@ public final class KConfig {
     public static final ModConfigSpec.DoubleValue RAID_CHANCE;
     public static final ModConfigSpec.DoubleValue THREAT_CHANCE;
     public static final ModConfigSpec.BooleanValue DRAGON_GUARD;
+    public static final ModConfigSpec.BooleanValue TOWN_SPAWN_GUARD;
     public static final ModConfigSpec.IntValue THREAT_DAYS, LAIR_KILLS, INFEST_KILLS, INFEST_AT;
     public static final ModConfigSpec.IntValue THREAT_REWARD_DRAGON, THREAT_REWARD_LAIR, THREAT_REWARD_INFEST;
     public static final ModConfigSpec.IntValue MAX_RAIDERS;
@@ -151,6 +152,7 @@ public final class KConfig {
         THREAT_REWARD_LAIR = b.comment("Spurs shared by those who cleared a lair").defineInRange("rewardLair", 96, 0, 100000);
         THREAT_REWARD_INFEST = b.comment("Spurs shared by those who ended an infestation").defineInRange("rewardInfest", 48, 0, 100000);
         DRAGON_GUARD = b.comment("Ice and Fire dragons inside a kingdom's land (town and territory) do not break, burn or freeze blocks").define("dragonGuard", true);
+        TOWN_SPAWN_GUARD = b.comment("Monsters don't spawn on their own inside a town: within the walls of a city or capital (tier 4-5), within the town core of tier 1-3. Spawners, raids and events still work").define("townSpawnGuard", true);
         b.pop();
         b.push("caravans");
         CARAVAN_CHANCE = b.comment("Chance per friendly pair per day that a caravan sets out").defineInRange("caravanChance", 0.3, 0.0, 1.0);

@@ -164,6 +164,7 @@ public final class LandPlanner {
     }
 
     private static void finish(ServerLevel level, KingdomsData data, Search sr) {
+        long t0 = System.nanoTime();
         KingdomsData.State s = sr.s;
         s.land.clear();
         s.land.addAll(sr.land);
@@ -178,7 +179,12 @@ public final class LandPlanner {
         data.setDirty();
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} land: {} chunks ({} core, {} enclosed filled, target {}) in {} ms", s.id, s.land.size(), s.core.size(), holes, sr.target,
                 (System.nanoTime() - sr.started) / 1_000_000);
+        long t1 = System.nanoTime();
         Compat.claimLand(level, sr.def, s, sr.def.factionName());
+        long t2 = System.nanoTime();
+        // the user's singleplayer logs showed one 1.25 s tick at the end of a land search (kingdoms.30): say which part
+        if (t2 - t0 > 100_000_000L)
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdom {} land finish slow: {} ms (land {} ms, Recruits claims {} ms)", s.id, (t2 - t0) / 1_000_000, (t1 - t0) / 1_000_000, (t2 - t1) / 1_000_000);
     }
 
     /** Adds every chunk that is fully enclosed by land (lakes, cliff pockets), so the land has no holes. */
