@@ -409,6 +409,10 @@ public final class KingdomsData extends SavedData {
     public final Map<UUID, String> levy = new HashMap<>();
     /** Soldiers of a player who left a family stay with it (kingdoms.34): old owner -> "new owner;family team", for soldiers not loaded then. */
     public final Map<UUID, String> soldierHandover = new HashMap<>();
+    /** Army uniforms (kingdoms.36): family -> its uniform templates. */
+    public final Map<UUID, List<Army.Uniform>> uniforms = new HashMap<>();
+    /** Recruits group -> uniform id it wears. */
+    public final Map<UUID, String> groupUniform = new HashMap<>();
 
     public static String pair(String a, String b) {
         return a.compareTo(b) < 0 ? a + "|" + b : b + "|" + a;
@@ -602,6 +606,16 @@ public final class KingdomsData extends SavedData {
         CompoundTag ho = new CompoundTag();
         soldierHandover.forEach((u, v) -> ho.putString(u.toString(), v));
         tag.put("soldierHandover", ho);
+        CompoundTag un = new CompoundTag();
+        uniforms.forEach((fid, list) -> {
+            ListTag l = new ListTag();
+            for (Army.Uniform u : list) l.add(u.save(registries));
+            un.put(fid.toString(), l);
+        });
+        tag.put("uniforms", un);
+        CompoundTag gu = new CompoundTag();
+        groupUniform.forEach((g, id) -> gu.putString(g.toString(), id));
+        tag.put("groupUniform", gu);
         return tag;
     }
 
@@ -657,6 +671,14 @@ public final class KingdomsData extends SavedData {
         for (String k : lv.getAllKeys()) d.levy.put(UUID.fromString(k), lv.getString(k));
         CompoundTag ho = tag.getCompound("soldierHandover");
         for (String k : ho.getAllKeys()) d.soldierHandover.put(UUID.fromString(k), ho.getString(k));
+        CompoundTag un = tag.getCompound("uniforms");
+        for (String k : un.getAllKeys()) {
+            List<Army.Uniform> list = new ArrayList<>();
+            for (Tag e : un.getList(k, Tag.TAG_COMPOUND)) list.add(Army.Uniform.load((CompoundTag) e, registries));
+            d.uniforms.put(UUID.fromString(k), list);
+        }
+        CompoundTag gu = tag.getCompound("groupUniform");
+        for (String k : gu.getAllKeys()) d.groupUniform.put(UUID.fromString(k), gu.getString(k));
         return d;
     }
 

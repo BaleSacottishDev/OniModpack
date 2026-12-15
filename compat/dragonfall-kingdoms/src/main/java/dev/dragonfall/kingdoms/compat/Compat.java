@@ -21,6 +21,74 @@ public final class Compat {
         boolean visit(net.minecraft.world.entity.Mob soldier, java.util.UUID owner, float hunger, String ownTown);
     }
 
+    /** A Recruits group (kingdoms.36). */
+    public record GroupInfo(java.util.UUID id, String name, java.util.UUID owner, String ownerName, int members) {}
+
+    /** A loaded soldier owned by a player: its group may be null; type is the entity id path (recruit, bowman, ...). */
+    public record SoldierInfo(net.minecraft.world.entity.Mob mob, java.util.UUID owner, java.util.UUID group, String type) {}
+
+    public static java.util.List<GroupInfo> groups(java.util.function.Predicate<java.util.UUID> ownerOk) {
+        if (!RECRUITS) return java.util.List.of();
+        try {
+            return RecruitsCompat.groups(ownerOk);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading Recruits groups failed: {}", t.toString());
+            return java.util.List.of();
+        }
+    }
+
+    public static void forEachOwnedRecruit(net.minecraft.server.level.ServerLevel level, java.util.function.Predicate<java.util.UUID> ownerOk, java.util.function.Consumer<SoldierInfo> v) {
+        if (!RECRUITS) return;
+        try {
+            RecruitsCompat.forEachOwnedRecruit(level, ownerOk, v);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading soldiers failed: {}", t.toString());
+        }
+    }
+
+    public static void moveToGroup(net.minecraft.server.level.ServerLevel level, Player actor, java.util.List<net.minecraft.world.entity.Mob> mobs, java.util.UUID groupId) {
+        if (!RECRUITS || !(actor instanceof net.minecraft.server.level.ServerPlayer sp)) return;
+        try {
+            RecruitsCompat.moveToGroup(level, sp, mobs, groupId);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: moving soldiers failed: {}", t.toString());
+        }
+    }
+
+    public static java.util.UUID createGroup(net.minecraft.server.level.ServerLevel level, Player p, String name) {
+        if (!RECRUITS || !(p instanceof net.minecraft.server.level.ServerPlayer sp)) return null;
+        try {
+            return RecruitsCompat.createGroup(level, sp, name);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: creating a group failed: {}", t.toString());
+            return null;
+        }
+    }
+
+    public static net.minecraft.world.item.ItemStack soldierGear(net.minecraft.world.entity.Mob m, net.minecraft.world.entity.EquipmentSlot slot) {
+        if (!RECRUITS) return m.getItemBySlot(slot);
+        return RecruitsCompat.gear(m, slot);
+    }
+
+    /** Puts a stack in a soldier's slot; returns what it held. */
+    public static net.minecraft.world.item.ItemStack equipSoldier(net.minecraft.world.entity.Mob m, net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.world.item.ItemStack st) {
+        if (!RECRUITS) {
+            net.minecraft.world.item.ItemStack old = m.getItemBySlot(slot).copy();
+            m.setItemSlot(slot, st);
+            return old;
+        }
+        return RecruitsCompat.equip(m, slot, st);
+    }
+
+    public static net.minecraft.world.Container soldierStorage(net.minecraft.world.entity.Mob m, int[] firstSlot) {
+        if (!RECRUITS) return null;
+        try {
+            return RecruitsCompat.storage(m, firstSlot);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static void forEachSoldier(net.minecraft.server.level.ServerLevel level, SoldierVisitor v) {
         if (!RECRUITS) return;
         try {

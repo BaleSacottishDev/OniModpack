@@ -15,6 +15,10 @@ public final class Net {
         r.playToServer(ManageAction.TYPE, ManageAction.CODEC, (a, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) dev.dragonfall.kingdoms.Manage.act(sp, a);
         }));
+        r.playToClient(MilitaryView.TYPE, MilitaryView.CODEC, (v, ctx) -> ctx.enqueueWork(() -> dev.dragonfall.kingdoms.client.MilitaryScreen.show(v)));
+        r.playToServer(MilitaryAction.TYPE, MilitaryAction.CODEC, (a, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) dev.dragonfall.kingdoms.Army.act(sp, a);
+        }));
     }
 
     private Net() {}

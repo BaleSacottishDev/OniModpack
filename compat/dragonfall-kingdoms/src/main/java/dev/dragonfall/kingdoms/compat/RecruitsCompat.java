@@ -160,6 +160,92 @@ final class RecruitsCompat {
         }
     }
 
+    // --- army (kingdoms.36) ---
+
+    static java.util.List<Compat.GroupInfo> groups(java.util.function.Predicate<java.util.UUID> ownerOk) {
+        java.util.List<Compat.GroupInfo> out = new java.util.ArrayList<>();
+        var gm = com.talhanation.recruits.RecruitEvents.recruitsGroupsManager;
+        if (gm == null) return out;
+        for (com.talhanation.recruits.world.RecruitsGroup g : gm.getAllGroups()) {
+            if (g == null || g.removed || g.getPlayerUUID() == null || !ownerOk.test(g.getPlayerUUID())) continue;
+            out.add(new Compat.GroupInfo(g.getUUID(), g.getName(), g.getPlayerUUID(), g.getPlayerName(), g.members.size()));
+        }
+        return out;
+    }
+
+    static void forEachOwnedRecruit(ServerLevel level, java.util.function.Predicate<java.util.UUID> ownerOk, java.util.function.Consumer<Compat.SoldierInfo> v) {
+        for (net.minecraft.world.entity.Entity ent : level.getAllEntities()) {
+            if (!(ent instanceof AbstractRecruitEntity r) || !r.isAlive() || !r.getIsOwned()) continue;
+            if (r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) continue;
+            java.util.UUID owner = r.getOwnerUUID();
+            if (owner == null || !ownerOk.test(owner)) continue;
+            String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(r.getType()).getPath();
+            v.accept(new Compat.SoldierInfo(r, owner, r.getGroup(), type));
+        }
+    }
+
+    static void moveToGroup(ServerLevel level, net.minecraft.server.level.ServerPlayer actor, java.util.List<Mob> mobs, java.util.UUID groupId) {
+        var gm = com.talhanation.recruits.RecruitEvents.recruitsGroupsManager;
+        if (gm == null) return;
+        com.talhanation.recruits.world.RecruitsGroup to = gm.getGroup(groupId);
+        if (to == null) return;
+        java.util.Set<com.talhanation.recruits.world.RecruitsGroup> touched = new java.util.LinkedHashSet<>();
+        for (Mob m : mobs) {
+            if (!(m instanceof AbstractRecruitEntity r)) continue;
+            java.util.UUID old = r.getGroup();
+            if (groupId.equals(old)) continue;
+            if (old != null) {
+                com.talhanation.recruits.world.RecruitsGroup from = gm.getGroup(old);
+                if (from != null) {
+                    from.removeMember(r.getUUID());
+                    touched.add(from);
+                }
+            }
+            to.addMember(r.getUUID());
+            r.setGroupUUID(groupId);
+        }
+        touched.add(to);
+        for (com.talhanation.recruits.world.RecruitsGroup g : touched) gm.addOrUpdateGroup(level, actor, g);
+        gm.broadCastGroupsToPlayer(actor);
+    }
+
+    static java.util.UUID createGroup(ServerLevel level, net.minecraft.server.level.ServerPlayer p, String name) {
+        var gm = com.talhanation.recruits.RecruitEvents.recruitsGroupsManager;
+        if (gm == null) return null;
+        com.talhanation.recruits.world.RecruitsGroup g = new com.talhanation.recruits.world.RecruitsGroup(name, p, 0);
+        gm.addOrUpdateGroup(level, p, g);
+        return g.getUUID();
+    }
+
+    /** Recruits keeps gear in its own inventory and only copies into an empty slot, so both are set here. */
+    static ItemStack gear(Mob m, net.minecraft.world.entity.EquipmentSlot slot) {
+        if (!(m instanceof AbstractRecruitEntity r)) return m.getItemBySlot(slot);
+        ItemStack in = r.getInventory().getItem(r.getInventorySlotIndex(slot));
+        return in.isEmpty() ? m.getItemBySlot(slot) : in;
+    }
+
+    static ItemStack equip(Mob m, net.minecraft.world.entity.EquipmentSlot slot, ItemStack st) {
+        ItemStack old = gear(m, slot).copy();
+        if (m instanceof AbstractRecruitEntity r) r.getInventory().setItem(r.getInventorySlotIndex(slot), st);
+        m.setItemSlot(slot, st.copy());
+        return old;
+    }
+
+    /** The soldier's own storage slots (after its equipment slots). */
+    static net.minecraft.world.Container storage(Mob m, int[] firstSlot) {
+        if (!(m instanceof AbstractRecruitEntity r)) return null;
+        int max = -1;
+        for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values()) {
+            if (s == net.minecraft.world.entity.EquipmentSlot.BODY) continue;
+            try {
+                max = Math.max(max, r.getInventorySlotIndex(s));
+            } catch (Throwable ignored) {
+            }
+        }
+        firstSlot[0] = max + 1;
+        return r.getInventory();
+    }
+
     private static boolean kingdomTeam(String team) {
         for (KingdomDef d : dev.dragonfall.kingdoms.KingdomDefs.all()) if (d.teamId().equals(team) || landsTeam(d).equals(team)) return true;
         return false;

@@ -24,14 +24,24 @@ public final class ClientSetup {
     public static final net.minecraft.client.KeyMapping MANAGE_KEY = new net.minecraft.client.KeyMapping("key.dragonfall_kingdoms.manage",
             com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_BACKSLASH, "key.categories.dragonfall_kingdoms");
 
+    /** Opens the army screen (kingdoms.36, default: semicolon). */
+    public static final net.minecraft.client.KeyMapping ARMY_KEY = new net.minecraft.client.KeyMapping("key.dragonfall_kingdoms.army",
+            com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_SEMICOLON, "key.categories.dragonfall_kingdoms");
+
     @SubscribeEvent
     public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent e) {
         e.register(MANAGE_KEY);
+        e.register(ARMY_KEY);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post t) -> {
             while (MANAGE_KEY.consumeClick()) {
                 var mc = net.minecraft.client.Minecraft.getInstance();
                 if (mc.player != null && mc.screen == null && mc.getConnection() != null && mc.getConnection().hasChannel(dev.dragonfall.kingdoms.net.ManageAction.TYPE))
                     net.neoforged.neoforge.network.PacketDistributor.sendToServer(dev.dragonfall.kingdoms.net.ManageAction.open());
+            }
+            while (ARMY_KEY.consumeClick()) {
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                if (mc.player != null && mc.screen == null && mc.getConnection() != null && mc.getConnection().hasChannel(dev.dragonfall.kingdoms.net.MilitaryAction.TYPE))
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(dev.dragonfall.kingdoms.net.MilitaryAction.of("open", "", ""));
             }
         });
     }

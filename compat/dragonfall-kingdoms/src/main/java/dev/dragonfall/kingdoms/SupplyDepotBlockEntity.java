@@ -33,6 +33,27 @@ public class SupplyDepotBlockEntity extends BlockEntity implements MenuProvider 
         super(DragonfallKingdoms.SUPPLY_DEPOT_BE.get(), pos, state);
     }
 
+    /** Depots loaded on the server, for uniforms (kingdoms.36). */
+    static final java.util.Set<SupplyDepotBlockEntity> LOADED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide) LOADED.add(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        LOADED.remove(this);
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        LOADED.remove(this);
+    }
+
     public SimpleContainer container() {
         return items;
     }

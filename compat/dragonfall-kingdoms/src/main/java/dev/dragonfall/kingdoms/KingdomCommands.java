@@ -81,6 +81,15 @@ public final class KingdomCommands {
                     Manage.open(c.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("army").executes(c -> {
+                    Army.open(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
+                .then(Commands.literal("armytest").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("family", StringArgumentType.word())
+                                .then(Commands.argument("op", StringArgumentType.word())
+                                        .then(Commands.argument("args", StringArgumentType.greedyString()).executes(KingdomCommands::armyTest))
+                                        .executes(KingdomCommands::armyTest))))
                 .then(Commands.literal("family").then(Commands.literal("rename")
                         .then(Commands.literal("yes").executes(c -> familyRename(c, true)))
                         .then(Commands.literal("no").executes(c -> familyRename(c, false)))))
@@ -142,6 +151,46 @@ public final class KingdomCommands {
         double a = Math.toDegrees(Math.atan2(to.getX() - from.getX(), from.getZ() - to.getZ()));
         String[] dirs = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
         return dirs[(int) Math.floorMod(Math.round(a / 45.0), 8)];
+    }
+
+    /** Admin test of army orders as a family (kingdoms.36): runs the order with a fake player of that UUID and prints the result. */
+    private static int armyTest(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerLevel level = c.getSource().getServer().overworld();
+        java.util.UUID fam = java.util.UUID.fromString(StringArgumentType.getString(c, "family"));
+        String op = StringArgumentType.getString(c, "op");
+        String rest;
+        try {
+            rest = StringArgumentType.getString(c, "args");
+        } catch (IllegalArgumentException e) {
+            rest = "";
+        }
+        String[] parts = rest.isEmpty() ? new String[0] : rest.split(" ");
+        java.util.List<java.util.UUID> ids = new java.util.ArrayList<>();
+        for (int i = 2; i < parts.length; i++) ids.add(java.util.UUID.fromString(parts[i]));
+        ServerPlayer fake = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(fam, "dfk_army_test"));
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        if (op.equals("conquer") && parts.length > 0) {
+            KingdomDef def = KingdomDefs.get(parts[0]);
+            if (def != null) Rule.conquer(c.getSource().getServer(), data, def, fake);
+            return 1;
+        }
+        if (op.equals("view")) {
+            var v = Army.view(fake);
+            c.getSource().sendSystemMessage(Component.literal("uniforms " + v.uniforms().size() + ", groups " + v.groups().size() + ", soldiers " + v.soldiers().size()));
+            for (var g : v.groups()) c.getSource().sendSystemMessage(Component.literal("group " + g.name() + " " + g.members() + "/" + g.loaded() + " ").append(g.station()));
+            for (var s : v.soldiers()) c.getSource().sendSystemMessage(s.name().copy().append(" " + s.type() + " ").append(s.station()));
+            for (int i = 0; i < v.candidates().size(); i++) c.getSource().sendSystemMessage(Component.literal("slot " + i + ": " + v.candidates().get(i).size()));
+            return 1;
+        }
+        if (op.equals("list")) {
+            for (Army.Uniform u : data.uniforms.getOrDefault(fam, java.util.List.of())) c.getSource().sendSystemMessage(Component.literal("uniform " + u.id + " " + u.name));
+            for (var g : dev.dragonfall.kingdoms.compat.Compat.groups(o -> fam.equals(Family.id(data, o))))
+                c.getSource().sendSystemMessage(Component.literal("group " + g.id() + " " + g.name() + " " + g.members() + " -> " + data.groupUniform.getOrDefault(g.id(), "")));
+            return 1;
+        }
+        Army.run(fake, new dev.dragonfall.kingdoms.net.MilitaryAction(op, parts.length > 0 ? parts[0] : "", parts.length > 1 ? parts[1] : "", ids));
+        for (Component r : Army.lastReport(fam)) c.getSource().sendSystemMessage(r);
+        return 1;
     }
 
     private static int list(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
