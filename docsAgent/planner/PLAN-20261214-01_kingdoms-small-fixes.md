@@ -1,6 +1,6 @@
 # PLAN-20261214-01 — แก้บั๊กเล็กของ NPC Kingdoms ก่อน merge
 
-สถานะ: built (approved 2026-12-14 โดย Sacottish: ตอบ Q1-Q3 "Q3 เข้ารอบนี้เลย")
+สถานะ: done (ผู้ใช้ทดสอบ kingdoms.33 ผ่านทุกข้อ 2026-12-15) (approved 2026-12-14 โดย Sacottish: ตอบ Q1-Q3 "Q3 เข้ารอบนี้เลย")
 วันที่: 2026-12-14
 ผู้ขอ: Sacottish ("เขียนแผนงานที่เป็นบัคเล็กๆน้อยๆ")
 เวอร์ชันเป้าหมาย: 0.14.0-kingdoms.33 (ปัจจุบัน kingdoms.32, patch: แก้บั๊ก ไม่เพิ่มระบบ)
@@ -30,7 +30,7 @@
 
 ปิดงาน
 - [x] T9: bump `0.14.0-kingdoms.33`, เพิ่มบรรทัดใน `ci/client-test.txt`, docs/KINGDOMS.md
-- [ ] T10: `tools/agent_check.sh` ผ่าน, push, CI build + client test, test script
+- [x] T10: `tools/agent_check.sh` ผ่าน, push, CI build + client test, test script
 - [ ] T11: หลังผู้ใช้ทดสอบผ่าน: เปิด PR รวม kingdoms.24-33 จาก `claude/project-thread-517jou` เข้า `dev/sacottish` (PLAN-20261213-04 T4)
 
 ## ไฟล์ที่จะแตะ
