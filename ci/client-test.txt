@@ -61,3 +61,4 @@ v0.14.0-kingdoms.30 old capital gates taken down, wall gaps on slopes, gates on 
 v0.14.0-kingdoms.31 wall fills the gaps under gate and tower battlements
 v0.14.0-kingdoms.32 wall towers turn their door to the town centre
 v0.14.0-kingdoms.33 palisade gate on town ground, town spawn guard, raid colony messages
+v0.14.0-kingdoms.34 supply depot block, soldier feeding, family keeps soldiers

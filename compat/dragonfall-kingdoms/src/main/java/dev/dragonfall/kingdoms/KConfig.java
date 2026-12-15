@@ -52,6 +52,10 @@ public final class KConfig {
     public static final ModConfigSpec.DoubleValue THREAT_CHANCE;
     public static final ModConfigSpec.BooleanValue DRAGON_GUARD;
     public static final ModConfigSpec.BooleanValue TOWN_SPAWN_GUARD;
+    public static final ModConfigSpec.BooleanValue SOLDIER_FEEDING;
+    public static final ModConfigSpec.IntValue FEED_INTERVAL_SECONDS;
+    public static final ModConfigSpec.IntValue FEED_BELOW_HUNGER;
+    public static final ModConfigSpec.IntValue FOOD_PER_MEAL;
     public static final ModConfigSpec.IntValue THREAT_DAYS, LAIR_KILLS, INFEST_KILLS, INFEST_AT;
     public static final ModConfigSpec.IntValue THREAT_REWARD_DRAGON, THREAT_REWARD_LAIR, THREAT_REWARD_INFEST;
     public static final ModConfigSpec.IntValue MAX_RAIDERS;
@@ -153,6 +157,10 @@ public final class KConfig {
         THREAT_REWARD_INFEST = b.comment("Spurs shared by those who ended an infestation").defineInRange("rewardInfest", 48, 0, 100000);
         DRAGON_GUARD = b.comment("Ice and Fire dragons inside a kingdom's land (town and territory) do not break, burn or freeze blocks").define("dragonGuard", true);
         TOWN_SPAWN_GUARD = b.comment("Monsters don't spawn on their own inside a town: within the walls of a city or capital (tier 4-5), within the town core of tier 1-3. Spawners, raids and events still work").define("townSpawnGuard", true);
+        SOLDIER_FEEDING = b.comment("Recruits soldiers in a town's land eat from the town's food store: the town's own soldiers, and soldiers hired by players of the family that rules it").define("soldierFeeding", true);
+        FEED_INTERVAL_SECONDS = b.comment("How often hungry soldiers in a town's land are fed").defineInRange("feedIntervalSeconds", 60, 10, 3600);
+        FEED_BELOW_HUNGER = b.comment("Soldiers with Recruits hunger below this (0-100) are fed").defineInRange("feedBelowHunger", 70, 1, 100);
+        FOOD_PER_MEAL = b.comment("Town food units a full meal (hunger 0 -> 100) of a player's soldier costs; the town's own soldiers are paid for in its daily upkeep").defineInRange("foodPerMeal", 10, 1, 1000);
         b.pop();
         b.push("caravans");
         CARAVAN_CHANCE = b.comment("Chance per friendly pair per day that a caravan sets out").defineInRange("caravanChance", 0.3, 0.0, 1.0);

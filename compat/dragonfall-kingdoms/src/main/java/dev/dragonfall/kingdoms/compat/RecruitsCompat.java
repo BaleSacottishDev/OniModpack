@@ -94,6 +94,87 @@ final class RecruitsCompat {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(best.getName() + "_banner"));
     }
 
+    /**
+     * A player who leaves a family leaves their soldiers with it (kingdoms.34). Recruits posts PlayerLeft before it
+     * takes the leaver's soldiers out of the team, so handing them to the leader here keeps them in. Soldiers in
+     * chunks that aren't loaded are handed over when they load (KingdomsData.soldierHandover).
+     */
+    static void registerFamilyKeepsSoldiers() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((com.talhanation.recruits.FactionEvent.PlayerLeft e) -> {
+            try {
+                if (e.wasLeader() || e.getPlayer() == null || e.getFaction() == null) return; // a leader leaving disbands it
+                if (kingdomTeam(e.getFaction().getStringID())) return; // NPC kingdoms
+                java.util.UUID leader = e.getFaction().getTeamLeaderUUID();
+                java.util.UUID leaver = e.getPlayer().getUUID();
+                if (leader == null || leader.equals(leaver)) return;
+                ServerLevel level = e.getLevel();
+                var data = dev.dragonfall.kingdoms.KingdomsData.get(level.getServer());
+                int n = 0;
+                for (ServerLevel l : level.getServer().getAllLevels()) {
+                    for (net.minecraft.world.entity.Entity ent : l.getAllEntities()) {
+                        if (ent instanceof AbstractRecruitEntity r && leaver.equals(r.getOwnerUUID()) && !r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) {
+                            handOver(level.getServer(), r, leader);
+                            n++;
+                        }
+                    }
+                }
+                data.soldierHandover.put(leaver, leader + ";" + e.getFaction().getStringID());
+                data.setDirty();
+                dev.dragonfall.kingdoms.DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} left {}, {} loaded soldiers stay with the family", e.getPlayer().getName().getString(), e.getFaction().getStringID(), n);
+            } catch (Throwable t) {
+                dev.dragonfall.kingdoms.DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: family soldier handover failed: {}", t.toString());
+            }
+        });
+        // the leaver's soldiers that load later; a player who rejoins gets theirs back by hiring as usual
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> {
+            if (e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractRecruitEntity r)) return;
+            try {
+                java.util.UUID owner = r.getOwnerUUID();
+                if (owner == null) return;
+                var server = e.getLevel().getServer();
+                if (server == null) return;
+                String h = dev.dragonfall.kingdoms.KingdomsData.get(server).soldierHandover.get(owner);
+                if (h == null) return;
+                String[] p = h.split(";", 2);
+                // only soldiers still in the family's team (not ones hired after leaving)
+                if (p.length < 2 || r.getTeam() == null || !r.getTeam().getName().equals(p[1])) return;
+                java.util.UUID to = java.util.UUID.fromString(p[0]);
+                server.execute(() -> handOver(server, r, to));
+            } catch (Throwable t) {
+                // never break entity loading
+            }
+        });
+    }
+
+    static void forEachSoldier(ServerLevel level, Compat.SoldierVisitor v) {
+        for (net.minecraft.world.entity.Entity ent : level.getAllEntities()) {
+            if (!(ent instanceof AbstractRecruitEntity r) || !r.isAlive()) continue;
+            String town = null;
+            if (r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) {
+                for (KingdomDef d : dev.dragonfall.kingdoms.KingdomDefs.all()) {
+                    if (r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.soldierTag(d))) { town = d.id(); break; }
+                }
+                if (town == null) continue;
+            } else if (!r.getIsOwned()) continue;
+            if (v.visit(r, town == null ? r.getOwnerUUID() : null, r.getHunger(), town)) r.setHunger(100f);
+        }
+    }
+
+    private static boolean kingdomTeam(String team) {
+        for (KingdomDef d : dev.dragonfall.kingdoms.KingdomDefs.all()) if (d.teamId().equals(team) || landsTeam(d).equals(team)) return true;
+        return false;
+    }
+
+    private static void handOver(net.minecraft.server.MinecraftServer server, AbstractRecruitEntity r, java.util.UUID to) {
+        net.minecraft.server.level.ServerPlayer leader = server.getPlayerList().getPlayer(to);
+        if (leader != null) {
+            FactionEvents.assignToTeamMate(leader, to, r);
+        } else {
+            r.setOwnerUUID(java.util.Optional.of(to));
+            r.setIsOwned(true);
+        }
+    }
+
     /** Kingdom soldiers can't be hired: Recruits opens the hire screen on the client, so the hire itself is stopped here. */
     static void registerHireGuard() {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((com.talhanation.recruits.RecruitEvent.Hired e) -> {

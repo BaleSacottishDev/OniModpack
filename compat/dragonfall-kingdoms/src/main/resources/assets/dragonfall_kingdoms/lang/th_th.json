@@ -393,5 +393,9 @@
   "cmd.dragonfall_kingdoms.grow_unplaced": "เมืองยังไม่ถูกวางในโลก",
   "cmd.dragonfall_kingdoms.raid_colony_no_horde": "ยังไม่มีเมืองอิลเลเจอร์ในโลกนี้",
   "cmd.dragonfall_kingdoms.raid_colony_no_colony": "ไม่พบอาณานิคม MineColonies ในโลกนี้",
-  "cmd.dragonfall_kingdoms.raid_colony_no_spot": "ไม่มีจุดที่โหลดอยู่ห่างจากอาณานิคม 32-64 บล็อกให้ผู้บุกเกิด ลองยืนใกล้อาณานิคมแล้วสั่งใหม่"
+  "cmd.dragonfall_kingdoms.raid_colony_no_spot": "ไม่มีจุดที่โหลดอยู่ห่างจากอาณานิคม 32-64 บล็อกให้ผู้บุกเกิด ลองยืนใกล้อาณานิคมแล้วสั่งใหม่",
+  "block.dragonfall_kingdoms.supply_depot": "คลังเสบียง",
+  "msg.dragonfall_kingdoms.depot_town": "คลังเสบียงของ %s: อาหารเมือง %s/%s อาหารที่ใส่จะกลายเป็นอาหารของเมือง (1 nutrition = 1 หน่วย) อาวุธและเกราะเก็บไว้ให้กองทัพ",
+  "msg.dragonfall_kingdoms.depot_no_town": "คลังนี้ไม่ได้อยู่ในดินแดนเมืองที่ตระกูลปกครอง อาหารจะค้างอยู่ในคลัง",
+  "board.dragonfall_kingdoms.supply_line": "คลังอาหาร %s/%s เมื่อวาน: คลังเสบียงส่งเข้า +%s, ป้อนทหาร -%s (%s มื้อ)"
 }

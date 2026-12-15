@@ -496,6 +496,8 @@ public final class Boards {
                 .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)))
                 .line(t("tier_line", Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier), s.tier));
         if (foe != null) ov.line(t("at_war", foe.name()).withStyle(ChatFormatting.RED));
+        // the ruler sees the food figures (kingdoms.34): store, brought by supply depots and fed to soldiers yesterday
+        if (st == Status.RULER) ov.line(t("supply_line", s.food, Economy.cap(s), s.depotFoodDay, s.soldierFoodDay, s.soldiersFedDay));
         ov.side(t("side_you")).item(new ItemStack(Items.NAME_TAG), t("you", st.label(), rep));
         if (pk.service > 0) ov.item(new ItemStack(Items.EXPERIENCE_BOTTLE), t("services", pk.service));
         town.add(ov.done("town", actions));

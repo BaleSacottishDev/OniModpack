@@ -181,6 +181,7 @@ public final class ServerEvents {
         }
         if (t % 100 == 35) safe("battles", () -> Raids.battleTick(level, data));
         if (t % 600 == 45) safe("colony raids", () -> Raids.colonyTick(level, data));
+        if (t % (20 * KConfig.FEED_INTERVAL_SECONDS.get()) == 55) safe("soldier feeding", () -> Supplies.tick(level, data));
     }
 
     private static final java.util.Map<String, Long> lastError = new java.util.HashMap<>();

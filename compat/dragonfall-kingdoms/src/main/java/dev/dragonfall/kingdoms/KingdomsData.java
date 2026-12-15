@@ -72,6 +72,9 @@ public final class KingdomsData extends SavedData {
         public boolean ecoReady;
         public long treasury;
         public long food;
+        /** Food units fed to soldiers and brought by supply depots today, and the totals of the last full day (kingdoms.34). */
+        public long soldierFoodToday, depotFoodToday, soldierFoodDay, depotFoodDay;
+        public int soldiersFedDay, soldiersFedToday;
         public long materials;
         public int satisfaction = 60;
         public int prosperity;
@@ -178,6 +181,7 @@ public final class KingdomsData extends SavedData {
             t.putBoolean("ecoReady", ecoReady);
             t.putLong("treasury", treasury);
             t.putLong("food", food);
+            t.putLongArray("supply", new long[] {soldierFoodToday, depotFoodToday, soldierFoodDay, depotFoodDay, soldiersFedDay, soldiersFedToday});
             t.putLong("materials", materials);
             t.putInt("satisfaction", satisfaction);
             t.putInt("prosperity", prosperity);
@@ -257,6 +261,11 @@ public final class KingdomsData extends SavedData {
             s.ecoReady = t.getBoolean("ecoReady");
             s.treasury = t.getLong("treasury");
             s.food = t.getLong("food");
+            long[] sup = t.getLongArray("supply");
+            if (sup.length >= 6) {
+                s.soldierFoodToday = sup[0]; s.depotFoodToday = sup[1]; s.soldierFoodDay = sup[2]; s.depotFoodDay = sup[3];
+                s.soldiersFedDay = (int) sup[4]; s.soldiersFedToday = (int) sup[5];
+            }
             s.materials = t.getLong("materials");
             if (t.contains("satisfaction")) s.satisfaction = t.getInt("satisfaction");
             s.prosperity = t.getInt("prosperity");
@@ -398,6 +407,8 @@ public final class KingdomsData extends SavedData {
     public final Map<String, Long> colonyRaids = new HashMap<>();
     /** player -> kingdom id whose war levy they joined. */
     public final Map<UUID, String> levy = new HashMap<>();
+    /** Soldiers of a player who left a family stay with it (kingdoms.34): old owner -> "new owner;family team", for soldiers not loaded then. */
+    public final Map<UUID, String> soldierHandover = new HashMap<>();
 
     public static String pair(String a, String b) {
         return a.compareTo(b) < 0 ? a + "|" + b : b + "|" + a;
@@ -588,6 +599,9 @@ public final class KingdomsData extends SavedData {
         CompoundTag lv = new CompoundTag();
         levy.forEach((u, k) -> lv.putString(u.toString(), k));
         tag.put("levy", lv);
+        CompoundTag ho = new CompoundTag();
+        soldierHandover.forEach((u, v) -> ho.putString(u.toString(), v));
+        tag.put("soldierHandover", ho);
         return tag;
     }
 
@@ -641,6 +655,8 @@ public final class KingdomsData extends SavedData {
         for (String k : cr.getAllKeys()) d.colonyRaids.put(k, cr.getLong(k));
         CompoundTag lv = tag.getCompound("levy");
         for (String k : lv.getAllKeys()) d.levy.put(UUID.fromString(k), lv.getString(k));
+        CompoundTag ho = tag.getCompound("soldierHandover");
+        for (String k : ho.getAllKeys()) d.soldierHandover.put(UUID.fromString(k), ho.getString(k));
         return d;
     }
 

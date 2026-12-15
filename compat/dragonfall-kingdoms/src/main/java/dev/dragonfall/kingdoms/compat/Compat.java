@@ -15,6 +15,21 @@ public final class Compat {
     /** A colony MineColonies just founded: id, dimension, center (town hall) and owner (may be null). */
     public record NewColony(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos center, java.util.UUID owner) {}
 
+    /** A loaded Recruits soldier: its owner (null for none), hunger 0-100, the kingdom id it serves (null for a player's). */
+    public interface SoldierVisitor {
+        /** Returns true when the soldier was fed (its hunger is then set to full). */
+        boolean visit(net.minecraft.world.entity.Mob soldier, java.util.UUID owner, float hunger, String ownTown);
+    }
+
+    public static void forEachSoldier(net.minecraft.server.level.ServerLevel level, SoldierVisitor v) {
+        if (!RECRUITS) return;
+        try {
+            RecruitsCompat.forEachSoldier(level, v);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: soldier feeding failed: {}", t.toString());
+        }
+    }
+
     /** Registers listeners on other mods' event buses once (server start, when their APIs are ready). */
     public static void hookOnce(java.util.function.Consumer<NewColony> colonyCreated) {
         if (hooked) return;
@@ -22,6 +37,7 @@ public final class Compat {
         if (RECRUITS) {
             try {
                 RecruitsCompat.registerHireGuard();
+                RecruitsCompat.registerFamilyKeepsSoldiers();
                 DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: Recruits hire guard on");
             } catch (Throwable t) {
                 DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits hire guard failed: {}", t.toString());

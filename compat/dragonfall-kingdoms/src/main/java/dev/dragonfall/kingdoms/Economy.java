@@ -206,6 +206,9 @@ public final class Economy {
 
     public static void daily(MinecraftServer server, KingdomsData data, KingdomsData.State s, KingdomDef def) {
         if (!s.ecoReady) init(s, def);
+        // the day's supply figures for the management screen (kingdoms.34)
+        s.soldierFoodDay = s.soldierFoodToday; s.depotFoodDay = s.depotFoodToday; s.soldiersFedDay = s.soldiersFedToday;
+        s.soldierFoodToday = 0; s.depotFoodToday = 0; s.soldiersFedToday = 0;
         RandomSource rnd = server.overworld().random;
         KingdomDef.Eco e = def.eco();
         s.ecoDay++;
