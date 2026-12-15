@@ -372,6 +372,33 @@ public final class ServerEvents {
         }
     }
 
+    /**
+     * Recruits stops survival players from building in another faction's claims, and a town's land stays claimed by
+     * the kingdom's faction after a family takes it over. Let the ruling family build in its own town (kingdoms.35).
+     */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onPlaceRuler(BlockEvent.EntityPlaceEvent e) {
+        if (!e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        if (BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).toString().equals("minecolonies:blockhuttownhall")) return;
+        if (rulesHere(p, level, e.getPos())) e.setCanceled(false);
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onBreakRuler(BlockEvent.BreakEvent e) {
+        if (!e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        if (rulesHere(p, level, e.getPos())) e.setCanceled(false);
+    }
+
+    private static boolean rulesHere(ServerPlayer p, ServerLevel level, BlockPos pos) {
+        try {
+            Kingdoms.Hit hit = Kingdoms.at(p.server, level, pos);
+            if (hit == null || hit.zone() == Kingdoms.Zone.BUFFER) return false;
+            return Reputation.status(KingdomsData.get(p.server), p, hit.def()) == Status.RULER;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;

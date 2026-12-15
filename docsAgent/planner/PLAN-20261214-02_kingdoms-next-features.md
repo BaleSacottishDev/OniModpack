@@ -95,3 +95,8 @@
 - A4: MineColonies ลงทะเบียน ItemHandler.BLOCK ให้ rack, warehouse, stash แล้ว (ดูจาก MineColonies.class) -> เขียนในคู่มือ ไม่ทำบล็อกเพิ่ม
 - A6: RecruitsCompat.registerFamilyKeepsSoldiers: FactionEvent.PlayerLeft (ไม่ใช่หัวหน้า, ไม่ใช่ทีมเมือง NPC) โอนทหารที่โหลดอยู่ให้หัวหน้า (assignToTeamMate ถ้าออนไลน์ ไม่งั้น setOwnerUUID); soldierHandover เก็บ "leader;team" โอนตอน EntityJoinLevel เฉพาะทหารที่ยังอยู่ทีมตระกูล. ยังไม่ได้ทดสอบ (ต้องมีผู้เล่น 2 คน)
 - เวอร์ชัน: kingdoms.33 -> kingdoms.34
+
+รอบ A-1 แก้ defect (2026-12-15, kingdoms.35):
+- ผู้ใช้ทดสอบ A1: วางคลังเสบียงแล้วหายไป สาเหตุคือ Recruits ClaimEvents ยกเลิกการวางบล็อกของผู้เล่น survival ใน claim ของ faction อื่น และ claim เมืองยังเป็นของ faction เมือง
+- แก้: ServerEvents.onPlaceRuler / onBreakRuler (priority LOWEST, receiveCanceled) ยกเลิกการ cancel เมื่อผู้เล่นเป็นตระกูลผู้ปกครองของเมืองนั้น (CORE/TERRITORY) ยกเว้น Town Hall
+- รอบ A-2 เลื่อนเป็น kingdoms.36
