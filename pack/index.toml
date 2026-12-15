@@ -6,7 +6,7 @@ hash = "5f7f95874a8b8b783bae9db881b9dc646bdec20aba8b4905dd58afadc027471e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "f517f8998fbbab5386fe8b6169ea78e38aaeed809f311803e5280cf0212b9ee5"
+hash = "dee23a7ddd576a71dda676767e3e307b30178799b47414342dc4733e61f390d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -1592,11 +1592,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "7dcdf7dafcde9235d2adb9095c6e4d052ce04ee886e05e4ce0a1965a10b18352"
+hash = "e9cf7b3cd38ab58dcac4fa57081133775cb9d5bb1ced1d169435b901f5736752"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "9ad381380aee59b78b3fdf8d0871793acd510a7467fa0e7fa946fba0cedb2000"
+hash = "5bf8256659a1d795301c0a3991ca1456c50d99ec4c2cb22b48772fca12eefa5f"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
