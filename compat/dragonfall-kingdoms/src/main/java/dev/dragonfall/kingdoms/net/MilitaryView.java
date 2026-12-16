@@ -19,14 +19,15 @@ import java.util.UUID;
  * depots of its towns hold for each uniform slot, and the result of the last order.
  */
 public record MilitaryView(Component title, List<Uniform> uniforms, List<Group> groups, List<Soldier> soldiers,
-                           List<List<ItemStack>> candidates, List<Component> report) implements CustomPacketPayload {
+                           List<List<ItemStack>> candidates, List<List<Integer>> stock, List<Component> report) implements CustomPacketPayload {
     public static final Type<MilitaryView> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(DragonfallKingdoms.MODID, "military_view"));
     public static final UUID NONE = new UUID(0, 0);
     public static final int SLOTS = 7;
 
     public record Uniform(String id, String name, List<ItemStack> items) {}
 
-    public record Group(UUID id, String name, String owner, int members, int loaded, String uniform, Component station) {}
+    /** items: the group's uniform (7 slots, empty = keep own); shortMask: slots the depots ran short of at the last issue. */
+    public record Group(UUID id, String name, String owner, int members, int loaded, String uniform, Component station, List<ItemStack> items, int shortMask) {}
 
     public record Soldier(UUID id, Component name, String type, UUID group, Component station, float hp, float maxHp, ItemStack main) {}
 
@@ -62,6 +63,8 @@ public record MilitaryView(Component title, List<Uniform> uniforms, List<Group> 
             b.writeVarInt(g.loaded);
             b.writeUtf(g.uniform);
             TEXT.encode(b, g.station);
+            items(b, g.items);
+            b.writeVarInt(g.shortMask);
         }
         b.writeVarInt(v.soldiers.size());
         for (Soldier s : v.soldiers) {
@@ -76,6 +79,11 @@ public record MilitaryView(Component title, List<Uniform> uniforms, List<Group> 
         }
         b.writeVarInt(v.candidates.size());
         for (List<ItemStack> l : v.candidates) items(b, l);
+        b.writeVarInt(v.stock.size());
+        for (List<Integer> l : v.stock) {
+            b.writeVarInt(l.size());
+            for (int n : l) b.writeVarInt(n);
+        }
         b.writeVarInt(v.report.size());
         for (Component c : v.report) TEXT.encode(b, c);
     }, b -> {
@@ -86,7 +94,7 @@ public record MilitaryView(Component title, List<Uniform> uniforms, List<Group> 
         int ng = b.readVarInt();
         List<Group> gs = new ArrayList<>(ng);
         for (int i = 0; i < ng; i++)
-            gs.add(new Group(UUIDUtil.STREAM_CODEC.decode(b), b.readUtf(), b.readUtf(), b.readVarInt(), b.readVarInt(), b.readUtf(), TEXT.decode(b)));
+            gs.add(new Group(UUIDUtil.STREAM_CODEC.decode(b), b.readUtf(), b.readUtf(), b.readVarInt(), b.readVarInt(), b.readUtf(), TEXT.decode(b), items(b), b.readVarInt()));
         int ns = b.readVarInt();
         List<Soldier> ss = new ArrayList<>(ns);
         for (int i = 0; i < ns; i++)
@@ -94,10 +102,18 @@ public record MilitaryView(Component title, List<Uniform> uniforms, List<Group> 
         int nc = b.readVarInt();
         List<List<ItemStack>> cs = new ArrayList<>(nc);
         for (int i = 0; i < nc; i++) cs.add(items(b));
+        int nst = b.readVarInt();
+        List<List<Integer>> stock = new ArrayList<>(nst);
+        for (int i = 0; i < nst; i++) {
+            int k = b.readVarInt();
+            List<Integer> l = new ArrayList<>(k);
+            for (int j = 0; j < k; j++) l.add(b.readVarInt());
+            stock.add(l);
+        }
         int nr = b.readVarInt();
         List<Component> rep = new ArrayList<>(nr);
         for (int i = 0; i < nr; i++) rep.add(TEXT.decode(b));
-        return new MilitaryView(title, us, gs, ss, cs, rep);
+        return new MilitaryView(title, us, gs, ss, cs, stock, rep);
     });
 
     @Override

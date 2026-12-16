@@ -43,6 +43,8 @@ public final class Army {
     public static final int MAX_UNIFORMS = 64, MAX_AMMO = 256, MAX_SOLDIERS_SHOWN = 1000;
     /** Last order's result per family, shown at the bottom of the screen (not saved). */
     private static final Map<UUID, List<Component>> REPORT = new HashMap<>();
+    /** Recruits group -> slots short at its last issue (bit per slot, not saved). */
+    private static final Map<UUID, Integer> SHORT = new HashMap<>();
 
     public static final class Uniform {
         public String id;
@@ -123,13 +125,23 @@ public final class Army {
                 where.append(stationName(p, e.getKey())).append(" " + e.getValue());
             }
             if (st.isEmpty()) where = t("station_unloaded");
+            Uniform gu = find(mine, data.groupUniform.getOrDefault(g.id(), ""));
+            List<ItemStack> items = new ArrayList<>();
+            for (int s = 0; s < SLOTS; s++) items.add(gu == null ? ItemStack.EMPTY : gu.items[s]);
             groups.add(new MilitaryView.Group(g.id(), g.name(), g.ownerName() == null ? "" : g.ownerName(), g.members(),
-                    loaded.getOrDefault(g.id(), 0), data.groupUniform.getOrDefault(g.id(), ""), where));
+                    loaded.getOrDefault(g.id(), 0), data.groupUniform.getOrDefault(g.id(), ""), where, items, SHORT.getOrDefault(g.id(), 0)));
         }
         groups.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
 
-        return new MilitaryView(t("title", Family.label(p.server, data, fam)), us, groups, soldiers,
-                candidates(p.server, data, fam, mine), REPORT.getOrDefault(fam, List.of()));
+        List<List<ItemStack>> cands = candidates(p.server, data, fam, mine);
+        Map<Item, Integer> have = stock(data, fam);
+        List<List<Integer>> counts = new ArrayList<>();
+        for (List<ItemStack> l : cands) {
+            List<Integer> c = new ArrayList<>();
+            for (ItemStack st : l) c.add(have.getOrDefault(st.getItem(), 0));
+            counts.add(c);
+        }
+        return new MilitaryView(t("title", Family.label(p.server, data, fam)), us, groups, soldiers, cands, counts, REPORT.getOrDefault(fam, List.of()));
     }
 
     private record Station(String key, Component label) {}
@@ -168,6 +180,57 @@ public final class Army {
             out.add(l);
         }
         return out;
+    }
+
+    /** How many of each item the family's loaded depots hold. */
+    private static Map<Item, Integer> stock(KingdomsData data, UUID fam) {
+        Map<Item, Integer> m = new HashMap<>();
+        for (SupplyDepotBlockEntity be : depotsOf(data, fam, null)) {
+            Container c = be.container();
+            for (int i = 0; i < c.getContainerSize(); i++) if (!c.getItem(i).isEmpty()) m.merge(c.getItem(i).getItem(), c.getItem(i).getCount(), Integer::sum);
+        }
+        return m;
+    }
+
+    /** The group's own uniform, made on first edit (copying the one it wore, if any, so shared ones are left alone). */
+    private static Uniform groupOwn(KingdomsData data, List<Uniform> mine, UUID g, String name) {
+        String id = "g:" + g;
+        Uniform u = find(mine, id);
+        if (u == null) {
+            u = new Uniform(id, name);
+            Uniform was = find(mine, data.groupUniform.getOrDefault(g, ""));
+            if (was != null) for (int s = 0; s < SLOTS; s++) u.items[s] = was.items[s].copy();
+            mine.add(u);
+        }
+        data.groupUniform.put(g, id);
+        data.setDirty();
+        return u;
+    }
+
+    private static String groupName(KingdomsData data, UUID fam, UUID g) {
+        for (Compat.GroupInfo gi : Compat.groups(o -> fam.equals(Family.id(data, o)))) if (gi.id().equals(g)) return gi.name();
+        return null;
+    }
+
+    private static void setSlot(Uniform u, String spec) {
+        String[] kv = spec.split("=", 2);
+        if (kv.length != 2) return;
+        int slot;
+        try {
+            slot = Integer.parseInt(kv[0]);
+        } catch (NumberFormatException e) {
+            return;
+        }
+        if (slot < 0 || slot >= SLOTS) return;
+        if (kv[1].isEmpty()) {
+            u.items[slot] = ItemStack.EMPTY;
+            return;
+        }
+        ResourceLocation rl = ResourceLocation.tryParse(kv[1]);
+        Item it = rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
+        if (it == Items.AIR) return;
+        ItemStack st = new ItemStack(it, slot == AMMO ? (u.items[AMMO].isEmpty() ? 64 : u.items[AMMO].getCount()) : 1);
+        if (fits(st, slot)) u.items[slot] = st;
     }
 
     static boolean fits(ItemStack st, int slot) {
@@ -285,6 +348,30 @@ public final class Army {
                 else data.groupUniform.put(g, a.b());
                 data.setDirty();
             }
+            case "grp_set", "grp_ammo", "grp_gear", "grp_copy" -> {
+                UUID g = uuid(a.a());
+                String gname = g == null ? null : groupName(data, fam, g);
+                if (gname == null) return;
+                Uniform u = groupOwn(data, mine, g, gname);
+                switch (a.op()) {
+                    case "grp_set" -> setSlot(u, a.b());
+                    case "grp_ammo" -> {
+                        if (!u.items[AMMO].isEmpty()) u.items[AMMO].setCount(Math.max(1, Math.min(MAX_AMMO, u.items[AMMO].getCount() + Integer.parseInt(a.b()))));
+                    }
+                    case "grp_gear" -> {
+                        for (int s = 0; s < EQUIP.length; s++) {
+                            ItemStack st = p.getItemBySlot(EQUIP[s]);
+                            u.items[s] = st.isEmpty() ? ItemStack.EMPTY : st.copyWithCount(1);
+                        }
+                    }
+                    default -> {
+                        Uniform from = find(mine, data.groupUniform.getOrDefault(uuid(a.b()), ""));
+                        if (from != null && from != u) for (int s = 0; s < SLOTS; s++) u.items[s] = from.items[s].copy();
+                    }
+                }
+                SHORT.remove(g);
+                data.setDirty();
+            }
             case "issue" -> REPORT.put(fam, issue(p, data, fam, mine, a.a().equals("*") ? null : uuid(a.a())));
             case "move", "move_new" -> move(p, data, fam, a);
             default -> {
@@ -351,6 +438,7 @@ public final class Army {
             if (u != null) byGroup.put(e.getKey(), u);
         }
         if (byGroup.isEmpty()) return List.of(t("no_uniform").withStyle(ChatFormatting.RED));
+        for (UUID g : byGroup.keySet()) SHORT.remove(g);
         int[] dressed = {0}, noDepot = {0}, seen = {0};
         Map<Item, Integer> missing = new LinkedHashMap<>();
         for (ServerLevel level : p.server.getAllLevels()) {
@@ -370,7 +458,9 @@ public final class Army {
                     noDepot[0]++;
                     continue;
                 }
-                if (dress(si.mob(), u, depots, missing)) dressed[0]++;
+                int[] mask = {0};
+                if (dress(si.mob(), u, depots, missing, mask)) dressed[0]++;
+                SHORT.merge(si.group(), mask[0], (x, y) -> x | y);
             }
         }
         List<Component> out = new ArrayList<>();
@@ -393,7 +483,7 @@ public final class Army {
     }
 
     /** Puts one soldier in its uniform. Returns true when it now wears all of it. */
-    private static boolean dress(Mob m, Uniform u, List<SupplyDepotBlockEntity> depots, Map<Item, Integer> missing) {
+    private static boolean dress(Mob m, Uniform u, List<SupplyDepotBlockEntity> depots, Map<Item, Integer> missing, int[] mask) {
         boolean full = true;
         for (int s = 0; s < EQUIP.length; s++) {
             ItemStack want = u.items[s];
@@ -403,6 +493,7 @@ public final class Army {
             ItemStack got = take(depots, want.getItem(), 1);
             if (got.isEmpty()) {
                 missing.merge(want.getItem(), 1, Integer::sum);
+                mask[0] |= 1 << s;
                 full = false;
                 continue;
             }
@@ -421,6 +512,7 @@ public final class Army {
                     ItemStack got = take(depots, ammo.getItem(), need);
                     if (got.getCount() < need) {
                         missing.merge(ammo.getItem(), need - got.getCount(), Integer::sum);
+                        mask[0] |= 1 << AMMO;
                         full = false;
                     }
                     if (!got.isEmpty()) {
