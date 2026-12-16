@@ -6,7 +6,7 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (PLAN-20261211-01 outdoor spawn testing; prior plan rows retained)
-- Active plan: PLAN-20261212-01 (built 0.14.0-kingdoms.8, approved 2026-12-12; NPC Kingdoms phase 3, raids, diplomacy, war). PLAN-20261211-05 done (0.14.0-kingdoms.7 passed in-game 2026-12-12; NPC Kingdoms phase 2, economy and governance). PLAN-20261211-03 done (phase 1 passed in-game rounds 4-5 on 0.14.0-kingdoms.5; PR #23 merged into dev/sacottish; phase 2 PR #24 merged). PLAN-20261211-01 (testing; outdoor spawn balance). Prior plan rows retained.
+- Active plan: PLAN-20261216-01 (draft; UI theme, รอผู้ใช้ตอบ Q1-Q5). PLAN-20261212-01 (built 0.14.0-kingdoms.8, approved 2026-12-12; NPC Kingdoms phase 3, raids, diplomacy, war). PLAN-20261211-05 done (0.14.0-kingdoms.7 passed in-game 2026-12-12; NPC Kingdoms phase 2, economy and governance). PLAN-20261211-03 done (phase 1 passed in-game rounds 4-5 on 0.14.0-kingdoms.5; PR #23 merged into dev/sacottish; phase 2 PR #24 merged). PLAN-20261211-01 (testing; outdoor spawn balance). Prior plan rows retained.
 - เวอร์ชันแพ็กล่าสุดบน main: 0.12.5
 - เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05
 
@@ -14,6 +14,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
+| PLAN-20261216-01 | ธีม UI ของแพ็กเอง "เหล็กมังกร" (texture, เมนูหลัก, หน้าโหลด, หน้าจอแพ็ก) | draft | claude/project-thread-60taaq | Claude | 2026-12-16 |
 | PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261212-01 | NPC Kingdoms add-on เฟส 3 (raid การทูต สงคราม) | built | claude/project-thread-517jou | Claude | 2026-12-12 |
