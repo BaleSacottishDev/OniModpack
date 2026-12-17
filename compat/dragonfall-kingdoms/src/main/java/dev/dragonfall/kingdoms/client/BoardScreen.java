@@ -2,6 +2,8 @@ package dev.dragonfall.kingdoms.client;
 
 import dev.dragonfall.kingdoms.net.BoardAction;
 import dev.dragonfall.kingdoms.net.BoardView;
+import dev.dragonfall.kingdoms.net.ManageAction;
+import dev.dragonfall.kingdoms.net.ManageView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -31,16 +33,50 @@ public final class BoardScreen extends Screen {
     private BoardView view;
     private int tab, entry;
     private int x0, y0;
+    /** Management screen: the towns down the left (null on a notice board). */
+    private ManageView manage;
+    private int town;
+    private static final int TOWN_W = 104;
 
     private BoardScreen(BoardView v) {
         super(v.title());
         this.view = v;
     }
 
+    /** Opens the management screen, or refreshes it in place keeping the town, tab and notice. */
+    public static void showManage(ManageView m) {
+        Minecraft mc = Minecraft.getInstance();
+        BoardScreen open = mc.screen instanceof BoardScreen b && b.manage != null ? b : null;
+        String townKey = open == null ? "" : open.manage.towns().get(open.town).key();
+        String tk = open == null || open.current() == null ? "" : open.current().key();
+        String ek = open == null || open.currentEntry() == null ? "" : open.currentEntry().key();
+        BoardScreen sc = open != null ? open : new BoardScreen(m.towns().get(0).view());
+        sc.manage = m;
+        sc.town = 0;
+        for (int i = 0; i < m.towns().size(); i++) if (m.towns().get(i).key().equals(townKey)) sc.town = i;
+        sc.view = m.towns().get(sc.town).view();
+        sc.tab = 0;
+        sc.entry = 0;
+        for (int i = 0; i < sc.view.tabs().size(); i++) if (sc.view.tabs().get(i).key().equals(tk)) sc.tab = i;
+        BoardView.Tab t = sc.current();
+        if (t != null) for (int i = 0; i < t.entries().size(); i++) if (t.entries().get(i).key().equals(ek)) sc.entry = i;
+        if (open == null) mc.setScreen(sc);
+        else sc.init(mc, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+    }
+
+    private void pickTown(int i) {
+        if (manage == null || i < 0 || i >= manage.towns().size() || i == town) return;
+        town = i;
+        view = manage.towns().get(i).view();
+        tab = 0;
+        entry = 0;
+        click();
+    }
+
     /** Opens the screen, or refreshes it in place after a button (keeping the selection). */
     public static void show(BoardView v) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen instanceof BoardScreen open && open.view.pos().equals(v.pos())) {
+        if (mc.screen instanceof BoardScreen open && open.manage == null && open.view.pos().equals(v.pos())) {
             String tk = open.current() == null ? "" : open.current().key();
             String ek = open.currentEntry() == null ? "" : open.currentEntry().key();
             open.view = v;
@@ -65,7 +101,8 @@ public final class BoardScreen extends Screen {
 
     @Override
     protected void init() {
-        x0 = (width - W) / 2;
+        int left = manage == null ? 0 : TOWN_W + 8;
+        x0 = (width - W - left) / 2 + left;
         y0 = (height - H) / 2;
     }
 
@@ -102,6 +139,7 @@ public final class BoardScreen extends Screen {
         g.fill(x - 4, y - 4, x + W + 4, y + H + 4, WOOD_EDGE);
         g.fill(x - 3, y - 3, x + W + 3, y + H + 3, WOOD);
         for (int i = 0; i < W + 6; i += 12) g.fill(x - 3 + i, y - 3, x - 2 + i, y + H + 3, WOOD_LIGHT & 0x40FFFFFF);
+        if (manage != null) drawTowns(g, mx, my);
         // title plank
         g.fill(x + 6, y + 4, x + W - 6, y + 26, WOOD_LIGHT);
         g.fill(x + 6, y + 25, x + W - 6, y + 26, accent());
@@ -194,6 +232,26 @@ public final class BoardScreen extends Screen {
         g.drawString(f, Component.translatable("board.dragonfall_kingdoms.keys"), x + 236, y + BTN_Y + 6, 0xFFBFA27A, false);
     }
 
+    private void drawTowns(GuiGraphics g, int mx, int my) {
+        int lx = x0 - TOWN_W - 8, ly = y0;
+        g.fill(lx - 4, ly - 4, lx + TOWN_W + 2, ly + H + 4, WOOD_EDGE);
+        g.fill(lx - 3, ly - 3, lx + TOWN_W + 1, ly + H + 3, WOOD);
+        g.fill(lx + 2, ly + 4, lx + TOWN_W - 4, ly + 26, WOOD_LIGHT);
+        drawClipped(g, manage.title(), lx + 5, ly + 11, TOWN_W - 12, CREAM);
+        List<ManageView.Town> ts = manage.towns();
+        for (int i = 0; i < ts.size(); i++) {
+            ManageView.Town t = ts.get(i);
+            int ty = ly + 30 + i * 24;
+            if (ty + 22 > ly + H) break;
+            boolean sel = i == town, hover = in(mx, my, lx + 2, ty, TOWN_W - 6, 22);
+            g.fill(lx + 2, ty, lx + TOWN_W - 4, ty + 22, PAPER_EDGE);
+            g.fill(lx + 3, ty + 1, lx + TOWN_W - 5, ty + 21, sel ? PAPER : hover ? 0xFFE3D2AA : PAPER_DARK);
+            g.fill(lx + 3, ty + 1, lx + 5, ty + 21, 0xFF000000 | t.view().color());
+            drawClipped(g, t.name(), lx + 8, ty + 3, TOWN_W - 16, sel ? INK : INK_SOFT);
+            drawClipped(g, t.tag(), lx + 8, ty + 12, TOWN_W - 16, INK_OFF);
+        }
+    }
+
     private int accentInk() {
         int c = view.color();
         int r = (c >> 16) & 255, gr = (c >> 8) & 255, b = c & 255;
@@ -237,6 +295,15 @@ public final class BoardScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int b) {
         if (b != 0) return super.mouseClicked(mx, my, b);
+        if (manage != null) {
+            int lx = x0 - TOWN_W - 8;
+            for (int i = 0; i < manage.towns().size(); i++) {
+                if (in(mx, my, lx + 2, y0 + 30 + i * 24, TOWN_W - 6, 22)) {
+                    pickTown(i);
+                    return true;
+                }
+            }
+        }
         int tw = tabW();
         for (int i = 0; i < view.tabs().size(); i++) {
             if (in(mx, my, x0 + 8 + i * tw, y0 + TAB_Y - 2, tw - 4, 30)) {
@@ -278,7 +345,8 @@ public final class BoardScreen extends Screen {
         BoardView.Entry e = currentEntry();
         if (t == null || e == null) return false;
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-        PacketDistributor.sendToServer(new BoardAction(view.pos(), t.key(), e.key(), button));
+        if (manage != null) PacketDistributor.sendToServer(new ManageAction(manage.towns().get(town).key(), t.key(), e.key(), button));
+        else PacketDistributor.sendToServer(new BoardAction(view.pos(), t.key(), e.key(), button));
         return true;
     }
 
@@ -299,12 +367,17 @@ public final class BoardScreen extends Screen {
             if (n > 0) select((tab + (key == GLFW.GLFW_KEY_RIGHT ? 1 : n - 1)) % n);
             return true;
         }
+        if (manage != null && (key == GLFW.GLFW_KEY_PAGE_DOWN || key == GLFW.GLFW_KEY_PAGE_UP)) {
+            int n = manage.towns().size();
+            pickTown((town + (key == GLFW.GLFW_KEY_PAGE_DOWN ? 1 : n - 1)) % n);
+            return true;
+        }
         if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
             BoardView.Entry e = currentEntry();
             if (e != null && e.primaryOn()) press(0);
             return true;
         }
-        if (Minecraft.getInstance().options.keyInventory.matches(key, scan)) {
+        if (Minecraft.getInstance().options.keyInventory.matches(key, scan) || (manage != null && ClientSetup.MANAGE_KEY.matches(key, scan))) {
             onClose();
             return true;
         }

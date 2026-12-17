@@ -119,7 +119,7 @@ public final class Threats {
         RandomSource rnd = server.overworld().random;
         for (KingdomDef def : KingdomDefs.all()) {
             KingdomsData.State s = data.kingdoms.get(def.id());
-            if (s == null || !s.placed() || !s.built) continue;
+            if (s == null || !s.placed() || !s.ready()) continue;
             scan(server.overworld(), data, s, def);
             if (has(s)) continue;
             for (int[] l : s.lairs) {
@@ -140,8 +140,8 @@ public final class Threats {
 
     /** NPC upkeep (a player is near): many monsters in the town and around it start an infestation notice. */
     static void watch(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        if (!s.built || Economy.has(s, Economy.EventKind.INFESTATION) || level.getGameTime() % 200 != 0) return;
-        int r = def.coreRadius() + 64;
+        if (!s.ready() || Economy.has(s, Economy.EventKind.INFESTATION) || level.getGameTime() % 200 != 0) return;
+        int r = Tiers.core(def, s) + 64;
         AABB box = new AABB(s.center).inflate(r, 48, r);
         int n = level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Enemy && e.isAlive() && !e.getTags().contains(Raids.TAG)).size();
         if (n < KConfig.INFEST_AT.get()) return;

@@ -35,9 +35,28 @@ public final class DragonfallKingdoms {
                     .lightLevel(s -> s.getValue(NoticeBoardBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER ? 11 : 0).noLootTable().noOcclusion()
                     .sound(net.minecraft.world.level.block.SoundType.WOOD)));
 
+    public static final net.neoforged.neoforge.registries.DeferredBlock<SupplyDepotBlock> SUPPLY_DEPOT = BLOCKS.register("supply_depot",
+            () -> new SupplyDepotBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5F)
+                    .sound(net.minecraft.world.level.block.SoundType.WOOD)));
+    private static final net.neoforged.neoforge.registries.DeferredRegister.Items ITEMS = net.neoforged.neoforge.registries.DeferredRegister.createItems(MODID);
+    public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> SUPPLY_DEPOT_ITEM = ITEMS.registerSimpleBlockItem("supply_depot", SUPPLY_DEPOT);
+    private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<SupplyDepotBlockEntity>> SUPPLY_DEPOT_BE =
+            BLOCK_ENTITIES.register("supply_depot", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(SupplyDepotBlockEntity::new, SUPPLY_DEPOT.get()).build(null));
+
     public DragonfallKingdoms(IEventBus modBus, ModContainer container) {
         ENTITIES.register(modBus);
         BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        // Create funnels, chutes, hoppers and trains put items in through the item handler (kingdoms.34)
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> e.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, SUPPLY_DEPOT_BE.get(),
+                (be, side) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(be.container())));
+        modBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SUPPLY_DEPOT_ITEM.get());
+        });
         container.registerConfig(ModConfig.Type.SERVER, KConfig.SPEC);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(TOWNSFOLK.get(), KingdomNpc.createAttributes().build()));
         modBus.addListener(dev.dragonfall.kingdoms.net.Net::register);

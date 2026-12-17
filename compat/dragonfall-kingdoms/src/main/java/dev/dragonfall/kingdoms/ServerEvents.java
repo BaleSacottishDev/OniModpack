@@ -106,6 +106,8 @@ public final class ServerEvents {
         StructureProbe.clearCache();
         Raids.clear();
         Caravans.clear();
+        Tiers.clear();
+        TownRoads.clear();
         synchronized (deniedHalls) {
             deniedHalls.clear();
         }
@@ -116,21 +118,27 @@ public final class ServerEvents {
         MinecraftServer server = e.getServer();
         ServerLevel level = server.overworld();
         KingdomsData data = KingdomsData.get(server);
+        long t0 = System.nanoTime();
         if (pendingAutoPlace) autoPlaceStep(server, data);
+        slow("site search", t0);
         if (data.kingdoms.isEmpty()) return;
         checkNewColonies(server, data);
         removeDeniedHalls(server);
+        long t1 = System.nanoTime();
         try {
             LandPlanner.tick(level, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: land search failed: {}", ex.toString());
             LandPlanner.clear();
         }
+        slow("land search", t1);
+        long t2 = System.nanoTime();
         try {
             TownBuilder.tick(level, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: builder failed: {}", ex.toString());
         }
+        slow("builder", t2);
         int t = server.getTickCount();
         if (t % 40 == 0) {
             for (KingdomsData.State s : data.kingdoms.values()) {
@@ -167,13 +175,22 @@ public final class ServerEvents {
         if (t % 40 == 25) {
             safe("caravans", () -> Caravans.tick(level, data));
             safe("caravan cleanup", () -> Caravans.cleanOrphans(level));
+            safe("families", () -> Family.tick(level.getServer(), data));
+            safe("tiers", () -> Tiers.tick(level.getServer(), data));
             safe("rule", () -> Rule.tick(level, data));
         }
         if (t % 100 == 35) safe("battles", () -> Raids.battleTick(level, data));
         if (t % 600 == 45) safe("colony raids", () -> Raids.colonyTick(level, data));
+        if (t % (20 * KConfig.FEED_INTERVAL_SECONDS.get()) == 55) safe("soldier feeding", () -> Supplies.tick(level, data));
     }
 
     private static final java.util.Map<String, Long> lastError = new java.util.HashMap<>();
+
+    /** Logs a phase of the add-on's tick that took over 250 ms (finding what makes a new world lag). */
+    private static void slow(String what, long since) {
+        long ms = (System.nanoTime() - since) / 1_000_000;
+        if (ms > 250) DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: slow {} tick {} ms", what, ms);
+    }
 
     private static void safe(String what, Runnable r) {
         try {
@@ -189,6 +206,7 @@ public final class ServerEvents {
 
     /** Searches a site a few candidates per tick, then places that kingdom; each kingdom is tried once per server start. */
     private static void autoPlaceStep(MinecraftServer server, KingdomsData data) {
+        if (search == null && server.getTickCount() < KConfig.PLACE_DELAY_SECONDS.get() * 20) return;
         if (search == null) {
             for (KingdomDef def : KingdomDefs.all()) {
                 KingdomsData.State st = data.kingdoms.get(def.id());
@@ -232,7 +250,7 @@ public final class ServerEvents {
             return;
         }
         if (before != null && before.startsWith(hit.def().id() + ":t")) return;
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), hit.def().id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), hit.def().id());
         if (!pk.visited) {
             pk.visited = true;
             data.setDirty();
@@ -351,6 +369,33 @@ public final class ServerEvents {
         if (hit.zone() == Kingdoms.Zone.CORE && !mayBuildInCore(p, data, hit.def())) {
             e.setCanceled(true);
             p.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.protected", hit.def().name()), true);
+        }
+    }
+
+    /**
+     * Recruits stops survival players from building in another faction's claims, and a town's land stays claimed by
+     * the kingdom's faction after a family takes it over. Let the ruling family build in its own town (kingdoms.35).
+     */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onPlaceRuler(BlockEvent.EntityPlaceEvent e) {
+        if (!e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        if (BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).toString().equals("minecolonies:blockhuttownhall")) return;
+        if (rulesHere(p, level, e.getPos())) e.setCanceled(false);
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onBreakRuler(BlockEvent.BreakEvent e) {
+        if (!e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        if (rulesHere(p, level, e.getPos())) e.setCanceled(false);
+    }
+
+    private static boolean rulesHere(ServerPlayer p, ServerLevel level, BlockPos pos) {
+        try {
+            Kingdoms.Hit hit = Kingdoms.at(p.server, level, pos);
+            if (hit == null || hit.zone() == Kingdoms.Zone.BUFFER) return false;
+            return Reputation.status(KingdomsData.get(p.server), p, hit.def()) == Status.RULER;
+        } catch (Throwable t) {
+            return false;
         }
     }
 
@@ -507,6 +552,21 @@ public final class ServerEvents {
     public static void onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) {
         var tags = e.getEntity().getTags();
         if (tags.contains(NpcManager.SOLDIER_TAG) || tags.contains(Raids.TAG) || tags.contains(Raids.BATTLE_TAG) || tags.contains(Caravans.TAG)) e.setCanceled(true);
+    }
+
+    /** Natural monster spawns inside a town (kingdoms.33): within the walls of a tier 4-5 town, else its core. */
+    @SubscribeEvent
+    public static void onSpawnCheck(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck e) {
+        var type = e.getSpawnType();
+        if (type != net.minecraft.world.entity.MobSpawnType.NATURAL && type != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) return;
+        if (e.getEntity().getType().getCategory() != net.minecraft.world.entity.MobCategory.MONSTER) return;
+        if (!(e.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
+        try {
+            if (!KConfig.TOWN_SPAWN_GUARD.get()) return;
+            if (Kingdoms.inTown(level.getServer(), e.getX(), e.getZ())) e.setResult(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL);
+        } catch (Exception ex) {
+            // never break vanilla spawning
+        }
     }
 
     @SubscribeEvent

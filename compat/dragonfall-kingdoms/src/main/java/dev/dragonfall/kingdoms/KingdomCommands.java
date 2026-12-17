@@ -56,6 +56,9 @@ public final class KingdomCommands {
                         .then(Commands.literal("colony").executes(KingdomCommands::raidColony))
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
                                 .executes(KingdomCommands::raid).then(Commands.literal("live").executes(KingdomCommands::raidLive)))))
+                .then(Commands.literal("grow").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::grow)
+                                .then(Commands.literal("ready").executes(KingdomCommands::growReady))))
                 .then(Commands.literal("refresh").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::refresh)))
                 .then(Commands.literal("caravan").requires(s -> s.hasPermission(2))
@@ -74,6 +77,22 @@ public final class KingdomCommands {
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::conquer)))
                 .then(Commands.literal("depose").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::depose)))
+                .then(Commands.literal("manage").executes(c -> {
+                    Manage.open(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
+                .then(Commands.literal("army").executes(c -> {
+                    Army.open(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
+                .then(Commands.literal("armytest").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("family", StringArgumentType.word())
+                                .then(Commands.argument("op", StringArgumentType.word())
+                                        .then(Commands.argument("args", StringArgumentType.greedyString()).executes(KingdomCommands::armyTest))
+                                        .executes(KingdomCommands::armyTest))))
+                .then(Commands.literal("family").then(Commands.literal("rename")
+                        .then(Commands.literal("yes").executes(c -> familyRename(c, true)))
+                        .then(Commands.literal("no").executes(c -> familyRename(c, false)))))
                 .then(Commands.literal("news")
                         .then(Commands.literal("on").executes(c -> news(c, true)))
                         .then(Commands.literal("off").executes(c -> news(c, false))))
@@ -132,6 +151,46 @@ public final class KingdomCommands {
         double a = Math.toDegrees(Math.atan2(to.getX() - from.getX(), from.getZ() - to.getZ()));
         String[] dirs = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
         return dirs[(int) Math.floorMod(Math.round(a / 45.0), 8)];
+    }
+
+    /** Admin test of army orders as a family (kingdoms.36): runs the order with a fake player of that UUID and prints the result. */
+    private static int armyTest(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerLevel level = c.getSource().getServer().overworld();
+        java.util.UUID fam = java.util.UUID.fromString(StringArgumentType.getString(c, "family"));
+        String op = StringArgumentType.getString(c, "op");
+        String rest;
+        try {
+            rest = StringArgumentType.getString(c, "args");
+        } catch (IllegalArgumentException e) {
+            rest = "";
+        }
+        String[] parts = rest.isEmpty() ? new String[0] : rest.split(" ");
+        java.util.List<java.util.UUID> ids = new java.util.ArrayList<>();
+        for (int i = 2; i < parts.length; i++) ids.add(java.util.UUID.fromString(parts[i]));
+        ServerPlayer fake = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(fam, "dfk_army_test"));
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        if (op.equals("conquer") && parts.length > 0) {
+            KingdomDef def = KingdomDefs.get(parts[0]);
+            if (def != null) Rule.conquer(c.getSource().getServer(), data, def, fake);
+            return 1;
+        }
+        if (op.equals("view")) {
+            var v = Army.view(fake);
+            c.getSource().sendSystemMessage(Component.literal("uniforms " + v.uniforms().size() + ", groups " + v.groups().size() + ", soldiers " + v.soldiers().size()));
+            for (var g : v.groups()) c.getSource().sendSystemMessage(Component.literal("group " + g.name() + " " + g.members() + "/" + g.loaded() + " ").append(g.station()));
+            for (var s : v.soldiers()) c.getSource().sendSystemMessage(s.name().copy().append(" " + s.type() + " ").append(s.station()));
+            for (int i = 0; i < v.candidates().size(); i++) c.getSource().sendSystemMessage(Component.literal("slot " + i + ": " + v.candidates().get(i).size()));
+            return 1;
+        }
+        if (op.equals("list")) {
+            for (Army.Uniform u : data.uniforms.getOrDefault(fam, java.util.List.of())) c.getSource().sendSystemMessage(Component.literal("uniform " + u.id + " " + u.name));
+            for (var g : dev.dragonfall.kingdoms.compat.Compat.groups(o -> fam.equals(Family.id(data, o))))
+                c.getSource().sendSystemMessage(Component.literal("group " + g.id() + " " + g.name() + " " + g.members() + " -> " + data.groupUniform.getOrDefault(g.id(), "")));
+            return 1;
+        }
+        Army.run(fake, new dev.dragonfall.kingdoms.net.MilitaryAction(op, parts.length > 0 ? parts[0] : "", parts.length > 1 ? parts[1] : "", ids));
+        for (Component r : Army.lastReport(fam)) c.getSource().sendSystemMessage(r);
+        return 1;
     }
 
     private static int list(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -201,11 +260,14 @@ public final class KingdomCommands {
         }
         if (src.getEntity() instanceof ServerPlayer p) {
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.your_rep", Reputation.get(data, p, def), Reputation.status(data, p, def).label()), false);
-            KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+            KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.your_dues", pk.debt, pk.daysOwed, pk.service, KConfig.NOBLE_SERVICE.get()), false);
         }
         if (src.hasPermission(2) && s != null && s.placed()) {
-            src.sendSuccess(() -> Component.literal("center " + s.center.toShortString() + ", built " + s.buildIndex + "/" + s.layout.size()), false);
+            String stage = s.built ? "done" : !s.flattened && (s.buildIndex == 0 || s.prepInner > 0) ? "levelling ground"
+                    : !s.cleared && (s.buildIndex == 0 || s.prepInner > 0) ? "clearing leaves"
+                    : s.buildIndex < s.layout.size() ? "building" : s.tier >= 5 && !s.walled ? "building the wall" : "finishing";
+            src.sendSuccess(() -> Component.literal("center " + s.center.toShortString() + ", tier " + s.tier + ", built " + s.buildIndex + "/" + s.layout.size() + " (" + stage + ")"), false);
         }
         return 1;
     }
@@ -405,7 +467,7 @@ public final class KingdomCommands {
         KingdomDef def = def(c);
         int v = IntegerArgumentType.getInteger(c, "value");
         KingdomsData data = KingdomsData.get(p.server);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (debt) {
             pk.debt = v;
             if (v == 0) pk.daysOwed = 0;
@@ -456,11 +518,19 @@ public final class KingdomCommands {
         return all.size();
     }
 
+    private static int familyRename(CommandContext<CommandSourceStack> c, boolean yes) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        Component r = Family.answerRename(c.getSource().getServer(), data, p, yes);
+        c.getSource().sendSuccess(() -> r, false);
+        return 1;
+    }
+
     private static int ruleTax(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         KingdomDef def = def(c);
         KingdomsData data = KingdomsData.get(c.getSource().getServer());
         KingdomsData.State s = data.state(def.id());
-        boolean ruler = c.getSource().getEntity() instanceof ServerPlayer p && p.getUUID().equals(s.ruler);
+        boolean ruler = c.getSource().getEntity() instanceof ServerPlayer p && Family.id(data, p).equals(s.ruler);
         if (!ruler && !c.getSource().hasPermission(2)) {
             c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.not_ruler", def.name()));
             return 0;
@@ -504,13 +574,47 @@ public final class KingdomCommands {
     }
 
     private static int raidColony(CommandContext<CommandSourceStack> c) {
-        boolean ok = Raids.colonyRaidNear(c.getSource().getServer().overworld(), KingdomsData.get(c.getSource().getServer()), BlockPos.containing(c.getSource().getPosition()));
-        if (!ok) c.getSource().sendFailure(Component.literal("no colony found, no horde placed, or no loaded spot 32-64 blocks from the colony"));
+        String why = Raids.colonyRaidNear(c.getSource().getServer().overworld(), KingdomsData.get(c.getSource().getServer()), BlockPos.containing(c.getSource().getPosition()));
+        boolean ok = why == null;
+        if (!ok) c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.raid_colony_" + why));
         else c.getSource().sendSuccess(() -> Component.literal("illager raid on the nearest colony started"), true);
         return ok ? 1 : 0;
     }
 
     /** Boards, paths and soldier names of a loaded town, without waiting for a player to walk in. */
+    /** Admin test: the next tier now, without its conditions, wait or cost. */
+    private static int grow(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        // the exact reason (kingdoms.28), not one message for all of them
+        Component why = !s.placed() ? Component.translatable("cmd.dragonfall_kingdoms.grow_unplaced")
+                : s.tier >= Tiers.MAX ? Component.translatable("tier.dragonfall_kingdoms.max")
+                : Tiers.busy(s) ? Component.translatable("tier.dragonfall_kingdoms.building") : null;
+        if (why != null || !Tiers.start(c.getSource().getServer(), data, s, def, true)) {
+            c.getSource().sendFailure(Component.translatable("cmd.dragonfall_kingdoms.grow_failed", def.id(),
+                    why != null ? why : Component.translatable("tier.dragonfall_kingdoms.building")));
+            return 0;
+        }
+        c.getSource().sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.grow_started", def.id(), s.tier + 1), true);
+        return 1;
+    }
+
+    /** Admin test: give the town what the next tier needs (prosperity, army, treasury, no wait), so its ruler can press the button. */
+    private static int growReady(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        int to = Math.min(Tiers.MAX, s.tier + 1);
+        s.prosperity = Math.max(s.prosperity, Tiers.prosperityNeed(to));
+        s.army = Math.max(s.army, Tiers.armyNeed(def, to));
+        s.treasury = Math.max(s.treasury, Tiers.cost(to));
+        s.lastUpgradeDay = 0;
+        data.setDirty();
+        c.getSource().sendSuccess(() -> Component.literal(def.id() + ": ready for tier " + to + " (prosperity " + s.prosperity + ", army " + s.army + ", treasury " + s.treasury + ")"), true);
+        return 1;
+    }
+
     private static int refresh(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         KingdomDef def = def(c);
         ServerLevel level = c.getSource().getServer().overworld();

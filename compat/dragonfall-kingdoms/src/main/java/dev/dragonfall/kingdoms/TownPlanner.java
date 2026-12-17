@@ -85,12 +85,46 @@ public final class TownPlanner {
             this.spacing = KConfig.MIN_KINGDOM_SPACING.get();
         }
 
+        private int probeTicks;
+        private long probeStart;
+
         public KingdomDef def() { return def; }
 
-        /** Tries up to n ground candidates, or one structure check. Returns true when the search is finished. */
+        private java.util.concurrent.CompletableFuture<Void> job;
+        private volatile boolean async;
+
+        /**
+         * Called every tick on the server thread: the search itself (terrain noise for ~160 spots and the structures
+         * near the best ones, a minute of work on a slow machine) runs on a background worker, so the game keeps its
+         * tick rate. Returns true when the search is finished.
+         */
         public boolean step(int n) {
+            if (job == null) {
+                async = true;
+                job = java.util.concurrent.CompletableFuture.runAsync(() -> {
+                    while (true) {
+                        long t0 = System.nanoTime();
+                        if (stepNow(Integer.MAX_VALUE)) break;
+                        Workers.rest(t0);
+                    }
+                }, Workers.PLANNER);
+            }
+            if (!job.isDone()) return false;
+            try {
+                job.join();
+            } catch (Exception ex) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: site search for {} failed: {}", def.id(), ex.toString());
+                done = true;
+            }
+            return true;
+        }
+
+        /** Tries up to n ground candidates, or one structure check. Returns true when the search is finished. */
+        private boolean stepNow(int n) {
             if (probed >= 0) return probeStep();
-            for (int k = 0; k < n && !done; k++) {
+            // ground checks sample the terrain noise (~50-100 ms each on a slow machine): stop after 20 ms, at least one per tick
+            long until = System.nanoTime() + 20_000_000L;
+            for (int k = 0; k < n && !done && (k == 0 || System.nanoTime() < until); k++) {
                 // still only broken ground after the normal tries: keep looking, in a ring widened by a quarter each side
                 boolean extra = tries >= ATTEMPTS;
                 if (tries++ >= (bestRough > 3.0 || cands.isEmpty() ? ATTEMPTS * 3 : ATTEMPTS)) { done = true; break; }
@@ -126,8 +160,20 @@ public final class TownPlanner {
             return false;
         }
 
-        /** One candidate (best first): structures in its build area, nudged away from them. */
+        /** One candidate per call, within a 30 ms budget: an unfinished check simply runs again next tick (the work done is cached). */
         private boolean probeStep() {
+            if (async) return probeStepNow(); // on the background worker: no tick to keep short
+            StructureProbe.budget(System.nanoTime() + 30_000_000L);
+            try {
+                return probeStepNow();
+            } catch (StructureProbe.Pending p) {
+                return false;
+            } finally {
+                StructureProbe.budget(Long.MAX_VALUE);
+            }
+        }
+
+        private boolean probeStepNow() {
             int r = buildRadius(def);
             if (probed >= cands.size()) {
                 // nothing clear: the best site, with the structures' boxes kept out of the work
@@ -137,12 +183,15 @@ public final class TownPlanner {
                 note = "no clear site, keeping out of " + keepOut.size() + " structure pieces";
                 return true;
             }
-            Cand c = cands.get(probed++);
+            Cand c = cands.get(probed);
             StringBuilder why = new StringBuilder();
             long t0 = System.nanoTime();
+            if (probeTicks++ == 0) probeStart = t0;
             BlockPos at = nudge(c.pos().getX(), c.pos().getZ(), c.pos().getY(), c.rough(), c.extra(), true, why);
-            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: structure check for {} candidate {}: {} ({}, {} ms)", def.id(), probed,
-                    at == null ? "not clear" : "clear", why.length() == 0 ? "nothing in the way" : why, (System.nanoTime() - t0) / 1_000_000);
+            probed++;
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: structure check for {} candidate {}: {} ({}, {} ticks, {} ms)", def.id(), probed,
+                    at == null ? "not clear" : "clear", why.length() == 0 ? "nothing in the way" : why, probeTicks, (System.nanoTime() - probeStart) / 1_000_000);
+            probeTicks = 0;
             if (at == null) return false;
             result = at;
             note = why.toString();
@@ -286,18 +335,19 @@ public final class TownPlanner {
         return (double) sum / pairs;
     }
 
-    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
-    private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets;
+    private static volatile List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets;
+    private static volatile List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets;
 
     /** Structure sets that hold a village (vanilla tag or a "village" id): a town never goes on top of one. */
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets(ServerLevel level) {
         if (villageSets == null) {
-            villageSets = new ArrayList<>();
+            List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> villageSets = new ArrayList<>();
             level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
                 boolean village = h.value().structures().stream().anyMatch(e -> e.structure().is(net.minecraft.tags.StructureTags.VILLAGE)
                         || e.structure().unwrapKey().map(k -> k.location().getPath().contains("village")).orElse(false));
                 if (village) villageSets.add(h);
             });
+            TownPlanner.villageSets = villageSets;
         }
         return villageSets;
     }
@@ -319,7 +369,7 @@ public final class TownPlanner {
     /** Structure sets with at least one above-ground structure (villages, outposts, mod ruins), cached per server. */
     private static List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets(ServerLevel level) {
         if (surfaceSets == null) {
-            surfaceSets = new ArrayList<>();
+            List<Holder<net.minecraft.world.level.levelgen.structure.StructureSet>> surfaceSets = new ArrayList<>();
             level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).holders().forEach(h -> {
                 boolean surface = h.value().structures().stream().anyMatch(e -> {
                     var step = e.structure().value().step();
@@ -327,6 +377,7 @@ public final class TownPlanner {
                 });
                 if (surface) surfaceSets.add(h);
             });
+            TownPlanner.surfaceSets = surfaceSets; // published whole: the site search runs on a background thread
         }
         return surfaceSets;
     }
@@ -485,6 +536,74 @@ public final class TownPlanner {
             first = false;
         }
         return out;
+    }
+
+    /**
+     * More buildings for a town that moves up a tier (kingdoms.26): placed nearest first around the buildings it
+     * already has, in the ring between inner and the new limit, clear of the road cross, kept-out structures and guarded colonies. A
+     * blueprint level the style lacks falls back to the next lower one.
+     */
+    public static List<KingdomsData.Planned> layoutMore(ServerLevel level, KingdomDef def, BlockPos center, List<net.minecraft.world.level.levelgen.structure.BoundingBox> keepOut,
+                                                       List<KingdomsData.Planned> existing, List<String> paths, int inner, int limit) {
+        var registries = level.registryAccess();
+        List<int[]> used = new ArrayList<>();
+        for (int i = 0; i < existing.size(); i++) {
+            KingdomsData.Planned p = existing.get(i);
+            int[] sz = Blueprints.size(def.style(), p.blueprint(), registries);
+            if (sz == null) continue;
+            int ring = i == 0 ? HALL_RING : 0;
+            int x = p.origin().getX(), z = p.origin().getZ();
+            used.add(new int[] {x - ring, z - ring, x + sz[0] - 1 + ring, z + sz[2] - 1 + ring});
+        }
+        List<int[]> candidates = new ArrayList<>();
+        for (int dx = -limit; dx <= limit; dx += 4)
+            for (int dz = -limit; dz <= limit; dz += 4)
+                if (dx * dx + dz * dz <= limit * limit && dx * dx + dz * dz >= inner * inner) candidates.add(new int[] {dx, dz});
+        candidates.sort((a, b) -> Integer.compare(a[0] * a[0] + a[1] * a[1], b[0] * b[0] + b[1] * b[1]));
+        List<KingdomsData.Planned> out = new ArrayList<>();
+        for (String want : paths) {
+            String path = want;
+            int[] size = Blueprints.size(def.style(), path, registries);
+            while (size == null) {
+                String lower = lowerLevel(path);
+                if (lower == null) break;
+                path = lower;
+                size = Blueprints.size(def.style(), path, registries);
+            }
+            if (size == null) continue;
+            boolean placed = false;
+            for (int[] c : candidates) {
+                int minX = center.getX() + c[0] - size[0] / 2;
+                int minZ = center.getZ() + c[1] - size[2] / 2;
+                int maxX = minX + size[0] - 1, maxZ = minZ + size[2] - 1;
+                if (!inside(center, minX, minZ, maxX, maxZ, limit)) continue;
+                if (minX <= center.getX() + ROAD_HALF && maxX >= center.getX() - ROAD_HALF
+                        || minZ <= center.getZ() + ROAD_HALF && maxZ >= center.getZ() - ROAD_HALF) continue;
+                boolean clash = false;
+                for (int[] u : used) {
+                    if (minX - GAP <= u[2] && maxX + GAP >= u[0] && minZ - GAP <= u[3] && maxZ + GAP >= u[1]) { clash = true; break; }
+                }
+                if (!clash) for (var b : keepOut) {
+                    if (minX - GAP <= b.maxX() && maxX + GAP >= b.minX() && minZ - GAP <= b.maxZ() && maxZ + GAP >= b.minZ()) { clash = true; break; }
+                }
+                if (clash) continue;
+                used.add(new int[] {minX, minZ, maxX, maxZ});
+                out.add(new KingdomsData.Planned(path, new BlockPos(minX, UNSET_Y, minZ)));
+                placed = true;
+                break;
+            }
+            if (!placed) DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: no room for {} in {} (upgrade)", path, def.id());
+        }
+        return out;
+    }
+
+    /** "x/baker3" -> "x/baker2"; null at level 1 or without a number. */
+    private static String lowerLevel(String path) {
+        int end = path.length(), i = end;
+        while (i > 0 && Character.isDigit(path.charAt(i - 1))) i--;
+        if (i == end) return null;
+        int lvl = Integer.parseInt(path.substring(i));
+        return lvl <= 1 ? null : path.substring(0, i) + (lvl - 1);
     }
 
     /** The central square (citysquare / towncenter): sits beside the town hall, on the road cross, where the roads meet it. */
