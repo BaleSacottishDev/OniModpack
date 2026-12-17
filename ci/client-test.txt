@@ -51,4 +51,18 @@ v0.12.0 Blessings: third Neo Origins layer (10 Blessings) + Pufferfish trees, Si
 v0.12.1 merge main v0.11.5 (dice faces) into Blessings; client test re-run on new runner image
 
 v0.12.5 outdoor spawn balance: Born habitats/groups, Bones 20/10/20, Graveyard hordes disabled
-v0.14.0-storage.1 add Sophisticated Storage + Create Integration (big linkable chests)
+v0.14.0-kingdoms.24 NPC kingdoms phase 4a: families (Recruits factions) + management screen (backslash key, FTB Quests link)
+v0.14.0-kingdoms.25 town site search on a background worker (kingdoms.24 client test: 40-78 s server ticks on a new world)
+v0.14.0-kingdoms.26 NPC kingdoms phase 4b round 1: town tiers 3-5 (upgrade ring levelling, more buildings, larger land); structure checks on the add-on's own throttled thread
+v0.14.0-kingdoms.27 kingdoms: builder waits for neighbour chunks, planner thread throttled to a third of a core, placement starts 3 min after a new world opens (kingdoms.26 client test: 20-40 s stalls)
+v0.14.0-kingdoms.28 kingdoms: town gates and towers at tier 4, round town wall at tier 5 (MineColonies wall pieces, rotated blueprints), gate boards move to the new gates
+v0.14.0-kingdoms.29 kingdoms: paths from every building to the main roads, capital ring road, lamp posts (fence + lantern), walls fill the gaps beside the gates
+v0.14.0-kingdoms.30 old capital gates taken down, wall gaps on slopes, gates on town ground level
+v0.14.0-kingdoms.31 wall fills the gaps under gate and tower battlements
+v0.14.0-kingdoms.32 wall towers turn their door to the town centre
+v0.14.0-kingdoms.33 palisade gate on town ground, town spawn guard, raid colony messages
+v0.14.0-kingdoms.34 supply depot block, soldier feeding, family keeps soldiers
+v0.14.0-kingdoms.35 ruling family may build in its own town (Recruits claim)
+v0.14.0-kingdoms.36 army screen (; key), uniforms issued from supply depots
+v0.14.0-kingdoms.37 army screen redesign: group cards with uniform slots, simpler roster
+v0.14.0-kingdoms.38 kingdoms.37 + Sophisticated Storage and Create Integration (big linkable chests)

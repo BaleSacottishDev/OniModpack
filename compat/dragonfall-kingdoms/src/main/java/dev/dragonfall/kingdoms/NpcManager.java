@@ -30,11 +30,11 @@ public final class NpcManager {
 
     /** Called every 2 seconds per kingdom. */
     public static void tick(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        if (!s.placed() || !s.built) return;
-        List<ServerPlayer> near = playersWithin(level, s.center, def.territoryRadius() + 48);
+        if (!s.placed() || !s.ready()) return;
+        List<ServerPlayer> near = playersWithin(level, s.center, Tiers.territory(def, s) + 48);
         if (near.isEmpty()) return;
         if (!loaded(level, s.center)) return;
-        AABB box = new AABB(s.center).inflate(def.territoryRadius(), 96, def.territoryRadius());
+        AABB box = new AABB(s.center).inflate(Tiers.territory(def, s), 96, Tiers.territory(def, s));
         List<KingdomNpc> folk = level.getEntitiesOfClass(KingdomNpc.class, box, e -> e.kingdom().equals(def.id()));
         String tag = soldierTag(def);
         List<Mob> soldiers = level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(Raids.TAG) && !e.getTags().contains(Raids.BATTLE_TAG) && !e.getTags().contains(Caravans.TAG));
@@ -102,7 +102,7 @@ public final class NpcManager {
                 base = s.layout.get(rnd.nextInt(s.layout.size())).origin();
                 base = new BlockPos(base.getX() + rnd.nextInt(9) - 4, 0, base.getZ() + rnd.nextInt(9) - 4);
             } else {
-                int r = Math.max(8, def.coreRadius() * 2 / 3);
+                int r = Math.max(8, Tiers.core(def, s) * 2 / 3);
                 base = s.center.offset(rnd.nextInt(r * 2 + 1) - r, 0, rnd.nextInt(r * 2 + 1) - r);
             }
             if (!loaded(level, base)) continue;
@@ -139,7 +139,7 @@ public final class NpcManager {
         String[] pool = role == KingdomNpc.ROLE_MERCHANT ? MERCHANT_SKINS : FOLK_SKINS;
         String gender = rnd.nextBoolean() ? "female" : "male";
         String skin = def.skinSet() + "/" + String.format(pool[rnd.nextInt(pool.length)], gender) + TONES[rnd.nextInt(TONES.length)];
-        npc.setup(def, role, skin, s.center, merchant ? MERCHANT_RADIUS : def.coreRadius()); // the merchant keeps to the town centre
+        npc.setup(def, role, skin, s.center, merchant ? MERCHANT_RADIUS : Tiers.core(def, s)); // the merchant keeps to the town centre
         npc.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, rnd.nextFloat() * 360F, 0F);
         if (role == KingdomNpc.ROLE_MERCHANT) {
             npc.setCustomName(net.minecraft.network.chat.Component.translatable("entity.dragonfall_kingdoms.merchant", def.name()));
@@ -172,15 +172,15 @@ public final class NpcManager {
         mob.addTag(SOLDIER_TAG);
         mob.addTag(soldierTag(def));
         nameSoldier(mob, def);
-        if (mob instanceof PathfinderMob pm) pm.restrictTo(s.center, def.territoryRadius());
+        if (mob instanceof PathfinderMob pm) pm.restrictTo(s.center, Tiers.territory(def, s));
         if (!level.addFreshEntity(mob)) return;
         Compat.enlist(level, mob, def);
     }
 
     /** /kingdoms refresh: the look-after part of the upkeep, for a loaded town with nobody near. */
     static int refresh(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        if (!s.placed() || !s.built || !loaded(level, s.center)) return 0;
-        AABB box = new AABB(s.center).inflate(def.territoryRadius(), 96, def.territoryRadius());
+        if (!s.placed() || !s.ready() || !loaded(level, s.center)) return 0;
+        AABB box = new AABB(s.center).inflate(Tiers.territory(def, s), 96, Tiers.territory(def, s));
         String tag = soldierTag(def);
         int n = 0;
         for (Mob m : level.getEntitiesOfClass(Mob.class, box, e -> e.getTags().contains(tag) && !e.getTags().contains(NAMED_TAG))) {

@@ -15,6 +15,89 @@ public final class Compat {
     /** A colony MineColonies just founded: id, dimension, center (town hall) and owner (may be null). */
     public record NewColony(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos center, java.util.UUID owner) {}
 
+    /** A loaded Recruits soldier: its owner (null for none), hunger 0-100, the kingdom id it serves (null for a player's). */
+    public interface SoldierVisitor {
+        /** Returns true when the soldier was fed (its hunger is then set to full). */
+        boolean visit(net.minecraft.world.entity.Mob soldier, java.util.UUID owner, float hunger, String ownTown);
+    }
+
+    /** A Recruits group (kingdoms.36). */
+    public record GroupInfo(java.util.UUID id, String name, java.util.UUID owner, String ownerName, int members) {}
+
+    /** A loaded soldier owned by a player: its group may be null; type is the entity id path (recruit, bowman, ...). */
+    public record SoldierInfo(net.minecraft.world.entity.Mob mob, java.util.UUID owner, java.util.UUID group, String type) {}
+
+    public static java.util.List<GroupInfo> groups(java.util.function.Predicate<java.util.UUID> ownerOk) {
+        if (!RECRUITS) return java.util.List.of();
+        try {
+            return RecruitsCompat.groups(ownerOk);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading Recruits groups failed: {}", t.toString());
+            return java.util.List.of();
+        }
+    }
+
+    public static void forEachOwnedRecruit(net.minecraft.server.level.ServerLevel level, java.util.function.Predicate<java.util.UUID> ownerOk, java.util.function.Consumer<SoldierInfo> v) {
+        if (!RECRUITS) return;
+        try {
+            RecruitsCompat.forEachOwnedRecruit(level, ownerOk, v);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading soldiers failed: {}", t.toString());
+        }
+    }
+
+    public static void moveToGroup(net.minecraft.server.level.ServerLevel level, Player actor, java.util.List<net.minecraft.world.entity.Mob> mobs, java.util.UUID groupId) {
+        if (!RECRUITS || !(actor instanceof net.minecraft.server.level.ServerPlayer sp)) return;
+        try {
+            RecruitsCompat.moveToGroup(level, sp, mobs, groupId);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: moving soldiers failed: {}", t.toString());
+        }
+    }
+
+    public static java.util.UUID createGroup(net.minecraft.server.level.ServerLevel level, Player p, String name) {
+        if (!RECRUITS || !(p instanceof net.minecraft.server.level.ServerPlayer sp)) return null;
+        try {
+            return RecruitsCompat.createGroup(level, sp, name);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: creating a group failed: {}", t.toString());
+            return null;
+        }
+    }
+
+    public static net.minecraft.world.item.ItemStack soldierGear(net.minecraft.world.entity.Mob m, net.minecraft.world.entity.EquipmentSlot slot) {
+        if (!RECRUITS) return m.getItemBySlot(slot);
+        return RecruitsCompat.gear(m, slot);
+    }
+
+    /** Puts a stack in a soldier's slot; returns what it held. */
+    public static net.minecraft.world.item.ItemStack equipSoldier(net.minecraft.world.entity.Mob m, net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.world.item.ItemStack st) {
+        if (!RECRUITS) {
+            net.minecraft.world.item.ItemStack old = m.getItemBySlot(slot).copy();
+            m.setItemSlot(slot, st);
+            return old;
+        }
+        return RecruitsCompat.equip(m, slot, st);
+    }
+
+    public static net.minecraft.world.Container soldierStorage(net.minecraft.world.entity.Mob m, int[] firstSlot) {
+        if (!RECRUITS) return null;
+        try {
+            return RecruitsCompat.storage(m, firstSlot);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    public static void forEachSoldier(net.minecraft.server.level.ServerLevel level, SoldierVisitor v) {
+        if (!RECRUITS) return;
+        try {
+            RecruitsCompat.forEachSoldier(level, v);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: soldier feeding failed: {}", t.toString());
+        }
+    }
+
     /** Registers listeners on other mods' event buses once (server start, when their APIs are ready). */
     public static void hookOnce(java.util.function.Consumer<NewColony> colonyCreated) {
         if (hooked) return;
@@ -22,6 +105,7 @@ public final class Compat {
         if (RECRUITS) {
             try {
                 RecruitsCompat.registerHireGuard();
+                RecruitsCompat.registerFamilyKeepsSoldiers();
                 DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: Recruits hire guard on");
             } catch (Throwable t) {
                 DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits hire guard failed: {}", t.toString());
@@ -34,6 +118,21 @@ public final class Compat {
             } catch (Throwable t) {
                 DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: MineColonies colony hook failed: {}", t.toString());
             }
+        }
+    }
+
+    /** A player Recruits faction: its stable id, shown name, leader and member UUIDs. */
+    public record Faction(String id, String name, java.util.UUID leader, String leaderName, java.util.List<java.util.UUID> members) {}
+
+    /** Player factions only (kingdom factions dfk_* / dfkl_* are left out); empty without Recruits. */
+    /** Player factions of Recruits, or null when they can't be read right now (not loaded, error). */
+    public static java.util.List<Faction> factions() {
+        if (!RECRUITS) return null;
+        try {
+            return RecruitsCompat.playerFactions();
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: Recruits factions failed: {}", t.toString());
+            return null;
         }
     }
 
@@ -142,6 +241,21 @@ public final class Compat {
             return MineColoniesCompat.colonies(level).stream().map(c -> new NewColony(c.id(), c.dim(), c.center(), c.owner())).toList();
         } catch (Throwable t) {
             DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: listing colonies failed: {}", t.toString());
+            return java.util.List.of();
+        }
+    }
+
+    public record ColonyInfo(int id, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos center, java.util.UUID owner,
+                             String name, int hall, int citizens, double happiness, int buildings) {}
+
+    /** Player colonies with the numbers the management screen shows (Town Hall level = town tier). */
+    public static java.util.List<ColonyInfo> colonyInfos(net.minecraft.server.level.ServerLevel level) {
+        if (!MINECOLONIES) return java.util.List.of();
+        try {
+            return MineColoniesCompat.infos(level).stream()
+                    .map(c -> new ColonyInfo(c.id(), c.dim(), c.center(), c.owner(), c.name(), c.hall(), c.citizens(), c.happiness(), c.buildings())).toList();
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: reading colonies failed: {}", t.toString());
             return java.util.List.of();
         }
     }

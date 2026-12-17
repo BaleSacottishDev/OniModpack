@@ -580,11 +580,14 @@ SIDES = [BOUNTY, MARKET] + SIDES
 # ---- side chapter: the NPC kingdoms of the Dragonfall Kingdoms add-on (compat/dragonfall-kingdoms, phase 2) ----
 # Tasks are the add-on's advancements (granted from its code); /kingdoms list shows where the kingdoms are.
 KA = lambda path: A('dragonfall_kingdoms:' + path)
+# a clickable line in the quest book that opens the add-on's management screen (same as the \ key)
+MANAGE_LINK = '{"text":"[Open the management screen]","color":"gold","underlined":true,"clickEvent":{"action":"run_command","value":"/kingdoms manage"}}'
 REALMS = dict(file='realms', title='Side Chapter: Kingdoms of the Realm', icon='minecolonies:blockhuttownhall', side=True, group='world',
   sub='Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times, rise to nobility, defend, fight their wars or take a throne', final=None, quests=[
   Q('realm_intro', 'Kingdoms of the Realm', 'minecolonies:blockhuttownhall',
     ['Four kingdoms already rule parts of the world: Aldria (humans), the Dwarven Federation, the Night Dynasty and the Illager Horde',
-     'Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom\'s land'],
+     'Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom\'s land', '',
+     'Press the backslash key (\\) or click below to open the management screen: your family\'s kingdoms and MineColonies colonies', MANAGE_LINK],
     [KA('root')], [XP(100)], [], 0, 0, 'gear'),
   Q('realm_aldria', 'Aldria', 'minecraft:white_banner', ['Visit the Kingdom of Aldria (humans, farmland)'], [KA('visit_human_kingdom')], [COIN('bevel', 2)], ['realm_intro'], 2, -2),
   Q('realm_dwarves', 'Under the Mountain', 'minecraft:iron_pickaxe', ['Visit the Dwarven Federation (miners and smiths, always hungry)'], [KA('visit_dwarven_federation')], [COIN('bevel', 2)], ['realm_intro'], 2, -1),
@@ -621,7 +624,8 @@ REALMS = dict(file='realms', title='Side Chapter: Kingdoms of the Realm', icon='
     [KA('war_victory')], [COIN('crown', 1)], ['realm_defend'], 8, 2),
   Q('realm_conquer', 'Usurper', 'minecraft:golden_helmet',
     ['An enemy of a kingdom who reaches its town centre lays siege: defeat 15 of its soldiers, then hold the centre for 60 seconds',
-     'The conqueror rules: sets the tax and takes a share of the income at the town hall board. A rebellion, a lost war or two weeks away ends the rule'],
+     'The conqueror rules: sets the tax and takes a share of the income at the town hall board or from the management screen. A rebellion, a lost war or two weeks away ends the rule',
+     'Your Recruits faction is your family: every member shares its standing and rules with you', MANAGE_LINK],
     [KA('conquer')], [COIN('crown', 2), LV(15)], ['realm_war'], 10, 2, 'hexagon'),
  ])
 SIDES = SIDES + [REALMS]

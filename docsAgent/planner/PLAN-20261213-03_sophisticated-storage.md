@@ -4,7 +4,7 @@
 วันที่: 2026-12-13
 ผู้ขอ: Sacottish
 branch: `claude/project-thread-nff09x` (แยกจาก `dev/sacottish` 0.14.0-kingdoms.23, PR เข้า `dev/sacottish`)
-เวอร์ชันเป้าหมาย: 0.14.0-storage.1 (dev/sacottish อยู่ที่ 0.14.0-kingdoms.23; kingdoms.24-37 จองโดย PR #27 จึงใช้ชื่อ pre-release แยกเพื่อไม่ให้ tag ชนกัน)
+เวอร์ชันเป้าหมาย: 0.14.0-kingdoms.38 (ผู้ใช้สั่ง 2026-12-17 ให้รวมกับ kingdoms addon เพื่อทดสอบในเวอร์ชันเดียว: merge `claude/project-thread-517jou` (PR #27, kingdoms.37) เข้ามา)
 
 ## เป้าหมาย
 
@@ -34,7 +34,7 @@ branch: `claude/project-thread-nff09x` (แยกจาก `dev/sacottish` 0.14.
   - `modrinth,sophisticated-storage-create-integration,MJ0hdevs,5zj70a5y,both,create-addon,1.21.1-0.1.25.260` (ต้อง storage `[1.6.23,)`, Create `[6.0.7,)`; แพ็กมี Create 6.0.10)
 - [x] T2: เพิ่ม 2 แถวใน `tools/mod_info.tsv` (ชื่อ ผู้ทำ คำอธิบายไทย)
 - [x] T3: รัน `scripts/sync-mods.sh` (สร้าง `.pw.toml`, `gen_selfcheck.py`), `python3 tools/gen_modlist.py`, `(cd pack && packwiz refresh)`
-- [x] T4: bump `version` ใน `pack/pack.toml` เป็น 0.14.0-storage.1
+- [x] T4: bump `version` ใน `pack/pack.toml` เป็น 0.14.0-kingdoms.38
 - [x] T5: เพิ่มบรรทัดใน `ci/client-test.txt` (มอดมี render ฝั่ง client)
 - [x] T6: รัน `tools/agent_check.sh` ให้ผ่าน
 
@@ -68,3 +68,4 @@ branch: `claude/project-thread-nff09x` (แยกจาก `dev/sacottish` 0.14.
 - ตรวจ jar: storage 1.6.24 ต้อง sophisticatedcore `[1.5.44,)` (แพ็กมี 1.5.44), create integration 0.1.25 ต้อง sophisticatedstorage `[1.6.23,)` และ create `[6.0.7,)` (แพ็กมี 6.0.10)
 - `tools/agent_check.sh origin/dev/sacottish` ผ่าน
 - ยังต้องตรวจในเกม: คราฟหีบ/อัปเกรด, Storage Controller + Link เปิดดูของรวมได้, หีบขึ้น contraption ของ Create
+- 2026-12-17: ผู้ใช้สั่งรวมเข้าเวอร์ชันเดียวกับ kingdoms addon: merge `origin/claude/project-thread-517jou` (kingdoms.37), version → 0.14.0-kingdoms.38

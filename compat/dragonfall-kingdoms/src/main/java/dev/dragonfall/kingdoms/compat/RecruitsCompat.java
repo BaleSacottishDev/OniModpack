@@ -94,6 +94,173 @@ final class RecruitsCompat {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(best.getName() + "_banner"));
     }
 
+    /**
+     * A player who leaves a family leaves their soldiers with it (kingdoms.34). Recruits posts PlayerLeft before it
+     * takes the leaver's soldiers out of the team, so handing them to the leader here keeps them in. Soldiers in
+     * chunks that aren't loaded are handed over when they load (KingdomsData.soldierHandover).
+     */
+    static void registerFamilyKeepsSoldiers() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((com.talhanation.recruits.FactionEvent.PlayerLeft e) -> {
+            try {
+                if (e.wasLeader() || e.getPlayer() == null || e.getFaction() == null) return; // a leader leaving disbands it
+                if (kingdomTeam(e.getFaction().getStringID())) return; // NPC kingdoms
+                java.util.UUID leader = e.getFaction().getTeamLeaderUUID();
+                java.util.UUID leaver = e.getPlayer().getUUID();
+                if (leader == null || leader.equals(leaver)) return;
+                ServerLevel level = e.getLevel();
+                var data = dev.dragonfall.kingdoms.KingdomsData.get(level.getServer());
+                int n = 0;
+                for (ServerLevel l : level.getServer().getAllLevels()) {
+                    for (net.minecraft.world.entity.Entity ent : l.getAllEntities()) {
+                        if (ent instanceof AbstractRecruitEntity r && leaver.equals(r.getOwnerUUID()) && !r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) {
+                            handOver(level.getServer(), r, leader);
+                            n++;
+                        }
+                    }
+                }
+                data.soldierHandover.put(leaver, leader + ";" + e.getFaction().getStringID());
+                data.setDirty();
+                dev.dragonfall.kingdoms.DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} left {}, {} loaded soldiers stay with the family", e.getPlayer().getName().getString(), e.getFaction().getStringID(), n);
+            } catch (Throwable t) {
+                dev.dragonfall.kingdoms.DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: family soldier handover failed: {}", t.toString());
+            }
+        });
+        // the leaver's soldiers that load later; a player who rejoins gets theirs back by hiring as usual
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> {
+            if (e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractRecruitEntity r)) return;
+            try {
+                java.util.UUID owner = r.getOwnerUUID();
+                if (owner == null) return;
+                var server = e.getLevel().getServer();
+                if (server == null) return;
+                String h = dev.dragonfall.kingdoms.KingdomsData.get(server).soldierHandover.get(owner);
+                if (h == null) return;
+                String[] p = h.split(";", 2);
+                // only soldiers still in the family's team (not ones hired after leaving)
+                if (p.length < 2 || r.getTeam() == null || !r.getTeam().getName().equals(p[1])) return;
+                java.util.UUID to = java.util.UUID.fromString(p[0]);
+                server.execute(() -> handOver(server, r, to));
+            } catch (Throwable t) {
+                // never break entity loading
+            }
+        });
+    }
+
+    static void forEachSoldier(ServerLevel level, Compat.SoldierVisitor v) {
+        for (net.minecraft.world.entity.Entity ent : level.getAllEntities()) {
+            if (!(ent instanceof AbstractRecruitEntity r) || !r.isAlive()) continue;
+            String town = null;
+            if (r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) {
+                for (KingdomDef d : dev.dragonfall.kingdoms.KingdomDefs.all()) {
+                    if (r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.soldierTag(d))) { town = d.id(); break; }
+                }
+                if (town == null) continue;
+            } else if (!r.getIsOwned()) continue;
+            if (v.visit(r, town == null ? r.getOwnerUUID() : null, r.getHunger(), town)) r.setHunger(100f);
+        }
+    }
+
+    // --- army (kingdoms.36) ---
+
+    static java.util.List<Compat.GroupInfo> groups(java.util.function.Predicate<java.util.UUID> ownerOk) {
+        java.util.List<Compat.GroupInfo> out = new java.util.ArrayList<>();
+        var gm = com.talhanation.recruits.RecruitEvents.recruitsGroupsManager;
+        if (gm == null) return out;
+        for (com.talhanation.recruits.world.RecruitsGroup g : gm.getAllGroups()) {
+            if (g == null || g.removed || g.getPlayerUUID() == null || !ownerOk.test(g.getPlayerUUID())) continue;
+            out.add(new Compat.GroupInfo(g.getUUID(), g.getName(), g.getPlayerUUID(), g.getPlayerName(), g.members.size()));
+        }
+        return out;
+    }
+
+    static void forEachOwnedRecruit(ServerLevel level, java.util.function.Predicate<java.util.UUID> ownerOk, java.util.function.Consumer<Compat.SoldierInfo> v) {
+        for (net.minecraft.world.entity.Entity ent : level.getAllEntities()) {
+            if (!(ent instanceof AbstractRecruitEntity r) || !r.isAlive() || !r.getIsOwned()) continue;
+            if (r.getTags().contains(dev.dragonfall.kingdoms.NpcManager.SOLDIER_TAG)) continue;
+            java.util.UUID owner = r.getOwnerUUID();
+            if (owner == null || !ownerOk.test(owner)) continue;
+            String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(r.getType()).getPath();
+            v.accept(new Compat.SoldierInfo(r, owner, r.getGroup(), type));
+        }
+    }
+
+    static void moveToGroup(ServerLevel level, net.minecraft.server.level.ServerPlayer actor, java.util.List<Mob> mobs, java.util.UUID groupId) {
+        var gm = com.talhanation.recruits.RecruitEvents.recruitsGroupsManager;
+        if (gm == null) return;
+        com.talhanation.recruits.world.RecruitsGroup to = gm.getGroup(groupId);
+        if (to == null) return;
+        java.util.Set<com.talhanation.recruits.world.RecruitsGroup> touched = new java.util.LinkedHashSet<>();
+        for (Mob m : mobs) {
+            if (!(m instanceof AbstractRecruitEntity r)) continue;
+            java.util.UUID old = r.getGroup();
+            if (groupId.equals(old)) continue;
+            if (old != null) {
+                com.talhanation.recruits.world.RecruitsGroup from = gm.getGroup(old);
+                if (from != null) {
+                    from.removeMember(r.getUUID());
+                    touched.add(from);
+                }
+            }
+            to.addMember(r.getUUID());
+            r.setGroupUUID(groupId);
+        }
+        touched.add(to);
+        for (com.talhanation.recruits.world.RecruitsGroup g : touched) gm.addOrUpdateGroup(level, actor, g);
+        gm.broadCastGroupsToPlayer(actor);
+    }
+
+    static java.util.UUID createGroup(ServerLevel level, net.minecraft.server.level.ServerPlayer p, String name) {
+        var gm = com.talhanation.recruits.RecruitEvents.recruitsGroupsManager;
+        if (gm == null) return null;
+        com.talhanation.recruits.world.RecruitsGroup g = new com.talhanation.recruits.world.RecruitsGroup(name, p, 0);
+        gm.addOrUpdateGroup(level, p, g);
+        return g.getUUID();
+    }
+
+    /** Recruits keeps gear in its own inventory and only copies into an empty slot, so both are set here. */
+    static ItemStack gear(Mob m, net.minecraft.world.entity.EquipmentSlot slot) {
+        if (!(m instanceof AbstractRecruitEntity r)) return m.getItemBySlot(slot);
+        ItemStack in = r.getInventory().getItem(r.getInventorySlotIndex(slot));
+        return in.isEmpty() ? m.getItemBySlot(slot) : in;
+    }
+
+    static ItemStack equip(Mob m, net.minecraft.world.entity.EquipmentSlot slot, ItemStack st) {
+        ItemStack old = gear(m, slot).copy();
+        if (m instanceof AbstractRecruitEntity r) r.getInventory().setItem(r.getInventorySlotIndex(slot), st);
+        m.setItemSlot(slot, st.copy());
+        return old;
+    }
+
+    /** The soldier's own storage slots (after its equipment slots). */
+    static net.minecraft.world.Container storage(Mob m, int[] firstSlot) {
+        if (!(m instanceof AbstractRecruitEntity r)) return null;
+        int max = -1;
+        for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values()) {
+            if (s == net.minecraft.world.entity.EquipmentSlot.BODY) continue;
+            try {
+                max = Math.max(max, r.getInventorySlotIndex(s));
+            } catch (Throwable ignored) {
+            }
+        }
+        firstSlot[0] = max + 1;
+        return r.getInventory();
+    }
+
+    private static boolean kingdomTeam(String team) {
+        for (KingdomDef d : dev.dragonfall.kingdoms.KingdomDefs.all()) if (d.teamId().equals(team) || landsTeam(d).equals(team)) return true;
+        return false;
+    }
+
+    private static void handOver(net.minecraft.server.MinecraftServer server, AbstractRecruitEntity r, java.util.UUID to) {
+        net.minecraft.server.level.ServerPlayer leader = server.getPlayerList().getPlayer(to);
+        if (leader != null) {
+            FactionEvents.assignToTeamMate(leader, to, r);
+        } else {
+            r.setOwnerUUID(java.util.Optional.of(to));
+            r.setIsOwned(true);
+        }
+    }
+
     /** Kingdom soldiers can't be hired: Recruits opens the hire screen on the client, so the hire itself is stopped here. */
     static void registerHireGuard() {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((com.talhanation.recruits.RecruitEvent.Hired e) -> {
@@ -204,6 +371,22 @@ final class RecruitsCompat {
             if (c.attackingParties != null) for (RecruitsFaction f : c.attackingParties) if (f != null && f.getTeamLeaderUUID() != null) leaders.add(f.getTeamLeaderUUID());
             handler.accept(c.getOwnerFactionStringID(), leaders);
         });
+    }
+
+    static java.util.List<Compat.Faction> playerFactions() {
+        var fm = FactionEvents.recruitsFactionManager;
+        java.util.List<Compat.Faction> out = new java.util.ArrayList<>();
+        if (fm == null) return null; // not loaded yet: callers must not treat this as "no factions"
+        for (RecruitsFaction f : fm.getFactions()) {
+            String id = f.getStringID();
+            if (id == null || id.startsWith("dfk_") || id.startsWith("dfkl_")) continue;
+            java.util.List<UUID> members = new java.util.ArrayList<>();
+            if (f.getMembers() != null) for (var m : f.getMembers()) if (m != null && m.getUUID() != null) members.add(m.getUUID());
+            if (f.getTeamLeaderUUID() != null && !members.contains(f.getTeamLeaderUUID())) members.add(f.getTeamLeaderUUID());
+            String name = f.getTeamDisplayName() == null || f.getTeamDisplayName().isBlank() ? id : f.getTeamDisplayName();
+            out.add(new Compat.Faction(id, name, f.getTeamLeaderUUID(), f.getTeamLeaderName() == null ? "" : f.getTeamLeaderName(), members));
+        }
+        return out;
     }
 
     private RecruitsCompat() {}

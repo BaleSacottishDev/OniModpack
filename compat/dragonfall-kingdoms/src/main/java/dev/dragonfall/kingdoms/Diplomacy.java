@@ -221,7 +221,7 @@ public final class Diplomacy {
 
     /** Gives a sealed letter from one kingdom to another (one a day per player). Returns the target or null. */
     public static KingdomDef envoy(MinecraftServer server, KingdomsData data, ServerPlayer p, KingdomDef from) {
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), from.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), from.id());
         if (pk.envoyDay == data.day || letterIn(p) != null) return null;
         List<KingdomDef> targets = new ArrayList<>();
         for (KingdomDef d : placed(data)) if (!d.id().equals(from.id()) && !d.isHorde() && atWar(data, from.id(), d.id()) == null) targets.add(d);
