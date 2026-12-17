@@ -177,6 +177,8 @@
 	quest.1463455586458B35.quest_desc: ["Neo Origins gives you a race, a Class and a Blessing. Race skills use Z, X, C and Y", "Press K to open your skill trees. Points come from playing your Blessing and from big quests"]
 	quest.1463455586458B35.quest_subtitle: "Your character"
 	quest.1463455586458B35.title: "Race, Class, Blessing and Skills"
+	quest.14F8DA961288CDC6.quest_desc: ["Defeat 3 Vampire Hunter (Vampirism)"]
+	quest.14F8DA961288CDC6.title: "Vampire Hunter"
 	quest.155B6C9932804389.quest_desc: ["Complete 9 of the 35 quests in this chapter"]
 	quest.155B6C9932804389.quest_subtitle: "Milestone"
 	quest.155B6C9932804389.title: "Ruins: Mage Towers and Monster Lairs: 25%"
@@ -197,8 +199,8 @@
 	quest.180219582FEEA39A.quest_desc: ["A component of advanced generators"]
 	quest.180219582FEEA39A.quest_subtitle: "Layered Magnet"
 	quest.180219582FEEA39A.title: "Electromagnets"
-	quest.1838A1AB4A60433D.quest_desc: ["Pull a gem out of gear and keep it"]
-	quest.1838A1AB4A60433D.title: "Vial of Arcane Extraction"
+	quest.1838A1AB4A60433D.quest_desc: ["Pull every gem out of an item and keep them"]
+	quest.1838A1AB4A60433D.title: "Sigil of Withdrawal"
 	quest.18D739E181D6FC22.quest_desc: ["A spacesuit and an oxygen backtank"]
 	quest.18D739E181D6FC22.quest_subtitle: "Suit and oxygen tank"
 	quest.18D739E181D6FC22.title: "Spacesuit"
@@ -255,8 +257,6 @@
 	quest.2115153D791E1263.quest_desc: ["Make a Backtank, then upgrade it to a Jetpack (Create Jetpack)"]
 	quest.2115153D791E1263.quest_subtitle: "Backtank to Jetpack"
 	quest.2115153D791E1263.title: "Jetpack"
-	quest.212578D9E8CAB3C3.quest_desc: ["Defeat 3 Vampire Hunter (Vampirism)"]
-	quest.212578D9E8CAB3C3.title: "Vampire Hunter"
 	quest.218BD6E07C5015B4.quest_desc: ["Attracts new people to the kingdom"]
 	quest.218BD6E07C5015B4.quest_subtitle: "Tavern"
 	quest.218BD6E07C5015B4.title: "Tavern"
@@ -415,8 +415,6 @@
 	quest.3C3AF58C956E7EEE.quest_desc: ["Big factories need steam"]
 	quest.3C3AF58C956E7EEE.quest_subtitle: "Steam Engine"
 	quest.3C3AF58C956E7EEE.title: "Steam Power"
-	quest.3C41C4AB582FE4C9.quest_desc: ["Make a Nether Stove (My Nether's Delight)"]
-	quest.3C41C4AB582FE4C9.title: "a Nether Stove"
 	quest.3C49415F9D974FAA.quest_desc: ["Make Ender Paella (Ender's Delight)"]
 	quest.3C49415F9D974FAA.title: "Ender Paella"
 	quest.3DB87559C5DC6886.quest_desc: ["Defeat Cockatrice (Ice and Fire)"]
@@ -929,6 +927,8 @@
 	quest.893E6B62D73E84E9.title: "Upgrade Orb"
 	quest.89598A2E0EFD098C.quest_desc: ["Visit the Warm Ocean biome (Minecraft). Nature's Compass can find it"]
 	quest.89598A2E0EFD098C.title: "Warm Ocean"
+	quest.897A7507375F887C.quest_desc: ["Make a Nether Stove (My Nether's Delight)"]
+	quest.897A7507375F887C.title: "a Nether Stove"
 	quest.8A2E1EAF6D053D6A.quest_desc: ["Stock up on cogwheels for your first factory"]
 	quest.8A2E1EAF6D053D6A.quest_subtitle: "End of the Age of Cogs"
 	quest.8A2E1EAF6D053D6A.title: "A Stockpile of Cogs"

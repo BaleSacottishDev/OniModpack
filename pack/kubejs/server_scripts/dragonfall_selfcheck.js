@@ -17,7 +17,6 @@ const DF_ITEMS = [
  "apotheosis:sigil_of_withdrawal",
  "apotheosis:simple_reforging_table",
  "apotheosis:timeworn_fabric",
- "apotheosis:vial_of_extraction",
  "bosses_of_mass_destruction:ancient_anima",
  "bosses_of_mass_destruction:blazing_eye",
  "bosses_of_mass_destruction:obsidian_heart",
@@ -395,7 +394,7 @@ const DF_ITEMS = [
  "mowziesmobs:wrought_axe",
  "mynethersdelight:bullet_pepper",
  "mynethersdelight:hot_wings",
- "mynethersdelight:nether_stove",
+ "mynethersdelight:nether_bricks_stove",
  "mynethersdelight:plate_of_cold_striderloaf",
  "mynethersdelight:spicy_curry",
  "mynethersdelight:spicy_hoglin_stew",
@@ -588,9 +587,9 @@ const DF_ENTITIES = [
  "undergarden:rotwalker",
  "undergarden:sploogie",
  "vampirism:advanced_vampire",
+ "vampirism:hunter",
  "vampirism:vampire",
- "vampirism:vampire_baron",
- "vampirism:vampire_hunter"
+ "vampirism:vampire_baron"
 ]
 const DF_STRUCTURES = [
  "alshanex_familiars:hunter_campsite",

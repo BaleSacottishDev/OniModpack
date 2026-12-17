@@ -150,7 +150,8 @@ def build(Q, C, I, K, A, B, S, XP, LV, IT):
         ('deathworm', 3), ('stymphalian_bird', 3), ('dread_thrall', 5), ('dread_knight', 1), ('dread_lich', 1))]
     beasts += [mob('mowziesmobs:' + m, "Mowzie's Mobs", n) for m, n in (('foliaath', 3), ('naga', 1), ('grottol', 1), ('umvuthana_raptor', 1))]
     beasts += [mob('aquamirae:' + m, 'Aquamirae', n) for m, n in (('maw', 1), ('anglerfish', 1), ('eel', 1), ('tortured_soul', 3), ('shellback', 1))]
-    beasts += [mob('vampirism:' + m, 'Vampirism', n) for m, n in (('vampire', 5), ('advanced_vampire', 1), ('vampire_hunter', 3))]
+    beasts += [mob('vampirism:' + m, 'Vampirism', n) for m, n in (('vampire', 5), ('advanced_vampire', 1))]
+    beasts += [mob('vampirism:hunter', 'Vampirism', 3, 'Vampire Hunter')]
     beasts += [mob('naturalist:' + m, 'Naturalist') for m in ('alligator', 'komodo_dragon', 'great_white_shark')]
     beasts += [mob('discerning_the_eldritch:' + m, 'Discerning the Eldritch') for m in ('blood_cultist_mage', 'electromancer')]
     checklist('hunt_beasts', 'Bestiary: Legendary Beasts', 'สารานุกรมอสูร: สัตว์ในตำนาน',
@@ -203,8 +204,8 @@ def build(Q, C, I, K, A, B, S, XP, LV, IT):
               'Reroll the affixes of any rarity', 'สุ่ม affix ใหม่ได้ทุกระดับ', 300),
         entry('gear_augment', I('apotheosis:augmenting_table'), 'apotheosis:augmenting_table', 'Augmenting Table',
               'Upgrade or reroll one affix at a time', 'อัปเกรดหรือสุ่มใหม่ทีละ affix', 300),
-        entry('gear_vial', I('apotheosis:vial_of_extraction'), 'apotheosis:vial_of_extraction', 'Vial of Arcane Extraction',
-              'Pull a gem out of gear and keep it', 'ดึง Gem ออกจากอุปกรณ์แล้วเก็บไว้'),
+        entry('gear_vial', I('apotheosis:sigil_of_withdrawal'), 'apotheosis:sigil_of_withdrawal', 'Sigil of Withdrawal',
+              'Pull every gem out of an item and keep them', 'ดึง Gem ทั้งหมดออกจากอุปกรณ์แล้วเก็บไว้'),
         entry('gear_tier_frontier', A('apotheosis:progression/frontier'), 'minecraft:iron_sword', 'World Tier: Frontier',
               'Reach the Frontier world tier: better loot, stronger monsters', 'ไปถึง world tier Frontier: ของดีขึ้น มอนสเตอร์แข็งขึ้น', 300),
         entry('gear_tier_ascent', A('apotheosis:progression/ascent'), 'minecraft:diamond_sword', 'World Tier: Ascent',
@@ -288,7 +289,7 @@ def build(Q, C, I, K, A, B, S, XP, LV, IT):
         ('roast_chicken', 'a Roast Chicken'), ('honey_glazed_ham', 'a Honey Glazed Ham'), ('shepherds_pie', "a Shepherd's Pie"))]
     food += [dish('brewinandchewin:keg', "Brewin' and Chewin'", 'a Keg', '', 150), dish('brewinandchewin:mead', "Brewin' and Chewin'", 'Mead', ''),
              dish('brewinandchewin:kimchi', "Brewin' and Chewin'", 'Kimchi', ''),
-             dish('mynethersdelight:nether_stove', "My Nether's Delight", 'a Nether Stove', '', 150),
+             dish('mynethersdelight:nether_bricks_stove', "My Nether's Delight", 'a Nether Stove', '', 150),
              dish('endersdelight:ender_paella', "Ender's Delight", 'Ender Paella', '', 200),
              dish('vampiresdelight:black_mushroom_soup', "Vampire's Delight", 'Black Mushroom Soup', '', 150),
              dish('dungeonsdelight:monster_cake', "Dungeons' Delight", 'a Monster Cake', '', 150)]

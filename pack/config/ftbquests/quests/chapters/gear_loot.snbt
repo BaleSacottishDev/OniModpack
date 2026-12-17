@@ -160,12 +160,12 @@
 		}
 		{
 			id: "1838A1AB4A60433D"
-			icon: { count: 1, id: "apotheosis:vial_of_extraction" }
+			icon: { count: 1, id: "apotheosis:sigil_of_withdrawal" }
 			x: 6.0d
 			y: 0.0d
 			hide_dependency_lines: true
 			dependencies: ["5D16658E510FA7F6"]
-			tasks: [{ id: "ED3EEEFB0807E27D", type: "item", item: { count: 1, id: "apotheosis:vial_of_extraction" }, count: 1L }]
+			tasks: [{ id: "ED3EEEFB0807E27D", type: "item", item: { count: 1, id: "apotheosis:sigil_of_withdrawal" }, count: 1L }]
 			rewards: [{ id: "CF549ADEE86A211C", type: "xp", xp: 150 }]
 		}
 		{

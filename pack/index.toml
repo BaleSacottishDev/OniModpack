@@ -90,15 +90,15 @@ hash = "803bfd7860c7b5f0d074ccfa9a8dd68c42544f63b1078147336ca6009d12077d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/food_farming.snbt"
-hash = "2c81bb710ebc74ac8268fc982a85406cedc1315c5edbb36f87d1c2d3f923943d"
+hash = "7a6b32cc7535f8b73dd9b1d9c4794fcc0ed11d4e891dad8db838c004579d38d2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/gear_loot.snbt"
-hash = "2571c20231aa63402e36344ed435905ff4890d628545d7ba0d95761138dced0a"
+hash = "cf297e226998facd08d105e66ec4529754dcbec123af06e1f8483c8bd6b6d301"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hunt_beasts.snbt"
-hash = "442a236471856a078099e05eea703dbcb4a7470d3dfd8f74796dd999c8b602ab"
+hash = "fc75fcf176d7b3d0a0f75b75230714d7066c38835cb2ef53f597310d6be845ac"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hunt_night.snbt"
@@ -142,11 +142,11 @@ hash = "f29eaba84e726d070c38de06348da70053a078a25f08d06ca37942346c4abcce"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "8a6333e42a7f4be194fd759e0b2ee56ede74a94d8d56d4b46e09d3dc817967c5"
+hash = "b596879b08a994eb14bf1bf8e0c900d6f583896210fa4c76a346b1a835b03e47"
 
 [[files]]
 file = "config/ftbquests/quests/lang/th_th.snbt"
-hash = "49cdf50c414aaea1abc9af5283ba85ac948be2ebc0223148213cc6cc91b3588b"
+hash = "54bd96312f0ced27abc0d196a5654520bc2e6ca1af6a1e7e0448137fab43bb31"
 
 [[files]]
 file = "config/graveyard/graveyard.json5"
@@ -1178,7 +1178,7 @@ hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "e431138355d14f386f7c53d26245419332fd38020ae1aee3adc80f21b29e6e56"
+hash = "af29a3850977828839d53741d07b751a95979c93c64bbf173eb0fd810b86d65a"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"

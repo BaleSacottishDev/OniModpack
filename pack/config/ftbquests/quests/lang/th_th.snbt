@@ -177,6 +177,8 @@
 	quest.1463455586458B35.quest_desc: ["Neo Origins ให้เผ่า Class และพร สกิลของเผ่าใช้ปุ่ม Z, X, C และ Y", "กด K เพื่อเปิดต้นสกิล แต้มได้จากการเล่นตามสายพรและจากเควสใหญ่"]
 	quest.1463455586458B35.quest_subtitle: "ตัวละครของคุณ"
 	quest.1463455586458B35.title: "เผ่า Class พร และสกิล"
+	quest.14F8DA961288CDC6.quest_desc: ["ปราบ Vampire Hunter 3 ตัว (Vampirism)"]
+	quest.14F8DA961288CDC6.title: "Vampire Hunter"
 	quest.155B6C9932804389.quest_desc: ["ทำเควสในบทนี้ให้ครบ 9 จาก 35 ข้อ"]
 	quest.155B6C9932804389.quest_subtitle: "เป้าหมายสะสม"
 	quest.155B6C9932804389.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร: 25%"
@@ -197,8 +199,8 @@
 	quest.180219582FEEA39A.quest_desc: ["ชิ้นส่วนของเครื่องกำเนิดไฟฟ้าขั้นสูง"]
 	quest.180219582FEEA39A.quest_subtitle: "Layered Magnet"
 	quest.180219582FEEA39A.title: "แม่เหล็กไฟฟ้า"
-	quest.1838A1AB4A60433D.quest_desc: ["ดึง Gem ออกจากอุปกรณ์แล้วเก็บไว้"]
-	quest.1838A1AB4A60433D.title: "Vial of Arcane Extraction"
+	quest.1838A1AB4A60433D.quest_desc: ["ดึง Gem ทั้งหมดออกจากอุปกรณ์แล้วเก็บไว้"]
+	quest.1838A1AB4A60433D.title: "Sigil of Withdrawal"
 	quest.18D739E181D6FC22.quest_desc: ["ชุดอวกาศและถังออกซิเจนสะพายหลัง"]
 	quest.18D739E181D6FC22.quest_subtitle: "ชุดและถังออกซิเจน"
 	quest.18D739E181D6FC22.title: "ชุดอวกาศ"
@@ -255,8 +257,6 @@
 	quest.2115153D791E1263.quest_desc: ["ทำ Backtank แล้วอัปเกรดเป็น Jetpack (Create Jetpack)"]
 	quest.2115153D791E1263.quest_subtitle: "Backtank สู่ Jetpack"
 	quest.2115153D791E1263.title: "Jetpack"
-	quest.212578D9E8CAB3C3.quest_desc: ["ปราบ Vampire Hunter 3 ตัว (Vampirism)"]
-	quest.212578D9E8CAB3C3.title: "Vampire Hunter"
 	quest.218BD6E07C5015B4.quest_desc: ["ดึงดูดผู้คนใหม่ ๆ เข้าสู่อาณาจักร"]
 	quest.218BD6E07C5015B4.quest_subtitle: "Tavern"
 	quest.218BD6E07C5015B4.title: "โรงเตี๊ยม"
@@ -415,8 +415,6 @@
 	quest.3C3AF58C956E7EEE.quest_desc: ["โรงงานใหญ่ต้องใช้ไอน้ำ"]
 	quest.3C3AF58C956E7EEE.quest_subtitle: "Steam Engine"
 	quest.3C3AF58C956E7EEE.title: "พลังไอน้ำ"
-	quest.3C41C4AB582FE4C9.quest_desc: ["ทำ a Nether Stove (My Nether's Delight) "]
-	quest.3C41C4AB582FE4C9.title: "a Nether Stove"
 	quest.3C49415F9D974FAA.quest_desc: ["ทำ Ender Paella (Ender's Delight) "]
 	quest.3C49415F9D974FAA.title: "Ender Paella"
 	quest.3DB87559C5DC6886.quest_desc: ["ปราบ Cockatrice (Ice and Fire)"]
@@ -929,6 +927,8 @@
 	quest.893E6B62D73E84E9.title: "Upgrade Orb"
 	quest.89598A2E0EFD098C.quest_desc: ["ไปเยือน biome Warm Ocean (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.89598A2E0EFD098C.title: "Warm Ocean"
+	quest.897A7507375F887C.quest_desc: ["ทำ a Nether Stove (My Nether's Delight) "]
+	quest.897A7507375F887C.title: "a Nether Stove"
 	quest.8A2E1EAF6D053D6A.quest_desc: ["สะสมเฟืองไว้สำหรับโรงงานแรก"]
 	quest.8A2E1EAF6D053D6A.quest_subtitle: "จบยุคเฟือง"
 	quest.8A2E1EAF6D053D6A.title: "คลังเฟือง"
