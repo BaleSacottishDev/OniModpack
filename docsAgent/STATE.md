@@ -14,7 +14,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | built (0.15.0) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
+| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | testing (0.15.0, PR #29) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
 | PLAN-20261217-01 | เพิ่มมอดกล่องเก็บของ Sophisticated Storage (+ Create Integration) | built | claude/project-thread-nff09x | Claude | 2026-12-17 |
 | PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
