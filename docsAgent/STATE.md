@@ -14,7 +14,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point + อาวุธ/เวทจาก Ambient Odyssey | draft | dev/sacottish (build บน claude/**) | Claude | 2026-12-18 |
+| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | draft | dev/sacottish (build บน claude/**) | Claude | 2026-12-17 |
 | PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261212-01 | NPC Kingdoms add-on เฟส 3 (raid การทูต สงคราม) | built | claude/project-thread-517jou | Claude | 2026-12-12 |

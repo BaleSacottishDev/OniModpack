@@ -4,8 +4,15 @@
 วันที่: 2026-12-13
 ผู้ขอ: Sacottish
 branch: แผนอยู่ใน `dev/sacottish` (คนขอ 2026-12-18) งาน build ทำบน branch `claude/**` ที่แตกจาก `dev/sacottish` แล้วเปิด PR เข้า `dev/sacottish` (เดิมร่างไว้บน `claude/project-thread-17xeib` จาก main 0.12.5)
-เวอร์ชันเป้าหมาย: แบ่ง 3 PR (Q5) ใช้ 0.15.0 (เควส + ภาษา), 0.15.1 (รางวัล/BP), 0.15.2 (มอดใหม่) ปัจจุบัน main 0.12.5, dev/sacottish 0.14.0-kingdoms.* เลข 0.12.6, 0.13.x ข้ามตามที่คนขอ (Q6) และ 0.14.0-kingdoms.* ใช้อยู่ใน dev/sacottish ต้องเช็กซ้ำก่อน build แต่ละ PR
+เวอร์ชันเป้าหมาย: แบ่ง 2 PR ในแผนนี้ 0.15.0 (เควส + ภาษา), 0.15.1 (รางวัล/BP) ส่วนมอดใหม่ (เดิม 0.15.2) ย้ายไปเธรดตรวจ/เพิ่มมอด (ดู "แยกแผน 2026-12-17") ปัจจุบัน main 0.12.5, dev/sacottish 0.14.0-kingdoms.* เลข 0.12.6, 0.13.x ข้ามตามที่คนขอ (Q6) และ 0.14.0-kingdoms.* ใช้อยู่ใน dev/sacottish ต้องเช็กซ้ำก่อน build แต่ละ PR
 อ้างอิง: [`docsAgent/context/STUDY-20261213_ambient-odyssey.md`](../context/STUDY-20261213_ambient-odyssey.md)
+
+## แยกแผน 2026-12-17 (ร่าง รอคนยืนยัน)
+
+คนแยกงานเป็น 2 เธรด: (1) เควส (2) ตรวจ/เพิ่มมอด แผนนี้จึงเสนอให้เหลือเฉพาะส่วนที่ 1 และ 2 ส่วนที่ 3 (มอดใหม่, Q9, Q10) ย้ายไปเป็นแผนของเธรดมอด เควสของมอดใหม่ (Armory / Magic / Food / Gateways) จะทำเป็นแผนต่อยอดหลังมอดเข้าแพ็กแล้ว
+- บท Magic and Spells และ Food and Farming ในแผนนี้ใช้เฉพาะมอดที่มีอยู่แล้ว
+- ส่วนที่ 3 ด้านล่างเก็บไว้อ้างอิงเท่านั้น ไม่ build ในแผนนี้
+- นับเควสปัจจุบันใหม่ (dev/sacottish 0.14.0-kingdoms.23): 19 บท ~250 เควส (รวม realms/market/bounty ของ kingdom)
 
 ## เป้าหมาย
 
@@ -57,7 +64,7 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 - Reward table แบบเลือก 1 (choice) เช่น "เลือก: ทองคำ 8 / gem สุ่ม / scroll สุ่ม / BP 1" และแบบสุ่ม (random) สำหรับ Hunts
 - ใช้เหรียญ Numismatics ที่มีอยู่ (`COIN()`) ให้สอดคล้องกับ `market`/`bounty_board`
 
-## ส่วนที่ 3: อาวุธ เวท และมอดน่าสนใจ (รอคนเลือก Q9)
+## ส่วนที่ 3: อาวุธ เวท และมอดน่าสนใจ (ย้ายไปเธรดมอด อ้างอิงเท่านั้น)
 
 ตรวจกับ Modrinth API วันที่ 2026-12-13 ทุกตัวมีเวอร์ชัน NeoForge 1.21.1 dependency ที่ยังไม่มีในแพ็กมีเครื่องหมาย **(ใหม่)** ไม่มีตัวไหนเพิ่ม worldgen ยกเว้นที่เขียนไว้ ต้องเช็ก dependency ซ้ำตอน build (บาง mod ระบุ dep ไม่ครบใน API)
 
@@ -123,11 +130,11 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 - [ ] T1: `tools/gen_quests.py` แยกข้อความเป็น lang `en_us` + `th_th` (Q1), เพิ่ม task `biome`/`structure`/`stat`/`observation`, `subtitle`, reward table (choice/random) และตัวช่วยบท checklist
 - [ ] T2: เขียนบทใหม่ตาม 1.2 และ subtitle/คำอธิบายเควสเดิมตาม 1.3
 - [ ] T3: ตารางรางวัลและ BP ตามส่วนที่ 2
-- [ ] T4: เพิ่มมอดที่คนเลือกในส่วนที่ 3 ใน `mods.csv` + `tools/mod_info.tsv` พร้อม dep ใหม่
-- [ ] T5: เควสของมอดใหม่ใน Armory / Magic and Spells
+- [ ] ~~T4~~ (ย้ายไปเธรดมอด): เพิ่มมอดที่คนเลือกในส่วนที่ 3 ใน `mods.csv` + `tools/mod_info.tsv` พร้อม dep ใหม่
+- [ ] ~~T5~~ (แผนต่อยอด): เควสของมอดใหม่ใน Armory / Magic and Spells
 - [ ] T6: key binding ถ้าชน: `pack/config/defaultoptions/keybindings.txt`, `docs/KEYBINDS.md`
 - [ ] T7: รัน `scripts/sync-mods.sh`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`, `(cd pack && packwiz refresh)`
-- [ ] T8: bump `version` ใน `pack/pack.toml` ต่อ PR: 0.15.0 / 0.15.1 / 0.15.2
+- [ ] T8: bump `version` ใน `pack/pack.toml` ต่อ PR: 0.15.0 / 0.15.1
 - [ ] T9: เพิ่มบรรทัดใน `ci/client-test.txt` (มอด client ใหม่) ตอน `/tester push`
 - [ ] T10: รัน `tools/agent_check.sh` ให้ผ่าน
 
@@ -176,7 +183,8 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 
 ## คำถาม Q (ที่เหลือ ต้องตอบก่อน approved)
 
-- Q9: เลือกมอดในส่วนที่ 3 เอาชุด ★ ทั้งหมด หรือเพิ่ม/ตัดตัวไหน
-- Q10: Lootr เปลี่ยนหีบ loot ในโลกเดิม (เฉพาะที่ยังไม่เปิด) อนุมัติแยกไหม
+- Q11: ยืนยันการแยกแผน (ย้ายส่วนที่ 3 ไปเธรดมอด) ถ้ายืนยัน Q9/Q10 ไม่ต้องตอบในแผนนี้
+- Q9: (ย้ายไปเธรดมอด) เลือกมอดในส่วนที่ 3 เอาชุด ★ ทั้งหมด หรือเพิ่ม/ตัดตัวไหน
+- Q10: (ย้ายไปเธรดมอด) Lootr เปลี่ยนหีบ loot ในโลกเดิม (เฉพาะที่ยังไม่เปิด) อนุมัติแยกไหม
 
 ## บันทึก build (จะเพิ่มตอน /build)
