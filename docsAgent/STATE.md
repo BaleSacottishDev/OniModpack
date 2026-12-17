@@ -25,13 +25,13 @@
 | PLAN-20261213-02 | NPC Kingdoms เฟส 4: ตระกูล = faction, หน้าจอบริหาร, การเติบโต 5 ขั้น | done | claude/project-thread-517jou | Claude | 2026-12-13 |
 | PLAN-20261212-02 | บอร์ดประกาศอาณาจักร: โมเดลใหม่ + UI กระดานติดใบประกาศ | done | claude/project-thread-517jou | Claude | 2026-12-12 |
 | PLAN-20261211-03 | NPC Kingdoms add-on เฟส 1 (รากฐาน) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
-| PLAN-20261211-04 | Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) + mirror จาก main เท่านั้น | testing | claude/project-thread-egzflw | Claude | 2026-12-11 |
-| PLAN-20261211-01 | Calmer outdoor spawns | testing | dev/outdoor-spawns | Codex | 2026-12-11 |
-| PLAN-20261210-04 | ลูกเต๋า Origin มีหน้าเท่าจำนวนเผ่าจริง (D56) | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
-| PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | testing | dev/animated-origin-dice | Codex | 2026-12-10 |
-| PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | testing | claude/enchant-fx | Claude | 2026-12-10 |
-| PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
-| PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | testing | claude/project-thread-aos6rl | Claude | 2026-12-10 |
+| PLAN-20261211-04 | Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) + mirror จาก main เท่านั้น | done | claude/project-thread-egzflw | Claude | 2026-12-11 |
+| PLAN-20261211-01 | Calmer outdoor spawns | done | dev/outdoor-spawns | Codex | 2026-12-11 |
+| PLAN-20261210-04 | ลูกเต๋า Origin มีหน้าเท่าจำนวนเผ่าจริง (D56) | done | claude/project-thread-ncninr | Claude | 2026-12-10 |
+| PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | done | dev/animated-origin-dice | Codex | 2026-12-10 |
+| PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | done | claude/enchant-fx | Claude | 2026-12-10 |
+| PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | done | claude/project-thread-ncninr | Claude | 2026-12-10 |
+| PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | done | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 | PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
