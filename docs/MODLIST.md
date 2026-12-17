@@ -1,6 +1,6 @@
 # Mod list
 
-234 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+236 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -40,7 +40,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
 | [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.4.0+mc1.21.1-neoforge | both | modrinth |
 
-## Create addons (35)
+## Create addons (36)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Create: Numismatics](https://modrinth.com/project/Jdbbtt0i) | IThundxr | ระบบเงินตราสไตล์ Create มีเหรียญ ธนาคาร และร้านขายของ | 1.1.0+neoforge-mc1.21.1 | both | modrinth |
 | [Slice & Dice](https://modrinth.com/project/GmjmRQ0A) | possible_triangle | ทำให้การทำอาหาร Farmer's Delight แบบอัตโนมัติสะดวกขึ้น | 4.3.4 | both | modrinth |
 | [Sophisticated Backpacks Create Integration](https://modrinth.com/project/s85zLEDe) | P3pp3rF1y | ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้ | 1.21.1-0.2.3.194 | both | modrinth |
+| [Sophisticated Storage Create Integration](https://modrinth.com/project/MJ0hdevs) | P3pp3rF1y | ใช้หีบ Sophisticated บน contraption และเรือเหาะของ Create ได้ | 1.21.1-0.1.25.260 | both | modrinth |
 
 ## Aeronautics / Sable addons (10)
 
@@ -141,12 +142,13 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
 
-## Gameplay (11)
+## Gameplay (12)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Farmer's Delight](https://modrinth.com/project/R2OftAxM) | vectorwing | ขยายระบบเพาะปลูกและทำอาหาร | 1.21.1-1.3.4 | both | modrinth |
 | [Sophisticated Backpacks](https://modrinth.com/project/TyCTlI4b) | P3pp3rF1y | กระเป๋าเป้อัปเกรดได้ วางบนพื้นได้ และย้อมสีได้ | 1.21.1-3.26.23.2263 | both | modrinth |
+| [Sophisticated Storage](https://modrinth.com/project/hMlaZH8f) | P3pp3rF1y | หีบ ถัง และ shulker อัปเกรดได้ถึงเนเธอไรต์ ใส่อัปเกรดแบบกระเป๋า และเชื่อมหลายหีบด้วย Storage Controller + Storage Link | 1.21.1-1.6.24.2256 | both | modrinth |
 | [Waystones](https://modrinth.com/project/LOpKHB2A) | BlayTheNinth | หินวาร์ประหว่างจุด และม้วนคัมภีร์วาร์ป | 21.1.48+neoforge-1.21.1 | both | modrinth |
 | [Serene Seasons](https://modrinth.com/project/e0bNACJD) | Forstride, Adubbz | ฤดูกาล 4 ฤดู สีใบไม้และหญ้าเปลี่ยนตามฤดู พืชแต่ละชนิดโตได้เฉพาะบางฤดู | 10.1.0.9 | both | modrinth |
 | [Survive](https://modrinth.com/project/vg4qcCBb) | Stereowalker | ระบบเอาชีวิตรอด เช่น ความกระหายน้ำ อุณหภูมิร่างกาย การนอน และน้ำหนักของชุดเกราะ | 1.21.1-10.2.0-NeoForge | both | modrinth |
