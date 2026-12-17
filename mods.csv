@@ -48,6 +48,7 @@ modrinth,kubejs-create,T38eAZQC,1qmcLagN,both,create-addon,2101.3.1-build.18
 modrinth,numismatics,Jdbbtt0i,kVi3TESX,both,create-addon,1.1.0+neoforge-mc1.21.1
 modrinth,slice-and-dice,GmjmRQ0A,D6mQaFRW,both,create-addon,4.3.4
 modrinth,sophisticated-backpacks-create-integration,s85zLEDe,PWwbiDmx,both,create-addon,1.21.1-0.2.3.194
+modrinth,sophisticated-storage-create-integration,MJ0hdevs,5zj70a5y,both,create-addon,1.21.1-0.1.25.260
 modrinth,copycats-plus-aeronautics-weight,wjpmYU1u,wsXjRa7l,both,aeronautics-addon,1.1.1
 modrinth,create-aeronautics-climbable-rope,jImqv1M5,MQNJGin9,both,aeronautics-addon,2.2.3
 modrinth,create-aeronautics-compatability,aLVC5usA,j10zlI9h,both,aeronautics-addon,1.1.3
@@ -60,6 +61,7 @@ modrinth,sablecompat,sZbcIrJb,Ucq7afTi,server,aeronautics-addon,1.3.0
 modrinth,waystones-sable,BxhPGfcK,Wot8Pf4C,both,aeronautics-addon,1.0.7
 modrinth,farmers-delight,R2OftAxM,XTVZDOol,both,gameplay,1.21.1-1.3.4
 modrinth,sophisticated-backpacks,TyCTlI4b,8YikAvYD,both,gameplay,1.21.1-3.26.23.2263
+modrinth,sophisticated-storage,hMlaZH8f,Nvhhh8x5,both,gameplay,1.21.1-1.6.24.2256
 modrinth,waystones,LOpKHB2A,EpHwPiaA,both,gameplay,21.1.48+neoforge-1.21.1
 curseforge,ftb-quests-forge,289412,9650792,both,tooling,2101.1.39
 curseforge,ftb-xmod-compat,889915,9344504,both,tooling,21.1.14

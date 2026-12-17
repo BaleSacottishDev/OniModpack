@@ -48,6 +48,7 @@ kubejs-create	KubeJS Create	KubeJS	ให้ KubeJS เขียนสูตร�
 numismatics	Create: Numismatics	IThundxr	ระบบเงินตราสไตล์ Create มีเหรียญ ธนาคาร และร้านขายของ
 slice-and-dice	Slice & Dice	possible_triangle	ทำให้การทำอาหาร Farmer's Delight แบบอัตโนมัติสะดวกขึ้น
 sophisticated-backpacks-create-integration	Sophisticated Backpacks Create Integration	P3pp3rF1y	ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้
+sophisticated-storage-create-integration	Sophisticated Storage Create Integration	P3pp3rF1y	ใช้หีบ Sophisticated บน contraption และเรือเหาะของ Create ได้
 copycats-plus-aeronautics-weight	Copycats+ Aeronautics Weight	Mc_Orion	ปรับน้ำหนักบล็อก Copycats+ ให้สมเหตุสมผลบนยาน Aeronautics
 create-aeronautics-climbable-rope	Aeronautics Climbable Rope	saunhardy	ปีนเชือกแนวตั้งด้วยมือเปล่าบนยาน Aeronautics
 create-aeronautics-compatability	Create Aeronautics Compatibility	rsap	แก้ให้มอดที่ไม่รองรับ Aeronautics ทำงานบนยานได้
@@ -60,6 +61,7 @@ sablecompat	SableCompat	Number1Riker	แท็กให้บล็อกจา�
 waystones-sable	Waystones Sable Compat	SShakusora	ให้ Waystone ทำงานบนยาน Aeronautics และวาร์ปได้ถูกต้อง
 farmers-delight	Farmer's Delight	vectorwing	ขยายระบบเพาะปลูกและทำอาหาร
 sophisticated-backpacks	Sophisticated Backpacks	P3pp3rF1y	กระเป๋าเป้อัปเกรดได้ วางบนพื้นได้ และย้อมสีได้
+sophisticated-storage	Sophisticated Storage	P3pp3rF1y	หีบ ถัง และ shulker อัปเกรดได้ถึงเนเธอไรต์ ใส่อัปเกรดแบบกระเป๋า และเชื่อมหลายหีบด้วย Storage Controller + Storage Link
 waystones	Waystones	BlayTheNinth	หินวาร์ประหว่างจุด และม้วนคัมภีร์วาร์ป
 ftb-quests-forge	FTB Quests	FTB Team	ระบบเควสต์ ใช้ทำเส้นทาง 8 ยุคของอาณาจักรในแพ็กนี้
 ftb-xmod-compat	FTB XMod Compat	FTB Team	เชื่อม FTB Quests กับ JEI, KubeJS และมอดอื่น

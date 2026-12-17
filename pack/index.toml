@@ -1592,11 +1592,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "5e04ec0fad4639107c51d7d5bf1c873a04c855f5cfd5246ddb879e5c808542e5"
+hash = "3f203ffc59c9b3492d4c55d6c0aad6bda9799e16454a65d2c0f77e3079b3dabd"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "90c52bee0e4b17ea27bfc826ba12317496ca343f2437e959e475e62c2e76b656"
+hash = "57edb0d741373ef94f6e0f6f19b3abc2bccca2856d885df1ece3c3917bfb0ade"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -2155,6 +2155,16 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
 hash = "c3f830995508e4d3c6603c8a2eebe65c1578f5fa8b70856f7b6f436a8b68bb3a"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage-create-integration.pw.toml"
+hash = "0b7ff223c529e66cac356205e6b389e0abe81c8da19ac7ebca0959b8fa3c389a"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage.pw.toml"
+hash = "9c6bae172957853bb0dbb94e45ddb1012f1571fe03581bce91bbdf6631414c19"
 metafile = true
 
 [[files]]
