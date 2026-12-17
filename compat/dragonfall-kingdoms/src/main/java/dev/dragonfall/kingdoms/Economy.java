@@ -22,7 +22,9 @@ import java.util.Locale;
 public final class Economy {
     public enum EventKind {
         FOOD_SHORTAGE("food"), MATERIAL_SHORTAGE("material"), FESTIVAL(null), TAX_RAISE(null), TAX_CUT(null),
-        DRAGON_ROOST(null, true), MONSTER_LAIR(null, true), INFESTATION(null, true);
+        DRAGON_ROOST(null, true), MONSTER_LAIR(null, true), INFESTATION(null, true),
+        // seasonal events (round C): harvest festival in autumn, blizzard in winter, drought and plague in summer
+        HARVEST_FESTIVAL(null), BLIZZARD(null), DROUGHT("food"), PLAGUE(null);
 
         /** Merchant tag the event is about (shortages), or null. */
         public final String tag;
@@ -43,6 +45,9 @@ public final class Economy {
     }
 
     // ---------------------------------------------------------------- stocks and prices
+
+    /** Food price factor of the current season, refreshed once a day and at start-up. */
+    static double seasonPrice = 1.0;
 
     public static long cap(KingdomsData.State s) {
         return Math.max(100, s.population / 2);
@@ -68,13 +73,15 @@ public final class Economy {
     /** Price the player pays when buying from the kingdom. */
     public static int buyPrice(KingdomsData.State s, KingdomDef.Trade t, Status st) {
         double f = st.priceFactor * stockFactor(s, t.tag());
-        if (has(s, EventKind.FESTIVAL)) f *= 0.8;
+        if (has(s, EventKind.FESTIVAL) || has(s, EventKind.HARVEST_FESTIVAL)) f *= 0.8;
+        if ("food".equals(t.tag())) f *= seasonPrice;
         return Math.max(1, (int) Math.ceil(t.price() * f));
     }
 
     /** Price the kingdom pays when the player sells to it. */
     public static int sellPrice(KingdomsData.State s, KingdomDef.Trade t, Status st) {
         double f = stockFactor(s, t.tag()) / st.priceFactor;
+        if ("food".equals(t.tag())) f *= seasonPrice;
         for (KingdomsData.Event e : s.events) {
             EventKind k = EventKind.of(e.kind);
             if (k != null && k.tag != null && k.tag.equals(t.tag())) f *= 1.25;
@@ -111,7 +118,7 @@ public final class Economy {
             KingdomsData.Event e = it.next();
             EventKind k = EventKind.of(e.kind);
             if (k == null) continue;
-            if (k == EventKind.FESTIVAL && !e.rewarded.contains(p.getUUID())) {
+            if ((k == EventKind.FESTIVAL || k == EventKind.HARVEST_FESTIVAL) && !e.rewarded.contains(p.getUUID())) {
                 e.rewarded.add(p.getUUID());
                 Reputation.add(data, p, def, 5);
             }
@@ -161,6 +168,8 @@ public final class Economy {
     /** Once per in-game day for every placed kingdom. */
     public static void dailyAll(MinecraftServer server) {
         KingdomsData data = KingdomsData.get(server);
+        Seasons.Season season = Seasons.current(server);
+        seasonPrice = Seasons.foodPrice(season);
         for (KingdomsData.State s : data.kingdoms.values()) {
             KingdomDef def = KingdomDefs.get(s.id);
             if (def == null || !s.placed()) continue;
@@ -214,8 +223,12 @@ public final class Economy {
         s.ecoDay++;
         long pop = s.population, army = s.army;
         long cap = cap(s);
-        s.food = clamp(s.food + pop * e.foodMake() / 100 - (pop + army) * e.foodNeed() / 100, 0, cap);
-        s.materials = clamp(s.materials + pop * e.materialMake() / 100 - pop * e.materialNeed() / 100, 0, cap);
+        Seasons.Season season = Seasons.current(server);
+        long made = Math.round(pop * e.foodMake() / 100.0 * Seasons.foodFactor(data, s, season));
+        long eaten = Math.round((pop + army) * e.foodNeed() / 100.0 * Seasons.foodNeed(season));
+        s.food = clamp(s.food + made - eaten, 0, cap);
+        long built = Math.round(pop * e.materialMake() / 100.0 * Seasons.materialFactor(data, s));
+        s.materials = clamp(s.materials + built - pop * e.materialNeed() / 100, 0, cap);
         long income = pop * e.taxPer100() / 100 * s.taxRate / 100 + army * e.raidPer100() / 100;
         long upkeep = army * e.upkeepPer100() / 100;
         if (s.ruler != null) {
@@ -229,7 +242,8 @@ public final class Economy {
         s.materials += importStock(s, s.materials, cap);
         double food = level(s, "food"), mat = level(s, "material");
 
-        int target = (int) Math.round(35 + 40 * food + 15 * mat - (s.taxRate - 100) / 4.0 + (has(s, EventKind.FESTIVAL) ? 15 : 0));
+        int target = (int) Math.round(35 + 40 * food + 15 * mat - (s.taxRate - 100) / 4.0 + (has(s, EventKind.FESTIVAL) ? 15 : 0)
+                + (has(s, EventKind.HARVEST_FESTIVAL) ? 10 : 0) - (has(s, EventKind.PLAGUE) ? 15 : 0) - (has(s, EventKind.DRAGON_ROOST) ? 5 : 0));
         int diff = target - s.satisfaction;
         s.satisfaction = (int) clamp(s.satisfaction + (diff == 0 ? 0 : diff / 4 != 0 ? diff / 4 : Integer.signum(diff)), 0, 100);
 
@@ -237,6 +251,9 @@ public final class Economy {
         else if (food < 0.05 || s.satisfaction < 20) s.population = Math.max(def.population() / 2, Math.round(pop * 0.99));
         if (s.treasury >= upkeep * 20 && s.satisfaction >= 45) s.army = Math.min(def.army() * 3, Math.max(army + 1, Math.round(army * 1.004)));
         else if (s.treasury == 0) s.army = Math.max(def.army() / 2, Math.round(army * 0.99));
+        // plague kills, a dragon at the roost drives people away (round C)
+        if (has(s, EventKind.PLAGUE)) s.population = Math.max(def.population() / 2, Math.round(s.population * 0.99));
+        if (has(s, EventKind.DRAGON_ROOST)) s.population = Math.max(def.population() / 2, Math.round(s.population * 0.995));
         s.prosperity = (int) Math.max(0, s.prosperity + Math.round((s.satisfaction - 50) / 10.0) + (food > 0.3 ? 1 : -1));
 
         // events end
@@ -258,9 +275,21 @@ public final class Economy {
             else if (s.treasury < upkeep * 5 && !has(s, EventKind.TAX_RAISE) && !has(s, EventKind.TAX_CUT)) start = EventKind.TAX_RAISE;
             else if (s.treasury > Math.max(1, upkeep) * 30 && s.satisfaction < 50 && !has(s, EventKind.TAX_RAISE) && !has(s, EventKind.TAX_CUT)) start = EventKind.TAX_CUT;
         }
+        if (start == null && def.joinable() && rnd.nextDouble() < KConfig.SEASON_EVENT_CHANCE.get()) start = seasonal(s, season, rnd);
         if (start != null) startEvent(server, data, s, def, start, 1 + rnd.nextInt(3));
         DragonfallKingdoms.LOG.debug("[Dragonfall] kingdoms: day {} {} pop {} army {} treasury {} food {}/{} materials {}/{} satisfaction {} tax {}% events {}",
                 s.ecoDay, s.id, s.population, s.army, s.treasury, s.food, cap, s.materials, cap, s.satisfaction, s.taxRate, s.events.size());
+    }
+
+    /** The season's own event, if it is not running already. */
+    private static EventKind seasonal(KingdomsData.State s, Seasons.Season season, RandomSource rnd) {
+        EventKind k = switch (season) {
+            case AUTUMN -> EventKind.HARVEST_FESTIVAL;
+            case WINTER -> EventKind.BLIZZARD;
+            case SUMMER -> rnd.nextInt(4) == 0 ? EventKind.PLAGUE : EventKind.DROUGHT;
+            default -> null;
+        };
+        return k == null || has(s, k) ? null : k;
     }
 
     private static long importStock(KingdomsData.State s, long stock, long cap) {

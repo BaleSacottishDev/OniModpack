@@ -20,7 +20,7 @@
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261212-01 | NPC Kingdoms add-on เฟส 3 (raid การทูต สงคราม) | done | claude/project-thread-517jou | Claude | 2026-12-12 |
 | PLAN-20261213-01 | เตรียมพื้นที่เมืองแบบใหม่: เลี่ยงสิ่งปลูกสร้าง เคลียร์และเกลี่ยพื้นทั้งเขตสร้าง | done | claude/project-thread-517jou | Claude | 2026-12-13 |
-| PLAN-20261213-04 | งานเก็บหลังจบทุกเฟส (dev/sacottish) | draft | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261213-04 | งานเก็บหลังจบทุกเฟส (dev/sacottish) | building | claude/project-thread-517jou | Claude | 2026-12-13 |
 | PLAN-20261214-02 | งานต่อ: เสบียงทหาร คลังเสบียง กล่องเก็บของ Epic Knights Addon | building | claude/project-thread-517jou | Claude | 2026-12-14 |
 | PLAN-20261214-01 | แก้บั๊กเล็ก NPC Kingdoms ก่อน merge | done | claude/project-thread-517jou | Claude | 2026-12-14 |
 | PLAN-20261213-03 | ถนนเข้าตึก ไฟในเมือง อุดช่องกำแพง | done | claude/project-thread-517jou | Claude | 2026-12-13 |

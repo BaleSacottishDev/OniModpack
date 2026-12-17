@@ -41,6 +41,8 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue REP_EVENT_HELP;
     public static final ModConfigSpec.DoubleValue EVENT_CHANCE;
     public static final ModConfigSpec.DoubleValue PRICE_ELASTICITY;
+    public static final ModConfigSpec.BooleanValue SEASONS;
+    public static final ModConfigSpec.DoubleValue SEASON_FOOD_SPRING, SEASON_FOOD_SUMMER, SEASON_FOOD_AUTUMN, SEASON_FOOD_WINTER, SEASON_WINTER_NEED, SEASON_EVENT_CHANCE;
     public static final ModConfigSpec.BooleanValue REQUIRE_BOARD;
     public static final ModConfigSpec.IntValue ALLY_AT;
     public static final ModConfigSpec.IntValue HOSTILE_AT;
@@ -125,6 +127,15 @@ public final class KConfig {
         REP_EVENT_HELP = b.comment("Reputation for helping a kingdom event").defineInRange("repEventHelp", 15, 0, 100000);
         EVENT_CHANCE = b.comment("Base chance per kingdom per day that a random event (festival, tax change) starts").defineInRange("eventChance", 0.15, 0.0, 1.0);
         PRICE_ELASTICITY = b.comment("How far stock levels move merchant prices (0.5 = from 50% to 150%)").defineInRange("priceElasticity", 0.5, 0.0, 0.9);
+        b.pop();
+        b.push("seasons");
+        SEASONS = b.comment("Kingdom economies follow Serene Seasons (food output, food prices, seasonal events). Ignored without Serene Seasons").define("enabled", true);
+        SEASON_FOOD_SPRING = b.comment("Food a town grows in spring (1.0 = normal)").defineInRange("foodSpring", 1.0, 0.0, 5.0);
+        SEASON_FOOD_SUMMER = b.defineInRange("foodSummer", 1.2, 0.0, 5.0);
+        SEASON_FOOD_AUTUMN = b.comment("Autumn is the harvest").defineInRange("foodAutumn", 1.4, 0.0, 5.0);
+        SEASON_FOOD_WINTER = b.defineInRange("foodWinter", 0.5, 0.0, 5.0);
+        SEASON_WINTER_NEED = b.comment("Food eaten in winter compared with the rest of the year").defineInRange("winterFoodNeed", 1.25, 0.5, 5.0);
+        SEASON_EVENT_CHANCE = b.comment("Chance per kingdom per day that the season's event starts (harvest festival, blizzard, drought, plague)").defineInRange("eventChance", 0.08, 0.0, 1.0);
         b.pop();
         b.push("boards");
         REQUIRE_BOARD = b.comment("Players join, leave, petition and pay at the notice boards; the commands stay for operators (level 2) only").define("requireBoard", true);

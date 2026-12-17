@@ -493,6 +493,7 @@ public final class Boards {
                 .line(t("treasury", Economy.treasuryBand(s, def)))
                 .line(t("stocks", Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material"))))
                 .line(t("mood", s.satisfaction, s.taxRate))
+                .line(Seasons.line(player.server, data, s))
                 .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)))
                 .line(t("tier_line", Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier), s.tier));
         if (foe != null) ov.line(t("at_war", foe.name()).withStyle(ChatFormatting.RED));

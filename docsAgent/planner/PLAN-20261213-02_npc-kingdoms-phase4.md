@@ -42,9 +42,9 @@
 - [x] T13b: (ผู้ใช้อนุมัติ 2026-12-13) อาณาเขตที่ขยายหยุดก่อนถึงอาณานิคมผู้เล่นอย่างน้อย 32 บล็อก ไม่เกลี่ย/ไม่วางกำแพงทับอาณานิคม
 
 ### ทั้งหมด
-- [ ] T13c: (ผู้ใช้ขอ 2026-12-13) ตั้งอาณานิคม MineColonies ในเขตกันชน ชื่อเสียงลด 50 (เดิม 30): ค่าเริ่มต้น `colonyInBuffer` = -50 ใน `KConfig`
-- [ ] T14: เอกสาร `docs/KINGDOMS.md`, ภาษา th/en, เควส/advancement ถ้าเกี่ยว (`tools/gen_quests.py`)
-- [ ] T15: ทดสอบเซิร์ฟในเครื่อง (ย้ายข้อมูลโลกเก่า, อัปเกรดขั้น, วัด tick) + `tools/agent_check.sh` + bump version + `ci/client-test.txt` (มีโค้ดฝั่ง client)
+- [x] T13c (kingdoms.24, config colonyInBuffer -50): (ผู้ใช้ขอ 2026-12-13) ตั้งอาณานิคม MineColonies ในเขตกันชน ชื่อเสียงลด 50 (เดิม 30): ค่าเริ่มต้น `colonyInBuffer` = -50 ใน `KConfig`
+- [x] T14 (ทำทุกรอบ kingdoms.24-33): เอกสาร `docs/KINGDOMS.md`, ภาษา th/en, เควส/advancement ถ้าเกี่ยว (`tools/gen_quests.py`)
+- [x] T15 (ทำทุกรอบ, ผู้ใช้ทดสอบผ่าน): ทดสอบเซิร์ฟในเครื่อง (ย้ายข้อมูลโลกเก่า, อัปเกรดขั้น, วัด tick) + `tools/agent_check.sh` + bump version + `ci/client-test.txt` (มีโค้ดฝั่ง client)
 
 ## ไฟล์ที่จะแตะ
 
