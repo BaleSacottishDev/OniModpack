@@ -1,0 +1,270 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "gear_loot"
+	group: "D1C7157F1269A7DC"
+	icon: { count: 1, id: "apotheosis:gem" }
+	id: "BFAA4D006044AFAA"
+	order_index: 28
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5D16658E510FA7F6"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "91206B8DE84EDC65", type: "checkmark" }]
+			rewards: [{ id: "9EF513F29671E363", type: "xp", xp: 50 }]
+		}
+		{
+			id: "DEF75A9459D513E1"
+			icon: { count: 1, id: "apotheosis:salvaging_table" }
+			x: 2.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "8A9098F1A8EF6313", type: "item", item: { count: 1, id: "apotheosis:salvaging_table" }, count: 1L }]
+			rewards: [{ id: "75E39094781B2090", type: "xp", xp: 150 }]
+		}
+		{
+			id: "E6410FD3AE6627DB"
+			icon: { count: 1, id: "apotheosis:mysterious_scrap_metal" }
+			x: 3.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "7322B7660C999D1D", type: "item", item: { count: 1, id: "apotheosis:mysterious_scrap_metal" }, count: 1L }]
+			rewards: [{ id: "7B6B16F1CEF4BEB5", type: "xp", xp: 150 }]
+		}
+		{
+			id: "E428A31CD31088D0"
+			icon: { count: 1, id: "apotheosis:timeworn_fabric" }
+			x: 4.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "1C96674D54AEF3E9", type: "item", item: { count: 1, id: "apotheosis:timeworn_fabric" }, count: 1L }]
+			rewards: [{ id: "6A9FB37C7CCC40CF", type: "xp", xp: 150 }]
+		}
+		{
+			id: "C633AD98BDBD1C83"
+			icon: { count: 1, id: "apotheosis:luminous_crystal_shard" }
+			x: 5.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "32C95D2C95EE7FE3", type: "item", item: { count: 1, id: "apotheosis:luminous_crystal_shard" }, count: 1L }]
+			rewards: [{ id: "93C4C5248324953F", type: "xp", xp: 250 }]
+		}
+		{
+			id: "E2315598205443B6"
+			icon: { count: 1, id: "apotheosis:arcane_sands" }
+			x: 6.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "F0220FD906E16ED9", type: "item", item: { count: 1, id: "apotheosis:arcane_sands" }, count: 1L }]
+			rewards: [{ id: "2DC64B2A291D82F2", type: "xp", xp: 300 }]
+		}
+		{
+			id: "CA9A39A63BFE18C6"
+			icon: { count: 1, id: "apotheosis:godforged_pearl" }
+			x: 2.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "5CBD5FFC3A071ADC", type: "item", item: { count: 1, id: "apotheosis:godforged_pearl" }, count: 1L }]
+			rewards: [{ id: "38E71643BDA665E8", type: "xp", xp: 500 }]
+		}
+		{
+			id: "DC8BE34D4544448A"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 3.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "B0269A24B3680A2E", type: "item", item: { count: 1, id: "apotheosis:gem" }, count: 1L }]
+			rewards: [{ id: "265C26298FC8CD9B", type: "xp", xp: 150 }]
+		}
+		{
+			id: "854266EC803A4A56"
+			icon: { count: 1, id: "apotheosis:gem_dust" }
+			x: 4.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "BD1C4D9ECF790BA5", type: "item", item: { count: 1, id: "apotheosis:gem_dust" }, count: 4L }]
+			rewards: [{ id: "DDFBC9C3BD3AB3AE", type: "xp", xp: 150 }]
+		}
+		{
+			id: "43EBB633DE100C32"
+			icon: { count: 1, id: "apotheosis:gem_cutting_table" }
+			x: 5.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "0DE070D2099FD145", type: "item", item: { count: 1, id: "apotheosis:gem_cutting_table" }, count: 1L }]
+			rewards: [{ id: "0850D122888A2271", type: "xp", xp: 150 }]
+		}
+		{
+			id: "FC1BE6D3A1F276A7"
+			icon: { count: 1, id: "apotheosis:sigil_of_socketing" }
+			x: 6.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "3FCF329BC6A4AB5A", type: "item", item: { count: 1, id: "apotheosis:sigil_of_socketing" }, count: 1L }]
+			rewards: [{ id: "BEA84CE8BE389087", type: "xp", xp: 150 }]
+		}
+		{
+			id: "17BD0A3A4086015B"
+			icon: { count: 1, id: "apotheosis:sigil_of_withdrawal" }
+			x: 2.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "A4676CEF1C72600A", type: "item", item: { count: 1, id: "apotheosis:sigil_of_withdrawal" }, count: 1L }]
+			rewards: [{ id: "289DF1E2E2AD64BA", type: "xp", xp: 150 }]
+		}
+		{
+			id: "C8C78C9BD5864DDE"
+			icon: { count: 1, id: "apotheosis:simple_reforging_table" }
+			x: 3.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "5429938B4A896CE8", type: "item", item: { count: 1, id: "apotheosis:simple_reforging_table" }, count: 1L }]
+			rewards: [{ id: "548E4F3834558318", type: "xp", xp: 150 }]
+		}
+		{
+			id: "A266713E97D20EFC"
+			icon: { count: 1, id: "apotheosis:reforging_table" }
+			x: 4.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "14FEDC91E0299166", type: "item", item: { count: 1, id: "apotheosis:reforging_table" }, count: 1L }]
+			rewards: [{ id: "CE2895E356395749", type: "xp", xp: 300 }]
+		}
+		{
+			id: "447C7BEF59F7A2E8"
+			icon: { count: 1, id: "apotheosis:augmenting_table" }
+			x: 5.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "D84892E69F5490AF", type: "item", item: { count: 1, id: "apotheosis:augmenting_table" }, count: 1L }]
+			rewards: [{ id: "259C93C22062F01E", type: "xp", xp: 300 }]
+		}
+		{
+			id: "1838A1AB4A60433D"
+			icon: { count: 1, id: "apotheosis:vial_of_extraction" }
+			x: 6.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "ED3EEEFB0807E27D", type: "item", item: { count: 1, id: "apotheosis:vial_of_extraction" }, count: 1L }]
+			rewards: [{ id: "CF549ADEE86A211C", type: "xp", xp: 150 }]
+		}
+		{
+			id: "7E993D3CD54926C9"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "E7BD3911A2048406", type: "advancement", advancement: "apotheosis:progression/frontier", criterion: "" }]
+			rewards: [{ id: "D732DA8800E34517", type: "xp", xp: 300 }]
+		}
+		{
+			id: "4C3E1F590308B684"
+			icon: { count: 1, id: "minecraft:diamond_sword" }
+			x: 3.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "CE03A9E56EDB648D", type: "advancement", advancement: "apotheosis:progression/ascent", criterion: "" }]
+			rewards: [{ id: "06C9CA3B52A3726F", type: "xp", xp: 400 }]
+		}
+		{
+			id: "A31BB9C0623CBC82"
+			icon: { count: 1, id: "minecraft:netherite_sword" }
+			x: 4.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "D9648442D3DACFD7", type: "advancement", advancement: "apotheosis:progression/summit", criterion: "" }]
+			rewards: [{ id: "92001B3315579E08", type: "xp", xp: 500 }]
+		}
+		{
+			id: "866640DC4CE984B9"
+			icon: { count: 1, id: "minecraft:nether_star" }
+			x: 5.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "8AD1081C6C9912E6", type: "advancement", advancement: "apotheosis:progression/pinnacle", criterion: "" }]
+			rewards: [{ id: "90A276135E280DA6", type: "xp", xp: 800 }]
+		}
+		{
+			id: "E0BE350051FEE2EF"
+			icon: { count: 1, id: "apotheosis:gem_case" }
+			x: 6.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5D16658E510FA7F6"]
+			tasks: [{ id: "D6D6D330362CEF85", type: "item", item: { count: 1, id: "apotheosis:gem_case" }, count: 1L }]
+			rewards: [{ id: "EFA3B199C8BC6ADC", type: "xp", xp: 150 }]
+		}
+		{
+			id: "C5891928933B82C7"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 8.0d
+			y: -2.0d
+			shape: "diamond"
+			min_required_dependencies: 5
+			hide_dependency_lines: true
+			dependencies: ["DEF75A9459D513E1", "E6410FD3AE6627DB", "E428A31CD31088D0", "C633AD98BDBD1C83", "E2315598205443B6", "CA9A39A63BFE18C6", "DC8BE34D4544448A", "854266EC803A4A56", "43EBB633DE100C32", "FC1BE6D3A1F276A7", "17BD0A3A4086015B", "C8C78C9BD5864DDE", "A266713E97D20EFC", "447C7BEF59F7A2E8", "1838A1AB4A60433D", "7E993D3CD54926C9", "4C3E1F590308B684", "A31BB9C0623CBC82", "866640DC4CE984B9", "E0BE350051FEE2EF"]
+			tasks: [{ id: "F75B832C4270B37B", type: "checkmark" }]
+			rewards: [{ id: "E5395D9C4F77730C", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "2A2570DDE02434D1"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 8.0d
+			y: -1.0d
+			shape: "diamond"
+			min_required_dependencies: 10
+			hide_dependency_lines: true
+			dependencies: ["DEF75A9459D513E1", "E6410FD3AE6627DB", "E428A31CD31088D0", "C633AD98BDBD1C83", "E2315598205443B6", "CA9A39A63BFE18C6", "DC8BE34D4544448A", "854266EC803A4A56", "43EBB633DE100C32", "FC1BE6D3A1F276A7", "17BD0A3A4086015B", "C8C78C9BD5864DDE", "A266713E97D20EFC", "447C7BEF59F7A2E8", "1838A1AB4A60433D", "7E993D3CD54926C9", "4C3E1F590308B684", "A31BB9C0623CBC82", "866640DC4CE984B9", "E0BE350051FEE2EF"]
+			tasks: [{ id: "E6F32D6B08FF4D19", type: "checkmark" }]
+			rewards: [{ id: "B64B37BC7594DD2A", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "00818CB2113EA85C"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 8.0d
+			y: 0.0d
+			shape: "diamond"
+			min_required_dependencies: 15
+			hide_dependency_lines: true
+			dependencies: ["DEF75A9459D513E1", "E6410FD3AE6627DB", "E428A31CD31088D0", "C633AD98BDBD1C83", "E2315598205443B6", "CA9A39A63BFE18C6", "DC8BE34D4544448A", "854266EC803A4A56", "43EBB633DE100C32", "FC1BE6D3A1F276A7", "17BD0A3A4086015B", "C8C78C9BD5864DDE", "A266713E97D20EFC", "447C7BEF59F7A2E8", "1838A1AB4A60433D", "7E993D3CD54926C9", "4C3E1F590308B684", "A31BB9C0623CBC82", "866640DC4CE984B9", "E0BE350051FEE2EF"]
+			tasks: [{ id: "2561CC6A81626B3A", type: "checkmark" }]
+			rewards: [{ id: "A32FCD19E5F7303C", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "81F8D6E230295ACF"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 8.0d
+			y: 1.0d
+			shape: "hexagon"
+			min_required_dependencies: 20
+			hide_dependency_lines: true
+			dependencies: ["DEF75A9459D513E1", "E6410FD3AE6627DB", "E428A31CD31088D0", "C633AD98BDBD1C83", "E2315598205443B6", "CA9A39A63BFE18C6", "DC8BE34D4544448A", "854266EC803A4A56", "43EBB633DE100C32", "FC1BE6D3A1F276A7", "17BD0A3A4086015B", "C8C78C9BD5864DDE", "A266713E97D20EFC", "447C7BEF59F7A2E8", "1838A1AB4A60433D", "7E993D3CD54926C9", "4C3E1F590308B684", "A31BB9C0623CBC82", "866640DC4CE984B9", "E0BE350051FEE2EF"]
+			tasks: [{ id: "B670A112A5830DF6", type: "checkmark" }]
+			rewards: [{ id: "026F24AAEF743E24", type: "xp_levels", xp_levels: 25 }]
+		}
+	]
+}

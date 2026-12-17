@@ -1,6 +1,6 @@
 # PLAN-20261213-05 — ขยายเควส รางวัล skill point และอาวุธ/เวทจาก Ambient Odyssey
 
-สถานะ: draft
+สถานะ: built (0.15.0; approved โดย Sacottish 2026-12-18 01:14 น.; 0.15.1 รางวัล/BP ยังไม่ build)
 วันที่: 2026-12-13
 ผู้ขอ: Sacottish
 branch: แผนอยู่ใน `dev/sacottish` (คนขอ 2026-12-18) งาน build ทำบน branch `claude/**` ที่แตกจาก `dev/sacottish` แล้วเปิด PR เข้า `dev/sacottish` (เดิมร่างไว้บน `claude/project-thread-17xeib` จาก main 0.12.5)
@@ -127,16 +127,16 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 
 ## Tasks
 
-- [ ] T1: `tools/gen_quests.py` แยกข้อความเป็น lang `en_us` + `th_th` (Q1), เพิ่ม task `biome`/`structure`/`stat`/`observation`, `subtitle`, reward table (choice/random) และตัวช่วยบท checklist
-- [ ] T2: เขียนบทใหม่ตาม 1.2 และ subtitle/คำอธิบายเควสเดิมตาม 1.3
+- [x] T1 (ยกเว้น reward table choice/random ย้ายไปทำพร้อม T3 ใน 0.15.1): `tools/gen_quests.py` แยกข้อความเป็น lang `en_us` + `th_th` (Q1), เพิ่ม task `biome`/`structure`/`stat`/`observation`, `subtitle`, reward table (choice/random) และตัวช่วยบท checklist
+- [x] T2: เขียนบทใหม่ตาม 1.2 และ subtitle/คำอธิบายเควสเดิมตาม 1.3
 - [ ] T3: ตารางรางวัลและ BP ตามส่วนที่ 2
 - [ ] ~~T4~~ (ย้ายไปเธรดมอด): เพิ่มมอดที่คนเลือกในส่วนที่ 3 ใน `mods.csv` + `tools/mod_info.tsv` พร้อม dep ใหม่
 - [ ] ~~T5~~ (แผนต่อยอด): เควสของมอดใหม่ใน Armory / Magic and Spells
 - [ ] T6: key binding ถ้าชน: `pack/config/defaultoptions/keybindings.txt`, `docs/KEYBINDS.md`
-- [ ] T7: รัน `scripts/sync-mods.sh`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`, `(cd pack && packwiz refresh)`
-- [ ] T8: bump `version` ใน `pack/pack.toml` ต่อ PR: 0.15.0 / 0.15.1
+- [x] T7 (0.15.0): รัน `scripts/sync-mods.sh`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `python3 tools/gen_modlist.py`, `(cd pack && packwiz refresh)`
+- [x] T8 (0.15.0 แล้ว, 0.15.1 รอ): bump `version` ใน `pack/pack.toml` ต่อ PR: 0.15.0 / 0.15.1
 - [ ] T9: เพิ่มบรรทัดใน `ci/client-test.txt` (มอด client ใหม่) ตอน `/tester push`
-- [ ] T10: รัน `tools/agent_check.sh` ให้ผ่าน
+- [x] T10 (0.15.0): รัน `tools/agent_check.sh` ให้ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
@@ -172,7 +172,7 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 
 ## ปรับตามผลเปรียบเทียบ 3 แพ็ก (2026-12-18)
 
-คนขอเปลี่ยนโจทย์ให้ศึกษาระบบเควสของ Ascendra และ Ambient Odyssey แล้วเทียบกับแพ็กเราก่อน ผลอยู่ที่ [`docsAgent/context/STUDY-20261218_quest-systems-compare.md`](../context/STUDY-20261218_quest-systems-compare.md) สิ่งที่เพิ่ม/เปลี่ยนในแผน (ยังเป็น draft รอคนยืนยัน Q11-Q13):
+คนขอเปลี่ยนโจทย์ให้ศึกษาระบบเควสของ Ascendra และ Ambient Odyssey แล้วเทียบกับแพ็กเราก่อน ผลอยู่ที่ [`docsAgent/context/STUDY-20261218_quest-systems-compare.md`](../context/STUDY-20261218_quest-systems-compare.md) สิ่งที่เพิ่ม/เปลี่ยนในแผน (ข้อเสนอเพิ่มเติม เขียนหลังคนอนุมัติแผนแล้ว ยังไม่อยู่ใน scope ที่อนุมัติ รอคนตอบ Q12-Q14):
 
 - เพิ่มใน 1.1: generator จัด chapter group ตามช่วงเกม (เส้นหลัก / ต้นเกม / บอส / เวท / อาณาจักร / สำรวจ / อาหาร / ตลาด), รองรับ `progression_mode` รายบท (เส้นหลัก linear, สารบัญ/checklist flexible), รางวัลชนิด `loot`
 - เพิ่มใน 1.2: บทสารบัญของแบบ Ascendra (อาวุธ, เกราะ, curios/relic, spellbook/scroll) ไม่มีรางวัล สร้างจากรายการไอเท็ม ~200-300 ข้อ
@@ -181,9 +181,9 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 - มอดเพิ่มในส่วนที่ 3D: `certain-questing-additions` 1.2.1.1 (client, อนิเมชันหน้าจอเควส)
 
 คำถามเพิ่ม:
-- Q11: เอาบทสารบัญของ/tier list แบบ Ascendra ไหม
-- Q12: เป้า ~900-1,100 เควส โอเคไหม หรือคงไว้ ~500
-- Q13: เอา Certain Questing Additions ไหม
+- Q12: เอาบทสารบัญของ/tier list แบบ Ascendra ไหม
+- Q13: เป้า ~900-1,100 เควส โอเคไหม หรือคงไว้ ~500
+- Q14: เอา Certain Questing Additions ไหม (มอด อาจย้ายไปเธรดมอด)
 
 ## คำตอบจากคน (2026-12-13)
 
@@ -202,4 +202,17 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 - Q9: (ย้ายไปเธรดมอด) เลือกมอดในส่วนที่ 3 เอาชุด ★ ทั้งหมด หรือเพิ่ม/ตัดตัวไหน
 - Q10: (ย้ายไปเธรดมอด) Lootr เปลี่ยนหีบ loot ในโลกเดิม (เฉพาะที่ยังไม่เปิด) อนุมัติแยกไหม
 
-## บันทึก build (จะเพิ่มตอน /build)
+## บันทึก build
+
+รอบ 1 (2026-12-18, PR แรก 0.15.0 บน `claude/project-thread-i777hq`):
+- agent_check: ผ่าน (SKIP: packwiz ไม่มีในเครื่อง, CI รัน `packwiz refresh` ให้)
+- generator ที่รัน: `tools/gen_quests.py`, `tools/gen_selfcheck.py`, `tools/gen_modlist.py`
+- เวอร์ชัน: 0.14.0-kingdoms.38 → 0.15.0
+- เควส: 19 บท 235 ข้อ → 31 บท 671 ข้อ, ภาษาไทยครบ 671/671, subtitle ครบทุกข้อ (ไทย + อังกฤษ)
+- ข้อความย้ายไป `pack/config/ftbquests/quests/lang/en_us.snbt` + `th_th.snbt` (ไฟล์บทไม่มีข้อความแล้ว), `data.snbt` มี `fallback_locale: "en_us"`
+- บทใหม่ 12 บท: Start Here (12), Gear and Loot (Apotheosis 20), Magic and Spells (35), Food and Farming (36), Biome Explorer x2 (40 + 37), Ruins x3 (37 + 35 + 29), Bestiary x3 (37 + 30 + 33) บท checklist มีเควสเปิด + เป้าหมายสะสม 25/50/75/100% (`min_required_dependencies`) กลุ่มบทใหม่ `explore`
+- generator ใหม่: task `biome` / `structure` / `stat`, `sub=` (subtitle), `th=` (ข้อความไทยในเควส), `min_deps`, `hide_lines`
+- ไฟล์ที่แก้/เพิ่ม: `tools/gen_quests.py`, `tools/gen_selfcheck.py` (เช็ก structure/biome จาก registry ตอนเปิดเซิร์ฟเวอร์), ใหม่ `tools/quest_text_th.py`, `tools/quest_text_en.py`, `tools/boss_guide_th.py`, `tools/quest_chapters_new.py` (ไฟล์ช่วยของ generator แยกเพื่อไม่ให้ gen_quests.py ยาวเกิน ไม่อยู่ในรายการไฟล์เดิมของแผน), generated: `pack/config/ftbquests/quests/**`, `pack/kubejs/server_scripts/dragonfall_selfcheck.js`, `pack/pack.toml` (version)
+- id ของ biome/structure/entity/item ในบทใหม่ตรวจกับ jar ของมอดเวอร์ชันที่ล็อกไว้แล้ว และ selfcheck จะตรวจซ้ำใน server smoke test
+- ต้องตรวจในเกม: หน้าจอเควสตอนตั้งภาษาไทย/อังกฤษ, เควส biome/structure นับจริง, milestone 25-100% ปลดตามจำนวน, บท Start Here อยู่บนสุด, โลกเดิมความคืบหน้าเควสเดิมไม่หาย
+- หมายเหตุ: รางวัลบทใหม่ตอนนี้เป็น XP/levels เท่านั้น BP และรางวัลเลือก 1 อย่างทำใน 0.15.1 (ส่วนที่ 2) ผู้เล่นเดิมที่เคยไป biome/structure มาแล้วต้องไปซ้ำ (FTB นับตอนอยู่ในนั้น)

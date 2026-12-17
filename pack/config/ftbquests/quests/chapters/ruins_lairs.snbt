@@ -1,0 +1,420 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ruins_lairs"
+	group: "76581968F62E459A"
+	icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+	id: "72480A3D04D5EBF1"
+	order_index: 23
+	quest_links: [ ]
+	quests: [
+		{
+			id: "D30B6BAFFE54F9D1"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "139EC2B77E802D97", type: "checkmark" }]
+			rewards: [{ id: "F77BC13F1272F957", type: "xp", xp: 50 }]
+		}
+		{
+			id: "2D8AB073CF7A930D"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "4A6CC4C020DF144D", type: "structure", structure: "irons_spellbooks:catacombs" }]
+			rewards: [{ id: "03C5E02DCF66EE09", type: "xp", xp: 200 }]
+		}
+		{
+			id: "6ED582C710BB78FC"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "2830FE2ACF29BCA3", type: "structure", structure: "irons_spellbooks:citadel" }]
+			rewards: [{ id: "23412F242F80C434", type: "xp", xp: 200 }]
+		}
+		{
+			id: "797D27474C150F76"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "614750E5E0D4A3ED", type: "structure", structure: "irons_spellbooks:evoker_fort" }]
+			rewards: [{ id: "C8640F68A7B47D9B", type: "xp", xp: 200 }]
+		}
+		{
+			id: "1E0E005FAFE83956"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "D17ED432AB4507D2", type: "structure", structure: "irons_spellbooks:ice_spider_den" }]
+			rewards: [{ id: "CE06F8FA931B9CBB", type: "xp", xp: 200 }]
+		}
+		{
+			id: "7AE792994D7BE97B"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "1CA1B2C99D1F3CB7", type: "structure", structure: "irons_spellbooks:mountain_tower" }]
+			rewards: [{ id: "F93085AD4BC754C2", type: "xp", xp: 200 }]
+		}
+		{
+			id: "EDF629856048FB17"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "7CCE0D5FD267D20E", type: "structure", structure: "irons_spellbooks:pyromancer_tower" }]
+			rewards: [{ id: "B406E6D80672A4CF", type: "xp", xp: 200 }]
+		}
+		{
+			id: "D568930C07B7CDF9"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "1EA4DCD311A9CDB6", type: "structure", structure: "irons_spellbooks:mangrove_hut" }]
+			rewards: [{ id: "C8FCFA4E952A9554", type: "xp", xp: 200 }]
+		}
+		{
+			id: "9801F7BB5BDA643A"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "96022A741CEDFC71", type: "structure", structure: "irons_spellbooks:ancient_battleground" }]
+			rewards: [{ id: "245425E4202CB6D9", type: "xp", xp: 200 }]
+		}
+		{
+			id: "1B3267464BCCBB96"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "46980104989C7CA4", type: "structure", structure: "irons_spellbooks:impaled_icebreaker" }]
+			rewards: [{ id: "3D727D54EDAC94F2", type: "xp", xp: 200 }]
+		}
+		{
+			id: "E91315B5A6BEB465"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "710E3F7E453580F6", type: "structure", structure: "iceandfire:cyclops_cave" }]
+			rewards: [{ id: "909EC0E7E8F36420", type: "xp", xp: 200 }]
+		}
+		{
+			id: "8D825433C00F8B79"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "3DCA1E25E0382AD0", type: "structure", structure: "iceandfire:gorgon_temple" }]
+			rewards: [{ id: "6ED7D1250B5B96F7", type: "xp", xp: 200 }]
+		}
+		{
+			id: "8D570F9F88D746D0"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "E0C7893CF0E4800F", type: "structure", structure: "iceandfire:hydra_cave" }]
+			rewards: [{ id: "4A4902FC485DAD97", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B6CB5ACC9C76C35F"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "6132895853E927B8", type: "structure", structure: "iceandfire:mausoleum" }]
+			rewards: [{ id: "1E937997F110C3F1", type: "xp", xp: 200 }]
+		}
+		{
+			id: "C9E78BD19E0F51E8"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "4EC5F6EE6952B53F", type: "structure", structure: "iceandfire:pixie_village" }]
+			rewards: [{ id: "604B298CA8DD4BF7", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B7C15197C7BB84E6"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "A9B2B97B45D80DC7", type: "structure", structure: "iceandfire:siren_island" }]
+			rewards: [{ id: "D91082FB3AAE5094", type: "xp", xp: 200 }]
+		}
+		{
+			id: "BEC7EE283A2388FD"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "BC66A584740287C5", type: "structure", structure: "graveyard:crypt" }]
+			rewards: [{ id: "606547D4B8B1CFFE", type: "xp", xp: 200 }]
+		}
+		{
+			id: "F9C2F051308D04F5"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "A3670E0E26153CFB", type: "structure", structure: "graveyard:large_graveyard" }]
+			rewards: [{ id: "349958FB0C12F34B", type: "xp", xp: 200 }]
+		}
+		{
+			id: "4E5C6BAED4A089B5"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "2FEC6DCDD146590C", type: "structure", structure: "graveyard:haunted_house" }]
+			rewards: [{ id: "530AD0C4C839F8EF", type: "xp", xp: 200 }]
+		}
+		{
+			id: "E2EA9539EC6F1FCC"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "82E68BF9A640710E", type: "structure", structure: "graveyard:altar" }]
+			rewards: [{ id: "1C8BEBCAE8506CC3", type: "xp", xp: 200 }]
+		}
+		{
+			id: "76901264739BF22B"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "AE0E312E42B1B44C", type: "structure", structure: "illagerinvasion:illager_fort" }]
+			rewards: [{ id: "6FFCC4F9C549ED10", type: "xp", xp: 200 }]
+		}
+		{
+			id: "4150332DEA25DE33"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "A07C5BE84E80E3FA", type: "structure", structure: "illagerinvasion:labyrinth" }]
+			rewards: [{ id: "7FC94E2A9DDE858E", type: "xp", xp: 200 }]
+		}
+		{
+			id: "6916FEA2837089C4"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "FD047F732F8BD629", type: "structure", structure: "illagerinvasion:sorcerer_hut" }]
+			rewards: [{ id: "713FCE5073AB6BBF", type: "xp", xp: 200 }]
+		}
+		{
+			id: "652479C4B71CE367"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "EA9C3CE6DFAA9A99", type: "structure", structure: "illagerinvasion:firecaller_hut" }]
+			rewards: [{ id: "C699B6A00EFFEC22", type: "xp", xp: 200 }]
+		}
+		{
+			id: "471A35049CF7E65E"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "77CCC163509AE4B0", type: "structure", structure: "illagerinvasion:illusioner_tower" }]
+			rewards: [{ id: "3FF43ED6A80713FD", type: "xp", xp: 200 }]
+		}
+		{
+			id: "67D9ADCFF399F892"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "5AF3336300B902BF", type: "structure", structure: "friendsandfoes:citadel" }]
+			rewards: [{ id: "7BA6C7F1C0C1BA06", type: "xp", xp: 200 }]
+		}
+		{
+			id: "7453CABB95914828"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "9026D35936F2C61C", type: "structure", structure: "friendsandfoes:iceologer_cabin" }]
+			rewards: [{ id: "F69833568DC4605D", type: "xp", xp: 200 }]
+		}
+		{
+			id: "1C1FEAE0015F6F8B"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "4F4486C57FC5E6B6", type: "structure", structure: "friendsandfoes:illusioner_shack" }]
+			rewards: [{ id: "DE0D578C2D2149B0", type: "xp", xp: 200 }]
+		}
+		{
+			id: "53994511E05C6F3A"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "DBF3930087C940CD", type: "structure", structure: "vampirism:hunter_camp" }]
+			rewards: [{ id: "4CF771358AEBC2D0", type: "xp", xp: 200 }]
+		}
+		{
+			id: "046803FAE6CE705B"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "16EF1F5C51362E49", type: "structure", structure: "vampirism:vampire_altar" }]
+			rewards: [{ id: "663829A8BCD07944", type: "xp", xp: 200 }]
+		}
+		{
+			id: "16777753E0921DCB"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "10727BFFD4B1DDF3", type: "structure", structure: "vampirism:crypt" }]
+			rewards: [{ id: "9DFD27715432BD35", type: "xp", xp: 200 }]
+		}
+		{
+			id: "CD725F2070B4E0C8"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "6F407D178B53C320", type: "structure", structure: "discerning_the_eldritch:cultist_base" }]
+			rewards: [{ id: "6D2B5DCA3775F22A", type: "xp", xp: 200 }]
+		}
+		{
+			id: "0681E9D88B024DD4"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "A08B4317962317A4", type: "structure", structure: "discerning_the_eldritch:electromancer_tower" }]
+			rewards: [{ id: "5DC6BA14E68E99F3", type: "xp", xp: 200 }]
+		}
+		{
+			id: "349A9FE0DC6FB21B"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "B7D7B5BB158E7B23", type: "structure", structure: "discerning_the_eldritch:blood_cultist_hut" }]
+			rewards: [{ id: "8B28BE794A5AADFB", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B364376CB2DDA942"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "FA210B5102D67E12", type: "structure", structure: "iss_magicfromtheeast:onmyoji_shrine" }]
+			rewards: [{ id: "A9134D5D297FE630", type: "xp", xp: 200 }]
+		}
+		{
+			id: "042023051874B57F"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["D30B6BAFFE54F9D1"]
+			tasks: [{ id: "8975F38ECBEE2CDF", type: "structure", structure: "iss_magicfromtheeast:taoist_house" }]
+			rewards: [{ id: "B93C8FA7B504FA93", type: "xp", xp: 200 }]
+		}
+		{
+			id: "155B6C9932804389"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 10.0d
+			y: -2.0d
+			shape: "diamond"
+			min_required_dependencies: 9
+			hide_dependency_lines: true
+			dependencies: ["2D8AB073CF7A930D", "6ED582C710BB78FC", "797D27474C150F76", "1E0E005FAFE83956", "7AE792994D7BE97B", "EDF629856048FB17", "D568930C07B7CDF9", "9801F7BB5BDA643A", "1B3267464BCCBB96", "E91315B5A6BEB465", "8D825433C00F8B79", "8D570F9F88D746D0", "B6CB5ACC9C76C35F", "C9E78BD19E0F51E8", "B7C15197C7BB84E6", "BEC7EE283A2388FD", "F9C2F051308D04F5", "4E5C6BAED4A089B5", "E2EA9539EC6F1FCC", "76901264739BF22B", "4150332DEA25DE33", "6916FEA2837089C4", "652479C4B71CE367", "471A35049CF7E65E", "67D9ADCFF399F892", "7453CABB95914828", "1C1FEAE0015F6F8B", "53994511E05C6F3A", "046803FAE6CE705B", "16777753E0921DCB", "CD725F2070B4E0C8", "0681E9D88B024DD4", "349A9FE0DC6FB21B", "B364376CB2DDA942", "042023051874B57F"]
+			tasks: [{ id: "8A995121721DE015", type: "checkmark" }]
+			rewards: [{ id: "CAFE91C32FD9E8E7", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "F6083381063D4431"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 10.0d
+			y: -0.8d
+			shape: "diamond"
+			min_required_dependencies: 18
+			hide_dependency_lines: true
+			dependencies: ["2D8AB073CF7A930D", "6ED582C710BB78FC", "797D27474C150F76", "1E0E005FAFE83956", "7AE792994D7BE97B", "EDF629856048FB17", "D568930C07B7CDF9", "9801F7BB5BDA643A", "1B3267464BCCBB96", "E91315B5A6BEB465", "8D825433C00F8B79", "8D570F9F88D746D0", "B6CB5ACC9C76C35F", "C9E78BD19E0F51E8", "B7C15197C7BB84E6", "BEC7EE283A2388FD", "F9C2F051308D04F5", "4E5C6BAED4A089B5", "E2EA9539EC6F1FCC", "76901264739BF22B", "4150332DEA25DE33", "6916FEA2837089C4", "652479C4B71CE367", "471A35049CF7E65E", "67D9ADCFF399F892", "7453CABB95914828", "1C1FEAE0015F6F8B", "53994511E05C6F3A", "046803FAE6CE705B", "16777753E0921DCB", "CD725F2070B4E0C8", "0681E9D88B024DD4", "349A9FE0DC6FB21B", "B364376CB2DDA942", "042023051874B57F"]
+			tasks: [{ id: "5B7C7011825F06C5", type: "checkmark" }]
+			rewards: [{ id: "4A8E667F6977B169", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "65EADE25F7B80603"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 10.0d
+			y: 0.5d
+			shape: "diamond"
+			min_required_dependencies: 26
+			hide_dependency_lines: true
+			dependencies: ["2D8AB073CF7A930D", "6ED582C710BB78FC", "797D27474C150F76", "1E0E005FAFE83956", "7AE792994D7BE97B", "EDF629856048FB17", "D568930C07B7CDF9", "9801F7BB5BDA643A", "1B3267464BCCBB96", "E91315B5A6BEB465", "8D825433C00F8B79", "8D570F9F88D746D0", "B6CB5ACC9C76C35F", "C9E78BD19E0F51E8", "B7C15197C7BB84E6", "BEC7EE283A2388FD", "F9C2F051308D04F5", "4E5C6BAED4A089B5", "E2EA9539EC6F1FCC", "76901264739BF22B", "4150332DEA25DE33", "6916FEA2837089C4", "652479C4B71CE367", "471A35049CF7E65E", "67D9ADCFF399F892", "7453CABB95914828", "1C1FEAE0015F6F8B", "53994511E05C6F3A", "046803FAE6CE705B", "16777753E0921DCB", "CD725F2070B4E0C8", "0681E9D88B024DD4", "349A9FE0DC6FB21B", "B364376CB2DDA942", "042023051874B57F"]
+			tasks: [{ id: "123B739BEA558AE8", type: "checkmark" }]
+			rewards: [{ id: "62772CB6DF4CB3DE", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "1EEC17B5EED20F51"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 10.0d
+			y: 1.8d
+			shape: "hexagon"
+			min_required_dependencies: 35
+			hide_dependency_lines: true
+			dependencies: ["2D8AB073CF7A930D", "6ED582C710BB78FC", "797D27474C150F76", "1E0E005FAFE83956", "7AE792994D7BE97B", "EDF629856048FB17", "D568930C07B7CDF9", "9801F7BB5BDA643A", "1B3267464BCCBB96", "E91315B5A6BEB465", "8D825433C00F8B79", "8D570F9F88D746D0", "B6CB5ACC9C76C35F", "C9E78BD19E0F51E8", "B7C15197C7BB84E6", "BEC7EE283A2388FD", "F9C2F051308D04F5", "4E5C6BAED4A089B5", "E2EA9539EC6F1FCC", "76901264739BF22B", "4150332DEA25DE33", "6916FEA2837089C4", "652479C4B71CE367", "471A35049CF7E65E", "67D9ADCFF399F892", "7453CABB95914828", "1C1FEAE0015F6F8B", "53994511E05C6F3A", "046803FAE6CE705B", "16777753E0921DCB", "CD725F2070B4E0C8", "0681E9D88B024DD4", "349A9FE0DC6FB21B", "B364376CB2DDA942", "042023051874B57F"]
+			tasks: [{ id: "030D0C5BE41B208A", type: "checkmark" }]
+			rewards: [{ id: "7DEA06FF1703CC8D", type: "xp_levels", xp_levels: 25 }]
+		}
+	]
+}

@@ -1,0 +1,440 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ruins_arise"
+	group: "76581968F62E459A"
+	icon: { count: 1, id: "minecraft:mossy_stone_bricks" }
+	id: "EC695A96FEB0BCF0"
+	order_index: 22
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5819AE5DBB1A5E40"
+			icon: { count: 1, id: "minecraft:mossy_stone_bricks" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "CF3868EAEE3541DD", type: "checkmark" }]
+			rewards: [{ id: "6A1B378362768242", type: "xp", xp: 50 }]
+		}
+		{
+			id: "0615B4911EEC9675"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "A5C65FFD67451EBC", type: "structure", structure: "dungeons_arise:abandoned_temple" }]
+			rewards: [{ id: "D97BABCB2798FE4E", type: "xp", xp: 200 }]
+		}
+		{
+			id: "ADFAFDF3BC4E941C"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "8BA7DDE13A1FD814", type: "structure", structure: "dungeons_arise:aviary" }]
+			rewards: [{ id: "E898DACBA882058B", type: "xp", xp: 200 }]
+		}
+		{
+			id: "F92C52AF713DFC7C"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "AD1457ACA2259B78", type: "structure", structure: "dungeons_arise:bandit_towers" }]
+			rewards: [{ id: "A73CD644064F1D50", type: "xp", xp: 200 }]
+		}
+		{
+			id: "13265FB1D5A1775A"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "9F4A12B214700116", type: "structure", structure: "dungeons_arise:bandit_village" }]
+			rewards: [{ id: "B92467257FD804A4", type: "xp", xp: 200 }]
+		}
+		{
+			id: "730B7481D5F75DF6"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "67018B582C53B7A8", type: "structure", structure: "dungeons_arise:bathhouse" }]
+			rewards: [{ id: "BA6EF032EFC85C74", type: "xp", xp: 200 }]
+		}
+		{
+			id: "70B582A8797D5CCB"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "C7C8F456789884D0", type: "structure", structure: "dungeons_arise:ceryneian_hind" }]
+			rewards: [{ id: "2B4264DAEB22571A", type: "xp", xp: 200 }]
+		}
+		{
+			id: "0B59F365F297B210"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "BD1FC4DC3D1DD357", type: "structure", structure: "dungeons_arise:coliseum" }]
+			rewards: [{ id: "C225C9F74FED751D", type: "xp", xp: 200 }]
+		}
+		{
+			id: "3E3F10C743ED7BDC"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "34CF8C0617E29E0D", type: "structure", structure: "dungeons_arise:fishing_hut" }]
+			rewards: [{ id: "5833699561070D71", type: "xp", xp: 200 }]
+		}
+		{
+			id: "DF88B7B6F6624F11"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "5E74DF7AFB18B3AD", type: "structure", structure: "dungeons_arise:foundry" }]
+			rewards: [{ id: "43E4917ACF2FCD35", type: "xp", xp: 200 }]
+		}
+		{
+			id: "3DE4F15A463C24C8"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "E7ACFFA90FE598E1", type: "structure", structure: "dungeons_arise:giant_mushroom" }]
+			rewards: [{ id: "348E2F90C9E8A328", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B5E4326F4258CA4B"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "4D313C48206EBA9F", type: "structure", structure: "dungeons_arise:greenwood_pub" }]
+			rewards: [{ id: "ACF773449503A9E0", type: "xp", xp: 200 }]
+		}
+		{
+			id: "4D0D6A248FDA9B75"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "F63E56EEEDA0ECBD", type: "structure", structure: "dungeons_arise:heavenly_challenger" }]
+			rewards: [{ id: "B4DE3C4ED8EF6497", type: "xp", xp: 200 }]
+		}
+		{
+			id: "6CA8496F8F4D3B18"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "17A3DE6088359D46", type: "structure", structure: "dungeons_arise:heavenly_conqueror" }]
+			rewards: [{ id: "06F142526DF87FE3", type: "xp", xp: 200 }]
+		}
+		{
+			id: "FC277C8AC7C6BB53"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "CDCAA102032F39A6", type: "structure", structure: "dungeons_arise:heavenly_rider" }]
+			rewards: [{ id: "9E0BE87FF8534794", type: "xp", xp: 200 }]
+		}
+		{
+			id: "4DB1140BB10FC003"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "5554A070DAD5E9F3", type: "structure", structure: "dungeons_arise:illager_campsite" }]
+			rewards: [{ id: "009E419C62694096", type: "xp", xp: 200 }]
+		}
+		{
+			id: "E39C4160B23D8356"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "BF10F33B6BEBE9DA", type: "structure", structure: "dungeons_arise:illager_corsair" }]
+			rewards: [{ id: "39003FB5547BB131", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B2F6D12AE54450E4"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "42547A24ACADF03B", type: "structure", structure: "dungeons_arise:illager_fort" }]
+			rewards: [{ id: "2ACBF26951F76667", type: "xp", xp: 200 }]
+		}
+		{
+			id: "53BD50CB64071992"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "6C5137D4062029DD", type: "structure", structure: "dungeons_arise:illager_galley" }]
+			rewards: [{ id: "38057CF2B0D64715", type: "xp", xp: 200 }]
+		}
+		{
+			id: "BAF85DEE8874FB06"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "D0E2907E9D3DE2F9", type: "structure", structure: "dungeons_arise:illager_windmill" }]
+			rewards: [{ id: "6E880BD0B66B91F2", type: "xp", xp: 200 }]
+		}
+		{
+			id: "754E38813590E94C"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "B9D13C0B0DAAD617", type: "structure", structure: "dungeons_arise:infested_temple" }]
+			rewards: [{ id: "CFF36830399A3B57", type: "xp", xp: 200 }]
+		}
+		{
+			id: "81DA6221F29BDCAC"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "64351F360DDDD8FC", type: "structure", structure: "dungeons_arise:jungle_tree_house" }]
+			rewards: [{ id: "58C3E15CF5DF3B9B", type: "xp", xp: 200 }]
+		}
+		{
+			id: "DC6DDCCE6A874EF5"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "86C678CEEB6AA4A8", type: "structure", structure: "dungeons_arise:keep_kayra" }]
+			rewards: [{ id: "320FD6C5631DC932", type: "xp", xp: 200 }]
+		}
+		{
+			id: "EE7CEC632776B00F"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "2859490C1B16FD40", type: "structure", structure: "dungeons_arise:kisegi_sanctuary" }]
+			rewards: [{ id: "8DD88733DE85425D", type: "xp", xp: 200 }]
+		}
+		{
+			id: "A317F21894D0C2DE"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "62444D7EF4871F90", type: "structure", structure: "dungeons_arise:lighthouse" }]
+			rewards: [{ id: "507D4A9F663E3720", type: "xp", xp: 200 }]
+		}
+		{
+			id: "F1E820385FD4BAFB"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "F91B8E405677A257", type: "structure", structure: "dungeons_arise:mechanical_nest" }]
+			rewards: [{ id: "44F3E83851729624", type: "xp", xp: 200 }]
+		}
+		{
+			id: "FED69954249DB10C"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "A8C4805614A4B962", type: "structure", structure: "dungeons_arise:merchant_campsite" }]
+			rewards: [{ id: "73F217B60A43E3D2", type: "xp", xp: 200 }]
+		}
+		{
+			id: "5BE764B6C4C72FE2"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "90C2F1182CE6CD97", type: "structure", structure: "dungeons_arise:mining_system" }]
+			rewards: [{ id: "6BE29D7636AC69C2", type: "xp", xp: 200 }]
+		}
+		{
+			id: "D741B9D0739F8836"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "F9A2DA7FA0E8F639", type: "structure", structure: "dungeons_arise:monastery" }]
+			rewards: [{ id: "CD317FED89E43BF8", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B9B9660AC00FD34C"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "24DA806A0D363487", type: "structure", structure: "dungeons_arise:mushroom_village" }]
+			rewards: [{ id: "69990BECFF90FCA7", type: "xp", xp: 200 }]
+		}
+		{
+			id: "BAD5784919B5C451"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "E607F1D5AC173564", type: "structure", structure: "dungeons_arise:plague_asylum" }]
+			rewards: [{ id: "899041BD2DE60F3C", type: "xp", xp: 200 }]
+		}
+		{
+			id: "D185C07DCCD01C10"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 4.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "EFBF070B9A89E21C", type: "structure", structure: "dungeons_arise:scorched_mines" }]
+			rewards: [{ id: "DC7D0CB52ACCC2A1", type: "xp", xp: 200 }]
+		}
+		{
+			id: "00D7A5861128C921"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 5.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "B9DF463F32C8C75F", type: "structure", structure: "dungeons_arise:shiraz_palace" }]
+			rewards: [{ id: "F2F25C48E8991AEE", type: "xp", xp: 200 }]
+		}
+		{
+			id: "764EF4A18E851E8D"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 6.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "F0BF9FB2EE4BB1A1", type: "structure", structure: "dungeons_arise:small_blimp" }]
+			rewards: [{ id: "D6E4213F2D081409", type: "xp", xp: 200 }]
+		}
+		{
+			id: "86BA7334752021A2"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 7.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "8203AA0C795487AA", type: "structure", structure: "dungeons_arise:thornborn_towers" }]
+			rewards: [{ id: "51F4108E118B7E46", type: "xp", xp: 200 }]
+		}
+		{
+			id: "36B91650F71F5224"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 8.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "49005D3ADBC87228", type: "structure", structure: "dungeons_arise:typhon" }]
+			rewards: [{ id: "31494E32F1EBBC83", type: "xp", xp: 200 }]
+		}
+		{
+			id: "13BD30EBF985FFB5"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 2.0d
+			y: 3.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "FA7E6BE65844ABCB", type: "structure", structure: "dungeons_arise:undead_pirate_ship" }]
+			rewards: [{ id: "6FEEAB37872F6B6C", type: "xp", xp: 200 }]
+		}
+		{
+			id: "E0DFC13997349031"
+			icon: { count: 1, id: "explorerscompass:explorerscompass" }
+			x: 3.0d
+			y: 3.0d
+			hide_dependency_lines: true
+			dependencies: ["5819AE5DBB1A5E40"]
+			tasks: [{ id: "BFB3645889504A62", type: "structure", structure: "dungeons_arise:wishing_well" }]
+			rewards: [{ id: "376629A0573BB9AE", type: "xp", xp: 200 }]
+		}
+		{
+			id: "90AAA2CC1AD15A3C"
+			icon: { count: 1, id: "minecraft:mossy_stone_bricks" }
+			x: 10.0d
+			y: -2.0d
+			shape: "diamond"
+			min_required_dependencies: 9
+			hide_dependency_lines: true
+			dependencies: ["0615B4911EEC9675", "ADFAFDF3BC4E941C", "F92C52AF713DFC7C", "13265FB1D5A1775A", "730B7481D5F75DF6", "70B582A8797D5CCB", "0B59F365F297B210", "3E3F10C743ED7BDC", "DF88B7B6F6624F11", "3DE4F15A463C24C8", "B5E4326F4258CA4B", "4D0D6A248FDA9B75", "6CA8496F8F4D3B18", "FC277C8AC7C6BB53", "4DB1140BB10FC003", "E39C4160B23D8356", "B2F6D12AE54450E4", "53BD50CB64071992", "BAF85DEE8874FB06", "754E38813590E94C", "81DA6221F29BDCAC", "DC6DDCCE6A874EF5", "EE7CEC632776B00F", "A317F21894D0C2DE", "F1E820385FD4BAFB", "FED69954249DB10C", "5BE764B6C4C72FE2", "D741B9D0739F8836", "B9B9660AC00FD34C", "BAD5784919B5C451", "D185C07DCCD01C10", "00D7A5861128C921", "764EF4A18E851E8D", "86BA7334752021A2", "36B91650F71F5224", "13BD30EBF985FFB5", "E0DFC13997349031"]
+			tasks: [{ id: "91AC7A53C3AE4CDF", type: "checkmark" }]
+			rewards: [{ id: "0499B51879425C04", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "FF1CE16BF6B635A5"
+			icon: { count: 1, id: "minecraft:mossy_stone_bricks" }
+			x: 10.0d
+			y: -0.5d
+			shape: "diamond"
+			min_required_dependencies: 18
+			hide_dependency_lines: true
+			dependencies: ["0615B4911EEC9675", "ADFAFDF3BC4E941C", "F92C52AF713DFC7C", "13265FB1D5A1775A", "730B7481D5F75DF6", "70B582A8797D5CCB", "0B59F365F297B210", "3E3F10C743ED7BDC", "DF88B7B6F6624F11", "3DE4F15A463C24C8", "B5E4326F4258CA4B", "4D0D6A248FDA9B75", "6CA8496F8F4D3B18", "FC277C8AC7C6BB53", "4DB1140BB10FC003", "E39C4160B23D8356", "B2F6D12AE54450E4", "53BD50CB64071992", "BAF85DEE8874FB06", "754E38813590E94C", "81DA6221F29BDCAC", "DC6DDCCE6A874EF5", "EE7CEC632776B00F", "A317F21894D0C2DE", "F1E820385FD4BAFB", "FED69954249DB10C", "5BE764B6C4C72FE2", "D741B9D0739F8836", "B9B9660AC00FD34C", "BAD5784919B5C451", "D185C07DCCD01C10", "00D7A5861128C921", "764EF4A18E851E8D", "86BA7334752021A2", "36B91650F71F5224", "13BD30EBF985FFB5", "E0DFC13997349031"]
+			tasks: [{ id: "08009DE977A285A9", type: "checkmark" }]
+			rewards: [{ id: "7ACE8167E92D2ACD", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "EC769676C4EF5993"
+			icon: { count: 1, id: "minecraft:mossy_stone_bricks" }
+			x: 10.0d
+			y: 1.0d
+			shape: "diamond"
+			min_required_dependencies: 28
+			hide_dependency_lines: true
+			dependencies: ["0615B4911EEC9675", "ADFAFDF3BC4E941C", "F92C52AF713DFC7C", "13265FB1D5A1775A", "730B7481D5F75DF6", "70B582A8797D5CCB", "0B59F365F297B210", "3E3F10C743ED7BDC", "DF88B7B6F6624F11", "3DE4F15A463C24C8", "B5E4326F4258CA4B", "4D0D6A248FDA9B75", "6CA8496F8F4D3B18", "FC277C8AC7C6BB53", "4DB1140BB10FC003", "E39C4160B23D8356", "B2F6D12AE54450E4", "53BD50CB64071992", "BAF85DEE8874FB06", "754E38813590E94C", "81DA6221F29BDCAC", "DC6DDCCE6A874EF5", "EE7CEC632776B00F", "A317F21894D0C2DE", "F1E820385FD4BAFB", "FED69954249DB10C", "5BE764B6C4C72FE2", "D741B9D0739F8836", "B9B9660AC00FD34C", "BAD5784919B5C451", "D185C07DCCD01C10", "00D7A5861128C921", "764EF4A18E851E8D", "86BA7334752021A2", "36B91650F71F5224", "13BD30EBF985FFB5", "E0DFC13997349031"]
+			tasks: [{ id: "423910D43915CE24", type: "checkmark" }]
+			rewards: [{ id: "2A9330996E892E05", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "57CE15C507879225"
+			icon: { count: 1, id: "minecraft:mossy_stone_bricks" }
+			x: 10.0d
+			y: 2.5d
+			shape: "hexagon"
+			min_required_dependencies: 37
+			hide_dependency_lines: true
+			dependencies: ["0615B4911EEC9675", "ADFAFDF3BC4E941C", "F92C52AF713DFC7C", "13265FB1D5A1775A", "730B7481D5F75DF6", "70B582A8797D5CCB", "0B59F365F297B210", "3E3F10C743ED7BDC", "DF88B7B6F6624F11", "3DE4F15A463C24C8", "B5E4326F4258CA4B", "4D0D6A248FDA9B75", "6CA8496F8F4D3B18", "FC277C8AC7C6BB53", "4DB1140BB10FC003", "E39C4160B23D8356", "B2F6D12AE54450E4", "53BD50CB64071992", "BAF85DEE8874FB06", "754E38813590E94C", "81DA6221F29BDCAC", "DC6DDCCE6A874EF5", "EE7CEC632776B00F", "A317F21894D0C2DE", "F1E820385FD4BAFB", "FED69954249DB10C", "5BE764B6C4C72FE2", "D741B9D0739F8836", "B9B9660AC00FD34C", "BAD5784919B5C451", "D185C07DCCD01C10", "00D7A5861128C921", "764EF4A18E851E8D", "86BA7334752021A2", "36B91650F71F5224", "13BD30EBF985FFB5", "E0DFC13997349031"]
+			tasks: [{ id: "3A44367188B0A239", type: "checkmark" }]
+			rewards: [{ id: "D7CBCB77EA2A0C3D", type: "xp_levels", xp_levels: 25 }]
+		}
+	]
+}

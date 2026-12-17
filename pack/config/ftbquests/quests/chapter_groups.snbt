@@ -1,7 +1,8 @@
 {
 	chapter_groups: [
-		{ id: "9CF4D28CC04FC46D", title: "Bounties and Market" }
-		{ id: "D1C7157F1269A7DC", title: "Races, Armory and Magic" }
-		{ id: "677703DE3AC0BD9E", title: "Kingdom (Optional)" }
+		{ id: "9CF4D28CC04FC46D" }
+		{ id: "D1C7157F1269A7DC" }
+		{ id: "76581968F62E459A" }
+		{ id: "677703DE3AC0BD9E" }
 	]
 }

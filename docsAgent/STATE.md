@@ -8,13 +8,13 @@
 - Gate ปัจจุบัน: 3 (PLAN-20261211-01 outdoor spawn testing; prior plan rows retained)
 - Active plan: PLAN-20261214-02 (building; round A-1 kingdoms.34-35 tested, round A-2b kingdoms.37 army screen redesign pushed, CI passed, waiting for the user's in-game test with docsAgent/tester/PLAN-20261214-02_TEST-A2b.md). PR #27 (kingdoms.24-33) open into dev/sacottish, waiting for the user to merge. PLAN-20261213-04 (draft; after-phases cleanup). Handoff: docsAgent/worklog/2026-12-16.md. Older plans: see table.
 - เวอร์ชันแพ็กล่าสุดบน main: 0.12.5
-- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05, 0.14.0-kingdoms.38 PLAN-20261217-01 (รวม kingdoms.37)
+- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05, 0.14.0-kingdoms.38 PLAN-20261217-01 (รวม kingdoms.37), 0.15.0-0.15.1 PLAN-20261213-05
 
 ## ตารางแผน
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | building | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
+| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | built (0.15.0) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
 | PLAN-20261217-01 | เพิ่มมอดกล่องเก็บของ Sophisticated Storage (+ Create Integration) | built | claude/project-thread-nff09x | Claude | 2026-12-17 |
 | PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |

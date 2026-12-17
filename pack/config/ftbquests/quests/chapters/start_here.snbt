@@ -1,0 +1,121 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "start_here"
+	group: ""
+	icon: { count: 1, id: "minecraft:writable_book" }
+	id: "CF96B048882A141A"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "349B358030A2F3F5"
+			icon: { count: 1, id: "minecraft:book" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "7BDC45D2FC4CCCE5", type: "checkmark" }]
+			rewards: [{ id: "773BA60D53B9364B", type: "xp", xp: 25 }]
+		}
+		{
+			id: "F45055BA9EF50445"
+			icon: { count: 1, id: "minecraft:player_head" }
+			x: 2.0d
+			y: 0.0d
+			dependencies: ["349B358030A2F3F5"]
+			tasks: [{ id: "D4779AEAC8E7BD4F", type: "checkmark" }]
+			rewards: [{ id: "52C2CCEDBFC35CA3", type: "xp", xp: 25 }]
+		}
+		{
+			id: "1463455586458B35"
+			icon: { count: 1, id: "minecraft:nether_star" }
+			x: 4.0d
+			y: 0.0d
+			dependencies: ["F45055BA9EF50445"]
+			tasks: [{ id: "D478B626D6D6B19C", type: "checkmark" }]
+			rewards: [{ id: "1E674D062CA4F7E7", type: "xp", xp: 25 }]
+		}
+		{
+			id: "D67606A528413246"
+			icon: { count: 1, id: "minecraft:water_bucket" }
+			x: 6.0d
+			y: 0.0d
+			dependencies: ["1463455586458B35"]
+			tasks: [{ id: "E4C46821E45C4677", type: "checkmark" }]
+			rewards: [{ id: "C43E8DAA10064CD7", type: "xp", xp: 25 }]
+		}
+		{
+			id: "98E91F82659EBB21"
+			icon: { count: 1, id: "minecraft:wheat" }
+			x: 8.0d
+			y: 0.0d
+			dependencies: ["D67606A528413246"]
+			tasks: [{ id: "BF994EDDDDBD6864", type: "checkmark" }]
+			rewards: [{ id: "AEAA3FB0A4353506", type: "xp", xp: 25 }]
+		}
+		{
+			id: "F69E678024EE353E"
+			icon: { count: 1, id: "minecraft:skeleton_skull" }
+			x: 10.0d
+			y: 0.0d
+			dependencies: ["98E91F82659EBB21"]
+			tasks: [{ id: "08596C967185120E", type: "checkmark" }]
+			rewards: [{ id: "DA56CE9661BD5CE3", type: "xp", xp: 25 }]
+		}
+		{
+			id: "B8D736DB647E90A9"
+			icon: { count: 1, id: "waystones:waystone" }
+			x: 0.0d
+			y: 2.0d
+			dependencies: ["F69E678024EE353E"]
+			tasks: [{ id: "9D0870D5749716CA", type: "checkmark" }]
+			rewards: [{ id: "529456779D8F5252", type: "xp", xp: 25 }]
+		}
+		{
+			id: "8BA90E97838F0C30"
+			icon: { count: 1, id: "numismatics:cog" }
+			x: 2.0d
+			y: 2.0d
+			dependencies: ["B8D736DB647E90A9"]
+			tasks: [{ id: "F0C59A6D8FEE37E2", type: "checkmark" }]
+			rewards: [{ id: "A0252E5D1FDCE9C1", type: "xp", xp: 25 }]
+		}
+		{
+			id: "E8317EF561373AB6"
+			icon: { count: 1, id: "apotheosis:gem" }
+			x: 4.0d
+			y: 2.0d
+			dependencies: ["8BA90E97838F0C30"]
+			tasks: [{ id: "C681C9B4A6174181", type: "checkmark" }]
+			rewards: [{ id: "0D245A20981DD055", type: "xp", xp: 25 }]
+		}
+		{
+			id: "FF7D96A9AEA1E344"
+			icon: { count: 1, id: "minecraft:obsidian" }
+			x: 6.0d
+			y: 2.0d
+			dependencies: ["E8317EF561373AB6"]
+			tasks: [{ id: "747198878FA7C3A0", type: "checkmark" }]
+			rewards: [{ id: "E41C22FDDE115655", type: "xp", xp: 25 }]
+		}
+		{
+			id: "9B10942B79B36E7D"
+			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
+			x: 8.0d
+			y: 2.0d
+			dependencies: ["FF7D96A9AEA1E344"]
+			tasks: [{ id: "487AEC0511793BA4", type: "checkmark" }]
+			rewards: [{ id: "91B2FB07F6B25D80", type: "xp", xp: 25 }]
+		}
+		{
+			id: "EB63EBE14D931512"
+			icon: { count: 1, id: "minecraft:tripwire_hook" }
+			x: 10.0d
+			y: 2.0d
+			dependencies: ["9B10942B79B36E7D"]
+			tasks: [{ id: "9EFBBEB54C8F4EB6", type: "checkmark" }]
+			rewards: [{ id: "E6B1707DC9826C25", type: "xp", xp: 25 }]
+		}
+	]
+}

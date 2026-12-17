@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Generates FTB Quests SNBT for Dragonfall Kingdom: 6 adventure acts (main story) + optional kingdom and side chapters, into pack/config/ftbquests/quests.
 Edit the CHAPTERS data below and re-run:  python3 tools/gen_quests.py
-(After that, you can also keep editing in-game with the FTB Quests editor.)"""
-import hashlib, os, shutil
+Quest text is written to quests/lang/en_us.snbt and quests/lang/th_th.snbt (FTB Quests 2101.x translation tables);
+English lives here (and in boss_guide.py), Thai in quest_text_th.py (+ boss_guide_th.py). A missing Thai entry falls back to English.
+(Do not edit quests in-game with the FTB Quests editor: the next run of this script overwrites it.)"""
+import hashlib, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'pack', 'config', 'ftbquests', 'quests')
 
@@ -19,6 +22,9 @@ def item(i, c=1):
 def I(i, c=1): return ('item', i, c)
 def K(e, c=1): return ('kill', e, c)
 def C(): return ('checkmark',)
+def B(b): return ('biome', b)            # be in a biome (or '#tag')
+def S(st): return ('structure', st)      # be inside a structure (or '#tag')
+def ST(stat, n): return ('stat', stat, n)  # vanilla statistic, e.g. ST('minecraft:jump', 100)
 def A(adv): return ('advancement', adv)
 
 def task_snbt(t, tid, consume=False):
@@ -28,6 +34,12 @@ def task_snbt(t, tid, consume=False):
         return '{ id: %s, type: "kill", entity: %s, value: %dL }' % (s(tid), s(t[1]), t[2])
     if t[0] == 'advancement':
         return '{ id: %s, type: "advancement", advancement: %s, criterion: "" }' % (s(tid), s(t[1]))
+    if t[0] == 'biome':
+        return '{ id: %s, type: "biome", biome: %s }' % (s(tid), s(t[1]))
+    if t[0] == 'structure':
+        return '{ id: %s, type: "structure", structure: %s }' % (s(tid), s(t[1]))
+    if t[0] == 'stat':
+        return '{ id: %s, type: "stat", stat: %s, value: %d }' % (s(tid), s(t[1]), t[2])
     if t[0] == 'dimension':
         return '{ id: %s, type: "dimension", dimension: %s }' % (s(tid), s(t[1]))
     return '{ id: %s, type: "checkmark" }' % s(tid)
@@ -43,7 +55,7 @@ def reward_snbt(r, rid):
 
 # Quest: key, title, icon, desc(list), tasks(list), rewards(list), deps(list of keys), x, y
 def Q(key, title, icon, desc, tasks, rewards=(), deps=(), x=0, y=0, shape=None, **opt):
-    # opt: repeat=True (can be done again), consume=True (item tasks take the items), max_deps=N (only N quests that
+    # opt: sub='...' (subtitle under the title), repeat=True (can be done again), consume=True (item tasks take the items), max_deps=N (only N quests that
     #      depend on this one can be completed: used for "pick one" choices)
     return dict(key=key, title=title, icon=icon, desc=desc, tasks=tasks, rewards=list(rewards), deps=list(deps), x=x, y=y, shape=shape, **opt)
 
@@ -631,7 +643,12 @@ REALMS = dict(file='realms', title='Side Chapter: Kingdoms of the Realm', icon='
 SIDES = SIDES + [REALMS]
 
 # ---- chapter groups: main story stays on top (no group), side lines are folded into groups ----
-GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('kingdom', 'Kingdom (Optional)')]
+# ---- new side chapters (v0.15.0): exploration and bestiary checklists, guide, gear, magic, food (tools/quest_chapters_new.py) ----
+import quest_chapters_new
+SIDES = SIDES + quest_chapters_new.build(Q, C, I, K, A, B, S, XP, LV, IT)
+CHAPTERS.insert(0, quest_chapters_new.build_guide(Q, C, I, XP, IT))  # Start Here, first in the book (not part of the act chain)
+
+GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('kingdom', 'Kingdom (Optional)')]
 FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'
 for c in KINGDOM: c['group'] = 'kingdom'
 
@@ -643,24 +660,67 @@ DIM_LOCKS = [  # (dimension id or 'namespace:*', quest key that opens it)
  ('minecraft:the_end', 'dragon_done'),
 ]
 
+import quest_text_en           # English subtitles of quests that do not set sub= inline
+import quest_text_th as TT    # Thai text (titles, subtitles, descriptions)
+import boss_guide_th          # Thai boss guide pages
+
+class Lang:
+    """FTB Quests translation tables: quests/lang/<locale>.snbt, keys '<object type>.<hex id>.<field>'."""
+    def __init__(self):
+        self.en, self.th, self.th_quests = {}, {}, 0
+    def add(self, kind, oid, field, en, th=None):
+        k = '%s.%s.%s' % (kind, oid, field)
+        self.en[k] = en
+        if th: self.th[k] = th
+    def quest(self, q):
+        if not q.get('sub'): q['sub'] = quest_text_en.SUB.get(q['key']) or quest_text_en.auto(q)
+        oid, th = qid('quest', q['key']), q.get('th') or TT.QUESTS.get(q['key']) or TT.auto(q)
+        self.add('quest', oid, 'title', q['title'], th and th.get('t'))
+        if q.get('sub'): self.add('quest', oid, 'quest_subtitle', q['sub'], th and th.get('s'))
+        if q['desc']:
+            thd = None
+            if th and th.get('d'):
+                thd = list(th['d'])
+                extra = boss_guide_th.extra(q['key'])
+                if extra: thd += ['{@pagebreak}'] + extra
+            self.add('quest', oid, 'quest_desc', list(q['desc']), thd)
+        if th: self.th_quests += 1
+    def write(self):
+        os.makedirs(os.path.join(OUT, 'lang'), exist_ok=True)
+        for loc, table in (('en_us', self.en), ('th_th', self.th)):
+            out = ['{']
+            for k in sorted(table):
+                v = table[k]
+                out.append('\t%s: %s' % (k, '[%s]' % ', '.join(s(x) for x in v) if isinstance(v, list) else s(v)))
+            out += ['}', '']
+            with open(os.path.join(OUT, 'lang', loc + '.snbt'), 'w', encoding='utf-8') as f:
+                f.write('\n'.join(out))
+
 def write():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'chapters'))
     with open(os.path.join(OUT, 'data.snbt'), 'w', encoding='utf-8') as f:
         f.write('{\n\tdefault_autoclaim_rewards: "disabled"\n\tdefault_consume_items: false\n\tdefault_quest_disable_jei: false\n'
                 '\tdefault_quest_shape: "circle"\n\tdefault_reward_team: false\n\tdisable_gui: false\n\tgrid_scale: 0.5d\n'
-                '\ticon: %s\n\tlock_message: ""\n\tprogression_mode: "linear"\n\ttitle: "Dragonfall Kingdom"\n\tversion: 13\n}\n'
+                '\tfallback_locale: "en_us"\n\ticon: %s\n\tlock_message: ""\n\tprogression_mode: "linear"\n\tversion: 13\n}\n'
                 % item('iceandfire:dragon_skull_fire'))
     with open(os.path.join(OUT, 'chapter_groups.snbt'), 'w', encoding='utf-8') as f:
         f.write('{\n\tchapter_groups: [\n%s\n\t]\n}\n' % '\n'.join(
-            '\t\t{ id: %s, title: %s }' % (s(qid('group', g)), s(title)) for g, title in GROUPS))
+            '\t\t{ id: %s }' % s(qid('group', g)) for g, title in GROUPS))
+    lang = Lang()
+    lang.add('file', '0000000000000001', 'title', 'Dragonfall Kingdom', TT.FILE_TITLE)
+    for g, title in GROUPS:
+        lang.add('chapter_group', qid('group', g), 'title', title, TT.GROUPS.get(g))
     total = 0
     prev_final = {}
     for ci, ch in enumerate(CHAPTERS + SIDES):
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
                  '\tfilename: %s' % s(ch['file']), '\tgroup: %s' % s(qid('group', ch['group']) if ch.get('group') else ''), '\ticon: %s' % item(ch['icon']),
                  '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
-                 '\tsubtitle: [%s]' % s(ch['sub']), '\ttitle: %s' % s(ch['title']), '\tquests: [']
+                 '\tquests: [']
+        cid, cth = qid('chapter', ch['file']), TT.CHAPTERS.get(ch['file']) or ch.get('th') or (None, None)
+        lang.add('chapter', cid, 'title', ch['title'], cth[0])
+        lang.add('chapter', cid, 'chapter_subtitle', [ch['sub']], [cth[1]] if cth[1] else None)
         for q in ch['quests']:
             for d in q['deps']:
                 assert any(d == qq['key'] for c in CHAPTERS + SIDES for qq in c['quests']), d
@@ -668,12 +728,14 @@ def write():
             chain = ch.get('chain')
             if not q['deps'] and chain and prev_final.get(chain):  # act/era gate: first quest needs the previous chapter's final quest
                 deps.append(qid('quest', prev_final[chain]))
-            ql = ['\t\t{', '\t\t\tid: %s' % s(qid('quest', q['key'])), '\t\t\ttitle: %s' % s(q['title']),
+            ql = ['\t\t{', '\t\t\tid: %s' % s(qid('quest', q['key'])),
                   '\t\t\ticon: %s' % item(q['icon']), '\t\t\tx: %.1fd' % q['x'], '\t\t\ty: %.1fd' % q['y']]
             if q['shape']: ql.append('\t\t\tshape: %s' % s(q['shape']))
             if q.get('repeat'): ql.append('\t\t\tcan_repeat: true')
             if q.get('max_deps'): ql.append('\t\t\tmax_completable_dependents: %d' % q['max_deps'])
-            ql.append('\t\t\tdescription: [%s]' % ', '.join(s(d) for d in q['desc']))
+            if q.get('min_deps'): ql.append('\t\t\tmin_required_dependencies: %d' % q['min_deps'])
+            if q.get('hide_lines'): ql.append('\t\t\thide_dependency_lines: true')
+            lang.quest(q)
             ql.append('\t\t\tdependencies: [%s]' % ', '.join(s(d) for d in deps))
             ql.append('\t\t\ttasks: [%s]' % ', '.join(task_snbt(t, qid('task', q['key'], str(n)), q.get('consume', False)) for n, t in enumerate(q['tasks'])))
             ql.append('\t\t\trewards: [%s]' % ', '.join(reward_snbt(r, qid('reward', q['key'], str(n))) for n, r in enumerate(q['rewards'])))
@@ -684,7 +746,9 @@ def write():
         with open(os.path.join(OUT, 'chapters', ch['file'] + '.snbt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
         if ch.get('chain'): prev_final[ch['chain']] = ch['final']
+    lang.write()
     print('wrote %d chapters, %d quests -> %s' % (len(CHAPTERS) + len(SIDES), total, os.path.normpath(OUT)))
+    print('th_th: %d/%d quests translated' % (lang.th_quests, total))
     write_kubejs()
     write_hud_acts()
 

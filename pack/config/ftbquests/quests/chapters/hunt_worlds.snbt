@@ -1,0 +1,400 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hunt_worlds"
+	group: "76581968F62E459A"
+	icon: { count: 1, id: "minecraft:blaze_rod" }
+	id: "EE1DE0F976DD51F9"
+	order_index: 27
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5515711CBE1BCB5F"
+			icon: { count: 1, id: "minecraft:blaze_rod" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "3064171B69680E89", type: "checkmark" }]
+			rewards: [{ id: "EC8C1ACC9183ECDD", type: "xp", xp: 50 }]
+		}
+		{
+			id: "AC9B1D034FC37921"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "E6BC4D228BA80AA6", type: "kill", entity: "minecraft:ghast", value: 3L }]
+			rewards: [{ id: "1C5A0394BE586824", type: "xp", xp: 100 }]
+		}
+		{
+			id: "6910EE0728BFF3F4"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 3.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "6CD869A0EBE99CF3", type: "kill", entity: "minecraft:blaze", value: 5L }]
+			rewards: [{ id: "6074DF5939A48C38", type: "xp", xp: 100 }]
+		}
+		{
+			id: "732536B5FC29FD46"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 4.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "B78F2443A9F1E0A2", type: "kill", entity: "minecraft:wither_skeleton", value: 5L }]
+			rewards: [{ id: "009EDFEF24CB2A89", type: "xp", xp: 100 }]
+		}
+		{
+			id: "D157E44275C08D74"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 5.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "8E169FFECDFC96C2", type: "kill", entity: "minecraft:piglin_brute", value: 1L }]
+			rewards: [{ id: "D81E2544BA81182C", type: "xp", xp: 150 }]
+		}
+		{
+			id: "479E477B11B7FA91"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 6.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "9306F90C51F608CD", type: "kill", entity: "minecraft:hoglin", value: 3L }]
+			rewards: [{ id: "F667E2D9BA0CD7E2", type: "xp", xp: 100 }]
+		}
+		{
+			id: "4B0C844283ECF372"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 7.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "272F9E1C771C48AF", type: "kill", entity: "minecraft:shulker", value: 3L }]
+			rewards: [{ id: "0285ED1D91D39C7D", type: "xp", xp: 100 }]
+		}
+		{
+			id: "C15F883BDB655BDC"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 8.0d
+			y: -2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "EA60F06D20810CBF", type: "kill", entity: "deeperdarker:sculk_centipede", value: 3L }]
+			rewards: [{ id: "2A2B81664B3E34AF", type: "xp", xp: 100 }]
+		}
+		{
+			id: "ABBA1ED7707F202C"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "45950702B515422D", type: "kill", entity: "deeperdarker:sculk_leech", value: 5L }]
+			rewards: [{ id: "94DAA2915388B70D", type: "xp", xp: 100 }]
+		}
+		{
+			id: "5CBDE26FA50BC5CD"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 3.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "25ECD4E35056B320", type: "kill", entity: "deeperdarker:sculk_snapper", value: 3L }]
+			rewards: [{ id: "6A642C4109767032", type: "xp", xp: 100 }]
+		}
+		{
+			id: "EB51D6ECD96FB7EB"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 4.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "E9E45C3244DB3287", type: "kill", entity: "deeperdarker:shattered", value: 3L }]
+			rewards: [{ id: "9D74D4DBECCB05C7", type: "xp", xp: 100 }]
+		}
+		{
+			id: "F80C47EB48FA96DA"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 5.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "CC57B7E0335AAF45", type: "kill", entity: "deeperdarker:shriek_worm", value: 1L }]
+			rewards: [{ id: "1A3B44EE02EFEAE1", type: "xp", xp: 150 }]
+		}
+		{
+			id: "46EE0A3F3B4BF226"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 6.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "8B0B512A587EEFAD", type: "kill", entity: "undergarden:rotwalker", value: 5L }]
+			rewards: [{ id: "CE63E764E84A5DEE", type: "xp", xp: 100 }]
+		}
+		{
+			id: "A7FDCA0909FE3BDE"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 7.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "4ADD4046280B8D4A", type: "kill", entity: "undergarden:rotbeast", value: 1L }]
+			rewards: [{ id: "F173FC081A8FB4E7", type: "xp", xp: 150 }]
+		}
+		{
+			id: "A414295872EDF363"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 8.0d
+			y: -1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "FF214FE8AC26D44F", type: "kill", entity: "undergarden:nargoyle", value: 3L }]
+			rewards: [{ id: "8951B473C390255C", type: "xp", xp: 100 }]
+		}
+		{
+			id: "D7D569EC32404178"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "3932C8302C173632", type: "kill", entity: "undergarden:muncher", value: 3L }]
+			rewards: [{ id: "3F37C3B9BC2D6BC0", type: "xp", xp: 100 }]
+		}
+		{
+			id: "EC76757368ECC88B"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 3.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "ADEC53FD5B0252C7", type: "kill", entity: "undergarden:sploogie", value: 3L }]
+			rewards: [{ id: "AA383F38436F468A", type: "xp", xp: 100 }]
+		}
+		{
+			id: "ECD3774F999E135A"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 4.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "E0D54272C0EBD32D", type: "kill", entity: "aether:aechor_plant", value: 3L }]
+			rewards: [{ id: "1848EB5E9EA20A3F", type: "xp", xp: 100 }]
+		}
+		{
+			id: "2F9708DC1FF85DAA"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 5.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "6C6B1B74B49147DF", type: "kill", entity: "aether:zephyr", value: 3L }]
+			rewards: [{ id: "4E8345509114423A", type: "xp", xp: 100 }]
+		}
+		{
+			id: "0274C1524719E1BA"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 6.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "8560C2F064BA4EEF", type: "kill", entity: "aether:cockatrice", value: 3L }]
+			rewards: [{ id: "B3328C62CF4C9F4B", type: "xp", xp: 100 }]
+		}
+		{
+			id: "56E2D271440DF9EB"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 7.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "0F224C125BDF0771", type: "kill", entity: "aether:mimic", value: 1L }]
+			rewards: [{ id: "1A2AC7BACC02AB74", type: "xp", xp: 150 }]
+		}
+		{
+			id: "257E507F44E63FCD"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 8.0d
+			y: 0.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "AFC681712B6E424E", type: "kill", entity: "aether:sentry", value: 3L }]
+			rewards: [{ id: "73B6A49DD1CA7C52", type: "xp", xp: 100 }]
+		}
+		{
+			id: "EEF2644DF911AC3A"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "E5D4CDEF20D8AC84", type: "kill", entity: "deep_aether:venomite", value: 3L }]
+			rewards: [{ id: "7632E46FE768AD7B", type: "xp", xp: 100 }]
+		}
+		{
+			id: "A9632D737A8B8FC9"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 3.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "2B431BB9F4B9FFFB", type: "kill", entity: "cataclysm:ignited_revenant", value: 1L }]
+			rewards: [{ id: "328DA098A185B9E1", type: "xp", xp: 150 }]
+		}
+		{
+			id: "54FFB2D14069EEBB"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 4.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "3E06F27429FC9ACF", type: "kill", entity: "cataclysm:ignited_berserker", value: 1L }]
+			rewards: [{ id: "E5BF849B2EA34DFA", type: "xp", xp: 150 }]
+		}
+		{
+			id: "DC2BAA547A508692"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 5.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "7458E482573AAA88", type: "kill", entity: "cataclysm:deepling", value: 5L }]
+			rewards: [{ id: "C0300E86996FEB06", type: "xp", xp: 100 }]
+		}
+		{
+			id: "A87E0E2E01D6882D"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 6.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "D1E0DBE86DD796F1", type: "kill", entity: "cataclysm:deepling_brute", value: 1L }]
+			rewards: [{ id: "2EE49875415AA979", type: "xp", xp: 150 }]
+		}
+		{
+			id: "AB98AD8CAFE6B09A"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 7.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "66BC6035F5B38B36", type: "kill", entity: "cataclysm:coral_golem", value: 1L }]
+			rewards: [{ id: "5FCA821060B8397A", type: "xp", xp: 150 }]
+		}
+		{
+			id: "A4B40821CECCDA4A"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 8.0d
+			y: 1.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "55623FB1719D85AD", type: "kill", entity: "cataclysm:ender_golem", value: 1L }]
+			rewards: [{ id: "68D74F8AD8971129", type: "xp", xp: 150 }]
+		}
+		{
+			id: "B44A71A99255EBAA"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 2.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "62BB74E9DACE1F47", type: "kill", entity: "cataclysm:endermaptera", value: 3L }]
+			rewards: [{ id: "C553C9AFD0589628", type: "xp", xp: 100 }]
+		}
+		{
+			id: "44C25113ABB2490C"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 3.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "E2B01162374200ED", type: "kill", entity: "cataclysm:koboleton", value: 3L }]
+			rewards: [{ id: "D1888A5A9B24157A", type: "xp", xp: 100 }]
+		}
+		{
+			id: "1ABFCA55FFB35504"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 4.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "A07F17BA519E602B", type: "kill", entity: "cataclysm:draugr", value: 3L }]
+			rewards: [{ id: "C03E90F3C5445D9C", type: "xp", xp: 100 }]
+		}
+		{
+			id: "D10217C5E7B8D641"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 5.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "86394A989AE14B72", type: "kill", entity: "cataclysm:aptrgangr", value: 1L }]
+			rewards: [{ id: "D264BD74969FEA1D", type: "xp", xp: 150 }]
+		}
+		{
+			id: "D36BF2A5F429AA43"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 6.0d
+			y: 2.0d
+			hide_dependency_lines: true
+			dependencies: ["5515711CBE1BCB5F"]
+			tasks: [{ id: "FB4FF4E660223563", type: "kill", entity: "cataclysm:amethyst_crab", value: 1L }]
+			rewards: [{ id: "8941C4E95F0EC04A", type: "xp", xp: 150 }]
+		}
+		{
+			id: "DC662751FD0F4045"
+			icon: { count: 1, id: "minecraft:blaze_rod" }
+			x: 10.0d
+			y: -2.0d
+			shape: "diamond"
+			min_required_dependencies: 8
+			hide_dependency_lines: true
+			dependencies: ["AC9B1D034FC37921", "6910EE0728BFF3F4", "732536B5FC29FD46", "D157E44275C08D74", "479E477B11B7FA91", "4B0C844283ECF372", "C15F883BDB655BDC", "ABBA1ED7707F202C", "5CBDE26FA50BC5CD", "EB51D6ECD96FB7EB", "F80C47EB48FA96DA", "46EE0A3F3B4BF226", "A7FDCA0909FE3BDE", "A414295872EDF363", "D7D569EC32404178", "EC76757368ECC88B", "ECD3774F999E135A", "2F9708DC1FF85DAA", "0274C1524719E1BA", "56E2D271440DF9EB", "257E507F44E63FCD", "EEF2644DF911AC3A", "A9632D737A8B8FC9", "54FFB2D14069EEBB", "DC2BAA547A508692", "A87E0E2E01D6882D", "AB98AD8CAFE6B09A", "A4B40821CECCDA4A", "B44A71A99255EBAA", "44C25113ABB2490C", "1ABFCA55FFB35504", "D10217C5E7B8D641", "D36BF2A5F429AA43"]
+			tasks: [{ id: "7C7102A05FE2EB2A", type: "checkmark" }]
+			rewards: [{ id: "F59E74E553AB5514", type: "xp_levels", xp_levels: 5 }]
+		}
+		{
+			id: "C67BEBAFDC50CA42"
+			icon: { count: 1, id: "minecraft:blaze_rod" }
+			x: 10.0d
+			y: -0.8d
+			shape: "diamond"
+			min_required_dependencies: 16
+			hide_dependency_lines: true
+			dependencies: ["AC9B1D034FC37921", "6910EE0728BFF3F4", "732536B5FC29FD46", "D157E44275C08D74", "479E477B11B7FA91", "4B0C844283ECF372", "C15F883BDB655BDC", "ABBA1ED7707F202C", "5CBDE26FA50BC5CD", "EB51D6ECD96FB7EB", "F80C47EB48FA96DA", "46EE0A3F3B4BF226", "A7FDCA0909FE3BDE", "A414295872EDF363", "D7D569EC32404178", "EC76757368ECC88B", "ECD3774F999E135A", "2F9708DC1FF85DAA", "0274C1524719E1BA", "56E2D271440DF9EB", "257E507F44E63FCD", "EEF2644DF911AC3A", "A9632D737A8B8FC9", "54FFB2D14069EEBB", "DC2BAA547A508692", "A87E0E2E01D6882D", "AB98AD8CAFE6B09A", "A4B40821CECCDA4A", "B44A71A99255EBAA", "44C25113ABB2490C", "1ABFCA55FFB35504", "D10217C5E7B8D641", "D36BF2A5F429AA43"]
+			tasks: [{ id: "28C12D71FE9C1B22", type: "checkmark" }]
+			rewards: [{ id: "E74E960596104224", type: "xp_levels", xp_levels: 10 }]
+		}
+		{
+			id: "19420340C06252B5"
+			icon: { count: 1, id: "minecraft:blaze_rod" }
+			x: 10.0d
+			y: 0.5d
+			shape: "diamond"
+			min_required_dependencies: 25
+			hide_dependency_lines: true
+			dependencies: ["AC9B1D034FC37921", "6910EE0728BFF3F4", "732536B5FC29FD46", "D157E44275C08D74", "479E477B11B7FA91", "4B0C844283ECF372", "C15F883BDB655BDC", "ABBA1ED7707F202C", "5CBDE26FA50BC5CD", "EB51D6ECD96FB7EB", "F80C47EB48FA96DA", "46EE0A3F3B4BF226", "A7FDCA0909FE3BDE", "A414295872EDF363", "D7D569EC32404178", "EC76757368ECC88B", "ECD3774F999E135A", "2F9708DC1FF85DAA", "0274C1524719E1BA", "56E2D271440DF9EB", "257E507F44E63FCD", "EEF2644DF911AC3A", "A9632D737A8B8FC9", "54FFB2D14069EEBB", "DC2BAA547A508692", "A87E0E2E01D6882D", "AB98AD8CAFE6B09A", "A4B40821CECCDA4A", "B44A71A99255EBAA", "44C25113ABB2490C", "1ABFCA55FFB35504", "D10217C5E7B8D641", "D36BF2A5F429AA43"]
+			tasks: [{ id: "853A0322B7A910F1", type: "checkmark" }]
+			rewards: [{ id: "E01D8EBC99DC20EB", type: "xp_levels", xp_levels: 15 }]
+		}
+		{
+			id: "E5057488F3B4094D"
+			icon: { count: 1, id: "minecraft:blaze_rod" }
+			x: 10.0d
+			y: 1.8d
+			shape: "hexagon"
+			min_required_dependencies: 33
+			hide_dependency_lines: true
+			dependencies: ["AC9B1D034FC37921", "6910EE0728BFF3F4", "732536B5FC29FD46", "D157E44275C08D74", "479E477B11B7FA91", "4B0C844283ECF372", "C15F883BDB655BDC", "ABBA1ED7707F202C", "5CBDE26FA50BC5CD", "EB51D6ECD96FB7EB", "F80C47EB48FA96DA", "46EE0A3F3B4BF226", "A7FDCA0909FE3BDE", "A414295872EDF363", "D7D569EC32404178", "EC76757368ECC88B", "ECD3774F999E135A", "2F9708DC1FF85DAA", "0274C1524719E1BA", "56E2D271440DF9EB", "257E507F44E63FCD", "EEF2644DF911AC3A", "A9632D737A8B8FC9", "54FFB2D14069EEBB", "DC2BAA547A508692", "A87E0E2E01D6882D", "AB98AD8CAFE6B09A", "A4B40821CECCDA4A", "B44A71A99255EBAA", "44C25113ABB2490C", "1ABFCA55FFB35504", "D10217C5E7B8D641", "D36BF2A5F429AA43"]
+			tasks: [{ id: "2DA988B5B18E1EE8", type: "checkmark" }]
+			rewards: [{ id: "C8C9233CDCF123C1", type: "xp_levels", xp_levels: 25 }]
+		}
+	]
+}
