@@ -1,4 +1,4 @@
-# PLAN-20261213-03 — เพิ่มมอดกล่องเก็บของ Sophisticated Storage
+# PLAN-20261217-01 — เพิ่มมอดกล่องเก็บของ Sophisticated Storage
 
 สถานะ: built
 วันที่: 2026-12-13
@@ -69,3 +69,4 @@ branch: `claude/project-thread-nff09x` (แยกจาก `dev/sacottish` 0.14.
 - `tools/agent_check.sh origin/dev/sacottish` ผ่าน
 - ยังต้องตรวจในเกม: คราฟหีบ/อัปเกรด, Storage Controller + Link เปิดดูของรวมได้, หีบขึ้น contraption ของ Create
 - 2026-12-17: ผู้ใช้สั่งรวมเข้าเวอร์ชันเดียวกับ kingdoms addon: merge `origin/claude/project-thread-517jou` (kingdoms.37), version → 0.14.0-kingdoms.38
+- 2026-12-17: เปลี่ยน ID จาก PLAN-20261213-03 เป็น PLAN-20261217-01 (ID ชนกับแผนถนนเข้าตึกบน branch kingdoms)
