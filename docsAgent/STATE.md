@@ -14,7 +14,8 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261217-01 | เพิ่มมอดชุด ★ จาก Ambient Odyssey 14 มอด + dep 4 + Create addon 4 (ไม่เอา Lootr, ตัด Reliquified) | draft | claude/project-thread-71k8qv | Claude | 2026-12-17 |
+| PLAN-20261217-02 | อัปเดต Relics 0.10 → 0.12 (beta) + Reliquified ISS (ประเมินผลกระทบ) | draft | claude/project-thread-71k8qv | Claude | 2026-12-17 |
+| PLAN-20261217-01 | เพิ่มมอดชุด ★ จาก Ambient Odyssey 14 มอด + dep 4 + Create addon 4 + CQA + อัปเดตย่อย 14 มอด (ไม่เอา Lootr) | draft | claude/project-thread-71k8qv | Claude | 2026-12-17 |
 | PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point + อาวุธ/เวทจาก Ambient Odyssey | draft | dev/sacottish (build บน claude/**) | Claude | 2026-12-18 |
 | PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
 | PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
