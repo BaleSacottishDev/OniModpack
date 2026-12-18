@@ -6,6 +6,10 @@
 ServerEvents.tags('item', event => {
   event.remove('create:upright_on_belt', 'createbionics:replete_item')
   event.remove('c:raw_materials/jade', 'iss_magicfromtheeast:raw_jade')
+  // Deeper and Darker: Spellbooks 1.3.3 tags 'darkermagic:whispers_staff', but the item is 'whisper_staff'.
+  // The missing entry breaks minecraft:enchantable/equippable (and c:enchantables, which includes it).
+  event.remove('minecraft:enchantable/equippable', 'darkermagic:whispers_staff')
+  event.add('minecraft:enchantable/equippable', 'darkermagic:whisper_staff')
 })
 
 // Medieval Buildings' structure biome tags (has_structure/tower, fort, house_1, house_2) list Terralith,
