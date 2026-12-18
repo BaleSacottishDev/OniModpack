@@ -4,7 +4,7 @@
 
 | ข้อ | ทำอะไร | ผ่านเมื่อ |
 |---|---|---|
-| A1 | `/summon legendary_monsters:frostbitten_golem` | บอสขยับและโจมตี ตัวใหญ่กว่าม็อบปกติ |
+| A1 | `/summon legendary_monsters:cloud_golem` | บอสขยับและโจมตี ตัวใหญ่กว่าม็อบปกติ |
 | A2 | `/summon archaion:last_of_deepslate` | มี particle ของ AAA Particles และไม่เด้ง |
 | A3 | `/summon cataclysm:ignited_revenant` และ `/summon iceandfire:hydra` | เลือดมากกว่าปกติ (มี scaling ตามจำนวนผู้เล่น) |
 | B1 | `/summon unusualend:enderblob_queen` | บอสโผล่และสู้ได้ |
