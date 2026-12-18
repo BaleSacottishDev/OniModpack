@@ -1130,7 +1130,7 @@ hash = "06ed6d03259097cff623de2dc86db2d71d7a4a8924552d5c27c597af0cd80c3c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
-hash = "feafc8b6a65eef37944e867e028896f20e4f85af2e2e7be241388a1cf8de38ec"
+hash = "11e2d2c4b546d1baff8723e1beea81ba1bcc77586f19a28783b814d033799755"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_origin.js"
@@ -1627,11 +1627,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "0d1d768a7a6b9d623e3e72299ff495b20196b8c9b685cd973b1a5664c3650f29"
+hash = "844d5edaf8ff19e081e1cee4760009172d4743417b252b744e9748d01fd9bc5b"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "9ba96d114fb6811362e496d63daa381bdb92dff832523bda7e710defee4f6230"
+hash = "6d04358ae9b0795df576efef52e89958b30bb120f7386a04563ad8c93055e66b"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
