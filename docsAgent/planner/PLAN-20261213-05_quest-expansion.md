@@ -1,6 +1,6 @@
 # PLAN-20261213-05 — ขยายเควส รางวัล skill point และอาวุธ/เวทจาก Ambient Odyssey
 
-สถานะ: testing (0.15.0 PR #29; approved โดย Sacottish 2026-12-18 01:14 น.; 0.15.1 รางวัล/BP ยังไม่ build)
+สถานะ: testing (0.15.1 = 0.15.0 รวม dev/sacottish kingdoms.42, PR #29; approved โดย Sacottish 2026-12-18 01:14 น.; รางวัล/BP เลื่อนเป็น 0.15.2 ยังไม่ build)
 วันที่: 2026-12-13
 ผู้ขอ: Sacottish
 branch: แผนอยู่ใน `dev/sacottish` (คนขอ 2026-12-18) งาน build ทำบน branch `claude/**` ที่แตกจาก `dev/sacottish` แล้วเปิด PR เข้า `dev/sacottish` (เดิมร่างไว้บน `claude/project-thread-17xeib` จาก main 0.12.5)
