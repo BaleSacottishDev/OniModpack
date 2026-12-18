@@ -75,3 +75,4 @@ v0.14.0-kingdoms.44 Sodium back to 0.8.13 (0.8.15 needs Veil 4.5.3, Sable bundle
 v0.14.0-kingdoms.45 Relics 0.12.14 + Reliquified ISS, boss coin payout fix
 v0.14.0-kingdoms.46 fix Reliquified relics:relics tag typo
 v0.14.0-kingdoms.47 boss coin payout fix
+v0.14.0-kingdoms.48 Create Cardan Shafts + Aeronautics Landing Legs

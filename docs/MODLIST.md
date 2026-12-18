@@ -1,6 +1,6 @@
 # Mod list
 
-261 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+263 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -40,7 +40,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
 | [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.5.0+mc1.21.1-neoforge | both | modrinth |
 
-## Create addons (37)
+## Create addons (39)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -81,6 +81,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Sophisticated Backpacks Create Integration](https://modrinth.com/project/s85zLEDe) | P3pp3rF1y | ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้ | 1.21.1-0.2.3.194 | both | modrinth |
 | [Sophisticated Storage Create Integration](https://modrinth.com/project/MJ0hdevs) | P3pp3rF1y | ใช้หีบ Sophisticated บน contraption และเรือเหาะของ Create ได้ | 1.21.1-0.1.25.260 | both | modrinth |
 | [Create: Blocks & Bogies](https://modrinth.com/project/j4ARnQwY) | WeidosOddities | ล้อและโบกี้รถไฟ Create หลายแบบ | 1.0.8-1.21.1 | both | modrinth |
+| [Create Cardan Shafts](https://www.curseforge.com/projects/1546625) | ben_r | เพลาข้อต่อ (cardan) ส่งแรงหมุนระหว่างยาน Sable/Aeronautics กับบล็อกที่ไม่ได้อยู่แนวเดียวกัน | 0.1.6 | both | curseforge |
+| [Create Aeronautics: Landing Legs](https://www.curseforge.com/projects/1735173) | SenDeliver | ขาลงจอดพับเก็บได้สำหรับยาน Aeronautics ช่วยให้จอดบนพื้นได้มั่นคง | 1.0.0 | both | curseforge |
 
 ## Aeronautics / Sable addons (13)
 
