@@ -225,6 +225,7 @@ public final class KingdomCommands {
             if (!s.ecoReady) Economy.init(s, def);
             src.sendSuccess(() -> Component.translatable("cmd.dragonfall_kingdoms.info_eco", Economy.treasuryBand(s, def),
                     Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material")), s.satisfaction, s.taxRate), false);
+            src.sendSuccess(() -> Seasons.line(src.getServer(), data, s).append(" (food " + s.food + "/" + Economy.cap(s) + ", pop " + s.population + ")"), false);
             for (KingdomsData.Event ev : s.events) {
                 Economy.EventKind k = Economy.EventKind.of(ev.kind);
                 if (k == null) continue;

@@ -31,7 +31,7 @@
 ปิดงาน
 - [x] T9: bump `0.14.0-kingdoms.33`, เพิ่มบรรทัดใน `ci/client-test.txt`, docs/KINGDOMS.md
 - [x] T10: `tools/agent_check.sh` ผ่าน, push, CI build + client test, test script
-- [ ] T11: หลังผู้ใช้ทดสอบผ่าน: เปิด PR รวม kingdoms.24-33 จาก `claude/project-thread-517jou` เข้า `dev/sacottish` (PLAN-20261213-04 T4)
+- [x] T11 (PR #27 เปิด 2026-12-15, งานเข้า dev/sacottish ผ่าน PR #28 2026-12-17): หลังผู้ใช้ทดสอบผ่าน: เปิด PR รวม kingdoms.24-33 จาก `claude/project-thread-517jou` เข้า `dev/sacottish` (PLAN-20261213-04 T4)
 
 ## ไฟล์ที่จะแตะ
 

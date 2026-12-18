@@ -48,7 +48,11 @@ public final class Caravans {
                 KingdomDef a = all.get(i), b = all.get(j);
                 if (a.isHorde() || b.isHorde() || data.caravans.size() >= 6) continue;
                 if (Diplomacy.stance(data, a.id(), b.id()) == Diplomacy.Stance.HOSTILE) continue;
-                if (rnd.nextDouble() >= KConfig.CARAVAN_CHANCE.get()) continue;
+                // round C: a blizzard closes the roads, high taxes halve trade
+                if (Economy.has(data.state(a.id()), Economy.EventKind.BLIZZARD) || Economy.has(data.state(b.id()), Economy.EventKind.BLIZZARD)) continue;
+                double chance = KConfig.CARAVAN_CHANCE.get();
+                if (data.state(a.id()).taxRate > 120 || data.state(b.id()).taxRate > 120) chance /= 2;
+                if (rnd.nextDouble() >= chance) continue;
                 boolean ab = rnd.nextBoolean();
                 start(server, data, ab ? a : b, ab ? b : a);
             }

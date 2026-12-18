@@ -493,6 +493,7 @@ public final class Boards {
                 .line(t("treasury", Economy.treasuryBand(s, def)))
                 .line(t("stocks", Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material"))))
                 .line(t("mood", s.satisfaction, s.taxRate))
+                .line(Seasons.line(player.server, data, s))
                 .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)))
                 .line(t("tier_line", Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier), s.tier));
         if (foe != null) ov.line(t("at_war", foe.name()).withStyle(ChatFormatting.RED));
@@ -501,6 +502,17 @@ public final class Boards {
         ov.side(t("side_you")).item(new ItemStack(Items.NAME_TAG), t("you", st.label(), rep));
         if (pk.service > 0) ov.item(new ItemStack(Items.EXPERIENCE_BOTTLE), t("services", pk.service));
         town.add(ov.done("town", actions));
+        // market prices of the town's food right now (round C: they follow the season and the stock)
+        E market = new E("market", t("market")).tag(Seasons.current(server).label()).line(t("market_desc"));
+        market.side(t("side_market"));
+        for (KingdomDef.Trade tr : def.trades()) {
+            if (!"food".equals(tr.tag()) || market.items.size() >= 4) continue;
+            Item item = BuiltInRegistries.ITEM.getOptional(tr.item()).orElse(null);
+            if (item == null) continue;
+            int price = tr.buy() ? Economy.buyPrice(s, tr, st) : Economy.sellPrice(s, tr, st);
+            market.item(new ItemStack(item, Math.max(1, Math.min(99, tr.count()))), t(tr.buy() ? "market_buy" : "market_sell", price, tr.price()));
+        }
+        town.add(market.done("town", actions));
         if (hall && def.joinable()) {
             if (st.ordinal() < Status.CITIZEN.ordinal()) {
                 town.add(new E("citizen", t("join")).tag(t("tag_rep", KConfig.REP_CITIZEN.get()))
