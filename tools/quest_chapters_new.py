@@ -269,10 +269,10 @@ def build(Q, C, I, K, A, B, S, XP, LV, IT):
               "Iron's Spells 'n Spellbooks and its add-ons", "Iron's Spells 'n Spellbooks และ addon", 'irons_spellbooks:gold_spell_book', 'world',
               ['Spells live on scrolls. Inscribe them into a spell book, hold the book in a curios slot and cast with the spell wheel',
                'Mana grows with armor and rings. Each school has a rune, an upgrade orb and its own gear',
-               'The Kingdom 3 chapter also makes Arcane Essence with Create machines'],
+               'The first row here makes Arcane Essence and ink with Create machines'],
               ['เวทอยู่บน scroll จารึกลงสมุดเวท ใส่สมุดในช่อง curios แล้วร่ายด้วยวงล้อเวท',
                'มานาเพิ่มจากชุดเกราะและแหวน แต่ละสำนักมีรูน Upgrade Orb และอุปกรณ์ของตัวเอง',
-               'บทอาณาจักร 3 ยังทำ Arcane Essence ด้วยเครื่องจักร Create ได้'], magic)
+               'แถวแรกของบทนี้ทำ Arcane Essence และหมึกด้วยเครื่องจักร Create'], magic)
 
     # ---------------------------------------------------------------- Food and Farming
     def dish(iid, mod, name, th_note, xp=100):
@@ -307,11 +307,11 @@ def build_guide(Q, C, I, XP, IT):
     pages = [
      ('guide_book', 'How This Book Works', 'minecraft:book', 'The quest book', 'สมุดเควส', 'วิธีใช้สมุดเล่มนี้',
       ['The five &6Acts&r are the main story. Bosses come in a fixed order: the next one opens when the one before it is down. The dragon hunt is optional and open at any time',
-       'Side chapters (bounties, market, races, armory, exploration, kingdom) are optional and give rewards along the way',
+       'Side chapters (bounties, market, races, armory, exploration, building) are optional and give rewards along the way',
        'Each quest has a short line under its title. Quests with a second page have a guide: turn the page with the arrow at the bottom',
        'Change your game language to Thai to read the quests in Thai'],
       ['&6Act&r ทั้งห้าคือเส้นเรื่องหลัก บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า ส่วนการล่ามังกรไม่บังคับและทำได้ทุกเมื่อ',
-       'บทเสริม (ค่าหัว ตลาด เผ่า คลังอาวุธ สำรวจ อาณาจักร) ไม่บังคับ และให้รางวัลระหว่างทาง',
+       'บทเสริม (ค่าหัว ตลาด เผ่า คลังอาวุธ สำรวจ สายสร้าง) ไม่บังคับ และให้รางวัลระหว่างทาง',
        'ทุกเควสมีคำอธิบายสั้น ๆ ใต้ชื่อ เควสที่มีหน้าสองจะมีคู่มือ พลิกหน้าด้วยลูกศรด้านล่าง',
        'ตั้งภาษาเกมเป็นภาษาไทยเพื่ออ่านเควสเป็นภาษาไทย']),
      ('guide_team', 'Play Together', 'minecraft:player_head', 'Teams share quests', 'ทีมแบ่งความคืบหน้าเควส', 'เล่นด้วยกัน',
@@ -359,9 +359,9 @@ def build_guide(Q, C, I, XP, IT):
       ['มิติอื่นถูกผนึกจนกว่าคุณจะจบ Act ก่อนหน้า: Undergarden และ Otherside หลัง Act 2, Nether และ Aether หลัง Act 3, อวกาศและ End หลัง Act 4']),
      ('guide_kingdoms', 'Kingdoms of the Realm', 'minecolonies:blockhuttownhall', 'NPC kingdoms and your colony', 'อาณาจักร NPC และอาณานิคมของคุณ', 'อาณาจักรแห่งแผ่นดิน',
       ['NPC kingdoms already rule parts of the world: trade, swear in, fight their wars (Kingdoms of the Realm chapter)',
-       'You can also found your own colony with MineColonies (Kingdom chapters). Both are optional'],
+       'You can also found your own colony with MineColonies (the Colony chapters). Both are optional'],
       ['อาณาจักร NPC ครองบางส่วนของโลกอยู่แล้ว: ค้าขาย สาบานตน ร่วมสงคราม (บทอาณาจักรแห่งแผ่นดิน)',
-       'คุณยังตั้งอาณานิคมของตัวเองด้วย MineColonies ได้ (บทอาณาจักร) ทั้งสองอย่างไม่บังคับ']),
+       'คุณยังตั้งอาณานิคมของตัวเองด้วย MineColonies ได้ (บทสายสร้าง) ทั้งสองอย่างไม่บังคับ']),
      ('guide_keys', 'Useful Keys', 'minecraft:tripwire_hook', 'Default key bindings', 'ปุ่มลัดเริ่มต้น', 'ปุ่มที่ควรรู้',
       ['K skills, Z X C Y race skills, U Recruits commands, N drink blood (vampires), G dodge roll, J summon familiar',
        'If two keys clash, open Options > Controls > Key Binds and press Reset'],

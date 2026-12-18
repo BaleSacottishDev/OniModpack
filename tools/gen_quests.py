@@ -80,7 +80,7 @@ def D(dim): return ('dimension', dim)
 def TH(level):  # MineColonies Town Hall level gate (checked by the player)
     return Q('th%d' % level, 'Town Hall Level %d' % level, 'minecolonies:blockhuttownhall',
              ['Upgrade your Town Hall to level %d, then press the checkmark' % level,
-              'The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done'], [C()], [LV(level * 2)])
+              'A bigger Town Hall lets every other building reach a higher level'], [C()], [LV(level * 2)])
 
 # =====================================================================================
 # MAIN STORY: adventure and boss hunting. Five acts in a fixed boss order (tools/quest_linear.py) plus the optional dragon hunt, each opens when the previous act's
@@ -96,7 +96,7 @@ CHAPTERS = [
   Q('welcome', 'Welcome to Dragonfall Kingdom', 'minecraft:filled_map',
     ['Dragons rule the skies, the old kingdoms have fallen and monsters roam the land', '',
      'Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them', '',
-     'Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way', '',
+     'Building is optional and open from the start: the Colony chapters (MineColonies, soldiers) and the Technology chapters (Create, airships, power, space) do not depend on each other', '',
      'Press the checkmark to begin'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
   Q('origin', 'Choose Your Race', 'neoorigins:orb_of_origin',
     ['When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing',
@@ -273,14 +273,14 @@ CHAPTERS.append(act('boss_hunt', 'Act 5: The End of Days', 'cataclysm:witherite_
 
 # =====================================================================================
 # SIDE LINE: the kingdom (optional). These chapters keep their own chain:
-# each opens when the previous kingdom chapter's final quest is done.
+# (v0.17.0: regrouped by tools/quest_building.py into one chapter per system; none gates another)
 # =====================================================================================
 def era(file, title, icon, sub, quests, final_key):
     return dict(file=file, title=title, icon=icon, sub=sub, quests=quests, final=final_key, chain='kingdom', side=True)
 
 KINGDOM = [
  era('era1_founding', 'Kingdom 1: The Founding (Optional)', 'minecolonies:supplycampdeployer', 'Side line: settle down and build your first village', [
-  Q('supply', 'Supply Camp', 'minecolonies:supplycampdeployer', ['Optional kingdom line: craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony',
+  Q('supply', 'Supply Camp', 'minecolonies:supplycampdeployer', ['Optional colony line: craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony',
     'A colony gives you a safe home base, guards, food and gear while you adventure'],
     [I('minecolonies:supplycampdeployer')], [XP(100)], ['welcome'], 0, 0, 'gear'),
   Q('townhall', 'Town Hall', 'minecolonies:blockhuttownhall', ['The heart of the kingdom. Place it and name your colony'],
@@ -301,7 +301,7 @@ KINGDOM = [
   Q('alloy', 'Andesite Alloy', 'create:andesite_alloy', ['The basic material for everything in Create'], [I('create:andesite_alloy', 16)], [XP(100)], [], 0, 0, 'gear'),
   Q('wheel', 'Power from the River', 'create:water_wheel', ['A water wheel or windmill is your first rotational power'], [I('create:water_wheel')], [IT('create:shaft', 16), XP(100)], ['alloy'], 2, 0),
   Q('press', 'Mechanical Press', 'create:mechanical_press', ['Used to make iron sheets'], [I('create:mechanical_press'), I('create:iron_sheet', 8)], [XP(150)], ['wheel'], 4, -1),
-  Q('mixer', 'Mixer', 'create:mechanical_mixer', ['Mixer + Basin mix all kinds of recipes, including the magic recipes of the next era'], [I('create:mechanical_mixer'), I('create:basin')], [XP(150)], ['wheel'], 4, 1),
+  Q('mixer', 'Mixer', 'create:mechanical_mixer', ['Mixer + Basin mix all kinds of recipes, including Arcane Essence for your spells'], [I('create:mechanical_mixer'), I('create:basin')], [XP(150)], ['wheel'], 4, 1),
   Q('millstone', 'Millstone', 'create:millstone', ['Grinds ores and plants'], [I('create:millstone')], [XP(100)], ['wheel'], 2, 2),
   Q('belt', 'Conveyor Belts', 'create:belt_connector', ['Your first logistics system'], [I('create:belt_connector', 8)], [XP(100)], ['press'], 6, -1),
   Q('blaze', 'Blaze Burner', 'create:blaze_burner', ['Heats up a Basin'], [I('create:blaze_burner')], [XP(200)], ['mixer'], 6, 1),
@@ -352,10 +352,10 @@ KINGDOM = [
   Q('electric_done', 'The Kingdom Lights Up', 'create_new_age:basic_motor', ['Every district of the kingdom has power. Press the checkmark when ready'], [I('create_new_age:basic_motor', 2), C()], [LV(10)], ['diesel', 'magnet', 'university2'], 8, 0, 'hexagon'),
  ], 'electric_done'),
  era('era8_space', 'Kingdom 7: The Space Age (Optional)', 'creatingspace:rocket_engine', 'Creating Space: the kingdom reaches for the stars', [
-  Q('space_intro', 'Dreaming of the Stars', 'creatingspace:rocket_engineer_table', ['The kingdom\'s final chapter: build a rocket with Create and travel to the Moon and Mars', 'Start with a Rocket Engineer Table to design engines'],
+  Q('space_intro', 'Dreaming of the Stars', 'creatingspace:rocket_engineer_table', ['The far end of the technology line: build a rocket with Create and travel to the Moon and Mars', 'Start with a Rocket Engineer Table to design engines'],
     [I('creatingspace:rocket_engineer_table')], [XP(300)], [], 0, 0, 'gear'),
   Q('oxygen', 'Liquid Oxygen', 'creatingspace:air_liquefier', ['An Air Liquefier turns air into liquid oxygen. Store it in a Create Fluid Tank, then press the checkmark'], [I('creatingspace:air_liquefier'), C()], [XP(300)], ['space_intro'], 2, -1),
-  Q('fuel', 'Rocket Fuel', 'creatingspace:mechanical_electrolyzer', ['A Mechanical Electrolyzer makes liquid hydrogen (using power from Era 7). Store it in a tank, then press the checkmark'], [I('creatingspace:mechanical_electrolyzer'), C()], [XP(300)], ['space_intro'], 2, 1),
+  Q('fuel', 'Rocket Fuel', 'creatingspace:mechanical_electrolyzer', ['A Mechanical Electrolyzer makes liquid hydrogen (it needs electricity: see Electricity and Oil). Store it in a tank, then press the checkmark'], [I('creatingspace:mechanical_electrolyzer'), C()], [XP(300)], ['space_intro'], 2, 1),
   Q('engine', 'Rocket Engine', 'creatingspace:rocket_engine', ['Design and assemble a rocket engine'], [I('creatingspace:rocket_engine')], [XP(400)], ['oxygen', 'fuel'], 4, 0),
   Q('suit', 'Spacesuit', 'creatingspace:basic_spacesuit_helmet', ['A spacesuit and an oxygen backtank'],
     [I('creatingspace:basic_spacesuit_helmet'), I('creatingspace:basic_spacesuit_leggings'), I('creatingspace:basic_spacesuit_boots'), I('creatingspace:copper_oxygen_backtank')], [XP(300)], ['space_intro'], 2, 3),
@@ -673,9 +673,25 @@ import quest_chapters_new
 SIDES = SIDES + quest_chapters_new.build(Q, C, I, K, A, B, S, XP, LV, IT)
 CHAPTERS.insert(0, quest_chapters_new.build_guide(Q, C, I, XP, IT))  # Start Here, first in the book (not part of the act chain)
 
-GROUPS = [('early', 'Early Game'), ('mid', 'Mid Game'), ('late', 'Late Game'), ('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('kingdom', 'Kingdom (Optional)')]
+GROUPS = [('early', 'Early Game'), ('mid', 'Mid Game'), ('late', 'Late Game'), ('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('building', 'Building: Colony and Technology (Optional)')]
 FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'
-for c in KINGDOM: c['group'] = 'kingdom'
+
+# ---- the building line (PLAN-20261218-02): Kingdom 1-7 regrouped into one chapter per system, none gates another ----
+# Done after add_economy so the old quests keep the rewards (and reward ids) they already had.
+import quest_building
+_old_keys = {q['key'] for c in KINGDOM for q in c['quests']}
+BUILDING, _used = quest_building.build(KINGDOM, CHAPTERS + SIDES, Q, C, I, XP)
+_magic = next(c for c in SIDES if c['file'] == 'magic_spells')
+_prev = 'magic_spells_intro'
+for _n, _k in enumerate(quest_building.MAGIC):  # Iron's Spells quests of the old Kingdom 3: a row above the checklist
+    _q = next(q for c in KINGDOM for q in c['quests'] if q['key'] == _k)
+    _q['deps'], _q['x'], _q['y'] = [_prev], 2 + _n, -4
+    _magic['quests'].append(_q)
+    _prev = _k
+assert _old_keys - _used == set(quest_building.MAGIC), sorted(_old_keys - _used - set(quest_building.MAGIC))
+_at = CHAPTERS.index(KINGDOM[0])
+CHAPTERS[:] = [c for c in CHAPTERS if c not in KINGDOM]
+CHAPTERS[_at:_at] = BUILDING
 
 # ---- dimension locks: a dimension opens once the act before it is done (KubeJS, dragonfall_dimension_lock.js) ----
 DIM_LOCKS = [  # (dimension id or 'namespace:*', quest key that opens it)

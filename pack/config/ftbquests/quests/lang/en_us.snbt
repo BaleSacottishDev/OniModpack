@@ -1,36 +1,30 @@
 {
 	chapter.0BDD25FBD1BEF98A.chapter_subtitle: ["Become a vampire or hunt them: every vampire is a Vampirism vampire"]
 	chapter.0BDD25FBD1BEF98A.title: "Side Chapter: Bloodline of the Night"
-	chapter.16E3B0F55954677F.chapter_subtitle: ["Creating Space: the kingdom reaches for the stars"]
-	chapter.16E3B0F55954677F.title: "Kingdom 7: The Space Age (Optional)"
 	chapter.218C118490AA02AE.chapter_subtitle: ["Your race, your allies and your enemies in a fantasy sci-fi world"]
 	chapter.218C118490AA02AE.title: "Side Chapter: Races and Factions"
 	chapter.3331E374101510CD.chapter_subtitle: ["Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times, rise to nobility, defend, fight their wars or take a throne"]
 	chapter.3331E374101510CD.title: "Side Chapter: Kingdoms of the Realm"
-	chapter.3337BC25E93F7FD2.chapter_subtitle: ["Steam power, trains and trade"]
-	chapter.3337BC25E93F7FD2.title: "Kingdom 4: Steam and Rail (Optional)"
+	chapter.360250BCC2EE6FD3.chapter_subtitle: ["Rotational power, your first machines and moving items"]
+	chapter.360250BCC2EE6FD3.title: "Technology: Create Basics"
 	chapter.36BC07F1975DC0ED.chapter_subtitle: ["Iron's Spells 'n Spellbooks and its add-ons"]
 	chapter.36BC07F1975DC0ED.title: "Magic and Spells"
 	chapter.3DD424E22B345CB4.chapter_subtitle: ["Vanilla and Biomes O' Plenty biomes"]
 	chapter.3DD424E22B345CB4.title: "Biome Explorer: The Overworld"
 	chapter.4A8E2C35E49876BF.chapter_subtitle: ["The final bosses: Cataclysm, the End and your own shadow"]
 	chapter.4A8E2C35E49876BF.title: "Act 5: The End of Days | Netherite or dragonsteel + Mythic gear"
-	chapter.4AB4A9BDCF09BBA4.chapter_subtitle: ["Electricity, oil and heavy industry"]
-	chapter.4AB4A9BDCF09BBA4.title: "Kingdom 6: The Electric Age (Optional)"
 	chapter.72480A3D04D5EBF1.chapter_subtitle: ["Spell towers, beast caves, crypts and cult hideouts"]
 	chapter.72480A3D04D5EBF1.title: "Ruins: Mage Towers and Monster Lairs"
 	chapter.763EDF41F20C7088.chapter_subtitle: ["Night monsters, the restless dead, illagers and rogue mages"]
 	chapter.763EDF41F20C7088.title: "Bestiary: Things in the Dark"
-	chapter.7C21464219E94E41.chapter_subtitle: ["Create Aeronautics: take to the skies"]
-	chapter.7C21464219E94E41.title: "Kingdom 5: The Age of Airships (Optional)"
+	chapter.7BD000706BD2C91F.chapter_subtitle: ["Villager Recruits, currency and the NPC kingdoms"]
+	chapter.7BD000706BD2C91F.title: "Colony: Army and Rule"
 	chapter.846D6C1B3CCE7BF3.chapter_subtitle: ["Repeatable hunts and deliveries that pay coins"]
 	chapter.846D6C1B3CCE7BF3.title: "Bounty Board"
 	chapter.8601A18D09AB786B.chapter_subtitle: ["Dungeons, crypts, castles and towns from many mods"]
 	chapter.8601A18D09AB786B.title: "Ruins: Old Roads and Lost Places"
 	chapter.896AACF808585A26.chapter_subtitle: ["The Aether above, the Nether below"]
 	chapter.896AACF808585A26.title: "Act 4: Fire and Sky | Enchanted diamond or netherite + Epic gear"
-	chapter.8A574750C3F2D0A7.chapter_subtitle: ["Create meets the magic of Iron's Spells"]
-	chapter.8A574750C3F2D0A7.title: "Kingdom 3: Brass and Arcana (Optional)"
 	chapter.8CD9177649CD5313.chapter_subtitle: ["Nether, End, Aether, Undergarden and the Otherside"]
 	chapter.8CD9177649CD5313.title: "Biome Explorer: Other Worlds"
 	chapter.96A1C542CB785D23.chapter_subtitle: ["Ice and Fire: slay the three dragon kinds whenever you feel ready"]
@@ -47,21 +41,27 @@
 	chapter.C4148E87696A0EFA.title: "Side Chapter: Armory, Magic and Companions"
 	chapter.C914B361FCD59426.chapter_subtitle: ["Myths, sea monsters, vampires and the wild"]
 	chapter.C914B361FCD59426.title: "Bestiary: Legendary Beasts"
-	chapter.CA0D08A347FF4E37.chapter_subtitle: ["Your first Create machines"]
-	chapter.CA0D08A347FF4E37.title: "Kingdom 2: The Age of Cogs (Optional)"
+	chapter.CAB3E6ECE7B252A9.chapter_subtitle: ["Create Aeronautics: lift, thrust, steering and landing"]
+	chapter.CAB3E6ECE7B252A9.title: "Technology: Airships"
+	chapter.CD25D39E420AE536.chapter_subtitle: ["Creating Space: rockets, the Moon and Mars"]
+	chapter.CD25D39E420AE536.title: "Technology: Space"
 	chapter.CF96B048882A141A.chapter_subtitle: ["A short tour of the pack: read it once and you are ready"]
 	chapter.CF96B048882A141A.title: "Start Here"
 	chapter.D0314E3940BA3055.chapter_subtitle: ["Find your feet, your race and your first dungeons"]
 	chapter.D0314E3940BA3055.title: "Act 1: The Wanderer | Iron armor"
-	chapter.D82F858A4FE820E6.chapter_subtitle: ["Side line: settle down and build your first village"]
-	chapter.D82F858A4FE820E6.title: "Kingdom 1: The Founding (Optional)"
+	chapter.D10E41AB3359F96F.chapter_subtitle: ["Current, motors, oil and nuclear power"]
+	chapter.D10E41AB3359F96F.title: "Technology: Electricity and Oil"
+	chapter.D41684DC5A9D2A6C.chapter_subtitle: ["MineColonies: from a supply camp to a town that runs itself"]
+	chapter.D41684DC5A9D2A6C.title: "Colony: Build a Town"
+	chapter.DDB90B503315DC71.chapter_subtitle: ["Smart machines, packages, steam power and trains"]
+	chapter.DDB90B503315DC71.title: "Technology: Brass, Steam and Rail"
 	chapter.EC695A96FEB0BCF0.chapter_subtitle: ["The great dungeons and towers of the world"]
 	chapter.EC695A96FEB0BCF0.title: "Ruins: When Dungeons Arise"
 	chapter.EE1DE0F976DD51F9.chapter_subtitle: ["The Nether, the End, the Aether, the Undergarden, the Otherside and Cataclysm minions"]
 	chapter.EE1DE0F976DD51F9.title: "Bestiary: Beyond the Portals"
 	chapter.F86FC54733383EBC.chapter_subtitle: ["Farmer's Delight and its add-ons: cook, farm and stay warm"]
 	chapter.F86FC54733383EBC.title: "Food and Farming"
-	chapter_group.677703DE3AC0BD9E.title: "Kingdom (Optional)"
+	chapter_group.57690735B767071A.title: "Building: Colony and Technology (Optional)"
 	chapter_group.76581968F62E459A.title: "Exploration and Bestiary"
 	chapter_group.7AD2791A2D1C5F1D.title: "Late Game"
 	chapter_group.9CF4D28CC04FC46D.title: "Bounties and Market"
@@ -84,6 +84,9 @@
 	quest.0274C1524719E1BA.title: "Cockatrice"
 	quest.0371E0FE8AA27394.quest_desc: ["Make an Apple Pie (Farmer's Delight)"]
 	quest.0371E0FE8AA27394.title: "an Apple Pie"
+	quest.03BF6C628A31AF7F.quest_desc: ["Brews potions for the colony"]
+	quest.03BF6C628A31AF7F.quest_subtitle: "Knowledge"
+	quest.03BF6C628A31AF7F.title: "Alchemist Tower"
 	quest.042023051874B57F.quest_desc: ["Find and step inside: Taoist House (Magic From The East). Explorer's Compass: search \"taoist_house\""]
 	quest.042023051874B57F.title: "Taoist House"
 	quest.046803FAE6CE705B.quest_desc: ["Find and step inside: Vampire Altar (Vampirism). Explorer's Compass: search \"vampire_altar\""]
@@ -136,6 +139,9 @@
 	quest.0C0B828D1AA99EE7.title: "Shellback"
 	quest.0C13ABFE473FBEBB.quest_desc: ["Defeat Dread Lich (Ice and Fire)"]
 	quest.0C13ABFE473FBEBB.title: "Dread Lich"
+	quest.0C90F2BD14596414.quest_desc: ["Raises the happiness of the whole colony"]
+	quest.0C90F2BD14596414.quest_subtitle: "Knowledge"
+	quest.0C90F2BD14596414.title: "Mystical Site"
 	quest.0D053F0E9A9B2822.quest_desc: ["Visit the Deep Frozen Ocean biome (Minecraft). Nature's Compass can find it"]
 	quest.0D053F0E9A9B2822.title: "Deep Frozen Ocean"
 	quest.0D3EB6EBCAD0CFA2.quest_desc: ["Inscribe spell scrolls into a spell book (Iron's Spells)"]
@@ -151,13 +157,22 @@
 	quest.0E4ADBF35EE39C9F.quest_desc: ["The Illagers (Illager Invasion) are the main enemy on land, with Firecallers, Necromancers and Sorcerers", "Defeat 5 Marauders"]
 	quest.0E4ADBF35EE39C9F.quest_subtitle: "Hunt 5 Marauders"
 	quest.0E4ADBF35EE39C9F.title: "Shadow of the Illager Empire"
+	quest.0E4B1ABBE4205BFC.quest_desc: ["Cuts logs and stone, and fells trees"]
+	quest.0E4B1ABBE4205BFC.quest_subtitle: "Processing"
+	quest.0E4B1ABBE4205BFC.title: "Mechanical Saw"
 	quest.0E5FCC9946A22BA6.quest_desc: ["Make Chicken Soup (Farmer's Delight)"]
 	quest.0E5FCC9946A22BA6.title: "Chicken Soup"
+	quest.0F5AA6F48284A988.quest_desc: ["Charges items and zaps whatever stands on it"]
+	quest.0F5AA6F48284A988.quest_subtitle: "Wiring"
+	quest.0F5AA6F48284A988.title: "Tesla Coil"
 	quest.0FDF942487C734FE.quest_desc: ["Airships carry you, your loot and your cannons to far-away lairs and dragon nests", "Open JEI and browse the Create Aeronautics / Simulated categories"]
 	quest.0FDF942487C734FE.quest_subtitle: "Start of the airship age"
 	quest.0FDF942487C734FE.title: "Why Fly?"
 	quest.103F3F119DE37151.quest_desc: ["Visit the Dead Forest biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.103F3F119DE37151.title: "Dead Forest"
+	quest.10497D050DFE12AA.quest_desc: ["Create: Enchantment Industry: grinds enchantments back into experience"]
+	quest.10497D050DFE12AA.quest_subtitle: "Enchanting"
+	quest.10497D050DFE12AA.title: "Mechanical Grindstone"
 	quest.1060B9993C9158F4.quest_desc: ["Mix Copper + Zinc in a heated Mixer"]
 	quest.1060B9993C9158F4.quest_subtitle: "Copper + Zinc"
 	quest.1060B9993C9158F4.title: "Brass"
@@ -166,10 +181,19 @@
 	quest.10DD2F808569245A.quest_desc: ["Your first logistics system"]
 	quest.10DD2F808569245A.quest_subtitle: "Your first logistics"
 	quest.10DD2F808569245A.title: "Conveyor Belts"
+	quest.10E1330933A1F756.quest_desc: ["Honey and honeycomb"]
+	quest.10E1330933A1F756.quest_subtitle: "Food"
+	quest.10E1330933A1F756.title: "Apiary"
 	quest.114E2154167C70EA.quest_desc: ["Visit the Flower Forest biome (Minecraft). Nature's Compass can find it"]
 	quest.114E2154167C70EA.title: "Flower Forest"
 	quest.116B4088FEA91D76.quest_desc: ["Visit the Mushroom Fields biome (Minecraft). Nature's Compass can find it"]
 	quest.116B4088FEA91D76.title: "Mushroom Fields"
+	quest.125CD2F7E48196D1.quest_desc: ["Set how hard the engines push"]
+	quest.125CD2F7E48196D1.quest_subtitle: "Steering"
+	quest.125CD2F7E48196D1.title: "Throttle Lever"
+	quest.12B1D2745CCD5173.quest_desc: ["Sorts and balances items across belts"]
+	quest.12B1D2745CCD5173.quest_subtitle: "Smart logistics"
+	quest.12B1D2745CCD5173.title: "Brass Tunnel"
 	quest.13265FB1D5A1775A.quest_desc: ["Find and step inside: Bandit Village (When Dungeons Arise). Explorer's Compass: search \"bandit_village\""]
 	quest.13265FB1D5A1775A.title: "Bandit Village"
 	quest.13582F9B92A8CA25.quest_desc: ["Level up with an Altar of Inspiration: fill it with blood and use it at night"]
@@ -191,6 +215,9 @@
 	quest.169982703F677906.title: "Nightmare"
 	quest.16DDAA98DD0B7934.quest_desc: ["Make Steak and Potatoes (Farmer's Delight)"]
 	quest.16DDAA98DD0B7934.title: "Steak and Potatoes"
+	quest.17462DAC67F34659.quest_desc: ["Hire 5 recruits with emeralds, then press the checkmark"]
+	quest.17462DAC67F34659.quest_subtitle: "Command"
+	quest.17462DAC67F34659.title: "Your First Squad"
 	quest.1753F379A445F45A.quest_desc: ["Defeat Ignis and bring back an Ignitium Ingot", "", "&6&lNext: &rBetween Heaven and Hell", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBurning Arena in Nether Wastes. &aThrow the Eye of Flame (quest reward of \"Two Worlds\")&r", "&6&lFight: &rHis shield blocks hits from the front: &areflect his blue Abyss Fireballs back at him 3 times&r (hit them with a sword) to break it. His hits burn away armor, so do not stand and trade", "&6&lBring: &rFire Resistance, a shield, netherite armor, golden apples"]
 	quest.1753F379A445F45A.quest_subtitle: "Boss: Ignis"
 	quest.1753F379A445F45A.title: "Ignis, the Flame Knight"
@@ -202,6 +229,9 @@
 	quest.180219582FEEA39A.quest_desc: ["A component of advanced generators"]
 	quest.180219582FEEA39A.quest_subtitle: "Layered Magnet"
 	quest.180219582FEEA39A.title: "Electromagnets"
+	quest.1804C2C3920E1E43.quest_desc: ["Stores electricity for later"]
+	quest.1804C2C3920E1E43.quest_subtitle: "Wiring"
+	quest.1804C2C3920E1E43.title: "Accumulator"
 	quest.1838A1AB4A60433D.quest_desc: ["Pull every gem out of an item and keep them"]
 	quest.1838A1AB4A60433D.title: "Sigil of Withdrawal"
 	quest.18D739E181D6FC22.quest_desc: ["A spacesuit and an oxygen backtank"]
@@ -217,12 +247,21 @@
 	quest.19FCC425C75B9246.title: "The Ancient Remnant of the Desert"
 	quest.1ABFCA55FFB35504.quest_desc: ["Defeat 3 Draugr (L_Ender's Cataclysm)"]
 	quest.1ABFCA55FFB35504.title: "Draugr"
+	quest.1AC10CCEB46DF936.quest_desc: ["Pork for the cook"]
+	quest.1AC10CCEB46DF936.quest_subtitle: "Food"
+	quest.1AC10CCEB46DF936.title: "Swineherd's Hut"
+	quest.1AEEF1D74E267073.quest_desc: ["Keeps a stock level and orders crafting on its own"]
+	quest.1AEEF1D74E267073.quest_subtitle: "Packages"
+	quest.1AEEF1D74E267073.title: "Factory Gauge"
 	quest.1B13EAF325A4CFEB.quest_desc: ["Defeat Mutant Enderman (Mutant Monsters)"]
 	quest.1B13EAF325A4CFEB.title: "Mutant Enderman"
 	quest.1B26DA3EA90BB08F.quest_desc: ["Defeat 3 Wraith (The Graveyard)"]
 	quest.1B26DA3EA90BB08F.title: "Wraith"
 	quest.1B3267464BCCBB96.quest_desc: ["Find and step inside: Impaled Icebreaker (Iron's Spells). Explorer's Compass: search \"impaled_icebreaker\""]
 	quest.1B3267464BCCBB96.title: "Impaled Icebreaker"
+	quest.1B5C0A4DD3FCC32A.quest_desc: ["Stores fluids. Stack them for a bigger tank"]
+	quest.1B5C0A4DD3FCC32A.quest_subtitle: "Fluids"
+	quest.1B5C0A4DD3FCC32A.title: "Fluid Tank"
 	quest.1C1FEAE0015F6F8B.quest_desc: ["Find and step inside: Illusioner Shack (Friends&Foes). Explorer's Compass: search \"illusioner_shack\""]
 	quest.1C1FEAE0015F6F8B.title: "Illusioner Shack"
 	quest.1CF4F0AFFFD592AC.quest_desc: ["Find and step inside: Stronghold (YUNG's Better Strongholds). Explorer's Compass: search \"stronghold\""]
@@ -243,6 +282,9 @@
 	quest.1E3C3C108468EDB6.quest_desc: ["Complete 9 of the 37 quests in this chapter"]
 	quest.1E3C3C108468EDB6.quest_subtitle: "Milestone"
 	quest.1E3C3C108468EDB6.title: "Bestiary: Things in the Dark: 25%"
+	quest.1E66FC756DC342F5.quest_desc: ["Mounted archers"]
+	quest.1E66FC756DC342F5.quest_subtitle: "Soldiers"
+	quest.1E66FC756DC342F5.title: "Nomads"
 	quest.1ED4B77510420736.quest_desc: ["Good food heals more, fills you for longer and gives buffs. Survive also makes hot meals warm you up and cold drinks cool you down", "Crops grow by season (Serene Seasons): plant what the season allows, or farm in a greenhouse"]
 	quest.1ED4B77510420736.quest_subtitle: "Farmer's Delight and its add-ons: cook, farm and stay warm"
 	quest.1ED4B77510420736.title: "Food and Farming"
@@ -270,6 +312,9 @@
 	quest.2232F17EEFE24AB6.title: "Skeleton Thrasher"
 	quest.2261A01592F76074.quest_desc: ["Find and step inside: Creeping Crypt (Dungeons and Taverns). Explorer's Compass: search \"creeping_crypt\""]
 	quest.2261A01592F76074.title: "Creeping Crypt"
+	quest.22A3CFFD1D3BE991.quest_desc: ["More beds mean more citizens: build a Residence"]
+	quest.22A3CFFD1D3BE991.quest_subtitle: "Citizens"
+	quest.22A3CFFD1D3BE991.title: "Residence"
 	quest.251C4463110D5D4D.quest_desc: ["Defeat Alchemist (Illager Invasion)"]
 	quest.251C4463110D5D4D.title: "Alchemist"
 	quest.25659983838AE26F.quest_desc: ["Upgrade orbs add a bonus to armor (Arcane Anvil) (Iron's Spells)"]
@@ -288,6 +333,9 @@
 	quest.2744D6EC1078C1F9.quest_desc: ["Wear a chestplate made from Obsidiceratops horns", "", "&7Optional: the main story does not need this quest&r"]
 	quest.2744D6EC1078C1F9.quest_subtitle: "Armor from Obsidiceratops horns"
 	quest.2744D6EC1078C1F9.title: "Obsidian Spike Armor"
+	quest.2758B16270437384.quest_desc: ["Shows where the ship is heading"]
+	quest.2758B16270437384.quest_subtitle: "Steering"
+	quest.2758B16270437384.title: "Navigation Table"
 	quest.279965BAB97FB1C4.quest_desc: ["Visit the Origin Valley biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.279965BAB97FB1C4.title: "Origin Valley"
 	quest.2812499B9BF87B55.quest_desc: ["Abyss spells from the Leviathan (Cataclysm: Spellbooks)"]
@@ -312,12 +360,18 @@
 	quest.2AE8A5F70C175292.quest_desc: ["A high-tier magic metal"]
 	quest.2AE8A5F70C175292.quest_subtitle: "A high-tier magic metal"
 	quest.2AE8A5F70C175292.title: "Zenalite of the Stars"
+	quest.2AF652205907B426.quest_desc: ["Drops items straight down"]
+	quest.2AF652205907B426.quest_subtitle: "Moving items"
+	quest.2AF652205907B426.title: "Chute"
 	quest.2B053A9EC67ED81B.quest_desc: ["Craft a Steel Bastard Sword (Better Combat gives it wide sweeps that hit several targets)"]
 	quest.2B053A9EC67ED81B.quest_subtitle: "Steel Bastard Sword"
 	quest.2B053A9EC67ED81B.title: "Two-Handed Sword"
 	quest.2B276E99340CF1BD.quest_desc: ["Garlic hurts vampires. Grow or find Garlic"]
 	quest.2B276E99340CF1BD.quest_subtitle: "Garlic"
 	quest.2B276E99340CF1BD.title: "Garlic Harvest"
+	quest.2B400E705D98B198.quest_desc: ["Children learn here and grow into better workers"]
+	quest.2B400E705D98B198.quest_subtitle: "Citizens"
+	quest.2B400E705D98B198.title: "School"
 	quest.2B88553CBD0A66AD.quest_desc: ["Defeat the Netherite Monstrosity in the Soul Black Smith", "", "&6&lNext: &rGauntlet", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSoul Forge (blackstone) in the Nether. &aThrow the Eye of Monstrous (quest reward of \"Two Worlds\")&r", "&6&lStart: &rIt sleeps in a lava alcove and wakes when you get close", "&6&lFight: &r600 HP. It heals by draining nearby lava: drag it away from lava. At low HP it goes berserk", "&6&lBring: &rFire Resistance potions (lots), diamond or netherite armor"]
 	quest.2B88553CBD0A66AD.quest_subtitle: "Boss: Netherite Monstrosity"
 	quest.2B88553CBD0A66AD.title: "The Netherite Monstrosity"
@@ -329,6 +383,9 @@
 	quest.2D14F9C71D3A6ABF.quest_desc: ["Mount a Create Big Cannons cannon on your airship, then press the checkmark"]
 	quest.2D14F9C71D3A6ABF.quest_subtitle: "Create Big Cannons"
 	quest.2D14F9C71D3A6ABF.title: "Ship Cannons"
+	quest.2D43B24EBA928F95.quest_desc: ["Connects a storage to your logistics network"]
+	quest.2D43B24EBA928F95.quest_subtitle: "Packages"
+	quest.2D43B24EBA928F95.title: "Stock Link"
 	quest.2D8AB073CF7A930D.quest_desc: ["Find and step inside: Catacombs (Iron's Spells). Explorer's Compass: search \"catacombs\""]
 	quest.2D8AB073CF7A930D.title: "Catacombs"
 	quest.2E3D0DC0A2F4A9A2.quest_desc: ["Defeat Advanced Vampire (Vampirism)"]
@@ -339,8 +396,17 @@
 	quest.2E82D279D49093C6.quest_desc: ["The realm has started telling stories about you. Press the checkmark to continue your journey", "", "&6&lNext: &rBeyond the Roads"]
 	quest.2E82D279D49093C6.quest_subtitle: "End of Act 1"
 	quest.2E82D279D49093C6.title: "A Name Among Heroes"
+	quest.2E8877A110CE1C7F.quest_desc: ["Smelts stone, bricks and glass"]
+	quest.2E8877A110CE1C7F.quest_subtitle: "Materials"
+	quest.2E8877A110CE1C7F.title: "Stone Smeltery"
 	quest.2EAA0579E86916A2.quest_desc: ["Defeat Cyclops (Ice and Fire)"]
 	quest.2EAA0579E86916A2.title: "Cyclops"
+	quest.2EAF43A3C9FCD18F.quest_desc: ["Enchants items on a Blaze Burner"]
+	quest.2EAF43A3C9FCD18F.quest_subtitle: "Enchanting"
+	quest.2EAF43A3C9FCD18F.title: "Blaze Enchanter"
+	quest.2EBF3C644488FADA.quest_desc: ["Slower shots that hit harder"]
+	quest.2EBF3C644488FADA.quest_subtitle: "Soldiers"
+	quest.2EBF3C644488FADA.title: "Crossbowmen"
 	quest.2EEED96AA7FB2FB2.quest_desc: ["Dragons rule the sky over most of the world. Whenever you feel ready, take it back", "Hunt the three elemental dragons and forge Dragonsteel", "{@pagebreak}", "&6&lDragon Guide&r", "The dragon hunt is optional and open from the start: dragons roam most of the world, so hunt one whenever you feel ready", "Young dragons (stage 1-2) are much easier than adults. Any dragon of the right element counts for the slay quests", "Nature's Compass finds the right biome: deserts (fire), snowy lands (ice), badlands and savannas (lightning)", "Dragonsteel is made in a Dragonforge powered by a dragon's breath (see JEI and the Bestiary). A tamed dragon makes this easy, so grab an egg from a nest and start raising it early", "", "&6&lGear&r", "Netherite or Dragonbone armor, a strong bow or crossbow, Fire Resistance for fire dragons, golden apples"]
 	quest.2EEED96AA7FB2FB2.quest_subtitle: "Optional, any time"
 	quest.2EEED96AA7FB2FB2.title: "Dragon Hunting Season"
@@ -357,8 +423,8 @@
 	quest.3115190E5FDE2040.quest_desc: ["Take a sealed letter from a town hall notice board to a notice board of another kingdom (one a day)", "Both kingdoms like you better, and they like each other a little better too"]
 	quest.3115190E5FDE2040.quest_subtitle: "Carry letters between kingdoms"
 	quest.3115190E5FDE2040.title: "Envoy"
-	quest.319B8AB813C9FD45.quest_desc: ["Upgrade your Town Hall to level 5, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
-	quest.319B8AB813C9FD45.quest_subtitle: "Gate to the next era"
+	quest.319B8AB813C9FD45.quest_desc: ["Upgrade your Town Hall to level 5, then press the checkmark", "A bigger Town Hall lets every other building reach a higher level"]
+	quest.319B8AB813C9FD45.quest_subtitle: "Town Hall"
 	quest.319B8AB813C9FD45.title: "Town Hall Level 5"
 	quest.31AC44E59BC59924.quest_desc: ["A fallen dwarf village is ruled by its undead king. Lay him to rest", "", "&6&lNext: &rThe Undergarden", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAbandoned (undead) dwarf villages deep underground", "&6&lFight: &rHe calls skeleton guards and grows stronger after summoning: kill the guards fast. Jump over or back off from his ground shockwave", "&6&lBring: &rMythril or diamond armor, Smite on your weapon"]
 	quest.31AC44E59BC59924.quest_subtitle: "Boss: Skeleton Dwarf King"
@@ -370,6 +436,9 @@
 	quest.32F514DEC612EA68.quest_desc: ["Complete 18 of the 36 quests in this chapter"]
 	quest.32F514DEC612EA68.quest_subtitle: "Milestone"
 	quest.32F514DEC612EA68.title: "Food and Farming: 50%"
+	quest.3318012A31015BEC.quest_desc: ["Sugar cane, cactus, bamboo and more"]
+	quest.3318012A31015BEC.quest_subtitle: "Food"
+	quest.3318012A31015BEC.title: "Plantation"
 	quest.33BD1DD11C359755.quest_desc: ["Defeat 3 Stymphalian Bird (Ice and Fire)"]
 	quest.33BD1DD11C359755.title: "Stymphalian Bird"
 	quest.3460CB94DF59A45A.quest_desc: ["The strongest metal in the realm"]
@@ -379,7 +448,7 @@
 	quest.34710DDEB68E44C8.title: "Lightning Rune"
 	quest.349A9FE0DC6FB21B.quest_desc: ["Find and step inside: Blood Cultist Hut (Discerning the Eldritch). Explorer's Compass: search \"blood_cultist_hut\""]
 	quest.349A9FE0DC6FB21B.title: "Blood Cultist Hut"
-	quest.349B358030A2F3F5.quest_desc: ["The five &6Acts&r are the main story. Bosses come in a fixed order: the next one opens when the one before it is down. The dragon hunt is optional and open at any time", "Side chapters (bounties, market, races, armory, exploration, kingdom) are optional and give rewards along the way", "Each quest has a short line under its title. Quests with a second page have a guide: turn the page with the arrow at the bottom", "Change your game language to Thai to read the quests in Thai"]
+	quest.349B358030A2F3F5.quest_desc: ["The five &6Acts&r are the main story. Bosses come in a fixed order: the next one opens when the one before it is down. The dragon hunt is optional and open at any time", "Side chapters (bounties, market, races, armory, exploration, building) are optional and give rewards along the way", "Each quest has a short line under its title. Quests with a second page have a guide: turn the page with the arrow at the bottom", "Change your game language to Thai to read the quests in Thai"]
 	quest.349B358030A2F3F5.quest_subtitle: "The quest book"
 	quest.349B358030A2F3F5.title: "How This Book Works"
 	quest.34A749474A842202.quest_desc: ["Kill 15 Pillagers", "&7Repeatable: hand in again as often as you like&r"]
@@ -405,6 +474,9 @@
 	quest.37DF02855689D3C1.title: "Mechanical Press"
 	quest.37E7C54378F3B284.quest_desc: ["Visit the Bayou biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.37E7C54378F3B284.title: "Bayou"
+	quest.386D95828773E615.quest_desc: ["A defended gate for your walls"]
+	quest.386D95828773E615.quest_subtitle: "Defense"
+	quest.386D95828773E615.title: "Gatehouse"
 	quest.38D7950BC846244B.quest_desc: ["Find and step inside: Ship (Medieval Buildings). Explorer's Compass: search \"ship\""]
 	quest.38D7950BC846244B.title: "Ship"
 	quest.3999B923FEFD2274.quest_desc: ["Find and step inside: Spider Dungeon (YUNG's Better Dungeons). Explorer's Compass: search \"spider_dungeon\""]
@@ -412,7 +484,7 @@
 	quest.39BAC3FFA4969C88.quest_desc: ["Price: 1 Cog", "&7Repeatable: buy as often as you like&r"]
 	quest.39BAC3FFA4969C88.quest_subtitle: "Price: 1 Cog"
 	quest.39BAC3FFA4969C88.title: "Golden Apple"
-	quest.3AB709CBFC164331.quest_desc: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way", "", "Press the checkmark to begin", "", "&6&lNext: &rChoose Your Race", "{@pagebreak}", "&6&lBoss Guide&r", "", "Every boss quest has a &eBoss Guide&r on its second page: where the boss lives, how to start the fight, what to watch out for and what to bring. Turn the page with the arrow at the bottom", "", "&6&lFinding bosses&r", "&aExplorer's Compass&r (reward below): open it and type a structure name in the search box, for example \"yeti\" or \"sandworm\". It points to the nearest one", "&aNature's Compass&r (reward below): finds biomes, handy for dragon nests", "Act intro quests also give you locator items (Cataclysm Eyes, Soul Stars, a Void Lily). Throw an Eye like an Eye of Ender: it flies toward the boss and is not used up", "", "&6&lGeneral tips&r", "Many bosses do not heal if you walk away, so you can retreat, heal and come back. The guide warns you about the ones that do", "Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear"]
+	quest.3AB709CBFC164331.quest_desc: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building is optional and open from the start: the Colony chapters (MineColonies, soldiers) and the Technology chapters (Create, airships, power, space) do not depend on each other", "", "Press the checkmark to begin", "", "&6&lNext: &rChoose Your Race", "{@pagebreak}", "&6&lBoss Guide&r", "", "Every boss quest has a &eBoss Guide&r on its second page: where the boss lives, how to start the fight, what to watch out for and what to bring. Turn the page with the arrow at the bottom", "", "&6&lFinding bosses&r", "&aExplorer's Compass&r (reward below): open it and type a structure name in the search box, for example \"yeti\" or \"sandworm\". It points to the nearest one", "&aNature's Compass&r (reward below): finds biomes, handy for dragon nests", "Act intro quests also give you locator items (Cataclysm Eyes, Soul Stars, a Void Lily). Throw an Eye like an Eye of Ender: it flies toward the boss and is not used up", "", "&6&lGeneral tips&r", "Many bosses do not heal if you walk away, so you can retreat, heal and come back. The guide warns you about the ones that do", "Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear"]
 	quest.3AB709CBFC164331.quest_subtitle: "Your adventure starts here"
 	quest.3AB709CBFC164331.title: "Welcome to Dragonfall Kingdom"
 	quest.3C3AF58C956E7EEE.quest_desc: ["Big factories need steam"]
@@ -441,6 +513,12 @@
 	quest.3EC5770FC80999FE.title: "Food and Farming: 25%"
 	quest.3F2E8BB64B783CBC.quest_desc: ["Visit the Jungle biome (Minecraft). Nature's Compass can find it"]
 	quest.3F2E8BB64B783CBC.title: "Jungle"
+	quest.4031B528B9507DC1.quest_desc: ["A mechanical hand: places blocks and uses items"]
+	quest.4031B528B9507DC1.quest_subtitle: "Processing"
+	quest.4031B528B9507DC1.title: "Deployer"
+	quest.403A08F1F6F2D4D5.quest_desc: ["Order anything in your network from one place"]
+	quest.403A08F1F6F2D4D5.quest_subtitle: "Packages"
+	quest.403A08F1F6F2D4D5.title: "Stock Ticker"
 	quest.40AF63AFCAB70776.quest_desc: ["Upgrade spell books and imbue spells into weapons (Iron's Spells)"]
 	quest.40AF63AFCAB70776.title: "Arcane Anvil"
 	quest.40C5411DD43080D0.quest_desc: ["Kill 5 Shulkers", "&7Repeatable: hand in again as often as you like&r"]
@@ -465,10 +543,16 @@
 	quest.41452D0E0D28DCB1.title: "The Last Hunt"
 	quest.4150332DEA25DE33.quest_desc: ["Find and step inside: Labyrinth (Illager Invasion). Explorer's Compass: search \"labyrinth\""]
 	quest.4150332DEA25DE33.title: "Labyrinth"
+	quest.4198192B309F14B9.quest_desc: ["Fast cavalry for open ground"]
+	quest.4198192B309F14B9.quest_subtitle: "Soldiers"
+	quest.4198192B309F14B9.title: "Horsemen"
 	quest.41BDD10ABB1A79FE.quest_desc: ["Visit the Bamboo Jungle biome (Minecraft). Nature's Compass can find it"]
 	quest.41BDD10ABB1A79FE.title: "Bamboo Jungle"
 	quest.41FEEB70D0341615.quest_desc: ["Find and step inside: Nether Keep (Dungeons and Taverns). Explorer's Compass: search \"nether_keep\""]
 	quest.41FEEB70D0341615.title: "Nether Keep"
+	quest.42B7C65706BF5D82.quest_desc: ["Carries rotation between parts that move against each other"]
+	quest.42B7C65706BF5D82.quest_subtitle: "Drive train"
+	quest.42B7C65706BF5D82.title: "Cardan Shaft"
 	quest.42E770E3EC3697E2.quest_desc: ["Make a Monster Cake (Dungeons' Delight)"]
 	quest.42E770E3EC3697E2.title: "a Monster Cake"
 	quest.42F00694CAEE57A4.quest_desc: ["Challenge the chieftain of the sun", "", "&6&lNext: &rSkor, the Yeti", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rOn the throne in the middle of an Umvuthana Grove", "&6&lFight: &rClear his warriors first. Step out of the glowing sun spots on the ground (Sunstrike). When he charges a big glow (Supernova), run far away", "&6&lBring: &rFire Resistance potions, a bow, iron or diamond armor"]
@@ -483,13 +567,19 @@
 	quest.4403C441BB05F86E.title: "End Wilds"
 	quest.442AC2920B908101.quest_desc: ["Visit the Golden Grove biome (Deep Aether). Nature's Compass can find it"]
 	quest.442AC2920B908101.title: "Golden Grove"
-	quest.4443AAEB8C057ADD.quest_desc: ["Upgrade your Town Hall to level 2, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
-	quest.4443AAEB8C057ADD.quest_subtitle: "Gate to the next era"
+	quest.4443AAEB8C057ADD.quest_desc: ["Upgrade your Town Hall to level 2, then press the checkmark", "A bigger Town Hall lets every other building reach a higher level"]
+	quest.4443AAEB8C057ADD.quest_subtitle: "Town Hall"
 	quest.4443AAEB8C057ADD.title: "Town Hall Level 2"
 	quest.447C7BEF59F7A2E8.quest_desc: ["Upgrade or reroll one affix at a time"]
 	quest.447C7BEF59F7A2E8.title: "Augmenting Table"
 	quest.44C25113ABB2490C.quest_desc: ["Defeat 3 Koboleton (L_Ender's Cataclysm)"]
 	quest.44C25113ABB2490C.title: "Koboleton"
+	quest.4527C6AB904C2250.quest_desc: ["Sell goods to other players for coins"]
+	quest.4527C6AB904C2250.quest_subtitle: "Currency"
+	quest.4527C6AB904C2250.title: "Vendor"
+	quest.453553A8D283385F.quest_desc: ["Program a contraption: turn, wait, turn back"]
+	quest.453553A8D283385F.quest_subtitle: "Parts"
+	quest.453553A8D283385F.title: "Sequenced Gearshift"
 	quest.4601C521BF73730F.quest_desc: ["Make a Keg (Brewin' and Chewin')"]
 	quest.4601C521BF73730F.title: "a Keg"
 	quest.4613D13D44C5FBDF.quest_desc: ["Aquamirae: the mother of the Ice Maze", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and luck-based&r", "&6&lWhere: &rShe can appear with Anglerfish while you swim through the Ice Maze. No summon item: explore more of the maze for more chances", "&6&lFight: &rBuild a small platform of stone (she breaks ice). Hit her as she rises out of the water", "&6&lBring: &rWater Breathing, golden apples"]
@@ -498,9 +588,12 @@
 	quest.462377D11A709C82.quest_desc: ["A Farmer and a Restaurant (Cook)"]
 	quest.462377D11A709C82.quest_subtitle: "Farmer and Cook"
 	quest.462377D11A709C82.title: "Feeding the People"
-	quest.465602137D1ECB80.quest_desc: ["Spells live on scrolls. Inscribe them into a spell book, hold the book in a curios slot and cast with the spell wheel", "Mana grows with armor and rings. Each school has a rune, an upgrade orb and its own gear", "The Kingdom 3 chapter also makes Arcane Essence with Create machines"]
+	quest.465602137D1ECB80.quest_desc: ["Spells live on scrolls. Inscribe them into a spell book, hold the book in a curios slot and cast with the spell wheel", "Mana grows with armor and rings. Each school has a rune, an upgrade orb and its own gear", "The first row here makes Arcane Essence and ink with Create machines"]
 	quest.465602137D1ECB80.quest_subtitle: "Iron's Spells 'n Spellbooks and its add-ons"
 	quest.465602137D1ECB80.title: "Magic and Spells"
+	quest.46A1849561981E8F.quest_desc: ["Turns your build into a ship that really moves"]
+	quest.46A1849561981E8F.quest_subtitle: "Lift"
+	quest.46A1849561981E8F.title: "Physics Assembler"
 	quest.46C1F3FC7CDC478D.quest_desc: ["Defeat Maledictus and bring back a Cursium Ingot", "", "&6&lNext: &rThe Ender Dragon", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional here (420 HP, end-game). It is part of Act 5, so you can do it then&r", "&6&lWhere: &rFrosted Prison in Snowy Plains. &aThrow the Eye of Curse (quest reward of \"Downward\")&r", "&6&lStart: &rAptrgangrs in the prison drop a Strange Key that opens the sealed door at the bottom. The Cursed Tombstone behind it summons him", "&6&lFight: &rEvery hit he lands makes him stronger, so avoid getting hit rather than trading hits", "&6&lBring: &rNetherite-level armor, shield, golden apples"]
 	quest.46C1F3FC7CDC478D.quest_subtitle: "Boss: Maledictus"
 	quest.46C1F3FC7CDC478D.title: "Maledictus, the Cursed Spirit"
@@ -510,10 +603,19 @@
 	quest.47032595CC5490A4.title: "Bloody Gadfly"
 	quest.471A35049CF7E65E.quest_desc: ["Find and step inside: Illusioner Tower (Illager Invasion). Explorer's Compass: search \"illusioner_tower\""]
 	quest.471A35049CF7E65E.title: "Illusioner Tower"
+	quest.4722CD385AAAED5B.quest_desc: ["Steer the ship from the helm"]
+	quest.4722CD385AAAED5B.quest_subtitle: "Steering"
+	quest.4722CD385AAAED5B.title: "Steering Wheel"
 	quest.479E477B11B7FA91.quest_desc: ["Defeat 3 Hoglin (Minecraft)"]
 	quest.479E477B11B7FA91.title: "Hoglin"
 	quest.47B4B70906EF51DC.quest_desc: ["Visit the Aerlavender Fields biome (Deep Aether). Nature's Compass can find it"]
 	quest.47B4B70906EF51DC.title: "Aerlavender Fields"
+	quest.48748B23D77DB76A.quest_desc: ["Shows how much oil lies under a chunk"]
+	quest.48748B23D77DB76A.quest_subtitle: "Oil"
+	quest.48748B23D77DB76A.title: "Oil Scanner"
+	quest.48F2AB4DD189B207.quest_desc: ["Citizens study here to raise their Intelligence"]
+	quest.48F2AB4DD189B207.quest_subtitle: "Citizens"
+	quest.48F2AB4DD189B207.title: "Library"
 	quest.494E1E96342F6260.quest_desc: ["Defeat Sorcerer (Illager Invasion)"]
 	quest.494E1E96342F6260.title: "Sorcerer"
 	quest.495597EF4CCB1326.quest_desc: ["Complete 30 of the 40 quests in this chapter"]
@@ -540,10 +642,19 @@
 	quest.4F7432EE95D1F2B1.quest_desc: ["Complete 14 of the 29 quests in this chapter"]
 	quest.4F7432EE95D1F2B1.quest_subtitle: "Milestone"
 	quest.4F7432EE95D1F2B1.title: "Ruins: Old Roads and Lost Places: 50%"
+	quest.4FF6DC2D6E388ABA.quest_desc: ["Drains or fills a whole lake"]
+	quest.4FF6DC2D6E388ABA.quest_subtitle: "Fluids"
+	quest.4FF6DC2D6E388ABA.title: "Hose Pulley"
 	quest.5062032F3DC9200C.quest_desc: ["A rune of the blood school, used for its upgrade orb and gear (Iron's Spells)"]
 	quest.5062032F3DC9200C.title: "Blood Rune"
 	quest.5101E36271AD27AA.quest_desc: ["Visit the Lush Desert biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.5101E36271AD27AA.title: "Lush Desert"
+	quest.5168AFA9AC6474F0.quest_desc: ["Create Big Cannons: aim a cannon you built"]
+	quest.5168AFA9AC6474F0.quest_subtitle: "Guns"
+	quest.5168AFA9AC6474F0.title: "Cannon Mount"
+	quest.52A629D56DF714BF.quest_desc: ["Grows flowers for dyes and decoration"]
+	quest.52A629D56DF714BF.quest_subtitle: "Crafters"
+	quest.52A629D56DF714BF.title: "Flower Shop"
 	quest.52A652ABBBFD8E06.quest_desc: ["Wear an Armet helmet and a Knight Chestplate"]
 	quest.52A652ABBBFD8E06.quest_subtitle: "Armet and Knight Chestplate"
 	quest.52A652ABBBFD8E06.title: "Knight Armor"
@@ -562,11 +673,17 @@
 	quest.53BD50CB64071992.title: "Illager Galley"
 	quest.53EFB49471732989.quest_desc: ["Visit the Erupting Inferno biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.53EFB49471732989.title: "Erupting Inferno"
+	quest.54E2B41049D50993.quest_desc: ["Much more power from the same fuel"]
+	quest.54E2B41049D50993.quest_subtitle: "Oil"
+	quest.54E2B41049D50993.title: "Large Diesel Engine"
 	quest.54FFB2D14069EEBB.quest_desc: ["Defeat Ignited Berserker (L_Ender's Cataclysm)"]
 	quest.54FFB2D14069EEBB.title: "Ignited Berserker"
 	quest.5515711CBE1BCB5F.quest_desc: ["What waits on the other side of each portal. Portals open as the main story goes on"]
 	quest.5515711CBE1BCB5F.quest_subtitle: "The Nether, the End, the Aether, the Undergarden, the Otherside and Cataclysm minions"
 	quest.5515711CBE1BCB5F.title: "Bestiary: Beyond the Portals"
+	quest.555CE33F5E25482D.quest_desc: ["Four NPC kingdoms share this world. Open the Realms chapter to meet them, then press the checkmark"]
+	quest.555CE33F5E25482D.quest_subtitle: "Rule"
+	quest.555CE33F5E25482D.title: "Among the Kingdoms"
 	quest.55C5CD5576870AEE.quest_desc: ["Mixing: Ink Sac + Arcane Essence + 250mB of water"]
 	quest.55C5CD5576870AEE.quest_subtitle: "Arcane Ink"
 	quest.55C5CD5576870AEE.title: "Arcane Ink"
@@ -596,6 +713,9 @@
 	quest.5BDA6AE0DFFACF3D.title: "Blood Cultist Mage"
 	quest.5BE764B6C4C72FE2.quest_desc: ["Find and step inside: Mining System (When Dungeons Arise). Explorer's Compass: search \"mining_system\""]
 	quest.5BE764B6C4C72FE2.title: "Mining System"
+	quest.5C4B3AA3BA7FC097.quest_desc: ["Carry water, lava and more"]
+	quest.5C4B3AA3BA7FC097.quest_subtitle: "Fluids"
+	quest.5C4B3AA3BA7FC097.title: "Fluid Pipes"
 	quest.5C6A308EAB68C08A.quest_desc: ["Complete 22 of the 29 quests in this chapter"]
 	quest.5C6A308EAB68C08A.quest_subtitle: "Milestone"
 	quest.5C6A308EAB68C08A.title: "Ruins: Old Roads and Lost Places: 75%"
@@ -613,15 +733,33 @@
 	quest.5D16658E510FA7F6.quest_desc: ["Apotheosis gives weapons and armor a rarity (Common to Mythic) and random affixes. Better rarities drop as the world tier rises", "Salvage what you do not need, socket gems, and reforge your favourite piece until it is perfect", "The world tier goes up when you hit its goals (see the Apotheosis advancements); a higher tier means stronger monsters and better loot"]
 	quest.5D16658E510FA7F6.quest_subtitle: "Apotheosis: affixes, gems, salvage, reforging and world tiers"
 	quest.5D16658E510FA7F6.title: "Gear and Loot"
+	quest.5E4B410C65E33280.quest_desc: ["Fish for the kitchen. Build it next to water"]
+	quest.5E4B410C65E33280.quest_subtitle: "Food"
+	quest.5E4B410C65E33280.title: "Fisher's Hut"
+	quest.5E83D51F17F5A516.quest_desc: ["Open the command screen and order your squad to follow you and to hold a position, then press the checkmark"]
+	quest.5E83D51F17F5A516.quest_subtitle: "Command"
+	quest.5E83D51F17F5A516.title: "Giving Orders"
+	quest.5EA221FA040FB896.quest_desc: ["Compost makes your farms faster"]
+	quest.5EA221FA040FB896.quest_subtitle: "Materials"
+	quest.5EA221FA040FB896.title: "Composter's Hut"
 	quest.5FD06B8DB3020184.quest_desc: ["Defeat Pyromancer (Iron's Spells)"]
 	quest.5FD06B8DB3020184.title: "Pyromancer"
+	quest.600B313B163BF54C.quest_desc: ["Splits and merges belts"]
+	quest.600B313B163BF54C.quest_subtitle: "Moving items"
+	quest.600B313B163BF54C.title: "Andesite Tunnel"
 	quest.604437001580D634.quest_desc: ["Hunt down and defeat a Vampire Baron"]
 	quest.604437001580D634.quest_subtitle: "Boss: Vampire Baron"
 	quest.604437001580D634.title: "Baron Slayer"
+	quest.60550A45ADA4CF51.quest_desc: ["A Healer cures sick and wounded citizens"]
+	quest.60550A45ADA4CF51.quest_subtitle: "Citizens"
+	quest.60550A45ADA4CF51.title: "Hospital"
 	quest.60DEAD0456F5C790.quest_desc: ["Visit the Wigglewood Forest biome (The Undergarden). Nature's Compass can find it"]
 	quest.60DEAD0456F5C790.title: "Wigglewood Forest"
 	quest.612927E04BA6403A.quest_desc: ["Visit the Wasteland biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.612927E04BA6403A.title: "Wasteland"
+	quest.612C2B37F13CB97C.quest_desc: ["Envelope blocks make the balloon that holds hot air"]
+	quest.612C2B37F13CB97C.quest_subtitle: "Lift"
+	quest.612C2B37F13CB97C.title: "Envelope"
 	quest.61B3F6633C4E2741.quest_desc: ["Defeat 3 Skeleton Creeper (The Graveyard)"]
 	quest.61B3F6633C4E2741.title: "Skeleton Creeper"
 	quest.6280EA1E8CEBAE27.quest_desc: ["When your kingdom is at war, join its levy at a notice board and enter the enemy's land to fight a battle beside its soldiers", "If your kingdom wins the war the levy is paid"]
@@ -640,6 +778,9 @@
 	quest.6402F48346098009.quest_desc: ["Price: 1 Cog", "&7Repeatable: buy as often as you like&r"]
 	quest.6402F48346098009.quest_subtitle: "Price: 1 Cog"
 	quest.6402F48346098009.title: "Nature's Compass"
+	quest.64580DF07568EB77.quest_desc: ["Spins a whole glued structure"]
+	quest.64580DF07568EB77.quest_subtitle: "Contraptions"
+	quest.64580DF07568EB77.title: "Mechanical Bearing"
 	quest.64835BF1ADD4510F.quest_desc: ["Find and step inside: Desert Ruins (Dungeons and Taverns). Explorer's Compass: search \"desert_ruins\""]
 	quest.64835BF1ADD4510F.title: "Desert Ruins"
 	quest.649DC2CB633E51E0.quest_desc: ["Find and step inside: Shrine Tower (Dungeons and Taverns). Explorer's Compass: search \"shrine_tower\""]
@@ -649,6 +790,12 @@
 	quest.64A65DC80F32CE66.title: "Leviathan of the Deep"
 	quest.64A83455FD581278.quest_desc: ["Defeat Electromancer (Discerning the Eldritch)"]
 	quest.64A83455FD581278.title: "Electromancer"
+	quest.64C3FBADB0D542E3.quest_desc: ["Tills soil and clears the way"]
+	quest.64C3FBADB0D542E3.quest_subtitle: "Contraptions"
+	quest.64C3FBADB0D542E3.title: "Mechanical Plough"
+	quest.6507095057F77B09.quest_desc: ["Legs that keep the ship level on rough ground"]
+	quest.6507095057F77B09.quest_subtitle: "Landing"
+	quest.6507095057F77B09.title: "Landing Legs"
 	quest.652479C4B71CE367.quest_desc: ["Find and step inside: Firecaller Hut (Illager Invasion). Explorer's Compass: search \"firecaller_hut\""]
 	quest.652479C4B71CE367.title: "Firecaller Hut"
 	quest.65924BCE5C05138C.quest_desc: ["Reach the highest vampire level and take your first Lord title (Vampirism lord tasks), then press the checkmark"]
@@ -671,8 +818,14 @@
 	quest.676E84C380410E68.title: "Knight's Steel"
 	quest.67D9ADCFF399F892.quest_desc: ["Find and step inside: Citadel (Friends&Foes). Explorer's Compass: search \"citadel\""]
 	quest.67D9ADCFF399F892.title: "Citadel"
+	quest.68043AFCDB61E8C3.quest_desc: ["Spins a propeller you build from sails"]
+	quest.68043AFCDB61E8C3.quest_subtitle: "Thrust"
+	quest.68043AFCDB61E8C3.title: "Propeller Bearing"
 	quest.681A0D4ADAE2BDE8.quest_desc: ["Visit the Skyroot Meadow biome (The Aether). Nature's Compass can find it"]
 	quest.681A0D4ADAE2BDE8.title: "Skyroot Meadow"
+	quest.6820646BDE6BA4A2.quest_desc: ["See speed and stress of every machine"]
+	quest.6820646BDE6BA4A2.quest_subtitle: "Tools"
+	quest.6820646BDE6BA4A2.title: "Engineer's Goggles"
 	quest.689438F772DE947B.quest_desc: ["Cyclopes, gorgons, hydras, sea serpents, vampires and worse. Some of them guard their own lairs (see the Ruins chapters)"]
 	quest.689438F772DE947B.quest_subtitle: "Myths, sea monsters, vampires and the wild"
 	quest.689438F772DE947B.title: "Bestiary: Legendary Beasts"
@@ -703,8 +856,14 @@
 	quest.6AF1DE6BC6B03D86.title: "Railways"
 	quest.6C90E9FA8550130E.quest_desc: ["Find and step inside: Ruin Town (Dungeons and Taverns). Explorer's Compass: search \"ruin_town\""]
 	quest.6C90E9FA8550130E.title: "Ruin Town"
+	quest.6C9E9FF745577C18.quest_desc: ["Takes coins and gives a redstone pulse: toll gates and paid doors"]
+	quest.6C9E9FF745577C18.quest_subtitle: "Currency"
+	quest.6C9E9FF745577C18.title: "Depositor"
 	quest.6CA8496F8F4D3B18.quest_desc: ["Find and step inside: Heavenly Conqueror (When Dungeons Arise). Explorer's Compass: search \"heavenly_conqueror\""]
 	quest.6CA8496F8F4D3B18.title: "Heavenly Conqueror"
+	quest.6CC46EAFB4E0906A.quest_desc: ["Puts items into and takes them out of inventories"]
+	quest.6CC46EAFB4E0906A.quest_subtitle: "Moving items"
+	quest.6CC46EAFB4E0906A.title: "Andesite Funnel"
 	quest.6D3DA38B3944B4B3.quest_desc: ["Visit the End Highlands biome (Minecraft). Nature's Compass can find it"]
 	quest.6D3DA38B3944B4B3.title: "End Highlands"
 	quest.6D3E039122B14DA0.quest_desc: ["Friends&Foes: the Wildfire leads the blazes of the bastions", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and fairly easy&r", "&6&lWhere: &rIn the Nether, inside Bastion Remnants", "&6&lFight: &rBreak the blaze shields that circle it, then hit the Wildfire itself", "&6&lBring: &rFire Resistance potions, snowballs or a bow"]
@@ -751,8 +910,14 @@
 	quest.726426C53A083AE6.title: "Alligator"
 	quest.728BAED70A2B9E47.quest_desc: ["Visit the Skyroot Woodland biome (The Aether). Nature's Compass can find it"]
 	quest.728BAED70A2B9E47.title: "Skyroot Woodland"
+	quest.730021A9735D449E.quest_desc: ["The simplest cannon ammunition"]
+	quest.730021A9735D449E.quest_subtitle: "Guns"
+	quest.730021A9735D449E.title: "Solid Shot"
 	quest.730B7481D5F75DF6.quest_desc: ["Find and step inside: Bathhouse (When Dungeons Arise). Explorer's Compass: search \"bathhouse\""]
 	quest.730B7481D5F75DF6.title: "Bathhouse"
+	quest.73164C8270272AEB.quest_desc: ["Turns rotation around corners"]
+	quest.73164C8270272AEB.quest_subtitle: "Power"
+	quest.73164C8270272AEB.title: "Gearbox"
 	quest.732536B5FC29FD46.quest_desc: ["Defeat 5 Wither Skeleton (Minecraft)"]
 	quest.732536B5FC29FD46.title: "Wither Skeleton"
 	quest.732E9B9203DDD1BA.quest_desc: ["Forge a Mythril Pickaxe", "", "&7Optional: the main story does not need this quest&r"]
@@ -761,12 +926,21 @@
 	quest.7333DCBE7D049CC5.quest_desc: ["Born in Chaos monsters hunt on dark nights. Defeat 10 Decaying Zombies", "", "&6&lNext: &rThe Bonescaller"]
 	quest.7333DCBE7D049CC5.quest_subtitle: "Hunt 10 Decaying Zombies"
 	quest.7333DCBE7D049CC5.title: "Night of Chaos"
+	quest.73816FB10657E8AD.quest_desc: ["Mount it on a contraption for an automatic farm"]
+	quest.73816FB10657E8AD.quest_subtitle: "Contraptions"
+	quest.73816FB10657E8AD.title: "Mechanical Harvester"
 	quest.73C3B610DDAAE1EB.quest_desc: ["Price: 1 Cog", "&7Repeatable: buy as often as you like&r"]
 	quest.73C3B610DDAAE1EB.quest_subtitle: "Price: 1 Cog"
 	quest.73C3B610DDAAE1EB.title: "Bottles o' Enchanting x16"
 	quest.73C4FDB209E1C681.quest_desc: ["The Graveyard: defeat the Corrupted Champion that guards the great crypt", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and long to set up&r", "&6&lWhere: &rThe Lich Prison, a floating island above the ocean (Explorer's Compass: search \"lich\")", "&6&lStart: &rCollect the 3 Ominous Bone Staff Fragments from Graveyard ruins, fill a Vial of Blood (Bone Dagger + glass bottle in off-hand), then at night place the fragments in front of the altar and pour in the blood", "&6&lFight: &rWhen darkness falls (hunt phase), get away from it and wait", "&6&lBring: &rDiamond armor, healing, a bow"]
 	quest.73C4FDB209E1C681.quest_subtitle: "Optional boss: Corrupted Champion"
 	quest.73C4FDB209E1C681.title: "The Corrupted Champion"
+	quest.73CCE4CA62021148.quest_desc: ["Rolls ingots into rods and wire"]
+	quest.73CCE4CA62021148.quest_subtitle: "Wiring"
+	quest.73CCE4CA62021148.title: "Rolling Mill"
+	quest.73FA23174837AD92.quest_desc: ["Gathers experience from workers and makes enchanted books"]
+	quest.73FA23174837AD92.quest_subtitle: "Knowledge"
+	quest.73FA23174837AD92.title: "Enchanter's Tower"
 	quest.741429F2CDE71B9B.quest_desc: ["Your first Sequenced Assembly"]
 	quest.741429F2CDE71B9B.quest_subtitle: "Your first Sequenced Assembly"
 	quest.741429F2CDE71B9B.title: "Precision Mechanism"
@@ -774,7 +948,7 @@
 	quest.742E937BCD09793A.title: "Pumpkin Soup"
 	quest.7453CABB95914828.quest_desc: ["Find and step inside: Iceologer Cabin (Friends&Foes). Explorer's Compass: search \"iceologer_cabin\""]
 	quest.7453CABB95914828.title: "Iceologer Cabin"
-	quest.745F236C844626C4.quest_desc: ["Mixer + Basin mix all kinds of recipes, including the magic recipes of the next era"]
+	quest.745F236C844626C4.quest_desc: ["Mixer + Basin mix all kinds of recipes, including Arcane Essence for your spells"]
 	quest.745F236C844626C4.quest_subtitle: "Mixer and Basin"
 	quest.745F236C844626C4.title: "Mixer"
 	quest.746831ED7D2BFBD2.quest_desc: ["Visit the Tropics biome (Biomes O' Plenty). Nature's Compass can find it"]
@@ -794,6 +968,9 @@
 	quest.752064DD62B0996E.title: "Pirate Captain"
 	quest.754E38813590E94C.quest_desc: ["Find and step inside: Infested Temple (When Dungeons Arise). Explorer's Compass: search \"infested_temple\""]
 	quest.754E38813590E94C.title: "Infested Temple"
+	quest.755B20BF70984185.quest_desc: ["Charges items with electricity for new recipes"]
+	quest.755B20BF70984185.quest_subtitle: "Motors"
+	quest.755B20BF70984185.title: "Energiser"
 	quest.75759F7F0F59ECD5.quest_desc: ["After your race and Class, Neo Origins asks you to pick a &lBlessing&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest or Fortune", "Your Blessing gives you starting items and its own skill tree (press the Skills key). You earn points by playing it, and from the big quests", "Any Class can take any Blessing. If your Class matches it, you also unlock its Mastery skills", "Every player picks their own Blessing, so a team can cover what it is missing. Press the checkmark once you have picked", "", "&6&lNext: &rThe Hunters' Guild"]
 	quest.75759F7F0F59ECD5.quest_subtitle: "10 Blessings, each with a skill tree"
 	quest.75759F7F0F59ECD5.title: "Receive Your Blessing"
@@ -824,7 +1001,7 @@
 	quest.79502184371516DB.title: "Skor, the Yeti"
 	quest.797D27474C150F76.quest_desc: ["Find and step inside: Evoker Fort (Iron's Spells). Explorer's Compass: search \"evoker_fort\""]
 	quest.797D27474C150F76.title: "Evoker Fort"
-	quest.7986ADA75F8823CA.quest_desc: ["A Mechanical Electrolyzer makes liquid hydrogen (using power from Era 7). Store it in a tank, then press the checkmark"]
+	quest.7986ADA75F8823CA.quest_desc: ["A Mechanical Electrolyzer makes liquid hydrogen (it needs electricity: see Electricity and Oil). Store it in a tank, then press the checkmark"]
 	quest.7986ADA75F8823CA.quest_subtitle: "Liquid hydrogen"
 	quest.7986ADA75F8823CA.title: "Rocket Fuel"
 	quest.798B24907E761B36.quest_desc: ["Find and step inside: Dwarf City (Dwarf's Tyranny). Explorer's Compass: search \"village\""]
@@ -888,6 +1065,9 @@
 	quest.83DE73B0BAE5302F.quest_desc: ["Kill 10 Blazes", "&7Repeatable: hand in again as often as you like&r"]
 	quest.83DE73B0BAE5302F.quest_subtitle: "Repeatable"
 	quest.83DE73B0BAE5302F.title: "Bounty: Blazes"
+	quest.83ED26F554A127FA.quest_desc: ["Give a conductor a route to run on its own"]
+	quest.83ED26F554A127FA.quest_subtitle: "Rail"
+	quest.83ED26F554A127FA.title: "Train Schedule"
 	quest.848B3D6A779296FE.quest_desc: ["Defeat Archevoker (Iron's Spells)"]
 	quest.848B3D6A779296FE.title: "Archevoker"
 	quest.84B22B9192A44E97.quest_desc: ["A Dragonforge uses the fire of a dragon you have raised"]
@@ -938,6 +1118,15 @@
 	quest.8AC5D902D3E1BDE7.quest_desc: ["Refine oil into diesel"]
 	quest.8AC5D902D3E1BDE7.quest_subtitle: "Refine oil"
 	quest.8AC5D902D3E1BDE7.title: "Diesel Engine"
+	quest.8B02DE66755B5506.quest_desc: ["Beef, leather and milk"]
+	quest.8B02DE66755B5506.quest_subtitle: "Food"
+	quest.8B02DE66755B5506.title: "Cowhand's Hut"
+	quest.8B07204E80F102D7.quest_desc: ["Locks the ship to a dock and passes items across"]
+	quest.8B07204E80F102D7.quest_subtitle: "Landing"
+	quest.8B07204E80F102D7.title: "Docking Connector"
+	quest.8B631C4274FFED4A.quest_desc: ["Free heat from the sun"]
+	quest.8B631C4274FFED4A.quest_subtitle: "Heat and atoms"
+	quest.8B631C4274FFED4A.title: "Solar Heating Plate"
 	quest.8B83A541DE778901.quest_desc: ["An Explorer's Compass points to any structure: YUNG's dungeons, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...", "Nature's Compass does the same for biomes", "", "&6&lNext: &rInto the Dungeon"]
 	quest.8B83A541DE778901.quest_subtitle: "Find any structure"
 	quest.8B83A541DE778901.title: "Explorer's Compass"
@@ -951,6 +1140,12 @@
 	quest.8D7BC435F70D8428.title: "The Market"
 	quest.8D825433C00F8B79.quest_desc: ["Find and step inside: Gorgon Temple (Ice and Fire). Explorer's Compass: search \"gorgon_temple\""]
 	quest.8D825433C00F8B79.title: "Gorgon Temple"
+	quest.8DCFDA70FD3ADEA2.quest_desc: ["Rotate and pick up Create blocks"]
+	quest.8DCFDA70FD3ADEA2.quest_subtitle: "Tools"
+	quest.8DCFDA70FD3ADEA2.title: "Wrench"
+	quest.8E0281BDA874F2AF.quest_desc: ["Bows, arrows and leather armor for your guards"]
+	quest.8E0281BDA874F2AF.quest_subtitle: "Crafters"
+	quest.8E0281BDA874F2AF.title: "Fletcher's Hut"
 	quest.8E61DBC06EF383A2.quest_desc: ["Bosses'Rise: the knight of the underworld waits in his fortress", "", "&6&lNext: &rAshlord, the Infernal Dragon", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Underworld Arena in Nether Wastes or Soul Sand Valley. Explorer's Compass (works in the Nether): search \"underworld\"", "&6&lStart: &rWalk into the arena: a cutscene starts and clears the other mobs, then it is just you and him", "&6&lBring: &rNetherite or diamond armor, Fire Resistance, healing"]
 	quest.8E61DBC06EF383A2.quest_subtitle: "Boss: Underworld Knight"
 	quest.8E61DBC06EF383A2.title: "Helvar, the Underworld Knight"
@@ -972,12 +1167,15 @@
 	quest.90AAA2CC1AD15A3C.title: "Ruins: When Dungeons Arise: 25%"
 	quest.90DB8C2F8E057EBD.quest_desc: ["Make a Hamburger (Farmer's Delight)"]
 	quest.90DB8C2F8E057EBD.title: "a Hamburger"
-	quest.9199BAEFF8C5ABBE.quest_desc: ["Optional kingdom line: craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony", "A colony gives you a safe home base, guards, food and gear while you adventure"]
+	quest.9199BAEFF8C5ABBE.quest_desc: ["Optional colony line: craft a Supply Camp (on land) or a Supply Ship (on water) and place it to start your colony", "A colony gives you a safe home base, guards, food and gear while you adventure"]
 	quest.9199BAEFF8C5ABBE.quest_subtitle: "Start your kingdom"
 	quest.9199BAEFF8C5ABBE.title: "Supply Camp"
 	quest.91A051FB3B84D215.quest_desc: ["No more relying on water wheels"]
 	quest.91A051FB3B84D215.quest_subtitle: "Electric Motor"
 	quest.91A051FB3B84D215.title: "Electric Motor"
+	quest.921B11B25D83FA59.quest_desc: ["Sends packages along chain conveyors"]
+	quest.921B11B25D83FA59.quest_subtitle: "Packages"
+	quest.921B11B25D83FA59.title: "Package Frogport"
 	quest.92847DFC0F95477F.quest_desc: ["Complete 18 of the 35 quests in this chapter"]
 	quest.92847DFC0F95477F.quest_subtitle: "Milestone"
 	quest.92847DFC0F95477F.title: "Magic and Spells: 50%"
@@ -1020,6 +1218,9 @@
 	quest.958A7B7B4AEA2CB2.title: "Magic and Spells: 100%"
 	quest.9614756FBBAF46EB.quest_desc: ["Visit the Eroded Badlands biome (Minecraft). Nature's Compass can find it"]
 	quest.9614756FBBAF46EB.title: "Eroded Badlands"
+	quest.9616B83587C06F79.quest_desc: ["Slice and Dice: automates the Farmer's Delight cutting board"]
+	quest.9616B83587C06F79.quest_subtitle: "Processing"
+	quest.9616B83587C06F79.title: "Slicer"
 	quest.96E3152CBBD3A029.quest_desc: ["Defeat Cryomancer (Iron's Spells)"]
 	quest.96E3152CBBD3A029.title: "Cryomancer"
 	quest.9801F7BB5BDA643A.quest_desc: ["Find and step inside: Ancient Battleground (Iron's Spells). Explorer's Compass: search \"ancient_battleground\""]
@@ -1031,6 +1232,9 @@
 	quest.98E91F82659EBB21.quest_desc: ["Serene Seasons turns the year: spring, summer, autumn and winter. Crops only grow in their seasons, and winter is cold", "Check the season with a Season Sensor or the HUD"]
 	quest.98E91F82659EBB21.quest_subtitle: "Serene Seasons"
 	quest.98E91F82659EBB21.title: "The Seasons"
+	quest.991A71706452D30C.quest_desc: ["A Windmill Bearing with sails gives steady power anywhere"]
+	quest.991A71706452D30C.quest_subtitle: "Power"
+	quest.991A71706452D30C.title: "Windmill"
 	quest.99B9DBFF22B9576D.quest_desc: ["A Warehouse and a Courier keep the kingdom running on its own"]
 	quest.99B9DBFF22B9576D.quest_subtitle: "Warehouse and Courier"
 	quest.99B9DBFF22B9576D.title: "Central Storage"
@@ -1046,7 +1250,7 @@
 	quest.9A656E10444211CB.title: "Cabbage Rolls"
 	quest.9AE7A5E743877160.quest_desc: ["Visit the Vampire Forest biome (Vampirism). Nature's Compass can find it"]
 	quest.9AE7A5E743877160.title: "Vampire Forest"
-	quest.9B10942B79B36E7D.quest_desc: ["NPC kingdoms already rule parts of the world: trade, swear in, fight their wars (Kingdoms of the Realm chapter)", "You can also found your own colony with MineColonies (Kingdom chapters). Both are optional"]
+	quest.9B10942B79B36E7D.quest_desc: ["NPC kingdoms already rule parts of the world: trade, swear in, fight their wars (Kingdoms of the Realm chapter)", "You can also found your own colony with MineColonies (the Colony chapters). Both are optional"]
 	quest.9B10942B79B36E7D.quest_subtitle: "NPC kingdoms and your colony"
 	quest.9B10942B79B36E7D.title: "Kingdoms of the Realm"
 	quest.9B50E2432AE60204.quest_desc: ["Complete 29 of the 29 quests in this chapter"]
@@ -1076,14 +1280,23 @@
 	quest.A0939810B7CD546F.quest_desc: ["Legend says the dragons fell from the stars, and that Dragonsteel is metal from a meteorite", "Now that you have conquered the dragons, the truth is close. Press the checkmark to close the legend"]
 	quest.A0939810B7CD546F.quest_subtitle: "Close the legend"
 	quest.A0939810B7CD546F.title: "Secret of the Star Folk"
+	quest.A10B9951D05A8574.quest_desc: ["Sifts gravel and sand for ores and seeds"]
+	quest.A10B9951D05A8574.quest_subtitle: "Materials"
+	quest.A10B9951D05A8574.title: "Sifter's Hut"
 	quest.A17BD6F761D1D338.quest_desc: ["More spell slots (Iron's Spells)"]
 	quest.A17BD6F761D1D338.title: "Ironbound Tome"
 	quest.A1D3BB3285725317.quest_desc: ["Common Ink writes Common spells (Iron's Spells)"]
 	quest.A1D3BB3285725317.title: "Common Ink"
+	quest.A24C7D564D05CAAC.quest_desc: ["Bulk storage that can ride on a contraption"]
+	quest.A24C7D564D05CAAC.quest_subtitle: "Smart logistics"
+	quest.A24C7D564D05CAAC.title: "Item Vault"
 	quest.A266713E97D20EFC.quest_desc: ["Reroll the affixes of any rarity"]
 	quest.A266713E97D20EFC.title: "Reforging Table"
 	quest.A27224B876AE7F02.quest_desc: ["Find and step inside: Conduit Ruin (Dungeons and Taverns). Explorer's Compass: search \"conduit_ruin\""]
 	quest.A27224B876AE7F02.title: "Conduit Ruin"
+	quest.A2DCD8634647F296.quest_desc: ["Eggs, feathers and chicken"]
+	quest.A2DCD8634647F296.quest_subtitle: "Food"
+	quest.A2DCD8634647F296.title: "Chicken Farmer's Hut"
 	quest.A2DD23B8F855F12B.quest_desc: ["A world-ending war machine from the past", "Defeat The Harbinger and bring back a Witherite Ingot", "", "&6&lNext: &rLeviathan of the Deep", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAncient Factory underground (about Y -30). &aThrow the Eye of Mech (quest reward of \"The Last Hunt\")&r. Enter from the side", "&6&lStart: &r&cIt needs a Nether Star to wake up&r (kill the Wither first)", "&6&lFight: &rBelow half HP, arrows stop working: switch to melee. EMP blasts stun it and destroy its Watchers", "&6&lBring: &rA Nether Star, netherite armor, a strong melee weapon"]
 	quest.A2DD23B8F855F12B.quest_subtitle: "Boss: Harbinger"
 	quest.A2DD23B8F855F12B.title: "The Harbinger, Doomsday Machine"
@@ -1102,6 +1315,9 @@
 	quest.A4B40821CECCDA4A.title: "Ender Golem"
 	quest.A556B6D0EBD1FA75.quest_desc: ["Find and step inside: Tower (Medieval Buildings). Explorer's Compass: search \"tower\""]
 	quest.A556B6D0EBD1FA75.title: "Tower"
+	quest.A55DB6B981DAD48D.quest_desc: ["Wool and mutton"]
+	quest.A55DB6B981DAD48D.quest_subtitle: "Food"
+	quest.A55DB6B981DAD48D.title: "Shepherd's Hut"
 	quest.A56DA8AA9C462F31.quest_desc: ["Find and step inside: Zombie Dungeon (YUNG's Better Dungeons). Explorer's Compass: search \"zombie_dungeon\""]
 	quest.A56DA8AA9C462F31.title: "Zombie Dungeon"
 	quest.A6076859839F5D37.quest_desc: ["Defeat 3 Zombie Bruiser (Born in Chaos)"]
@@ -1128,6 +1344,9 @@
 	quest.A94912DAD6AC0B56.title: "Maw"
 	quest.A9632D737A8B8FC9.quest_desc: ["Defeat Ignited Revenant (L_Ender's Cataclysm)"]
 	quest.A9632D737A8B8FC9.title: "Ignited Revenant"
+	quest.AA06E57D63060508.quest_desc: ["A Shieldman block lets villagers become front-line soldiers"]
+	quest.AA06E57D63060508.quest_subtitle: "Soldiers"
+	quest.AA06E57D63060508.title: "Shieldmen"
 	quest.AB30D08E759EEACB.quest_desc: ["Defeat Mutant Creeper (Mutant Monsters)"]
 	quest.AB30D08E759EEACB.title: "Mutant Creeper"
 	quest.AB95B18A89743C6D.quest_desc: ["Summon and defeat the Wither", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional here, but the Harbinger in Act 5 needs a Nether Star to wake up, so it is worth doing&r", "&6&lFight: &rSummon it underground in a tight tunnel so it cannot fly around. Smite works well", "&6&lBring: &rMilk for Wither effect, Smite V sword, healing"]
@@ -1145,6 +1364,9 @@
 	quest.AC9B1D034FC37921.title: "Ghast"
 	quest.ACA15B7F8106E4EA.quest_desc: ["Defeat Fallen Chaos Knight (Born in Chaos)"]
 	quest.ACA15B7F8106E4EA.title: "Fallen Chaos Knight"
+	quest.ADB1E8B9B82C6CC5.quest_desc: ["Turns heat into rotation"]
+	quest.ADB1E8B9B82C6CC5.quest_subtitle: "Heat and atoms"
+	quest.ADB1E8B9B82C6CC5.title: "Stirling Engine"
 	quest.ADFAFDF3BC4E941C.quest_desc: ["Find and step inside: Aviary (When Dungeons Arise). Explorer's Compass: search \"aviary\""]
 	quest.ADFAFDF3BC4E941C.title: "Aviary"
 	quest.ADFD3AA613CE282C.quest_desc: ["Defeat the Invoker, leader of the Illager mages"]
@@ -1160,15 +1382,24 @@
 	quest.B1467B747A4574F3.title: "Netherite Upgrade Template"
 	quest.B1EDB2ECA6E38929.quest_desc: ["Make Cooked Rice (Farmer's Delight)"]
 	quest.B1EDB2ECA6E38929.title: "Cooked Rice"
+	quest.B20468983687E4F6.quest_desc: ["A resting place for items between machines"]
+	quest.B20468983687E4F6.quest_subtitle: "Moving items"
+	quest.B20468983687E4F6.title: "Depot"
 	quest.B22AB4FE0E2B64A6.quest_desc: ["Find and step inside: Mound Of Hounds (Born in Chaos). Explorer's Compass: search \"mound_of_hounds\""]
 	quest.B22AB4FE0E2B64A6.title: "Mound Of Hounds"
+	quest.B25D03FA6E69B33F.quest_desc: ["See your altitude and speed"]
+	quest.B25D03FA6E69B33F.quest_subtitle: "Flight gear"
+	quest.B25D03FA6E69B33F.title: "Aviator's Goggles"
 	quest.B27F929EBA80022B.quest_desc: ["Slay 10 vampires"]
 	quest.B27F929EBA80022B.quest_subtitle: "Slay 10 vampires"
 	quest.B27F929EBA80022B.title: "Night Watch"
+	quest.B2B8EAD110606FAC.quest_desc: ["Pushes fluid through pipes"]
+	quest.B2B8EAD110606FAC.quest_subtitle: "Fluids"
+	quest.B2B8EAD110606FAC.title: "Mechanical Pump"
 	quest.B2F6D12AE54450E4.quest_desc: ["Find and step inside: Illager Fort (When Dungeons Arise). Explorer's Compass: search \"illager_fort\""]
 	quest.B2F6D12AE54450E4.title: "Illager Fort"
-	quest.B305E24723005917.quest_desc: ["Upgrade your Town Hall to level 4, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
-	quest.B305E24723005917.quest_subtitle: "Gate to the next era"
+	quest.B305E24723005917.quest_desc: ["Upgrade your Town Hall to level 4, then press the checkmark", "A bigger Town Hall lets every other building reach a higher level"]
+	quest.B305E24723005917.quest_subtitle: "Town Hall"
 	quest.B305E24723005917.title: "Town Hall Level 4"
 	quest.B31779543D3E8E25.quest_desc: ["The finest spell book a mage can own"]
 	quest.B31779543D3E8E25.quest_subtitle: "Dragonskin Spell Book"
@@ -1178,8 +1409,14 @@
 	quest.B32AD36C83F585CD.title: "Magic of the East"
 	quest.B364376CB2DDA942.quest_desc: ["Find and step inside: Onmyoji Shrine (Magic From The East). Explorer's Compass: search \"onmyoji_shrine\""]
 	quest.B364376CB2DDA942.title: "Onmyoji Shrine"
+	quest.B367A011B4C4626A.quest_desc: ["Turns wheat into bread and cakes"]
+	quest.B367A011B4C4626A.quest_subtitle: "Food"
+	quest.B367A011B4C4626A.title: "Bakery"
 	quest.B3C1EBD48D89E1B8.quest_desc: ["Visit the Withered Abyss biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.B3C1EBD48D89E1B8.title: "Withered Abyss"
+	quest.B43BFA9B532952EA.quest_desc: ["Keep trains from crashing into each other"]
+	quest.B43BFA9B532952EA.quest_subtitle: "Rail"
+	quest.B43BFA9B532952EA.title: "Train Signals"
 	quest.B44A71A99255EBAA.quest_desc: ["Defeat 3 Endermaptera (L_Ender's Cataclysm)"]
 	quest.B44A71A99255EBAA.title: "Endermaptera"
 	quest.B475851EEA3B8164.quest_desc: ["Make Beef Stew (Farmer's Delight)"]
@@ -1195,6 +1432,12 @@
 	quest.B6CB5ACC9C76C35F.title: "Mausoleum"
 	quest.B6D75FE37CB24FD4.quest_desc: ["Make Pasta with Meatballs (Farmer's Delight)"]
 	quest.B6D75FE37CB24FD4.title: "Pasta with Meatballs"
+	quest.B74A96D0A8427ADA.quest_desc: ["Create: New Age: coils around spinning magnets make power"]
+	quest.B74A96D0A8427ADA.quest_subtitle: "Motors"
+	quest.B74A96D0A8427ADA.title: "Generator Coils"
+	quest.B772616B7BE79E54.quest_desc: ["Breaks the block in front of it"]
+	quest.B772616B7BE79E54.quest_subtitle: "Processing"
+	quest.B772616B7BE79E54.title: "Mechanical Drill"
 	quest.B7C15197C7BB84E6.quest_desc: ["Find and step inside: Siren Island (Ice and Fire). Explorer's Compass: search \"siren_island\""]
 	quest.B7C15197C7BB84E6.title: "Siren Island"
 	quest.B8D736DB647E90A9.quest_desc: ["Waystones link places: activate one and teleport between the ones you know. Xaero's minimap and world map show where you have been", "Alt+W opens your waypoints, Alt+Q adds one"]
@@ -1209,6 +1452,9 @@
 	quest.B976A9087671E721.quest_desc: ["The heavy weapon of the steam age"]
 	quest.B976A9087671E721.quest_subtitle: "Heavy weapon of the steam age"
 	quest.B976A9087671E721.title: "Gatling Gun"
+	quest.B9A404C4B800163B.quest_desc: ["Glass and panes for your builders"]
+	quest.B9A404C4B800163B.quest_subtitle: "Materials"
+	quest.B9A404C4B800163B.title: "Glassblower's Hut"
 	quest.B9A74D4E640E2630.quest_desc: ["Every district of the kingdom has power. Press the checkmark when ready"]
 	quest.B9A74D4E640E2630.quest_subtitle: "End of the electric age"
 	quest.B9A74D4E640E2630.title: "The Kingdom Lights Up"
@@ -1222,6 +1468,12 @@
 	quest.BAD5784919B5C451.title: "Plague Asylum"
 	quest.BAF85DEE8874FB06.quest_desc: ["Find and step inside: Illager Windmill (When Dungeons Arise). Explorer's Compass: search \"illager_windmill\""]
 	quest.BAF85DEE8874FB06.title: "Illager Windmill"
+	quest.BB46FF232ACE2B8B.quest_desc: ["Moves items between any machines within reach"]
+	quest.BB46FF232ACE2B8B.quest_subtitle: "Smart logistics"
+	quest.BB46FF232ACE2B8B.title: "Mechanical Arm"
+	quest.BC230663BDE75C51.quest_desc: ["Glue blocks together so they move as one"]
+	quest.BC230663BDE75C51.quest_subtitle: "Tools"
+	quest.BC230663BDE75C51.title: "Super Glue"
 	quest.BCEC96B955314021.quest_desc: ["Water spells (Somake Spells)"]
 	quest.BCEC96B955314021.title: "Tidebound"
 	quest.BDDC3991C19C74B0.quest_desc: ["Find and step inside: Small Nether Dungeon (YUNG's Better Dungeons). Explorer's Compass: search \"small_nether_dungeon\""]
@@ -1243,6 +1495,9 @@
 	quest.BED6991F80938201.title: "Mechanical Crafting"
 	quest.BF18C699B76943CB.quest_desc: ["Visit the Yagroot Swamp biome (Deep Aether). Nature's Compass can find it"]
 	quest.BF18C699B76943CB.title: "Yagroot Swamp"
+	quest.BFDC382EB019115A.quest_desc: ["Empties buckets and bottles"]
+	quest.BFDC382EB019115A.quest_subtitle: "Fluids"
+	quest.BFDC382EB019115A.title: "Item Drain"
 	quest.C006A581F821F0A6.quest_desc: ["Friendly kingdoms send caravans (pack mules and guards) along the road between their towns", "Walk with one until it arrives. Robbing one instead costs 150 reputation with its owner (enemy at once) and 30 with its allies"]
 	quest.C006A581F821F0A6.quest_subtitle: "Escort a caravan"
 	quest.C006A581F821F0A6.title: "Safe Roads"
@@ -1261,6 +1516,9 @@
 	quest.C15A9E36554A44CF.title: "Eye of the Storm"
 	quest.C15F883BDB655BDC.quest_desc: ["Defeat 3 Sculk Centipede (Deeper and Darker)"]
 	quest.C15F883BDB655BDC.title: "Sculk Centipede"
+	quest.C1B9D56F85056E2E.quest_desc: ["An Undertaker buries the fallen and may bring one back"]
+	quest.C1B9D56F85056E2E.quest_subtitle: "Citizens"
+	quest.C1B9D56F85056E2E.title: "Graveyard"
 	quest.C1D2FD7B713EC374.quest_desc: ["Make Tomato Sauce (Farmer's Delight)"]
 	quest.C1D2FD7B713EC374.title: "Tomato Sauce"
 	quest.C1E4A7016CD5CB8E.quest_desc: ["Complete 37 of the 37 quests in this chapter"]
@@ -1278,6 +1536,9 @@
 	quest.C404DC330E82A677.title: "First Steps on the Moon"
 	quest.C40CB368DE5E046B.quest_desc: ["A school book for fire mages (Iron's Spells)"]
 	quest.C40CB368DE5E046B.title: "Blaze Instruction Manual"
+	quest.C44EC05CCD1C9D9D.quest_desc: ["Pushes a structure along a line"]
+	quest.C44EC05CCD1C9D9D.quest_subtitle: "Contraptions"
+	quest.C44EC05CCD1C9D9D.title: "Mechanical Piston"
 	quest.C4EC0BAABFF35358.quest_desc: ["Find a stronghold (YUNG's Better Strongholds) and defeat the Ender Dragon", "", "&6&lNext: &rGuardian of the End", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA stronghold (YUNG's Better Strongholds): throw Eyes of Ender or search \"stronghold\" in the Explorer's Compass", "&6&lFight: &rShoot the End Crystals on the pillars first, then hit the dragon when it lands on the portal", "&6&lBring: &rA bow, blocks, Slow Falling, a pumpkin to wear vs Endermen"]
 	quest.C4EC0BAABFF35358.quest_subtitle: "Boss: Ender Dragon"
 	quest.C4EC0BAABFF35358.title: "The Ender Dragon"
@@ -1299,6 +1560,12 @@
 	quest.C69E8F03986E5E18.title: "Nerakyss, the Kraken"
 	quest.C6C70C9955851CC8.quest_desc: ["Visit the Smogstem Forest biome (The Undergarden). Nature's Compass can find it"]
 	quest.C6C70C9955851CC8.title: "Smogstem Forest"
+	quest.C6C851439418A331.quest_desc: ["Doors that open at stations"]
+	quest.C6C851439418A331.quest_subtitle: "Rail"
+	quest.C6C851439418A331.title: "Train Door"
+	quest.C6D665564891E3C0.quest_desc: ["Copies enchanted books with liquid experience"]
+	quest.C6D665564891E3C0.quest_subtitle: "Enchanting"
+	quest.C6D665564891E3C0.title: "Printer"
 	quest.C74058AFAF3CED4B.quest_desc: ["Complete 8 of the 30 quests in this chapter"]
 	quest.C74058AFAF3CED4B.quest_subtitle: "Milestone"
 	quest.C74058AFAF3CED4B.title: "Bestiary: Legendary Beasts: 25%"
@@ -1318,8 +1585,8 @@
 	quest.C91ECF4E50170B84.title: "Infernal Pumpkin"
 	quest.C95676B18FFC9DA6.quest_desc: ["Make Noodle Soup (Farmer's Delight)"]
 	quest.C95676B18FFC9DA6.title: "Noodle Soup"
-	quest.C9B4C6C0AE961F54.quest_desc: ["Upgrade your Town Hall to level 3, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
-	quest.C9B4C6C0AE961F54.quest_subtitle: "Gate to the next era"
+	quest.C9B4C6C0AE961F54.quest_desc: ["Upgrade your Town Hall to level 3, then press the checkmark", "A bigger Town Hall lets every other building reach a higher level"]
+	quest.C9B4C6C0AE961F54.quest_subtitle: "Town Hall"
 	quest.C9B4C6C0AE961F54.title: "Town Hall Level 3"
 	quest.C9D55F77C1B5DA1C.quest_desc: ["Find and step inside: Apotheosis Tower (Apotheosis). Explorer's Compass: search \"tower\""]
 	quest.C9D55F77C1B5DA1C.title: "Apotheosis Tower"
@@ -1341,9 +1608,15 @@
 	quest.CC7466B2CD9BEF39.quest_desc: ["Dwarf's Tyranny: find an underground Dwarf city. Earn reputation with quests and trade, and get your first Mythril Ingot", "Careful: attacking dwarves turns the whole city against you", "", "&6&lNext: &rThe Skeleton Dwarf King", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rDwarf cities are hidden deep underground. Mosstone walls are a good sign you are close", "&cNever attack a dwarf&r: the whole city turns hostile. Trade and do their quests to earn reputation"]
 	quest.CC7466B2CD9BEF39.quest_subtitle: "Find a dwarf city"
 	quest.CC7466B2CD9BEF39.title: "Down Where the Stone Sings"
+	quest.CC7FB510451721A1.quest_desc: ["A funnel with a filter and a stack size"]
+	quest.CC7FB510451721A1.quest_subtitle: "Smart logistics"
+	quest.CC7FB510451721A1.title: "Brass Funnel"
 	quest.CC83C03ECEE29EB6.quest_desc: ["Craft a Diamond Glaive, a long-reach weapon"]
 	quest.CC83C03ECEE29EB6.quest_subtitle: "Diamond Glaive"
 	quest.CC83C03ECEE29EB6.title: "Diamond Glaive"
+	quest.CC9C99068ED1169E.quest_desc: ["Lifts and lowers: a simple elevator"]
+	quest.CC9C99068ED1169E.quest_subtitle: "Contraptions"
+	quest.CC9C99068ED1169E.title: "Rope Pulley"
 	quest.CCD2E358BFABD8AA.quest_desc: ["Complete 30 of the 30 quests in this chapter"]
 	quest.CCD2E358BFABD8AA.quest_subtitle: "Milestone"
 	quest.CCD2E358BFABD8AA.title: "Bestiary: Legendary Beasts: 100%"
@@ -1357,6 +1630,15 @@
 	quest.CD651671DEE5AC93.title: "Village Allies"
 	quest.CD725F2070B4E0C8.quest_desc: ["Find and step inside: Cultist Base (Discerning the Eldritch). Explorer's Compass: search \"cultist_base\""]
 	quest.CD725F2070B4E0C8.title: "Cultist Base"
+	quest.CDCF379EADDAD3F2.quest_desc: ["Trains your knights"]
+	quest.CDCF379EADDAD3F2.quest_subtitle: "Defense"
+	quest.CDCF379EADDAD3F2.title: "Combat Academy"
+	quest.CE23711F35B6BDE7.quest_desc: ["Let the whole town hear your boiler"]
+	quest.CE23711F35B6BDE7.quest_subtitle: "Steam"
+	quest.CE23711F35B6BDE7.title: "Steam Whistle"
+	quest.CEDC66B7687A4122.quest_desc: ["Set the exact speed of a machine"]
+	quest.CEDC66B7687A4122.quest_subtitle: "Parts"
+	quest.CEDC66B7687A4122.title: "Rotation Speed Controller"
 	quest.CF18EC29ADEE75E8.quest_desc: ["Smaller places worth a detour: monster dungeons, a stronghold, crypts, castles, dwarf cities and kobold dens", "Step inside each one to tick it off"]
 	quest.CF18EC29ADEE75E8.quest_subtitle: "Dungeons, crypts, castles and towns from many mods"
 	quest.CF18EC29ADEE75E8.title: "Ruins: Old Roads and Lost Places"
@@ -1375,6 +1657,12 @@
 	quest.D10217C5E7B8D641.title: "Aptrgangr"
 	quest.D157E44275C08D74.quest_desc: ["Defeat Piglin Brute (Minecraft)"]
 	quest.D157E44275C08D74.title: "Piglin Brute"
+	quest.D17178B1DD996058.quest_desc: ["Refines crude oil into diesel and gasoline"]
+	quest.D17178B1DD996058.quest_subtitle: "Oil"
+	quest.D17178B1DD996058.title: "Distillation Tower"
+	quest.D17391902DED03CB.quest_desc: ["Lead 15 recruits at once, feed and pay them, then press the checkmark"]
+	quest.D17391902DED03CB.quest_subtitle: "Command"
+	quest.D17391902DED03CB.title: "A Full Company"
 	quest.D185C07DCCD01C10.quest_desc: ["Find and step inside: Scorched Mines (When Dungeons Arise). Explorer's Compass: search \"scorched_mines\""]
 	quest.D185C07DCCD01C10.title: "Scorched Mines"
 	quest.D1C9709537CF3309.quest_desc: ["When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin", "", "&6&lNext: &rReceive Your Blessing"]
@@ -1401,7 +1689,7 @@
 	quest.D3AE9443E61FB264.quest_desc: ["With 800 reputation, 5 service points (events helped) and no tax debt, petition at the town hall notice board", "Nobles pay half the tax, get 15% lower prices and a daily stipend from the treasury"]
 	quest.D3AE9443E61FB264.quest_subtitle: "Rise to nobility"
 	quest.D3AE9443E61FB264.title: "Of Noble Blood"
-	quest.D3BFAFC713D28D59.quest_desc: ["The kingdom's final chapter: build a rocket with Create and travel to the Moon and Mars", "Start with a Rocket Engineer Table to design engines"]
+	quest.D3BFAFC713D28D59.quest_desc: ["The far end of the technology line: build a rocket with Create and travel to the Moon and Mars", "Start with a Rocket Engineer Table to design engines"]
 	quest.D3BFAFC713D28D59.quest_subtitle: "Start of the space age"
 	quest.D3BFAFC713D28D59.title: "Dreaming of the Stars"
 	quest.D43BA7508DECB81C.quest_desc: ["A real mage's book (Iron's Spells)"]
@@ -1421,6 +1709,9 @@
 	quest.D67606A528413246.title: "Heat, Cold and Thirst"
 	quest.D6BF2609A07409AC.quest_desc: ["Find and step inside: Hamlet (Dungeons and Taverns). Explorer's Compass: search \"hamlet\""]
 	quest.D6BF2609A07409AC.title: "Hamlet"
+	quest.D6FE3F17A3F1E429.quest_desc: ["Trains your archers"]
+	quest.D6FE3F17A3F1E429.quest_subtitle: "Defense"
+	quest.D6FE3F17A3F1E429.title: "Archery"
 	quest.D741B9D0739F8836.quest_desc: ["Find and step inside: Monastery (When Dungeons Arise). Explorer's Compass: search \"monastery\""]
 	quest.D741B9D0739F8836.title: "Monastery"
 	quest.D7D37440381F0521.quest_desc: ["Visit the Auroral Garden biome (Biomes O' Plenty). Nature's Compass can find it"]
@@ -1434,8 +1725,14 @@
 	quest.D8A4A8E036F67693.quest_desc: ["Barracks train a combat-ready force"]
 	quest.D8A4A8E036F67693.quest_subtitle: "Barracks"
 	quest.D8A4A8E036F67693.title: "The Kingdom Air Corps"
+	quest.D9206B6BE64FA48A.quest_desc: ["A stronger propeller for heavier ships"]
+	quest.D9206B6BE64FA48A.quest_subtitle: "Thrust"
+	quest.D9206B6BE64FA48A.title: "Andesite Propeller"
 	quest.D92F703EDFB61287.quest_desc: ["Defeat 5 Revenant (The Graveyard)"]
 	quest.D92F703EDFB61287.title: "Revenant"
+	quest.D954011A1BE29450.quest_desc: ["Turn it by hand to test a machine"]
+	quest.D954011A1BE29450.quest_subtitle: "Power"
+	quest.D954011A1BE29450.title: "Hand Crank"
 	quest.D9DCCC08C7E46BE1.quest_desc: ["Find and step inside: Kobold Den (Kobolds). Explorer's Compass: search \"kobold_den\""]
 	quest.D9DCCC08C7E46BE1.title: "Kobold Den"
 	quest.DA4BC12F54B4CC03.quest_desc: ["A giant gauntlet of the Nether. Defeat it and collect its Blazing Eye", "", "&6&lNext: &rIgnis, the Flame Knight", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSealed arena deep in the Nether (Y 15-40), often under the lava sea. Dig in around Y 20", "&6&lStart: &rBreak the Ancient Carved Blackstone on the pillar in the middle", "&6&lFight: &r&cOnly the eye in its palm takes damage&r, and it closes when it punches. It heals fully in under a minute, so do not leave mid-fight", "&6&lBring: &rGood armor, Fire Resistance, a bow for the eye"]
@@ -1506,8 +1803,17 @@
 	quest.E13D6BCA93047A24.quest_desc: ["Clear the Silver Dungeon and defeat the Valkyrie Queen", "", "&6&lNext: &rThe Sun Spirit", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSilver Dungeon on a large Aether cloud island", "&6&lStart: &rKill Valkyries in the dungeon for 10 Victory Medals, then talk to the Queen", "&6&lFight: &rHard-hitting melee: full Zanite armor or better and healing", "&6&lBring: &rZanite or diamond armor, healing, a strong sword"]
 	quest.E13D6BCA93047A24.quest_subtitle: "Boss: Silver Dungeon"
 	quest.E13D6BCA93047A24.title: "The Valkyrie Queen"
+	quest.E1473D7C8C33949C.quest_desc: ["Heats the air inside the envelope"]
+	quest.E1473D7C8C33949C.quest_subtitle: "Lift"
+	quest.E1473D7C8C33949C.title: "Adjustable Burner"
+	quest.E14BB3D4C5592F15.quest_desc: ["Orders a set of items on a redstone pulse"]
+	quest.E14BB3D4C5592F15.quest_subtitle: "Packages"
+	quest.E14BB3D4C5592F15.title: "Redstone Requester"
 	quest.E18070B3736DDF1F.quest_desc: ["Defeat Eel (Aquamirae)"]
 	quest.E18070B3736DDF1F.title: "Eel"
+	quest.E1C0AD59750F5FC9.quest_desc: ["Bulk washing, smelting and smoking"]
+	quest.E1C0AD59750F5FC9.quest_subtitle: "Processing"
+	quest.E1C0AD59750F5FC9.title: "Encased Fan"
 	quest.E2315598205443B6.quest_desc: ["Salvage Mythic gear for Arcane Sands"]
 	quest.E2315598205443B6.title: "Arcane Sands"
 	quest.E2EA9539EC6F1FCC.quest_desc: ["Find and step inside: Altar (The Graveyard). Explorer's Compass: search \"altar\""]
@@ -1528,6 +1834,9 @@
 	quest.E508856067FD5E1C.quest_desc: ["A Dragonforge uses the fire of a dragon you have raised"]
 	quest.E508856067FD5E1C.quest_subtitle: "Dragon furnace"
 	quest.E508856067FD5E1C.title: "Lightning Dragonforge"
+	quest.E566C3053E33FA5F.quest_desc: ["Concrete for big builds"]
+	quest.E566C3053E33FA5F.quest_subtitle: "Crafters"
+	quest.E566C3053E33FA5F.title: "Concrete Mixer"
 	quest.E5699E6F8F2F0945.quest_desc: ["A rune of the nature school, used for its upgrade orb and gear (Iron's Spells)"]
 	quest.E5699E6F8F2F0945.title: "Nature Rune"
 	quest.E5A4CC793F9226C3.quest_desc: ["Visit the Badlands biome (Minecraft). Nature's Compass can find it"]
@@ -1537,6 +1846,15 @@
 	quest.E626B66B7E1E0BB7.title: "Maid Backpack"
 	quest.E6410FD3AE6627DB.quest_desc: ["Salvage gear until you get Mysterious Scrap Metal (Uncommon)"]
 	quest.E6410FD3AE6627DB.title: "Mysterious Scrap Metal"
+	quest.E6D27CED655E0917.quest_desc: ["A ready-made small propeller"]
+	quest.E6D27CED655E0917.quest_subtitle: "Thrust"
+	quest.E6D27CED655E0917.title: "Wooden Propeller"
+	quest.E730A961556D1004.quest_desc: ["Carry a banner so your soldiers know their company"]
+	quest.E730A961556D1004.quest_subtitle: "Command"
+	quest.E730A961556D1004.title: "Banner"
+	quest.E7361B74D781D898.quest_desc: ["Fills bottles, buckets and recipes on a belt"]
+	quest.E7361B74D781D898.quest_subtitle: "Fluids"
+	quest.E7361B74D781D898.title: "Spout"
 	quest.E7DB809C01616507.quest_desc: ["Make Fish Stew (Farmer's Delight)"]
 	quest.E7DB809C01616507.title: "Fish Stew"
 	quest.E81CC1D9B2CD5342.quest_desc: ["Complete 37 of the 37 quests in this chapter"]
@@ -1602,6 +1920,9 @@
 	quest.ECF0D6126E80771E.title: "Snowblossom Grove"
 	quest.ED357EE7C3D13A47.quest_desc: ["Make a Skillet (Farmer's Delight)"]
 	quest.ED357EE7C3D13A47.title: "a Skillet"
+	quest.ED4CC9B2DB216AD2.quest_desc: ["Throws items across a gap"]
+	quest.ED4CC9B2DB216AD2.quest_subtitle: "Moving items"
+	quest.ED4CC9B2DB216AD2.title: "Weighted Ejector"
 	quest.ED5EF154BDFFD615.quest_desc: ["Visit the Mystic Aerglow Forest biome (Deep Aether). Nature's Compass can find it"]
 	quest.ED5EF154BDFFD615.title: "Mystic Aerglow Forest"
 	quest.EDF629856048FB17.quest_desc: ["Find and step inside: Pyromancer Tower (Iron's Spells). Explorer's Compass: search \"pyromancer_tower\""]
@@ -1620,6 +1941,9 @@
 	quest.EEDCCE5D43B244B0.title: "Bounty: Ghasts"
 	quest.EEF2644DF911AC3A.quest_desc: ["Defeat 3 Venomite (Deep Aether)"]
 	quest.EEF2644DF911AC3A.title: "Venomite"
+	quest.F121D29410454E1E.quest_desc: ["Redstone parts, rails and lanterns"]
+	quest.F121D29410454E1E.quest_subtitle: "Crafters"
+	quest.F121D29410454E1E.title: "Mechanic's Hut"
 	quest.F1671A0931423FE6.quest_desc: ["Visit the Maple Woods biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.F1671A0931423FE6.title: "Maple Woods"
 	quest.F18F6924EE8E5EB6.quest_desc: ["An ancient boss of the snow. Defeat it and collect its Ancient Anima", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional (not needed to finish the act)&r", "&6&lWhere: &rLich Tower on the surface of cold biomes. &aThrow a Soul Star (quest reward of \"Beyond the Roads\")&r: it flies toward the nearest tower and never breaks", "&6&lStart: &rLight the altars at the top with 4 Soul Stars", "&6&lFight: &rIt keeps 15-30 blocks away and throws exploding comets. Use a bow, keep moving", "&6&lBring: &rBow + lots of arrows, Fire Resistance"]
@@ -1649,6 +1973,12 @@
 	quest.F4B96A82506E18EB.quest_desc: ["Kobolds live in caves beneath forests. They love Amethyst Shards and are happy to trade", "Find a Kobold Den and trade with them, then press the checkmark"]
 	quest.F4B96A82506E18EB.quest_subtitle: "Trade with Kobolds"
 	quest.F4B96A82506E18EB.title: "Traders of the Underground"
+	quest.F4D865FB7FB30F86.quest_desc: ["Dyes and coloured blocks"]
+	quest.F4D865FB7FB30F86.quest_subtitle: "Crafters"
+	quest.F4D865FB7FB30F86.title: "Dyer's Hut"
+	quest.F51E4695386B01CD.quest_desc: ["Packs items into packages and unpacks them"]
+	quest.F51E4695386B01CD.quest_subtitle: "Packages"
+	quest.F51E4695386B01CD.title: "Packager"
 	quest.F5687C7F7B04C364.quest_desc: ["Price: 2 Bevels", "&7Repeatable: buy as often as you like&r"]
 	quest.F5687C7F7B04C364.quest_subtitle: "Price: 2 Bevel"
 	quest.F5687C7F7B04C364.title: "Bread x16"
@@ -1660,6 +1990,9 @@
 	quest.F69E678024EE353E.quest_desc: ["When you die, your items stay in your corpse. Walk back and open it to take them back", "Alt+P shows your death history and where your corpses are"]
 	quest.F69E678024EE353E.quest_subtitle: "Your corpse keeps your items"
 	quest.F69E678024EE353E.title: "If You Die"
+	quest.F6AB5A1AB5731F65.quest_desc: ["Archers hold the line from behind"]
+	quest.F6AB5A1AB5731F65.quest_subtitle: "Soldiers"
+	quest.F6AB5A1AB5731F65.title: "Bowmen"
 	quest.F80C47EB48FA96DA.quest_desc: ["Defeat Shriek Worm (Deeper and Darker)"]
 	quest.F80C47EB48FA96DA.title: "Shriek Worm"
 	quest.F84B1D5E0A13F897.quest_desc: ["Complete 20 of the 40 quests in this chapter"]
@@ -1690,6 +2023,9 @@
 	quest.FBA17781427DE7D3.title: "Pumpkin Patch"
 	quest.FC1BE6D3A1F276A7.quest_desc: ["A Sigil of Socketing adds a socket to a piece of gear (smithing table)"]
 	quest.FC1BE6D3A1F276A7.title: "Sigil of Socketing"
+	quest.FC1D37BEA788CC15.quest_desc: ["A chute with a filter"]
+	quest.FC1D37BEA788CC15.quest_subtitle: "Smart logistics"
+	quest.FC1D37BEA788CC15.title: "Smart Chute"
 	quest.FC277C8AC7C6BB53.quest_desc: ["Find and step inside: Heavenly Rider (When Dungeons Arise). Explorer's Compass: search \"heavenly_rider\""]
 	quest.FC277C8AC7C6BB53.title: "Heavenly Rider"
 	quest.FD08654FCD885954.quest_desc: ["Kill 15 Spiders", "&7Repeatable: hand in again as often as you like&r"]
@@ -1710,6 +2046,9 @@
 	quest.FF7D96A9AEA1E344.quest_desc: ["Other dimensions are sealed until you finish the Act before them: the Undergarden and the Otherside after Act 2, the Nether and the Aether after Act 3, space and the End after Act 4"]
 	quest.FF7D96A9AEA1E344.quest_subtitle: "Portals open with the story"
 	quest.FF7D96A9AEA1E344.title: "Sealed Worlds"
+	quest.FF976C5B8D147AFB.quest_desc: ["Crushes cobblestone into gravel, sand and clay"]
+	quest.FF976C5B8D147AFB.quest_subtitle: "Materials"
+	quest.FF976C5B8D147AFB.title: "Crusher"
 	quest.FFF6C0AF42CDACFC.quest_desc: ["Heats up a Basin"]
 	quest.FFF6C0AF42CDACFC.quest_subtitle: "Heat for the Basin"
 	quest.FFF6C0AF42CDACFC.title: "Blaze Burner"

@@ -71,7 +71,7 @@ for _el, _n in (('fire', 'Fire'), ('ice', 'Ice'), ('lightning', 'Lightning')):
 def auto(q):
     """Subtitle for pattern quests (Town Hall gates, bounties, market goods), or None."""
     k = q['key']
-    if re.match(r'th\d$', k): return 'Gate to the next era'
+    if re.match(r'th\d$', k): return 'Town Hall'
     if k.startswith('bounty_'): return 'Repeatable'
     if k.startswith('buy_'):
         m = re.match(r'Price: (\d+) (\w+?)s?$', q['desc'][0])

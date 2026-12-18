@@ -416,5 +416,41 @@
 			tasks: [{ id: "2B631E00F7BDEC5C", type: "checkmark" }]
 			rewards: [{ id: "655749ABE00C2DAE", type: "xp_levels", xp_levels: 25 }]
 		}
+		{
+			id: "94F443B0A59FFB39"
+			icon: { count: 1, id: "irons_spellbooks:arcane_essence" }
+			x: 2.0d
+			y: -4.0d
+			dependencies: ["465602137D1ECB80"]
+			tasks: [{ id: "8DB46E4A22D96D83", type: "item", item: { count: 1, id: "irons_spellbooks:arcane_essence" }, count: 16L }]
+			rewards: [{ id: "FCE1D12FE812FFB0", type: "xp", xp: 200 }, { id: "7B82769529462E57", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "55C5CD5576870AEE"
+			icon: { count: 1, id: "irons_spellbooks:common_ink" }
+			x: 3.0d
+			y: -4.0d
+			dependencies: ["94F443B0A59FFB39"]
+			tasks: [{ id: "92C27B7F623140BC", type: "item", item: { count: 1, id: "irons_spellbooks:common_ink" }, count: 4L }]
+			rewards: [{ id: "FE13702F610B7A91", type: "xp", xp: 150 }, { id: "DEDB506DB4EC54C1", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "FDB5819586D6BC87"
+			icon: { count: 1, id: "irons_spellbooks:inscription_table" }
+			x: 4.0d
+			y: -4.0d
+			dependencies: ["55C5CD5576870AEE"]
+			tasks: [{ id: "778DA88B6EB62153", type: "item", item: { count: 1, id: "irons_spellbooks:inscription_table" }, count: 1L }]
+			rewards: [{ id: "F5E45C9B5015DA56", type: "xp", xp: 200 }, { id: "CDED5C41C59B07A8", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "3602200220FD091B"
+			icon: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+			x: 5.0d
+			y: -4.0d
+			dependencies: ["FDB5819586D6BC87"]
+			tasks: [{ id: "06DF79A3A1271959", type: "item", item: { count: 1, id: "irons_spellbooks:copper_spell_book" }, count: 1L }]
+			rewards: [{ id: "69D01B099D00A126", type: "item", item: { count: 1, id: "irons_spellbooks:scroll" } }, { id: "85EAC6452753793D", type: "xp", xp: 300 }, { id: "ECF2FF7F2BD9C736", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+		}
 	]
 }

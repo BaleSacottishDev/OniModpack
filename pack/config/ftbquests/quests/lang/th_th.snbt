@@ -1,36 +1,30 @@
 {
 	chapter.0BDD25FBD1BEF98A.chapter_subtitle: ["เป็นแวมไพร์หรือล่าแวมไพร์: แวมไพร์ทุกตัวคือแวมไพร์ของ Vampirism"]
 	chapter.0BDD25FBD1BEF98A.title: "บทเสริม: สายเลือดแห่งรัตติกาล"
-	chapter.16E3B0F55954677F.chapter_subtitle: ["Creating Space: อาณาจักรมุ่งสู่ดวงดาว"]
-	chapter.16E3B0F55954677F.title: "อาณาจักร 7: ยุคอวกาศ (ไม่บังคับ)"
 	chapter.218C118490AA02AE.chapter_subtitle: ["เผ่าของคุณ พันธมิตร และศัตรู ในโลกแฟนตาซีไซไฟ"]
 	chapter.218C118490AA02AE.title: "บทเสริม: เผ่าพันธุ์และฝ่าย"
 	chapter.3331E374101510CD.chapter_subtitle: ["อาณาจักร NPC สี่แห่ง: เยือน สาบานตน จ่ายภาษี ช่วยยามยาก เลื่อนเป็นขุนนาง ป้องกัน ทำสงคราม หรือยึดบัลลังก์"]
 	chapter.3331E374101510CD.title: "บทเสริม: อาณาจักรแห่งแผ่นดิน"
-	chapter.3337BC25E93F7FD2.chapter_subtitle: ["พลังไอน้ำ รถไฟ และการค้า"]
-	chapter.3337BC25E93F7FD2.title: "อาณาจักร 4: ไอน้ำและราง (ไม่บังคับ)"
+	chapter.360250BCC2EE6FD3.chapter_subtitle: ["พลังงานหมุน เครื่องจักรแรก และการขนของ"]
+	chapter.360250BCC2EE6FD3.title: "เทคโนโลยี: Create พื้นฐาน"
 	chapter.36BC07F1975DC0ED.chapter_subtitle: ["Iron's Spells 'n Spellbooks และ addon"]
 	chapter.36BC07F1975DC0ED.title: "เวทมนตร์และคาถา"
 	chapter.3DD424E22B345CB4.chapter_subtitle: ["biome ของเกมและ Biomes O' Plenty"]
 	chapter.3DD424E22B345CB4.title: "นักสำรวจ biome: โลกปกติ"
 	chapter.4A8E2C35E49876BF.chapter_subtitle: ["บอสสุดท้าย: Cataclysm, End และเงาของตัวเอง"]
 	chapter.4A8E2C35E49876BF.title: "Act 5: วันสิ้นยุค | เนเธอไรต์หรือ Dragonsteel + ของระดับ Mythic"
-	chapter.4AB4A9BDCF09BBA4.chapter_subtitle: ["ไฟฟ้า น้ำมัน และอุตสาหกรรมหนัก"]
-	chapter.4AB4A9BDCF09BBA4.title: "อาณาจักร 6: ยุคไฟฟ้า (ไม่บังคับ)"
 	chapter.72480A3D04D5EBF1.chapter_subtitle: ["หอเวท ถ้ำอสูร สุสาน และที่ซ่อนลัทธิ"]
 	chapter.72480A3D04D5EBF1.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร"
 	chapter.763EDF41F20C7088.chapter_subtitle: ["มอนสเตอร์กลางคืน ผีดิบ อิลเลเจอร์ และจอมเวทนอกรีต"]
 	chapter.763EDF41F20C7088.title: "สารานุกรมอสูร: สิ่งที่อยู่ในความมืด"
-	chapter.7C21464219E94E41.chapter_subtitle: ["Create Aeronautics: ขึ้นสู่ท้องฟ้า"]
-	chapter.7C21464219E94E41.title: "อาณาจักร 5: ยุคเรือเหาะ (ไม่บังคับ)"
+	chapter.7BD000706BD2C91F.chapter_subtitle: ["Villager Recruits, เงินตรา และอาณาจักร NPC"]
+	chapter.7BD000706BD2C91F.title: "อาณาจักร: กองทัพและการปกครอง"
 	chapter.846D6C1B3CCE7BF3.chapter_subtitle: ["ล่าและส่งของซ้ำได้ ได้เหรียญตอบแทน"]
 	chapter.846D6C1B3CCE7BF3.title: "กระดานค่าหัว"
 	chapter.8601A18D09AB786B.chapter_subtitle: ["ดันเจี้ยน สุสาน ปราสาท และเมืองจากหลายมอด"]
 	chapter.8601A18D09AB786B.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม"
 	chapter.896AACF808585A26.chapter_subtitle: ["Aether เบื้องบน Nether เบื้องล่าง"]
 	chapter.896AACF808585A26.title: "Act 4: ไฟและฟ้า | เกราะเพชรลงมนตร์หรือเนเธอไรต์ + ของระดับ Epic"
-	chapter.8A574750C3F2D0A7.chapter_subtitle: ["Create พบกับเวทของ Iron's Spells"]
-	chapter.8A574750C3F2D0A7.title: "อาณาจักร 3: ทองเหลืองและเวทมนตร์ (ไม่บังคับ)"
 	chapter.8CD9177649CD5313.chapter_subtitle: ["Nether, End, Aether, Undergarden และ Otherside"]
 	chapter.8CD9177649CD5313.title: "นักสำรวจ biome: โลกอื่น"
 	chapter.96A1C542CB785D23.chapter_subtitle: ["Ice and Fire: ปราบมังกรสามธาตุได้ทุกเมื่อที่พร้อม"]
@@ -47,21 +41,27 @@
 	chapter.C4148E87696A0EFA.title: "บทเสริม: คลังอาวุธ เวทมนตร์ และเพื่อนร่วมทาง"
 	chapter.C914B361FCD59426.chapter_subtitle: ["สัตว์ในตำนาน อสูรทะเล แวมไพร์ และสัตว์ป่า"]
 	chapter.C914B361FCD59426.title: "สารานุกรมอสูร: สัตว์ในตำนาน"
-	chapter.CA0D08A347FF4E37.chapter_subtitle: ["เครื่องจักร Create เครื่องแรก"]
-	chapter.CA0D08A347FF4E37.title: "อาณาจักร 2: ยุคเฟือง (ไม่บังคับ)"
+	chapter.CAB3E6ECE7B252A9.chapter_subtitle: ["Create Aeronautics: ลอยตัว ขับเคลื่อน บังคับ และลงจอด"]
+	chapter.CAB3E6ECE7B252A9.title: "เทคโนโลยี: เรือเหาะ"
+	chapter.CD25D39E420AE536.chapter_subtitle: ["Creating Space: จรวด ดวงจันทร์ และดาวอังคาร"]
+	chapter.CD25D39E420AE536.title: "เทคโนโลยี: อวกาศ"
 	chapter.CF96B048882A141A.chapter_subtitle: ["ทัวร์สั้น ๆ ของแพ็ก อ่านครั้งเดียวก็พร้อมเล่น"]
 	chapter.CF96B048882A141A.title: "เริ่มที่นี่"
 	chapter.D0314E3940BA3055.chapter_subtitle: ["ตั้งหลัก เลือกเผ่า และบุกดันเจี้ยนแรก"]
 	chapter.D0314E3940BA3055.title: "Act 1: ผู้พเนจร | เกราะเหล็ก"
-	chapter.D82F858A4FE820E6.chapter_subtitle: ["สายรอง: ลงหลักปักฐานและสร้างหมู่บ้านแรก"]
-	chapter.D82F858A4FE820E6.title: "อาณาจักร 1: ก่อตั้ง (ไม่บังคับ)"
+	chapter.D10E41AB3359F96F.chapter_subtitle: ["กระแสไฟ มอเตอร์ น้ำมัน และพลังงานนิวเคลียร์"]
+	chapter.D10E41AB3359F96F.title: "เทคโนโลยี: ไฟฟ้าและน้ำมัน"
+	chapter.D41684DC5A9D2A6C.chapter_subtitle: ["MineColonies: จากแคมป์เสบียงสู่เมืองที่ดูแลตัวเองได้"]
+	chapter.D41684DC5A9D2A6C.title: "อาณาจักร: สร้างเมือง"
+	chapter.DDB90B503315DC71.chapter_subtitle: ["เครื่องจักรอัจฉริยะ พัสดุ ไอน้ำ และรถไฟ"]
+	chapter.DDB90B503315DC71.title: "เทคโนโลยี: ทองเหลือง ไอน้ำ และรถไฟ"
 	chapter.EC695A96FEB0BCF0.chapter_subtitle: ["ดันเจี้ยนและหอคอยใหญ่ทั่วโลก"]
 	chapter.EC695A96FEB0BCF0.title: "ซากปรักหักพัง: When Dungeons Arise"
 	chapter.EE1DE0F976DD51F9.chapter_subtitle: ["Nether, End, Aether, Undergarden, Otherside และลูกสมุน Cataclysm"]
 	chapter.EE1DE0F976DD51F9.title: "สารานุกรมอสูร: หลังประตูมิติ"
 	chapter.F86FC54733383EBC.chapter_subtitle: ["Farmer's Delight และ addon: ทำอาหาร ทำไร่ และรักษาความอบอุ่น"]
 	chapter.F86FC54733383EBC.title: "อาหารและการเกษตร"
-	chapter_group.677703DE3AC0BD9E.title: "อาณาจักร (ไม่บังคับ)"
+	chapter_group.57690735B767071A.title: "สายสร้าง: อาณาจักรและเทคโนโลยี (ไม่บังคับ)"
 	chapter_group.76581968F62E459A.title: "สำรวจและสารานุกรมอสูร"
 	chapter_group.7AD2791A2D1C5F1D.title: "เลทเกม"
 	chapter_group.9CF4D28CC04FC46D.title: "ค่าหัวและตลาด"
@@ -84,6 +84,9 @@
 	quest.0274C1524719E1BA.title: "Cockatrice"
 	quest.0371E0FE8AA27394.quest_desc: ["ทำ an Apple Pie (Farmer's Delight) "]
 	quest.0371E0FE8AA27394.title: "an Apple Pie"
+	quest.03BF6C628A31AF7F.quest_desc: ["ปรุงยาให้เมือง"]
+	quest.03BF6C628A31AF7F.quest_subtitle: "ความรู้"
+	quest.03BF6C628A31AF7F.title: "หอนักเล่นแร่แปรธาตุ"
 	quest.042023051874B57F.quest_desc: ["หาแล้วเข้าไปข้างใน: Taoist House (Magic From The East) Explorer's Compass: ค้น \"taoist_house\""]
 	quest.042023051874B57F.title: "Taoist House"
 	quest.046803FAE6CE705B.quest_desc: ["หาแล้วเข้าไปข้างใน: Vampire Altar (Vampirism) Explorer's Compass: ค้น \"vampire_altar\""]
@@ -136,6 +139,9 @@
 	quest.0C0B828D1AA99EE7.title: "Shellback"
 	quest.0C13ABFE473FBEBB.quest_desc: ["ปราบ Dread Lich (Ice and Fire)"]
 	quest.0C13ABFE473FBEBB.title: "Dread Lich"
+	quest.0C90F2BD14596414.quest_desc: ["เพิ่มความสุขของทั้งเมือง"]
+	quest.0C90F2BD14596414.quest_subtitle: "ความรู้"
+	quest.0C90F2BD14596414.title: "สถานที่ศักดิ์สิทธิ์"
 	quest.0D053F0E9A9B2822.quest_desc: ["ไปเยือน biome Deep Frozen Ocean (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.0D053F0E9A9B2822.title: "Deep Frozen Ocean"
 	quest.0D3EB6EBCAD0CFA2.quest_desc: ["จารึก scroll เวทลงในสมุดเวท (Iron's Spells)"]
@@ -151,13 +157,22 @@
 	quest.0E4ADBF35EE39C9F.quest_desc: ["Illager (Illager Invasion) คือศัตรูหลักบนบก มีทั้ง Firecaller, Necromancer และ Sorcerer", "ปราบ Marauder 5 ตัว"]
 	quest.0E4ADBF35EE39C9F.quest_subtitle: "ล่า Marauder 5 ตัว"
 	quest.0E4ADBF35EE39C9F.title: "เงาของจักรวรรดิ Illager"
+	quest.0E4B1ABBE4205BFC.quest_desc: ["ตัดไม้ ตัดหิน และโค่นต้นไม้"]
+	quest.0E4B1ABBE4205BFC.quest_subtitle: "แปรรูป"
+	quest.0E4B1ABBE4205BFC.title: "Mechanical Saw"
 	quest.0E5FCC9946A22BA6.quest_desc: ["ทำ Chicken Soup (Farmer's Delight) "]
 	quest.0E5FCC9946A22BA6.title: "Chicken Soup"
+	quest.0F5AA6F48284A988.quest_desc: ["ชาร์จไอเท็ม และช็อตสิ่งที่ยืนอยู่บนมัน"]
+	quest.0F5AA6F48284A988.quest_subtitle: "เดินสาย"
+	quest.0F5AA6F48284A988.title: "Tesla Coil"
 	quest.0FDF942487C734FE.quest_desc: ["เรือเหาะพาคุณ ของที่ปล้นมา และปืนใหญ่ไปถึงรังบอสและรังมังกรไกล ๆ", "เปิด JEI แล้วดูหมวด Create Aeronautics / Simulated"]
-	quest.0FDF942487C734FE.quest_subtitle: "เริ่มยุคเรือเหาะ"
+	quest.0FDF942487C734FE.quest_subtitle: "เริ่มสายเรือเหาะ"
 	quest.0FDF942487C734FE.title: "บินไปทำไม?"
 	quest.103F3F119DE37151.quest_desc: ["ไปเยือน biome Dead Forest (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.103F3F119DE37151.title: "Dead Forest"
+	quest.10497D050DFE12AA.quest_desc: ["Create: Enchantment Industry: บดมนตร์กลับเป็น XP"]
+	quest.10497D050DFE12AA.quest_subtitle: "ลงมนตร์"
+	quest.10497D050DFE12AA.title: "Mechanical Grindstone"
 	quest.1060B9993C9158F4.quest_desc: ["ผสม Copper + Zinc ใน Mixer ที่มีความร้อน"]
 	quest.1060B9993C9158F4.quest_subtitle: "Copper + Zinc"
 	quest.1060B9993C9158F4.title: "ทองเหลือง"
@@ -166,10 +181,19 @@
 	quest.10DD2F808569245A.quest_desc: ["ระบบขนส่งของชิ้นแรกของคุณ"]
 	quest.10DD2F808569245A.quest_subtitle: "ระบบขนส่งแรก"
 	quest.10DD2F808569245A.title: "สายพาน"
+	quest.10E1330933A1F756.quest_desc: ["น้ำผึ้งและรวงผึ้ง"]
+	quest.10E1330933A1F756.quest_subtitle: "อาหาร"
+	quest.10E1330933A1F756.title: "รังผึ้ง"
 	quest.114E2154167C70EA.quest_desc: ["ไปเยือน biome Flower Forest (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.114E2154167C70EA.title: "Flower Forest"
 	quest.116B4088FEA91D76.quest_desc: ["ไปเยือน biome Mushroom Fields (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.116B4088FEA91D76.title: "Mushroom Fields"
+	quest.125CD2F7E48196D1.quest_desc: ["ปรับแรงของเครื่องยนต์"]
+	quest.125CD2F7E48196D1.quest_subtitle: "บังคับ"
+	quest.125CD2F7E48196D1.title: "Throttle Lever"
+	quest.12B1D2745CCD5173.quest_desc: ["คัดแยกและกระจายของข้ามสายพาน"]
+	quest.12B1D2745CCD5173.quest_subtitle: "ขนของอัจฉริยะ"
+	quest.12B1D2745CCD5173.title: "Brass Tunnel"
 	quest.13265FB1D5A1775A.quest_desc: ["หาแล้วเข้าไปข้างใน: Bandit Village (When Dungeons Arise) Explorer's Compass: ค้น \"bandit_village\""]
 	quest.13265FB1D5A1775A.title: "Bandit Village"
 	quest.13582F9B92A8CA25.quest_desc: ["เลื่อนเลเวลด้วย Altar of Inspiration: เติมเลือดแล้วใช้ตอนกลางคืน"]
@@ -191,6 +215,9 @@
 	quest.169982703F677906.title: "Nightmare"
 	quest.16DDAA98DD0B7934.quest_desc: ["ทำ Steak and Potatoes (Farmer's Delight) "]
 	quest.16DDAA98DD0B7934.title: "Steak and Potatoes"
+	quest.17462DAC67F34659.quest_desc: ["จ้างทหาร 5 นายด้วยมรกต แล้วกดเครื่องหมายถูก"]
+	quest.17462DAC67F34659.quest_subtitle: "บัญชาการ"
+	quest.17462DAC67F34659.title: "หมู่แรกของคุณ"
 	quest.1753F379A445F45A.quest_desc: ["ปราบ Ignis แล้วนำ Ignitium Ingot กลับมา", "", "&6&lถัดไป: &rระหว่างสวรรค์กับนรก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rBurning Arena ใน Nether Wastes &aโยน Eye of Flame (รางวัลเควส \"สองโลก\")&r", "&6&lวิธีสู้: &rโล่ของเขากันการโจมตีด้านหน้า: &aตีลูกไฟสีฟ้า Abyss Fireball สะท้อนกลับใส่เขา 3 ครั้ง&r (ฟันด้วยดาบ) เพื่อทำลายโล่ การโจมตีของเขาเผาเกราะ อย่ายืนแลกดาเมจ", "&6&lเตรียม: &rยา Fire Resistance โล่ ชุด Netherite golden apple"]
 	quest.1753F379A445F45A.quest_subtitle: "บอส: Ignis"
 	quest.1753F379A445F45A.title: "Ignis อัศวินเปลวไฟ"
@@ -202,6 +229,9 @@
 	quest.180219582FEEA39A.quest_desc: ["ชิ้นส่วนของเครื่องกำเนิดไฟฟ้าขั้นสูง"]
 	quest.180219582FEEA39A.quest_subtitle: "Layered Magnet"
 	quest.180219582FEEA39A.title: "แม่เหล็กไฟฟ้า"
+	quest.1804C2C3920E1E43.quest_desc: ["เก็บไฟฟ้าไว้ใช้ทีหลัง"]
+	quest.1804C2C3920E1E43.quest_subtitle: "เดินสาย"
+	quest.1804C2C3920E1E43.title: "แบตเตอรี่"
 	quest.1838A1AB4A60433D.quest_desc: ["ดึง Gem ทั้งหมดออกจากอุปกรณ์แล้วเก็บไว้"]
 	quest.1838A1AB4A60433D.title: "Sigil of Withdrawal"
 	quest.18D739E181D6FC22.quest_desc: ["ชุดอวกาศและถังออกซิเจนสะพายหลัง"]
@@ -217,12 +247,21 @@
 	quest.19FCC425C75B9246.title: "Ancient Remnant แห่งทะเลทราย"
 	quest.1ABFCA55FFB35504.quest_desc: ["ปราบ Draugr 3 ตัว (L_Ender's Cataclysm)"]
 	quest.1ABFCA55FFB35504.title: "Draugr"
+	quest.1AC10CCEB46DF936.quest_desc: ["เนื้อหมูให้พ่อครัว"]
+	quest.1AC10CCEB46DF936.quest_subtitle: "อาหาร"
+	quest.1AC10CCEB46DF936.title: "คอกหมู"
+	quest.1AEEF1D74E267073.quest_desc: ["รักษาระดับสต็อกและสั่งผลิตเอง"]
+	quest.1AEEF1D74E267073.quest_subtitle: "พัสดุ"
+	quest.1AEEF1D74E267073.title: "Factory Gauge"
 	quest.1B13EAF325A4CFEB.quest_desc: ["ปราบ Mutant Enderman (Mutant Monsters)"]
 	quest.1B13EAF325A4CFEB.title: "Mutant Enderman"
 	quest.1B26DA3EA90BB08F.quest_desc: ["ปราบ Wraith 3 ตัว (The Graveyard)"]
 	quest.1B26DA3EA90BB08F.title: "Wraith"
 	quest.1B3267464BCCBB96.quest_desc: ["หาแล้วเข้าไปข้างใน: Impaled Icebreaker (Iron's Spells) Explorer's Compass: ค้น \"impaled_icebreaker\""]
 	quest.1B3267464BCCBB96.title: "Impaled Icebreaker"
+	quest.1B5C0A4DD3FCC32A.quest_desc: ["เก็บของเหลว ต่อกันเป็นถังใหญ่ได้"]
+	quest.1B5C0A4DD3FCC32A.quest_subtitle: "ของเหลว"
+	quest.1B5C0A4DD3FCC32A.title: "Fluid Tank"
 	quest.1C1FEAE0015F6F8B.quest_desc: ["หาแล้วเข้าไปข้างใน: Illusioner Shack (Friends&Foes) Explorer's Compass: ค้น \"illusioner_shack\""]
 	quest.1C1FEAE0015F6F8B.title: "Illusioner Shack"
 	quest.1CF4F0AFFFD592AC.quest_desc: ["หาแล้วเข้าไปข้างใน: Stronghold (YUNG's Better Strongholds) Explorer's Compass: ค้น \"stronghold\""]
@@ -243,6 +282,9 @@
 	quest.1E3C3C108468EDB6.quest_desc: ["ทำเควสในบทนี้ให้ครบ 9 จาก 37 ข้อ"]
 	quest.1E3C3C108468EDB6.quest_subtitle: "เป้าหมายสะสม"
 	quest.1E3C3C108468EDB6.title: "สารานุกรมอสูร: สิ่งที่อยู่ในความมืด: 25%"
+	quest.1E66FC756DC342F5.quest_desc: ["พลธนูบนหลังม้า"]
+	quest.1E66FC756DC342F5.quest_subtitle: "ทหาร"
+	quest.1E66FC756DC342F5.title: "พลธนูขี่ม้า"
 	quest.1ED4B77510420736.quest_desc: ["อาหารดีฟื้นเลือดมากกว่า อิ่มนานกว่า และให้บัฟ Survive ทำให้อาหารร้อนช่วยให้อุ่นและเครื่องดื่มเย็นช่วยคลายร้อน", "พืชโตตามฤดูกาล (Serene Seasons): ปลูกตามที่ฤดูอนุญาต หรือทำไร่ในเรือนกระจก"]
 	quest.1ED4B77510420736.quest_subtitle: "Farmer's Delight และ addon: ทำอาหาร ทำไร่ และรักษาความอบอุ่น"
 	quest.1ED4B77510420736.title: "อาหารและการเกษตร"
@@ -270,6 +312,9 @@
 	quest.2232F17EEFE24AB6.title: "Skeleton Thrasher"
 	quest.2261A01592F76074.quest_desc: ["หาแล้วเข้าไปข้างใน: Creeping Crypt (Dungeons and Taverns) Explorer's Compass: ค้น \"creeping_crypt\""]
 	quest.2261A01592F76074.title: "Creeping Crypt"
+	quest.22A3CFFD1D3BE991.quest_desc: ["เตียงมากขึ้น ชาวเมืองก็มากขึ้น: สร้าง Residence"]
+	quest.22A3CFFD1D3BE991.quest_subtitle: "ชาวเมือง"
+	quest.22A3CFFD1D3BE991.title: "บ้านพัก"
 	quest.251C4463110D5D4D.quest_desc: ["ปราบ Alchemist (Illager Invasion)"]
 	quest.251C4463110D5D4D.title: "Alchemist"
 	quest.25659983838AE26F.quest_desc: ["Upgrade Orb เพิ่มโบนัสให้ชุดเกราะ (Arcane Anvil) (Iron's Spells)"]
@@ -288,6 +333,9 @@
 	quest.2744D6EC1078C1F9.quest_desc: ["สวมเกราะอกที่ทำจากเขาของ Obsidiceratops", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r"]
 	quest.2744D6EC1078C1F9.quest_subtitle: "ชุดจากเขา Obsidiceratops"
 	quest.2744D6EC1078C1F9.title: "เกราะหนามออบซิเดียน"
+	quest.2758B16270437384.quest_desc: ["บอกว่าเรือกำลังมุ่งไปทางไหน"]
+	quest.2758B16270437384.quest_subtitle: "บังคับ"
+	quest.2758B16270437384.title: "Navigation Table"
 	quest.279965BAB97FB1C4.quest_desc: ["ไปเยือน biome Origin Valley (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.279965BAB97FB1C4.title: "Origin Valley"
 	quest.2812499B9BF87B55.quest_desc: ["เวทห้วงลึกจาก Leviathan (Cataclysm: Spellbooks)"]
@@ -312,12 +360,18 @@
 	quest.2AE8A5F70C175292.quest_desc: ["โลหะเวทชั้นสูง"]
 	quest.2AE8A5F70C175292.quest_subtitle: "โลหะเวทชั้นสูง"
 	quest.2AE8A5F70C175292.title: "Zenalite แห่งดวงดาว"
+	quest.2AF652205907B426.quest_desc: ["ปล่อยของลงแนวดิ่ง"]
+	quest.2AF652205907B426.quest_subtitle: "ขนของ"
+	quest.2AF652205907B426.title: "Chute"
 	quest.2B053A9EC67ED81B.quest_desc: ["คราฟต์ Steel Bastard Sword (Better Combat ให้ท่ากวาดกว้างโดนหลายเป้า)"]
 	quest.2B053A9EC67ED81B.quest_subtitle: "Steel Bastard Sword"
 	quest.2B053A9EC67ED81B.title: "ดาบสองมือ"
 	quest.2B276E99340CF1BD.quest_desc: ["กระเทียมทำร้ายแวมไพร์ ปลูกหรือหากระเทียม"]
 	quest.2B276E99340CF1BD.quest_subtitle: "Garlic"
 	quest.2B276E99340CF1BD.title: "เก็บกระเทียม"
+	quest.2B400E705D98B198.quest_desc: ["เด็กมาเรียนที่นี่แล้วโตเป็นแรงงานที่เก่งขึ้น"]
+	quest.2B400E705D98B198.quest_subtitle: "ชาวเมือง"
+	quest.2B400E705D98B198.title: "โรงเรียน"
 	quest.2B88553CBD0A66AD.quest_desc: ["ปราบ Netherite Monstrosity ใน Soul Black Smith", "", "&6&lถัดไป: &rGauntlet", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rSoul Forge (blackstone) ใน Nether &aโยน Eye of Monstrous (รางวัลเควส \"สองโลก\")&r", "&6&lเริ่ม: &rมันหลับในโพรงลาวาและตื่นเมื่อเราเข้าใกล้", "&6&lวิธีสู้: &r600 HP มันฟื้นเลือดด้วยการดูดลาวารอบตัว: ล่อมันออกห่างลาวา เลือดน้อยแล้วจะคลั่ง", "&6&lเตรียม: &rยา Fire Resistance (เยอะ ๆ) ชุดเพชรหรือ Netherite"]
 	quest.2B88553CBD0A66AD.quest_subtitle: "บอส: Netherite Monstrosity"
 	quest.2B88553CBD0A66AD.title: "Netherite Monstrosity"
@@ -329,6 +383,9 @@
 	quest.2D14F9C71D3A6ABF.quest_desc: ["ติดปืนใหญ่ของ Create Big Cannons บนเรือเหาะ แล้วกดเครื่องหมายถูก"]
 	quest.2D14F9C71D3A6ABF.quest_subtitle: "Create Big Cannons"
 	quest.2D14F9C71D3A6ABF.title: "ปืนใหญ่ประจำเรือ"
+	quest.2D43B24EBA928F95.quest_desc: ["เชื่อมคลังเข้ากับเครือข่ายขนส่ง"]
+	quest.2D43B24EBA928F95.quest_subtitle: "พัสดุ"
+	quest.2D43B24EBA928F95.title: "Stock Link"
 	quest.2D8AB073CF7A930D.quest_desc: ["หาแล้วเข้าไปข้างใน: Catacombs (Iron's Spells) Explorer's Compass: ค้น \"catacombs\""]
 	quest.2D8AB073CF7A930D.title: "Catacombs"
 	quest.2E3D0DC0A2F4A9A2.quest_desc: ["ปราบ Advanced Vampire (Vampirism)"]
@@ -339,8 +396,17 @@
 	quest.2E82D279D49093C6.quest_desc: ["ทั่วแผ่นดินเริ่มเล่าเรื่องของคุณ กดเครื่องหมายถูกเพื่อเดินทางต่อ", "", "&6&lถัดไป: &rพ้นถนนออกไป"]
 	quest.2E82D279D49093C6.quest_subtitle: "จบ Act 1"
 	quest.2E82D279D49093C6.title: "ชื่อหนึ่งในหมู่วีรชน"
+	quest.2E8877A110CE1C7F.quest_desc: ["เผาหิน อิฐ และแก้ว"]
+	quest.2E8877A110CE1C7F.quest_subtitle: "วัสดุ"
+	quest.2E8877A110CE1C7F.title: "เตาเผาหิน"
 	quest.2EAA0579E86916A2.quest_desc: ["ปราบ Cyclops (Ice and Fire)"]
 	quest.2EAA0579E86916A2.title: "Cyclops"
+	quest.2EAF43A3C9FCD18F.quest_desc: ["ลงมนตร์ไอเท็มบน Blaze Burner"]
+	quest.2EAF43A3C9FCD18F.quest_subtitle: "ลงมนตร์"
+	quest.2EAF43A3C9FCD18F.title: "Blaze Enchanter"
+	quest.2EBF3C644488FADA.quest_desc: ["ยิงช้ากว่าแต่แรงกว่า"]
+	quest.2EBF3C644488FADA.quest_subtitle: "ทหาร"
+	quest.2EBF3C644488FADA.title: "พลหน้าไม้"
 	quest.2EEED96AA7FB2FB2.quest_desc: ["มังกรครองท้องฟ้าเกือบทั่วโลก พร้อมเมื่อไหร่ก็ถึงเวลาทวงคืน", "ล่ามังกรสามธาตุแล้วตี Dragonsteel", "{@pagebreak}", "&6&lคู่มือล่ามังกร&r", "การล่ามังกรไม่บังคับและเปิดตั้งแต่เริ่มเกม มังกรเกิดเกือบทั่วโลก พร้อมเมื่อไหร่ก็ล่าได้เลย", "มังกรเด็ก (stage 1-2) ง่ายกว่าตัวโตมาก มังกรธาตุที่ถูกต้องตัวไหนก็นับในเควสล่าได้", "Nature's Compass หา biome ที่ใช่: ทะเลทราย (ไฟ), ดินแดนหิมะ (น้ำแข็ง), badlands และ savanna (สายฟ้า)", "Dragonsteel ทำใน Dragonforge ที่ใช้ลมหายใจของมังกร (ดู JEI และ Bestiary) มังกรที่เลี้ยงเองช่วยได้มาก ขโมยไข่จากรังมาเลี้ยงตั้งแต่เนิ่น ๆ", "", "&6&lอุปกรณ์&r", "ชุด Netherite หรือ Dragonbone, ธนูหรือหน้าไม้ดี ๆ, ยา Fire Resistance สำหรับมังกรไฟ, golden apple"]
 	quest.2EEED96AA7FB2FB2.quest_subtitle: "ไม่บังคับ ทำได้ทุกเมื่อ"
 	quest.2EEED96AA7FB2FB2.title: "ฤดูล่ามังกร"
@@ -357,8 +423,8 @@
 	quest.3115190E5FDE2040.quest_desc: ["รับจดหมายผนึกจากบอร์ดประกาศศาลากลาง ไปส่งที่บอร์ดประกาศของอีกอาณาจักร (วันละครั้ง)", "ทั้งสองอาณาจักรชอบคุณมากขึ้น และชอบกันเองมากขึ้นนิดหน่อย"]
 	quest.3115190E5FDE2040.quest_subtitle: "ส่งจดหมายข้ามอาณาจักร"
 	quest.3115190E5FDE2040.title: "ราชทูต"
-	quest.319B8AB813C9FD45.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 5 แล้วกดเครื่องหมายถูก", "อาณาจักรต้องเติบโตไปพร้อมเทคโนโลยี: บทอาณาจักรถัดไปจะเปิดเมื่อทำเควสนี้เสร็จ"]
-	quest.319B8AB813C9FD45.quest_subtitle: "ประตูสู่ยุคถัดไป"
+	quest.319B8AB813C9FD45.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 5 แล้วกดเครื่องหมายถูก", "ศาลากลางที่ใหญ่ขึ้นทำให้อาคารอื่นทุกหลังอัปเกรดได้สูงขึ้น"]
+	quest.319B8AB813C9FD45.quest_subtitle: "ศาลากลาง"
 	quest.319B8AB813C9FD45.title: "ศาลากลางระดับ 5"
 	quest.31AC44E59BC59924.quest_desc: ["หมู่บ้านคนแคระที่ล่มสลายถูกปกครองโดยราชาอันเดด ส่งเขาไปสู่สุคติ", "", "&6&lถัดไป: &rUndergarden", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rหมู่บ้านคนแคระร้าง (อันเดด) ลึกใต้ดิน", "&6&lวิธีสู้: &rเขาเรียกทหารโครงกระดูกและแข็งแกร่งขึ้นหลังเรียก: ฆ่าทหารให้ไว กระโดดข้ามหรือถอยหนีคลื่นกระแทกพื้น", "&6&lเตรียม: &rชุด Mythril หรือเพชร อาวุธที่มี Smite"]
 	quest.31AC44E59BC59924.quest_subtitle: "บอส: Skeleton Dwarf King"
@@ -370,6 +436,9 @@
 	quest.32F514DEC612EA68.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 36 ข้อ"]
 	quest.32F514DEC612EA68.quest_subtitle: "เป้าหมายสะสม"
 	quest.32F514DEC612EA68.title: "อาหารและการเกษตร: 50%"
+	quest.3318012A31015BEC.quest_desc: ["อ้อย กระบองเพชร ไผ่ และอื่น ๆ"]
+	quest.3318012A31015BEC.quest_subtitle: "อาหาร"
+	quest.3318012A31015BEC.title: "ไร่"
 	quest.33BD1DD11C359755.quest_desc: ["ปราบ Stymphalian Bird 3 ตัว (Ice and Fire)"]
 	quest.33BD1DD11C359755.title: "Stymphalian Bird"
 	quest.3460CB94DF59A45A.quest_desc: ["โลหะที่แข็งแกร่งที่สุดในแผ่นดิน"]
@@ -379,7 +448,7 @@
 	quest.34710DDEB68E44C8.title: "Lightning Rune"
 	quest.349A9FE0DC6FB21B.quest_desc: ["หาแล้วเข้าไปข้างใน: Blood Cultist Hut (Discerning the Eldritch) Explorer's Compass: ค้น \"blood_cultist_hut\""]
 	quest.349A9FE0DC6FB21B.title: "Blood Cultist Hut"
-	quest.349B358030A2F3F5.quest_desc: ["&6Act&r ทั้งห้าคือเส้นเรื่องหลัก บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า ส่วนการล่ามังกรไม่บังคับและทำได้ทุกเมื่อ", "บทเสริม (ค่าหัว ตลาด เผ่า คลังอาวุธ สำรวจ อาณาจักร) ไม่บังคับ และให้รางวัลระหว่างทาง", "ทุกเควสมีคำอธิบายสั้น ๆ ใต้ชื่อ เควสที่มีหน้าสองจะมีคู่มือ พลิกหน้าด้วยลูกศรด้านล่าง", "ตั้งภาษาเกมเป็นภาษาไทยเพื่ออ่านเควสเป็นภาษาไทย"]
+	quest.349B358030A2F3F5.quest_desc: ["&6Act&r ทั้งห้าคือเส้นเรื่องหลัก บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า ส่วนการล่ามังกรไม่บังคับและทำได้ทุกเมื่อ", "บทเสริม (ค่าหัว ตลาด เผ่า คลังอาวุธ สำรวจ สายสร้าง) ไม่บังคับ และให้รางวัลระหว่างทาง", "ทุกเควสมีคำอธิบายสั้น ๆ ใต้ชื่อ เควสที่มีหน้าสองจะมีคู่มือ พลิกหน้าด้วยลูกศรด้านล่าง", "ตั้งภาษาเกมเป็นภาษาไทยเพื่ออ่านเควสเป็นภาษาไทย"]
 	quest.349B358030A2F3F5.quest_subtitle: "สมุดเควส"
 	quest.349B358030A2F3F5.title: "วิธีใช้สมุดเล่มนี้"
 	quest.34A749474A842202.quest_desc: ["ฆ่า Pillager 15 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
@@ -405,6 +474,9 @@
 	quest.37DF02855689D3C1.title: "Mechanical Press"
 	quest.37E7C54378F3B284.quest_desc: ["ไปเยือน biome Bayou (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.37E7C54378F3B284.title: "Bayou"
+	quest.386D95828773E615.quest_desc: ["ประตูป้องกันสำหรับกำแพงเมือง"]
+	quest.386D95828773E615.quest_subtitle: "ป้องกัน"
+	quest.386D95828773E615.title: "ประตูเมือง"
 	quest.38D7950BC846244B.quest_desc: ["หาแล้วเข้าไปข้างใน: Ship (Medieval Buildings) Explorer's Compass: ค้น \"ship\""]
 	quest.38D7950BC846244B.title: "Ship"
 	quest.3999B923FEFD2274.quest_desc: ["หาแล้วเข้าไปข้างใน: Spider Dungeon (YUNG's Better Dungeons) Explorer's Compass: ค้น \"spider_dungeon\""]
@@ -412,7 +484,7 @@
 	quest.39BAC3FFA4969C88.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
 	quest.39BAC3FFA4969C88.quest_subtitle: "ราคา 1 Cog"
 	quest.39BAC3FFA4969C88.title: "Golden Apple"
-	quest.3AB709CBFC164331.quest_desc: ["มังกรครองฟ้า อาณาจักรเก่าล่มสลาย และมอนสเตอร์ออกอาละวาดทั่วแผ่นดิน", "", "เรื่องของคุณคือการผจญภัย: บุกดันเจี้ยน มิติอื่น และรังอสูร แล้วปราบบอสที่ครองพวกมัน", "", "การสร้างอาณาจักรไม่บังคับ: บทเสริมสายอาณาจักร (MineColonies, Create, อวกาศ) ให้รางวัลระหว่างทาง", "", "กดเครื่องหมายถูกเพื่อเริ่ม", "", "&6&lถัดไป: &rเลือกเผ่าพันธุ์", "{@pagebreak}", "&6&lคู่มือบอส&r", "", "เควสบอสทุกข้อมี &eคู่มือบอส&r อยู่หน้าที่สอง: บอสอยู่ที่ไหน เริ่มสู้ยังไง ต้องระวังอะไร และควรเตรียมอะไรไป กดลูกศรด้านล่างเพื่อพลิกหน้า", "", "&6&lวิธีหาบอส&r", "&aExplorer's Compass&r (ได้จากรางวัลด้านล่าง): เปิดแล้วพิมพ์ชื่อโครงสร้างในช่องค้นหา เช่น \"yeti\" หรือ \"sandworm\" เข็มจะชี้ไปที่อันใกล้ที่สุด", "&aNature's Compass&r (ได้จากรางวัลด้านล่าง): หา biome ใช้หารังมังกรได้ดี", "เควสเปิดของแต่ละ Act ยังให้ไอเทมชี้ทางด้วย (Cataclysm Eye, Soul Star, Void Lily) โยน Eye แบบเดียวกับ Eye of Ender แล้วมันจะลอยไปทางบอส และไม่หายไป", "", "&6&lเคล็ดลับทั่วไป&r", "บอสหลายตัวไม่ฟื้นเลือดเมื่อเราเดินหนี ถอยไปรักษาตัวแล้วกลับมาสู้ต่อได้ คู่มือจะเตือนไว้ถ้าบอสตัวไหนฟื้นเลือด", "บอสที่ไม่บังคับมีเขียนไว้ในคู่มือ ถ้าสู้ยากเกินไปข้ามไปก่อน แล้วค่อยกลับมาตอนอุปกรณ์ดีขึ้น"]
+	quest.3AB709CBFC164331.quest_desc: ["มังกรครองฟ้า อาณาจักรเก่าล่มสลาย และมอนสเตอร์ออกอาละวาดทั่วแผ่นดิน", "", "เรื่องของคุณคือการผจญภัย: บุกดันเจี้ยน มิติอื่น และรังอสูร แล้วปราบบอสที่ครองพวกมัน", "", "สายสร้างไม่บังคับและเปิดตั้งแต่เริ่มเกม: บทอาณาจักร (MineColonies, ทหาร) กับบทเทคโนโลยี (Create, เรือเหาะ, ไฟฟ้า, อวกาศ) ไม่ขึ้นต่อกัน", "", "กดเครื่องหมายถูกเพื่อเริ่ม", "", "&6&lถัดไป: &rเลือกเผ่าพันธุ์", "{@pagebreak}", "&6&lคู่มือบอส&r", "", "เควสบอสทุกข้อมี &eคู่มือบอส&r อยู่หน้าที่สอง: บอสอยู่ที่ไหน เริ่มสู้ยังไง ต้องระวังอะไร และควรเตรียมอะไรไป กดลูกศรด้านล่างเพื่อพลิกหน้า", "", "&6&lวิธีหาบอส&r", "&aExplorer's Compass&r (ได้จากรางวัลด้านล่าง): เปิดแล้วพิมพ์ชื่อโครงสร้างในช่องค้นหา เช่น \"yeti\" หรือ \"sandworm\" เข็มจะชี้ไปที่อันใกล้ที่สุด", "&aNature's Compass&r (ได้จากรางวัลด้านล่าง): หา biome ใช้หารังมังกรได้ดี", "เควสเปิดของแต่ละ Act ยังให้ไอเทมชี้ทางด้วย (Cataclysm Eye, Soul Star, Void Lily) โยน Eye แบบเดียวกับ Eye of Ender แล้วมันจะลอยไปทางบอส และไม่หายไป", "", "&6&lเคล็ดลับทั่วไป&r", "บอสหลายตัวไม่ฟื้นเลือดเมื่อเราเดินหนี ถอยไปรักษาตัวแล้วกลับมาสู้ต่อได้ คู่มือจะเตือนไว้ถ้าบอสตัวไหนฟื้นเลือด", "บอสที่ไม่บังคับมีเขียนไว้ในคู่มือ ถ้าสู้ยากเกินไปข้ามไปก่อน แล้วค่อยกลับมาตอนอุปกรณ์ดีขึ้น"]
 	quest.3AB709CBFC164331.quest_subtitle: "เริ่มต้นการผจญภัย"
 	quest.3AB709CBFC164331.title: "ยินดีต้อนรับสู่อาณาจักรมังกรเหล็ก"
 	quest.3C3AF58C956E7EEE.quest_desc: ["โรงงานใหญ่ต้องใช้ไอน้ำ"]
@@ -441,6 +513,12 @@
 	quest.3EC5770FC80999FE.title: "อาหารและการเกษตร: 25%"
 	quest.3F2E8BB64B783CBC.quest_desc: ["ไปเยือน biome Jungle (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.3F2E8BB64B783CBC.title: "Jungle"
+	quest.4031B528B9507DC1.quest_desc: ["มือกล: วางบล็อกและใช้ไอเท็มแทนคุณ"]
+	quest.4031B528B9507DC1.quest_subtitle: "แปรรูป"
+	quest.4031B528B9507DC1.title: "Deployer"
+	quest.403A08F1F6F2D4D5.quest_desc: ["สั่งของทุกอย่างในเครือข่ายจากจุดเดียว"]
+	quest.403A08F1F6F2D4D5.quest_subtitle: "พัสดุ"
+	quest.403A08F1F6F2D4D5.title: "Stock Ticker"
 	quest.40AF63AFCAB70776.quest_desc: ["อัปเกรดสมุดเวทและฝังเวทลงในอาวุธ (Iron's Spells)"]
 	quest.40AF63AFCAB70776.title: "Arcane Anvil"
 	quest.40C5411DD43080D0.quest_desc: ["ฆ่า Shulker 5 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
@@ -465,10 +543,16 @@
 	quest.41452D0E0D28DCB1.title: "การล่าครั้งสุดท้าย"
 	quest.4150332DEA25DE33.quest_desc: ["หาแล้วเข้าไปข้างใน: Labyrinth (Illager Invasion) Explorer's Compass: ค้น \"labyrinth\""]
 	quest.4150332DEA25DE33.title: "Labyrinth"
+	quest.4198192B309F14B9.quest_desc: ["ทหารม้าเร็วสำหรับที่โล่ง"]
+	quest.4198192B309F14B9.quest_subtitle: "ทหาร"
+	quest.4198192B309F14B9.title: "ทหารม้า"
 	quest.41BDD10ABB1A79FE.quest_desc: ["ไปเยือน biome Bamboo Jungle (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.41BDD10ABB1A79FE.title: "Bamboo Jungle"
 	quest.41FEEB70D0341615.quest_desc: ["หาแล้วเข้าไปข้างใน: Nether Keep (Dungeons and Taverns) Explorer's Compass: ค้น \"nether_keep\""]
 	quest.41FEEB70D0341615.title: "Nether Keep"
+	quest.42B7C65706BF5D82.quest_desc: ["ส่งแรงหมุนระหว่างชิ้นส่วนที่ขยับสวนกัน"]
+	quest.42B7C65706BF5D82.quest_subtitle: "ส่งกำลัง"
+	quest.42B7C65706BF5D82.title: "Cardan Shaft"
 	quest.42E770E3EC3697E2.quest_desc: ["ทำ a Monster Cake (Dungeons' Delight) "]
 	quest.42E770E3EC3697E2.title: "a Monster Cake"
 	quest.42F00694CAEE57A4.quest_desc: ["ท้าสู้หัวหน้าเผ่าแห่งดวงอาทิตย์", "", "&6&lถัดไป: &rSkor มนุษย์หิมะ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rบนบัลลังก์กลาง Umvuthana Grove", "&6&lวิธีสู้: &rเคลียร์นักรบของเขาก่อน หลบออกจากจุดแสงแดดบนพื้น (Sunstrike) เมื่อเขาชาร์จแสงใหญ่ (Supernova) ให้วิ่งหนีไกล ๆ", "&6&lเตรียม: &rยา Fire Resistance, ธนู, ชุดเหล็กหรือเพชร"]
@@ -483,13 +567,19 @@
 	quest.4403C441BB05F86E.title: "End Wilds"
 	quest.442AC2920B908101.quest_desc: ["ไปเยือน biome Golden Grove (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.442AC2920B908101.title: "Golden Grove"
-	quest.4443AAEB8C057ADD.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 2 แล้วกดเครื่องหมายถูก", "อาณาจักรต้องเติบโตไปพร้อมเทคโนโลยี: บทอาณาจักรถัดไปจะเปิดเมื่อทำเควสนี้เสร็จ"]
-	quest.4443AAEB8C057ADD.quest_subtitle: "ประตูสู่ยุคถัดไป"
+	quest.4443AAEB8C057ADD.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 2 แล้วกดเครื่องหมายถูก", "ศาลากลางที่ใหญ่ขึ้นทำให้อาคารอื่นทุกหลังอัปเกรดได้สูงขึ้น"]
+	quest.4443AAEB8C057ADD.quest_subtitle: "ศาลากลาง"
 	quest.4443AAEB8C057ADD.title: "ศาลากลางระดับ 2"
 	quest.447C7BEF59F7A2E8.quest_desc: ["อัปเกรดหรือสุ่มใหม่ทีละ affix"]
 	quest.447C7BEF59F7A2E8.title: "Augmenting Table"
 	quest.44C25113ABB2490C.quest_desc: ["ปราบ Koboleton 3 ตัว (L_Ender's Cataclysm)"]
 	quest.44C25113ABB2490C.title: "Koboleton"
+	quest.4527C6AB904C2250.quest_desc: ["ขายของให้ผู้เล่นอื่นแลกเหรียญ"]
+	quest.4527C6AB904C2250.quest_subtitle: "เงินตรา"
+	quest.4527C6AB904C2250.title: "ตู้ขายของ"
+	quest.453553A8D283385F.quest_desc: ["ตั้งโปรแกรมให้สิ่งประดิษฐ์: หมุน รอ แล้วหมุนกลับ"]
+	quest.453553A8D283385F.quest_subtitle: "ชิ้นส่วน"
+	quest.453553A8D283385F.title: "Sequenced Gearshift"
 	quest.4601C521BF73730F.quest_desc: ["ทำ a Keg (Brewin' and Chewin') "]
 	quest.4601C521BF73730F.title: "a Keg"
 	quest.4613D13D44C5FBDF.quest_desc: ["Aquamirae: มารดาแห่งเขาวงกตน้ำแข็ง", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และต้องดวง&r", "&6&lอยู่ที่: &rนางอาจโผล่มากับ Anglerfish ตอนว่ายผ่าน Ice Maze ไม่มีไอเทมเรียก: สำรวจเขาวงกตเยอะ ๆ เพื่อเพิ่มโอกาส", "&6&lวิธีสู้: &rสร้างแท่นหินเล็ก ๆ (นางทุบน้ำแข็งได้) ตีตอนนางโผล่ขึ้นจากน้ำ", "&6&lเตรียม: &rยา Water Breathing, golden apple"]
@@ -498,9 +588,12 @@
 	quest.462377D11A709C82.quest_desc: ["ชาวนา (Farmer) และร้านอาหาร (Cook)"]
 	quest.462377D11A709C82.quest_subtitle: "ชาวนาและร้านอาหาร"
 	quest.462377D11A709C82.title: "เลี้ยงปากท้องประชาชน"
-	quest.465602137D1ECB80.quest_desc: ["เวทอยู่บน scroll จารึกลงสมุดเวท ใส่สมุดในช่อง curios แล้วร่ายด้วยวงล้อเวท", "มานาเพิ่มจากชุดเกราะและแหวน แต่ละสำนักมีรูน Upgrade Orb และอุปกรณ์ของตัวเอง", "บทอาณาจักร 3 ยังทำ Arcane Essence ด้วยเครื่องจักร Create ได้"]
+	quest.465602137D1ECB80.quest_desc: ["เวทอยู่บน scroll จารึกลงสมุดเวท ใส่สมุดในช่อง curios แล้วร่ายด้วยวงล้อเวท", "มานาเพิ่มจากชุดเกราะและแหวน แต่ละสำนักมีรูน Upgrade Orb และอุปกรณ์ของตัวเอง", "แถวแรกของบทนี้ทำ Arcane Essence และหมึกด้วยเครื่องจักร Create"]
 	quest.465602137D1ECB80.quest_subtitle: "Iron's Spells 'n Spellbooks และ addon"
 	quest.465602137D1ECB80.title: "เวทมนตร์และคาถา"
+	quest.46A1849561981E8F.quest_desc: ["เปลี่ยนสิ่งก่อสร้างของคุณเป็นเรือที่เคลื่อนที่ได้จริง"]
+	quest.46A1849561981E8F.quest_subtitle: "ลอยตัว"
+	quest.46A1849561981E8F.title: "Physics Assembler"
 	quest.46C1F3FC7CDC478D.quest_desc: ["ปราบ Maledictus แล้วนำ Cursium Ingot กลับมา", "", "&6&lถัดไป: &rEnder Dragon", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับใน Act นี้ (420 HP ท้ายเกม) อยู่ในเส้นของ Act 5 จะทำตอนนั้นก็ได้&r", "&6&lอยู่ที่: &rFrosted Prison ใน Snowy Plains &aโยน Eye of Curse (รางวัลเควส \"ลงสู่เบื้องลึก\")&r", "&6&lเริ่ม: &rAptrgangr ในคุกดรอป Strange Key ที่เปิดประตูผนึกชั้นล่าง Cursed Tombstone ข้างหลังจะเรียกเขาออกมา", "&6&lวิธีสู้: &rทุกครั้งที่เขาตีโดน เขาจะแรงขึ้น ให้เน้นหลบมากกว่าแลกดาเมจ", "&6&lเตรียม: &rชุดระดับ Netherite โล่ golden apple"]
 	quest.46C1F3FC7CDC478D.quest_subtitle: "บอส: Maledictus"
 	quest.46C1F3FC7CDC478D.title: "Maledictus วิญญาณต้องสาป"
@@ -510,10 +603,19 @@
 	quest.47032595CC5490A4.title: "Bloody Gadfly"
 	quest.471A35049CF7E65E.quest_desc: ["หาแล้วเข้าไปข้างใน: Illusioner Tower (Illager Invasion) Explorer's Compass: ค้น \"illusioner_tower\""]
 	quest.471A35049CF7E65E.title: "Illusioner Tower"
+	quest.4722CD385AAAED5B.quest_desc: ["บังคับเรือจากพังงา"]
+	quest.4722CD385AAAED5B.quest_subtitle: "บังคับ"
+	quest.4722CD385AAAED5B.title: "Steering Wheel"
 	quest.479E477B11B7FA91.quest_desc: ["ปราบ Hoglin 3 ตัว (Minecraft)"]
 	quest.479E477B11B7FA91.title: "Hoglin"
 	quest.47B4B70906EF51DC.quest_desc: ["ไปเยือน biome Aerlavender Fields (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.47B4B70906EF51DC.title: "Aerlavender Fields"
+	quest.48748B23D77DB76A.quest_desc: ["บอกว่าใต้ chunk มีน้ำมันมากแค่ไหน"]
+	quest.48748B23D77DB76A.quest_subtitle: "น้ำมัน"
+	quest.48748B23D77DB76A.title: "Oil Scanner"
+	quest.48F2AB4DD189B207.quest_desc: ["ชาวเมืองมาอ่านหนังสือเพื่อเพิ่ม Intelligence"]
+	quest.48F2AB4DD189B207.quest_subtitle: "ชาวเมือง"
+	quest.48F2AB4DD189B207.title: "ห้องสมุด"
 	quest.494E1E96342F6260.quest_desc: ["ปราบ Sorcerer (Illager Invasion)"]
 	quest.494E1E96342F6260.title: "Sorcerer"
 	quest.495597EF4CCB1326.quest_desc: ["ทำเควสในบทนี้ให้ครบ 30 จาก 40 ข้อ"]
@@ -540,10 +642,19 @@
 	quest.4F7432EE95D1F2B1.quest_desc: ["ทำเควสในบทนี้ให้ครบ 14 จาก 29 ข้อ"]
 	quest.4F7432EE95D1F2B1.quest_subtitle: "เป้าหมายสะสม"
 	quest.4F7432EE95D1F2B1.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม: 50%"
+	quest.4FF6DC2D6E388ABA.quest_desc: ["สูบหรือเติมทั้งบ่อ"]
+	quest.4FF6DC2D6E388ABA.quest_subtitle: "ของเหลว"
+	quest.4FF6DC2D6E388ABA.title: "Hose Pulley"
 	quest.5062032F3DC9200C.quest_desc: ["รูนสำนักเลือด ใช้ทำ Upgrade Orb และอุปกรณ์ของสำนัก (Iron's Spells)"]
 	quest.5062032F3DC9200C.title: "Blood Rune"
 	quest.5101E36271AD27AA.quest_desc: ["ไปเยือน biome Lush Desert (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.5101E36271AD27AA.title: "Lush Desert"
+	quest.5168AFA9AC6474F0.quest_desc: ["Create Big Cannons: ฐานเล็งปืนใหญ่ที่คุณสร้าง"]
+	quest.5168AFA9AC6474F0.quest_subtitle: "ปืนใหญ่"
+	quest.5168AFA9AC6474F0.title: "Cannon Mount"
+	quest.52A629D56DF714BF.quest_desc: ["ปลูกดอกไม้ไว้ทำสีและตกแต่ง"]
+	quest.52A629D56DF714BF.quest_subtitle: "ช่าง"
+	quest.52A629D56DF714BF.title: "ร้านดอกไม้"
 	quest.52A652ABBBFD8E06.quest_desc: ["สวมหมวก Armet และ Knight Chestplate"]
 	quest.52A652ABBBFD8E06.quest_subtitle: "Armet และ Knight Chestplate"
 	quest.52A652ABBBFD8E06.title: "ชุดอัศวิน"
@@ -562,11 +673,17 @@
 	quest.53BD50CB64071992.title: "Illager Galley"
 	quest.53EFB49471732989.quest_desc: ["ไปเยือน biome Erupting Inferno (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.53EFB49471732989.title: "Erupting Inferno"
+	quest.54E2B41049D50993.quest_desc: ["ได้พลังงานมากขึ้นมากจากเชื้อเพลิงเท่าเดิม"]
+	quest.54E2B41049D50993.quest_subtitle: "น้ำมัน"
+	quest.54E2B41049D50993.title: "Large Diesel Engine"
 	quest.54FFB2D14069EEBB.quest_desc: ["ปราบ Ignited Berserker (L_Ender's Cataclysm)"]
 	quest.54FFB2D14069EEBB.title: "Ignited Berserker"
 	quest.5515711CBE1BCB5F.quest_desc: ["สิ่งที่รออยู่อีกฝั่งของประตูมิติ ประตูเปิดตามเส้นเรื่องหลัก"]
 	quest.5515711CBE1BCB5F.quest_subtitle: "Nether, End, Aether, Undergarden, Otherside และลูกสมุน Cataclysm"
 	quest.5515711CBE1BCB5F.title: "สารานุกรมอสูร: หลังประตูมิติ"
+	quest.555CE33F5E25482D.quest_desc: ["โลกนี้มีอาณาจักร NPC อยู่สี่แห่ง เปิดบท Realms เพื่อไปทำความรู้จัก แล้วกดเครื่องหมายถูก"]
+	quest.555CE33F5E25482D.quest_subtitle: "การปกครอง"
+	quest.555CE33F5E25482D.title: "ท่ามกลางอาณาจักร"
 	quest.55C5CD5576870AEE.quest_desc: ["Mixing: Ink Sac + Arcane Essence + น้ำ 250mB"]
 	quest.55C5CD5576870AEE.quest_subtitle: "Arcane Ink"
 	quest.55C5CD5576870AEE.title: "หมึกเวท"
@@ -596,6 +713,9 @@
 	quest.5BDA6AE0DFFACF3D.title: "Blood Cultist Mage"
 	quest.5BE764B6C4C72FE2.quest_desc: ["หาแล้วเข้าไปข้างใน: Mining System (When Dungeons Arise) Explorer's Compass: ค้น \"mining_system\""]
 	quest.5BE764B6C4C72FE2.title: "Mining System"
+	quest.5C4B3AA3BA7FC097.quest_desc: ["ส่งน้ำ ลาวา และของเหลวอื่น"]
+	quest.5C4B3AA3BA7FC097.quest_subtitle: "ของเหลว"
+	quest.5C4B3AA3BA7FC097.title: "Fluid Pipes"
 	quest.5C6A308EAB68C08A.quest_desc: ["ทำเควสในบทนี้ให้ครบ 22 จาก 29 ข้อ"]
 	quest.5C6A308EAB68C08A.quest_subtitle: "เป้าหมายสะสม"
 	quest.5C6A308EAB68C08A.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม: 75%"
@@ -613,15 +733,33 @@
 	quest.5D16658E510FA7F6.quest_desc: ["Apotheosis ให้อาวุธและชุดเกราะมีระดับความหายาก (Common ถึง Mythic) และ affix สุ่ม ยิ่ง world tier สูง ของดีก็ยิ่งดรอป", "แยกของที่ไม่ใช้ ใส่ Gem และ reforge ชิ้นโปรดจนสมบูรณ์แบบ", "world tier ขึ้นเมื่อทำเป้าหมายของมันครบ (ดู advancement ของ Apotheosis) tier สูงขึ้น มอนสเตอร์แรงขึ้นและของดีขึ้น"]
 	quest.5D16658E510FA7F6.quest_subtitle: "Apotheosis: affix, Gem, แยกของ, reforge และ world tier"
 	quest.5D16658E510FA7F6.title: "อุปกรณ์และของดรอป"
+	quest.5E4B410C65E33280.quest_desc: ["ปลาสำหรับครัว สร้างติดน้ำ"]
+	quest.5E4B410C65E33280.quest_subtitle: "อาหาร"
+	quest.5E4B410C65E33280.title: "กระท่อมชาวประมง"
+	quest.5E83D51F17F5A516.quest_desc: ["เปิดหน้าจอสั่งการ สั่งให้หมู่ทหารตามคุณและตรึงตำแหน่ง แล้วกดเครื่องหมายถูก"]
+	quest.5E83D51F17F5A516.quest_subtitle: "บัญชาการ"
+	quest.5E83D51F17F5A516.title: "การออกคำสั่ง"
+	quest.5EA221FA040FB896.quest_desc: ["ปุ๋ยหมักทำให้ฟาร์มโตเร็วขึ้น"]
+	quest.5EA221FA040FB896.quest_subtitle: "วัสดุ"
+	quest.5EA221FA040FB896.title: "โรงปุ๋ยหมัก"
 	quest.5FD06B8DB3020184.quest_desc: ["ปราบ Pyromancer (Iron's Spells)"]
 	quest.5FD06B8DB3020184.title: "Pyromancer"
+	quest.600B313B163BF54C.quest_desc: ["แยกและรวมสายพาน"]
+	quest.600B313B163BF54C.quest_subtitle: "ขนของ"
+	quest.600B313B163BF54C.title: "Andesite Tunnel"
 	quest.604437001580D634.quest_desc: ["ตามล่าและปราบ Vampire Baron"]
 	quest.604437001580D634.quest_subtitle: "บอส: Vampire Baron"
 	quest.604437001580D634.title: "ผู้สังหารบารอน"
+	quest.60550A45ADA4CF51.quest_desc: ["หมอรักษาชาวเมืองที่ป่วยและบาดเจ็บ"]
+	quest.60550A45ADA4CF51.quest_subtitle: "ชาวเมือง"
+	quest.60550A45ADA4CF51.title: "โรงพยาบาล"
 	quest.60DEAD0456F5C790.quest_desc: ["ไปเยือน biome Wigglewood Forest (The Undergarden) ใช้ Nature's Compass หาได้"]
 	quest.60DEAD0456F5C790.title: "Wigglewood Forest"
 	quest.612927E04BA6403A.quest_desc: ["ไปเยือน biome Wasteland (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.612927E04BA6403A.title: "Wasteland"
+	quest.612C2B37F13CB97C.quest_desc: ["บล็อก Envelope ใช้ทำบอลลูนเก็บอากาศร้อน"]
+	quest.612C2B37F13CB97C.quest_subtitle: "ลอยตัว"
+	quest.612C2B37F13CB97C.title: "ผ้าบอลลูน"
 	quest.61B3F6633C4E2741.quest_desc: ["ปราบ Skeleton Creeper 3 ตัว (The Graveyard)"]
 	quest.61B3F6633C4E2741.title: "Skeleton Creeper"
 	quest.6280EA1E8CEBAE27.quest_desc: ["เมื่ออาณาจักรของคุณอยู่ในสงคราม ลงชื่อเป็นทหารเกณฑ์ที่บอร์ดประกาศ แล้วเข้าดินแดนศัตรูเพื่อรบเคียงข้างทหาร", "ถ้าอาณาจักรของคุณชนะ ทหารเกณฑ์จะได้ค่าจ้าง"]
@@ -640,6 +778,9 @@
 	quest.6402F48346098009.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
 	quest.6402F48346098009.quest_subtitle: "ราคา 1 Cog"
 	quest.6402F48346098009.title: "Nature's Compass"
+	quest.64580DF07568EB77.quest_desc: ["หมุนสิ่งก่อสร้างที่ทากาวไว้ทั้งชิ้น"]
+	quest.64580DF07568EB77.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
+	quest.64580DF07568EB77.title: "Mechanical Bearing"
 	quest.64835BF1ADD4510F.quest_desc: ["หาแล้วเข้าไปข้างใน: Desert Ruins (Dungeons and Taverns) Explorer's Compass: ค้น \"desert_ruins\""]
 	quest.64835BF1ADD4510F.title: "Desert Ruins"
 	quest.649DC2CB633E51E0.quest_desc: ["หาแล้วเข้าไปข้างใน: Shrine Tower (Dungeons and Taverns) Explorer's Compass: ค้น \"shrine_tower\""]
@@ -649,6 +790,12 @@
 	quest.64A65DC80F32CE66.title: "Leviathan แห่งห้วงลึก"
 	quest.64A83455FD581278.quest_desc: ["ปราบ Electromancer (Discerning the Eldritch)"]
 	quest.64A83455FD581278.title: "Electromancer"
+	quest.64C3FBADB0D542E3.quest_desc: ["ไถดินและเคลียร์ทาง"]
+	quest.64C3FBADB0D542E3.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
+	quest.64C3FBADB0D542E3.title: "Mechanical Plough"
+	quest.6507095057F77B09.quest_desc: ["ขาที่ทำให้เรือตั้งตรงบนพื้นขรุขระ"]
+	quest.6507095057F77B09.quest_subtitle: "ลงจอด"
+	quest.6507095057F77B09.title: "ขาลงจอด"
 	quest.652479C4B71CE367.quest_desc: ["หาแล้วเข้าไปข้างใน: Firecaller Hut (Illager Invasion) Explorer's Compass: ค้น \"firecaller_hut\""]
 	quest.652479C4B71CE367.title: "Firecaller Hut"
 	quest.65924BCE5C05138C.quest_desc: ["ไปถึงเลเวลแวมไพร์สูงสุดแล้วรับตำแหน่ง Lord แรก (lord task ของ Vampirism) จากนั้นกดเครื่องหมายถูก"]
@@ -671,8 +818,14 @@
 	quest.676E84C380410E68.title: "เหล็กกล้าอัศวิน"
 	quest.67D9ADCFF399F892.quest_desc: ["หาแล้วเข้าไปข้างใน: Citadel (Friends&Foes) Explorer's Compass: ค้น \"citadel\""]
 	quest.67D9ADCFF399F892.title: "Citadel"
+	quest.68043AFCDB61E8C3.quest_desc: ["หมุนใบพัดที่ต่อจากใบเรือ"]
+	quest.68043AFCDB61E8C3.quest_subtitle: "ขับเคลื่อน"
+	quest.68043AFCDB61E8C3.title: "Propeller Bearing"
 	quest.681A0D4ADAE2BDE8.quest_desc: ["ไปเยือน biome Skyroot Meadow (The Aether) ใช้ Nature's Compass หาได้"]
 	quest.681A0D4ADAE2BDE8.title: "Skyroot Meadow"
+	quest.6820646BDE6BA4A2.quest_desc: ["เห็นความเร็วและ stress ของเครื่องจักรทุกตัว"]
+	quest.6820646BDE6BA4A2.quest_subtitle: "เครื่องมือ"
+	quest.6820646BDE6BA4A2.title: "Engineer's Goggles"
 	quest.689438F772DE947B.quest_desc: ["ไซคลอปส์ กอร์กอน ไฮดรา งูทะเล แวมไพร์ และที่แย่กว่านั้น บางตัวเฝ้ารังของตัวเอง (ดูบทซากปรักหักพัง)"]
 	quest.689438F772DE947B.quest_subtitle: "สัตว์ในตำนาน อสูรทะเล แวมไพร์ และสัตว์ป่า"
 	quest.689438F772DE947B.title: "สารานุกรมอสูร: สัตว์ในตำนาน"
@@ -703,8 +856,14 @@
 	quest.6AF1DE6BC6B03D86.title: "ทางรถไฟ"
 	quest.6C90E9FA8550130E.quest_desc: ["หาแล้วเข้าไปข้างใน: Ruin Town (Dungeons and Taverns) Explorer's Compass: ค้น \"ruin_town\""]
 	quest.6C90E9FA8550130E.title: "Ruin Town"
+	quest.6C9E9FF745577C18.quest_desc: ["รับเหรียญแล้วส่งสัญญาณเรดสโตน ใช้ทำด่านเก็บเงินและประตูเสียเงิน"]
+	quest.6C9E9FF745577C18.quest_subtitle: "เงินตรา"
+	quest.6C9E9FF745577C18.title: "ตู้รับเหรียญ"
 	quest.6CA8496F8F4D3B18.quest_desc: ["หาแล้วเข้าไปข้างใน: Heavenly Conqueror (When Dungeons Arise) Explorer's Compass: ค้น \"heavenly_conqueror\""]
 	quest.6CA8496F8F4D3B18.title: "Heavenly Conqueror"
+	quest.6CC46EAFB4E0906A.quest_desc: ["ใส่ของเข้าและดึงของออกจากช่องเก็บของ"]
+	quest.6CC46EAFB4E0906A.quest_subtitle: "ขนของ"
+	quest.6CC46EAFB4E0906A.title: "Andesite Funnel"
 	quest.6D3DA38B3944B4B3.quest_desc: ["ไปเยือน biome End Highlands (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.6D3DA38B3944B4B3.title: "End Highlands"
 	quest.6D3E039122B14DA0.quest_desc: ["Friends&Foes: Wildfire นำฝูง Blaze ใน Bastion", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และค่อนข้างง่าย&r", "&6&lอยู่ที่: &rใน Nether ภายใน Bastion Remnant", "&6&lวิธีสู้: &rทุบโล่ Blaze ที่หมุนรอบตัวก่อน แล้วค่อยตี Wildfire", "&6&lเตรียม: &rยา Fire Resistance ก้อนหิมะหรือธนู"]
@@ -751,8 +910,14 @@
 	quest.726426C53A083AE6.title: "Alligator"
 	quest.728BAED70A2B9E47.quest_desc: ["ไปเยือน biome Skyroot Woodland (The Aether) ใช้ Nature's Compass หาได้"]
 	quest.728BAED70A2B9E47.title: "Skyroot Woodland"
+	quest.730021A9735D449E.quest_desc: ["กระสุนปืนใหญ่แบบง่ายที่สุด"]
+	quest.730021A9735D449E.quest_subtitle: "ปืนใหญ่"
+	quest.730021A9735D449E.title: "กระสุนตัน"
 	quest.730B7481D5F75DF6.quest_desc: ["หาแล้วเข้าไปข้างใน: Bathhouse (When Dungeons Arise) Explorer's Compass: ค้น \"bathhouse\""]
 	quest.730B7481D5F75DF6.title: "Bathhouse"
+	quest.73164C8270272AEB.quest_desc: ["ส่งแรงหมุนเลี้ยวมุม"]
+	quest.73164C8270272AEB.quest_subtitle: "พลังงาน"
+	quest.73164C8270272AEB.title: "Gearbox"
 	quest.732536B5FC29FD46.quest_desc: ["ปราบ Wither Skeleton 5 ตัว (Minecraft)"]
 	quest.732536B5FC29FD46.title: "Wither Skeleton"
 	quest.732E9B9203DDD1BA.quest_desc: ["ตีอีเต้อ Mythril", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r"]
@@ -761,12 +926,21 @@
 	quest.7333DCBE7D049CC5.quest_desc: ["มอนสเตอร์ของ Born in Chaos ออกล่าในคืนมืด ปราบ Decaying Zombie 10 ตัว", "", "&6&lถัดไป: &rผู้เรียกกระดูก"]
 	quest.7333DCBE7D049CC5.quest_subtitle: "ล่า Decaying Zombie 10 ตัว"
 	quest.7333DCBE7D049CC5.title: "ราตรีแห่งความโกลาหล"
+	quest.73816FB10657E8AD.quest_desc: ["ติดบนสิ่งประดิษฐ์เพื่อทำฟาร์มอัตโนมัติ"]
+	quest.73816FB10657E8AD.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
+	quest.73816FB10657E8AD.title: "Mechanical Harvester"
 	quest.73C3B610DDAAE1EB.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
 	quest.73C3B610DDAAE1EB.quest_subtitle: "ราคา 1 Cog"
 	quest.73C3B610DDAAE1EB.title: "ขวดประสบการณ์ x16"
 	quest.73C4FDB209E1C681.quest_desc: ["The Graveyard: ปราบ Corrupted Champion ที่เฝ้าสุสานใหญ่", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และเตรียมนาน&r", "&6&lอยู่ที่: &rLich Prison เกาะลอยเหนือมหาสมุทร (Explorer's Compass: ค้น \"lich\")", "&6&lเริ่ม: &rรวม Ominous Bone Staff Fragment 3 ชิ้นจากซากปรักหักพังของ Graveyard, เติม Vial of Blood (ถือ Bone Dagger + ขวดแก้วมือรอง) แล้วตอนกลางคืนวางชิ้นส่วนหน้าแท่นบูชาและเทเลือดลงไป", "&6&lวิธีสู้: &rเมื่อความมืดปกคลุม (ช่วงล่า) ให้หนีห่างจากมันแล้วรอ", "&6&lเตรียม: &rชุดเพชร ยารักษา ธนู"]
 	quest.73C4FDB209E1C681.quest_subtitle: "บอสไม่บังคับ: Corrupted Champion"
 	quest.73C4FDB209E1C681.title: "แชมป์เปี้ยนผู้แปดเปื้อน"
+	quest.73CCE4CA62021148.quest_desc: ["รีดแท่งโลหะเป็นแท่งกลมและลวด"]
+	quest.73CCE4CA62021148.quest_subtitle: "เดินสาย"
+	quest.73CCE4CA62021148.title: "Rolling Mill"
+	quest.73FA23174837AD92.quest_desc: ["เก็บ XP จากคนงานและทำหนังสือลงมนตร์"]
+	quest.73FA23174837AD92.quest_subtitle: "ความรู้"
+	quest.73FA23174837AD92.title: "หอคอยลงมนตร์"
 	quest.741429F2CDE71B9B.quest_desc: ["Sequenced Assembly ครั้งแรกของคุณ"]
 	quest.741429F2CDE71B9B.quest_subtitle: "Sequenced Assembly แรก"
 	quest.741429F2CDE71B9B.title: "Precision Mechanism"
@@ -774,7 +948,7 @@
 	quest.742E937BCD09793A.title: "Pumpkin Soup"
 	quest.7453CABB95914828.quest_desc: ["หาแล้วเข้าไปข้างใน: Iceologer Cabin (Friends&Foes) Explorer's Compass: ค้น \"iceologer_cabin\""]
 	quest.7453CABB95914828.title: "Iceologer Cabin"
-	quest.745F236C844626C4.quest_desc: ["Mixer + Basin ผสมสูตรได้สารพัด รวมถึงสูตรเวทของยุคถัดไป"]
+	quest.745F236C844626C4.quest_desc: ["Mixer + Basin ผสมสูตรได้สารพัด รวมถึง Arcane Essence สำหรับเวทของคุณ"]
 	quest.745F236C844626C4.quest_subtitle: "เครื่องผสม"
 	quest.745F236C844626C4.title: "Mixer"
 	quest.746831ED7D2BFBD2.quest_desc: ["ไปเยือน biome Tropics (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
@@ -794,6 +968,9 @@
 	quest.752064DD62B0996E.title: "กัปตันโจรสลัด"
 	quest.754E38813590E94C.quest_desc: ["หาแล้วเข้าไปข้างใน: Infested Temple (When Dungeons Arise) Explorer's Compass: ค้น \"infested_temple\""]
 	quest.754E38813590E94C.title: "Infested Temple"
+	quest.755B20BF70984185.quest_desc: ["อัดไฟฟ้าใส่ไอเท็มเพื่อสูตรใหม่"]
+	quest.755B20BF70984185.quest_subtitle: "มอเตอร์"
+	quest.755B20BF70984185.title: "Energiser"
 	quest.75759F7F0F59ECD5.quest_desc: ["หลังเลือกเผ่าและ Class แล้ว Neo Origins จะให้เลือก &lพร&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest หรือ Fortune", "พรให้ของเริ่มต้นและต้นสกิลของตัวเอง (กดปุ่ม Skills) ได้แต้มจากการเล่นสายนั้น และจากเควสใหญ่", "Class ไหนก็เลือกพรไหนได้ ถ้า Class ตรงกับพร จะปลดล็อกสกิล Mastery ด้วย", "ผู้เล่นแต่ละคนเลือกพรของตัวเอง ทีมจึงเติมส่วนที่ขาดให้กันได้ เลือกแล้วกดเครื่องหมายถูก", "", "&6&lถัดไป: &rสมาคมนักล่า"]
 	quest.75759F7F0F59ECD5.quest_subtitle: "พร 10 สาย พร้อมต้นสกิล"
 	quest.75759F7F0F59ECD5.title: "รับพรของคุณ"
@@ -824,7 +1001,7 @@
 	quest.79502184371516DB.title: "Skor มนุษย์หิมะ"
 	quest.797D27474C150F76.quest_desc: ["หาแล้วเข้าไปข้างใน: Evoker Fort (Iron's Spells) Explorer's Compass: ค้น \"evoker_fort\""]
 	quest.797D27474C150F76.title: "Evoker Fort"
-	quest.7986ADA75F8823CA.quest_desc: ["Mechanical Electrolyzer ผลิตไฮโดรเจนเหลว (ใช้ไฟฟ้าจากยุคไฟฟ้า) เก็บในถังแล้วกดเครื่องหมายถูก"]
+	quest.7986ADA75F8823CA.quest_desc: ["Mechanical Electrolyzer ผลิตไฮโดรเจนเหลว (ต้องใช้ไฟฟ้า ดูบทไฟฟ้าและน้ำมัน) เก็บในถังแล้วกดเครื่องหมายถูก"]
 	quest.7986ADA75F8823CA.quest_subtitle: "ไฮโดรเจนเหลว"
 	quest.7986ADA75F8823CA.title: "เชื้อเพลิงจรวด"
 	quest.798B24907E761B36.quest_desc: ["หาแล้วเข้าไปข้างใน: Dwarf City (Dwarf's Tyranny) Explorer's Compass: ค้น \"village\""]
@@ -888,6 +1065,9 @@
 	quest.83DE73B0BAE5302F.quest_desc: ["ฆ่า Blaze 10 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
 	quest.83DE73B0BAE5302F.quest_subtitle: "ทำซ้ำได้"
 	quest.83DE73B0BAE5302F.title: "ค่าหัว: Blaze"
+	quest.83ED26F554A127FA.quest_desc: ["ให้พนักงานขับรถไฟวิ่งตามเส้นทางเอง"]
+	quest.83ED26F554A127FA.quest_subtitle: "รถไฟ"
+	quest.83ED26F554A127FA.title: "Train Schedule"
 	quest.848B3D6A779296FE.quest_desc: ["ปราบ Archevoker (Iron's Spells)"]
 	quest.848B3D6A779296FE.title: "Archevoker"
 	quest.84B22B9192A44E97.quest_desc: ["Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยงเอง"]
@@ -938,6 +1118,15 @@
 	quest.8AC5D902D3E1BDE7.quest_desc: ["กลั่นน้ำมันเป็นดีเซล"]
 	quest.8AC5D902D3E1BDE7.quest_subtitle: "กลั่นน้ำมัน"
 	quest.8AC5D902D3E1BDE7.title: "เครื่องยนต์ดีเซล"
+	quest.8B02DE66755B5506.quest_desc: ["เนื้อ หนัง และนม"]
+	quest.8B02DE66755B5506.quest_subtitle: "อาหาร"
+	quest.8B02DE66755B5506.title: "คอกวัว"
+	quest.8B07204E80F102D7.quest_desc: ["ล็อกเรือกับท่าและส่งของข้ามได้"]
+	quest.8B07204E80F102D7.quest_subtitle: "ลงจอด"
+	quest.8B07204E80F102D7.title: "Docking Connector"
+	quest.8B631C4274FFED4A.quest_desc: ["ความร้อนฟรีจากดวงอาทิตย์"]
+	quest.8B631C4274FFED4A.quest_subtitle: "ความร้อนและนิวเคลียร์"
+	quest.8B631C4274FFED4A.title: "Solar Heating Plate"
 	quest.8B83A541DE778901.quest_desc: ["Explorer's Compass ชี้ไปที่โครงสร้างได้ทุกแบบ: ดันเจี้ยนของ YUNG's, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...", "Nature's Compass ทำแบบเดียวกันกับ biome", "", "&6&lถัดไป: &rบุกดันเจี้ยน"]
 	quest.8B83A541DE778901.quest_subtitle: "เข็มทิศหาโครงสร้าง"
 	quest.8B83A541DE778901.title: "Explorer's Compass"
@@ -951,6 +1140,12 @@
 	quest.8D7BC435F70D8428.title: "ตลาด"
 	quest.8D825433C00F8B79.quest_desc: ["หาแล้วเข้าไปข้างใน: Gorgon Temple (Ice and Fire) Explorer's Compass: ค้น \"gorgon_temple\""]
 	quest.8D825433C00F8B79.title: "Gorgon Temple"
+	quest.8DCFDA70FD3ADEA2.quest_desc: ["หมุนและเก็บบล็อกของ Create"]
+	quest.8DCFDA70FD3ADEA2.quest_subtitle: "เครื่องมือ"
+	quest.8DCFDA70FD3ADEA2.title: "Wrench"
+	quest.8E0281BDA874F2AF.quest_desc: ["ธนู ลูกธนู และเกราะหนังให้ทหารยาม"]
+	quest.8E0281BDA874F2AF.quest_subtitle: "ช่าง"
+	quest.8E0281BDA874F2AF.title: "ช่างธนู"
 	quest.8E61DBC06EF383A2.quest_desc: ["Bosses'Rise: อัศวินแห่งยมโลกรออยู่ในป้อมของเขา", "", "&6&lถัดไป: &rAshlord มังกรนรก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rUnderworld Arena ของ Bosses'Rise ใน Nether Wastes หรือ Soul Sand Valley Explorer's Compass (ใช้ใน Nether ได้): ค้น \"underworld\"", "&6&lเริ่ม: &rเดินเข้าลาน: คัตซีนจะเริ่มและเคลียร์มอนตัวอื่น เหลือแค่เรากับเขา", "&6&lเตรียม: &rชุด Netherite หรือเพชร ยา Fire Resistance ยารักษา"]
 	quest.8E61DBC06EF383A2.quest_subtitle: "บอส: Underworld Knight"
 	quest.8E61DBC06EF383A2.title: "Helvar อัศวินแห่งยมโลก"
@@ -978,6 +1173,9 @@
 	quest.91A051FB3B84D215.quest_desc: ["ไม่ต้องพึ่งกังหันน้ำอีกต่อไป"]
 	quest.91A051FB3B84D215.quest_subtitle: "Electric Motor"
 	quest.91A051FB3B84D215.title: "มอเตอร์ไฟฟ้า"
+	quest.921B11B25D83FA59.quest_desc: ["ส่งพัสดุไปตามสายพานโซ่"]
+	quest.921B11B25D83FA59.quest_subtitle: "พัสดุ"
+	quest.921B11B25D83FA59.title: "Package Frogport"
 	quest.92847DFC0F95477F.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 35 ข้อ"]
 	quest.92847DFC0F95477F.quest_subtitle: "เป้าหมายสะสม"
 	quest.92847DFC0F95477F.title: "เวทมนตร์และคาถา: 50%"
@@ -1020,6 +1218,9 @@
 	quest.958A7B7B4AEA2CB2.title: "เวทมนตร์และคาถา: 100%"
 	quest.9614756FBBAF46EB.quest_desc: ["ไปเยือน biome Eroded Badlands (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.9614756FBBAF46EB.title: "Eroded Badlands"
+	quest.9616B83587C06F79.quest_desc: ["Slice and Dice: ทำเขียงของ Farmer's Delight ให้อัตโนมัติ"]
+	quest.9616B83587C06F79.quest_subtitle: "แปรรูป"
+	quest.9616B83587C06F79.title: "เครื่องหั่น"
 	quest.96E3152CBBD3A029.quest_desc: ["ปราบ Cryomancer (Iron's Spells)"]
 	quest.96E3152CBBD3A029.title: "Cryomancer"
 	quest.9801F7BB5BDA643A.quest_desc: ["หาแล้วเข้าไปข้างใน: Ancient Battleground (Iron's Spells) Explorer's Compass: ค้น \"ancient_battleground\""]
@@ -1031,6 +1232,9 @@
 	quest.98E91F82659EBB21.quest_desc: ["Serene Seasons ทำให้มีสี่ฤดู: ใบไม้ผลิ ร้อน ใบไม้ร่วง และหนาว พืชโตเฉพาะในฤดูของมัน และฤดูหนาวหนาวจริง", "ดูฤดูได้จาก Season Sensor หรือ HUD"]
 	quest.98E91F82659EBB21.quest_subtitle: "Serene Seasons"
 	quest.98E91F82659EBB21.title: "ฤดูกาล"
+	quest.991A71706452D30C.quest_desc: ["Windmill Bearing ติดใบพัด ให้พลังงานสม่ำเสมอได้ทุกที่"]
+	quest.991A71706452D30C.quest_subtitle: "พลังงาน"
+	quest.991A71706452D30C.title: "กังหันลม"
 	quest.99B9DBFF22B9576D.quest_desc: ["Warehouse และ Courier ทำให้อาณาจักรเดินได้เอง"]
 	quest.99B9DBFF22B9576D.quest_subtitle: "Warehouse และ Courier"
 	quest.99B9DBFF22B9576D.title: "คลังกลาง"
@@ -1046,7 +1250,7 @@
 	quest.9A656E10444211CB.title: "Cabbage Rolls"
 	quest.9AE7A5E743877160.quest_desc: ["ไปเยือน biome Vampire Forest (Vampirism) ใช้ Nature's Compass หาได้"]
 	quest.9AE7A5E743877160.title: "Vampire Forest"
-	quest.9B10942B79B36E7D.quest_desc: ["อาณาจักร NPC ครองบางส่วนของโลกอยู่แล้ว: ค้าขาย สาบานตน ร่วมสงคราม (บทอาณาจักรแห่งแผ่นดิน)", "คุณยังตั้งอาณานิคมของตัวเองด้วย MineColonies ได้ (บทอาณาจักร) ทั้งสองอย่างไม่บังคับ"]
+	quest.9B10942B79B36E7D.quest_desc: ["อาณาจักร NPC ครองบางส่วนของโลกอยู่แล้ว: ค้าขาย สาบานตน ร่วมสงคราม (บทอาณาจักรแห่งแผ่นดิน)", "คุณยังตั้งอาณานิคมของตัวเองด้วย MineColonies ได้ (บทสายสร้าง) ทั้งสองอย่างไม่บังคับ"]
 	quest.9B10942B79B36E7D.quest_subtitle: "อาณาจักร NPC และอาณานิคมของคุณ"
 	quest.9B10942B79B36E7D.title: "อาณาจักรแห่งแผ่นดิน"
 	quest.9B50E2432AE60204.quest_desc: ["ทำเควสในบทนี้ให้ครบ 29 จาก 29 ข้อ"]
@@ -1076,14 +1280,23 @@
 	quest.A0939810B7CD546F.quest_desc: ["ตำนานเล่าว่ามังกรร่วงลงมาจากดวงดาว และ Dragonsteel คือโลหะจากอุกกาบาต", "เมื่อคุณพิชิตมังกรแล้ว ความจริงอยู่ใกล้แค่เอื้อม กดเครื่องหมายถูกเพื่อปิดตำนาน"]
 	quest.A0939810B7CD546F.quest_subtitle: "ปิดตำนาน"
 	quest.A0939810B7CD546F.title: "ความลับของชาวดารา"
+	quest.A10B9951D05A8574.quest_desc: ["ร่อนกรวดและทรายหาแร่และเมล็ดพืช"]
+	quest.A10B9951D05A8574.quest_subtitle: "วัสดุ"
+	quest.A10B9951D05A8574.title: "โรงร่อน"
 	quest.A17BD6F761D1D338.quest_desc: ["ช่องเวทมากขึ้น (Iron's Spells)"]
 	quest.A17BD6F761D1D338.title: "Ironbound Tome"
 	quest.A1D3BB3285725317.quest_desc: ["Common Ink ใช้เขียนเวทระดับ Common (Iron's Spells)"]
 	quest.A1D3BB3285725317.title: "Common Ink"
+	quest.A24C7D564D05CAAC.quest_desc: ["คลังของขนาดใหญ่ที่ติดไปกับสิ่งประดิษฐ์ได้"]
+	quest.A24C7D564D05CAAC.quest_subtitle: "ขนของอัจฉริยะ"
+	quest.A24C7D564D05CAAC.title: "Item Vault"
 	quest.A266713E97D20EFC.quest_desc: ["สุ่ม affix ใหม่ได้ทุกระดับ"]
 	quest.A266713E97D20EFC.title: "Reforging Table"
 	quest.A27224B876AE7F02.quest_desc: ["หาแล้วเข้าไปข้างใน: Conduit Ruin (Dungeons and Taverns) Explorer's Compass: ค้น \"conduit_ruin\""]
 	quest.A27224B876AE7F02.title: "Conduit Ruin"
+	quest.A2DCD8634647F296.quest_desc: ["ไข่ ขนนก และเนื้อไก่"]
+	quest.A2DCD8634647F296.quest_subtitle: "อาหาร"
+	quest.A2DCD8634647F296.title: "เล้าไก่"
 	quest.A2DD23B8F855F12B.quest_desc: ["เครื่องจักรสงครามล้างโลกจากอดีต", "ปราบ Harbinger แล้วนำ Witherite Ingot กลับมา", "", "&6&lถัดไป: &rLeviathan แห่งห้วงลึก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rAncient Factory ใต้ดิน (ราว Y -30) &aโยน Eye of Mech (รางวัลเควส \"การล่าครั้งสุดท้าย\")&r เข้าทางด้านข้าง", "&6&lเริ่ม: &r&cต้องใช้ Nether Star ปลุกมัน&r (ฆ่า Wither ก่อน)", "&6&lวิธีสู้: &rเลือดต่ำกว่าครึ่ง ธนูจะใช้ไม่ได้: เปลี่ยนเป็นประชิด EMP ทำให้มันมึนและทำลาย Watcher ของมัน", "&6&lเตรียม: &rNether Star ชุด Netherite อาวุธประชิดแรง ๆ"]
 	quest.A2DD23B8F855F12B.quest_subtitle: "บอส: Harbinger"
 	quest.A2DD23B8F855F12B.title: "Harbinger เครื่องจักรวันสิ้นโลก"
@@ -1102,6 +1315,9 @@
 	quest.A4B40821CECCDA4A.title: "Ender Golem"
 	quest.A556B6D0EBD1FA75.quest_desc: ["หาแล้วเข้าไปข้างใน: Tower (Medieval Buildings) Explorer's Compass: ค้น \"tower\""]
 	quest.A556B6D0EBD1FA75.title: "Tower"
+	quest.A55DB6B981DAD48D.quest_desc: ["ขนแกะและเนื้อแกะ"]
+	quest.A55DB6B981DAD48D.quest_subtitle: "อาหาร"
+	quest.A55DB6B981DAD48D.title: "คอกแกะ"
 	quest.A56DA8AA9C462F31.quest_desc: ["หาแล้วเข้าไปข้างใน: Zombie Dungeon (YUNG's Better Dungeons) Explorer's Compass: ค้น \"zombie_dungeon\""]
 	quest.A56DA8AA9C462F31.title: "Zombie Dungeon"
 	quest.A6076859839F5D37.quest_desc: ["ปราบ Zombie Bruiser 3 ตัว (Born in Chaos)"]
@@ -1128,6 +1344,9 @@
 	quest.A94912DAD6AC0B56.title: "Maw"
 	quest.A9632D737A8B8FC9.quest_desc: ["ปราบ Ignited Revenant (L_Ender's Cataclysm)"]
 	quest.A9632D737A8B8FC9.title: "Ignited Revenant"
+	quest.AA06E57D63060508.quest_desc: ["บล็อกพลโล่ให้ชาวบ้านมาเป็นทหารแนวหน้า"]
+	quest.AA06E57D63060508.quest_subtitle: "ทหาร"
+	quest.AA06E57D63060508.title: "พลโล่"
 	quest.AB30D08E759EEACB.quest_desc: ["ปราบ Mutant Creeper (Mutant Monsters)"]
 	quest.AB30D08E759EEACB.title: "Mutant Creeper"
 	quest.AB95B18A89743C6D.quest_desc: ["เรียกและปราบ Wither", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับใน Act นี้ แต่ Harbinger ใน Act 5 ต้องใช้ Nether Star เพื่อตื่น จึงคุ้มที่จะทำ&r", "&6&lวิธีสู้: &rเรียกมันใต้ดินในอุโมงค์แคบเพื่อไม่ให้บินไปมา Smite ได้ผลดี", "&6&lเตรียม: &rนมแก้ผล Wither ดาบ Smite V ยารักษา"]
@@ -1145,6 +1364,9 @@
 	quest.AC9B1D034FC37921.title: "Ghast"
 	quest.ACA15B7F8106E4EA.quest_desc: ["ปราบ Fallen Chaos Knight (Born in Chaos)"]
 	quest.ACA15B7F8106E4EA.title: "Fallen Chaos Knight"
+	quest.ADB1E8B9B82C6CC5.quest_desc: ["เปลี่ยนความร้อนเป็นแรงหมุน"]
+	quest.ADB1E8B9B82C6CC5.quest_subtitle: "ความร้อนและนิวเคลียร์"
+	quest.ADB1E8B9B82C6CC5.title: "Stirling Engine"
 	quest.ADFAFDF3BC4E941C.quest_desc: ["หาแล้วเข้าไปข้างใน: Aviary (When Dungeons Arise) Explorer's Compass: ค้น \"aviary\""]
 	quest.ADFAFDF3BC4E941C.title: "Aviary"
 	quest.ADFD3AA613CE282C.quest_desc: ["ปราบ Invoker ผู้นำจอมเวท Illager"]
@@ -1160,15 +1382,24 @@
 	quest.B1467B747A4574F3.title: "Netherite Upgrade Template"
 	quest.B1EDB2ECA6E38929.quest_desc: ["ทำ Cooked Rice (Farmer's Delight) "]
 	quest.B1EDB2ECA6E38929.title: "Cooked Rice"
+	quest.B20468983687E4F6.quest_desc: ["จุดพักของระหว่างเครื่องจักร"]
+	quest.B20468983687E4F6.quest_subtitle: "ขนของ"
+	quest.B20468983687E4F6.title: "Depot"
 	quest.B22AB4FE0E2B64A6.quest_desc: ["หาแล้วเข้าไปข้างใน: Mound Of Hounds (Born in Chaos) Explorer's Compass: ค้น \"mound_of_hounds\""]
 	quest.B22AB4FE0E2B64A6.title: "Mound Of Hounds"
+	quest.B25D03FA6E69B33F.quest_desc: ["ดูความสูงและความเร็ว"]
+	quest.B25D03FA6E69B33F.quest_subtitle: "อุปกรณ์นักบิน"
+	quest.B25D03FA6E69B33F.title: "Aviator's Goggles"
 	quest.B27F929EBA80022B.quest_desc: ["สังหารแวมไพร์ 10 ตัว"]
 	quest.B27F929EBA80022B.quest_subtitle: "ล่าแวมไพร์ 10 ตัว"
 	quest.B27F929EBA80022B.title: "ยามราตรี"
+	quest.B2B8EAD110606FAC.quest_desc: ["ดันของเหลวไปตามท่อ"]
+	quest.B2B8EAD110606FAC.quest_subtitle: "ของเหลว"
+	quest.B2B8EAD110606FAC.title: "Mechanical Pump"
 	quest.B2F6D12AE54450E4.quest_desc: ["หาแล้วเข้าไปข้างใน: Illager Fort (When Dungeons Arise) Explorer's Compass: ค้น \"illager_fort\""]
 	quest.B2F6D12AE54450E4.title: "Illager Fort"
-	quest.B305E24723005917.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 4 แล้วกดเครื่องหมายถูก", "อาณาจักรต้องเติบโตไปพร้อมเทคโนโลยี: บทอาณาจักรถัดไปจะเปิดเมื่อทำเควสนี้เสร็จ"]
-	quest.B305E24723005917.quest_subtitle: "ประตูสู่ยุคถัดไป"
+	quest.B305E24723005917.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 4 แล้วกดเครื่องหมายถูก", "ศาลากลางที่ใหญ่ขึ้นทำให้อาคารอื่นทุกหลังอัปเกรดได้สูงขึ้น"]
+	quest.B305E24723005917.quest_subtitle: "ศาลากลาง"
 	quest.B305E24723005917.title: "ศาลากลางระดับ 4"
 	quest.B31779543D3E8E25.quest_desc: ["สมุดเวทที่ดีที่สุดที่จอมเวทจะมีได้"]
 	quest.B31779543D3E8E25.quest_subtitle: "Dragonskin Spell Book"
@@ -1178,8 +1409,14 @@
 	quest.B32AD36C83F585CD.title: "เวทแห่งตะวันออก"
 	quest.B364376CB2DDA942.quest_desc: ["หาแล้วเข้าไปข้างใน: Onmyoji Shrine (Magic From The East) Explorer's Compass: ค้น \"onmyoji_shrine\""]
 	quest.B364376CB2DDA942.title: "Onmyoji Shrine"
+	quest.B367A011B4C4626A.quest_desc: ["เปลี่ยนข้าวสาลีเป็นขนมปังและเค้ก"]
+	quest.B367A011B4C4626A.quest_subtitle: "อาหาร"
+	quest.B367A011B4C4626A.title: "ร้านขนมปัง"
 	quest.B3C1EBD48D89E1B8.quest_desc: ["ไปเยือน biome Withered Abyss (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.B3C1EBD48D89E1B8.title: "Withered Abyss"
+	quest.B43BFA9B532952EA.quest_desc: ["กันรถไฟชนกัน"]
+	quest.B43BFA9B532952EA.quest_subtitle: "รถไฟ"
+	quest.B43BFA9B532952EA.title: "Train Signals"
 	quest.B44A71A99255EBAA.quest_desc: ["ปราบ Endermaptera 3 ตัว (L_Ender's Cataclysm)"]
 	quest.B44A71A99255EBAA.title: "Endermaptera"
 	quest.B475851EEA3B8164.quest_desc: ["ทำ Beef Stew (Farmer's Delight) "]
@@ -1195,6 +1432,12 @@
 	quest.B6CB5ACC9C76C35F.title: "Mausoleum"
 	quest.B6D75FE37CB24FD4.quest_desc: ["ทำ Pasta with Meatballs (Farmer's Delight) "]
 	quest.B6D75FE37CB24FD4.title: "Pasta with Meatballs"
+	quest.B74A96D0A8427ADA.quest_desc: ["Create: New Age: ขดลวดรอบแม่เหล็กหมุนผลิตไฟฟ้า"]
+	quest.B74A96D0A8427ADA.quest_subtitle: "มอเตอร์"
+	quest.B74A96D0A8427ADA.title: "Generator Coils"
+	quest.B772616B7BE79E54.quest_desc: ["ขุดบล็อกที่อยู่ตรงหน้า"]
+	quest.B772616B7BE79E54.quest_subtitle: "แปรรูป"
+	quest.B772616B7BE79E54.title: "Mechanical Drill"
 	quest.B7C15197C7BB84E6.quest_desc: ["หาแล้วเข้าไปข้างใน: Siren Island (Ice and Fire) Explorer's Compass: ค้น \"siren_island\""]
 	quest.B7C15197C7BB84E6.title: "Siren Island"
 	quest.B8D736DB647E90A9.quest_desc: ["Waystone เชื่อมสถานที่: เปิดใช้แล้ววาร์ประหว่าง Waystone ที่รู้จัก มินิแมพและแผนที่โลกของ Xaero แสดงที่ที่เคยไป", "Alt+W เปิดรายการ waypoint, Alt+Q เพิ่ม waypoint"]
@@ -1209,6 +1452,9 @@
 	quest.B976A9087671E721.quest_desc: ["อาวุธหนักแห่งยุคไอน้ำ"]
 	quest.B976A9087671E721.quest_subtitle: "อาวุธหนักยุคไอน้ำ"
 	quest.B976A9087671E721.title: "ปืนกล Gatling"
+	quest.B9A404C4B800163B.quest_desc: ["แก้วและกระจกให้ช่างก่อสร้าง"]
+	quest.B9A404C4B800163B.quest_subtitle: "วัสดุ"
+	quest.B9A404C4B800163B.title: "โรงเป่าแก้ว"
 	quest.B9A74D4E640E2630.quest_desc: ["ทุกเขตของอาณาจักรมีไฟฟ้าใช้ พร้อมแล้วกดเครื่องหมายถูก"]
 	quest.B9A74D4E640E2630.quest_subtitle: "จบยุคไฟฟ้า"
 	quest.B9A74D4E640E2630.title: "อาณาจักรสว่างไสว"
@@ -1222,6 +1468,12 @@
 	quest.BAD5784919B5C451.title: "Plague Asylum"
 	quest.BAF85DEE8874FB06.quest_desc: ["หาแล้วเข้าไปข้างใน: Illager Windmill (When Dungeons Arise) Explorer's Compass: ค้น \"illager_windmill\""]
 	quest.BAF85DEE8874FB06.title: "Illager Windmill"
+	quest.BB46FF232ACE2B8B.quest_desc: ["ย้ายของระหว่างเครื่องจักรในระยะแขน"]
+	quest.BB46FF232ACE2B8B.quest_subtitle: "ขนของอัจฉริยะ"
+	quest.BB46FF232ACE2B8B.title: "Mechanical Arm"
+	quest.BC230663BDE75C51.quest_desc: ["ทากาวให้บล็อกเคลื่อนไปด้วยกัน"]
+	quest.BC230663BDE75C51.quest_subtitle: "เครื่องมือ"
+	quest.BC230663BDE75C51.title: "Super Glue"
 	quest.BCEC96B955314021.quest_desc: ["เวทน้ำ (Somake Spells)"]
 	quest.BCEC96B955314021.title: "Tidebound"
 	quest.BDDC3991C19C74B0.quest_desc: ["หาแล้วเข้าไปข้างใน: Small Nether Dungeon (YUNG's Better Dungeons) Explorer's Compass: ค้น \"small_nether_dungeon\""]
@@ -1243,6 +1495,9 @@
 	quest.BED6991F80938201.title: "คราฟต์ด้วยเครื่องจักร"
 	quest.BF18C699B76943CB.quest_desc: ["ไปเยือน biome Yagroot Swamp (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.BF18C699B76943CB.title: "Yagroot Swamp"
+	quest.BFDC382EB019115A.quest_desc: ["เทของเหลวออกจากถังและขวด"]
+	quest.BFDC382EB019115A.quest_subtitle: "ของเหลว"
+	quest.BFDC382EB019115A.title: "Item Drain"
 	quest.C006A581F821F0A6.quest_desc: ["อาณาจักรที่เป็นมิตรกันส่งกองคาราวาน (ล่อบรรทุกของและทหาร) ไปตามถนนระหว่างเมือง", "เดินไปด้วยจนถึงปลายทาง ถ้าปล้นแทน จะเสียชื่อเสียง 150 กับเจ้าของ (เป็นศัตรูทันที) และ 30 กับพันธมิตรของเขา"]
 	quest.C006A581F821F0A6.quest_subtitle: "คุ้มกันกองคาราวาน"
 	quest.C006A581F821F0A6.title: "ถนนปลอดภัย"
@@ -1261,6 +1516,9 @@
 	quest.C15A9E36554A44CF.title: "ดวงตาแห่งพายุ"
 	quest.C15F883BDB655BDC.quest_desc: ["ปราบ Sculk Centipede 3 ตัว (Deeper and Darker)"]
 	quest.C15F883BDB655BDC.title: "Sculk Centipede"
+	quest.C1B9D56F85056E2E.quest_desc: ["สัปเหร่อฝังผู้ล่วงลับ และบางครั้งชุบชีวิตกลับมาได้"]
+	quest.C1B9D56F85056E2E.quest_subtitle: "ชาวเมือง"
+	quest.C1B9D56F85056E2E.title: "สุสาน"
 	quest.C1D2FD7B713EC374.quest_desc: ["ทำ Tomato Sauce (Farmer's Delight) "]
 	quest.C1D2FD7B713EC374.title: "Tomato Sauce"
 	quest.C1E4A7016CD5CB8E.quest_desc: ["ทำเควสในบทนี้ให้ครบ 37 จาก 37 ข้อ"]
@@ -1278,6 +1536,9 @@
 	quest.C404DC330E82A677.title: "ก้าวแรกบนดวงจันทร์"
 	quest.C40CB368DE5E046B.quest_desc: ["สมุดสำนักไฟ (Iron's Spells)"]
 	quest.C40CB368DE5E046B.title: "Blaze Instruction Manual"
+	quest.C44EC05CCD1C9D9D.quest_desc: ["ดันสิ่งก่อสร้างไปตามแนวเส้น"]
+	quest.C44EC05CCD1C9D9D.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
+	quest.C44EC05CCD1C9D9D.title: "Mechanical Piston"
 	quest.C4EC0BAABFF35358.quest_desc: ["หา stronghold (YUNG's Better Strongholds) แล้วปราบ Ender Dragon", "", "&6&lถัดไป: &rผู้พิทักษ์แห่ง End", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rstronghold (YUNG's Better Strongholds): โยน Eye of Ender หรือค้น \"stronghold\" ใน Explorer's Compass", "&6&lวิธีสู้: &rยิง End Crystal บนเสาก่อน แล้วตีมังกรตอนมันลงเกาะบนประตู", "&6&lเตรียม: &rธนู บล็อก ยา Slow Falling ฟักทองไว้สวมกันเอนเดอร์แมน"]
 	quest.C4EC0BAABFF35358.quest_subtitle: "บอส: Ender Dragon"
 	quest.C4EC0BAABFF35358.title: "Ender Dragon"
@@ -1299,6 +1560,12 @@
 	quest.C69E8F03986E5E18.title: "Nerakyss คราเคน"
 	quest.C6C70C9955851CC8.quest_desc: ["ไปเยือน biome Smogstem Forest (The Undergarden) ใช้ Nature's Compass หาได้"]
 	quest.C6C70C9955851CC8.title: "Smogstem Forest"
+	quest.C6C851439418A331.quest_desc: ["ประตูที่เปิดเองเมื่อถึงสถานี"]
+	quest.C6C851439418A331.quest_subtitle: "รถไฟ"
+	quest.C6C851439418A331.title: "Train Door"
+	quest.C6D665564891E3C0.quest_desc: ["คัดลอกหนังสือลงมนตร์ด้วย XP เหลว"]
+	quest.C6D665564891E3C0.quest_subtitle: "ลงมนตร์"
+	quest.C6D665564891E3C0.title: "Printer"
 	quest.C74058AFAF3CED4B.quest_desc: ["ทำเควสในบทนี้ให้ครบ 8 จาก 30 ข้อ"]
 	quest.C74058AFAF3CED4B.quest_subtitle: "เป้าหมายสะสม"
 	quest.C74058AFAF3CED4B.title: "สารานุกรมอสูร: สัตว์ในตำนาน: 25%"
@@ -1318,8 +1585,8 @@
 	quest.C91ECF4E50170B84.title: "Infernal Pumpkin"
 	quest.C95676B18FFC9DA6.quest_desc: ["ทำ Noodle Soup (Farmer's Delight) "]
 	quest.C95676B18FFC9DA6.title: "Noodle Soup"
-	quest.C9B4C6C0AE961F54.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 3 แล้วกดเครื่องหมายถูก", "อาณาจักรต้องเติบโตไปพร้อมเทคโนโลยี: บทอาณาจักรถัดไปจะเปิดเมื่อทำเควสนี้เสร็จ"]
-	quest.C9B4C6C0AE961F54.quest_subtitle: "ประตูสู่ยุคถัดไป"
+	quest.C9B4C6C0AE961F54.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 3 แล้วกดเครื่องหมายถูก", "ศาลากลางที่ใหญ่ขึ้นทำให้อาคารอื่นทุกหลังอัปเกรดได้สูงขึ้น"]
+	quest.C9B4C6C0AE961F54.quest_subtitle: "ศาลากลาง"
 	quest.C9B4C6C0AE961F54.title: "ศาลากลางระดับ 3"
 	quest.C9D55F77C1B5DA1C.quest_desc: ["หาแล้วเข้าไปข้างใน: Apotheosis Tower (Apotheosis) Explorer's Compass: ค้น \"tower\""]
 	quest.C9D55F77C1B5DA1C.title: "Apotheosis Tower"
@@ -1341,9 +1608,15 @@
 	quest.CC7466B2CD9BEF39.quest_desc: ["Dwarf's Tyranny: หาเมืองคนแคระใต้ดิน สร้างชื่อเสียงด้วยเควสและการค้า แล้วหา Mythril Ingot ชิ้นแรก", "ระวัง: ทำร้ายคนแคระแม้แต่คนเดียว ทั้งเมืองจะเป็นศัตรู", "", "&6&lถัดไป: &rราชาคนแคระโครงกระดูก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rเมืองคนแคระซ่อนอยู่ลึกใต้ดิน ถ้าเห็นกำแพงหิน Mosstone แปลว่าใกล้แล้ว", "&cอย่าตีคนแคระเด็ดขาด&r ทั้งเมืองจะเป็นศัตรู ค้าขายและทำเควสของพวกเขาเพื่อเก็บชื่อเสียง"]
 	quest.CC7466B2CD9BEF39.quest_subtitle: "หาเมืองคนแคระ"
 	quest.CC7466B2CD9BEF39.title: "ที่ซึ่งหินขับขาน"
+	quest.CC7FB510451721A1.quest_desc: ["กรวยที่ตั้งตัวกรองและจำนวนได้"]
+	quest.CC7FB510451721A1.quest_subtitle: "ขนของอัจฉริยะ"
+	quest.CC7FB510451721A1.title: "Brass Funnel"
 	quest.CC83C03ECEE29EB6.quest_desc: ["คราฟต์ Diamond Glaive อาวุธระยะเอื้อมยาว"]
 	quest.CC83C03ECEE29EB6.quest_subtitle: "Diamond Glaive"
 	quest.CC83C03ECEE29EB6.title: "ง้าวเพชร"
+	quest.CC9C99068ED1169E.quest_desc: ["ยกขึ้นลง: ลิฟต์อย่างง่าย"]
+	quest.CC9C99068ED1169E.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
+	quest.CC9C99068ED1169E.title: "Rope Pulley"
 	quest.CCD2E358BFABD8AA.quest_desc: ["ทำเควสในบทนี้ให้ครบ 30 จาก 30 ข้อ"]
 	quest.CCD2E358BFABD8AA.quest_subtitle: "เป้าหมายสะสม"
 	quest.CCD2E358BFABD8AA.title: "สารานุกรมอสูร: สัตว์ในตำนาน: 100%"
@@ -1357,6 +1630,15 @@
 	quest.CD651671DEE5AC93.title: "พันธมิตรหมู่บ้าน"
 	quest.CD725F2070B4E0C8.quest_desc: ["หาแล้วเข้าไปข้างใน: Cultist Base (Discerning the Eldritch) Explorer's Compass: ค้น \"cultist_base\""]
 	quest.CD725F2070B4E0C8.title: "Cultist Base"
+	quest.CDCF379EADDAD3F2.quest_desc: ["ฝึกอัศวินของเมือง"]
+	quest.CDCF379EADDAD3F2.quest_subtitle: "ป้องกัน"
+	quest.CDCF379EADDAD3F2.title: "โรงฝึกรบ"
+	quest.CE23711F35B6BDE7.quest_desc: ["ให้ทั้งเมืองได้ยินเสียงหม้อไอน้ำ"]
+	quest.CE23711F35B6BDE7.quest_subtitle: "ไอน้ำ"
+	quest.CE23711F35B6BDE7.title: "Steam Whistle"
+	quest.CEDC66B7687A4122.quest_desc: ["ตั้งความเร็วของเครื่องจักรได้ตามต้องการ"]
+	quest.CEDC66B7687A4122.quest_subtitle: "ชิ้นส่วน"
+	quest.CEDC66B7687A4122.title: "Rotation Speed Controller"
 	quest.CF18EC29ADEE75E8.quest_desc: ["สถานที่เล็ก ๆ ที่น่าแวะ: ดันเจี้ยนมอนสเตอร์ stronghold สุสาน ปราสาท เมืองคนแคระ และรัง Kobold", "เข้าไปข้างในแต่ละแห่งเพื่อทำเควส"]
 	quest.CF18EC29ADEE75E8.quest_subtitle: "ดันเจี้ยน สุสาน ปราสาท และเมืองจากหลายมอด"
 	quest.CF18EC29ADEE75E8.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม"
@@ -1375,6 +1657,12 @@
 	quest.D10217C5E7B8D641.title: "Aptrgangr"
 	quest.D157E44275C08D74.quest_desc: ["ปราบ Piglin Brute (Minecraft)"]
 	quest.D157E44275C08D74.title: "Piglin Brute"
+	quest.D17178B1DD996058.quest_desc: ["กลั่นน้ำมันดิบเป็นดีเซลและแก๊สโซลีน"]
+	quest.D17178B1DD996058.quest_subtitle: "น้ำมัน"
+	quest.D17178B1DD996058.title: "หอกลั่น"
+	quest.D17391902DED03CB.quest_desc: ["นำทหาร 15 นายพร้อมกัน ให้อาหารและค่าจ้าง แล้วกดเครื่องหมายถูก"]
+	quest.D17391902DED03CB.quest_subtitle: "บัญชาการ"
+	quest.D17391902DED03CB.title: "กองร้อย"
 	quest.D185C07DCCD01C10.quest_desc: ["หาแล้วเข้าไปข้างใน: Scorched Mines (When Dungeons Arise) Explorer's Compass: ค้น \"scorched_mines\""]
 	quest.D185C07DCCD01C10.title: "Scorched Mines"
 	quest.D1C9709537CF3309.quest_desc: ["ตอนเข้าเกมครั้งแรก Neo Origins จะให้เลือกเผ่า (Origin), Class และพร (Blessing)", "แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน เลือกให้เข้ากับสไตล์การเล่น แล้วกดเครื่องหมายถูก", "เปลี่ยนเผ่าทีหลังได้ด้วย Orb of Origin", "", "&6&lถัดไป: &rรับพรของคุณ"]
@@ -1401,8 +1689,8 @@
 	quest.D3AE9443E61FB264.quest_desc: ["มีชื่อเสียง 800, แต้มรับใช้ 5 (ช่วยเหตุการณ์) และไม่ค้างภาษี แล้วยื่นคำร้องที่บอร์ดประกาศของศาลากลาง", "ขุนนางจ่ายภาษีครึ่งเดียว ได้ราคาถูกลง 15% และเบี้ยเลี้ยงรายวันจากคลังหลวง"]
 	quest.D3AE9443E61FB264.quest_subtitle: "เลื่อนเป็นขุนนาง"
 	quest.D3AE9443E61FB264.title: "สายเลือดขุนนาง"
-	quest.D3BFAFC713D28D59.quest_desc: ["บทสุดท้ายของอาณาจักร: สร้างจรวดด้วย Create แล้วเดินทางไปดวงจันทร์และดาวอังคาร", "เริ่มจาก Rocket Engineer Table เพื่อออกแบบเครื่องยนต์"]
-	quest.D3BFAFC713D28D59.quest_subtitle: "เริ่มยุคอวกาศ"
+	quest.D3BFAFC713D28D59.quest_desc: ["ปลายทางของสายเทคโนโลยี: สร้างจรวดด้วย Create แล้วเดินทางไปดวงจันทร์และดาวอังคาร", "เริ่มจาก Rocket Engineer Table เพื่อออกแบบเครื่องยนต์"]
+	quest.D3BFAFC713D28D59.quest_subtitle: "เริ่มสายอวกาศ"
 	quest.D3BFAFC713D28D59.title: "ฝันถึงดวงดาว"
 	quest.D43BA7508DECB81C.quest_desc: ["สมุดของจอมเวทตัวจริง (Iron's Spells)"]
 	quest.D43BA7508DECB81C.title: "Apprentice's Spell Book"
@@ -1421,6 +1709,9 @@
 	quest.D67606A528413246.title: "ร้อน หนาว และกระหายน้ำ"
 	quest.D6BF2609A07409AC.quest_desc: ["หาแล้วเข้าไปข้างใน: Hamlet (Dungeons and Taverns) Explorer's Compass: ค้น \"hamlet\""]
 	quest.D6BF2609A07409AC.title: "Hamlet"
+	quest.D6FE3F17A3F1E429.quest_desc: ["ฝึกพลธนูของเมือง"]
+	quest.D6FE3F17A3F1E429.quest_subtitle: "ป้องกัน"
+	quest.D6FE3F17A3F1E429.title: "สนามยิงธนู"
 	quest.D741B9D0739F8836.quest_desc: ["หาแล้วเข้าไปข้างใน: Monastery (When Dungeons Arise) Explorer's Compass: ค้น \"monastery\""]
 	quest.D741B9D0739F8836.title: "Monastery"
 	quest.D7D37440381F0521.quest_desc: ["ไปเยือน biome Auroral Garden (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
@@ -1434,8 +1725,14 @@
 	quest.D8A4A8E036F67693.quest_desc: ["Barracks ฝึกกองกำลังพร้อมรบ"]
 	quest.D8A4A8E036F67693.quest_subtitle: "Barracks"
 	quest.D8A4A8E036F67693.title: "กองทัพอากาศแห่งอาณาจักร"
+	quest.D9206B6BE64FA48A.quest_desc: ["ใบพัดที่แรงขึ้นสำหรับเรือที่หนักขึ้น"]
+	quest.D9206B6BE64FA48A.quest_subtitle: "ขับเคลื่อน"
+	quest.D9206B6BE64FA48A.title: "Andesite Propeller"
 	quest.D92F703EDFB61287.quest_desc: ["ปราบ Revenant 5 ตัว (The Graveyard)"]
 	quest.D92F703EDFB61287.title: "Revenant"
+	quest.D954011A1BE29450.quest_desc: ["หมุนด้วยมือเพื่อทดสอบเครื่องจักร"]
+	quest.D954011A1BE29450.quest_subtitle: "พลังงาน"
+	quest.D954011A1BE29450.title: "Hand Crank"
 	quest.D9DCCC08C7E46BE1.quest_desc: ["หาแล้วเข้าไปข้างใน: Kobold Den (Kobolds) Explorer's Compass: ค้น \"kobold_den\""]
 	quest.D9DCCC08C7E46BE1.title: "Kobold Den"
 	quest.DA4BC12F54B4CC03.quest_desc: ["ถุงมือยักษ์แห่ง Nether ปราบมันแล้วเก็บ Blazing Eye", "", "&6&lถัดไป: &rIgnis อัศวินเปลวไฟ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rลานผนึกลึกใน Nether (Y 15-40) มักอยู่ใต้ทะเลลาวา ขุดเข้าไปแถว Y 20", "&6&lเริ่ม: &rทุบ Ancient Carved Blackstone บนเสากลางลาน", "&6&lวิธีสู้: &r&cโดนดาเมจแค่ดวงตาบนฝ่ามือ&r ซึ่งจะปิดตอนมันต่อย มันฟื้นเลือดเต็มในไม่ถึงนาที อย่าออกจากการต่อสู้กลางคัน", "&6&lเตรียม: &rชุดดี ๆ ยา Fire Resistance ธนูไว้ยิงตา"]
@@ -1506,8 +1803,17 @@
 	quest.E13D6BCA93047A24.quest_desc: ["เคลียร์ Silver Dungeon แล้วปราบ Valkyrie Queen", "", "&6&lถัดไป: &rวิญญาณสุริยะ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rSilver Dungeon บนเกาะเมฆขนาดใหญ่ใน Aether", "&6&lเริ่ม: &rฆ่า Valkyrie ในดันเจี้ยนให้ได้ Victory Medal 10 อัน แล้วคุยกับราชินี", "&6&lวิธีสู้: &rตีประชิดแรงมาก: ชุด Zanite เต็มชุดขึ้นไปและยารักษา", "&6&lเตรียม: &rชุด Zanite หรือเพชร ยารักษา ดาบแรง ๆ"]
 	quest.E13D6BCA93047A24.quest_subtitle: "บอส: Silver Dungeon"
 	quest.E13D6BCA93047A24.title: "ราชินีวาลคิรี"
+	quest.E1473D7C8C33949C.quest_desc: ["ทำให้อากาศใน Envelope ร้อน"]
+	quest.E1473D7C8C33949C.quest_subtitle: "ลอยตัว"
+	quest.E1473D7C8C33949C.title: "Adjustable Burner"
+	quest.E14BB3D4C5592F15.quest_desc: ["สั่งของชุดหนึ่งเมื่อได้สัญญาณเรดสโตน"]
+	quest.E14BB3D4C5592F15.quest_subtitle: "พัสดุ"
+	quest.E14BB3D4C5592F15.title: "Redstone Requester"
 	quest.E18070B3736DDF1F.quest_desc: ["ปราบ Eel (Aquamirae)"]
 	quest.E18070B3736DDF1F.title: "Eel"
+	quest.E1C0AD59750F5FC9.quest_desc: ["ล้าง หลอม และรมควันทีละมาก ๆ"]
+	quest.E1C0AD59750F5FC9.quest_subtitle: "แปรรูป"
+	quest.E1C0AD59750F5FC9.title: "Encased Fan"
 	quest.E2315598205443B6.quest_desc: ["แยกของระดับ Mythic เพื่อได้ Arcane Sands"]
 	quest.E2315598205443B6.title: "Arcane Sands"
 	quest.E2EA9539EC6F1FCC.quest_desc: ["หาแล้วเข้าไปข้างใน: Altar (The Graveyard) Explorer's Compass: ค้น \"altar\""]
@@ -1528,6 +1834,9 @@
 	quest.E508856067FD5E1C.quest_desc: ["Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยงเอง"]
 	quest.E508856067FD5E1C.quest_subtitle: "เตาหลอมมังกร"
 	quest.E508856067FD5E1C.title: "Dragonforge สายฟ้า"
+	quest.E566C3053E33FA5F.quest_desc: ["คอนกรีตสำหรับงานก่อสร้างใหญ่"]
+	quest.E566C3053E33FA5F.quest_subtitle: "ช่าง"
+	quest.E566C3053E33FA5F.title: "โรงผสมคอนกรีต"
 	quest.E5699E6F8F2F0945.quest_desc: ["รูนสำนักธรรมชาติ ใช้ทำ Upgrade Orb และอุปกรณ์ของสำนัก (Iron's Spells)"]
 	quest.E5699E6F8F2F0945.title: "Nature Rune"
 	quest.E5A4CC793F9226C3.quest_desc: ["ไปเยือน biome Badlands (Minecraft) ใช้ Nature's Compass หาได้"]
@@ -1537,6 +1846,15 @@
 	quest.E626B66B7E1E0BB7.title: "กระเป๋าเมด"
 	quest.E6410FD3AE6627DB.quest_desc: ["แยกของจนได้ Mysterious Scrap Metal (Uncommon)"]
 	quest.E6410FD3AE6627DB.title: "Mysterious Scrap Metal"
+	quest.E6D27CED655E0917.quest_desc: ["ใบพัดสำเร็จรูปขนาดเล็ก"]
+	quest.E6D27CED655E0917.quest_subtitle: "ขับเคลื่อน"
+	quest.E6D27CED655E0917.title: "Wooden Propeller"
+	quest.E730A961556D1004.quest_desc: ["ถือธงให้ทหารรู้ว่าอยู่กองไหน"]
+	quest.E730A961556D1004.quest_subtitle: "บัญชาการ"
+	quest.E730A961556D1004.title: "ธงประจำกอง"
+	quest.E7361B74D781D898.quest_desc: ["เติมขวด ถัง และสูตรบนสายพาน"]
+	quest.E7361B74D781D898.quest_subtitle: "ของเหลว"
+	quest.E7361B74D781D898.title: "Spout"
 	quest.E7DB809C01616507.quest_desc: ["ทำ Fish Stew (Farmer's Delight) "]
 	quest.E7DB809C01616507.title: "Fish Stew"
 	quest.E81CC1D9B2CD5342.quest_desc: ["ทำเควสในบทนี้ให้ครบ 37 จาก 37 ข้อ"]
@@ -1602,6 +1920,9 @@
 	quest.ECF0D6126E80771E.title: "Snowblossom Grove"
 	quest.ED357EE7C3D13A47.quest_desc: ["ทำ a Skillet (Farmer's Delight) "]
 	quest.ED357EE7C3D13A47.title: "a Skillet"
+	quest.ED4CC9B2DB216AD2.quest_desc: ["ดีดของข้ามช่องว่าง"]
+	quest.ED4CC9B2DB216AD2.quest_subtitle: "ขนของ"
+	quest.ED4CC9B2DB216AD2.title: "Weighted Ejector"
 	quest.ED5EF154BDFFD615.quest_desc: ["ไปเยือน biome Mystic Aerglow Forest (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.ED5EF154BDFFD615.title: "Mystic Aerglow Forest"
 	quest.EDF629856048FB17.quest_desc: ["หาแล้วเข้าไปข้างใน: Pyromancer Tower (Iron's Spells) Explorer's Compass: ค้น \"pyromancer_tower\""]
@@ -1620,6 +1941,9 @@
 	quest.EEDCCE5D43B244B0.title: "ค่าหัว: Ghast"
 	quest.EEF2644DF911AC3A.quest_desc: ["ปราบ Venomite 3 ตัว (Deep Aether)"]
 	quest.EEF2644DF911AC3A.title: "Venomite"
+	quest.F121D29410454E1E.quest_desc: ["ชิ้นส่วนเรดสโตน ราง และโคม"]
+	quest.F121D29410454E1E.quest_subtitle: "ช่าง"
+	quest.F121D29410454E1E.title: "ช่างกล"
 	quest.F1671A0931423FE6.quest_desc: ["ไปเยือน biome Maple Woods (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.F1671A0931423FE6.title: "Maple Woods"
 	quest.F18F6924EE8E5EB6.quest_desc: ["บอสโบราณแห่งหิมะ ปราบมันแล้วเก็บ Ancient Anima", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ (ไม่ต้องใช้จบ Act)&r", "&6&lอยู่ที่: &rLich Tower บนพื้นผิว biome หนาว &aโยน Soul Star (รางวัลเควส \"พ้นถนนออกไป\")&r มันจะลอยไปทางหอคอยที่ใกล้สุด และไม่แตก", "&6&lเริ่ม: &rจุดแท่นบูชาบนยอดหอด้วย Soul Star 4 อัน", "&6&lวิธีสู้: &rมันอยู่ห่าง 15-30 บล็อกและปาดาวหางระเบิด ใช้ธนูและเคลื่อนที่ตลอด", "&6&lเตรียม: &rธนู + ลูกธนูเยอะ ๆ, ยา Fire Resistance"]
@@ -1649,6 +1973,12 @@
 	quest.F4B96A82506E18EB.quest_desc: ["Kobold อาศัยในถ้ำใต้ป่า ชอบ Amethyst Shard และยินดีค้าขาย", "หา Kobold Den แล้วค้าขายกับพวกมัน จากนั้นกดเครื่องหมายถูก"]
 	quest.F4B96A82506E18EB.quest_subtitle: "ค้าขายกับ Kobold"
 	quest.F4B96A82506E18EB.title: "พ่อค้าใต้พิภพ"
+	quest.F4D865FB7FB30F86.quest_desc: ["สีย้อมและบล็อกสี"]
+	quest.F4D865FB7FB30F86.quest_subtitle: "ช่าง"
+	quest.F4D865FB7FB30F86.title: "ช่างย้อม"
+	quest.F51E4695386B01CD.quest_desc: ["แพ็กของเป็นพัสดุและแกะพัสดุ"]
+	quest.F51E4695386B01CD.quest_subtitle: "พัสดุ"
+	quest.F51E4695386B01CD.title: "Packager"
 	quest.F5687C7F7B04C364.quest_desc: ["ราคา: 2 Bevel", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
 	quest.F5687C7F7B04C364.quest_subtitle: "ราคา 2 Bevel"
 	quest.F5687C7F7B04C364.title: "ขนมปัง x16"
@@ -1660,6 +1990,9 @@
 	quest.F69E678024EE353E.quest_desc: ["เมื่อตาย ของจะอยู่ในศพของคุณ เดินกลับไปเปิดศพเพื่อเก็บคืน", "Alt+P แสดงประวัติการตายและตำแหน่งศพ"]
 	quest.F69E678024EE353E.quest_subtitle: "ศพของคุณเก็บของไว้"
 	quest.F69E678024EE353E.title: "ถ้าตาย"
+	quest.F6AB5A1AB5731F65.quest_desc: ["พลธนูยิงสนับสนุนจากแนวหลัง"]
+	quest.F6AB5A1AB5731F65.quest_subtitle: "ทหาร"
+	quest.F6AB5A1AB5731F65.title: "พลธนู"
 	quest.F80C47EB48FA96DA.quest_desc: ["ปราบ Shriek Worm (Deeper and Darker)"]
 	quest.F80C47EB48FA96DA.title: "Shriek Worm"
 	quest.F84B1D5E0A13F897.quest_desc: ["ทำเควสในบทนี้ให้ครบ 20 จาก 40 ข้อ"]
@@ -1690,6 +2023,9 @@
 	quest.FBA17781427DE7D3.title: "Pumpkin Patch"
 	quest.FC1BE6D3A1F276A7.quest_desc: ["Sigil of Socketing เพิ่มช่อง socket ให้อุปกรณ์ (smithing table)"]
 	quest.FC1BE6D3A1F276A7.title: "Sigil of Socketing"
+	quest.FC1D37BEA788CC15.quest_desc: ["รางที่มีตัวกรอง"]
+	quest.FC1D37BEA788CC15.quest_subtitle: "ขนของอัจฉริยะ"
+	quest.FC1D37BEA788CC15.title: "Smart Chute"
 	quest.FC277C8AC7C6BB53.quest_desc: ["หาแล้วเข้าไปข้างใน: Heavenly Rider (When Dungeons Arise) Explorer's Compass: ค้น \"heavenly_rider\""]
 	quest.FC277C8AC7C6BB53.title: "Heavenly Rider"
 	quest.FD08654FCD885954.quest_desc: ["ฆ่าแมงมุม 15 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
@@ -1710,6 +2046,9 @@
 	quest.FF7D96A9AEA1E344.quest_desc: ["มิติอื่นถูกผนึกจนกว่าคุณจะจบ Act ก่อนหน้า: Undergarden และ Otherside หลัง Act 2, Nether และ Aether หลัง Act 3, อวกาศและ End หลัง Act 4"]
 	quest.FF7D96A9AEA1E344.quest_subtitle: "ประตูมิติเปิดตามเรื่อง"
 	quest.FF7D96A9AEA1E344.title: "โลกที่ถูกผนึก"
+	quest.FF976C5B8D147AFB.quest_desc: ["บดหินเป็นกรวด ทราย และดินเหนียว"]
+	quest.FF976C5B8D147AFB.quest_subtitle: "วัสดุ"
+	quest.FF976C5B8D147AFB.title: "โรงบด"
 	quest.FFF6C0AF42CDACFC.quest_desc: ["ให้ความร้อนกับ Basin"]
 	quest.FFF6C0AF42CDACFC.quest_subtitle: "ให้ความร้อน"
 	quest.FFF6C0AF42CDACFC.title: "Blaze Burner"

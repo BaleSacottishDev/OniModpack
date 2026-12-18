@@ -10,7 +10,7 @@ hash = "af4eee7d5a980ead3af8bd10fba346254ce7539bc9d27ed2b2f9b8bb520e2728"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "de76b15a4cf02d4000703dc9b582423262b20f539793e6435da9a86552d93361"
+hash = "7a8ad20ea7f58cfd65a2dc315ddb32030713351695c50e52e1c35ef42726c6d9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act1_wanderer.snbt"
@@ -45,36 +45,36 @@ file = "config/ftbquests/quests/chapters/bounty_board.snbt"
 hash = "0aa8ad9e0cf8fc99b356e79848ae37e93866c09e30feddbae744ce87a89618d3"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era1_founding.snbt"
-hash = "65c9358c718b6f88967e1f17162698f7b973198bb8d8cf5f42263acaaef1dd88"
+file = "config/ftbquests/quests/chapters/build_army.snbt"
+hash = "b0b5fbb1c691dbc5706fded3ed19775f92bc9c8d9cdbd1bbfacd9b232269b28b"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era2_cogs.snbt"
-hash = "719c69feb8e5f9cfa54db1f4b39c3f7dd983e40ed9302c9f28af68c72e581ac6"
+file = "config/ftbquests/quests/chapters/build_brass.snbt"
+hash = "1267a8bd3c7908fafe787c303cb51ea981b07453a04482fa27fa5a389a584160"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era3_brass_arcane.snbt"
-hash = "323617c53f9425b89dfbe676e2bc17d91dd21ee1e5c519670d8eb6f7ea511c7f"
+file = "config/ftbquests/quests/chapters/build_colony.snbt"
+hash = "59018d4bc9fc2034ecabba411654f3cfa9b6318126bcc5f7a2bc1197eaca5d85"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era4_steam_rail.snbt"
-hash = "cc9ced13303b02d4375a46e1c2a3e5e5ffd3f03953fc9668597c78e5af7ffed8"
+file = "config/ftbquests/quests/chapters/build_create.snbt"
+hash = "edcc025bb0c6efc11aeebb8590a733c78c82bda5574f99352144e03a1dd307ef"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era5_sky.snbt"
-hash = "2c37bc74668b12414758df141b812f0c2c7bee6a5b45847e98405b4d87809966"
+file = "config/ftbquests/quests/chapters/build_power.snbt"
+hash = "eaa59875a077cb104929c925625912d2c8eb997adb19043c31adfbfc66495dd3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/build_sky.snbt"
+hash = "bdf281328f872c4b8555f86f9d4ad8b7f85f16b96152561d5a0b4e3ffd0eddd2"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/build_space.snbt"
+hash = "1dd7a2cf289996fba73bf16f7a4ed3f406563ce3476fc3a3f8ac4fd03a94a1ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_dragons.snbt"
 hash = "87b529ec7ae9b3180411f622316aca0745f6e77bc7693572490adad9ef8418fe"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/era7_electric.snbt"
-hash = "074f5cced454c0a9c1f9474d7ae824e5cac1a818c6cc5ee4eccda0edeb167f04"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/era8_space.snbt"
-hash = "b14750775d3f0c0c85532c2e8009971abecb458afbe87677314d2faf26b9ed58"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/explore_overworld.snbt"
@@ -86,7 +86,7 @@ hash = "910c602afdb1ea93326099377d49657e99e68b150ca968b60aa12b005016e8e1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/factions.snbt"
-hash = "803bfd7860c7b5f0d074ccfa9a8dd68c42544f63b1078147336ca6009d12077d"
+hash = "b087b868c8c2470a1b9e745a025464b9f099d53ca33231071315afe8bad88314"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/food_farming.snbt"
@@ -110,7 +110,7 @@ hash = "da90652175d61bf7b5db1e0171ef6af76db66273c2214ced404ceb9303c972b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/magic_spells.snbt"
-hash = "fb8096c2389b6d8e7c840e86db1a92452f741b7cafc87688a7810eea9a304b02"
+hash = "94bb9736c75d551c697d2c536af474c4574bb8fad02df49a209e896a2020ba1b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market.snbt"
@@ -142,11 +142,11 @@ hash = "f29eaba84e726d070c38de06348da70053a078a25f08d06ca37942346c4abcce"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "8d2b0faef5428183205daf9932d620f0d640acfbffd7697278f9ecd2e3d393aa"
+hash = "0d1d769606ec6f4666b497952df6b6bc9561305cd12eccc8aeb0aabc3365f732"
 
 [[files]]
 file = "config/ftbquests/quests/lang/th_th.snbt"
-hash = "96d58c0e625a6c3e5e3a68ff0bd8248a7292087f63a7d6ef757812b24d947b22"
+hash = "8c5a8cffd30f6697976f0fe818d6087fd05408fe498cd821ce5b033e0bb40f89"
 
 [[files]]
 file = "config/graveyard/graveyard.json5"
@@ -1178,7 +1178,7 @@ hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "5d24660eb7a79052644f3ab7eed8683dbf6383dc2cee88d4c533038052b3e1bd"
+hash = "3a03622fba6150e377c387ee7a1a1c9b79c69ab0a6efb12de7e594f27309f47e"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"

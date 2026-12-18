@@ -36,15 +36,6 @@
 			rewards: [{ id: "5BAE52228A45F756", type: "xp", xp: 300 }, { id: "F24BBC5F468608A4", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "098695A71AF54C4F"
-			icon: { count: 1, id: "recruits:recruit_block" }
-			x: 6.0d
-			y: 0.0d
-			dependencies: ["0E4ADBF35EE39C9F", "1D882B6CD01005FE"]
-			tasks: [{ id: "9290242BF0156DBC", type: "item", item: { count: 1, id: "recruits:recruit_block" }, count: 1L }]
-			rewards: [{ id: "1A3097663DC21809", type: "item", item: { count: 16, id: "minecraft:emerald" } }, { id: "0BDD2A3A1D9ACA50", type: "xp", xp: 300 }, { id: "85476F0D779B3A27", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
-		}
-		{
 			id: "ADFD3AA613CE282C"
 			icon: { count: 1, id: "illagerinvasion:hallowed_gem" }
 			x: 8.0d

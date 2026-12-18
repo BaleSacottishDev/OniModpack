@@ -1,6 +1,6 @@
 # PLAN-20261218-02: สายสร้าง (อาณาจักร + เทคโนโลยี) แบบกลุ่ม Tech ของ Ascendra
 
-สถานะ: building (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
+สถานะ: built (0.17.0, ยังไม่ push) (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
 วันที่: 2026-12-18
 ผู้ขอ: Sacottish (คุยในเธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey" แล้วส่งต่อมาเธรดเควส)
 branch: ต่อจาก PR #29 (`claude/project-thread-i777hq`) หลัง PR #29 merge เข้า `dev/sacottish` แล้วจะแตก branch `claude/**` ใหม่จาก `dev/sacottish` แล้วเปิด PR กลับเข้าไป
@@ -73,3 +73,13 @@ branch: ต่อจาก PR #29 (`claude/project-thread-i777hq`) หลัง 
 
 - เควสใหม่ ~87 ข้อ อาจมี id ผิดบางตัว (รอบ 0.15.0 เจอ 3 ตัวจาก ~420) CI จะจับได้และแก้ใน branch ก่อน merge
 - งานอื่นบน `dev/sacottish` ที่แก้ `gen_quests.py` ระหว่างนี้ (เช่นเหรียญ boss bounty) ต้อง merge เข้ามาก่อน build
+
+## Build log (2026-12-19)
+
+- `tools/quest_building.py` ใหม่: 7 บท (root + กิ่ง), เควสเดิม 63 ข้อใช้ key เดิม (59 ข้ออยู่ในสายสร้าง, essence/ink/inscription/spellbook ย้ายไปบท Magic and Spells), เควสใหม่ 113 ข้อ ไทย/อังกฤษ รวมสายสร้าง 173 ข้อ (ทั้งสมุด 784)
+- จำนวนต่อบท: เมือง 46, กองทัพและการปกครอง 14, Create พื้นฐาน 35, ทองเหลือง/ไอน้ำ/รถไฟ 27, เรือเหาะ 21, ไฟฟ้าและน้ำมัน 18, อวกาศ 12 (คงเดิม)
+- ไม่มี `chain` ระหว่างบท ทุกบทเปิดตั้งแต่ต้น; `supply` ไม่ผูกกับ `welcome`; เควส `recruits` ย้ายมาเป็นจุดเริ่มบทกองทัพ (Q2)
+- รวมกลุ่มใหม่ `building`; จัดบทหลัง `add_economy` เพื่อให้รางวัลเดิม (และ id รางวัล) ของเควสเดิมไม่เปลี่ยน เควสใหม่ให้ XP อย่างเดียว (Blessing point รอคนปรับ)
+- id ไอเท็มใหม่ทั้ง 116 ตัวตรวจจาก jar แล้ว (Create, MineColonies, Recruits, Aeronautics/Simulated, Landing Legs, Cardan Shafts, Big Cannons, New Age, Crafts & Additions, Diesel Generators, Enchantment Industry, Numismatics, Slice and Dice)
+- ยังคงเดิม: มิติอวกาศ (creatingspace) ยังล็อกจนจบ Act 4 ตาม dimension lock เดิม
+- `tools/agent_check.sh origin/dev/sacottish`: ALL PASSED

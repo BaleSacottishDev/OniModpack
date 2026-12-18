@@ -1,0 +1,176 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "build_power"
+	group: "57690735B767071A"
+	icon: { count: 1, id: "create_new_age:basic_motor" }
+	id: "D10E41AB3359F96F"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5CE0761C265FE030"
+			icon: { count: 1, id: "create_new_age:generator_coil" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "D0A0AC1F22B6DC7E", type: "item", item: { count: 1, id: "createaddition:alternator" }, count: 1L }]
+			rewards: [{ id: "272474C278F1ACFD", type: "xp", xp: 300 }, { id: "DB64BC864C66B6D2", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "69F42DD181538373"
+			icon: { count: 1, id: "createaddition:copper_spool" }
+			x: 2.0d
+			y: -2.2d
+			dependencies: ["5CE0761C265FE030"]
+			tasks: [{ id: "C53DC807C3E4D7C8", type: "item", item: { count: 1, id: "createaddition:copper_spool" }, count: 4L }, { id: "CB2ED1E29C7C22E5", type: "item", item: { count: 1, id: "createaddition:connector" }, count: 8L }]
+			rewards: [{ id: "DF6F13442F2BDB5B", type: "xp", xp: 200 }, { id: "503A8DBC778EEA67", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "73CCE4CA62021148"
+			icon: { count: 1, id: "createaddition:rolling_mill" }
+			x: 3.5d
+			y: -2.2d
+			dependencies: ["69F42DD181538373"]
+			tasks: [{ id: "D43AE4720B55F097", type: "item", item: { count: 1, id: "createaddition:rolling_mill" }, count: 1L }]
+			rewards: [{ id: "E869B660E0C1DC89", type: "xp", xp: 100 }]
+		}
+		{
+			id: "1804C2C3920E1E43"
+			icon: { count: 1, id: "createaddition:modular_accumulator" }
+			x: 5.0d
+			y: -2.2d
+			dependencies: ["73CCE4CA62021148"]
+			tasks: [{ id: "7FD6828A950C9295", type: "item", item: { count: 1, id: "createaddition:modular_accumulator" }, count: 1L }]
+			rewards: [{ id: "8A0BB75897ED49B8", type: "xp", xp: 200 }]
+		}
+		{
+			id: "0F5AA6F48284A988"
+			icon: { count: 1, id: "createaddition:tesla_coil" }
+			x: 6.5d
+			y: -2.2d
+			dependencies: ["1804C2C3920E1E43"]
+			tasks: [{ id: "E4904A7237291248", type: "item", item: { count: 1, id: "createaddition:tesla_coil" }, count: 1L }]
+			rewards: [{ id: "88D078AD96FA6ACA", type: "xp", xp: 200 }]
+		}
+		{
+			id: "91A051FB3B84D215"
+			icon: { count: 1, id: "createaddition:electric_motor" }
+			x: 2.0d
+			y: -0.8d
+			dependencies: ["5CE0761C265FE030"]
+			tasks: [{ id: "1E2C00BD6E52F807", type: "item", item: { count: 1, id: "createaddition:electric_motor" }, count: 2L }]
+			rewards: [{ id: "6268979B92F2CE45", type: "xp", xp: 300 }, { id: "0887E9FB31EBBCB4", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "180219582FEEA39A"
+			icon: { count: 1, id: "create_new_age:layered_magnet" }
+			x: 3.5d
+			y: -0.8d
+			dependencies: ["91A051FB3B84D215"]
+			tasks: [{ id: "CEE5DEE87E3E1F05", type: "item", item: { count: 1, id: "create_new_age:layered_magnet" }, count: 4L }]
+			rewards: [{ id: "8982F99C917F1F22", type: "xp", xp: 300 }, { id: "B6EE8C3DEC240711", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "B74A96D0A8427ADA"
+			icon: { count: 1, id: "create_new_age:generator_coil" }
+			x: 5.0d
+			y: -0.8d
+			dependencies: ["180219582FEEA39A"]
+			tasks: [{ id: "64A00C1895FAF0B2", type: "item", item: { count: 1, id: "create_new_age:generator_coil" }, count: 4L }]
+			rewards: [{ id: "B5AD6C376883F57D", type: "xp", xp: 100 }]
+		}
+		{
+			id: "755B20BF70984185"
+			icon: { count: 1, id: "create_new_age:basic_energiser" }
+			x: 6.5d
+			y: -0.8d
+			dependencies: ["B74A96D0A8427ADA"]
+			tasks: [{ id: "2BD1365AB9AD3AC7", type: "item", item: { count: 1, id: "create_new_age:basic_energiser" }, count: 1L }]
+			rewards: [{ id: "7734DE033C8CE6A6", type: "xp", xp: 200 }]
+		}
+		{
+			id: "B9A74D4E640E2630"
+			icon: { count: 1, id: "create_new_age:basic_motor" }
+			x: 8.0d
+			y: -0.8d
+			shape: "hexagon"
+			dependencies: ["755B20BF70984185"]
+			tasks: [{ id: "B9C5B7DC2A6BF681", type: "item", item: { count: 1, id: "create_new_age:basic_motor" }, count: 2L }, { id: "4A402D99A30165F8", type: "checkmark" }]
+			rewards: [{ id: "1B1FE989F9764667", type: "xp_levels", xp_levels: 10 }, { id: "ADC87D0CD9E44291", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "04C42EB9ED8C9344", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "4D05F698BB263576", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+		}
+		{
+			id: "48748B23D77DB76A"
+			icon: { count: 1, id: "createdieselgenerators:oil_scanner" }
+			x: 2.0d
+			y: 0.8d
+			dependencies: ["5CE0761C265FE030"]
+			tasks: [{ id: "E027CEB607E0D4E6", type: "item", item: { count: 1, id: "createdieselgenerators:oil_scanner" }, count: 1L }]
+			rewards: [{ id: "1857257784511C06", type: "xp", xp: 100 }]
+		}
+		{
+			id: "068F83DB70AF7EC9"
+			icon: { count: 1, id: "createdieselgenerators:pumpjack_head" }
+			x: 3.5d
+			y: 0.8d
+			dependencies: ["48748B23D77DB76A"]
+			tasks: [{ id: "5ED36D3B6240C593", type: "item", item: { count: 1, id: "createdieselgenerators:crude_oil_bucket" }, count: 1L }]
+			rewards: [{ id: "52DC10EE08B07943", type: "xp", xp: 300 }, { id: "D7D63104E30BD9EE", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "D17178B1DD996058"
+			icon: { count: 1, id: "createdieselgenerators:distillation_controller" }
+			x: 5.0d
+			y: 0.8d
+			dependencies: ["068F83DB70AF7EC9"]
+			tasks: [{ id: "965AC84A7BCC2EE9", type: "item", item: { count: 1, id: "createdieselgenerators:distillation_controller" }, count: 1L }]
+			rewards: [{ id: "C7F5DFE7E2EF12EC", type: "xp", xp: 200 }]
+		}
+		{
+			id: "8AC5D902D3E1BDE7"
+			icon: { count: 1, id: "createdieselgenerators:diesel_engine" }
+			x: 6.5d
+			y: 0.8d
+			dependencies: ["D17178B1DD996058"]
+			tasks: [{ id: "9D41AE4D54F26EC4", type: "item", item: { count: 1, id: "createdieselgenerators:diesel_engine" }, count: 1L }, { id: "67A5C6F86632D273", type: "item", item: { count: 1, id: "createdieselgenerators:diesel_bucket" }, count: 1L }]
+			rewards: [{ id: "434C66134B9994C3", type: "xp", xp: 400 }, { id: "80431DB735A6F7AC", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "54E2B41049D50993"
+			icon: { count: 1, id: "createdieselgenerators:large_diesel_engine" }
+			x: 8.0d
+			y: 0.8d
+			dependencies: ["8AC5D902D3E1BDE7"]
+			tasks: [{ id: "7934284E11FAD1DF", type: "item", item: { count: 1, id: "createdieselgenerators:large_diesel_engine" }, count: 1L }]
+			rewards: [{ id: "8572AEDDE60A3F23", type: "xp", xp: 300 }]
+		}
+		{
+			id: "8B631C4274FFED4A"
+			icon: { count: 1, id: "create_new_age:basic_solar_heating_plate" }
+			x: 2.0d
+			y: 2.2d
+			dependencies: ["5CE0761C265FE030"]
+			tasks: [{ id: "68A7EA8D58694014", type: "item", item: { count: 1, id: "create_new_age:basic_solar_heating_plate" }, count: 1L }]
+			rewards: [{ id: "25AF3E7F30A58D9E", type: "xp", xp: 100 }]
+		}
+		{
+			id: "ADB1E8B9B82C6CC5"
+			icon: { count: 1, id: "create_new_age:stirling_engine" }
+			x: 3.5d
+			y: 2.2d
+			dependencies: ["8B631C4274FFED4A"]
+			tasks: [{ id: "545ABE4832EB20CA", type: "item", item: { count: 1, id: "create_new_age:stirling_engine" }, count: 1L }]
+			rewards: [{ id: "DF8E3C46D994E4AA", type: "xp", xp: 200 }]
+		}
+		{
+			id: "8F2E99B42AFCDAA3"
+			icon: { count: 1, id: "create_new_age:reactor_rod" }
+			x: 5.0d
+			y: 2.2d
+			dependencies: ["ADB1E8B9B82C6CC5"]
+			tasks: [{ id: "71D7F596227ABE17", type: "item", item: { count: 1, id: "create_new_age:reactor_rod" }, count: 1L }]
+			rewards: [{ id: "E6F4021D3854573D", type: "xp", xp: 500 }, { id: "FEE57785A74739AD", type: "item", item: { count: 5, id: "numismatics:bevel" } }]
+		}
+	]
+}
