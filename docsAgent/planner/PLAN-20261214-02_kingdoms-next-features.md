@@ -34,7 +34,7 @@
 
 รอบ B: มอดเพิ่ม (mods.csv)
 - [x] B1 (ฝาก thread เพิ่มมอด PLAN-20261217-01, ชุด 0.14.0-mods.1 กันเวอร์ชันชน): Epic Knights: Addon (Modrinth `epic-knights-addon`, 2.5 version `ZLkRGFj6`, NeoForge 1.21.1, ต้องการ Epic Knights ที่มีอยู่แล้ว 10.17) + แถว `tools/mod_info.tsv`
-- [ ] B2: จัดกลุ่มเกราะเบา/กลาง/หนักในคู่มือผู้เล่น (Epic Knights เดิม: เบา = gambeson, chainmail, rusted chainmail, เสื้อ brigandine + หมวก norman/shishak/kettlehat/barbute; หนัก = knight, gothic, kastenbrust, jousting, maximilian, ceremonial, XIV century) และแกะค่าป้องกันของ Addon ก่อนจัด
+- [x] B2: จัดกลุ่มเกราะเบา/กลาง/หนักในคู่มือผู้เล่น (Epic Knights เดิม: เบา = gambeson, chainmail, rusted chainmail, เสื้อ brigandine + หมวก norman/shishak/kettlehat/barbute; หนัก = knight, gothic, kastenbrust, jousting, maximilian, ceremonial, XIV century) และแกะค่าป้องกันของ Addon ก่อนจัด
 - [x] B3 (เสร็จใน PR #28 / kingdoms.38 ของอีก thread): มอดกล่องเก็บของ: ใช้แผน Sophisticated Storage + Create Integration ที่อีก thread เขียนไว้ (พักไว้) หรือมอดที่ผู้ใช้เลือกจาก Ascendra (รอผู้ใช้ส่งชื่อ/รูป)
 - [ ] B4: generators (`gen_modlist.py`, `gen_selfcheck.py`), bump, `ci/client-test.txt` (มอดฝั่ง client), agent_check, CI
 
@@ -132,3 +132,4 @@
 - เวอร์ชัน: kingdoms.38 -> kingdoms.39
 - ผลทดสอบ kingdoms.39: ผ่านทั้งหมดยกเว้น A4 (บอร์ดไม่มีราคาให้ดู, ราคาพ่อค้าไม่อัปเดตฤดูหลังรีสตาร์ท) -> kingdoms.40 เพิ่มการ์ด "ราคาตลาด" บนแท็บเมือง และพ่อค้าอ่านฤดูทุกครั้งที่เปิด
 - ผลทดสอบ kingdoms.40: A4b-A4d ผ่าน รอบ C เสร็จสมบูรณ์ (2026-12-18). เหลือ B2 คู่มือเกราะ (รอ Epic Knights Addon เข้าแพ็กจาก PLAN-20261217-01) และข้อ C ของ A-1 (2 ผู้เล่น)
+- B2 เสร็จ (2026-12-18): Epic Knights Addon เข้าแพ็กใน kingdoms.41 (PR #30) แกะค่าป้องกันจาก jar ทั้งสองตัวแล้วเขียนตารางเบา/กลาง/หนักใน `docs/KINGDOMS.md` (เอกสารอย่างเดียว ไม่ bump เวอร์ชัน)

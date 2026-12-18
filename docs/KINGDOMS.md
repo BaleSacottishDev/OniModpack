@@ -433,3 +433,18 @@ id: `human_kingdom`, `dwarven_federation`, `night_dynasty`, `illager_horde`
 
 - แท็บเมืองของบอร์ด (และหน้าจอบริหาร) มีการ์ด "ราคาตลาด" แสดงราคาอาหารวันนี้เทียบกับราคาปกติ ทั้งราคาที่พ่อค้าขายและราคาที่เมืองรับซื้อ
 - ราคาของพ่อค้าใช้ฤดูปัจจุบันทุกครั้งที่เปิดหน้าค้าขาย (เดิมหลังรีสตาร์ทเซิร์ฟ ราคาตามฤดูจะยังไม่ขึ้นจนกว่าจะผ่านไป 1 วัน)
+
+## เกราะสำหรับเครื่องแบบทหาร: เบา กลาง หนัก
+
+เกราะในแพ็กมาจาก Epic Knights และ Epic Knights: Addon ตารางนี้แบ่งกลุ่มตามค่าป้องกันจริงในไฟล์ของมอด (เสื้อเกราะเป็นตัวหลัก) ใช้ตอนเลือกชุดให้กลุ่มทหารในหน้าจอกองทัพ เทียบกับของ vanilla: เสื้อเหล็ก 6, เสื้อเพชร 8 (ความทนทาน 2)
+
+| กลุ่ม | ค่าป้องกันเสื้อ | ชุด (Epic Knights) | ชุด (Addon) | หมวกที่เข้าชุด |
+|---|---|---|---|---|
+| **หนัก** | 8-9, ความทนทาน 1.25-2 | Knight, Gothic, Kastenbrust, Ceremonial, Jousting, Maximilian (ชุดเต็ม 15-18) | Maximilian, Jousting, Gothic, Kastenbrust, Knight (ทุกสี Dark / Darkblued / Gilded), Heavy Brigandine, Avant, Splint, Greenwich, Alla Tedesca, Parade, Heavy Cuirassier, Proto Maximilian, English Knight, Mirror, Pikeman, Steel Puff and Slash, Peascod, Articulated, Engraved | ป้องกัน 4: Maximilian Helmet ทุกแบบ, Stechhelm · ป้องกัน 3 (ทนทาน 1.25): Armet, Sallet, Bascinet, Grand Bascinet, Close Helmet, Greenwich Armet, Grilled Helmet, Lion Helmet |
+| **กลาง** | 6-7 | XIV Century Knight, Crusader, Greathelm, Cuirassier, Lamellar, Plate Mail, Half Armor, Winged Hussar (ของ Rusted ทนทาน 0) | XIII Century Knight, Gilded XIV Century Knight, Dark Crusader, Coat of Plates, Saracen, Gilded / Silvered Half Armor | ป้องกัน 3 (ทนทาน 0.4-0.7): Greathelm ทุกแบบ, Sugarloaf, Lobster-tailed, Late Burgonet, Sallet without Neck Protection, Cuman Captain |
+| **เบา** | 1-5 | Chainmail, Rusted Chainmail, Brigandine, Gambeson | Gilded Chainmail, Gallowglass, Chained Gambeson, Puff and Slash (ทุกสี), Doublet, Tunic | ป้องกัน 1-2: Kettlehat, Barbute, Norman, Shishak, Cabasset, Morion, Chapel, Cervelliere, Burgonet เบา, หมวกผ้า Landsknecht |
+
+หมายเหตุ:
+- บางชุดของ Addon ไม่มีครบ 4 ชิ้น (เช่น Greenwich มีแค่เสื้อกับรองเท้า) ช่องที่ขาดให้ใช้ชิ้นของชุดอื่นในกลุ่มเดียวกัน
+- ของประดับ (สร้อยคอ, Linen, มงกุฎ) แทบไม่มีค่าป้องกัน ใช้เพื่อความสวยงามเท่านั้น
+- ตัวเลขมาจากค่าเริ่มต้นของมอด (Epic Knights 10.17, Addon 2.5) ถ้าเซิร์ฟปรับ config ของมอด ตัวเลขจะเปลี่ยนตาม
