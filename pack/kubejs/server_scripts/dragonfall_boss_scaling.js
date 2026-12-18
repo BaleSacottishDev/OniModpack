@@ -40,7 +40,7 @@ const DF_SCALE = {
     'astral_dimension:jailor', 'astral_dimension:tower_of_malice', 'astral_dimension:void_giant', 'astral_dimension:void_titan',
     'astral_dimension:void_visage', 'astral_dimension:angel_boss',
     'theabyss:crystal_golem', 'theabyss:elder', 'theabyss:nightblade_boss', 'theabyss:the_roka',
-    'remnant_bosses:forgotten_watcher', 'remnant_bosses:gravebound_warden', 'remnant_bosses:hollow_sovereign', 'remnant_bosses:remnant_ossukage',
+    'remnants:forgotten_watcher', 'remnants:gravebound_warden', 'remnants:hollow_sovereign', 'remnants:ossukage',  // entities use the 'remnants' namespace (mod id is remnant_bosses)
     'pasterdream:black_beetle_mother',
   ],
 }

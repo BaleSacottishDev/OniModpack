@@ -94,3 +94,4 @@
 - kingdoms.52: server smoke ไม่ผ่านเพราะ Unusual End ใส่ id ไอเท็มใน tag trim_material ของ Blueprint แก้ใน dragonfall_tag_fixes.js เป็น kingdoms.53 (client test ผ่าน)
 - kingdoms.53: CI server + client ผ่าน (เฟส B ครบ)
 - kingdoms.54 (เฟส C): Astral Dimension, The Abyss, Eternal Starlight, Remnants (+Jauml), Mine Cells, NeoPasterDream, Bumblezone; มิติใหม่ยังไม่ล็อก (ให้เธรดเควสใส่ DIM_LOCKS)
+- kingdoms.54: ไม่ผ่านเพราะ id บอส Remnants ใช้ namespace `remnants` ไม่ใช่ mod id `remnant_bosses` แก้เป็น kingdoms.55
