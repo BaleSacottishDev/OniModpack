@@ -34,6 +34,8 @@ const DF_SCALE = {
     'cataclysm:ender_golem', 'cataclysm:ignited_revenant', 'iceandfire:hydra', 'born_in_chaos_v1:pumpkinhead',
     'born_in_chaos_v1:sir_pumpkinhead', 'born_in_chaos_v1:sir_the_headless', 'discerning_the_eldritch:ascended_one',
     'cataclysm_spellbooks:ancient_ancient_remnant', 'archaion:last_of_deepslate',
+    // phase B (Unusual End and Ars Nouveau tag their own #c:bosses)
+    'alexsmobs:void_worm', 'ftboceanmobs:rift_weaver',
   ],
 }
 // ==================================================

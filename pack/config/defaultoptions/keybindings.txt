@@ -78,3 +78,8 @@ key_key.legendary_monsters.helmet_ability:key.keyboard.unknown
 key_key.legendary_monsters.roar_ability:key.keyboard.unknown
 key_key.legendary_monsters.skeloraptor_attack_ability:key.keyboard.unknown
 key_key.legendary_monsters.fiery_boots_ability:key.keyboard.unknown
+key_key.ars_nouveau.open_book:key.keyboard.unknown
+key_key.ars_nouveau.selection_hud:key.keyboard.unknown
+key_key.ars_nouveau.next_slot:key.keyboard.unknown
+key_key.ars_nouveau.previous_slot:key.keyboard.unknown
+key_key.ars_nouveau.head_curio_hotkey:key.keyboard.unknown

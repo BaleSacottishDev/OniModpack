@@ -85,5 +85,6 @@
 | `key.dragonfall_kingdoms.army` | ; (หน้าจอกองทัพ: กลุ่ม เครื่องแบบ รายชื่อทหาร, ปุ่มของ addon เอง) |
 | `key.lendersdelight.open_stat` | Alt+9 (เดิม G ชน dodge roll) |
 | `key.legendary_monsters.*` (5 ปุ่มความสามารถของเกราะ/Skeloraptor) | ไม่ตั้ง (เดิม R / C / X ชนกับปุ่มอื่น) ผู้เล่นตั้งเองใน Controls |
+| `key.ars_nouveau.open_book`, `selection_hud`, `next_slot`, `previous_slot`, `head_curio_hotkey` | ไม่ตั้ง (เดิม C / V / X / Z / G ชนกับ Iron's Spells และปุ่มอื่น) ผู้เล่นตั้งเองใน Controls |
 
 แก้ปุ่มเริ่มต้นเพิ่ม: แก้ไฟล์ keybindings.txt ได้ตรงๆ (รูปแบบ `key_<ชื่อปุ่ม>:key.keyboard.<ปุ่ม>[:ALT|CONTROL|SHIFT]`) หรือตั้งปุ่มในเกมแล้วพิมพ์ `/defaultoptions saveKeys`
