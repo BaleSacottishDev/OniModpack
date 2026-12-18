@@ -65,8 +65,10 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
   - ตอบ (Sacottish 2026-12-18): เอาตามตาราง
 - Q2: อยากได้ไอคอนบอสเป็นโมเดล 3 มิติแบบ Raven's ด้วยไหม
   - ตอบ (Sacottish 2026-12-18): เอา
+  - ตอบเพิ่ม (Sacottish 2026-12-18 23:34): เอาแค่ไอคอน ไม่ต้อง 3D ตีความ (ของ agent): ใช้มอดแสดงรูปบอสเป็นไอคอนนิ่ง ไม่หมุน ไม่เล่นแอนิเมชัน โดยตั้ง `mobsSpin = false`, `idleAnimation = false`, `walkAnimation = false`, `tiltDegrees = 0` ใน `pack/config/ftbquestsentityvis/` รอคนยืนยันการตีความนี้
   - ผลเช็ก: FTB Quests Entity Visualization มีบน Modrinth (`ftb-quests-entity-visualization`, project `5yC9BlYm`, รุ่น 1.13.1 id `QCmG3ZT4` สำหรับ NeoForge 1.21.1, MIT, ต้องมี Architectury) ระบุว่าต้องลงทั้ง client และ server
 - Q3 (ใหม่ ขออนุมัติพิเศษเพราะเป็นการเพิ่มมอด): เพิ่มมอด FTB Quests Entity Visualization 1 ตัวในแผนนี้ ไม่มี worldgen ไม่มีบล็อกหรือไอเท็ม
+  - ตอบ (Sacottish 2026-12-18 23:34): อนุมัติเพิ่มมอด
 
 หมายเหตุ: คนแจ้งว่ายังมีเรื่องต้องเคาะเพิ่ม แผนยังเป็น draft จนกว่าจะพิมพ์อนุมัติ
 
