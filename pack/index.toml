@@ -2139,7 +2139,12 @@ metafile = true
 
 [[files]]
 file = "mods/relics-mod.pw.toml"
-hash = "373d6893cd8876f79d1a07c0d2c60a044b78e6be3a3818c42bff5630256b3d11"
+hash = "bf76462e89d222fb81b567e3fff12a4a11f90731634b8e37f5178571e892f5fb"
+metafile = true
+
+[[files]]
+file = "mods/reliquified-irons-spells-n-spellbooks.pw.toml"
+hash = "84920850461055507544985945f445e6e992f663c8392f91639f49eab2aa380e"
 metafile = true
 
 [[files]]

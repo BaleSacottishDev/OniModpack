@@ -1,6 +1,6 @@
 # PLAN-20261217-03 — อัปเดต Relics 0.10 → 0.12 + เพิ่ม Reliquified Iron's Spells (ประเมินผลกระทบ)
 
-สถานะ: approved
+สถานะ: testing (built as 0.14.0-kingdoms.45 on 2026-12-18, plus boss coin fix)
 วันที่: 2026-12-17
 ผู้ขอ: Sacottish (Q1 ของ PLAN-20261217-02: "ทำแยก และประเมินผลกระทบ")
 เวอร์ชันเป้าหมาย: pre-release `0.14.0-mods.2` บน branch เดียวกับ PLAN-20261217-02 (build หลัง -01 ผ่านเทสต์) ไม่เข้าเซิร์ฟเวอร์จนกว่า merge เข้า main
