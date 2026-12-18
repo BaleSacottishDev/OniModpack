@@ -27,7 +27,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Illager Siege Weapons](https://modrinth.com/project/48wSZ5DR) | SuperWarioModTeam | อาวุธล้อมเมืองของ Illager (เครื่องยิงหิน บัลลิสตา ไม้กระทุ้งประตู หอคอยล้อม) เกิดเป็นค่ายในโลก แพ็กปรับให้เกิดห่างกันมาก (ราว 1 แห่งต่อ 1,500 บล็อก) | 1.0.0 | both | modrinth |
 | [Kobolds](https://modrinth.com/project/ufaxN0Ay) | Jusey1 | เผ่ามนุษย์กิ้งก่าตัวเล็กอาศัยใต้ดิน ค้าขายกับผู้เล่นได้ และชอบอเมทิสต์ | 4.0.3 | both | modrinth |
 | [Mowzie's Mobs](https://modrinth.com/project/BFbX9xcm) | BobMowzie | สัตว์และบอสที่ AI โดดเด่น เช่น เผ่า Umvuthana กับ Umvuthi, Ferrous Wroughtnaut, Frostmaw | 1.8.2 | both | modrinth |
-| [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.48+1.21.1 | both | modrinth |
+| [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.44+1.21.1 | both | modrinth |
 | [Villager Recruits](https://modrinth.com/project/WOg9lm4u) | talhanation | จ้างชาวบ้านเป็นทหาร สั่งการกองทัพ ตั้งฝ่าย ยึดพื้นที่ และปิดล้อม | 1.15.2 | both | modrinth |
 | [Vampirism](https://modrinth.com/project/jVZ0F1wn) | maxanier, cheaterpaul | กลายเป็นแวมไพร์หรือนักล่าแวมไพร์ มีเลเวล สกิล เลือดแทนความหิว และแพ้แสงแดด (มีไลบรารี TeamLapen ในตัว) | 1.21-1.10.13 | both | modrinth |
 | [Vampirism Integrations](https://modrinth.com/project/ygTFuViO) | maxanier, cheaterpaul | ทำให้ Vampirism เข้ากับมอดอื่น เช่น ดูดเลือดมอนสเตอร์และสัตว์จากมอดอื่นได้ | 1.21.1-1.10.2 | both | modrinth |
