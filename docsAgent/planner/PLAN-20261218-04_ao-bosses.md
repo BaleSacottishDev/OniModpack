@@ -95,3 +95,4 @@
 - kingdoms.53: CI server + client ผ่าน (เฟส B ครบ)
 - kingdoms.54 (เฟส C): Astral Dimension, The Abyss, Eternal Starlight, Remnants (+Jauml), Mine Cells, NeoPasterDream, Bumblezone; มิติใหม่ยังไม่ล็อก (ให้เธรดเควสใส่ DIM_LOCKS)
 - kingdoms.54: ไม่ผ่านเพราะ id บอส Remnants ใช้ namespace `remnants` ไม่ใช่ mod id `remnant_bosses` แก้เป็น kingdoms.55
+- kingdoms.55: server smoke ผ่าน, client test ล้ม: `OutOfMemoryError: Java heap space` ตอนโหลดโลก (heap 5.5 GB) แล้ว mixin ของ legworks ล้มตามเพราะ OOM. kingdoms.56: เพิ่ม heap ของ client test เป็น 10 GB (runner ของ repo สาธารณะมี RAM 16 GB) และพิมพ์ `free -m` ใน CI. หมายเหตุ: ผู้เล่นควรให้ RAM อย่างน้อย 10 GB กับแพ็กนี้
