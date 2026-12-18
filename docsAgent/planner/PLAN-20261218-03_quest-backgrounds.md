@@ -1,0 +1,65 @@
+# PLAN-20261218-03 — พื้นหลังสมุดเควสรายบทในสไตล์ของเรา
+
+สถานะ: draft
+วันที่: 2026-12-18
+ผู้ขอ: Sacottish ("พื้นหลังของเควส Raven's แต่ละบทค่อนข้างมีเอกลักษณ์ อยากนำส่วนนี้มาปรับใช้ทำในสไตล์ของเรา")
+branch: build บน `claude/**` ที่แตกจาก branch ของ PR 29 (เควสสองภาษา) หรือจาก `dev/sacottish` หลัง PR 29 merge
+เวอร์ชันเป้าหมาย: patch ถัดจากเลขล่าสุดของสาย 0.15.x ณ ตอน build (ต้องเช็กกับเธรดเควสก่อน)
+อ้างอิง: [`docsAgent/context/STUDY-20261218_ravens-high-fantasy.md`](../context/STUDY-20261218_ravens-high-fantasy.md)
+
+## Raven's ทำอย่างไร (ดูจากไฟล์ 0.4.4)
+
+- ใช้มอด **Certain Questing Additions** (เรามีแล้วใน `mods.csv`) เปิด `shader_background: true`
+- resource pack ของเขามี `assets/certain_questing_additions/chapter_shaders.json` จับคู่ id ของบท → shader และมี fragment shader (GLSL) บทละไฟล์ 190-360 บรรทัด วาดด้วยโค้ดล้วน ไม่มีรูปภาพ: บท 1 อักษรรูนของลิช, บท 2 เมฆ, บท 3 ลาวา, บท 4 ซากเครื่องจักรโบราณ, บท 5 ไฟกับน้ำแข็ง, บท 6 ความว่างเปล่ากับสายฟ้า
+- shader รับค่า `time`, `scrollOffset`, `zoom`, `size` จึงขยับตามเวลาและเลื่อนแบบ parallax ตอนลากแผนที่เควส
+- ไอคอนเควสบอสเป็นโมเดล 3 มิติของบอสหมุนได้ จากมอด FTB Quests Entity Vis (เราไม่มี)
+- shader ของ Raven's เป็น ARR **ห้ามคัดลอก** เราเขียนใหม่เองทั้งหมด
+
+## เป้าหมาย
+
+เปิดสมุดเควสแล้วแต่ละ Act มีพื้นหลังเคลื่อนไหวของตัวเอง เห็นแล้วรู้ว่าอยู่ช่วงไหนของเรื่อง บทอื่นใช้พื้นหลังกลางของแพ็ก
+
+| บท | ธีมพื้นหลัง (ร่าง) |
+|---|---|
+| Act 1 The Wanderer | แผนที่กระดาษเก่า เส้นทางและเข็มทิศ โทนน้ำตาลทอง |
+| Act 2 Beasts of the Wild | หญ้าสะวันนาไหวและพายุหิมะจาง ๆ โทนเขียวอมส้ม |
+| Act 3 The Deep Below | ถ้ำมืด ผลึกและ sculk เรืองแสงเป็นจังหวะ โทนน้ำเงินเข้ม |
+| Act 4 Fire and Sky | ครึ่งบนเมฆ Aether ครึ่งล่างลาวา Nether |
+| Act 5 The Dragon Hunt | เกล็ดมังกร ไฟ น้ำแข็ง สายฟ้า สลับสามสี |
+| Act 6 The End of Days | ท้องฟ้า End ดาวและรอยแยก โทนม่วงดำ |
+| สายสร้าง (อาณาจักร/เทคโนโลยี) | พิมพ์เขียว เส้นกริดและเฟือง โทนน้ำเงินขาว |
+| บทอื่นทั้งหมด | พื้นหลังกลาง: หนังสีเข้มกับลายตรามังกรของแพ็ก |
+
+## Tasks
+
+- [ ] T1: `pack/config/certain_questing_additions/…` หรือ `pack/defaultconfigs/…` เปิด `shader_background: true` (ตรวจตำแหน่งไฟล์ config จริงของ CQA 1.2.1.1 ตอน build)
+- [ ] T2: เขียน fragment shader 8 ไฟล์ + json ใน `pack/kubejs/assets/dragonfall/shaders/core/` (เขียนเอง ใช้ noise แบบ public domain)
+- [ ] T3: `tools/gen_quests.py` เขียน `pack/kubejs/assets/certain_questing_additions/chapter_shaders.json` จาก id ของบท (`qid('chapter', file)` ตัวพิมพ์เล็ก) เพื่อไม่ต้องพิมพ์ id ด้วยมือ
+- [ ] T4: ดูตัวอย่าง shader นอกเกมด้วย WebGL ในเบราว์เซอร์ headless แล้วส่งภาพให้คนเลือกก่อนใส่แพ็ก
+- [ ] T5: `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
+- [ ] T6: รัน `tools/agent_check.sh` ให้ผ่าน
+
+## ไฟล์ที่จะแตะ
+
+- `pack/kubejs/assets/dragonfall/shaders/core/*.fsh`, `*.json` (ใหม่)
+- `pack/kubejs/assets/certain_questing_additions/chapter_shaders.json` (generated โดย `gen_quests.py`)
+- `tools/gen_quests.py` (เพิ่มส่วนเขียนไฟล์ข้างบน ต้องทำต่อจาก PR 29)
+- config ของ CQA 1 ไฟล์, `pack/index.toml` (generated), `pack/pack.toml` (`version`), `ci/client-test.txt`
+
+## กระทบโลก/เซิร์ฟเวอร์เดิม
+
+ไม่กระทบ เป็นของฝั่ง client ล้วน เซิร์ฟเวอร์ไม่ต้องทำอะไรนอกจากอัปเดตเวอร์ชันให้ตรง
+
+## ความเสี่ยง
+
+- R1: shader ที่หนักเกินทำให้หน้าเควสกระตุกบนการ์ดจอเก่า จำกัดจำนวนรอบ noise และทดสอบ FPS
+- R2: shader คอมไพล์ไม่ผ่านบนบางการ์ดจอ (GLSL 330) หน้าเควสอาจดำ ต้องผ่าน client test และให้คนลองในเกม
+- R3: รูปแบบไฟล์ `chapter_shaders.json` อ้างจากแพ็ก Raven's (CQA รุ่นเดียวกันหรือไม่ต้องเช็ก) ถ้าต่างรุ่นอาจต้องปรับ
+- R4: agent เปิดเกมไม่ได้ ภาพตัวอย่างจาก WebGL อาจต่างจากในเกมเล็กน้อย
+
+## คำถาม Q (คนต้องตอบก่อน approved)
+
+- Q1: ธีมพื้นหลังตามตารางโอเคไหม อยากเปลี่ยน Act ไหน
+- Q2: อยากได้ไอคอนบอสเป็นโมเดล 3 มิติแบบ Raven's ด้วยไหม (ต้องเพิ่มมอด FTB Quests Entity Vis ยังไม่ได้เช็กว่ามีบน Modrinth สำหรับ 1.21.1 หรือไม่)
+
+## บันทึก build (จะเพิ่มตอน /build)
