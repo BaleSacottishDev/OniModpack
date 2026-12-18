@@ -161,6 +161,7 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         offerPrices.clear();
         KingdomsData.State s = data.state(def.id());
         if (!s.ecoReady) Economy.init(s, def);
+        if (level().getServer() != null) Economy.seasonPrice = Seasons.foodPrice(Seasons.current(level().getServer()));
         for (KingdomDef.Trade t : def.trades()) {
             Item item = BuiltInRegistries.ITEM.getOptional(t.item()).orElse(null);
             if (item == null || item == Items.AIR) continue;

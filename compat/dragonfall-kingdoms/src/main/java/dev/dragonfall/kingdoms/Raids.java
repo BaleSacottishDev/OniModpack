@@ -126,6 +126,7 @@ public final class Raids {
             sa.treasury += gold / 2;
             sa.food = Math.min(Economy.cap(sa), sa.food + food / 2);
             st.satisfaction = Math.max(0, st.satisfaction - 5);
+            st.unrestUntil = Math.max(st.unrestUntil, st.ecoDay + 3); // round C: burnt fields slow the town for 3 days
             Diplomacy.add(server, data, a.id(), t.id(), -10);
         } else {
             st.satisfaction = Math.min(100, st.satisfaction + 5);

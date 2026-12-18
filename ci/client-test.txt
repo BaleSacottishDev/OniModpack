@@ -66,4 +66,6 @@ v0.14.0-kingdoms.35 ruling family may build in its own town (Recruits claim)
 v0.14.0-kingdoms.36 army screen (; key), uniforms issued from supply depots
 v0.14.0-kingdoms.37 army screen redesign: group cards with uniform slots, simpler roster
 v0.14.0-kingdoms.38 kingdoms.37 + Sophisticated Storage and Create Integration (big linkable chests)
-v0.14.0-mods.1 Ambient Odyssey mods (Celestisynth, Legendary Tooltips, boss bars, CQA), Create addons, Epic Knights Addon, 14 minor updates
+v0.14.0-kingdoms.39 seasonal kingdom economy (Serene Seasons), seasonal events
+v0.14.0-kingdoms.40 market prices on the town board, merchant prices follow the season after restart
+v0.14.0-kingdoms.41 kingdoms.40 + Ambient Odyssey mods (Celestisynth, Legendary Tooltips, boss bars, CQA), Create addons, Epic Knights Addon, 14 minor updates

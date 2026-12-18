@@ -82,6 +82,8 @@ public final class KingdomsData extends SavedData {
         public int taxRate = 100;
         /** Economy days run so far (events end on these days, so /kingdoms sim step works too). */
         public long ecoDay;
+        /** Economy day until which a raid's damage slows the town (round C). */
+        public long unrestUntil;
         public final List<Event> events = new ArrayList<>();
         // --- phase 3: notice boards, rule by a player, sieges
         /** Notice boards placed in this town (pos -> true for the town hall board). */
@@ -187,6 +189,7 @@ public final class KingdomsData extends SavedData {
             t.putInt("prosperity", prosperity);
             t.putInt("taxRate", taxRate);
             t.putLong("ecoDay", ecoDay);
+            t.putLong("unrestUntil", unrestUntil);
             ListTag ev = new ListTag();
             for (Event e : events) ev.add(e.save());
             t.put("events", ev);
@@ -271,6 +274,7 @@ public final class KingdomsData extends SavedData {
             s.prosperity = t.getInt("prosperity");
             if (t.contains("taxRate")) s.taxRate = t.getInt("taxRate");
             s.ecoDay = t.getLong("ecoDay");
+            s.unrestUntil = t.getLong("unrestUntil");
             for (Tag e : t.getList("events", Tag.TAG_COMPOUND)) s.events.add(Event.load((CompoundTag) e));
             for (Tag e : t.getList("boards", Tag.TAG_COMPOUND)) {
                 CompoundTag b = (CompoundTag) e;
