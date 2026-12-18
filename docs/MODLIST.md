@@ -1,6 +1,6 @@
 # Mod list
 
-263 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+272 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -122,7 +122,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Vampirism Iron's Spells Compatibility](https://modrinth.com/project/8D0TiNOF) | xsharov_ | แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน | 1.21.1-0.0.10 | both | modrinth |
 | [Reliquified: Iron's Spells 'n Spellbooks](https://modrinth.com/project/NFDUFVtK) | SSKirillSS | เพิ่มเครื่องราง Relics สายเวท ที่ช่วยเพิ่มพลังเวทและลดคูลดาวน์ของ Iron's Spells | 0.2.8 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (15)
+## Monsters & bosses (มอนสเตอร์และบอส) (21)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -141,6 +141,12 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Mowzie's Cataclysm](https://modrinth.com/project/7UsJsd1y) | CyberRat2 | ของและระบบเชื่อมระหว่าง Mowzie's Mobs กับ Cataclysm | 1.2.2 | both | modrinth |
 | [Cinematic Cataclysm](https://modrinth.com/project/1WAsDg6d) | FINDERFEED | ฉากเปิดตัวบอส Cataclysm แบบภาพยนตร์ | 1.0.1 | both | modrinth |
 | [GTBC's Cataclysmic Boss UI](https://modrinth.com/project/ScjLhji2) | GameTechBC | หน้าข้อมูลบอส Cataclysm: ประวัติ ท่าโจมตี คำแนะนำ | 1.0.3+1.21.1 | both | modrinth |
+| [Legendary Monsters](https://modrinth.com/project/9d9Bkqva) | Miauczel | บอสใหม่หลายตัวตั้งแต่ต้นถึงท้ายเกม (Cloud Golem, Possessed Paladin, The Obliterator ฯลฯ) พร้อมสิ่งก่อสร้างของบอส | 2.2.4 | both | modrinth |
+| [Archaion](https://modrinth.com/project/W9McR7cY) | RatRod, AquTheSeal | ป้อม Ancient Keep ใต้ดิน มี Trial Spawner พิเศษและบอส Last of Deepslate | 1.21.1-1.4.5 | both | modrinth |
+| [Unusual End](https://modrinth.com/project/WKsNOKFh) | Sweetygamer, SashaKYotoz | ปรับ End ให้มีไบโอม สิ่งก่อสร้าง ม็อบ และบอส Endstone Golem | 2.3.1b-neo | both | modrinth |
+| [FTB Ocean Mobs](https://www.curseforge.com/projects/1197859) | FTB Team | ม็อบและสัตว์ประหลาดใต้ทะเล รวมบอส Rift Weaver | 21.1.4 | both | curseforge |
+| [Ars Nouveau](https://modrinth.com/project/TKB6INcv) | Bailey Hollingsworth | ระบบเวทแบบประกอบคาถาเอง (glyph) พร้อมบอส Wilden Chimera | 5.14.0 | both | modrinth |
+| [Alex's Mobs Neo](https://www.curseforge.com/projects/1613387) | Alexthe668, Carro1001, Paint_Ninja | ม็อบจริงและแฟนตาซีกว่า 80 ชนิด รวมบอส Void Worm (พอร์ต 1.21.1) | 1.22.10 | both | curseforge |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (12)
 
@@ -286,7 +292,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (68)
+## Libraries (71)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -358,3 +364,6 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [FDLib](https://modrinth.com/project/LcmGQfK2) | FINDERFEED | ไลบรารีของ Cinematic Cataclysm | 1.0.9 | both | modrinth |
 | [Iceberg](https://modrinth.com/project/5faXoLqX) | Grend | ไลบรารีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น) | 1.3.3 | client | modrinth |
 | [Prism](https://modrinth.com/project/1OE8wbN0) | Grend | ไลบรารีสีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น) | 1.0.11 | client | modrinth |
+| [AAA Particles](https://modrinth.com/project/En8uHTOK) | ChloePrime | ไลบรารีเอฟเฟกต์อนุภาค ใช้โดย Archaion | neoforge-1.21.1-2.2.3 | both | modrinth |
+| [Blueprint](https://modrinth.com/project/VsM5EDoI) | Team Abnormals | ไลบรารีของ Team Abnormals ใช้โดย Unusual End | 8.2.5 | both | modrinth |
+| [Citadel](https://modrinth.com/project/jJfV67b1) | Alexthe666 | ไลบรารีของ Alex's Mobs (มี jcodec ในตัว Character Dice ใช้ตัวนี้เล่นวิดีโอเมนู) | 2.7.1 | both | modrinth |

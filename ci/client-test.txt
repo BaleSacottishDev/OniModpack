@@ -76,3 +76,8 @@ v0.14.0-kingdoms.45 Relics 0.12.14 + Reliquified ISS, boss coin payout fix
 v0.14.0-kingdoms.46 fix Reliquified relics:relics tag typo
 v0.14.0-kingdoms.47 boss coin payout fix
 v0.14.0-kingdoms.48 Create Cardan Shafts + Aeronautics Landing Legs
+v0.14.0-kingdoms.49 AO bosses phase A: Legendary Monsters, Archaion, boss scaling
+v0.14.0-kingdoms.50 AO bosses phase B: Unusual End, Alex's Mobs Neo, FTB Ocean Mobs, Ars Nouveau
+v0.14.0-kingdoms.51 drop Alex's Mobs Neo + Citadel (jcodec clash with Character Dice)
+v0.14.0-kingdoms.52 Alex's Mobs Neo back; Character Dice uses Citadel's jcodec (no bundled jcodec)
+v0.14.0-kingdoms.53 fix Unusual End trim material tag

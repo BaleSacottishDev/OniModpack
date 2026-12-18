@@ -6,7 +6,7 @@ hash = "5f7f95874a8b8b783bae9db881b9dc646bdec20aba8b4905dd58afadc027471e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7cbd92a1ec213cf3ca2e9ede5b3746a67f9f2b4f220ba9c1f3850b279df46327"
+hash = "af4eee7d5a980ead3af8bd10fba346254ce7539bc9d27ed2b2f9b8bb520e2728"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -1138,7 +1138,7 @@ hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "0be102222fcacf9ebc2b180ab614ba425f4e10811df767fff7e8688b6f837879"
+hash = "fe02e0e127a43dfeb95a4c88b21a0cfb109ff77f4bab3ba5872184da4f9a2033"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1186,7 +1186,7 @@ hash = "06ed6d03259097cff623de2dc86db2d71d7a4a8924552d5c27c597af0cd80c3c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
-hash = "11e2d2c4b546d1baff8723e1beea81ba1bcc77586f19a28783b814d033799755"
+hash = "f761231088fba005e969285f65217cba16cf8b1b39d3ee4b539ad4ae0d0b3ee0"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_origin.js"
@@ -1197,6 +1197,11 @@ file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
 hash = "e2907fb12c44f7854dcc18708c0786d80cd035910fc190751bce8a453124644b"
 
 [[files]]
+file = "mods/aaa-particles.pw.toml"
+hash = "9a81f91e288bfa2cb0cdaebe775fe0aed2348ea3b18564ec2b45658ec0abd412"
+metafile = true
+
+[[files]]
 file = "mods/aces-spell-utils.pw.toml"
 hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
 metafile = true
@@ -1204,6 +1209,11 @@ metafile = true
 [[files]]
 file = "mods/aether.pw.toml"
 hash = "cc3f6e6e8f1838d16e47cce9241e32176279673efb1438ff4451ccffa9579b14"
+metafile = true
+
+[[files]]
+file = "mods/alexs-mobs-neo.pw.toml"
+hash = "927c211df804c1dee13312bd8df9f2a8729a04910e073761eafbe8d6e0d81fc1"
 metafile = true
 
 [[files]]
@@ -1252,6 +1262,11 @@ hash = "10dc7afc136128d610ab128437036a531169ed44195386403366336fa831dffb"
 metafile = true
 
 [[files]]
+file = "mods/archaion.pw.toml"
+hash = "d1c945db0127a0a55463f5d02e608e3f8cc1b0dc693c5f6481d6b0409e124070"
+metafile = true
+
+[[files]]
 file = "mods/archies-dinosaurs.pw.toml"
 hash = "a198ce43d191ea0e76747668518c59c9e00647462565811aa642d4ea3d0fa2e1"
 metafile = true
@@ -1259,6 +1274,11 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
+metafile = true
+
+[[files]]
+file = "mods/ars-nouveau.pw.toml"
+hash = "ae1b6453c7398ee704bb11888de157b612fb1d3e79eb1f18c9b6d79b7e48e0a9"
 metafile = true
 
 [[files]]
@@ -1334,6 +1354,11 @@ metafile = true
 [[files]]
 file = "mods/bloodlines.pw.toml"
 hash = "5345be79ae0908ef149c7d5a9b306bb4d060faafa7687c5e8b3cc3034c78b73c"
+metafile = true
+
+[[files]]
+file = "mods/blueprint.pw.toml"
+hash = "4f335f04d67f9792efb4bd5aa16dae10e00901935922916f69a0cbc11737cb72"
 metafile = true
 
 [[files]]
@@ -1414,6 +1439,11 @@ metafile = true
 [[files]]
 file = "mods/cinematic-cataclysm.pw.toml"
 hash = "45c8140947789e456b351bd6faffb4eda2385f3ddfae755f5ca25687ab36ec93"
+metafile = true
+
+[[files]]
+file = "mods/citadel.pw.toml"
+hash = "3ed4424f0c3fb9c2f5ff6ca9a5835b60da4f213d122e48615e26e18d8bbf66bf"
 metafile = true
 
 [[files]]
@@ -1693,11 +1723,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "76916ec47bf79672c17af6e72d50a05000172d360d61cbb9dbabbd0c40ba22bc"
+hash = "dc29201f0a22200ddb326b71f5093265cccb1a25ca352c94e9f3327f259bef7c"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "9c33c99b09d7f8b209d5c296dde03aa8b4a726375e204c7432c13ff7c11903fc"
+hash = "04ccb3c0f37b6e4e4f6b440a327f787fcb14b6ba9b3f3729d2d1d4d7c0224138"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -1837,6 +1867,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
 hash = "1c653566b0cea97e9282c23458a28b7de879e5fd226f5bb3455502adabfc839d"
+metafile = true
+
+[[files]]
+file = "mods/ftb-ocean-mobs.pw.toml"
+hash = "05240ffd4c5afe5849f62c54cc48cbfc2bb9984b80a123a3bf7060f6cf11fcaf"
 metafile = true
 
 [[files]]
@@ -2031,6 +2066,11 @@ metafile = true
 [[files]]
 file = "mods/l_enders-cataclysm.pw.toml"
 hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
+metafile = true
+
+[[files]]
+file = "mods/legendary-monsters.pw.toml"
+hash = "85ac19bea743012735c5fbad2382abca019e588fa21a515451b9e73197e27c79"
 metafile = true
 
 [[files]]
@@ -2436,6 +2476,11 @@ metafile = true
 [[files]]
 file = "mods/unionlib.pw.toml"
 hash = "52e08ab30f059fe6f6a475da2ba96337265f769876ab3e057ebbf77bbc5df230"
+metafile = true
+
+[[files]]
+file = "mods/unusual_end.pw.toml"
+hash = "dd62bf59b749f3eb912d11ac62a6aecf167af0dfb674b3d7516d24f4cade6e49"
 metafile = true
 
 [[files]]
