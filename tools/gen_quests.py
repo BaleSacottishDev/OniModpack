@@ -760,16 +760,27 @@ function dfCoinDrop(event, entity) {
   }
 }
 
+// Pays every player within 48 blocks in the boss's dimension.
+// level.players() can't be called from Rhino (a field named players hides it), so use the server list.
+function dfPayBossBounty(entity, boss) {
+  var dim = String(entity.level.dimension)
+  entity.server.players.forEach(p => {
+    if (String(p.level.dimension) == dim && p.distanceTo(entity) <= 48) {
+      p.give(Item.of('numismatics:' + boss[0], boss[1]))
+      p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
+    }
+  })
+}
+
 EntityEvents.death(event => {
   const entity = event.entity
   const boss = DF_BOSS_COINS[String(entity.getEncodeId())]
   if (boss) {
-    entity.level.players().forEach(p => {
-      if (p.distanceTo(entity) <= 48) {
-        p.give(Item.of('numismatics:' + boss[0], boss[1]))
-        p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
-      }
-    })
+    try {
+      dfPayBossBounty(entity, boss)
+    } catch (e) {
+      console.error(`[Dragonfall] boss bounty failed: ${e}`)
+    }
     return
   }
   try {
