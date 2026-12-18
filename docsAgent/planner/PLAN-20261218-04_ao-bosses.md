@@ -76,5 +76,11 @@
 
 ## ประเด็นที่รอเคาะ (จาก Sacottish)
 
-- (รอคำถามเพิ่มจาก Sacottish)
-- Q4: ปุ่มลัดของ Legendary Monsters ย้ายไป Alt+0..3 และปุ่มที่ 5 ไม่ตั้ง (กดเองใน Controls) ได้ไหม
+- Q4: ปุ่มลัดของ Legendary Monsters ชนกับปุ่มของแพ็ก
+
+## คำตอบ (Sacottish 2026-12-18 22:58)
+
+- Q1: เอาทั้ง 3 เฟส
+- Q2: เพิ่มมิติได้ (การล็อกมิติตาม Act ให้เธรดเควสกำหนด ในแผนนี้เปิดไว้ก่อน)
+- Q3: เอา Alex's Mobs Neo และ Ars Nouveau
+- Q4: ผู้เล่นตั้งปุ่มเองได้ → ตั้งปุ่มลัดของ Legendary Monsters ทั้ง 5 เป็น `key.keyboard.unknown` (ไม่มีปุ่ม) ใน `keybindings.txt` และเขียนใน `docs/KEYBINDS.md`
