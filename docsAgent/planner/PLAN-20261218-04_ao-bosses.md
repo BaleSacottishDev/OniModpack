@@ -90,3 +90,4 @@
 - kingdoms.49 (เฟส A): CI server + client ผ่าน
 - kingdoms.50 (เฟส B): server และ client เปิดไม่ขึ้น `ResolutionException: Modules jcodec and citadel export package org.jcodec.movtool` เพราะ Citadel 2.7.1 ใส่ jcodec ไว้ในตัว ชนกับ jcodec 0.2.5 ที่ Character Dice (`compat/character-dice`) bundle ไว้สำหรับวิดีโอเมนู
 - kingdoms.51: เอา Alex's Mobs Neo + Citadel ออก (เสียบอส Void Worm 1 ตัว) ทางแก้ถ้าจะเอากลับ: ให้ Character Dice ใช้ jcodec จาก Citadel แทน (ลบ `jarJar` jcodec ใน build.gradle + ใส่ citadel เป็น required ใน mods.toml แล้ว build jar ใหม่)
+- kingdoms.52: Sacottish เลือก "เอากลับ แก้ Character Dice" → Character Dice เลิก bundle jcodec (compileOnly) และต้องการ Citadel ≥2.7.0, เอา Alex's Mobs Neo + Citadel กลับ ต้องทดสอบวิดีโอเมนูของ Character Dice ในเกม

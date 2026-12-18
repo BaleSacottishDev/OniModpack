@@ -35,7 +35,7 @@ const DF_SCALE = {
     'born_in_chaos_v1:sir_pumpkinhead', 'born_in_chaos_v1:sir_the_headless', 'discerning_the_eldritch:ascended_one',
     'cataclysm_spellbooks:ancient_ancient_remnant', 'archaion:last_of_deepslate',
     // phase B (Unusual End and Ars Nouveau tag their own #c:bosses)
-    'ftboceanmobs:rift_weaver',  // Alex's Mobs Neo (void_worm) is out: Citadel shades jcodec, which clashes with Character Dice's jcodec
+    'alexsmobs:void_worm', 'ftboceanmobs:rift_weaver',
   ],
 }
 // ==================================================

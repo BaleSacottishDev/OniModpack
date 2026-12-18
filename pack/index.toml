@@ -1082,7 +1082,7 @@ hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "d57a9b049491f1a4b4b89ba35688f1de58c3b30c01bebe78fcfcb88fc1c54347"
+hash = "fe02e0e127a43dfeb95a4c88b21a0cfb109ff77f4bab3ba5872184da4f9a2033"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1153,6 +1153,11 @@ metafile = true
 [[files]]
 file = "mods/aether.pw.toml"
 hash = "cc3f6e6e8f1838d16e47cce9241e32176279673efb1438ff4451ccffa9579b14"
+metafile = true
+
+[[files]]
+file = "mods/alexs-mobs-neo.pw.toml"
+hash = "927c211df804c1dee13312bd8df9f2a8729a04910e073761eafbe8d6e0d81fc1"
 metafile = true
 
 [[files]]
@@ -1378,6 +1383,11 @@ metafile = true
 [[files]]
 file = "mods/cinematic-cataclysm.pw.toml"
 hash = "45c8140947789e456b351bd6faffb4eda2385f3ddfae755f5ca25687ab36ec93"
+metafile = true
+
+[[files]]
+file = "mods/citadel.pw.toml"
+hash = "3ed4424f0c3fb9c2f5ff6ca9a5835b60da4f213d122e48615e26e18d8bbf66bf"
 metafile = true
 
 [[files]]
@@ -1657,7 +1667,7 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "546d94e159df149baa166e4cdac389ecb63f9e7efcd31754f9be6e5a8c3e21e1"
+hash = "a7c46cdd21c8071bffb0ece7f63c81a70165bc2309dc0209ca315ae35de0b02b"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
