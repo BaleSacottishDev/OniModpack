@@ -44,6 +44,10 @@ branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish
 ### T4 ซ่อนเควสที่ยังไม่ถึง (ถ้าคนเลือก Q1)
 - ตั้ง `hide_quest_until_deps_complete: true` ในบท Act ทำให้เห็นแค่เควสถัดไปทีละข้อเหมือน Raven's
 
+### T7 ไอคอนบอส 3 มิติ (คนยืนยันแล้ว 2026-12-18 22:59 น.; ตัวมอดอยู่ใน PLAN-20261218-03)
+- ทุก kill task ของบอสบนเส้นหลักใส่ `entity_vis_use_as_quest_icon: true` (ฟิลด์ของ FTB Quests Entity Visualization บน task) แบบเดียวกับไฟล์ของ Raven's 0.4.4 ต้องตรวจกับมอด 1.13.1 ตอน build และเขียนค่า default ที่เหลือด้วยถ้าจำเป็น เพื่อไม่ให้ generator มี diff
+- มอด FTB Quests Entity Visualization เป็นของ PLAN-20261218-03 ต้องเข้า mods.csv ก่อนหรือพร้อมแผนนี้
+
 ### T6 หัวกลุ่ม ต้นเกม / กลางเกม / เลทเกม (คนตอบแล้ว 2026-12-18 22:59 น.: ใส่)
 - เพิ่ม chapter group 3 กลุ่มครอบ Act: ต้นเกม (Act 1-2), กลางเกม (Act 3-4), เลทเกม (Act 5-6) เนื้อหา Act ไม่เปลี่ยน ชื่อกลุ่มมีทั้งไทยและอังกฤษ
 
