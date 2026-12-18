@@ -1086,7 +1086,7 @@ hash = "0be102222fcacf9ebc2b180ab614ba425f4e10811df767fff7e8688b6f837879"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
-hash = "92e4014be389a587e3c2bdf9c95e4b63a92e4b43f62d4ad565b64bfbcc93313b"
+hash = "dd2d6e52eb680232b5622107f1855ab69d15045659f2030efe383fa83574ad32"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
