@@ -84,3 +84,4 @@ v0.14.0-kingdoms.53 fix Unusual End trim material tag
 v0.14.0-kingdoms.54 AO bosses phase C: 7 dimension/boss mods
 v0.14.0-kingdoms.55 fix Remnants boss ids
 v0.14.0-kingdoms.56 client test heap 5.5G -> 10G (OOM with AO boss/dimension mods)
+v0.14.0-kingdoms.56 rerun: picker close waits 5400 client ticks so the Vampire Hunter step runs

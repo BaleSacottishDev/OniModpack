@@ -148,7 +148,7 @@ jobs:
           })
           JS
           # Neo Origins opens its origin picker on first join and mc-runtime-test waits for no open screen, so the
-          # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 3 minutes in the world (patrols get tried first).
+          # test never finished (75 min timeout). (getClass() is blocked in KubeJS, String(screen) has the class name.) Close the picker after 5400 client ticks in the world (patrols get tried first). With ~290 mods the integrated server runs slowly, so 3600 ticks closed the game before the Vampire Hunter step at server tick 1800-1900 ran (kingdoms.56).
           cat > run/kubejs/client_scripts/zz_ci_close_origin_screen.js <<'JS'
           let dfCiWorldTicks = 0
           let dfCiClosed = false
@@ -156,7 +156,7 @@ jobs:
             if (dfCiClosed) return
             const mc = Client
             if (mc.player == null) return
-            if (++dfCiWorldTicks < 3600) return
+            if (++dfCiWorldTicks < 5400) return
             const screen = mc.screen
             if (screen != null && ['OriginSelectionScreen', 'PickerScreen', 'FateScreen'].some(name => String(screen).indexOf(name) >= 0)) {
               mc.setScreen(null)
