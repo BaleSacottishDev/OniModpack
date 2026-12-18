@@ -92,3 +92,5 @@
 - kingdoms.51: เอา Alex's Mobs Neo + Citadel ออก (เสียบอส Void Worm 1 ตัว) ทางแก้ถ้าจะเอากลับ: ให้ Character Dice ใช้ jcodec จาก Citadel แทน (ลบ `jarJar` jcodec ใน build.gradle + ใส่ citadel เป็น required ใน mods.toml แล้ว build jar ใหม่)
 - kingdoms.52: Sacottish เลือก "เอากลับ แก้ Character Dice" → Character Dice เลิก bundle jcodec (compileOnly) และต้องการ Citadel ≥2.7.0, เอา Alex's Mobs Neo + Citadel กลับ ต้องทดสอบวิดีโอเมนูของ Character Dice ในเกม
 - kingdoms.52: server smoke ไม่ผ่านเพราะ Unusual End ใส่ id ไอเท็มใน tag trim_material ของ Blueprint แก้ใน dragonfall_tag_fixes.js เป็น kingdoms.53 (client test ผ่าน)
+- kingdoms.53: CI server + client ผ่าน (เฟส B ครบ)
+- kingdoms.54 (เฟส C): Astral Dimension, The Abyss, Eternal Starlight, Remnants (+Jauml), Mine Cells, NeoPasterDream, Bumblezone; มิติใหม่ยังไม่ล็อก (ให้เธรดเควสใส่ DIM_LOCKS)

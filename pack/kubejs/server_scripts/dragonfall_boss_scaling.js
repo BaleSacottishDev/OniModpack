@@ -36,6 +36,12 @@ const DF_SCALE = {
     'cataclysm_spellbooks:ancient_ancient_remnant', 'archaion:last_of_deepslate',
     // phase B (Unusual End and Ars Nouveau tag their own #c:bosses)
     'alexsmobs:void_worm', 'ftboceanmobs:rift_weaver',
+    // phase C (Eternal Starlight, Mine Cells and Bumblezone tag their own #c:bosses)
+    'astral_dimension:jailor', 'astral_dimension:tower_of_malice', 'astral_dimension:void_giant', 'astral_dimension:void_titan',
+    'astral_dimension:void_visage', 'astral_dimension:angel_boss',
+    'theabyss:crystal_golem', 'theabyss:elder', 'theabyss:nightblade_boss', 'theabyss:the_roka',
+    'remnant_bosses:forgotten_watcher', 'remnant_bosses:gravebound_warden', 'remnant_bosses:hollow_sovereign', 'remnant_bosses:remnant_ossukage',
+    'pasterdream:black_beetle_mother',
   ],
 }
 // ==================================================

@@ -83,3 +83,17 @@ key_key.ars_nouveau.selection_hud:key.keyboard.unknown
 key_key.ars_nouveau.next_slot:key.keyboard.unknown
 key_key.ars_nouveau.previous_slot:key.keyboard.unknown
 key_key.ars_nouveau.head_curio_hotkey:key.keyboard.unknown
+key_key.theabyss.friendley_fire_a:key.keyboard.unknown
+key_key.theabyss.friendley_fire_b:key.keyboard.unknown
+key_key.theabyss.ghost_fire_attack:key.keyboard.unknown
+key_key.theabyss.abyss_echoes:key.keyboard.unknown
+key_key.theabyss.ghost_attack:key.keyboard.unknown
+key_key.theabyss.abil_debug:key.keyboard.unknown
+key_key.theabyss.ghost_deactivate:key.keyboard.unknown
+key_key.theabyss.main_magic:key.keyboard.unknown
+key_key.theabyss.spell_wheel:key.keyboard.unknown
+key_key.theabyss.rift_of_sins:key.keyboard.unknown
+key_key.theabyss.wraith_form:key.keyboard.unknown
+key_key.remnant_bosses.throw_shuriken_key_bind:key.keyboard.unknown
+key_key.remnant_ossukage.throw_shuriken_key_bind:key.keyboard.unknown
+key_key.astral_dimension.magma_wings_fly:key.keyboard.unknown
