@@ -39,6 +39,8 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
 - คำถามเปิด Q4: ระหว่างรอภาพจาก yermirr จะให้ระบบใช้อะไร (ก) ร่างของ Claude เป็นตัวชั่วคราว หรือ (ข) พื้นหลังเดิมของมอดทุกบท
 - ถ้า yermirr เลือกทำเป็นรูปภาพ (PNG จาก Figma) ต้องเพิ่มงานใส่ `images` ของบทใน `tools/gen_quests.py` ซึ่งเป็นงานของเธรดเควส
 
+- อาจเปลี่ยน (2026-12-19): แผนร่างของเธรดเควส PLAN-20261218-05 (ยังไม่อนุมัติ) จะย้ายบท Dragon Hunt ออกจากสายหลักเป็นบทเสริม และเปลี่ยน The End of Days เป็น Act 5 ถ้าอนุมัติ ชื่อไฟล์พื้นหลังจะผูกกับเนื้อหาบท ไม่ใช่เลข Act: ภาพมังกรไปกับบท Dragon Hunt ภาพหลุมดำไปกับ The End of Days ฝั่งระบบจะแจ้งชื่อไฟล์สุดท้ายอีกครั้ง
+
 ## Tasks
 
 - [ ] T1: `pack/config/certain_questing_additions/…` หรือ `pack/defaultconfigs/…` เปิด `shader_background: true` (ตรวจตำแหน่งไฟล์ config จริงของ CQA 1.2.1.1 ตอน build)
