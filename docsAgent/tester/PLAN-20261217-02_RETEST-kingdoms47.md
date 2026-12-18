@@ -28,3 +28,4 @@
   `/attribute @s irons_spellbooks:max_mana base set 1000` แล้วกดค้างปุ่มร่าย
 - log รอบนี้ (Creative ซึ่งไม่ใช้มานา): ไม่มี error ของ darkermagic/Iron's Spells เวทอื่นในเล่ม (Shattered, Sculk Centipede) อัญเชิญได้ Summon Warden เป็นแบบ LONG cast (ต้องกดค้าง 70 tick = 3.5 วินาที ปล่อยก่อนคือยกเลิก) ให้ทดสอบซ้ำแบบกดค้าง
 - M4 สรุป: เกมแจ้งว่าต้องเรียนเวทก่อน เป็นระบบปกติของ Iron's Spells (เวทสาย Eldritch ต้องเรียนด้วย `irons_spellbooks:eldritch_manuscript`) ไม่ใช่บั๊ก ทดสอบซ้ำ: `/give @s irons_spellbooks:eldritch_manuscript` คลิกขวา เลือก Summon Warden กดค้างเพื่อเรียน แล้วร่ายแบบกดค้าง
+- สรุปจาก Sacottish: "อนุมานว่าผ่านได้ เพราะเวทอื่นใช้ได้ปกติ" ทุกข้อผ่าน (2026-12-18)
