@@ -1,6 +1,6 @@
 # PLAN-20261218-01 — เพิ่ม Create Cardan Shafts + Aeronautics Landing Legs
 
-สถานะ: done-build (approved 2026-12-18 by Sacottish card; built as 0.14.0-kingdoms.48)
+สถานะ: testing (CI ผ่าน; approved 2026-12-18 by Sacottish card; built as 0.14.0-kingdoms.48)
 เจ้าของ: Claude (thread ตรวจสอบและเพิ่มมอด) · branch: claude/project-thread-71k8qv → dev/sacottish
 ที่มา: Sacottish ส่งลิงก์ CurseForge 2 ตัว (2026-12-18) ต่อจากรูปมอด Create addon
 
@@ -24,8 +24,8 @@
 
 ## ทดสอบในเกม
 
-- K1: `/give @s sable_kardanwelle:` (ดู id ใน JEI ค้น `@Create Cardan Shafts`) ต่อเพลาระหว่างตัวยานกับบล็อกที่มุมต่างกัน แล้วหมุนได้
-- K2: JEI ค้น `@Landing Legs` ติดขาลงจอดใต้ยาน Aeronautics แล้วยานจอดบนพื้นได้ ขาพับ/กางได้
+- K1: `/give @s sable_kardanwelle:cardan_connector` ต่อเพลาระหว่างยาน Sable/Aeronautics กับบล็อกที่ไม่อยู่แนวเดียวกัน แล้วแรงหมุนส่งถึงกัน
+- K2: `/give @s legworks:simple_leg_mount` + `legworks:short_limb` (หรือ `hydraulic_leg_mount` + `leg_controller`) ติดใต้ยาน Aeronautics แล้วยานจอดบนพื้นได้ ขาพับ/กางได้
 
 ## ความเสี่ยง
 
