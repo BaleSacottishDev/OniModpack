@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "era6_dragons"
-	group: ""
+	group: "7AD2791A2D1C5F1D"
 	icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
 	id: "96A1C542CB785D23"
 	order_index: 5
@@ -14,7 +14,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			dependencies: ["B90779FD8B55AFD7"]
+			dependencies: []
 			tasks: [{ id: "9E0BE6DD0389E7C2", type: "checkmark" }]
 			rewards: [{ id: "C3245257558DC1DC", type: "xp", xp: 200 }, { id: "AC22D43266892635", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}

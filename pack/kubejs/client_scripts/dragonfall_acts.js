@@ -18,11 +18,7 @@ const DF_HUD_ACTS = [
   "Act 4: Fire and Sky"
  ],
  [
-  "FB51DD751CAA8B72",
-  "Act 5: The Dragon Hunt"
- ],
- [
   "E0BFEAA8BC8072A2",
-  "Act 6: The End of Days"
+  "Act 5: The End of Days"
  ]
 ]

@@ -1,6 +1,6 @@
 # PLAN-20261218-05: Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's High Fantasy
 
-สถานะ: building (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
+สถานะ: built (0.16.0, ยังไม่ push) (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
 วันที่: 2026-12-18
 ผู้ขอ: Sacottish (คุยในเธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey" แล้วส่งต่อมาเธรดเควส)
 branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish` แตก `claude/**` ใหม่จาก `dev/sacottish`
@@ -77,3 +77,13 @@ branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish
 
 - เส้นเดียวทำให้ผู้เล่นที่ติดบอสตัวหนึ่งไปต่อไม่ได้ ลดได้ด้วยคู่มือบอสที่มีอยู่และการลดความยากของบอสตามจำนวนผู้เล่น
 - แผนพื้นหลังสมุดเควส (PLAN-20261218-03 ของเธรดศึกษา) แก้ `gen_quests.py` ด้วย ต้องทำทีละอันบนฐานเดียวกัน
+
+## Build log (2026-12-19)
+
+- `tools/quest_linear.py` ใหม่: LINE/SIDE/MOVE/READY, `apply()` ตั้ง deps และตำแหน่งใหม่ (key เดิมครบ 671 เควส)
+- `tools/gen_quests.py`: เรียก quest_linear, มังกรออกจาก chain (เปิดตั้งแต่ต้น, ยังได้เหรียญ/รางวัลแบบ Act เดิมผ่าน `econ_main`), Act 6 เป็น Act 5, กลุ่ม early/mid/late, บรรทัด "Next:/ถัดไป:" บนเส้นหลัก และ "Optional/ไม่บังคับ" บนเควสข้าง, ป้ายความพร้อมในชื่อ Act (HUD ใช้ชื่อสั้น), End เปิดหลัง `act4_done` (เดิม `dragon_done`), bounty Shulker ผูกกับ `act4_done`
+- T7 ไอคอนบอส: เขียน `entity_vis_use_as_quest_icon: true` เฉพาะเมื่อ `ftb-quests-entity-visualization` อยู่ใน mods.csv (ตอนนี้ยังไม่มี จึงยังไม่ออกในไฟล์เควส)
+- T2 ไอเท็มนำทาง: ไม่ย้าย locator เดิมออกจากเควสเปิด Act (id ของรางวัลคิดจากลำดับ ย้ายแล้วรางวัลที่รับไปแล้วจะเพี้ยน) ใช้บรรทัด "ถัดไป" + คู่มือบอสหน้า 2 บอกทางแทน
+- ไม่ทำ T4 (คนเลือกให้เห็นทั้งเส้น)
+- คู่มือ Act (อังกฤษ/ไทย) และ `docs/THEME.md` แก้ลำดับให้ตรง
+- `tools/agent_check.sh origin/dev/sacottish`: ALL PASSED

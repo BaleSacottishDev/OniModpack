@@ -14,7 +14,7 @@
 	chapter.3DD424E22B345CB4.chapter_subtitle: ["Vanilla and Biomes O' Plenty biomes"]
 	chapter.3DD424E22B345CB4.title: "Biome Explorer: The Overworld"
 	chapter.4A8E2C35E49876BF.chapter_subtitle: ["The final bosses: Cataclysm, the End and your own shadow"]
-	chapter.4A8E2C35E49876BF.title: "Act 6: The End of Days"
+	chapter.4A8E2C35E49876BF.title: "Act 5: The End of Days | Netherite or dragonsteel + Mythic gear"
 	chapter.4AB4A9BDCF09BBA4.chapter_subtitle: ["Electricity, oil and heavy industry"]
 	chapter.4AB4A9BDCF09BBA4.title: "Kingdom 6: The Electric Age (Optional)"
 	chapter.72480A3D04D5EBF1.chapter_subtitle: ["Spell towers, beast caves, crypts and cult hideouts"]
@@ -28,17 +28,17 @@
 	chapter.8601A18D09AB786B.chapter_subtitle: ["Dungeons, crypts, castles and towns from many mods"]
 	chapter.8601A18D09AB786B.title: "Ruins: Old Roads and Lost Places"
 	chapter.896AACF808585A26.chapter_subtitle: ["The Aether above, the Nether below"]
-	chapter.896AACF808585A26.title: "Act 4: Fire and Sky"
+	chapter.896AACF808585A26.title: "Act 4: Fire and Sky | Enchanted diamond or netherite + Epic gear"
 	chapter.8A574750C3F2D0A7.chapter_subtitle: ["Create meets the magic of Iron's Spells"]
 	chapter.8A574750C3F2D0A7.title: "Kingdom 3: Brass and Arcana (Optional)"
 	chapter.8CD9177649CD5313.chapter_subtitle: ["Nether, End, Aether, Undergarden and the Otherside"]
 	chapter.8CD9177649CD5313.title: "Biome Explorer: Other Worlds"
-	chapter.96A1C542CB785D23.chapter_subtitle: ["Ice and Fire: defeat the three elemental dragons"]
-	chapter.96A1C542CB785D23.title: "Act 5: The Dragon Hunt"
+	chapter.96A1C542CB785D23.chapter_subtitle: ["Ice and Fire: slay the three dragon kinds whenever you feel ready"]
+	chapter.96A1C542CB785D23.title: "The Dragon Hunt (Optional)"
 	chapter.AF43F8D5BC51992D.chapter_subtitle: ["Dwarf cities, the Undergarden, the Deep Dark and the Otherside"]
-	chapter.AF43F8D5BC51992D.title: "Act 3: The Deep Below"
+	chapter.AF43F8D5BC51992D.title: "Act 3: The Deep Below | Diamond armor + Rare gear"
 	chapter.B6642F3DB9719C7A.chapter_subtitle: ["Overworld lairs: tribes, yetis, sandworms, pirates and ghost ships"]
-	chapter.B6642F3DB9719C7A.title: "Act 2: Beasts of the Wild"
+	chapter.B6642F3DB9719C7A.title: "Act 2: Beasts of the Wild | Full iron or diamond armor"
 	chapter.BA787643DDD6EB71.chapter_subtitle: ["Spend your coins: supplies, locators and rare goods"]
 	chapter.BA787643DDD6EB71.title: "Market"
 	chapter.BFAA4D006044AFAA.chapter_subtitle: ["Apotheosis: affixes, gems, salvage, reforging and world tiers"]
@@ -52,7 +52,7 @@
 	chapter.CF96B048882A141A.chapter_subtitle: ["A short tour of the pack: read it once and you are ready"]
 	chapter.CF96B048882A141A.title: "Start Here"
 	chapter.D0314E3940BA3055.chapter_subtitle: ["Find your feet, your race and your first dungeons"]
-	chapter.D0314E3940BA3055.title: "Act 1: The Wanderer"
+	chapter.D0314E3940BA3055.title: "Act 1: The Wanderer | Iron armor"
 	chapter.D82F858A4FE820E6.chapter_subtitle: ["Side line: settle down and build your first village"]
 	chapter.D82F858A4FE820E6.title: "Kingdom 1: The Founding (Optional)"
 	chapter.EC695A96FEB0BCF0.chapter_subtitle: ["The great dungeons and towers of the world"]
@@ -63,15 +63,18 @@
 	chapter.F86FC54733383EBC.title: "Food and Farming"
 	chapter_group.677703DE3AC0BD9E.title: "Kingdom (Optional)"
 	chapter_group.76581968F62E459A.title: "Exploration and Bestiary"
+	chapter_group.7AD2791A2D1C5F1D.title: "Late Game"
 	chapter_group.9CF4D28CC04FC46D.title: "Bounties and Market"
 	chapter_group.D1C7157F1269A7DC.title: "Races, Armory and Magic"
+	chapter_group.D6115F1708336AD8.title: "Mid Game"
+	chapter_group.EAB742D3DEE8FE24.title: "Early Game"
 	file.0000000000000001.title: "Dragonfall Kingdom"
 	quest.00818CB2113EA85C.quest_desc: ["Complete 15 of the 20 quests in this chapter"]
 	quest.00818CB2113EA85C.quest_subtitle: "Milestone"
 	quest.00818CB2113EA85C.title: "Gear and Loot: 75%"
 	quest.00D7A5861128C921.quest_desc: ["Find and step inside: Shiraz Palace (When Dungeons Arise). Explorer's Compass: search \"shiraz_palace\""]
 	quest.00D7A5861128C921.title: "Shiraz Palace"
-	quest.010B4DE14E6F7518.quest_desc: ["Defeat the Supreme Bonescaller", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBorn in Chaos: it waits at the top of a dark tower. Born in Chaos mobs are also more common on dark nights", "&6&lFight: &rIt summons skeletons. Kill the summons near you, then rush the Bonescaller itself", "&6&lBring: &rIron armor, a shield, a bow and some food"]
+	quest.010B4DE14E6F7518.quest_desc: ["Defeat the Supreme Bonescaller", "", "&6&lNext: &rThe Haunted Graveyard", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBorn in Chaos: it waits at the top of a dark tower. Born in Chaos mobs are also more common on dark nights", "&6&lFight: &rIt summons skeletons. Kill the summons near you, then rush the Bonescaller itself", "&6&lBring: &rIron armor, a shield, a bow and some food"]
 	quest.010B4DE14E6F7518.quest_subtitle: "Boss: Supreme Bonescaller"
 	quest.010B4DE14E6F7518.title: "The Bonescaller"
 	quest.0228C82F3742C4FF.quest_desc: ["Reach the highest hunter level and take your first Lord title (Vampirism lord tasks), then press the checkmark"]
@@ -88,7 +91,7 @@
 	quest.0474E8F828464B46.quest_desc: ["Complete 27 of the 36 quests in this chapter"]
 	quest.0474E8F828464B46.quest_subtitle: "Milestone"
 	quest.0474E8F828464B46.title: "Food and Farming: 75%"
-	quest.052E7317C3D52D57.quest_desc: ["Use your compass to find a dungeon (YUNG's Better Dungeons, When Dungeons Arise or Dungeons and Taverns)", "Clear it and loot the chests, then press the checkmark"]
+	quest.052E7317C3D52D57.quest_desc: ["Use your compass to find a dungeon (YUNG's Better Dungeons, When Dungeons Arise or Dungeons and Taverns)", "Clear it and loot the chests, then press the checkmark", "", "&6&lNext: &rThe Iron Knight Below"]
 	quest.052E7317C3D52D57.quest_subtitle: "Clear your first dungeon"
 	quest.052E7317C3D52D57.title: "Into the Dungeon"
 	quest.0615B4911EEC9675.quest_desc: ["Find and step inside: Abandoned Temple (When Dungeons Arise). Explorer's Compass: search \"abandoned_temple\""]
@@ -122,7 +125,7 @@
 	quest.0AFF939E67AB31BC.quest_desc: ["Visit the Night Dynasty (vampires; vampires and hunters are welcomed very differently)"]
 	quest.0AFF939E67AB31BC.quest_subtitle: "Night Dynasty"
 	quest.0AFF939E67AB31BC.title: "The Night Court"
-	quest.0B04C895AF0F00BA.quest_desc: ["The Graveyard: crypts and graveyards are full of ghouls. Defeat 5 Ghouls"]
+	quest.0B04C895AF0F00BA.quest_desc: ["The Graveyard: crypts and graveyards are full of ghouls. Defeat 5 Ghouls", "", "&6&lNext: &rSomething Bigger"]
 	quest.0B04C895AF0F00BA.quest_subtitle: "Hunt 5 Ghouls"
 	quest.0B04C895AF0F00BA.title: "The Haunted Graveyard"
 	quest.0B59F365F297B210.quest_desc: ["Find and step inside: Coliseum (When Dungeons Arise). Explorer's Compass: search \"coliseum\""]
@@ -142,7 +145,7 @@
 	quest.0DA7A99433B3D9E2.title: "Ice Dragonsteel"
 	quest.0DD8A4A7D62E518B.quest_desc: ["Make a Shepherd's Pie (Farmer's Delight)"]
 	quest.0DD8A4A7D62E518B.title: "a Shepherd's Pie"
-	quest.0DDA1F9E0613FD02.quest_desc: ["An ancient creature of the snowy lands. Could it be a distant relative of the ice dragons?", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSnowy biomes: a huge white beast, often asleep next to an Ice Crystal. Explorer's Compass: search \"frostmaw\"", "&6&lFight: &rLearn to dodge its charges and ice breath first, then hit it after a charge. Do not stand in front of it", "&6&lBring: &rA shield, a bow, diamond armor. Reward: the Ice Crystal"]
+	quest.0DDA1F9E0613FD02.quest_desc: ["An ancient creature of the snowy lands. Could it be a distant relative of the ice dragons?", "", "&6&lNext: &rSirok, the Sandworm", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSnowy biomes: a huge white beast, often asleep next to an Ice Crystal. Explorer's Compass: search \"frostmaw\"", "&6&lFight: &rLearn to dodge its charges and ice breath first, then hit it after a charge. Do not stand in front of it", "&6&lBring: &rA shield, a bow, diamond armor. Reward: the Ice Crystal"]
 	quest.0DDA1F9E0613FD02.quest_subtitle: "Boss: Frostmaw"
 	quest.0DDA1F9E0613FD02.title: "Frostmaw, the Ice Beast"
 	quest.0E4ADBF35EE39C9F.quest_desc: ["The Illagers (Illager Invasion) are the main enemy on land, with Firecallers, Necromancers and Sorcerers", "Defeat 5 Marauders"]
@@ -188,10 +191,10 @@
 	quest.169982703F677906.title: "Nightmare"
 	quest.16DDAA98DD0B7934.quest_desc: ["Make Steak and Potatoes (Farmer's Delight)"]
 	quest.16DDAA98DD0B7934.title: "Steak and Potatoes"
-	quest.1753F379A445F45A.quest_desc: ["Defeat Ignis and bring back an Ignitium Ingot", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBurning Arena in Nether Wastes. &aThrow the Eye of Flame (quest reward of \"Two Worlds\")&r", "&6&lFight: &rHis shield blocks hits from the front: &areflect his blue Abyss Fireballs back at him 3 times&r (hit them with a sword) to break it. His hits burn away armor, so do not stand and trade", "&6&lBring: &rFire Resistance, a shield, netherite armor, golden apples"]
+	quest.1753F379A445F45A.quest_desc: ["Defeat Ignis and bring back an Ignitium Ingot", "", "&6&lNext: &rBetween Heaven and Hell", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBurning Arena in Nether Wastes. &aThrow the Eye of Flame (quest reward of \"Two Worlds\")&r", "&6&lFight: &rHis shield blocks hits from the front: &areflect his blue Abyss Fireballs back at him 3 times&r (hit them with a sword) to break it. His hits burn away armor, so do not stand and trade", "&6&lBring: &rFire Resistance, a shield, netherite armor, golden apples"]
 	quest.1753F379A445F45A.quest_subtitle: "Boss: Ignis"
 	quest.1753F379A445F45A.title: "Ignis, the Flame Knight"
-	quest.177686281D574CEA.quest_desc: ["Archie's Dinosaurs: dinosaurs that mutate by biome (Sculk, Coral, Lush, Obsidian, Chorus). Collect your first piece of Amber"]
+	quest.177686281D574CEA.quest_desc: ["Archie's Dinosaurs: dinosaurs that mutate by biome (Sculk, Coral, Lush, Obsidian, Chorus). Collect your first piece of Amber", "", "&7Optional: the main story does not need this quest&r"]
 	quest.177686281D574CEA.quest_subtitle: "Start the dinosaur line"
 	quest.177686281D574CEA.title: "Prehistoric Amber"
 	quest.17BD0A3A4086015B.quest_desc: ["Take gems back out of your gear without breaking them"]
@@ -209,7 +212,7 @@
 	quest.19420340C06252B5.title: "Bestiary: Beyond the Portals: 75%"
 	quest.197D7547C259D1AD.quest_desc: ["The best plain spell book (Iron's Spells)"]
 	quest.197D7547C259D1AD.title: "Ancient Codex"
-	quest.19FCC425C75B9246.quest_desc: ["L_Ender's Cataclysm: defeat the Ancient Remnant in its buried tomb", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and end-game hard (450 HP): leave it for later&r", "&6&lWhere: &rCursed Pyramid in deserts, half-buried. &aThrow the Eye of Desert (quest reward of \"Downward\")&r: it flies toward the pyramid and is not used up", "&6&lStart: &rBrush the Suspicious Sand inside for a Necklace of the Desert and give it to the sleeping Remnant", "&6&lFight: &rWhen its rage meter fills it gets stunned: that is the moment to shoot arrows", "&6&lBring: &rNetherite or Mythril armor, bow, a brush, healing"]
+	quest.19FCC425C75B9246.quest_desc: ["L_Ender's Cataclysm: defeat the Ancient Remnant in its buried tomb", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and end-game hard (450 HP): leave it for later&r", "&6&lWhere: &rCursed Pyramid in deserts, half-buried. &aThrow the Eye of Desert (quest reward of \"Downward\")&r: it flies toward the pyramid and is not used up", "&6&lStart: &rBrush the Suspicious Sand inside for a Necklace of the Desert and give it to the sleeping Remnant", "&6&lFight: &rWhen its rage meter fills it gets stunned: that is the moment to shoot arrows", "&6&lBring: &rNetherite or Mythril armor, bow, a brush, healing"]
 	quest.19FCC425C75B9246.quest_subtitle: "Optional boss: Ancient Remnant"
 	quest.19FCC425C75B9246.title: "The Ancient Remnant of the Desert"
 	quest.1ABFCA55FFB35504.quest_desc: ["Defeat 3 Draugr (L_Ender's Cataclysm)"]
@@ -226,13 +229,13 @@
 	quest.1CF4F0AFFFD592AC.title: "Stronghold"
 	quest.1D114BDDA49199F3.quest_desc: ["Make Black Mushroom Soup (Vampire's Delight)"]
 	quest.1D114BDDA49199F3.title: "Black Mushroom Soup"
-	quest.1D1FE3C275CE390C.quest_desc: ["Defeat the Forgotten Guardian of the catacombs", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rIn the Catacombs of the Undergarden. Explorer's Compass (works there too): search \"catacombs\"", "&6&lFight: &rSlow but hits hard: hit and back away, do not stand still in front of it", "&6&lBring: &rDiamond or Mythril armor, healing"]
+	quest.1D1FE3C275CE390C.quest_desc: ["Defeat the Forgotten Guardian of the catacombs", "", "&6&lNext: &rVoid Blossom", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rIn the Catacombs of the Undergarden. Explorer's Compass (works there too): search \"catacombs\"", "&6&lFight: &rSlow but hits hard: hit and back away, do not stand still in front of it", "&6&lBring: &rDiamond or Mythril armor, healing"]
 	quest.1D1FE3C275CE390C.quest_subtitle: "Boss: Forgotten Guardian"
 	quest.1D1FE3C275CE390C.title: "The Forgotten Guardian"
 	quest.1D33C5DFC6F1D566.quest_desc: ["Price: 4 Cogs", "&7Repeatable: buy as often as you like&r"]
 	quest.1D33C5DFC6F1D566.quest_subtitle: "Price: 4 Cog"
 	quest.1D33C5DFC6F1D566.title: "Orb of Origin (change race)"
-	quest.1D882B6CD01005FE.quest_desc: ["Beat the great beasts of the overworld: Umvuthi, Frostmaw, the Sandworm and the Kraken"]
+	quest.1D882B6CD01005FE.quest_desc: ["Beat the great beasts of the overworld: Umvuthi, Frostmaw, the Sandworm and the Kraken", "", "&6&lNext: &rDownward"]
 	quest.1D882B6CD01005FE.quest_subtitle: "End of Act 2"
 	quest.1D882B6CD01005FE.title: "Tamer of the Wilds"
 	quest.1E0E005FAFE83956.quest_desc: ["Find and step inside: Ice Spider Den (Iron's Spells). Explorer's Compass: search \"ice_spider_den\""]
@@ -260,7 +263,7 @@
 	quest.218BD6E07C5015B4.quest_desc: ["Attracts new people to the kingdom"]
 	quest.218BD6E07C5015B4.quest_subtitle: "Tavern"
 	quest.218BD6E07C5015B4.title: "Tavern"
-	quest.222804AE70E1D205.quest_desc: ["Aquamirae: find the Ice Maze in the frozen ocean and defeat the ghost captain", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional&r", "&6&lWhere: &rAquamirae Ice Maze (frozen ocean). Explorer's Compass: search \"ice_maze\"", "&6&lStart: &rGet a Shell Horn from the Frozen Pirate Ships in the maze, then blow it in the maze near open water", "&6&lFight: &r&cMelee only&r: arrows and tridents do nothing, and normal swords deal only 20% (use Aquamirae blades). Smite works. Below 20 HP she regenerates: throw a Splash Potion of Weakness", "&6&lBring: &rA shield, golden apples, a Splash Potion of Weakness"]
+	quest.222804AE70E1D205.quest_desc: ["Aquamirae: find the Ice Maze in the frozen ocean and defeat the ghost captain", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional&r", "&6&lWhere: &rAquamirae Ice Maze (frozen ocean). Explorer's Compass: search \"ice_maze\"", "&6&lStart: &rGet a Shell Horn from the Frozen Pirate Ships in the maze, then blow it in the maze near open water", "&6&lFight: &r&cMelee only&r: arrows and tridents do nothing, and normal swords deal only 20% (use Aquamirae blades). Smite works. Below 20 HP she regenerates: throw a Splash Potion of Weakness", "&6&lBring: &rA shield, golden apples, a Splash Potion of Weakness"]
 	quest.222804AE70E1D205.quest_subtitle: "Optional boss: Captain Cornelia"
 	quest.222804AE70E1D205.title: "Ghost of Captain Cornelia"
 	quest.2232F17EEFE24AB6.quest_desc: ["Defeat 3 Skeleton Thrasher (Born in Chaos)"]
@@ -275,21 +278,21 @@
 	quest.257E507F44E63FCD.title: "Sentry"
 	quest.25B1DBEE3EF19B55.quest_desc: ["Defeat 3 Provoker (Illager Invasion)"]
 	quest.25B1DBEE3EF19B55.title: "Provoker"
-	quest.267B21CA8B6C67A6.quest_desc: ["Bosses lurk in every biome. Hunt them in any order you like", "{@pagebreak}", "&6&lAct 2: Boss Guide&r", "&eNeeded for the act:&r Umvuthi, Frostmaw, the Sandworm and the Kraken (plus the Umvuthana mask, Skor the Yeti and the pirates that lead to them)", "&7Optional:&r Night Lich, Corrupted Champion, Captain Cornelia, the Maze Mother and the dinosaurs", "", "&6&lSuggested order&r", "1. Skor the Yeti (250 HP)  2. Frostmaw  3. Umvuthi  4. Sirok the Sandworm  5. Pirates, then the Kraken last (500 HP, the toughest)", "", "&6&lGear&r", "Diamond armor (or Epic Knights knight armor), a shield, a bow with plenty of arrows, golden apples, Water Breathing for the Kraken", "", "&6&lLocator&r", "Reward: 4 Soul Stars. Throw one to find a Night Lich tower"]
+	quest.267B21CA8B6C67A6.quest_desc: ["Bosses lurk in every biome. Hunt them in any order you like", "", "&6&lNext: &rThe Masked Tribe of the Savanna", "{@pagebreak}", "&6&lAct 2: Boss Guide&r", "&eNeeded for the act:&r Umvuthi, Frostmaw, the Sandworm and the Kraken (plus the Umvuthana mask, Skor the Yeti and the pirates that lead to them)", "&7Optional:&r Night Lich, Corrupted Champion, Captain Cornelia, the Maze Mother and the dinosaurs", "", "&6&lSuggested order&r", "1. Umvuthi (after the Umvuthana mask)  2. Skor the Yeti, then Frostmaw  3. Sirok the Sandworm  4. Pirates, then the Kraken last (500 HP, the toughest). The quests open in this order", "", "&6&lGear&r", "Diamond armor (or Epic Knights knight armor), a shield, a bow with plenty of arrows, golden apples, Water Breathing for the Kraken", "", "&6&lLocator&r", "Reward: 4 Soul Stars. Throw one to find a Night Lich tower"]
 	quest.267B21CA8B6C67A6.quest_subtitle: "Start of Act 2"
 	quest.267B21CA8B6C67A6.title: "Beyond the Roads"
 	quest.26BCD976E1851397.quest_desc: ["Find and step inside: Bunker (Dungeons and Taverns). Explorer's Compass: search \"bunker\""]
 	quest.26BCD976E1851397.title: "Bunker"
 	quest.27363CBC40622735.quest_desc: ["Find and step inside: Piglin Donjon (Dungeons and Taverns). Explorer's Compass: search \"piglin_donjon\""]
 	quest.27363CBC40622735.title: "Piglin Donjon"
-	quest.2744D6EC1078C1F9.quest_desc: ["Wear a chestplate made from Obsidiceratops horns"]
+	quest.2744D6EC1078C1F9.quest_desc: ["Wear a chestplate made from Obsidiceratops horns", "", "&7Optional: the main story does not need this quest&r"]
 	quest.2744D6EC1078C1F9.quest_subtitle: "Armor from Obsidiceratops horns"
 	quest.2744D6EC1078C1F9.title: "Obsidian Spike Armor"
 	quest.279965BAB97FB1C4.quest_desc: ["Visit the Origin Valley biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.279965BAB97FB1C4.title: "Origin Valley"
 	quest.2812499B9BF87B55.quest_desc: ["Abyss spells from the Leviathan (Cataclysm: Spellbooks)"]
 	quest.2812499B9BF87B55.title: "Book o' R'lyeh"
-	quest.2855F38929606A2C.quest_desc: ["Defeat Scylla", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAcropolis floating high above warm oceans. &aThrow the Eye of Storm (quest reward of \"The Last Hunt\")&r", "&6&lStart: &rClear the guards, then right-click her in the middle of the temple", "&6&lFight: &rHer lightning ignores shields and armor (Protection still helps). Keep moving", "&6&lBring: &rProtection IV armor, Slow Falling, golden apples"]
+	quest.2855F38929606A2C.quest_desc: ["Defeat Scylla", "", "&6&lNext: &rMaledictus, the Cursed Spirit", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAcropolis floating high above warm oceans. &aThrow the Eye of Storm (quest reward of \"The Last Hunt\")&r", "&6&lStart: &rClear the guards, then right-click her in the middle of the temple", "&6&lFight: &rHer lightning ignores shields and armor (Protection still helps). Keep moving", "&6&lBring: &rProtection IV armor, Slow Falling, golden apples"]
 	quest.2855F38929606A2C.quest_subtitle: "Boss: Scylla"
 	quest.2855F38929606A2C.title: "Scylla, Queen of Storms"
 	quest.288731F813402C3B.quest_desc: ["Make a Revolver"]
@@ -315,7 +318,7 @@
 	quest.2B276E99340CF1BD.quest_desc: ["Garlic hurts vampires. Grow or find Garlic"]
 	quest.2B276E99340CF1BD.quest_subtitle: "Garlic"
 	quest.2B276E99340CF1BD.title: "Garlic Harvest"
-	quest.2B88553CBD0A66AD.quest_desc: ["Defeat the Netherite Monstrosity in the Soul Black Smith", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSoul Forge (blackstone) in the Nether. &aThrow the Eye of Monstrous (quest reward of \"Two Worlds\")&r", "&6&lStart: &rIt sleeps in a lava alcove and wakes when you get close", "&6&lFight: &r600 HP. It heals by draining nearby lava: drag it away from lava. At low HP it goes berserk", "&6&lBring: &rFire Resistance potions (lots), diamond or netherite armor"]
+	quest.2B88553CBD0A66AD.quest_desc: ["Defeat the Netherite Monstrosity in the Soul Black Smith", "", "&6&lNext: &rGauntlet", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSoul Forge (blackstone) in the Nether. &aThrow the Eye of Monstrous (quest reward of \"Two Worlds\")&r", "&6&lStart: &rIt sleeps in a lava alcove and wakes when you get close", "&6&lFight: &r600 HP. It heals by draining nearby lava: drag it away from lava. At low HP it goes berserk", "&6&lBring: &rFire Resistance potions (lots), diamond or netherite armor"]
 	quest.2B88553CBD0A66AD.quest_subtitle: "Boss: Netherite Monstrosity"
 	quest.2B88553CBD0A66AD.title: "The Netherite Monstrosity"
 	quest.2BA69B7A3CA67C38.quest_desc: ["Defeat 5 Dread Thrall (Ice and Fire)"]
@@ -333,13 +336,13 @@
 	quest.2E72757FF25F85B0.quest_desc: ["Upgrade the University to level 3, then press the checkmark"]
 	quest.2E72757FF25F85B0.quest_subtitle: "University level 3"
 	quest.2E72757FF25F85B0.title: "A Full University"
-	quest.2E82D279D49093C6.quest_desc: ["The realm has started telling stories about you. Press the checkmark to continue your journey"]
+	quest.2E82D279D49093C6.quest_desc: ["The realm has started telling stories about you. Press the checkmark to continue your journey", "", "&6&lNext: &rBeyond the Roads"]
 	quest.2E82D279D49093C6.quest_subtitle: "End of Act 1"
 	quest.2E82D279D49093C6.title: "A Name Among Heroes"
 	quest.2EAA0579E86916A2.quest_desc: ["Defeat Cyclops (Ice and Fire)"]
 	quest.2EAA0579E86916A2.title: "Cyclops"
-	quest.2EEED96AA7FB2FB2.quest_desc: ["Now you are ready for the real dragons. Time to take back the sky", "Hunt the three elemental dragons and forge Dragonsteel", "{@pagebreak}", "&6&lAct 5: Dragon Guide&r", "Young dragons (stage 1-2) are much easier than adults. Any dragon of the right element counts for the slay quests", "Nature's Compass finds the right biome: deserts (fire), snowy lands (ice), badlands and savannas (lightning)", "Dragonsteel is made in a Dragonforge powered by a dragon's breath (see JEI and the Bestiary). A tamed dragon makes this easy, so grab an egg from a nest and start raising it early", "", "&6&lGear&r", "Netherite or Dragonbone armor, a strong bow or crossbow, Fire Resistance for fire dragons, golden apples"]
-	quest.2EEED96AA7FB2FB2.quest_subtitle: "Start of Act 5"
+	quest.2EEED96AA7FB2FB2.quest_desc: ["Dragons rule the sky over most of the world. Whenever you feel ready, take it back", "Hunt the three elemental dragons and forge Dragonsteel", "{@pagebreak}", "&6&lDragon Guide&r", "The dragon hunt is optional and open from the start: dragons roam most of the world, so hunt one whenever you feel ready", "Young dragons (stage 1-2) are much easier than adults. Any dragon of the right element counts for the slay quests", "Nature's Compass finds the right biome: deserts (fire), snowy lands (ice), badlands and savannas (lightning)", "Dragonsteel is made in a Dragonforge powered by a dragon's breath (see JEI and the Bestiary). A tamed dragon makes this easy, so grab an egg from a nest and start raising it early", "", "&6&lGear&r", "Netherite or Dragonbone armor, a strong bow or crossbow, Fire Resistance for fire dragons, golden apples"]
+	quest.2EEED96AA7FB2FB2.quest_subtitle: "Optional, any time"
 	quest.2EEED96AA7FB2FB2.title: "Dragon Hunting Season"
 	quest.2F9708DC1FF85DAA.quest_desc: ["Defeat 3 Zephyr (The Aether)"]
 	quest.2F9708DC1FF85DAA.title: "Zephyr"
@@ -357,7 +360,7 @@
 	quest.319B8AB813C9FD45.quest_desc: ["Upgrade your Town Hall to level 5, then press the checkmark", "The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done"]
 	quest.319B8AB813C9FD45.quest_subtitle: "Gate to the next era"
 	quest.319B8AB813C9FD45.title: "Town Hall Level 5"
-	quest.31AC44E59BC59924.quest_desc: ["A fallen dwarf village is ruled by its undead king. Lay him to rest", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAbandoned (undead) dwarf villages deep underground", "&6&lFight: &rHe calls skeleton guards and grows stronger after summoning: kill the guards fast. Jump over or back off from his ground shockwave", "&6&lBring: &rMythril or diamond armor, Smite on your weapon"]
+	quest.31AC44E59BC59924.quest_desc: ["A fallen dwarf village is ruled by its undead king. Lay him to rest", "", "&6&lNext: &rThe Undergarden", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAbandoned (undead) dwarf villages deep underground", "&6&lFight: &rHe calls skeleton guards and grows stronger after summoning: kill the guards fast. Jump over or back off from his ground shockwave", "&6&lBring: &rMythril or diamond armor, Smite on your weapon"]
 	quest.31AC44E59BC59924.quest_subtitle: "Boss: Skeleton Dwarf King"
 	quest.31AC44E59BC59924.title: "The Skeleton Dwarf King"
 	quest.324D9245C90E5840.quest_desc: ["Find and step inside: Fort (Medieval Buildings). Explorer's Compass: search \"fort\""]
@@ -376,7 +379,7 @@
 	quest.34710DDEB68E44C8.title: "Lightning Rune"
 	quest.349A9FE0DC6FB21B.quest_desc: ["Find and step inside: Blood Cultist Hut (Discerning the Eldritch). Explorer's Compass: search \"blood_cultist_hut\""]
 	quest.349A9FE0DC6FB21B.title: "Blood Cultist Hut"
-	quest.349B358030A2F3F5.quest_desc: ["The six &6Acts&r are the main story. Each Act opens when the one before it ends", "Side chapters (bounties, market, races, armory, exploration, kingdom) are optional and give rewards along the way", "Each quest has a short line under its title. Quests with a second page have a guide: turn the page with the arrow at the bottom", "Change your game language to Thai to read the quests in Thai"]
+	quest.349B358030A2F3F5.quest_desc: ["The five &6Acts&r are the main story. Bosses come in a fixed order: the next one opens when the one before it is down. The dragon hunt is optional and open at any time", "Side chapters (bounties, market, races, armory, exploration, kingdom) are optional and give rewards along the way", "Each quest has a short line under its title. Quests with a second page have a guide: turn the page with the arrow at the bottom", "Change your game language to Thai to read the quests in Thai"]
 	quest.349B358030A2F3F5.quest_subtitle: "The quest book"
 	quest.349B358030A2F3F5.title: "How This Book Works"
 	quest.34A749474A842202.quest_desc: ["Kill 15 Pillagers", "&7Repeatable: hand in again as often as you like&r"]
@@ -409,7 +412,7 @@
 	quest.39BAC3FFA4969C88.quest_desc: ["Price: 1 Cog", "&7Repeatable: buy as often as you like&r"]
 	quest.39BAC3FFA4969C88.quest_subtitle: "Price: 1 Cog"
 	quest.39BAC3FFA4969C88.title: "Golden Apple"
-	quest.3AB709CBFC164331.quest_desc: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way", "", "Press the checkmark to begin", "{@pagebreak}", "&6&lBoss Guide&r", "", "Every boss quest has a &eBoss Guide&r on its second page: where the boss lives, how to start the fight, what to watch out for and what to bring. Turn the page with the arrow at the bottom", "", "&6&lFinding bosses&r", "&aExplorer's Compass&r (reward below): open it and type a structure name in the search box, for example \"yeti\" or \"sandworm\". It points to the nearest one", "&aNature's Compass&r (reward below): finds biomes, handy for dragon nests", "Act intro quests also give you locator items (Cataclysm Eyes, Soul Stars, a Void Lily). Throw an Eye like an Eye of Ender: it flies toward the boss and is not used up", "", "&6&lGeneral tips&r", "Many bosses do not heal if you walk away, so you can retreat, heal and come back. The guide warns you about the ones that do", "Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear"]
+	quest.3AB709CBFC164331.quest_desc: ["Dragons rule the skies, the old kingdoms have fallen and monsters roam the land", "", "Your story is one of adventure: explore dungeons, other dimensions and beast lairs, and slay the bosses that rule them", "", "Building a kingdom is optional: the Kingdom side chapters (MineColonies, Create, space) reward you along the way", "", "Press the checkmark to begin", "", "&6&lNext: &rChoose Your Race", "{@pagebreak}", "&6&lBoss Guide&r", "", "Every boss quest has a &eBoss Guide&r on its second page: where the boss lives, how to start the fight, what to watch out for and what to bring. Turn the page with the arrow at the bottom", "", "&6&lFinding bosses&r", "&aExplorer's Compass&r (reward below): open it and type a structure name in the search box, for example \"yeti\" or \"sandworm\". It points to the nearest one", "&aNature's Compass&r (reward below): finds biomes, handy for dragon nests", "Act intro quests also give you locator items (Cataclysm Eyes, Soul Stars, a Void Lily). Throw an Eye like an Eye of Ender: it flies toward the boss and is not used up", "", "&6&lGeneral tips&r", "Many bosses do not heal if you walk away, so you can retreat, heal and come back. The guide warns you about the ones that do", "Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear"]
 	quest.3AB709CBFC164331.quest_subtitle: "Your adventure starts here"
 	quest.3AB709CBFC164331.title: "Welcome to Dragonfall Kingdom"
 	quest.3C3AF58C956E7EEE.quest_desc: ["Big factories need steam"]
@@ -449,7 +452,7 @@
 	quest.4102A3D5AB493014.quest_desc: ["Price: 2 Crowns", "&7Repeatable: buy as often as you like&r"]
 	quest.4102A3D5AB493014.quest_subtitle: "Price: 2 Crown"
 	quest.4102A3D5AB493014.title: "Enchanted Golden Apple"
-	quest.410EC6B910CB18CE.quest_desc: ["Bosses'Rise: something huge moves under the desert sand", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Sandworm Nest in deserts. Explorer's Compass: search \"sandworm\"", "&6&lStart: &rYou will not see him: he circles under the sand and surfaces after a roar", "&6&lFight: &r200 HP. Keep moving when the sand shakes and hit him when he is above ground", "&6&lBring: &rDiamond armor, healing potions, golden apples"]
+	quest.410EC6B910CB18CE.quest_desc: ["Bosses'Rise: something huge moves under the desert sand", "", "&6&lNext: &rPirate Captain", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Sandworm Nest in deserts. Explorer's Compass: search \"sandworm\"", "&6&lStart: &rYou will not see him: he circles under the sand and surfaces after a roar", "&6&lFight: &r200 HP. Keep moving when the sand shakes and hit him when he is above ground", "&6&lBring: &rDiamond armor, healing potions, golden apples"]
 	quest.410EC6B910CB18CE.quest_subtitle: "Boss: Sandworm"
 	quest.410EC6B910CB18CE.title: "Sirok, the Sandworm"
 	quest.41281750D6ECE33D.quest_desc: ["In this world every vampire is a Vampirism vampire: be born one by picking the Vampire race, or catch the curse later", "Hunters too: pick the Vampire Hunter race to start as a Vampirism hunter, or swear the oath later", "Pick &lONE&r of the two lines: walk the night as a vampire, or hunt them as a vampire hunter", "Vampires drink blood instead of eating, burn in the sun and get strong skills. The pack keeps vampires free of thirst, body temperature and stamina loss (Survive)", "&cOnce you complete one line's first quest, the other line is locked&r"]
@@ -457,8 +460,8 @@
 	quest.41281750D6ECE33D.title: "Bloodline of the Night"
 	quest.41375A74BBBDA7ED.quest_desc: ["Make a Cutting Board (Farmer's Delight)"]
 	quest.41375A74BBBDA7ED.title: "a Cutting Board"
-	quest.41452D0E0D28DCB1.quest_desc: ["Only the greatest threats remain. Each one guards a legendary reward", "{@pagebreak}", "&6&lAct 6: Boss Guide&r", "&eNeeded for the finale:&r Lord Pumpkinhead, the Dark Doppelganger, Scylla (after the Harbinger and the Leviathan), the Ender Guardian (after the Ender Dragon) and Maledictus (from Act 3)", "", "&6&lSuggested order&r", "1. Lord Pumpkinhead  2. Ender Dragon  3. Ender Guardian  4. Harbinger (needs a Nether Star)  5. Leviathan  6. Scylla  7. Maledictus  8. Dark Doppelganger", "&7Optional:&r the Obsidilith on the outer End islands", "Bring a friend if you play on a server: every final boss is easier with two", "", "&6&lGear&r", "Dragonsteel, Ignitium or Cursium armor, a good bow, Slow Falling, Water Breathing, golden apples", "", "&6&lLocators&r", "Reward: Eyes of Mech, Abyss, Storm and Void. Each one flies toward its Cataclysm boss"]
-	quest.41452D0E0D28DCB1.quest_subtitle: "Start of Act 6"
+	quest.41452D0E0D28DCB1.quest_desc: ["Only the greatest threats remain. Each one guards a legendary reward", "", "&6&lNext: &rLord Pumpkinhead", "{@pagebreak}", "&6&lAct 5: Boss Guide&r", "&eThe finale is one line of bosses:&r each quest opens when the boss before it is down", "", "&6&lOrder&r", "1. Lord Pumpkinhead  2. Dark Doppelganger  3. Harbinger (needs a Nether Star)  4. Leviathan  5. Scylla  6. Maledictus  7. Ender Dragon  8. Ender Guardian", "&7Optional:&r the Obsidilith on the outer End islands", "Bring a friend if you play on a server: every final boss is easier with two", "", "&6&lGear&r", "Dragonsteel, Ignitium or Cursium armor, a good bow, Slow Falling, Water Breathing, golden apples", "", "&6&lLocators&r", "Reward: Eyes of Mech, Abyss, Storm and Void. Each one flies toward its Cataclysm boss"]
+	quest.41452D0E0D28DCB1.quest_subtitle: "Start of Act 5"
 	quest.41452D0E0D28DCB1.title: "The Last Hunt"
 	quest.4150332DEA25DE33.quest_desc: ["Find and step inside: Labyrinth (Illager Invasion). Explorer's Compass: search \"labyrinth\""]
 	quest.4150332DEA25DE33.title: "Labyrinth"
@@ -468,7 +471,7 @@
 	quest.41FEEB70D0341615.title: "Nether Keep"
 	quest.42E770E3EC3697E2.quest_desc: ["Make a Monster Cake (Dungeons' Delight)"]
 	quest.42E770E3EC3697E2.title: "a Monster Cake"
-	quest.42F00694CAEE57A4.quest_desc: ["Challenge the chieftain of the sun", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rOn the throne in the middle of an Umvuthana Grove", "&6&lFight: &rClear his warriors first. Step out of the glowing sun spots on the ground (Sunstrike). When he charges a big glow (Supernova), run far away", "&6&lBring: &rFire Resistance potions, a bow, iron or diamond armor"]
+	quest.42F00694CAEE57A4.quest_desc: ["Challenge the chieftain of the sun", "", "&6&lNext: &rSkor, the Yeti", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rOn the throne in the middle of an Umvuthana Grove", "&6&lFight: &rClear his warriors first. Step out of the glowing sun spots on the ground (Sunstrike). When he charges a big glow (Supernova), run far away", "&6&lBring: &rFire Resistance potions, a bow, iron or diamond armor"]
 	quest.42F00694CAEE57A4.quest_subtitle: "Boss: Umvuthi"
 	quest.42F00694CAEE57A4.title: "Chieftain Umvuthi"
 	quest.43E3726642E6E99C.quest_desc: ["Other dimensions have biomes too. Their portals open as the main story goes on (see Act 3 to Act 5)", "Nature's Compass works in every dimension"]
@@ -489,7 +492,7 @@
 	quest.44C25113ABB2490C.title: "Koboleton"
 	quest.4601C521BF73730F.quest_desc: ["Make a Keg (Brewin' and Chewin')"]
 	quest.4601C521BF73730F.title: "a Keg"
-	quest.4613D13D44C5FBDF.quest_desc: ["Aquamirae: the mother of the Ice Maze", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and luck-based&r", "&6&lWhere: &rShe can appear with Anglerfish while you swim through the Ice Maze. No summon item: explore more of the maze for more chances", "&6&lFight: &rBuild a small platform of stone (she breaks ice). Hit her as she rises out of the water", "&6&lBring: &rWater Breathing, golden apples"]
+	quest.4613D13D44C5FBDF.quest_desc: ["Aquamirae: the mother of the Ice Maze", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and luck-based&r", "&6&lWhere: &rShe can appear with Anglerfish while you swim through the Ice Maze. No summon item: explore more of the maze for more chances", "&6&lFight: &rBuild a small platform of stone (she breaks ice). Hit her as she rises out of the water", "&6&lBring: &rWater Breathing, golden apples"]
 	quest.4613D13D44C5FBDF.quest_subtitle: "Optional boss: Maze Mother"
 	quest.4613D13D44C5FBDF.title: "The Maze Mother"
 	quest.462377D11A709C82.quest_desc: ["A Farmer and a Restaurant (Cook)"]
@@ -498,7 +501,7 @@
 	quest.465602137D1ECB80.quest_desc: ["Spells live on scrolls. Inscribe them into a spell book, hold the book in a curios slot and cast with the spell wheel", "Mana grows with armor and rings. Each school has a rune, an upgrade orb and its own gear", "The Kingdom 3 chapter also makes Arcane Essence with Create machines"]
 	quest.465602137D1ECB80.quest_subtitle: "Iron's Spells 'n Spellbooks and its add-ons"
 	quest.465602137D1ECB80.title: "Magic and Spells"
-	quest.46C1F3FC7CDC478D.quest_desc: ["Defeat Maledictus and bring back a Cursium Ingot", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional here (420 HP, end-game). Act 6 asks for it, so you can do it then&r", "&6&lWhere: &rFrosted Prison in Snowy Plains. &aThrow the Eye of Curse (quest reward of \"Downward\")&r", "&6&lStart: &rAptrgangrs in the prison drop a Strange Key that opens the sealed door at the bottom. The Cursed Tombstone behind it summons him", "&6&lFight: &rEvery hit he lands makes him stronger, so avoid getting hit rather than trading hits", "&6&lBring: &rNetherite-level armor, shield, golden apples"]
+	quest.46C1F3FC7CDC478D.quest_desc: ["Defeat Maledictus and bring back a Cursium Ingot", "", "&6&lNext: &rThe Ender Dragon", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional here (420 HP, end-game). It is part of Act 5, so you can do it then&r", "&6&lWhere: &rFrosted Prison in Snowy Plains. &aThrow the Eye of Curse (quest reward of \"Downward\")&r", "&6&lStart: &rAptrgangrs in the prison drop a Strange Key that opens the sealed door at the bottom. The Cursed Tombstone behind it summons him", "&6&lFight: &rEvery hit he lands makes him stronger, so avoid getting hit rather than trading hits", "&6&lBring: &rNetherite-level armor, shield, golden apples"]
 	quest.46C1F3FC7CDC478D.quest_subtitle: "Boss: Maledictus"
 	quest.46C1F3FC7CDC478D.title: "Maledictus, the Cursed Spirit"
 	quest.46EE0A3F3B4BF226.quest_desc: ["Defeat 5 Rotwalker (The Undergarden)"]
@@ -584,7 +587,7 @@
 	quest.5819AE5DBB1A5E40.title: "Ruins: When Dungeons Arise"
 	quest.5896D446C56A559B.quest_desc: ["Visit the Volcano biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.5896D446C56A559B.title: "Volcano"
-	quest.5A285B1202111507.quest_desc: ["Defeat Lord Pumpkinhead, king of Halloween night", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rPlace an Infernal Evil Pumpkin and right-click it with a Transmuting Elixir (see JEI for both recipes). &cDo not break the pumpkin&r, that summons a weaker Sir Pumpkinhead instead", "&6&lFight: &rPhase 1: his hits burn and water does not put it out (Fire Resistance). Phase 2: kill his horse first. Phase 3: hit the floating head; it teleports and drops pumpkin bombs", "&6&lBring: &rFire Resistance, a shield, open flat ground"]
+	quest.5A285B1202111507.quest_desc: ["Defeat Lord Pumpkinhead, king of Halloween night", "", "&6&lNext: &rYour Own Shadow", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rPlace an Infernal Evil Pumpkin and right-click it with a Transmuting Elixir (see JEI for both recipes). &cDo not break the pumpkin&r, that summons a weaker Sir Pumpkinhead instead", "&6&lFight: &rPhase 1: his hits burn and water does not put it out (Fire Resistance). Phase 2: kill his horse first. Phase 3: hit the floating head; it teleports and drops pumpkin bombs", "&6&lBring: &rFire Resistance, a shield, open flat ground"]
 	quest.5A285B1202111507.quest_subtitle: "Boss: Lord Pumpkinhead"
 	quest.5A285B1202111507.title: "Lord Pumpkinhead"
 	quest.5A5560AF9AF96EF1.quest_desc: ["Defeat Firecaller (Illager Invasion)"]
@@ -641,7 +644,7 @@
 	quest.64835BF1ADD4510F.title: "Desert Ruins"
 	quest.649DC2CB633E51E0.quest_desc: ["Find and step inside: Shrine Tower (Dungeons and Taverns). Explorer's Compass: search \"shrine_tower\""]
 	quest.649DC2CB633E51E0.title: "Shrine Tower"
-	quest.64A65DC80F32CE66.quest_desc: ["Defeat The Leviathan in the sunken city", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSunken City on the deep ocean floor. &aThrow the Eye of Abyss (quest reward of \"The Last Hunt\")&r", "&6&lStart: &rPlace an Abyssal Sacrifice on the Altar of Abyss in the flooded arena", "&6&lFight: &rIt only takes damage in water. Blessed Amethyst Crab Meat protects against its Abyssal Burn and Fear", "&6&lBring: &rWater Breathing (or Conduit), Depth Strider, a trident or melee weapon"]
+	quest.64A65DC80F32CE66.quest_desc: ["Defeat The Leviathan in the sunken city", "", "&6&lNext: &rScylla, Queen of Storms", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSunken City on the deep ocean floor. &aThrow the Eye of Abyss (quest reward of \"The Last Hunt\")&r", "&6&lStart: &rPlace an Abyssal Sacrifice on the Altar of Abyss in the flooded arena", "&6&lFight: &rIt only takes damage in water. Blessed Amethyst Crab Meat protects against its Abyssal Burn and Fear", "&6&lBring: &rWater Breathing (or Conduit), Depth Strider, a trident or melee weapon"]
 	quest.64A65DC80F32CE66.quest_subtitle: "Boss: Leviathan"
 	quest.64A65DC80F32CE66.title: "Leviathan of the Deep"
 	quest.64A83455FD581278.quest_desc: ["Defeat Electromancer (Discerning the Eldritch)"]
@@ -657,7 +660,7 @@
 	quest.65EADE25F7B80603.quest_desc: ["Complete 26 of the 35 quests in this chapter"]
 	quest.65EADE25F7B80603.quest_subtitle: "Milestone"
 	quest.65EADE25F7B80603.title: "Ruins: Mage Towers and Monster Lairs: 75%"
-	quest.6718C50D714FD9A4.quest_desc: ["Light a Nether portal, then build an Aether portal (a Glowstone frame lit with a water bucket)", "{@pagebreak}", "&6&lAct 4: Boss Guide&r", "&eNeeded for the act:&r the Sun Spirit (after the Slider and Valkyrie Queen), Ignis (after the Netherite Monstrosity and the Gauntlet) and Ashlord (after Helvar)", "&7Optional:&r the Eye of the Storm, the Wildfire and the Wither (but kill the Wither once: the Harbinger in Act 6 needs a Nether Star)", "", "&6&lSuggested order&r", "Aether: Slider, Valkyrie Queen, Sun Spirit. Nether: Helvar, Netherite Monstrosity, Gauntlet, Ignis. Ashlord last", "", "&6&lGear&r", "Netherite or Aether armor (Zanite/Gravitite), a pickaxe for the Slider, lots of Fire Resistance potions, golden apples", "", "&6&lLocators&r", "Reward: an Eye of Flame (Ignis) and an Eye of Monstrous (Netherite Monstrosity). The Explorer's Compass also works in the Nether and the Aether"]
+	quest.6718C50D714FD9A4.quest_desc: ["Light a Nether portal, then build an Aether portal (a Glowstone frame lit with a water bucket)", "", "&6&lNext: &rThe Aether", "{@pagebreak}", "&6&lAct 4: Boss Guide&r", "&eNeeded for the act:&r the Sun Spirit (after the Slider and Valkyrie Queen), Ignis (after the Netherite Monstrosity and the Gauntlet) and Ashlord (after Helvar)", "&7Optional:&r the Eye of the Storm, the Wildfire and the Wither (but kill the Wither once: the Harbinger in Act 5 needs a Nether Star)", "", "&6&lSuggested order&r", "Aether first: Slider, Valkyrie Queen, Sun Spirit. Then the Nether: Helvar, Ashlord, Netherite Monstrosity, Gauntlet, Ignis. The quests open in this order", "", "&6&lGear&r", "Netherite or Aether armor (Zanite/Gravitite), a pickaxe for the Slider, lots of Fire Resistance potions, golden apples", "", "&6&lLocators&r", "Reward: an Eye of Flame (Ignis) and an Eye of Monstrous (Netherite Monstrosity). The Explorer's Compass also works in the Nether and the Aether"]
 	quest.6718C50D714FD9A4.quest_subtitle: "Start of Act 4"
 	quest.6718C50D714FD9A4.title: "Two Worlds"
 	quest.673FAF70EF98CA75.quest_desc: ["Vampires cannot sleep in beds. Craft a Coffin and sleep through the day, away from the sun"]
@@ -673,7 +676,7 @@
 	quest.689438F772DE947B.quest_desc: ["Cyclopes, gorgons, hydras, sea serpents, vampires and worse. Some of them guard their own lairs (see the Ruins chapters)"]
 	quest.689438F772DE947B.quest_subtitle: "Myths, sea monsters, vampires and the wild"
 	quest.689438F772DE947B.title: "Bestiary: Legendary Beasts"
-	quest.68C858A9C8388264.quest_desc: ["Deep in the Ancient City sleeps the Warden. Defeat it", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAncient Cities in the Deep Dark (Explorer's Compass: search \"ancient_city\")", "&6&lFight: &rSneak to avoid waking it. It is very strong up close: keep your distance and shoot it. Its sonic boom goes through walls and shields, so break line of fire by moving sideways", "It drops the Heart of the Deep, which you need for the Otherside", "&6&lBring: &rBow with Power, lots of arrows, blocks, diamond armor or better"]
+	quest.68C858A9C8388264.quest_desc: ["Deep in the Ancient City sleeps the Warden. Defeat it", "", "&6&lNext: &rThe Otherside", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAncient Cities in the Deep Dark (Explorer's Compass: search \"ancient_city\")", "&6&lFight: &rSneak to avoid waking it. It is very strong up close: keep your distance and shoot it. Its sonic boom goes through walls and shields, so break line of fire by moving sideways", "It drops the Heart of the Deep, which you need for the Otherside", "&6&lBring: &rBow with Power, lots of arrows, blocks, diamond armor or better"]
 	quest.68C858A9C8388264.quest_subtitle: "Boss: Warden"
 	quest.68C858A9C8388264.title: "Silence"
 	quest.68DDA738EB2FC8F4.quest_desc: ["Fire Dragons usually nest in deserts and hot grasslands", "Iron's Spells magic, good armor and a strong bow help a lot", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rFire Dragons nest in deserts and hot grasslands: look for burnt ground and a gold pile. Nature's Compass helps find the biome", "&6&lFight: &rYoung dragons (small, stage 1-2) are much easier. Fight from cover and shoot it when it lands", "&6&lBring: &rFire Resistance, a bow/crossbow, Dragonbone or netherite gear"]
@@ -704,7 +707,7 @@
 	quest.6CA8496F8F4D3B18.title: "Heavenly Conqueror"
 	quest.6D3DA38B3944B4B3.quest_desc: ["Visit the End Highlands biome (Minecraft). Nature's Compass can find it"]
 	quest.6D3DA38B3944B4B3.title: "End Highlands"
-	quest.6D3E039122B14DA0.quest_desc: ["Friends&Foes: the Wildfire leads the blazes of the bastions", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and fairly easy&r", "&6&lWhere: &rIn the Nether, inside Bastion Remnants", "&6&lFight: &rBreak the blaze shields that circle it, then hit the Wildfire itself", "&6&lBring: &rFire Resistance potions, snowballs or a bow"]
+	quest.6D3E039122B14DA0.quest_desc: ["Friends&Foes: the Wildfire leads the blazes of the bastions", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and fairly easy&r", "&6&lWhere: &rIn the Nether, inside Bastion Remnants", "&6&lFight: &rBreak the blaze shields that circle it, then hit the Wildfire itself", "&6&lBring: &rFire Resistance potions, snowballs or a bow"]
 	quest.6D3E039122B14DA0.quest_subtitle: "Optional boss: Wildfire"
 	quest.6D3E039122B14DA0.title: "Wildfire"
 	quest.6DB25B7F04267EA7.quest_desc: ["Eldritch spells of the cults (Discerning the Eldritch)"]
@@ -752,16 +755,16 @@
 	quest.730B7481D5F75DF6.title: "Bathhouse"
 	quest.732536B5FC29FD46.quest_desc: ["Defeat 5 Wither Skeleton (Minecraft)"]
 	quest.732536B5FC29FD46.title: "Wither Skeleton"
-	quest.732E9B9203DDD1BA.quest_desc: ["Forge a Mythril Pickaxe"]
+	quest.732E9B9203DDD1BA.quest_desc: ["Forge a Mythril Pickaxe", "", "&7Optional: the main story does not need this quest&r"]
 	quest.732E9B9203DDD1BA.quest_subtitle: "Forge a Mythril Pickaxe"
 	quest.732E9B9203DDD1BA.title: "Dwarven Tools"
-	quest.7333DCBE7D049CC5.quest_desc: ["Born in Chaos monsters hunt on dark nights. Defeat 10 Decaying Zombies"]
+	quest.7333DCBE7D049CC5.quest_desc: ["Born in Chaos monsters hunt on dark nights. Defeat 10 Decaying Zombies", "", "&6&lNext: &rThe Bonescaller"]
 	quest.7333DCBE7D049CC5.quest_subtitle: "Hunt 10 Decaying Zombies"
 	quest.7333DCBE7D049CC5.title: "Night of Chaos"
 	quest.73C3B610DDAAE1EB.quest_desc: ["Price: 1 Cog", "&7Repeatable: buy as often as you like&r"]
 	quest.73C3B610DDAAE1EB.quest_subtitle: "Price: 1 Cog"
 	quest.73C3B610DDAAE1EB.title: "Bottles o' Enchanting x16"
-	quest.73C4FDB209E1C681.quest_desc: ["The Graveyard: defeat the Corrupted Champion that guards the great crypt", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and long to set up&r", "&6&lWhere: &rThe Lich Prison, a floating island above the ocean (Explorer's Compass: search \"lich\")", "&6&lStart: &rCollect the 3 Ominous Bone Staff Fragments from Graveyard ruins, fill a Vial of Blood (Bone Dagger + glass bottle in off-hand), then at night place the fragments in front of the altar and pour in the blood", "&6&lFight: &rWhen darkness falls (hunt phase), get away from it and wait", "&6&lBring: &rDiamond armor, healing, a bow"]
+	quest.73C4FDB209E1C681.quest_desc: ["The Graveyard: defeat the Corrupted Champion that guards the great crypt", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional and long to set up&r", "&6&lWhere: &rThe Lich Prison, a floating island above the ocean (Explorer's Compass: search \"lich\")", "&6&lStart: &rCollect the 3 Ominous Bone Staff Fragments from Graveyard ruins, fill a Vial of Blood (Bone Dagger + glass bottle in off-hand), then at night place the fragments in front of the altar and pour in the blood", "&6&lFight: &rWhen darkness falls (hunt phase), get away from it and wait", "&6&lBring: &rDiamond armor, healing, a bow"]
 	quest.73C4FDB209E1C681.quest_subtitle: "Optional boss: Corrupted Champion"
 	quest.73C4FDB209E1C681.title: "The Corrupted Champion"
 	quest.741429F2CDE71B9B.quest_desc: ["Your first Sequenced Assembly"]
@@ -783,15 +786,15 @@
 	quest.74BBD8D9E9A5C58F.title: "Bestiary: Things in the Dark: 50%"
 	quest.74C7CDED9DA0E9D6.quest_desc: ["Defeat 3 Tortured Soul (Aquamirae)"]
 	quest.74C7CDED9DA0E9D6.title: "Tortured Soul"
-	quest.7506D534209D12E7.quest_desc: ["Defeat the Ender Guardian and bring back a Void Core", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rRuined Citadel in the outer End (after the dragon). &aThrow the Eye of Void (quest reward of \"The Last Hunt\")&r", "&6&lStart: &rWalk near the Altar of Void at the bottom of the citadel. Kill the 3 Ender Golems first for Void Cores", "&6&lFight: &rArrows bounce off until its helmet breaks at half HP. In phase 2 it breaks the floor: bring Slow Falling", "&6&lBring: &rNetherite armor, Slow Falling, a melee weapon, then a bow"]
+	quest.7506D534209D12E7.quest_desc: ["Defeat the Ender Guardian and bring back a Void Core", "", "&6&lNext: &rSlayer of All Beasts", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rRuined Citadel in the outer End (after the dragon). &aThrow the Eye of Void (quest reward of \"The Last Hunt\")&r", "&6&lStart: &rWalk near the Altar of Void at the bottom of the citadel. Kill the 3 Ender Golems first for Void Cores", "&6&lFight: &rArrows bounce off until its helmet breaks at half HP. In phase 2 it breaks the floor: bring Slow Falling", "&6&lBring: &rNetherite armor, Slow Falling, a melee weapon, then a bow"]
 	quest.7506D534209D12E7.quest_subtitle: "Boss: Ender Guardian"
 	quest.7506D534209D12E7.title: "Guardian of the End"
-	quest.752064DD62B0996E.quest_desc: ["Bosses'Rise: raid a pirate ship and defeat its captain", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Kraken Ship in deep oceans. Explorer's Compass: search \"kraken\"", "&6&lStart: &rWalk within 32 blocks of the spawner at the front: a Pirate Captain and 2 pirates appear. Killing all 3 calls the Kraken", "&6&lBring: &rA boat, blocks to build a platform"]
+	quest.752064DD62B0996E.quest_desc: ["Bosses'Rise: raid a pirate ship and defeat its captain", "", "&6&lNext: &rNerakyss, the Kraken", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Kraken Ship in deep oceans. Explorer's Compass: search \"kraken\"", "&6&lStart: &rWalk within 32 blocks of the spawner at the front: a Pirate Captain and 2 pirates appear. Killing all 3 calls the Kraken", "&6&lBring: &rA boat, blocks to build a platform"]
 	quest.752064DD62B0996E.quest_subtitle: "Raid the pirate ship"
 	quest.752064DD62B0996E.title: "Pirate Captain"
 	quest.754E38813590E94C.quest_desc: ["Find and step inside: Infested Temple (When Dungeons Arise). Explorer's Compass: search \"infested_temple\""]
 	quest.754E38813590E94C.title: "Infested Temple"
-	quest.75759F7F0F59ECD5.quest_desc: ["After your race and Class, Neo Origins asks you to pick a &lBlessing&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest or Fortune", "Your Blessing gives you starting items and its own skill tree (press the Skills key). You earn points by playing it, and from the big quests", "Any Class can take any Blessing. If your Class matches it, you also unlock its Mastery skills", "Every player picks their own Blessing, so a team can cover what it is missing. Press the checkmark once you have picked"]
+	quest.75759F7F0F59ECD5.quest_desc: ["After your race and Class, Neo Origins asks you to pick a &lBlessing&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest or Fortune", "Your Blessing gives you starting items and its own skill tree (press the Skills key). You earn points by playing it, and from the big quests", "Any Class can take any Blessing. If your Class matches it, you also unlock its Mastery skills", "Every player picks their own Blessing, so a team can cover what it is missing. Press the checkmark once you have picked", "", "&6&lNext: &rThe Hunters' Guild"]
 	quest.75759F7F0F59ECD5.quest_subtitle: "10 Blessings, each with a skill tree"
 	quest.75759F7F0F59ECD5.title: "Receive Your Blessing"
 	quest.764EF4A18E851E8D.quest_desc: ["Find and step inside: Small Blimp (When Dungeons Arise). Explorer's Compass: search \"small_blimp\""]
@@ -816,7 +819,7 @@
 	quest.792753AEB86EC8BC.quest_desc: ["Hand in 16 Gunpowder", "&7Repeatable: hand in again as often as you like&r"]
 	quest.792753AEB86EC8BC.quest_subtitle: "Repeatable"
 	quest.792753AEB86EC8BC.title: "Delivery: Gunpowder"
-	quest.79502184371516DB.quest_desc: ["Bosses'Rise: a giant yeti rules the frozen peaks", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Yeti Hideout in Snowy Plains. Explorer's Compass: search \"yeti\"", "&6&lStart: &rHe is frozen in ice: break a normal Ice block near him. He needs about 10 seconds to break free", "&6&lFight: &r250 HP, one of the easier Bosses'Rise fights. Bosses do not heal if you leave, so you can retreat and come back", "&6&lBring: &rIron or diamond armor, food"]
+	quest.79502184371516DB.quest_desc: ["Bosses'Rise: a giant yeti rules the frozen peaks", "", "&6&lNext: &rFrostmaw, the Ice Beast", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Yeti Hideout in Snowy Plains. Explorer's Compass: search \"yeti\"", "&6&lStart: &rHe is frozen in ice: break a normal Ice block near him. He needs about 10 seconds to break free", "&6&lFight: &r250 HP, one of the easier Bosses'Rise fights. Bosses do not heal if you leave, so you can retreat and come back", "&6&lBring: &rIron or diamond armor, food"]
 	quest.79502184371516DB.quest_subtitle: "Boss: Yeti"
 	quest.79502184371516DB.title: "Skor, the Yeti"
 	quest.797D27474C150F76.quest_desc: ["Find and step inside: Evoker Fort (Iron's Spells). Explorer's Compass: search \"evoker_fort\""]
@@ -840,20 +843,20 @@
 	quest.7C8B74FF6DBE4F0F.title: "Fried Rice"
 	quest.7CD46BC74C25C70C.quest_desc: ["Visit the Visceral Heap biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.7CD46BC74C25C70C.title: "Visceral Heap"
-	quest.7DBC93848E77C4E2.quest_desc: ["A living obsidian pillar on the outer End islands. Defeat it and collect its Obsidian Heart", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional. It lives in the End, which opens after Act 5&r", "&6&lWhere: &rA tall End Stone Brick spire on the outer End islands. Elytra make the search much faster", "&6&lFight: &rIt cannot be hurt while its Obsidian Runes stand: break the runes first. Its ground attacks go through shields", "&6&lBring: &rNetherite-level armor, Slow Falling potions, blocks"]
+	quest.7DBC93848E77C4E2.quest_desc: ["A living obsidian pillar on the outer End islands. Defeat it and collect its Obsidian Heart", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional. It lives in the End, which opens after Act 4&r", "&6&lWhere: &rA tall End Stone Brick spire on the outer End islands. Elytra make the search much faster", "&6&lFight: &rIt cannot be hurt while its Obsidian Runes stand: break the runes first. Its ground attacks go through shields", "&6&lBring: &rNetherite-level armor, Slow Falling potions, blocks"]
 	quest.7DBC93848E77C4E2.quest_subtitle: "Optional boss: Obsidilith"
 	quest.7DBC93848E77C4E2.title: "Obsidilith"
-	quest.7DE890CFC210ADDB.quest_desc: ["Bosses'Rise: a dragon of ash and fire. Practice for the real dragon hunt", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Dragon Tower in the Overworld (plains, jungles, swamps, savannas, windswept hills). Explorer's Compass: search \"dragon_tower\"", "&6&lStart: &rClimb the tower (guards on the way) and step near the spawner at the top. &cA wall seals you in&r, so stock up before the top", "&6&lFight: &r250 HP, 15 armor. Fire attacks: Fire Resistance is a must", "&6&lBring: &rFire Resistance, golden apples, a bow, good armor"]
+	quest.7DE890CFC210ADDB.quest_desc: ["Bosses'Rise: a dragon of ash and fire. Practice for the real dragon hunt", "", "&6&lNext: &rThe Netherite Monstrosity", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Dragon Tower in the Overworld (plains, jungles, swamps, savannas, windswept hills). Explorer's Compass: search \"dragon_tower\"", "&6&lStart: &rClimb the tower (guards on the way) and step near the spawner at the top. &cA wall seals you in&r, so stock up before the top", "&6&lFight: &r250 HP, 15 armor. Fire attacks: Fire Resistance is a must", "&6&lBring: &rFire Resistance, golden apples, a bow, good armor"]
 	quest.7DE890CFC210ADDB.quest_subtitle: "Boss: Infernal Dragon"
 	quest.7DE890CFC210ADDB.title: "Ashlord, the Infernal Dragon"
 	quest.7E1DEB913DA26628.quest_desc: ["Visit the Skyroot Grove biome (The Aether). Nature's Compass can find it"]
 	quest.7E1DEB913DA26628.title: "Skyroot Grove"
 	quest.7E993D3CD54926C9.quest_desc: ["Reach the Frontier world tier: better loot, stronger monsters"]
 	quest.7E993D3CD54926C9.title: "World Tier: Frontier"
-	quest.7EE9F5B1F8EA2A13.quest_desc: ["The Dark Doppelganger is a shadow mage that copies you. Find or craft a Summon Scroll and summon it", "Press the checkmark once you win", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rLook up the Summon Scroll in JEI (press R on it) for how to get it, then summon the boss", "&6&lFight: &rIt copies your look, gear and weapon, then casts spells and summons minions. If you knock it into the void it teleports back", "&6&lBring: &rYour best gear (it copies it anyway), mana potions, healing"]
+	quest.7EE9F5B1F8EA2A13.quest_desc: ["The Dark Doppelganger is a shadow mage that copies you. Find or craft a Summon Scroll and summon it", "Press the checkmark once you win", "", "&6&lNext: &rThe Harbinger, Doomsday Machine", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rLook up the Summon Scroll in JEI (press R on it) for how to get it, then summon the boss", "&6&lFight: &rIt copies your look, gear and weapon, then casts spells and summons minions. If you knock it into the void it teleports back", "&6&lBring: &rYour best gear (it copies it anyway), mana potions, healing"]
 	quest.7EE9F5B1F8EA2A13.quest_subtitle: "Boss: Dark Doppelganger"
 	quest.7EE9F5B1F8EA2A13.title: "Your Own Shadow"
-	quest.7F4832BF4E345975.quest_desc: ["An underground flower of the void. Defeat it and collect its Void Thorn", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA cavern deep in the deepslate layer. &aPlant the Void Lily (quest reward of \"Downward\")&r: its pollen drifts toward the cavern. Replant it to get a fresh direction", "&6&lFight: &rIt never moves: shoot it with a bow from a distance. Its spikes go through shields, so keep moving", "&6&lBring: &rBow + arrows, Night Vision, food"]
+	quest.7F4832BF4E345975.quest_desc: ["An underground flower of the void. Defeat it and collect its Void Thorn", "", "&6&lNext: &rSilence", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA cavern deep in the deepslate layer. &aPlant the Void Lily (quest reward of \"Downward\")&r: its pollen drifts toward the cavern. Replant it to get a fresh direction", "&6&lFight: &rIt never moves: shoot it with a bow from a distance. Its spikes go through shields, so keep moving", "&6&lBring: &rBow + arrows, Night Vision, food"]
 	quest.7F4832BF4E345975.quest_subtitle: "Boss: Void Blossom"
 	quest.7F4832BF4E345975.title: "Void Blossom"
 	quest.7FAF341136AD899F.quest_desc: ["Nights are dangerous. Build at least 1 Guard Tower"]
@@ -862,7 +865,7 @@
 	quest.80F79F5872A12517.quest_desc: ["Price: 1 Cog", "&7Repeatable: buy as often as you like&r"]
 	quest.80F79F5872A12517.quest_subtitle: "Price: 1 Cog"
 	quest.80F79F5872A12517.title: "Arcane Essence x8"
-	quest.81313D86C16BF6A0.quest_desc: ["The Ferrous Wroughtnaut guards a secret underground chamber", "Defeat it and bring back the Wrought Axe", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA hidden iron chamber deep underground. Explorer's Compass: search \"wrought\"", "&6&lFight: &r&cIt only takes damage from behind&r, right after it swings. Bait a swing, step to the side, run behind and hit", "Patience beats gear here: do not trade hits from the front", "&6&lBring: &rAny armor, a fast weapon. Reward: the unbreakable Wrought Axe and Helm"]
+	quest.81313D86C16BF6A0.quest_desc: ["The Ferrous Wroughtnaut guards a secret underground chamber", "Defeat it and bring back the Wrought Axe", "", "&6&lNext: &rA Name Among Heroes", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA hidden iron chamber deep underground. Explorer's Compass: search \"wrought\"", "&6&lFight: &r&cIt only takes damage from behind&r, right after it swings. Bait a swing, step to the side, run behind and hit", "Patience beats gear here: do not trade hits from the front", "&6&lBring: &rAny armor, a fast weapon. Reward: the unbreakable Wrought Axe and Helm"]
 	quest.81313D86C16BF6A0.quest_subtitle: "Boss: Ferrous Wroughtnaut"
 	quest.81313D86C16BF6A0.title: "The Iron Knight Below"
 	quest.81609A06F769645D.quest_desc: ["Used for elemental Runes (Mixer) and other special recipes"]
@@ -935,7 +938,7 @@
 	quest.8AC5D902D3E1BDE7.quest_desc: ["Refine oil into diesel"]
 	quest.8AC5D902D3E1BDE7.quest_subtitle: "Refine oil"
 	quest.8AC5D902D3E1BDE7.title: "Diesel Engine"
-	quest.8B83A541DE778901.quest_desc: ["An Explorer's Compass points to any structure: YUNG's dungeons, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...", "Nature's Compass does the same for biomes"]
+	quest.8B83A541DE778901.quest_desc: ["An Explorer's Compass points to any structure: YUNG's dungeons, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...", "Nature's Compass does the same for biomes", "", "&6&lNext: &rInto the Dungeon"]
 	quest.8B83A541DE778901.quest_subtitle: "Find any structure"
 	quest.8B83A541DE778901.title: "Explorer's Compass"
 	quest.8BA90E97838F0C30.quest_desc: ["Quests and bosses pay Numismatics coins. Spend them in the Market chapter or with other players", "The Bounty Board has repeatable hunts and deliveries"]
@@ -948,7 +951,7 @@
 	quest.8D7BC435F70D8428.title: "The Market"
 	quest.8D825433C00F8B79.quest_desc: ["Find and step inside: Gorgon Temple (Ice and Fire). Explorer's Compass: search \"gorgon_temple\""]
 	quest.8D825433C00F8B79.title: "Gorgon Temple"
-	quest.8E61DBC06EF383A2.quest_desc: ["Bosses'Rise: the knight of the underworld waits in his fortress", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Underworld Arena in Nether Wastes or Soul Sand Valley. Explorer's Compass (works in the Nether): search \"underworld\"", "&6&lStart: &rWalk into the arena: a cutscene starts and clears the other mobs, then it is just you and him", "&6&lBring: &rNetherite or diamond armor, Fire Resistance, healing"]
+	quest.8E61DBC06EF383A2.quest_desc: ["Bosses'Rise: the knight of the underworld waits in his fortress", "", "&6&lNext: &rAshlord, the Infernal Dragon", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBosses'Rise Underworld Arena in Nether Wastes or Soul Sand Valley. Explorer's Compass (works in the Nether): search \"underworld\"", "&6&lStart: &rWalk into the arena: a cutscene starts and clears the other mobs, then it is just you and him", "&6&lBring: &rNetherite or diamond armor, Fire Resistance, healing"]
 	quest.8E61DBC06EF383A2.quest_subtitle: "Boss: Underworld Knight"
 	quest.8E61DBC06EF383A2.title: "Helvar, the Underworld Knight"
 	quest.8E7AE864BFCCC414.quest_desc: ["Make a Cooking Pot (Farmer's Delight)"]
@@ -978,7 +981,7 @@
 	quest.92847DFC0F95477F.quest_desc: ["Complete 18 of the 35 quests in this chapter"]
 	quest.92847DFC0F95477F.quest_subtitle: "Milestone"
 	quest.92847DFC0F95477F.title: "Magic and Spells: 50%"
-	quest.92C757D8E350D5AA.quest_desc: ["Enter the Aether, a paradise of floating islands", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rPortal: a Glowstone frame (like a Nether portal) in the Overworld, then pour a Water Bucket inside"]
+	quest.92C757D8E350D5AA.quest_desc: ["Enter the Aether, a paradise of floating islands", "", "&6&lNext: &rThe Slider", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rPortal: a Glowstone frame (like a Nether portal) in the Overworld, then pour a Water Bucket inside"]
 	quest.92C757D8E350D5AA.quest_subtitle: "The floating islands"
 	quest.92C757D8E350D5AA.title: "The Aether"
 	quest.92D9793DF34731C8.quest_desc: ["Runic weapons are found in dungeon chests. Find a Runic Katana"]
@@ -995,13 +998,13 @@
 	quest.93C96444003B0796.quest_desc: ["Grinds ores and plants"]
 	quest.93C96444003B0796.quest_subtitle: "Grind ores and plants"
 	quest.93C96444003B0796.title: "Millstone"
-	quest.93C9AFB3864E9438.quest_desc: ["Tame a dinosaur and ride it (see the mod's Guidebook), then press the checkmark"]
+	quest.93C9AFB3864E9438.quest_desc: ["Tame a dinosaur and ride it (see the mod's Guidebook), then press the checkmark", "", "&7Optional: the main story does not need this quest&r"]
 	quest.93C9AFB3864E9438.quest_subtitle: "Tame and ride a dinosaur"
 	quest.93C9AFB3864E9438.title: "Prehistoric Mount"
 	quest.9469DDE484F795A9.quest_desc: ["Used for elemental Runes (Mixer) and other special recipes"]
 	quest.9469DDE484F795A9.quest_subtitle: "Dragon materials"
 	quest.9469DDE484F795A9.title: "Ice Dragon Blood and Scales"
-	quest.94A586B01DD84117.quest_desc: ["The Umvuthana tribe (Mowzie's Mobs) fiercely guards the savanna", "Wear one of their masks to show you have proven yourself", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rUmvuthana Groves in savannas. Explorer's Compass: search \"umvuthana\"", "Kill a masked warrior to get a mask, or wear a mask so the tribe treats you as one of them"]
+	quest.94A586B01DD84117.quest_desc: ["The Umvuthana tribe (Mowzie's Mobs) fiercely guards the savanna", "Wear one of their masks to show you have proven yourself", "", "&6&lNext: &rChieftain Umvuthi", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rUmvuthana Groves in savannas. Explorer's Compass: search \"umvuthana\"", "Kill a masked warrior to get a mask, or wear a mask so the tribe treats you as one of them"]
 	quest.94A586B01DD84117.quest_subtitle: "Get an Umvuthana mask"
 	quest.94A586B01DD84117.title: "The Masked Tribe of the Savanna"
 	quest.94BF0FF8C29FB73B.quest_desc: ["Find and step inside: Frozen Pirate Ship (Aquamirae). Explorer's Compass: search \"pirate_ship\""]
@@ -1049,7 +1052,7 @@
 	quest.9B50E2432AE60204.quest_desc: ["Complete 29 of the 29 quests in this chapter"]
 	quest.9B50E2432AE60204.quest_subtitle: "Milestone"
 	quest.9B50E2432AE60204.title: "Ruins: Old Roads and Lost Places: 100%"
-	quest.9B53E2983150677D.quest_desc: ["The underworld bows to you: the Dwarf King, the Forgotten Guardian, the Warden and the Void Blossom are defeated"]
+	quest.9B53E2983150677D.quest_desc: ["The underworld bows to you: the Dwarf King, the Forgotten Guardian, the Warden and the Void Blossom are defeated", "", "&6&lNext: &rTwo Worlds"]
 	quest.9B53E2983150677D.quest_subtitle: "End of Act 3"
 	quest.9B53E2983150677D.title: "Master of the Deep"
 	quest.9B7313F6A9216152.quest_desc: ["Defeat Citadel Keeper (Iron's Spells)"]
@@ -1081,7 +1084,7 @@
 	quest.A266713E97D20EFC.title: "Reforging Table"
 	quest.A27224B876AE7F02.quest_desc: ["Find and step inside: Conduit Ruin (Dungeons and Taverns). Explorer's Compass: search \"conduit_ruin\""]
 	quest.A27224B876AE7F02.title: "Conduit Ruin"
-	quest.A2DD23B8F855F12B.quest_desc: ["A world-ending war machine from the past", "Defeat The Harbinger and bring back a Witherite Ingot", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAncient Factory underground (about Y -30). &aThrow the Eye of Mech (quest reward of \"The Last Hunt\")&r. Enter from the side", "&6&lStart: &r&cIt needs a Nether Star to wake up&r (kill the Wither first)", "&6&lFight: &rBelow half HP, arrows stop working: switch to melee. EMP blasts stun it and destroy its Watchers", "&6&lBring: &rA Nether Star, netherite armor, a strong melee weapon"]
+	quest.A2DD23B8F855F12B.quest_desc: ["A world-ending war machine from the past", "Defeat The Harbinger and bring back a Witherite Ingot", "", "&6&lNext: &rLeviathan of the Deep", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rAncient Factory underground (about Y -30). &aThrow the Eye of Mech (quest reward of \"The Last Hunt\")&r. Enter from the side", "&6&lStart: &r&cIt needs a Nether Star to wake up&r (kill the Wither first)", "&6&lFight: &rBelow half HP, arrows stop working: switch to melee. EMP blasts stun it and destroy its Watchers", "&6&lBring: &rA Nether Star, netherite armor, a strong melee weapon"]
 	quest.A2DD23B8F855F12B.quest_subtitle: "Boss: Harbinger"
 	quest.A2DD23B8F855F12B.title: "The Harbinger, Doomsday Machine"
 	quest.A317F21894D0C2DE.quest_desc: ["Find and step inside: Lighthouse (When Dungeons Arise). Explorer's Compass: search \"lighthouse\""]
@@ -1092,7 +1095,7 @@
 	quest.A41189DE5BF238BD.title: "Zombie Clown"
 	quest.A414295872EDF363.quest_desc: ["Defeat 3 Nargoyle (The Undergarden)"]
 	quest.A414295872EDF363.title: "Nargoyle"
-	quest.A417DA0556520957.quest_desc: ["Sculkraptors hunt in packs deep underground. Defeat one and bring back its talon", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lFight: &rThey hunt in packs: fight in a corridor so only one reaches you at a time"]
+	quest.A417DA0556520957.quest_desc: ["Sculkraptors hunt in packs deep underground. Defeat one and bring back its talon", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lFight: &rThey hunt in packs: fight in a corridor so only one reaches you at a time"]
 	quest.A417DA0556520957.quest_subtitle: "Hunt a Sculkraptor"
 	quest.A417DA0556520957.title: "Raptor of the Dark"
 	quest.A4B40821CECCDA4A.quest_desc: ["Defeat Ender Golem (L_Ender's Cataclysm)"]
@@ -1127,7 +1130,7 @@
 	quest.A9632D737A8B8FC9.title: "Ignited Revenant"
 	quest.AB30D08E759EEACB.quest_desc: ["Defeat Mutant Creeper (Mutant Monsters)"]
 	quest.AB30D08E759EEACB.title: "Mutant Creeper"
-	quest.AB95B18A89743C6D.quest_desc: ["Summon and defeat the Wither", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional here, but the Harbinger in Act 6 needs a Nether Star to wake up, so it is worth doing&r", "&6&lFight: &rSummon it underground in a tight tunnel so it cannot fly around. Smite works well", "&6&lBring: &rMilk for Wither effect, Smite V sword, healing"]
+	quest.AB95B18A89743C6D.quest_desc: ["Summon and defeat the Wither", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional here, but the Harbinger in Act 5 needs a Nether Star to wake up, so it is worth doing&r", "&6&lFight: &rSummon it underground in a tight tunnel so it cannot fly around. Smite works well", "&6&lBring: &rMilk for Wither effect, Smite V sword, healing"]
 	quest.AB95B18A89743C6D.quest_subtitle: "Boss: Wither"
 	quest.AB95B18A89743C6D.title: "The Wither"
 	quest.AB98AD8CAFE6B09A.quest_desc: ["Defeat Coral Golem (L_Ender's Cataclysm)"]
@@ -1197,7 +1200,7 @@
 	quest.B8D736DB647E90A9.quest_desc: ["Waystones link places: activate one and teleport between the ones you know. Xaero's minimap and world map show where you have been", "Alt+W opens your waypoints, Alt+Q adds one"]
 	quest.B8D736DB647E90A9.quest_subtitle: "Waystones and maps"
 	quest.B8D736DB647E90A9.title: "Getting Around"
-	quest.B90779FD8B55AFD7.quest_desc: ["Defeat the Sun Spirit, Ignis and Ashlord"]
+	quest.B90779FD8B55AFD7.quest_desc: ["Defeat the Sun Spirit, Ignis and Ashlord", "", "&6&lNext: &rThe Last Hunt"]
 	quest.B90779FD8B55AFD7.quest_subtitle: "End of Act 4"
 	quest.B90779FD8B55AFD7.title: "Between Heaven and Hell"
 	quest.B945D7B076E301B9.quest_desc: ["Assemble a train with Controls and run it between 2 stations, then press the checkmark"]
@@ -1253,7 +1256,7 @@
 	quest.C102451AD3F71F96.title: "Dread Knight"
 	quest.C12FE90027E042A7.quest_desc: ["Defeat Illusioner (Friends&Foes)"]
 	quest.C12FE90027E042A7.title: "Illusioner"
-	quest.C15A9E36554A44CF.quest_desc: ["Deep Aether: defeat the Eye of the Storm", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional&r", "&6&lWhere: &rDeep Aether Brass Dungeon, up in Storm Cloud areas of the Aether", "&6&lFight: &rA flying storm made of segments. Strong winds push you: fight on solid ground and attack the eye", "&6&lBring: &rSlow Falling or Feather Falling, a bow"]
+	quest.C15A9E36554A44CF.quest_desc: ["Deep Aether: defeat the Eye of the Storm", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional&r", "&6&lWhere: &rDeep Aether Brass Dungeon, up in Storm Cloud areas of the Aether", "&6&lFight: &rA flying storm made of segments. Strong winds push you: fight on solid ground and attack the eye", "&6&lBring: &rSlow Falling or Feather Falling, a bow"]
 	quest.C15A9E36554A44CF.quest_subtitle: "Optional boss: Eye of the Storm"
 	quest.C15A9E36554A44CF.title: "Eye of the Storm"
 	quest.C15F883BDB655BDC.quest_desc: ["Defeat 3 Sculk Centipede (Deeper and Darker)"]
@@ -1275,7 +1278,7 @@
 	quest.C404DC330E82A677.title: "First Steps on the Moon"
 	quest.C40CB368DE5E046B.quest_desc: ["A school book for fire mages (Iron's Spells)"]
 	quest.C40CB368DE5E046B.title: "Blaze Instruction Manual"
-	quest.C4EC0BAABFF35358.quest_desc: ["Find a stronghold (YUNG's Better Strongholds) and defeat the Ender Dragon", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA stronghold (YUNG's Better Strongholds): throw Eyes of Ender or search \"stronghold\" in the Explorer's Compass", "&6&lFight: &rShoot the End Crystals on the pillars first, then hit the dragon when it lands on the portal", "&6&lBring: &rA bow, blocks, Slow Falling, a pumpkin to wear vs Endermen"]
+	quest.C4EC0BAABFF35358.quest_desc: ["Find a stronghold (YUNG's Better Strongholds) and defeat the Ender Dragon", "", "&6&lNext: &rGuardian of the End", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rA stronghold (YUNG's Better Strongholds): throw Eyes of Ender or search \"stronghold\" in the Explorer's Compass", "&6&lFight: &rShoot the End Crystals on the pillars first, then hit the dragon when it lands on the portal", "&6&lBring: &rA bow, blocks, Slow Falling, a pumpkin to wear vs Endermen"]
 	quest.C4EC0BAABFF35358.quest_subtitle: "Boss: Ender Dragon"
 	quest.C4EC0BAABFF35358.title: "The Ender Dragon"
 	quest.C50DFCE197997247.quest_desc: ["Add propellers or engines and controls, fly a 500-block round trip, then press the checkmark"]
@@ -1291,7 +1294,7 @@
 	quest.C67BEBAFDC50CA42.quest_desc: ["Complete 16 of the 33 quests in this chapter"]
 	quest.C67BEBAFDC50CA42.quest_subtitle: "Milestone"
 	quest.C67BEBAFDC50CA42.title: "Bestiary: Beyond the Portals: 50%"
-	quest.C69E8F03986E5E18.quest_desc: ["Bosses'Rise: the Kraken rises from the depths", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSame Kraken Ship, right after the 3 pirates die", "&6&lFight: &r500 HP, the hardest boss in this act: fight from the ship deck, not in the water. Ranged attacks are safest", "&6&lBring: &rWater Breathing potions, a bow or crossbow with many arrows, diamond armor, golden apples"]
+	quest.C69E8F03986E5E18.quest_desc: ["Bosses'Rise: the Kraken rises from the depths", "", "&6&lNext: &rTamer of the Wilds", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSame Kraken Ship, right after the 3 pirates die", "&6&lFight: &r500 HP, the hardest boss in this act: fight from the ship deck, not in the water. Ranged attacks are safest", "&6&lBring: &rWater Breathing potions, a bow or crossbow with many arrows, diamond armor, golden apples"]
 	quest.C69E8F03986E5E18.quest_subtitle: "Boss: Kraken"
 	quest.C69E8F03986E5E18.title: "Nerakyss, the Kraken"
 	quest.C6C70C9955851CC8.quest_desc: ["Visit the Smogstem Forest biome (The Undergarden). Nature's Compass can find it"]
@@ -1320,7 +1323,7 @@
 	quest.C9B4C6C0AE961F54.title: "Town Hall Level 3"
 	quest.C9D55F77C1B5DA1C.quest_desc: ["Find and step inside: Apotheosis Tower (Apotheosis). Explorer's Compass: search \"tower\""]
 	quest.C9D55F77C1B5DA1C.title: "Apotheosis Tower"
-	quest.C9DA72FEC3FDDBD8.quest_desc: ["Clear the Bronze Dungeon and defeat the Slider", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBronze Dungeon hidden inside Aether hills", "&6&lFight: &r&cOnly pickaxes hurt it.&r Step aside when it slides, then hit it while it is still. You must be inside the room", "&6&lBring: &rA good pickaxe (Zanite or diamond), Aether armor"]
+	quest.C9DA72FEC3FDDBD8.quest_desc: ["Clear the Bronze Dungeon and defeat the Slider", "", "&6&lNext: &rThe Valkyrie Queen", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rBronze Dungeon hidden inside Aether hills", "&6&lFight: &r&cOnly pickaxes hurt it.&r Step aside when it slides, then hit it while it is still. You must be inside the room", "&6&lBring: &rA good pickaxe (Zanite or diamond), Aether armor"]
 	quest.C9DA72FEC3FDDBD8.quest_subtitle: "Boss: Bronze Dungeon"
 	quest.C9DA72FEC3FDDBD8.title: "The Slider"
 	quest.C9E78BD19E0F51E8.quest_desc: ["Find and step inside: Pixie Village (Ice and Fire). Explorer's Compass: search \"pixie_village\""]
@@ -1335,7 +1338,7 @@
 	quest.CB31194C220472D1.title: "The First Balloon"
 	quest.CB5AA72A9AC6068E.quest_desc: ["Make a Roast Chicken (Farmer's Delight)"]
 	quest.CB5AA72A9AC6068E.title: "a Roast Chicken"
-	quest.CC7466B2CD9BEF39.quest_desc: ["Dwarf's Tyranny: find an underground Dwarf city. Earn reputation with quests and trade, and get your first Mythril Ingot", "Careful: attacking dwarves turns the whole city against you", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rDwarf cities are hidden deep underground. Mosstone walls are a good sign you are close", "&cNever attack a dwarf&r: the whole city turns hostile. Trade and do their quests to earn reputation"]
+	quest.CC7466B2CD9BEF39.quest_desc: ["Dwarf's Tyranny: find an underground Dwarf city. Earn reputation with quests and trade, and get your first Mythril Ingot", "Careful: attacking dwarves turns the whole city against you", "", "&6&lNext: &rThe Skeleton Dwarf King", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rDwarf cities are hidden deep underground. Mosstone walls are a good sign you are close", "&cNever attack a dwarf&r: the whole city turns hostile. Trade and do their quests to earn reputation"]
 	quest.CC7466B2CD9BEF39.quest_subtitle: "Find a dwarf city"
 	quest.CC7466B2CD9BEF39.title: "Down Where the Stone Sings"
 	quest.CC83C03ECEE29EB6.quest_desc: ["Craft a Diamond Glaive, a long-reach weapon"]
@@ -1344,7 +1347,7 @@
 	quest.CCD2E358BFABD8AA.quest_desc: ["Complete 30 of the 30 quests in this chapter"]
 	quest.CCD2E358BFABD8AA.quest_subtitle: "Milestone"
 	quest.CCD2E358BFABD8AA.title: "Bestiary: Legendary Beasts: 100%"
-	quest.CCE35C63274F5205.quest_desc: ["Deeper and Darker: open the portal in an Ancient City and step through to the Otherside", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rUse the Heart of the Deep (from the Warden) on the Reinforced Deepslate frame in the middle of an Ancient City"]
+	quest.CCE35C63274F5205.quest_desc: ["Deeper and Darker: open the portal in an Ancient City and step through to the Otherside", "", "&6&lNext: &rStalker", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rUse the Heart of the Deep (from the Warden) on the Reinforced Deepslate frame in the middle of an Ancient City"]
 	quest.CCE35C63274F5205.quest_subtitle: "The dimension behind the Ancient City"
 	quest.CCE35C63274F5205.title: "The Otherside"
 	quest.CCFCFA8811A292B1.quest_desc: ["Visit the Tundra biome (Biomes O' Plenty). Nature's Compass can find it"]
@@ -1374,7 +1377,7 @@
 	quest.D157E44275C08D74.title: "Piglin Brute"
 	quest.D185C07DCCD01C10.quest_desc: ["Find and step inside: Scorched Mines (When Dungeons Arise). Explorer's Compass: search \"scorched_mines\""]
 	quest.D185C07DCCD01C10.title: "Scorched Mines"
-	quest.D1C9709537CF3309.quest_desc: ["When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin"]
+	quest.D1C9709537CF3309.quest_desc: ["When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin", "", "&6&lNext: &rReceive Your Blessing"]
 	quest.D1C9709537CF3309.quest_subtitle: "Race, Class and Blessing"
 	quest.D1C9709537CF3309.title: "Choose Your Race"
 	quest.D1D38A93895BDBE3.quest_desc: ["Visit the Dwarven Federation (miners and smiths, always hungry)"]
@@ -1435,10 +1438,10 @@
 	quest.D92F703EDFB61287.title: "Revenant"
 	quest.D9DCCC08C7E46BE1.quest_desc: ["Find and step inside: Kobold Den (Kobolds). Explorer's Compass: search \"kobold_den\""]
 	quest.D9DCCC08C7E46BE1.title: "Kobold Den"
-	quest.DA4BC12F54B4CC03.quest_desc: ["A giant gauntlet of the Nether. Defeat it and collect its Blazing Eye", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSealed arena deep in the Nether (Y 15-40), often under the lava sea. Dig in around Y 20", "&6&lStart: &rBreak the Ancient Carved Blackstone on the pillar in the middle", "&6&lFight: &r&cOnly the eye in its palm takes damage&r, and it closes when it punches. It heals fully in under a minute, so do not leave mid-fight", "&6&lBring: &rGood armor, Fire Resistance, a bow for the eye"]
+	quest.DA4BC12F54B4CC03.quest_desc: ["A giant gauntlet of the Nether. Defeat it and collect its Blazing Eye", "", "&6&lNext: &rIgnis, the Flame Knight", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSealed arena deep in the Nether (Y 15-40), often under the lava sea. Dig in around Y 20", "&6&lStart: &rBreak the Ancient Carved Blackstone on the pillar in the middle", "&6&lFight: &r&cOnly the eye in its palm takes damage&r, and it closes when it punches. It heals fully in under a minute, so do not leave mid-fight", "&6&lBring: &rGood armor, Fire Resistance, a bow for the eye"]
 	quest.DA4BC12F54B4CC03.quest_subtitle: "Boss: Gauntlet"
 	quest.DA4BC12F54B4CC03.title: "Gauntlet"
-	quest.DA94C940B2A5F7F1.quest_desc: ["The oldest dangers sleep underground. Bring torches", "{@pagebreak}", "&6&lAct 3: Boss Guide&r", "&eNeeded for the act:&r the Skeleton Dwarf King, the Forgotten Guardian, the Stalker (after the Warden) and the Void Blossom", "&7Optional:&r the Ancient Remnant and Maledictus. They are end-game Cataclysm bosses, so skip them for now (Act 6 needs Maledictus)", "", "&6&lSuggested order&r", "1. Skeleton Dwarf King  2. Forgotten Guardian  3. Void Blossom  4. Warden  5. Stalker", "", "&6&lGear&r", "Mythril (from the dwarves) or diamond armor, a bow, torches, Night Vision, blocks", "", "&6&lLocators&r", "Reward: a Void Lily (plant it, the pollen points to the Void Blossom), an Eye of Desert and an Eye of Curse"]
+	quest.DA94C940B2A5F7F1.quest_desc: ["The oldest dangers sleep underground. Bring torches", "", "&6&lNext: &rDown Where the Stone Sings", "{@pagebreak}", "&6&lAct 3: Boss Guide&r", "&eNeeded for the act:&r the Skeleton Dwarf King, the Forgotten Guardian, the Stalker (after the Warden) and the Void Blossom", "&7Optional:&r the Ancient Remnant and Maledictus. They are end-game Cataclysm bosses, so skip them for now (Maledictus is part of Act 5)", "", "&6&lSuggested order&r", "1. Skeleton Dwarf King  2. Forgotten Guardian  3. Void Blossom  4. Warden  5. Stalker. The quests open in this order", "", "&6&lGear&r", "Mythril (from the dwarves) or diamond armor, a bow, torches, Night Vision, blocks", "", "&6&lLocators&r", "Reward: a Void Lily (plant it, the pollen points to the Void Blossom), an Eye of Desert and an Eye of Curse"]
 	quest.DA94C940B2A5F7F1.quest_subtitle: "Start of Act 3"
 	quest.DA94C940B2A5F7F1.title: "Downward"
 	quest.DABCD2971141D1C0.quest_desc: ["Price: 3 Cogs", "&7Repeatable: buy as often as you like&r"]
@@ -1447,7 +1450,7 @@
 	quest.DB06EB63A608BB47.quest_desc: ["Craft a Hunter Table to level up as a hunter"]
 	quest.DB06EB63A608BB47.quest_subtitle: "Hunter Table"
 	quest.DB06EB63A608BB47.title: "The Hunter Table"
-	quest.DB5C667C0ACD8788.quest_desc: ["The Stalker hunts by sound. Defeat it", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rIn the Otherside: Stalkers burst out of fake Ancient Vases. Break vases inside temples and be ready", "&6&lFight: &rIt hunts by sound: fight it in a tight space and keep hitting it, do not run around making noise", "&6&lBring: &rDiamond armor, healing, a strong melee weapon"]
+	quest.DB5C667C0ACD8788.quest_desc: ["The Stalker hunts by sound. Defeat it", "", "&6&lNext: &rMaster of the Deep", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rIn the Otherside: Stalkers burst out of fake Ancient Vases. Break vases inside temples and be ready", "&6&lFight: &rIt hunts by sound: fight it in a tight space and keep hitting it, do not run around making noise", "&6&lBring: &rDiamond armor, healing, a strong melee weapon"]
 	quest.DB5C667C0ACD8788.quest_subtitle: "Boss: Stalker"
 	quest.DB5C667C0ACD8788.title: "Stalker"
 	quest.DB76451646EB173F.quest_desc: ["Visit the Cherry Grove biome (Minecraft). Nature's Compass can find it"]
@@ -1500,7 +1503,7 @@
 	quest.E0BFEAA8BC8072A2.title: "Slayer of All Beasts"
 	quest.E0DFC13997349031.quest_desc: ["Find and step inside: Wishing Well (When Dungeons Arise). Explorer's Compass: search \"wishing_well\""]
 	quest.E0DFC13997349031.title: "Wishing Well"
-	quest.E13D6BCA93047A24.quest_desc: ["Clear the Silver Dungeon and defeat the Valkyrie Queen", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSilver Dungeon on a large Aether cloud island", "&6&lStart: &rKill Valkyries in the dungeon for 10 Victory Medals, then talk to the Queen", "&6&lFight: &rHard-hitting melee: full Zanite armor or better and healing", "&6&lBring: &rZanite or diamond armor, healing, a strong sword"]
+	quest.E13D6BCA93047A24.quest_desc: ["Clear the Silver Dungeon and defeat the Valkyrie Queen", "", "&6&lNext: &rThe Sun Spirit", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSilver Dungeon on a large Aether cloud island", "&6&lStart: &rKill Valkyries in the dungeon for 10 Victory Medals, then talk to the Queen", "&6&lFight: &rHard-hitting melee: full Zanite armor or better and healing", "&6&lBring: &rZanite or diamond armor, healing, a strong sword"]
 	quest.E13D6BCA93047A24.quest_subtitle: "Boss: Silver Dungeon"
 	quest.E13D6BCA93047A24.title: "The Valkyrie Queen"
 	quest.E18070B3736DDF1F.quest_desc: ["Defeat Eel (Aquamirae)"]
@@ -1545,7 +1548,7 @@
 	quest.E84503082EEAE005.quest_desc: ["Kill 20 Zombies", "&7Repeatable: hand in again as often as you like&r"]
 	quest.E84503082EEAE005.quest_subtitle: "Repeatable"
 	quest.E84503082EEAE005.title: "Bounty: Zombies"
-	quest.E897477B5EAAF379.quest_desc: ["Mutant Monsters: defeat a Mutant Zombie", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rMutant Zombies replace a small share of normal night spawns. Roam open ground at night", "&6&lFight: &rIt slams the ground: jump or step back when it raises its arms", "&cIt gets back up after \"dying\"!&r Set the body on fire (Flint and Steel) while it lies down to finish it for good", "&6&lBring: &rFlint and Steel, a shield, Smite on your sword helps (undead)"]
+	quest.E897477B5EAAF379.quest_desc: ["Mutant Monsters: defeat a Mutant Zombie", "", "&6&lNext: &rExplorer's Compass", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rMutant Zombies replace a small share of normal night spawns. Roam open ground at night", "&6&lFight: &rIt slams the ground: jump or step back when it raises its arms", "&cIt gets back up after \"dying\"!&r Set the body on fire (Flint and Steel) while it lies down to finish it for good", "&6&lBring: &rFlint and Steel, a shield, Smite on your sword helps (undead)"]
 	quest.E897477B5EAAF379.quest_subtitle: "Boss: Mutant Zombie"
 	quest.E897477B5EAAF379.title: "Something Bigger"
 	quest.E8E23EAB85B62768.quest_desc: ["Visit the Crimson Forest biome (Minecraft). Nature's Compass can find it"]
@@ -1564,7 +1567,7 @@
 	quest.EABA2381F2E6C55B.quest_desc: ["Cataclysm: Spellbooks: a spell book drawn from the power of Ignis"]
 	quest.EABA2381F2E6C55B.quest_subtitle: "Cataclysm: Spellbooks"
 	quest.EABA2381F2E6C55B.title: "The Ignis Spell Book"
-	quest.EB04978EC8BD4A29.quest_desc: ["Better Combat lets you chain combos, and each weapon type has its own moves", "Epic Knights, Simply Swords and Iron's Spells give you the tools. Press the checkmark to join the guild", "{@pagebreak}", "&6&lAct 1 suggested order&r", "1. Mutant Zombie (easiest, but bring Flint and Steel)  2. Supreme Bonescaller  3. Ferrous Wroughtnaut", "&6&lGear&r", "Iron armor + a shield is enough. Epic Knights steel weapons are a nice upgrade"]
+	quest.EB04978EC8BD4A29.quest_desc: ["Better Combat lets you chain combos, and each weapon type has its own moves", "Epic Knights, Simply Swords and Iron's Spells give you the tools. Press the checkmark to join the guild", "", "&6&lNext: &rNight of Chaos", "{@pagebreak}", "&6&lAct 1 order&r", "1. Supreme Bonescaller  2. Mutant Zombie (bring Flint and Steel)  3. Ferrous Wroughtnaut. Each one opens when the one before it is down", "&6&lGear&r", "Iron armor + a shield is enough. Epic Knights steel weapons are a nice upgrade"]
 	quest.EB04978EC8BD4A29.quest_subtitle: "Combos and weapons"
 	quest.EB04978EC8BD4A29.title: "The Hunters' Guild"
 	quest.EB51D6ECD96FB7EB.quest_desc: ["Defeat 3 Shattered (Deeper and Darker)"]
@@ -1572,7 +1575,7 @@
 	quest.EB63EBE14D931512.quest_desc: ["K skills, Z X C Y race skills, U Recruits commands, N drink blood (vampires), G dodge roll, J summon familiar", "If two keys clash, open Options > Controls > Key Binds and press Reset"]
 	quest.EB63EBE14D931512.quest_subtitle: "Default key bindings"
 	quest.EB63EBE14D931512.title: "Useful Keys"
-	quest.EBABCC7FBF27056F.quest_desc: ["Build a portal of Stone Bricks and light it with a Catalyst to enter the Undergarden", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rPortal: a frame of Stone Bricks (like a Nether portal) lit with a Catalyst (see JEI for the Catalyst recipe)"]
+	quest.EBABCC7FBF27056F.quest_desc: ["Build a portal of Stone Bricks and light it with a Catalyst to enter the Undergarden", "", "&6&lNext: &rThe Forgotten Guardian", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lStart: &rPortal: a frame of Stone Bricks (like a Nether portal) lit with a Catalyst (see JEI for the Catalyst recipe)"]
 	quest.EBABCC7FBF27056F.quest_subtitle: "The underground dimension"
 	quest.EBABCC7FBF27056F.title: "The Undergarden"
 	quest.EBBCDABCB144682E.quest_desc: ["A stake kills a weakened vampire in one hit"]
@@ -1619,7 +1622,7 @@
 	quest.EEF2644DF911AC3A.title: "Venomite"
 	quest.F1671A0931423FE6.quest_desc: ["Visit the Maple Woods biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.F1671A0931423FE6.title: "Maple Woods"
-	quest.F18F6924EE8E5EB6.quest_desc: ["An ancient boss of the snow. Defeat it and collect its Ancient Anima", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional (not needed to finish the act)&r", "&6&lWhere: &rLich Tower on the surface of cold biomes. &aThrow a Soul Star (quest reward of \"Beyond the Roads\")&r: it flies toward the nearest tower and never breaks", "&6&lStart: &rLight the altars at the top with 4 Soul Stars", "&6&lFight: &rIt keeps 15-30 blocks away and throws exploding comets. Use a bow, keep moving", "&6&lBring: &rBow + lots of arrows, Fire Resistance"]
+	quest.F18F6924EE8E5EB6.quest_desc: ["An ancient boss of the snow. Defeat it and collect its Ancient Anima", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&7Optional (not needed to finish the act)&r", "&6&lWhere: &rLich Tower on the surface of cold biomes. &aThrow a Soul Star (quest reward of \"Beyond the Roads\")&r: it flies toward the nearest tower and never breaks", "&6&lStart: &rLight the altars at the top with 4 Soul Stars", "&6&lFight: &rIt keeps 15-30 blocks away and throws exploding comets. Use a bow, keep moving", "&6&lBring: &rBow + lots of arrows, Fire Resistance"]
 	quest.F18F6924EE8E5EB6.quest_subtitle: "Optional boss: Night Lich"
 	quest.F18F6924EE8E5EB6.title: "Night Lich"
 	quest.F1E820385FD4BAFB.quest_desc: ["Find and step inside: Mechanical Nest (When Dungeons Arise). Explorer's Compass: search \"mechanical_nest\""]
@@ -1662,7 +1665,7 @@
 	quest.F84B1D5E0A13F897.quest_desc: ["Complete 20 of the 40 quests in this chapter"]
 	quest.F84B1D5E0A13F897.quest_subtitle: "Milestone"
 	quest.F84B1D5E0A13F897.title: "Biome Explorer: The Overworld: 50%"
-	quest.F9050359B39FE77B.quest_desc: ["Clear the Gold Dungeon and defeat the Sun Spirit", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rGold Dungeon on a floating island (use the Silver Key loot route)", "&6&lFight: &r&cNormal hits do nothing.&r Hit one of its Ice Crystals back at it: it freezes for a few seconds, then attack it. Each freeze spawns a Fire Minion", "&6&lBring: &rFire Resistance potions, Gravitite or Zanite armor"]
+	quest.F9050359B39FE77B.quest_desc: ["Clear the Gold Dungeon and defeat the Sun Spirit", "", "&6&lNext: &rHelvar, the Underworld Knight", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rGold Dungeon on a floating island (use the Silver Key loot route)", "&6&lFight: &r&cNormal hits do nothing.&r Hit one of its Ice Crystals back at it: it freezes for a few seconds, then attack it. Each freeze spawns a Fire Minion", "&6&lBring: &rFire Resistance potions, Gravitite or Zanite armor"]
 	quest.F9050359B39FE77B.quest_subtitle: "Boss: Gold Dungeon"
 	quest.F9050359B39FE77B.title: "The Sun Spirit"
 	quest.F92C52AF713DFC7C.quest_desc: ["Find and step inside: Bandit Towers (When Dungeons Arise). Explorer's Compass: search \"bandit_towers\""]
@@ -1681,7 +1684,7 @@
 	quest.FAC6D8DA2D029C8A.quest_desc: ["Visit the Glowing Grotto biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.FAC6D8DA2D029C8A.title: "Glowing Grotto"
 	quest.FB51DD751CAA8B72.quest_desc: ["Own Dragonsteel of all three elements"]
-	quest.FB51DD751CAA8B72.quest_subtitle: "End of Act 5"
+	quest.FB51DD751CAA8B72.quest_subtitle: "End of the dragon hunt"
 	quest.FB51DD751CAA8B72.title: "Dragon Conqueror"
 	quest.FBA17781427DE7D3.quest_desc: ["Visit the Pumpkin Patch biome (Biomes O' Plenty). Nature's Compass can find it"]
 	quest.FBA17781427DE7D3.title: "Pumpkin Patch"
@@ -1704,7 +1707,7 @@
 	quest.FF1CE16BF6B635A5.title: "Ruins: When Dungeons Arise: 50%"
 	quest.FF53EEA0A944C769.quest_desc: ["Make Vegetable Soup (Farmer's Delight)"]
 	quest.FF53EEA0A944C769.title: "Vegetable Soup"
-	quest.FF7D96A9AEA1E344.quest_desc: ["Other dimensions are sealed until you finish the Act before them: the Undergarden and the Otherside after Act 2, the Nether and the Aether after Act 3, space after Act 4 and the End after Act 5"]
+	quest.FF7D96A9AEA1E344.quest_desc: ["Other dimensions are sealed until you finish the Act before them: the Undergarden and the Otherside after Act 2, the Nether and the Aether after Act 3, space and the End after Act 4"]
 	quest.FF7D96A9AEA1E344.quest_subtitle: "Portals open with the story"
 	quest.FF7D96A9AEA1E344.title: "Sealed Worlds"
 	quest.FFF6C0AF42CDACFC.quest_desc: ["Heats up a Basin"]

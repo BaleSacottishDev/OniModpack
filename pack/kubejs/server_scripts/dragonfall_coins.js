@@ -85,8 +85,8 @@ const DF_BOSS_COINS = {
   4
  ],
  "cataclysm:maledictus": [
-  "cog",
-  3
+  "crown",
+  1
  ],
  "cataclysm:netherite_monstrosity": [
   "cog",

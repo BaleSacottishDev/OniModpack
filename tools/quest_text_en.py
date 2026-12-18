@@ -25,9 +25,9 @@ SUB = {
  'helvar': 'Boss: Underworld Knight', 'ashlord': 'Boss: Infernal Dragon', 'gauntlet': 'Boss: Gauntlet', 'ignis': 'Boss: Ignis',
  'wither': 'Boss: Wither', 'wildfire': 'Optional boss: Wildfire', 'act4_done': 'End of Act 4',
  # Act 5
- 'dragon_intro': 'Start of Act 5', 'dragon_book': 'Dragonskin Spell Book', 'dragon_done': 'End of Act 5',
+ 'dragon_intro': 'Optional, any time', 'dragon_book': 'Dragonskin Spell Book', 'dragon_done': 'End of the dragon hunt',
  # Act 6
- 'hunt_end_intro': 'Start of Act 6', 'pumpkinhead': 'Boss: Lord Pumpkinhead', 'doppelganger': 'Boss: Dark Doppelganger',
+ 'hunt_end_intro': 'Start of Act 5', 'pumpkinhead': 'Boss: Lord Pumpkinhead', 'doppelganger': 'Boss: Dark Doppelganger',
  'harbinger': 'Boss: Harbinger', 'leviathan': 'Boss: Leviathan', 'scylla': 'Boss: Scylla', 'ender_dragon': 'Boss: Ender Dragon',
  'ender_guardian': 'Boss: Ender Guardian', 'obsidilith': 'Optional boss: Obsidilith', 'slayer': 'End of the main story',
  # Kingdom 1-7

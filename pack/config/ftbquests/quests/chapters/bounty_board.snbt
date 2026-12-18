@@ -184,7 +184,7 @@
 			x: 12.0d
 			y: 0.0d
 			can_repeat: true
-			dependencies: ["DDCC345A42CF97F5", "FB51DD751CAA8B72"]
+			dependencies: ["DDCC345A42CF97F5", "B90779FD8B55AFD7"]
 			tasks: [{ id: "1CCEBAC803624401", type: "kill", entity: "minecraft:shulker", value: 5L }]
 			rewards: [{ id: "764E30F8F67540DA", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}

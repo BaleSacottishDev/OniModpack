@@ -88,7 +88,9 @@
 
 ## เส้นทางเควส (v0.8.0): ผจญภัยเป็นหลัก + อาณาจักรเป็นเควสเสริม (FTB Quests, 168 เควส)
 
-**เส้นทางหลัก = 6 องก์ผจญภัยและปราบบอส** แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
+**เส้นทางหลัก = 5 องก์ผจญภัยและปราบบอส** แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
+
+ตั้งแต่ v0.16.0 แต่ละองก์เป็นเส้นเดียว: บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า (ลำดับอยู่ใน `tools/quest_linear.py`) บอสเสริมเป็นเควสข้างไม่บังคับ สมุดเควสแบ่งหัวกลุ่ม ต้นเกม (องก์ 1-2) / กลางเกม (องก์ 3-4) / เลทเกม (องก์ 5 + ล่ามังกร) การล่ามังกรเป็นบทไม่บังคับที่เปิดตั้งแต่เริ่มเกม และ End เปิดหลังจบองก์ 4
 
 | องก์ | ธีม | บอส/เป้าหมายหลัก |
 |---|---|---|
@@ -96,8 +98,8 @@
 | 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | Umvuthi, Frostmaw, Skor the Yeti, Sirok the Sandworm, Kraken, Captain Cornelia, Night Lich |
 | 3. The Deep Below | เมืองคนแคระ (Dwarf's Tyranny), Undergarden, Deep Dark, Otherside | Skeleton Dwarf King, Forgotten Guardian, Warden, Stalker, Void Blossom, Maledictus |
 | 4. Fire and Sky | Aether และ Nether | Slider, Valkyrie Queen, Sun Spirit, Eye of the Storm, Ignis, Helvar, Ashlord, Wither |
-| 5. The Dragon Hunt | Ice and Fire | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
-| 6. The End of Days | บอสสุดท้าย | Harbinger, Leviathan, Scylla, Ender Dragon, Ender Guardian, Lord Pumpkinhead, Dark Doppelganger |
+| (ไม่บังคับ) The Dragon Hunt | Ice and Fire | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
+| 5. The End of Days | บอสสุดท้าย | Lord Pumpkinhead, Dark Doppelganger, Harbinger, Leviathan, Scylla, Maledictus, Ender Dragon, Ender Guardian |
 
 **เควสเสริม (ไม่บังคับ)**
 - **Kingdom 1–7**: สายสร้างอาณาจักรเดิม (MineColonies → Create → ทองเหลือง/เวท → รถไฟ → เรือเหาะ → ไฟฟ้า → อวกาศ) ยังต่อกันเป็นสายของตัวเอง เปิดได้ตั้งแต่จบเควสแรก

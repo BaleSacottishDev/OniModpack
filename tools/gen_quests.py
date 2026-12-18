@@ -27,7 +27,14 @@ def S(st): return ('structure', st)      # be inside a structure (or '#tag')
 def ST(stat, n): return ('stat', stat, n)  # vanilla statistic, e.g. ST('minecraft:jump', 100)
 def A(adv): return ('advancement', adv)
 
-def task_snbt(t, tid, consume=False):
+# FTB Quests Entity Visualization (PLAN-20261218-03 adds the mod): a boss kill task shows the boss as the quest icon.
+# Only written once the mod is in mods.csv, so the quest files do not carry fields nothing reads.
+ENTITY_VIS = any(l.split(',')[1:2] == ['ftb-quests-entity-visualization']
+                 for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mods.csv'), encoding='utf-8'))
+
+def task_snbt(t, tid, consume=False, boss_icon=False):
+    if t[0] == 'kill' and boss_icon and ENTITY_VIS:
+        return '{ id: %s, type: "kill", entity: %s, value: %dL, entity_vis_use_as_quest_icon: true }' % (s(tid), s(t[1]), t[2])
     if t[0] == 'item':
         return '{ id: %s, type: "item", item: %s, count: %dL%s }' % (s(tid), item(t[1]), t[2], ', consume_items: true' if consume else '')
     if t[0] == 'kill':
@@ -76,7 +83,7 @@ def TH(level):  # MineColonies Town Hall level gate (checked by the player)
               'The kingdom must grow alongside its technology: the next kingdom chapter opens once this quest is done'], [C()], [LV(level * 2)])
 
 # =====================================================================================
-# MAIN STORY: adventure and boss hunting. Six acts, each opens when the previous act's
+# MAIN STORY: adventure and boss hunting. Five acts in a fixed boss order (tools/quest_linear.py) plus the optional dragon hunt, each opens when the previous act's
 # final (hexagon) quest is done. Kingdom building (MineColonies, Create, space) is a
 # separate optional side line further down.
 # Quest ids come from the quest keys, so existing keys were kept to preserve progress.
@@ -219,7 +226,7 @@ CHAPTERS = [
 
 # ---- act 5: dragons (three parallel hunts) ----
 dq = [Q('dragon_intro', 'Dragon Hunting Season', 'iceandfire:dragon_seeker',
-        ['Now you are ready for the real dragons. Time to take back the sky', 'Hunt the three elemental dragons and forge Dragonsteel'], [C()], [XP(200)], [], 0, 0, 'gear')]
+        ['Dragons rule the sky over most of the world. Whenever you feel ready, take it back', 'Hunt the three elemental dragons and forge Dragonsteel'], [C()], [XP(200)], [], 0, 0, 'gear')]
 for i, (el, th, scale, biome) in enumerate([('fire', 'Fire', 'red', 'deserts and hot grasslands'), ('ice', 'Ice', 'white', 'snowy lands'), ('lightning', 'Lightning', 'electric', 'badlands and savannas')]):
     y = (i - 1) * 3
     p = el + '_'
@@ -238,9 +245,9 @@ dq.append(Q('dragon_book', 'Dragonskin Spell Book', 'irons_spellbooks:dragonskin
 dq.append(Q('dragon_done', 'Dragon Conqueror', 'iceandfire:dragonsteel_fire_block', ['Own Dragonsteel of all three elements'],
             [I('iceandfire:dragonsteel_fire_ingot', 8), I('iceandfire:dragonsteel_ice_ingot', 8), I('iceandfire:dragonsteel_lightning_ingot', 8)],
             [LV(15)], ['fire_steel', 'ice_steel', 'lightning_steel'], 8, 0, 'hexagon'))
-CHAPTERS.append(act('era6_dragons', 'Act 5: The Dragon Hunt', 'iceandfire:dragon_skull_fire', 'Ice and Fire: defeat the three elemental dragons', dq, 'dragon_done'))
+CHAPTERS.append(act('era6_dragons', 'The Dragon Hunt (Optional)', 'iceandfire:dragon_skull_fire', 'Ice and Fire: defeat the three elemental dragons', dq, 'dragon_done'))
 
-CHAPTERS.append(act('boss_hunt', 'Act 6: The End of Days', 'cataclysm:witherite_ingot', 'The final bosses: Cataclysm, the End and your own shadow', [
+CHAPTERS.append(act('boss_hunt', 'Act 5: The End of Days', 'cataclysm:witherite_ingot', 'The final bosses: Cataclysm, the End and your own shadow', [
   Q('hunt_end_intro', 'The Last Hunt', 'minecraft:ender_eye', ['Only the greatest threats remain. Each one guards a legendary reward'], [C()], [XP(300)], [], 0, 0, 'gear'),
   Q('pumpkinhead', 'Lord Pumpkinhead', 'minecraft:jack_o_lantern', ['Defeat Lord Pumpkinhead, king of Halloween night'],
     [K('born_in_chaos_v1:lord_pumpkinhead')], [LV(8)], ['hunt_end_intro'], 2, -4),
@@ -483,6 +490,23 @@ SIDES = [FACTIONS, ARMORY, NIGHT]
 import boss_guide  # in-game boss guide pages + locator rewards (tools/boss_guide.py)
 boss_guide.apply(CHAPTERS)
 
+# ---- linear main story (PLAN-20261218-05): one chain per act, the dragon hunt is an optional chapter open from the start ----
+import quest_linear
+_by_file = quest_linear.apply(CHAPTERS)
+_dragons = _by_file['era6_dragons']
+_dragons.update(chain=None, side=True, econ_main=True,
+                sub='Ice and Fire: slay the three dragon kinds whenever you feel ready')
+for _f, (_en, _th) in quest_linear.READY.items():
+    _by_file[_f]['hud_title'] = _by_file[_f]['title']
+    _by_file[_f]['title'] += ' | ' + _en
+    _by_file[_f]['ready_th'] = _th
+for _f in list(quest_linear.LINE) + ['era6_dragons']:  # boss quests of the story chapters show the boss as their icon
+    for _q in _by_file[_f]['quests']:
+        if any(_t[0] == 'kill' and _t[2] == 1 for _t in _q['tasks']): _q['boss_icon'] = True
+for _f, _g in (('act1_wanderer', 'early'), ('act2_wilds', 'early'), ('act3_depths', 'mid'), ('act4_fire_sky', 'mid'),
+               ('boss_hunt', 'late'), ('era6_dragons', 'late')):
+    _by_file[_f]['group'] = _g
+
 # =====================================================================================
 # ECONOMY AND SKILLS (Ascendra-style, v0.10.0)
 # New rewards are only ever APPENDED to a quest's reward list: reward ids come from their position,
@@ -490,12 +514,13 @@ boss_guide.apply(CHAPTERS)
 # the new coin/skill rewards on quests they already finished.
 # =====================================================================================
 MAIN_ACTS = [c for c in CHAPTERS if c.get('chain') == 'main']
+COIN_ACTS = [c for c in CHAPTERS if c.get('chain') == 'main' or c.get('econ_main')]  # the dragon hunt keeps its act 5 payouts
 ACT_BOSS_COINS = [('cog', 1), ('cog', 2), ('cog', 3), ('cog', 4), ('cog', 6), ('crown', 1)]  # coins a boss drops, per act
 
 def add_economy():
     finals = {c['final'] for c in CHAPTERS if c.get('final')}
     for ch in CHAPTERS + SIDES:
-        main = ch.get('chain') == 'main'
+        main = ch.get('chain') == 'main' or ch.get('econ_main')
         for q in ch['quests']:
             if q['key'] == 'path':  # the Blessing quest has its own rewards
                 continue
@@ -516,7 +541,7 @@ add_economy()
 
 # coins dropped by every main-story boss (KubeJS, pack/kubejs/server_scripts/dragonfall_coins.js)
 BOSS_COINS = {}
-for ai, ch in enumerate(MAIN_ACTS):
+for ai, ch in enumerate(COIN_ACTS):
     for q in ch['quests']:
         if any(r[0] == 'levels' for r in q['rewards']):
             for tk in q['tasks']:
@@ -553,7 +578,7 @@ BOUNTY = dict(file='bounty_board', title='Bounty Board', icon='minecraft:writabl
   bounty('wither_skeletons', 'Bounty: Wither Skeletons', 'minecraft:wither_skeleton_skull', ['Kill 10 Wither Skeletons'],
          [K('minecraft:wither_skeleton', 10)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, 0),
   bounty('ghasts', 'Bounty: Ghasts', 'minecraft:ghast_tear', ['Kill 5 Ghasts'], [K('minecraft:ghast', 5)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, 1),
-  bounty('shulkers', 'Bounty: Shulkers', 'minecraft:shulker_shell', ['Kill 5 Shulkers'], [K('minecraft:shulker', 5)], [('cog', 3)], ['bounty_intro', 'dragon_done'], 12, 0),
+  bounty('shulkers', 'Bounty: Shulkers', 'minecraft:shulker_shell', ['Kill 5 Shulkers'], [K('minecraft:shulker', 5)], [('cog', 3)], ['bounty_intro', 'act4_done'], 12, 0),
  ])
 
 # ---- side chapter: market (repeatable, costs coins) ----
@@ -648,7 +673,7 @@ import quest_chapters_new
 SIDES = SIDES + quest_chapters_new.build(Q, C, I, K, A, B, S, XP, LV, IT)
 CHAPTERS.insert(0, quest_chapters_new.build_guide(Q, C, I, XP, IT))  # Start Here, first in the book (not part of the act chain)
 
-GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('kingdom', 'Kingdom (Optional)')]
+GROUPS = [('early', 'Early Game'), ('mid', 'Mid Game'), ('late', 'Late Game'), ('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('kingdom', 'Kingdom (Optional)')]
 FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'
 for c in KINGDOM: c['group'] = 'kingdom'
 
@@ -657,7 +682,7 @@ DIM_LOCKS = [  # (dimension id or 'namespace:*', quest key that opens it)
  ('undergarden:undergarden', 'act2_done'), ('deeperdarker:otherside', 'act2_done'),
  ('minecraft:the_nether', 'act3_done'), ('aether:the_aether', 'act3_done'),
  ('creatingspace:*', 'act4_done'),
- ('minecraft:the_end', 'dragon_done'),
+ ('minecraft:the_end', 'act4_done'),
 ]
 
 import quest_text_en           # English subtitles of quests that do not set sub= inline
@@ -667,7 +692,7 @@ import boss_guide_th          # Thai boss guide pages
 class Lang:
     """FTB Quests translation tables: quests/lang/<locale>.snbt, keys '<object type>.<hex id>.<field>'."""
     def __init__(self):
-        self.en, self.th, self.th_quests = {}, {}, 0
+        self.en, self.th, self.th_quests, self.titles = {}, {}, 0, {}
     def add(self, kind, oid, field, en, th=None):
         k = '%s.%s.%s' % (kind, oid, field)
         self.en[k] = en
@@ -678,9 +703,19 @@ class Lang:
         self.add('quest', oid, 'title', q['title'], th and th.get('t'))
         if q.get('sub'): self.add('quest', oid, 'quest_subtitle', q['sub'], th and th.get('s'))
         if q['desc']:
-            thd = None
+            thd, nxt = None, q.get('next') and self.titles.get(q['next'])
+            if nxt:  # main line: point at the next step (before the boss guide pages)
+                en = list(q['desc'])
+                at = en.index('{@pagebreak}') if '{@pagebreak}' in en else len(en)
+                q = dict(q, desc=en[:at] + ['', '&6&lNext: &r' + nxt[0]] + en[at:])
+            elif q.get('optional'):
+                en = list(q['desc'])
+                at = en.index('{@pagebreak}') if '{@pagebreak}' in en else len(en)
+                q = dict(q, desc=en[:at] + ['', '&7Optional: the main story does not need this quest&r'] + en[at:])
             if th and th.get('d'):
                 thd = list(th['d'])
+                if nxt: thd += ['', '&6&lถัดไป: &r' + (nxt[1] or nxt[0])]
+                elif q.get('optional'): thd += ['', '&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r']
                 extra = boss_guide_th.extra(q['key'])
                 if extra: thd += ['{@pagebreak}'] + extra
             self.add('quest', oid, 'quest_desc', list(q['desc']), thd)
@@ -708,6 +743,10 @@ def write():
         f.write('{\n\tchapter_groups: [\n%s\n\t]\n}\n' % '\n'.join(
             '\t\t{ id: %s }' % s(qid('group', g)) for g, title in GROUPS))
     lang = Lang()
+    for ch in CHAPTERS + SIDES:  # quest key -> (English title, Thai title), for the "Next:" line of main-line quests
+        for q in ch['quests']:
+            th = q.get('th') or TT.QUESTS.get(q['key']) or TT.auto(q)
+            lang.titles[q['key']] = (q['title'], th and th.get('t'))
     lang.add('file', '0000000000000001', 'title', 'Dragonfall Kingdom', TT.FILE_TITLE)
     for g, title in GROUPS:
         lang.add('chapter_group', qid('group', g), 'title', title, TT.GROUPS.get(g))
@@ -719,7 +758,7 @@ def write():
                  '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
                  '\tquests: [']
         cid, cth = qid('chapter', ch['file']), TT.CHAPTERS.get(ch['file']) or ch.get('th') or (None, None)
-        lang.add('chapter', cid, 'title', ch['title'], cth[0])
+        lang.add('chapter', cid, 'title', ch['title'], cth[0] and cth[0] + (' | ' + ch['ready_th'] if ch.get('ready_th') else ''))
         lang.add('chapter', cid, 'chapter_subtitle', [ch['sub']], [cth[1]] if cth[1] else None)
         for q in ch['quests']:
             for d in q['deps']:
@@ -737,7 +776,7 @@ def write():
             if q.get('hide_lines'): ql.append('\t\t\thide_dependency_lines: true')
             lang.quest(q)
             ql.append('\t\t\tdependencies: [%s]' % ', '.join(s(d) for d in deps))
-            ql.append('\t\t\ttasks: [%s]' % ', '.join(task_snbt(t, qid('task', q['key'], str(n)), q.get('consume', False)) for n, t in enumerate(q['tasks'])))
+            ql.append('\t\t\ttasks: [%s]' % ', '.join(task_snbt(t, qid('task', q['key'], str(n)), q.get('consume', False), boss_icon=q.get('boss_icon') and t[2] == 1) for n, t in enumerate(q['tasks'])))
             ql.append('\t\t\trewards: [%s]' % ', '.join(reward_snbt(r, qid('reward', q['key'], str(n))) for n, r in enumerate(q['rewards'])))
             ql.append('\t\t}')
             lines += ql
@@ -872,7 +911,7 @@ def write_hud_acts():
     """Act list for the on-screen HUD (pack/kubejs/client_scripts/dragonfall_hud.js): the player's act is the first
     main-story act whose final quest the team has not finished yet."""
     import json
-    acts = [[qid('quest', ch['final']), ch['title']] for ch in MAIN_ACTS]
+    acts = [[qid('quest', ch['final']), ch.get('hud_title') or ch['title']] for ch in MAIN_ACTS]
     os.makedirs(KJS_CLIENT, exist_ok=True)
     with open(os.path.join(KJS_CLIENT, 'dragonfall_acts.js'), 'w', encoding='utf-8') as f:
         f.write('// GENERATED by tools/gen_quests.py (write_hud_acts) - do not edit by hand.\n'
