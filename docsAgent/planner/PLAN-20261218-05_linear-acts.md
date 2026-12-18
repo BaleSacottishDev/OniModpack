@@ -1,4 +1,4 @@
-# PLAN-20261218-04: Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's High Fantasy
+# PLAN-20261218-05: Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's High Fantasy
 
 สถานะ: draft
 วันที่: 2026-12-18
