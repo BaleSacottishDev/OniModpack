@@ -4,7 +4,7 @@
 วันที่: 2026-12-18
 ผู้ขอ: Sacottish (คุยในเธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey" แล้วส่งต่อมาเธรดเควส)
 branch: ต่อจาก PR #29 (`claude/project-thread-i777hq`) หลัง PR #29 merge เข้า `dev/sacottish` แล้วจะแตก branch `claude/**` ใหม่จาก `dev/sacottish` แล้วเปิด PR กลับเข้าไป
-เวอร์ชันเป้าหมาย: 0.16.0 (เปลี่ยนโครงสมุดเควสใหญ่ จึงเป็น minor)
+เวอร์ชันเป้าหมาย: 0.17.0 (ต่อจาก PLAN-20261218-04 ที่เป็น 0.16.0)
 อ้างอิง: [`docsAgent/context/IDEA-20261218_quest-phases-kingdom-tech.md`](../context/IDEA-20261218_quest-phases-kingdom-tech.md), PLAN-20261213-05 (0.15.x)
 
 ## สิ่งที่คนตัดสินแล้ว (ข้อความของ Sacottish 2026-12-18)
