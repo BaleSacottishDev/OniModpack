@@ -84,3 +84,9 @@
 - Q2: เพิ่มมิติได้ (การล็อกมิติตาม Act ให้เธรดเควสกำหนด ในแผนนี้เปิดไว้ก่อน)
 - Q3: เอา Alex's Mobs Neo และ Ars Nouveau
 - Q4: ผู้เล่นตั้งปุ่มเองได้ → ตั้งปุ่มลัดของ Legendary Monsters ทั้ง 5 เป็น `key.keyboard.unknown` (ไม่มีปุ่ม) ใน `keybindings.txt` และเขียนใน `docs/KEYBINDS.md`
+
+## Build log
+
+- kingdoms.49 (เฟส A): CI server + client ผ่าน
+- kingdoms.50 (เฟส B): server และ client เปิดไม่ขึ้น `ResolutionException: Modules jcodec and citadel export package org.jcodec.movtool` เพราะ Citadel 2.7.1 ใส่ jcodec ไว้ในตัว ชนกับ jcodec 0.2.5 ที่ Character Dice (`compat/character-dice`) bundle ไว้สำหรับวิดีโอเมนู
+- kingdoms.51: เอา Alex's Mobs Neo + Citadel ออก (เสียบอส Void Worm 1 ตัว) ทางแก้ถ้าจะเอากลับ: ให้ Character Dice ใช้ jcodec จาก Citadel แทน (ลบ `jarJar` jcodec ใน build.gradle + ใส่ citadel เป็น required ใน mods.toml แล้ว build jar ใหม่)
