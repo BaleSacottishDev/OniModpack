@@ -40,6 +40,22 @@ const DF_ENTITIES = %s
 const DF_STRUCTURES = %s
 const DF_BIOMES = %s
 
+// Own function with var: Rhino redeclares block-scoped const inside try on reload
+function dfSelfcheckWorldgen(server, RL) {
+  var dfRegKeys = Java.loadClass('net.minecraft.core.registries.Registries')
+  var dfAccess = server.registryAccess()
+  var dfStructReg = dfAccess.registryOrThrow(dfRegKeys.STRUCTURE)
+  var dfBiomeReg = dfAccess.registryOrThrow(dfRegKeys.BIOME)
+  var n = 0
+  DF_STRUCTURES.forEach(id => {
+    if (!dfStructReg.containsKey(RL.parse(id))) { n++; console.error(`[Dragonfall] missing structure: ${id}`) }
+  })
+  DF_BIOMES.forEach(id => {
+    if (!dfBiomeReg.containsKey(RL.parse(id))) { n++; console.error(`[Dragonfall] missing biome: ${id}`) }
+  })
+  return n
+}
+
 ServerEvents.loaded(event => {
   const Registries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
   const RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -51,16 +67,7 @@ ServerEvents.loaded(event => {
     if (!Registries.ENTITY_TYPE.containsKey(RL.parse(id))) { missing++; console.error(`[Dragonfall] missing entity: ${id}`) }
   })
   try {
-    const Keys = Java.loadClass('net.minecraft.core.registries.Registries')
-    const access = event.server.registryAccess()
-    const structureRegistry = access.registryOrThrow(Keys.STRUCTURE)
-    const biomeRegistry = access.registryOrThrow(Keys.BIOME)
-    DF_STRUCTURES.forEach(id => {
-      if (!structureRegistry.containsKey(RL.parse(id))) { missing++; console.error(`[Dragonfall] missing structure: ${id}`) }
-    })
-    DF_BIOMES.forEach(id => {
-      if (!biomeRegistry.containsKey(RL.parse(id))) { missing++; console.error(`[Dragonfall] missing biome: ${id}`) }
-    })
+    missing += dfSelfcheckWorldgen(event.server, RL)
   } catch (e) {
     console.error(`[Dragonfall] selfcheck could not read the structure/biome registries: ${e}`)
   }

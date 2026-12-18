@@ -1178,7 +1178,7 @@ hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "af29a3850977828839d53741d07b751a95979c93c64bbf173eb0fd810b86d65a"
+hash = "5d24660eb7a79052644f3ab7eed8683dbf6383dc2cee88d4c533038052b3e1bd"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
