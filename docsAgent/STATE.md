@@ -14,7 +14,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261218-03 | พื้นหลังสมุดเควสรายบท (shader ของ Certain Questing Additions) | draft | ยังไม่มี (ต่อจาก PR 29) | Claude | 2026-12-18 |
+| PLAN-20261218-03 | พื้นหลังสมุดเควสรายบท (shader ของ Certain Questing Additions) | approved | ยังไม่มี (ต่อจาก PR 29) | Claude | 2026-12-18 |
 | PLAN-20261217-03 | อัปเดต Relics 0.10 → 0.12 (beta) + Reliquified ISS (ประเมินผลกระทบ) | done | claude/project-thread-71k8qv | Claude | 2026-12-17 |
 | PLAN-20261217-02 | เพิ่มมอดชุด ★ จาก Ambient Odyssey 14 มอด + dep 4 + Create addon 4 + CQA + Epic Knights Addon + อัปเดตย่อย 14 มอด (ไม่เอา Lootr) | done | claude/project-thread-71k8qv | Claude | 2026-12-18 |
 | PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point + อาวุธ/เวทจาก Ambient Odyssey | draft | dev/sacottish (build บน claude/**) | Claude | 2026-12-18 |

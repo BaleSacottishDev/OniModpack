@@ -1,6 +1,6 @@
 # PLAN-20261218-03 — พื้นหลังสมุดเควสรายบทในสไตล์ของเรา
 
-สถานะ: draft
+สถานะ: approved (Sacottish 2026-12-18 23:43 "อนุมัตแผน")
 วันที่: 2026-12-18
 ผู้ขอ: Sacottish ("พื้นหลังของเควส Raven's แต่ละบทค่อนข้างมีเอกลักษณ์ อยากนำส่วนนี้มาปรับใช้ทำในสไตล์ของเรา")
 branch: build บน `claude/**` ที่แตกจาก branch ของ PR 29 (เควสสองภาษา) หรือจาก `dev/sacottish` หลัง PR 29 merge
@@ -69,7 +69,5 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
   - ผลเช็ก: FTB Quests Entity Visualization มีบน Modrinth (`ftb-quests-entity-visualization`, project `5yC9BlYm`, รุ่น 1.13.1 id `QCmG3ZT4` สำหรับ NeoForge 1.21.1, MIT, ต้องมี Architectury) ระบุว่าต้องลงทั้ง client และ server
 - Q3 (ใหม่ ขออนุมัติพิเศษเพราะเป็นการเพิ่มมอด): เพิ่มมอด FTB Quests Entity Visualization 1 ตัวในแผนนี้ ไม่มี worldgen ไม่มีบล็อกหรือไอเท็ม
   - ตอบ (Sacottish 2026-12-18 23:34): อนุมัติเพิ่มมอด
-
-หมายเหตุ: คนแจ้งว่ายังมีเรื่องต้องเคาะเพิ่ม แผนยังเป็น draft จนกว่าจะพิมพ์อนุมัติ
 
 ## บันทึก build (จะเพิ่มตอน /build)
