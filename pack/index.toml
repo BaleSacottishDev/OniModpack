@@ -6,7 +6,7 @@ hash = "5f7f95874a8b8b783bae9db881b9dc646bdec20aba8b4905dd58afadc027471e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "af4eee7d5a980ead3af8bd10fba346254ce7539bc9d27ed2b2f9b8bb520e2728"
+hash = "19c0c126ab28db1de152905ca670e022d21ab1f69c5f502decc25fc54dc4c792"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -1138,7 +1138,7 @@ hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "fe02e0e127a43dfeb95a4c88b21a0cfb109ff77f4bab3ba5872184da4f9a2033"
+hash = "336155b85ecc1814a0ddfdec202a02773cf5ad87f9ad7c56247684c1d7012558"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1284,6 +1284,11 @@ metafile = true
 [[files]]
 file = "mods/astemir-re-lib.pw.toml"
 hash = "4b3fc257c9fcae648740534219d3e1e6e3f3d2755ab0a0e8ad0d153e1a457261"
+metafile = true
+
+[[files]]
+file = "mods/astral-dimension-mrsculk222.pw.toml"
+hash = "950c110e1416815370ecfdf121a416e371f2030ff592bef4e612789283b4b610"
 metafile = true
 
 [[files]]
@@ -1723,11 +1728,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "dc29201f0a22200ddb326b71f5093265cccb1a25ca352c94e9f3327f259bef7c"
+hash = "e29e1776171937f3dd1599378f734aae09b0b9a6af52b494dd3b1fb99886d5fc"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "04ccb3c0f37b6e4e4f6b440a327f787fcb14b6ba9b3f3729d2d1d4d7c0224138"
+hash = "2e67999210a640dbcc245622b5e91d991ee4045fc2726c9473c6542456a236b8"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -1802,6 +1807,11 @@ metafile = true
 [[files]]
 file = "mods/escalated.pw.toml"
 hash = "528ae7ee97068e0250282f449ee8224ff6f3dfd3b66c50d7651590b43080c7a8"
+metafile = true
+
+[[files]]
+file = "mods/eternal-starlight.pw.toml"
+hash = "fbaa597e45fb0282081045515e512b2b92837d6f10a00ad467c9759aad803d99"
 metafile = true
 
 [[files]]
@@ -2014,6 +2024,11 @@ hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
 metafile = true
 
 [[files]]
+file = "mods/jauml.pw.toml"
+hash = "8cb71b250434e2abbc7b36880df47b6e63acbc908c03d81bf26cf466fbcf643f"
+metafile = true
+
+[[files]]
 file = "mods/jei.pw.toml"
 hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
 metafile = true
@@ -2119,6 +2134,11 @@ hash = "f1fecbcbee6806a14efb3bd38ccf10166b48004967fbe72b6c31224e5e9fc5ea"
 metafile = true
 
 [[files]]
+file = "mods/mine-cells-unofficial.pw.toml"
+hash = "572801448f73f86008758a41ebafd679d8c521e62b4227e9e8a0fcc86fc4963c"
+metafile = true
+
+[[files]]
 file = "mods/minecolonies.pw.toml"
 hash = "17349f449c2aab2a2b83cc0e471ab6002b039e2db56262274b4e0869d576b6e0"
 metafile = true
@@ -2171,6 +2191,11 @@ metafile = true
 [[files]]
 file = "mods/neo-origins.pw.toml"
 hash = "b7cfca45e2fb1e3a31b14e9592d48b67ff8858f70fa65d89e3b29b80216216ea"
+metafile = true
+
+[[files]]
+file = "mods/neopasterdream.pw.toml"
+hash = "33a5bd985fadcdd450964d3b7db6a3d4339bd16f8e413b219d61d7c9fabe27f8"
 metafile = true
 
 [[files]]
@@ -2251,6 +2276,11 @@ metafile = true
 [[files]]
 file = "mods/reliquified-irons-spells-n-spellbooks.pw.toml"
 hash = "84920850461055507544985945f445e6e992f663c8392f91639f49eab2aa380e"
+metafile = true
+
+[[files]]
+file = "mods/remnants-eclipsed-realm.pw.toml"
+hash = "866506b2e9b4b78be0143f7e2ba184dda399604593c76b64c132718f1d35fcbf"
 metafile = true
 
 [[files]]
@@ -2434,6 +2464,11 @@ hash = "15962183bec2468058c70e87aa32e902a08489b0f86741088cdc9aa958ba4931"
 metafile = true
 
 [[files]]
+file = "mods/the-bumblezone.pw.toml"
+hash = "4035465bf59f3f412efc649487c5d0021796b2e801788a701df24bdc100fb660"
+metafile = true
+
+[[files]]
 file = "mods/the-graveyard-fabric.pw.toml"
 hash = "dc2c6aee92eeeac4527b10dd8ecb7f3f6332f0c08c6603ca523e7e8a6a961448"
 metafile = true
@@ -2441,6 +2476,11 @@ metafile = true
 [[files]]
 file = "mods/the-undergarden.pw.toml"
 hash = "cf08653612ce37b29ebabf07c5dfce80c493927d4cb7760d68a361738fb54d1d"
+metafile = true
+
+[[files]]
+file = "mods/theabyss.pw.toml"
+hash = "0026224f0af6d6e2d37e43ef3320bc5a22c7b83accdda72cca1f8014ecfc3632"
 metafile = true
 
 [[files]]

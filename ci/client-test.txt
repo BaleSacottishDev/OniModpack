@@ -81,3 +81,7 @@ v0.14.0-kingdoms.50 AO bosses phase B: Unusual End, Alex's Mobs Neo, FTB Ocean M
 v0.14.0-kingdoms.51 drop Alex's Mobs Neo + Citadel (jcodec clash with Character Dice)
 v0.14.0-kingdoms.52 Alex's Mobs Neo back; Character Dice uses Citadel's jcodec (no bundled jcodec)
 v0.14.0-kingdoms.53 fix Unusual End trim material tag
+v0.14.0-kingdoms.54 AO bosses phase C: 7 dimension/boss mods
+v0.14.0-kingdoms.55 fix Remnants boss ids
+v0.14.0-kingdoms.56 client test heap 5.5G -> 10G (OOM with AO boss/dimension mods)
+v0.14.0-kingdoms.56 rerun: picker close waits 5400 client ticks so the Vampire Hunter step runs

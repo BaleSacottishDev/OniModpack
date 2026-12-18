@@ -1,0 +1,13 @@
+name = "Mine Cells [Unofficial]"
+filename = "minecells-neoforge-2.0.3-neoforge.0.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f4d30e15faf2522a1cc01ab6c87ffc0bac2fef93"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10380534
+project-id = 1800549

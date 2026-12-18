@@ -1,6 +1,6 @@
 # Mod list
 
-272 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+280 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -122,7 +122,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Vampirism Iron's Spells Compatibility](https://modrinth.com/project/8D0TiNOF) | xsharov_ | แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน | 1.21.1-0.0.10 | both | modrinth |
 | [Reliquified: Iron's Spells 'n Spellbooks](https://modrinth.com/project/NFDUFVtK) | SSKirillSS | เพิ่มเครื่องราง Relics สายเวท ที่ช่วยเพิ่มพลังเวทและลดคูลดาวน์ของ Iron's Spells | 0.2.8 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (21)
+## Monsters & bosses (มอนสเตอร์และบอส) (28)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -147,6 +147,13 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [FTB Ocean Mobs](https://www.curseforge.com/projects/1197859) | FTB Team | ม็อบและสัตว์ประหลาดใต้ทะเล รวมบอส Rift Weaver | 21.1.4 | both | curseforge |
 | [Ars Nouveau](https://modrinth.com/project/TKB6INcv) | Bailey Hollingsworth | ระบบเวทแบบประกอบคาถาเอง (glyph) พร้อมบอส Wilden Chimera | 5.14.0 | both | modrinth |
 | [Alex's Mobs Neo](https://www.curseforge.com/projects/1613387) | Alexthe668, Carro1001, Paint_Ninja | ม็อบจริงและแฟนตาซีกว่า 80 ชนิด รวมบอส Void Worm (พอร์ต 1.21.1) | 1.22.10 | both | curseforge |
+| [Astral Dimension](https://modrinth.com/project/funkd2Dz) | Mr.Sculk | มิติเวทมนตร์หลายมิติ พร้อมบอส Void Titan, Jailor, Tower of Malice ฯลฯ | 3.1.0 | both | modrinth |
+| [The Abyss: The First Light](https://www.curseforge.com/projects/440647) | Y3Z0N | มิติ The Abyss ม็อบ เวท และบอส Nightblade, The Roka, Elder | 1.1.0 | both | curseforge |
+| [Eternal Starlight](https://modrinth.com/project/XvcfUGfB) | LeoLezury | มิติแสงดาว พร้อมบอส The Gatekeeper, Starlight Golem, Lunar Monstrosity | 0.9.2-hotfix+1.21.1-neoforge | both | modrinth |
+| [Remnants | The Eclipsed Realm](https://www.curseforge.com/projects/1225026) | NAIZO | ข้าม Waygate ไปยังดินแดนสนธยา บอสแนว soulslike 4 ตัว | 3.1.6 | both | curseforge |
+| [Mine Cells [Unofficial]](https://www.curseforge.com/projects/1800549) | sanufsoiii | เนื้อหาแนว Dead Cells: มิติ ม็อบ อาวุธ และบอส Concierge, Conjunctivius (พอร์ต NeoForge) | 2.0.3-neoforge.0.4 | both | curseforge |
+| [NeoPasterDream](https://www.curseforge.com/projects/1575033) | U_LOVE, MomoNyako | มิติแฟนตาซี ม็อบ และบอส Black Beetle Mother | 0.2026.11.9 | both | curseforge |
+| [The Bumblezone](https://modrinth.com/project/38tpSycf) | TelepathicGrunt | มิติรังผึ้ง ม็อบผึ้ง และบอส Cosmic Crystal | 7.20.2+1.21.1-neoforge | both | modrinth |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (12)
 
@@ -292,7 +299,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (71)
+## Libraries (72)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -367,3 +374,4 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [AAA Particles](https://modrinth.com/project/En8uHTOK) | ChloePrime | ไลบรารีเอฟเฟกต์อนุภาค ใช้โดย Archaion | neoforge-1.21.1-2.2.3 | both | modrinth |
 | [Blueprint](https://modrinth.com/project/VsM5EDoI) | Team Abnormals | ไลบรารีของ Team Abnormals ใช้โดย Unusual End | 8.2.5 | both | modrinth |
 | [Citadel](https://modrinth.com/project/jJfV67b1) | Alexthe666 | ไลบรารีของ Alex's Mobs (มี jcodec ในตัว Character Dice ใช้ตัวนี้เล่นวิดีโอเมนู) | 2.7.1 | both | modrinth |
+| [Jauml](https://www.curseforge.com/projects/1281310) | NAIZO | ไลบรารีของ Remnants | 3.0.0 | both | curseforge |

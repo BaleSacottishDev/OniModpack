@@ -92,3 +92,8 @@
 - kingdoms.51: เอา Alex's Mobs Neo + Citadel ออก (เสียบอส Void Worm 1 ตัว) ทางแก้ถ้าจะเอากลับ: ให้ Character Dice ใช้ jcodec จาก Citadel แทน (ลบ `jarJar` jcodec ใน build.gradle + ใส่ citadel เป็น required ใน mods.toml แล้ว build jar ใหม่)
 - kingdoms.52: Sacottish เลือก "เอากลับ แก้ Character Dice" → Character Dice เลิก bundle jcodec (compileOnly) และต้องการ Citadel ≥2.7.0, เอา Alex's Mobs Neo + Citadel กลับ ต้องทดสอบวิดีโอเมนูของ Character Dice ในเกม
 - kingdoms.52: server smoke ไม่ผ่านเพราะ Unusual End ใส่ id ไอเท็มใน tag trim_material ของ Blueprint แก้ใน dragonfall_tag_fixes.js เป็น kingdoms.53 (client test ผ่าน)
+- kingdoms.53: CI server + client ผ่าน (เฟส B ครบ)
+- kingdoms.54 (เฟส C): Astral Dimension, The Abyss, Eternal Starlight, Remnants (+Jauml), Mine Cells, NeoPasterDream, Bumblezone; มิติใหม่ยังไม่ล็อก (ให้เธรดเควสใส่ DIM_LOCKS)
+- kingdoms.54: ไม่ผ่านเพราะ id บอส Remnants ใช้ namespace `remnants` ไม่ใช่ mod id `remnant_bosses` แก้เป็น kingdoms.55
+- kingdoms.55: server smoke ผ่าน, client test ล้ม: `OutOfMemoryError: Java heap space` ตอนโหลดโลก (heap 5.5 GB) แล้ว mixin ของ legworks ล้มตามเพราะ OOM. kingdoms.56: เพิ่ม heap ของ client test เป็น 10 GB (runner ของ repo สาธารณะมี RAM 16 GB) และพิมพ์ `free -m` ใน CI. หมายเหตุ: ผู้เล่นควรให้ RAM อย่างน้อย 10 GB กับแพ็กนี้
+- kingdoms.56: client test รันเกมจบได้แล้ว (ไม่มี OOM) แต่ข้อ Vampire Hunter ไม่ได้รัน เพราะ server ช้าจนเกมปิดก่อนถึง tick 1800. แก้ CI ให้รอ 5400 client ticks ก่อนปิดหน้าเลือกเผ่า (เปลี่ยนแค่ CI ไม่ bump เวอร์ชัน)
