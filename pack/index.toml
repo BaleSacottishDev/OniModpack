@@ -1130,7 +1130,7 @@ hash = "06ed6d03259097cff623de2dc86db2d71d7a4a8924552d5c27c597af0cd80c3c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
-hash = "11e2d2c4b546d1baff8723e1beea81ba1bcc77586f19a28783b814d033799755"
+hash = "f761231088fba005e969285f65217cba16cf8b1b39d3ee4b539ad4ae0d0b3ee0"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_origin.js"
