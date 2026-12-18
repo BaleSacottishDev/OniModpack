@@ -27,3 +27,4 @@
 - M4: ร่าย Summon Warden ไม่ได้ จากไฟล์มอด เวทนี้ใช้มานา 270 ที่เลเวล 1 (มานาเริ่มต้นของผู้เล่นมี 100) ต้องกดค้าง 3.5 วินาที และคูลดาวน์ 180 วินาที ยังไม่ใช่บั๊กของแพ็ก รอทดสอบซ้ำโดยเพิ่มมานาก่อน:
   `/attribute @s irons_spellbooks:max_mana base set 1000` แล้วกดค้างปุ่มร่าย
 - log รอบนี้ (Creative ซึ่งไม่ใช้มานา): ไม่มี error ของ darkermagic/Iron's Spells เวทอื่นในเล่ม (Shattered, Sculk Centipede) อัญเชิญได้ Summon Warden เป็นแบบ LONG cast (ต้องกดค้าง 70 tick = 3.5 วินาที ปล่อยก่อนคือยกเลิก) ให้ทดสอบซ้ำแบบกดค้าง
+- M4 สรุป: เกมแจ้งว่าต้องเรียนเวทก่อน เป็นระบบปกติของ Iron's Spells (เวทสาย Eldritch ต้องเรียนด้วย `irons_spellbooks:eldritch_manuscript`) ไม่ใช่บั๊ก ทดสอบซ้ำ: `/give @s irons_spellbooks:eldritch_manuscript` คลิกขวา เลือก Summon Warden กดค้างเพื่อเรียน แล้วร่ายแบบกดค้าง
