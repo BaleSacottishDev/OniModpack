@@ -1,6 +1,6 @@
 # PLAN-20261217-03 — อัปเดต Relics 0.10 → 0.12 + เพิ่ม Reliquified Iron's Spells (ประเมินผลกระทบ)
 
-สถานะ: approved
+สถานะ: done (Sacottish ยืนยันผ่านในเกมบน 0.14.0-kingdoms.47, 2026-12-18)
 วันที่: 2026-12-17
 ผู้ขอ: Sacottish (Q1 ของ PLAN-20261217-02: "ทำแยก และประเมินผลกระทบ")
 เวอร์ชันเป้าหมาย: pre-release `0.14.0-mods.2` บน branch เดียวกับ PLAN-20261217-02 (build หลัง -01 ผ่านเทสต์) ไม่เข้าเซิร์ฟเวอร์จนกว่า merge เข้า main
@@ -61,3 +61,8 @@
 - ไม่มี รออนุมัติแผน
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+## เพิ่ม (2026-12-18, Sacottish อนุมัติผ่านการ์ด "แก้ในเวอร์ชันถัดไป")
+
+- แก้ `pack/kubejs/server_scripts/dragonfall_coins.js` บรรทัด ~192: `entity.level.players()` ใช้ไม่ได้ใน Rhino (`players` เป็น field ไม่ใช่ method) ทำให้ฆ่าบอสแล้วไม่จ่ายเหรียญ เปลี่ยนเป็นวนผู้เล่นจาก `entity.server.players` แล้วกรองมิติเดียวกันและระยะ 48 บล็อก
+- เจอจาก log ของ kingdoms.43 (`dragonfall_coins.js#192: Error in 'EntityEvents.death'`) ทดสอบ: ฆ่าบอสใน `DF_BOSS_COINS` แล้วได้เหรียญ Numismatics + ข้อความ Bounty paid

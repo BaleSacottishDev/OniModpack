@@ -1142,7 +1142,7 @@ hash = "0be102222fcacf9ebc2b180ab614ba425f4e10811df767fff7e8688b6f837879"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
-hash = "92e4014be389a587e3c2bdf9c95e4b63a92e4b43f62d4ad565b64bfbcc93313b"
+hash = "dd2d6e52eb680232b5622107f1855ab69d15045659f2030efe383fa83574ad32"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
@@ -1186,7 +1186,7 @@ hash = "06ed6d03259097cff623de2dc86db2d71d7a4a8924552d5c27c597af0cd80c3c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_tag_fixes.js"
-hash = "feafc8b6a65eef37944e867e028896f20e4f85af2e2e7be241388a1cf8de38ec"
+hash = "11e2d2c4b546d1baff8723e1beea81ba1bcc77586f19a28783b814d033799755"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_vampire_origin.js"
@@ -1467,6 +1467,11 @@ hash = "d66f3ca71587c7ab8076f4a0154b0d3aa2f043c29c6373f2b8b2e5d6c3c3e91f"
 metafile = true
 
 [[files]]
+file = "mods/create-aeronautics-landing-legs.pw.toml"
+hash = "944f395f061b31c73fb9defd995d71e32fafcacd88e03ae57dcfaecef381d6fc"
+metafile = true
+
+[[files]]
 file = "mods/create-aeronautics-transmission-linkage.pw.toml"
 hash = "0444cab2b465f9a1ed5fff83edfe5453efe75a0b1257492e10302465897b3a93"
 metafile = true
@@ -1489,6 +1494,11 @@ metafile = true
 [[files]]
 file = "mods/create-bits-n-bobs.pw.toml"
 hash = "2aa588c0760e81c40fae4df29e14643ddb19d40474bf177206a8f687e70b953e"
+metafile = true
+
+[[files]]
+file = "mods/create-cardan-shafts.pw.toml"
+hash = "b6885c1deebb96c592047334c24851f35c9c3308eb2b58babd091fee6d06e8aa"
 metafile = true
 
 [[files]]
@@ -1683,11 +1693,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "808e8580ad5b054549dd4e7780c0f9a9b7679625f4b82dcded69656438769765"
+hash = "73b3ccf53a117f303a9663cc1de7ad0bd2c90525a11ffa86b9f59136494181df"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "32fdd8b84fc093b889c77f688f282353a4f6fb2b42aad3daa8fa368613483e33"
+hash = "96d6f4afdf7abebde5b4a4ca9aba4fc1c9ee1e569a703844b91842a31c5311ff"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -2195,7 +2205,12 @@ metafile = true
 
 [[files]]
 file = "mods/relics-mod.pw.toml"
-hash = "373d6893cd8876f79d1a07c0d2c60a044b78e6be3a3818c42bff5630256b3d11"
+hash = "bf76462e89d222fb81b567e3fff12a4a11f90731634b8e37f5178571e892f5fb"
+metafile = true
+
+[[files]]
+file = "mods/reliquified-irons-spells-n-spellbooks.pw.toml"
+hash = "84920850461055507544985945f445e6e992f663c8392f91639f49eab2aa380e"
 metafile = true
 
 [[files]]

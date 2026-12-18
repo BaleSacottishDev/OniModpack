@@ -1,6 +1,6 @@
 # Mod list
 
-260 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+263 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -40,7 +40,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
 | [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.5.0+mc1.21.1-neoforge | both | modrinth |
 
-## Create addons (37)
+## Create addons (39)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -81,6 +81,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Sophisticated Backpacks Create Integration](https://modrinth.com/project/s85zLEDe) | P3pp3rF1y | ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้ | 1.21.1-0.2.3.194 | both | modrinth |
 | [Sophisticated Storage Create Integration](https://modrinth.com/project/MJ0hdevs) | P3pp3rF1y | ใช้หีบ Sophisticated บน contraption และเรือเหาะของ Create ได้ | 1.21.1-0.1.25.260 | both | modrinth |
 | [Create: Blocks & Bogies](https://modrinth.com/project/j4ARnQwY) | WeidosOddities | ล้อและโบกี้รถไฟ Create หลายแบบ | 1.0.8-1.21.1 | both | modrinth |
+| [Create Cardan Shafts](https://www.curseforge.com/projects/1546625) | ben_r | เพลาข้อต่อ (cardan) ส่งแรงหมุนระหว่างยาน Sable/Aeronautics กับบล็อกที่ไม่ได้อยู่แนวเดียวกัน | 0.1.6 | both | curseforge |
+| [Create Aeronautics: Landing Legs](https://www.curseforge.com/projects/1735173) | SenDeliver | ขาลงจอดพับเก็บได้สำหรับยาน Aeronautics ช่วยให้จอดบนพื้นได้มั่นคง | 1.0.0 | both | curseforge |
 
 ## Aeronautics / Sable addons (13)
 
@@ -100,7 +102,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Linear Bearings Fix](https://modrinth.com/project/xLxyRluH) | Mr-Zombii | แก้เซิร์ฟเวอร์ crash ของ Linear Bearing | 1.0.3 | both | modrinth |
 | [Sable: Floaters](https://modrinth.com/project/kjqs1O8F) | MrPavl1nus | ทุ่นช่วยให้ยาน Sable ลอยน้ำ | 1.0.1 | both | modrinth |
 
-## Iron's Spells addons (ส่วนเสริมเวทมนตร์) (14)
+## Iron's Spells addons (ส่วนเสริมเวทมนตร์) (15)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -118,6 +120,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Apprentice's Codex](https://modrinth.com/project/MYxjEv5n) | Aquid | ของเวทสายฝึกหัด ปืนเวทและคัมภีร์ ทางเข้าเวทช่วงต้นเกม | 1.0.1.1 | both | modrinth |
 | [Deeper and Darker: Spellbooks](https://modrinth.com/project/bY4q13Xr) | RevTheSprout | คัมภีร์และเวทสาย Sculk จาก Deeper and Darker | 1.3.3-1.21.1 | both | modrinth |
 | [Vampirism Iron's Spells Compatibility](https://modrinth.com/project/8D0TiNOF) | xsharov_ | แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน | 1.21.1-0.0.10 | both | modrinth |
+| [Reliquified: Iron's Spells 'n Spellbooks](https://modrinth.com/project/NFDUFVtK) | SSKirillSS | เพิ่มเครื่องราง Relics สายเวท ที่ช่วยเพิ่มพลังเวทและลดคูลดาวน์ของ Iron's Spells | 0.2.8 | both | modrinth |
 
 ## Monsters & bosses (มอนสเตอร์และบอส) (15)
 
@@ -168,7 +171,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Survive](https://modrinth.com/project/vg4qcCBb) | Stereowalker | ระบบเอาชีวิตรอด เช่น ความกระหายน้ำ อุณหภูมิร่างกาย การนอน และน้ำหนักของชุดเกราะ | 1.21.1-10.2.0-NeoForge | both | modrinth |
 | [Pufferfish's Skills](https://modrinth.com/project/hqQqvaa4) | Pufferfish | ระบบต้นไม้สกิล ได้แต้มจากการเล่นแล้วนำไปอัปค่าสถานะต่าง ๆ | 0.19.2 | both | modrinth |
 | [Apotheosis](https://modrinth.com/project/rqFWfVlz) | Shadows_of_Fire | ของดรอปมีระดับความหายาก (affix) อัญมณีใส่ช่องอุปกรณ์ บอสสุ่มในโลก และเอนแชนต์ที่ทรงพลังขึ้น | 1.21.1-8.9.0 | both | modrinth |
-| [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.10.7.8 | both | modrinth |
+| [Relics](https://modrinth.com/project/OCJRPujW) | JuleWernVVP, Jiffar | ไอเท็มโบราณ (relic) ที่หาได้จากการสำรวจ แต่ละชิ้นมีความสามารถพิเศษและอัปเลเวลได้ | 0.12.14 | both | modrinth |
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 | [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
 | [Icarus](https://modrinth.com/project/Dw7M6XKW) | Kilobyte | ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra | 4.8.1+NeoForge | both | modrinth |

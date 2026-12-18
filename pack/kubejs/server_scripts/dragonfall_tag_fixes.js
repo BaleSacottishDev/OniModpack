@@ -10,6 +10,9 @@ ServerEvents.tags('item', event => {
   // The missing entry breaks minecraft:enchantable/equippable (and c:enchantables, which includes it).
   event.remove('minecraft:enchantable/equippable', 'darkermagic:whispers_staff')
   event.add('minecraft:enchantable/equippable', 'darkermagic:whisper_staff')
+  // Reliquified: Iron's Spells 0.2.8 tags 'bloodied_voodoo_doll', but the item is 'bloody_voodoo_doll'.
+  event.remove('relics:relics', 'reliquified_irons_spells_and_spellbooks:bloodied_voodoo_doll')
+  event.add('relics:relics', 'reliquified_irons_spells_and_spellbooks:bloody_voodoo_doll')
 })
 
 // Medieval Buildings' structure biome tags (has_structure/tower, fort, house_1, house_2) list Terralith,
