@@ -479,5 +479,10 @@
   "notice.dragonfall_kingdoms.harvest_festival": "เก็บเกี่ยวเสร็จแล้ว เมืองได้อาหารเพิ่ม 30% ของถูกลง 20% และค้าขายที่นี่ได้ชื่อเสียง",
   "notice.dragonfall_kingdoms.blizzard": "หิมะปิดถนน คาราวานออกและเข้าเมืองไม่ได้จนกว่าพายุจะผ่านไป",
   "notice.dragonfall_kingdoms.drought": "ไร่นาแห้ง ได้อาหารน้อยลง 40% นำอาหารมาขายให้เมืองเพื่อช่วย",
-  "notice.dragonfall_kingdoms.plague": "โรคระบาดแพร่ เมืองเสียประชากรทุกวันและไม่พอใจจนกว่าโรคจะหาย"
+  "notice.dragonfall_kingdoms.plague": "โรคระบาดแพร่ เมืองเสียประชากรทุกวันและไม่พอใจจนกว่าโรคจะหาย",
+  "board.dragonfall_kingdoms.market": "ราคาตลาด",
+  "board.dragonfall_kingdoms.market_desc": "ราคาอาหารวันนี้ ขึ้นลงตามฤดู (หน้าหนาวแพง หลังเก็บเกี่ยวถูก) และตามของในยุ้งฉาง ซื้อได้ที่พ่อค้าของเมือง",
+  "board.dragonfall_kingdoms.side_market": "อาหารตอนนี้",
+  "board.dragonfall_kingdoms.market_buy": "พ่อค้าขาย %s spur (ปกติ %s)",
+  "board.dragonfall_kingdoms.market_sell": "เมืองรับซื้อ %s spur (ปกติ %s)"
 }

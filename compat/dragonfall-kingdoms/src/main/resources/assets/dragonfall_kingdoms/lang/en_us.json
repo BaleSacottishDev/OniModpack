@@ -479,5 +479,10 @@
   "notice.dragonfall_kingdoms.harvest_festival": "The harvest is in: the town grows 30% more food, prices are 20% lower, and trading here earns reputation.",
   "notice.dragonfall_kingdoms.blizzard": "Snow blocks the roads. No caravans leave or arrive until it passes.",
   "notice.dragonfall_kingdoms.drought": "The fields are dry and give 40% less food. Bring food to the town to help.",
-  "notice.dragonfall_kingdoms.plague": "Sickness spreads: the town loses people each day and is unhappy until it passes."
+  "notice.dragonfall_kingdoms.plague": "Sickness spreads: the town loses people each day and is unhappy until it passes.",
+  "board.dragonfall_kingdoms.market": "Market prices",
+  "board.dragonfall_kingdoms.market_desc": "Food prices today. They follow the season (dear in winter, cheap after the harvest) and how full the granaries are. Buy from the town's merchant.",
+  "board.dragonfall_kingdoms.side_market": "Food now",
+  "board.dragonfall_kingdoms.market_buy": "merchant sells for %s spurs (normally %s)",
+  "board.dragonfall_kingdoms.market_sell": "town buys for %s spurs (normally %s)"
 }
