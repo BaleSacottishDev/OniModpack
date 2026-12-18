@@ -1,6 +1,6 @@
 # PLAN-20261218-04 — เพิ่มบอสให้เท่า Ambient Odyssey (ไม่เอา Twilight Forest)
 
-สถานะ: draft
+สถานะ: draft (Sacottish เลือกขอบเขต "ทั้ง 3 เฟส" แล้ว แต่ยังไม่อนุมัติให้ build: "อย่าพึ่งเริ่มงานรอแผนเสร็จก่อน")
 เจ้าของ: Claude (thread ตรวจสอบและเพิ่มมอด) · branch: claude/project-thread-71k8qv → dev/sacottish
 ที่มา: Sacottish "อยากเพิ่ม บอสให้เท่า AO ไม่ต้องเอามาแค่ Twilight Forest พอ" (2026-12-18), ข้อมูลบอสจาก `docsAgent/context/STUDY-20261218_boss-compare.md`
 ตอนนี้: เรา 46 บอส · AO 89 (ไม่นับ Twilight Forest 8 = 81)
@@ -66,3 +66,15 @@
 - Q1: เอาทั้ง 3 เฟสไหม หรือหยุดที่เฟส A/B
 - Q2 (มิติ): ยอมให้เพิ่มมิติใหม่ 7 มิติในเฟส C ไหม และควรล็อกมิติไว้ตาม Act ไหน (ให้เธรดเควสกำหนด)
 - Q3: เอา Alex's Mobs Neo กับ Ars Nouveau ไหม (บอสละ 1 ตัว แต่เป็นมอดใหญ่)
+
+## ข้อมูลเพิ่มจากการเปิด jar (2026-12-18)
+
+- Legendary Monsters 2.2.4 มีแท็ก `c:bosses` ในตัว บอสของมันจึงถูก boss scaling อัตโนมัติ มีปุ่มลัด 5 ปุ่ม ค่าเริ่มต้น R / C / R / ? / X ชนกับปุ่มของแพ็ก ต้องย้าย (Alt+ตัวอักษรเต็มแล้ว, Alt+0-3 ยังว่าง)
+- Archaion 1.4.5 ต้องการ **AAA Particles ≥ 2.2.3** (dep ใหม่) บอสคือ `archaion:last_of_deepslate`
+- เหรียญบอส (`DF_BOSS_COINS`) สร้างจากเควส kill บอสของ Act หลัก บอสใหม่จะได้เหรียญเมื่อเธรดเควสเพิ่มเควสให้
+- id บอสที่ต้องใส่ scaling เพิ่ม (มอดเดิม): `cataclysm:ender_golem`, `cataclysm:ignited_revenant`, `iceandfire:hydra`, `born_in_chaos_v1:pumpkinhead`, `born_in_chaos_v1:sir_pumpkinhead`, `born_in_chaos_v1:sir_the_headless`, `discerning_the_eldritch:ascended_one`, `cataclysm_spellbooks:ancient_ancient_remnant`
+
+## ประเด็นที่รอเคาะ (จาก Sacottish)
+
+- (รอคำถามเพิ่มจาก Sacottish)
+- Q4: ปุ่มลัดของ Legendary Monsters ย้ายไป Alt+0..3 และปุ่มที่ 5 ไม่ตั้ง (กดเองใน Controls) ได้ไหม
