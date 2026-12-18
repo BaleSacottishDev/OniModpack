@@ -72,3 +72,4 @@ v0.14.0-kingdoms.41 kingdoms.40 + Ambient Odyssey mods (Celestisynth, Legendary 
 v0.14.0-kingdoms.42 kingdoms.41 with Neo Origins pinned back to 2.2.44 (Character Dice requires [2.2.44,2.2.45))
 v0.14.0-kingdoms.43 tag fix: Deeper and Darker Spellbooks whispers_staff typo broke minecraft:enchantable/equippable
 v0.14.0-kingdoms.44 Sodium back to 0.8.13 (0.8.15 needs Veil 4.5.3, Sable bundles 4.3.2: client crashed at load)
+v0.14.0-kingdoms.45 Relics 0.12.14 + Reliquified ISS, boss coin payout fix
