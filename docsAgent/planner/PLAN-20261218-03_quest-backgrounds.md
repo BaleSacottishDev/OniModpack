@@ -36,6 +36,7 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
 - [ ] T2: เขียน fragment shader 8 ไฟล์ + json ใน `pack/kubejs/assets/dragonfall/shaders/core/` (เขียนเอง ใช้ noise แบบ public domain)
 - [ ] T3: `tools/gen_quests.py` เขียน `pack/kubejs/assets/certain_questing_additions/chapter_shaders.json` จาก id ของบท (`qid('chapter', file)` ตัวพิมพ์เล็ก) เพื่อไม่ต้องพิมพ์ id ด้วยมือ
 - [ ] T4: ดูตัวอย่าง shader นอกเกมด้วย WebGL ในเบราว์เซอร์ headless แล้วส่งภาพให้คนเลือกก่อนใส่แพ็ก
+- [ ] T4b: ไอคอนบอส 3 มิติ: เพิ่มแถว `ftb-quests-entity-visualization` ใน `mods.csv` และ `tools/mod_info.tsv`, รัน `scripts/sync-mods.sh` และ `python3 tools/gen_modlist.py`; ให้ `tools/gen_quests.py` ใส่ไอคอนเอนทิตีให้เควสฆ่าบอส (ตรวจรูปแบบ icon ของมอดตอน build); ตั้งค่า `pack/config/ftbquestsentityvis/` ถ้าต้องต่างจากค่าเริ่มต้น
 - [ ] T5: `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
 - [ ] T6: รัน `tools/agent_check.sh` ให้ผ่าน
 
@@ -44,6 +45,7 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
 - `pack/kubejs/assets/dragonfall/shaders/core/*.fsh`, `*.json` (ใหม่)
 - `pack/kubejs/assets/certain_questing_additions/chapter_shaders.json` (generated โดย `gen_quests.py`)
 - `tools/gen_quests.py` (เพิ่มส่วนเขียนไฟล์ข้างบน ต้องทำต่อจาก PR 29)
+- `mods.csv`, `tools/mod_info.tsv`, `docs/MODLIST.md` (generated), `pack/mods/ftb-quests-entity-visualization.pw.toml` (generated)
 - config ของ CQA 1 ไฟล์, `pack/index.toml` (generated), `pack/pack.toml` (`version`), `ci/client-test.txt`
 
 ## กระทบโลก/เซิร์ฟเวอร์เดิม
@@ -60,6 +62,12 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
 - Q1: ธีมพื้นหลังตามตารางโอเคไหม อยากเปลี่ยน Act ไหน
-- Q2: อยากได้ไอคอนบอสเป็นโมเดล 3 มิติแบบ Raven's ด้วยไหม (ต้องเพิ่มมอด FTB Quests Entity Vis ยังไม่ได้เช็กว่ามีบน Modrinth สำหรับ 1.21.1 หรือไม่)
+  - ตอบ (Sacottish 2026-12-18): เอาตามตาราง
+- Q2: อยากได้ไอคอนบอสเป็นโมเดล 3 มิติแบบ Raven's ด้วยไหม
+  - ตอบ (Sacottish 2026-12-18): เอา
+  - ผลเช็ก: FTB Quests Entity Visualization มีบน Modrinth (`ftb-quests-entity-visualization`, project `5yC9BlYm`, รุ่น 1.13.1 id `QCmG3ZT4` สำหรับ NeoForge 1.21.1, MIT, ต้องมี Architectury) ระบุว่าต้องลงทั้ง client และ server
+- Q3 (ใหม่ ขออนุมัติพิเศษเพราะเป็นการเพิ่มมอด): เพิ่มมอด FTB Quests Entity Visualization 1 ตัวในแผนนี้ ไม่มี worldgen ไม่มีบล็อกหรือไอเท็ม
+
+หมายเหตุ: คนแจ้งว่ายังมีเรื่องต้องเคาะเพิ่ม แผนยังเป็น draft จนกว่าจะพิมพ์อนุมัติ
 
 ## บันทึก build (จะเพิ่มตอน /build)
