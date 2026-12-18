@@ -30,12 +30,21 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
 | สายสร้าง (อาณาจักร/เทคโนโลยี) | พิมพ์เขียว เส้นกริดและเฟือง โทนน้ำเงินขาว |
 | บทอื่นทั้งหมด | พื้นหลังกลาง: หนังสีเข้มกับลายตรามังกรของแพ็ก |
 
+## เปลี่ยนขอบเขต (Sacottish 2026-12-19 01:07)
+
+ตัวภาพพื้นหลังและแอนิเมชันส่งต่อให้ yermirr แผนนี้เหลือเฉพาะ**ระบบ** ข้อมูลส่งต่อ ร่าง shader 20 แบบ ภาพตัวอย่าง และเครื่องมือดูตัวอย่างอยู่ที่ `docsAgent/context/quest-backgrounds/` (อ่าน `README.md`)
+
+- T2 และ T4 เดิม (เขียน shader และภาพตัวอย่าง) ทำเป็นร่างแล้ว ส่งต่อให้ yermirr ไม่ใช่งานของแผนนี้อีก
+- ระบบจะอ้างพื้นหลังด้วยชื่อคงที่ `dragonfall:act1` … `act6`, `build`, `default` yermirr วางไฟล์ชื่อนี้แล้วใช้ได้เลย
+- คำถามเปิด Q4: ระหว่างรอภาพจาก yermirr จะให้ระบบใช้อะไร (ก) ร่างของ Claude เป็นตัวชั่วคราว หรือ (ข) พื้นหลังเดิมของมอดทุกบท
+- ถ้า yermirr เลือกทำเป็นรูปภาพ (PNG จาก Figma) ต้องเพิ่มงานใส่ `images` ของบทใน `tools/gen_quests.py` ซึ่งเป็นงานของเธรดเควส
+
 ## Tasks
 
 - [ ] T1: `pack/config/certain_questing_additions/…` หรือ `pack/defaultconfigs/…` เปิด `shader_background: true` (ตรวจตำแหน่งไฟล์ config จริงของ CQA 1.2.1.1 ตอน build)
-- [ ] T2: เขียน fragment shader 8 ไฟล์ + json ใน `pack/kubejs/assets/dragonfall/shaders/core/` (เขียนเอง ใช้ noise แบบ public domain)
+- [x] T2 (ส่งต่อ yermirr, มีร่างแล้ว): เขียน fragment shader 8 ไฟล์ + json ใน `pack/kubejs/assets/dragonfall/shaders/core/` (เขียนเอง ใช้ noise แบบ public domain)
 - [ ] T3: `tools/gen_quests.py` เขียน `pack/kubejs/assets/certain_questing_additions/chapter_shaders.json` จาก id ของบท (`qid('chapter', file)` ตัวพิมพ์เล็ก) เพื่อไม่ต้องพิมพ์ id ด้วยมือ
-- [ ] T4: ดูตัวอย่าง shader นอกเกมด้วย WebGL ในเบราว์เซอร์ headless แล้วส่งภาพให้คนเลือกก่อนใส่แพ็ก
+- [x] T4 (ส่งต่อ yermirr, มีร่างแล้ว): ดูตัวอย่าง shader นอกเกมด้วย WebGL ในเบราว์เซอร์ headless แล้วส่งภาพให้คนเลือกก่อนใส่แพ็ก
 - [ ] T4b: ไอคอนบอส 3 มิติ: เพิ่มแถว `ftb-quests-entity-visualization` ใน `mods.csv` และ `tools/mod_info.tsv`, รัน `scripts/sync-mods.sh` และ `python3 tools/gen_modlist.py`; การใส่ไอคอนให้เควสฆ่าบอสใน `tools/gen_quests.py` ย้ายไปอยู่ใน PLAN-20261218-04 (เธรดเควส) รูปแบบคือฟิลด์ `entity_vis_use_as_quest_icon: true` บน task แบบ kill; ตั้งค่า `pack/config/ftbquestsentityvis/` ถ้าต้องต่างจากค่าเริ่มต้น
 - [ ] T5: `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
 - [ ] T6: รัน `tools/agent_check.sh` ให้ผ่าน
