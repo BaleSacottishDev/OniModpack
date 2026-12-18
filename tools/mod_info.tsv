@@ -235,3 +235,27 @@ bones-uprising	Bones Uprising	Bones	โครงกระดูกนักร�
 icarus	Icarus	Kilobyte	ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra
 libipn	libIPN	Mizinkobusters	ไลบรารีของ Inventory Profiles Next
 inventory-profiles-next	Inventory Profiles Next	Mizinkobusters	จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client)
+irons-jewelry	Iron's Gems 'n Jewelry	iron431	เครื่องประดับเวท (แหวน สร้อย) ใส่ช่อง Curios เพิ่มพลังเวทของ Iron's Spells
+atlas-api	Atlas API	iron431	ไลบรารีของ Iron's Gems 'n Jewelry
+apprentices-codex	Apprentice's Codex	Aquid	ของเวทสายฝึกหัด ปืนเวทและคัมภีร์ ทางเข้าเวทช่วงต้นเกม
+deeper-and-darker-spellbooks	Deeper and Darker: Spellbooks	RevTheSprout	คัมภีร์และเวทสาย Sculk จาก Deeper and Darker
+vampirism-irons-spells-compatibility	Vampirism Iron's Spells Compatibility	xsharov_	แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน
+mowzies-cataclysm	Mowzie's Cataclysm	CyberRat2	ของและระบบเชื่อมระหว่าง Mowzie's Mobs กับ Cataclysm
+cinematic-cataclysm	Cinematic Cataclysm	FINDERFEED	ฉากเปิดตัวบอส Cataclysm แบบภาพยนตร์
+fdlib	FDLib	FINDERFEED	ไลบรารีของ Cinematic Cataclysm
+l_enders-cataclysm-delight	L_Ender's Cataclysm Delight	chaolux	อาหาร 50+ จากวัตถุดิบบอส Cataclysm และหน้าสถิติผู้เล่น
+gtbcs-cataclysmic-boss-ui	GTBC's Cataclysmic Boss UI	GameTechBC	หน้าข้อมูลบอส Cataclysm: ประวัติ ท่าโจมตี คำแนะนำ
+celestisynth-reborn	Celestisynth	Icywhenhot	อาวุธตำนาน 7 ชิ้นพร้อมท่าพิเศษ
+simplymore	Simply More	Sweenus	อาวุธประเภทใหม่และอาวุธพิเศษเพิ่มจาก Simply Swords (alpha)
+epic-knights-addon	Epic Knights: Addon	Magistu	ชุดเกราะ อาวุธ และของตกแต่งเพิ่มของ Epic Knights
+gateways-to-eternity	Gateways to Eternity	Shadows_of_Fire	ประตูเรียกคลื่นมอนสเตอร์ของทีม Apotheosis ใช้ฟาร์มของและทำเควส
+legendary-tooltips	Legendary Tooltips	Grend	กรอบ tooltip สวยตามความหายากของไอเท็ม (ฝั่งเครื่องผู้เล่น)
+iceberg	Iceberg	Grend	ไลบรารีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น)
+prism-lib	Prism	Grend	ไลบรารีสีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น)
+just-enough-effect-descriptions-jeed	Just Enough Effect Descriptions	MehVahdJukaar	อธิบายเอฟเฟกต์ยาและบัฟใน JEI (ฝั่งเครื่องผู้เล่น)
+enhanced-boss-bars-mod	Enhanced Boss Bars	Naku	หลอดเลือดบอสแบบสวยขึ้น (ฝั่งเครื่องผู้เล่น)
+certain-questing-additions	Certain Questing Additions	HollowHorizon	อนิเมชันและความสะดวกในหน้าจอ FTB Quests (ฝั่งเครื่องผู้เล่น)
+linear-bearing	Create: Linear Bearing	StievenNob	แบริ่งเลื่อนตรงสำหรับยาน Aeronautics
+linear-bearings-fix	Linear Bearings Fix	Mr-Zombii	แก้เซิร์ฟเวอร์ crash ของ Linear Bearing
+sable-floaters	Sable: Floaters	MrPavl1nus	ทุ่นช่วยให้ยาน Sable ลอยน้ำ
+blocks-bogies	Create: Blocks & Bogies	WeidosOddities	ล้อและโบกี้รถไฟ Create หลายแบบ

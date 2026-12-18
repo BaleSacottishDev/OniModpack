@@ -1,6 +1,6 @@
 # Mod list
 
-236 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+260 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -22,12 +22,12 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
-| [Guard Villagers](https://modrinth.com/project/H1sntfo8) | seymourimadeit | เพิ่มทหารยามประจำหมู่บ้าน ช่วยป้องกันมอนสเตอร์และการบุกของ Illager | 2.4.13 | both | modrinth |
+| [Guard Villagers](https://modrinth.com/project/H1sntfo8) | seymourimadeit | เพิ่มทหารยามประจำหมู่บ้าน ช่วยป้องกันมอนสเตอร์และการบุกของ Illager | 2.4.14 | both | modrinth |
 | [Illager Invasion](https://modrinth.com/project/jSV9w0J5) | Fuzs | Illager แบบใหม่ เช่น Firecaller, Necromancer, Sorcerer และบอส Invoker (พอร์ตจาก Illager Expansion) | v21.1.6-1.21.1-NeoForge | both | modrinth |
 | [Illager Siege Weapons](https://modrinth.com/project/48wSZ5DR) | SuperWarioModTeam | อาวุธล้อมเมืองของ Illager (เครื่องยิงหิน บัลลิสตา ไม้กระทุ้งประตู หอคอยล้อม) เกิดเป็นค่ายในโลก แพ็กปรับให้เกิดห่างกันมาก (ราว 1 แห่งต่อ 1,500 บล็อก) | 1.0.0 | both | modrinth |
 | [Kobolds](https://modrinth.com/project/ufaxN0Ay) | Jusey1 | เผ่ามนุษย์กิ้งก่าตัวเล็กอาศัยใต้ดิน ค้าขายกับผู้เล่นได้ และชอบอเมทิสต์ | 4.0.3 | both | modrinth |
 | [Mowzie's Mobs](https://modrinth.com/project/BFbX9xcm) | BobMowzie | สัตว์และบอสที่ AI โดดเด่น เช่น เผ่า Umvuthana กับ Umvuthi, Ferrous Wroughtnaut, Frostmaw | 1.8.2 | both | modrinth |
-| [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.44+1.21.1 | both | modrinth |
+| [Neo Origins](https://modrinth.com/project/RUtQ9kfe) | cyberday | เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins) | v2.2.48+1.21.1 | both | modrinth |
 | [Villager Recruits](https://modrinth.com/project/WOg9lm4u) | talhanation | จ้างชาวบ้านเป็นทหาร สั่งการกองทัพ ตั้งฝ่าย ยึดพื้นที่ และปิดล้อม | 1.15.2 | both | modrinth |
 | [Vampirism](https://modrinth.com/project/jVZ0F1wn) | maxanier, cheaterpaul | กลายเป็นแวมไพร์หรือนักล่าแวมไพร์ มีเลเวล สกิล เลือดแทนความหิว และแพ้แสงแดด (มีไลบรารี TeamLapen ในตัว) | 1.21-1.10.13 | both | modrinth |
 | [Vampirism Integrations](https://modrinth.com/project/ygTFuViO) | maxanier, cheaterpaul | ทำให้ Vampirism เข้ากับมอดอื่น เช่น ดูดเลือดมอนสเตอร์และสัตว์จากมอดอื่นได้ | 1.21.1-1.10.2 | both | modrinth |
@@ -38,9 +38,9 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Touhou Little Maid](https://modrinth.com/project/R0bDWFAW) | TartaricAcid | เมดผู้ช่วยสไตล์ Touhou ทำฟาร์ม เก็บของ และต่อสู้แทนเรา เปลี่ยนโมเดลได้ | 1.5.4-neoforge+mc1.21.1 | both | modrinth |
-| [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.4.0+mc1.21.1-neoforge | both | modrinth |
+| [Echo Warrior](https://modrinth.com/project/La3rOItG) | Echo | ขุดโบราณวัตถุแล้วอัญเชิญนักรบในอดีตมาเป็นเพื่อนร่วมรบ | 0.5.0+mc1.21.1-neoforge | both | modrinth |
 
-## Create addons (36)
+## Create addons (37)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Create Ultimate Factory](https://modrinth.com/project/N9QToVpw) | robinfrt | สูตรผลิตทรัพยากรแบบอัตโนมัติที่สมดุลประมาณ 30 สูตร | 2.2.4 | both | modrinth |
 | [Create Crafts & Additions](https://modrinth.com/project/kU1G12Nn) | mrh0 | สะพานระหว่างพลังหมุนกับไฟฟ้า มีมอเตอร์ เครื่องปั่นไฟ และสายไฟ | neoforge-1.21.1-1.7.2 | both | modrinth |
 | [Escalated](https://modrinth.com/project/LyOBYG8Q) | realRobotix | บันไดเลื่อนที่ใช้พลังหมุน | 1.3.2 | both | modrinth |
-| [Extra Gauges](https://modrinth.com/project/6YJgomwt) | LIUKRAST | มาตรวัดใหม่สำหรับวงจรลอจิกที่ซับซ้อน | 2.2.0 | both | modrinth |
+| [Extra Gauges](https://modrinth.com/project/6YJgomwt) | LIUKRAST | มาตรวัดใหม่สำหรับวงจรลอจิกที่ซับซ้อน | 2.3.0 | both | modrinth |
 | [Hypertube](https://modrinth.com/project/ATDdrG1y) | Rok | ท่อขนส่งผู้เล่นเดินทางรอบโลก | 0.6.1 | both | modrinth |
 | [Create: Interiors](https://modrinth.com/project/r4Knci2k) | a0ax | เฟอร์นิเจอร์ เช่น เก้าอี้และโซฟาที่นั่งได้ | 0.6.1 | both | modrinth |
 | [KubeJS Create](https://modrinth.com/project/T38eAZQC) | KubeJS | ให้ KubeJS เขียนสูตรเครื่องจักร Create ได้ (ใช้ในสูตรข้ามมอดของแพ็ก) | 2101.3.1-build.18 | both | modrinth |
@@ -80,8 +80,9 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Slice & Dice](https://modrinth.com/project/GmjmRQ0A) | possible_triangle | ทำให้การทำอาหาร Farmer's Delight แบบอัตโนมัติสะดวกขึ้น | 4.3.4 | both | modrinth |
 | [Sophisticated Backpacks Create Integration](https://modrinth.com/project/s85zLEDe) | P3pp3rF1y | ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้ | 1.21.1-0.2.3.194 | both | modrinth |
 | [Sophisticated Storage Create Integration](https://modrinth.com/project/MJ0hdevs) | P3pp3rF1y | ใช้หีบ Sophisticated บน contraption และเรือเหาะของ Create ได้ | 1.21.1-0.1.25.260 | both | modrinth |
+| [Create: Blocks & Bogies](https://modrinth.com/project/j4ARnQwY) | WeidosOddities | ล้อและโบกี้รถไฟ Create หลายแบบ | 1.0.8-1.21.1 | both | modrinth |
 
-## Aeronautics / Sable addons (10)
+## Aeronautics / Sable addons (13)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -95,8 +96,11 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Jade Sable Compat](https://modrinth.com/project/jCrJ4iGH) | Maks-gaming | ให้ Jade แสดงข้อมูลบล็อกบนยาน Aeronautics ได้ (ฝั่งเครื่องผู้เล่น) | 1.3.0 | client | modrinth |
 | [SableCompat](https://modrinth.com/project/sZbcIrJb) | Number1Riker | แท็กให้บล็อกจากมอดอื่นทำงานถูกต้องบนยาน (ฝั่งเซิร์ฟเวอร์) | 1.3.0 | server | modrinth |
 | [Waystones Sable Compat](https://modrinth.com/project/BxhPGfcK) | SShakusora | ให้ Waystone ทำงานบนยาน Aeronautics และวาร์ปได้ถูกต้อง | 1.0.7 | both | modrinth |
+| [Create: Linear Bearing](https://modrinth.com/project/ZTwCjE7O) | StievenNob | แบริ่งเลื่อนตรงสำหรับยาน Aeronautics | 1.3.5 | both | modrinth |
+| [Linear Bearings Fix](https://modrinth.com/project/xLxyRluH) | Mr-Zombii | แก้เซิร์ฟเวอร์ crash ของ Linear Bearing | 1.0.3 | both | modrinth |
+| [Sable: Floaters](https://modrinth.com/project/kjqs1O8F) | MrPavl1nus | ทุ่นช่วยให้ยาน Sable ลอยน้ำ | 1.0.1 | both | modrinth |
 
-## Iron's Spells addons (ส่วนเสริมเวทมนตร์) (10)
+## Iron's Spells addons (ส่วนเสริมเวทมนตร์) (14)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -110,8 +114,12 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Paladin Spells](https://modrinth.com/project/JnNkkyFG) | Paladin | สายอัศวินศักดิ์สิทธิ์ คาถาแทงก์ที่แรงขึ้นตามเกราะ | 1.21.1-1.1.4 | both | modrinth |
 | [Wind's Spellbooks](https://modrinth.com/project/nTApwmMc) | Wind | เพิ่มสายเวทลม (Wind) ใหม่ให้ Iron's Spells | 1.0.1 | both | modrinth |
 | [Farmer's Spell 'n Spell Book](https://modrinth.com/project/UWV8H4F4) | Farmer | อาหารและคาถาที่เชื่อม Farmer's Delight กับ Iron's Spells | 1.0.7.1-1.21.1 | both | modrinth |
+| [Iron's Gems 'n Jewelry](https://modrinth.com/project/cTagjDuu) | iron431 | เครื่องประดับเวท (แหวน สร้อย) ใส่ช่อง Curios เพิ่มพลังเวทของ Iron's Spells | 1.21.1-2.0.2 | both | modrinth |
+| [Apprentice's Codex](https://modrinth.com/project/MYxjEv5n) | Aquid | ของเวทสายฝึกหัด ปืนเวทและคัมภีร์ ทางเข้าเวทช่วงต้นเกม | 1.0.1.1 | both | modrinth |
+| [Deeper and Darker: Spellbooks](https://modrinth.com/project/bY4q13Xr) | RevTheSprout | คัมภีร์และเวทสาย Sculk จาก Deeper and Darker | 1.3.3-1.21.1 | both | modrinth |
+| [Vampirism Iron's Spells Compatibility](https://modrinth.com/project/8D0TiNOF) | xsharov_ | แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน | 1.21.1-0.0.10 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (12)
+## Monsters & bosses (มอนสเตอร์และบอส) (15)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -119,7 +127,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Bosses of Mass Destruction](https://modrinth.com/project/hFUzfDsn) | CerbonXD | บอส 4 ตัว ได้แก่ Night Lich, Obsidilith, Gauntlet และ Void Blossom | 1.3.3 | both | modrinth |
 | [Born in Chaos](https://modrinth.com/project/1kcHy4de) | Mongoose_artist | มอนสเตอร์สายสยองขวัญที่มีความสามารถเฉพาะตัว | 1.7.6 | both | modrinth |
 | [Archie's Dinosaurs](https://modrinth.com/project/RQU6eQq9) | EternalCreations | ไดโนเสาร์ที่ฝึกให้เชื่อง ขี่ และใช้สู้ได้ แต่ละสายพันธุ์ผสมกับไบโอมต่าง ๆ เช่น Sculk, Coral, Obsidian และ Chorus มีชุดเกราะกับอาวุธจากชิ้นส่วนไดโนเสาร์ | 1.0.8 | both | modrinth |
-| [Friends&Foes](https://modrinth.com/project/BOCJKD49) | faboslav | มอนสเตอร์และสัตว์จากการโหวตที่ไม่ได้เข้าเกมจริง เช่น Copper Golem, Iceologer, Wildfire | neoforge-5.0.6+mc1.21.1 | both | modrinth |
+| [Friends&Foes](https://modrinth.com/project/BOCJKD49) | faboslav | มอนสเตอร์และสัตว์จากการโหวตที่ไม่ได้เข้าเกมจริง เช่น Copper Golem, Iceologer, Wildfire | neoforge-5.0.8+mc1.21.1 | both | modrinth |
 | [Mutant Monsters](https://modrinth.com/project/derP0ten) | Fuzs | มอนสเตอร์กลายพันธุ์ขนาดใหญ่ เช่น Mutant Zombie, Mutant Creeper | v21.1.1-1.21.1-NeoForge | both | modrinth |
 | [The Graveyard](https://modrinth.com/project/QivVPB8W) | LithiumPlus | สุสาน ป่าช้า มอนสเตอร์ผีดิบ และบอส Lich | 4.0.1+mc1.21.1-neoforge | both | modrinth |
 | [Aquamirae](https://modrinth.com/project/k23mNPhZ) | Obscuria, LunaPixelStudios | ไบโอมสุสานเรือในทะเลน้ำแข็ง สัตว์ทะเลลึกและบอส | 7.2.13 | both | modrinth |
@@ -127,8 +135,11 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Enderman Overhaul](https://modrinth.com/project/Lq6ojcWv) | HellionGames, AlexNijjar | Enderman กว่า 20 แบบ แตกต่างกันตามไบโอม | 2.0.3 | both | modrinth |
 | [Bosses'Rise](https://modrinth.com/project/q2bV1Tm1) | Block Factory | บอสสไตล์ souls-like ท่าโจมตีหลายเฟส ต่อสู้อลังการ | 2.1.2 | both | modrinth |
 | [Bones Uprising](https://www.curseforge.com/projects/1777071) | Bones | โครงกระดูกนักรบ ยาม พลธนู และอาวุธ/เกราะ Sacronit | 1.1.0 | both | curseforge |
+| [Mowzie's Cataclysm](https://modrinth.com/project/7UsJsd1y) | CyberRat2 | ของและระบบเชื่อมระหว่าง Mowzie's Mobs กับ Cataclysm | 1.2.2 | both | modrinth |
+| [Cinematic Cataclysm](https://modrinth.com/project/1WAsDg6d) | FINDERFEED | ฉากเปิดตัวบอส Cataclysm แบบภาพยนตร์ | 1.0.1 | both | modrinth |
+| [GTBC's Cataclysmic Boss UI](https://modrinth.com/project/ScjLhji2) | GameTechBC | หน้าข้อมูลบอส Cataclysm: ประวัติ ท่าโจมตี คำแนะนำ | 1.0.3+1.21.1 | both | modrinth |
 
-## Combat & weapons (การต่อสู้และอาวุธ) (9)
+## Combat & weapons (การต่อสู้และอาวุธ) (12)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -141,8 +152,11 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Create: Gunsmithing](https://modrinth.com/project/7KCNsGPM) | jetug | ปืนสายสตีมพังก์ที่ผลิตด้วย Create | 1.4.9 | both | modrinth |
 | [Cataclysm x Better Combat Compat](https://modrinth.com/project/53TJSd8P) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm | 1.1.0 | both | modrinth |
 | [Cataclysm: Spellbooks x Better Combat Compat](https://modrinth.com/project/ELQuZsJK) | rymusov | ท่าโจมตี Better Combat สำหรับอาวุธ Cataclysm: Spellbooks | 1.0.0 | both | modrinth |
+| [Celestisynth](https://modrinth.com/project/7y3FXt8C) | Icywhenhot | อาวุธตำนาน 7 ชิ้นพร้อมท่าพิเศษ | 1.21.1-1.3.9 | both | modrinth |
+| [Simply More](https://modrinth.com/project/zhpyD8Y0) | Sweenus | อาวุธประเภทใหม่และอาวุธพิเศษเพิ่มจาก Simply Swords (alpha) | 1.3.0_alpha5 | both | modrinth |
+| [Epic Knights: Addon](https://modrinth.com/project/txMuoRai) | Magistu | ชุดเกราะ อาวุธ และของตกแต่งเพิ่มของ Epic Knights | 2.5 | both | modrinth |
 
-## Gameplay (12)
+## Gameplay (13)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -158,6 +172,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Fantastic Wings](https://modrinth.com/project/iGEcTqwK) | Fuzs | ปีกนก ปีกแมลง ปีกค้างคาว มีแอนิเมชันสวย ดื่มยาปีกแล้วบินได้ (ต่อจาก Wings ของ Pau101) | 21.1.3 | both | modrinth |
 | [Naturalist](https://modrinth.com/project/F8BQNPWX) | crispytwig, Starfish Studios | เพิ่มสัตว์ป่า 47 ชนิด (66 แบบ) มีพฤติกรรมสมจริง เช่น หมี กวาง สิงโต งู จระเข้ | 2.0.7+1.21.1-neoforge | both | modrinth |
 | [Icarus](https://modrinth.com/project/Dw7M6XKW) | Kilobyte | ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra | 4.8.1+NeoForge | both | modrinth |
+| [Gateways to Eternity](https://modrinth.com/project/8OIeAukW) | Shadows_of_Fire | ประตูเรียกคลื่นมอนสเตอร์ของทีม Apotheosis ใช้ฟาร์มของและทำเควส | 1.21.1-5.1.0 | both | modrinth |
 
 ## World, dimensions & structures (โลก มิติ และสิ่งก่อสร้าง) (12)
 
@@ -176,7 +191,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [YUNG's Better Strongholds](https://modrinth.com/project/kidLKymU) | YUNGNICKYOUNG | ป้อมปราการ (Stronghold) แบบใหม่ ใหญ่ มีกับดักและห้องลับ ก่อนไปสู้ Ender Dragon | 1.21.1-NeoForge-5.1.3 | both | modrinth |
 | [Dungeons and Taverns](https://modrinth.com/project/tpehi7ww) | nova_wostra | เพิ่มดันเจี้ยน โรงเตี๊ยม และสิ่งก่อสร้างผจญภัยหลายแบบทั่วโลก | v4.4.4+mod | both | modrinth |
 
-## Food (อาหาร ส่วนเสริม Farmer's Delight) (8)
+## Food (อาหาร ส่วนเสริม Farmer's Delight) (9)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -188,6 +203,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Vampire's Delight](https://modrinth.com/project/9Vo2deFq) | GridExpert | ส่วนเสริม Farmer's Delight สำหรับแวมไพร์: อาหารและเครื่องดื่มจากเลือด (เวอร์ชัน beta) | 0.1.12b | both | modrinth |
 | [Kaleidoscope Tavern](https://modrinth.com/project/r9RZvhiJ) | ysbbbbbb, tartaric_acid | ระบบหมักเหล้า/เบียร์ครบชุดสไตล์โรงเตี๊ยม พร้อมบล็อกตกแต่งร้านเหล้า | 1.2.0-neoforge+mc1.21.1 | both | modrinth |
 | [Kaleidoscope World Liquor](https://modrinth.com/project/ePVLCraM) | BmtUltra | ส่วนเสริมของ Kaleidoscope Tavern เพิ่มเหล้านานาชาติอีกหลายชนิด | 1.2.0-neoforge+1.21.1-fix | both | modrinth |
+| [L_Ender's Cataclysm Delight](https://modrinth.com/project/a48R8AGk) | chaolux | อาหาร 50+ จากวัตถุดิบบอส Cataclysm และหน้าสถิติผู้เล่น | 1.21.1-1.0.10d | both | modrinth |
 
 ## Ambience & animation (บรรยากาศ ฝั่ง client) (6)
 
@@ -197,8 +213,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Subtle Effects](https://modrinth.com/project/4q8UOK1d) | MincraftEinstein, TheEnderCore | เพิ่มอนุภาคและเสียงรายละเอียดเล็ก ๆ ให้โลกดูมีชีวิตชีวาขึ้น | 1.15.3 | client | modrinth |
 | [Falling Leaves](https://modrinth.com/project/2JAUNCL4) | cheaterpaul | ใบไม้ร่วงจากต้นไม้เป็นอนุภาค | 1.21.1-2.6.0 | client | modrinth |
 | [Traveler's Titles](https://modrinth.com/project/JtifUr64) | YUNGNICKYOUNG, Drullkus | ขึ้นชื่อไบโอมและมิติแบบเกม RPG เมื่อเดินเข้าพื้นที่ใหม่ | 1.21.1-NeoForge-5.1.3 | client | modrinth |
-| [Shoulder Surfing Reloaded](https://modrinth.com/project/kepjj2sy) | Exopandora | กล้องมุมมองบุคคลที่สามแบบข้ามไหล่ ปรับแต่งได้มาก | 1.21.1-5.3.1+neoforge | client | modrinth |
-| [Not Enough Animations](https://modrinth.com/project/MPCX6s5C) | tr7zw | ท่าทางในมุมบุคคลที่สาม เช่น กินอาหาร ถือแผนที่ ปีนบันได | 1.12.7 | client | modrinth |
+| [Shoulder Surfing Reloaded](https://modrinth.com/project/kepjj2sy) | Exopandora | กล้องมุมมองบุคคลที่สามแบบข้ามไหล่ ปรับแต่งได้มาก | 1.21.1-5.4.0+neoforge | client | modrinth |
+| [Not Enough Animations](https://modrinth.com/project/MPCX6s5C) | tr7zw | ท่าทางในมุมบุคคลที่สาม เช่น กินอาหาร ถือแผนที่ ปีนบันได | 1.12.8 | client | modrinth |
 
 ## Quests & scripting (4)
 
@@ -209,7 +225,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [KubeJS](https://modrinth.com/project/umyGl7zF) | KubeJS (latvian.dev) | เขียนสคริปต์ JavaScript แก้สูตรและเหตุการณ์ในเกม | 2101.7.2-build.381 | both | modrinth |
 | [Simple Backups](https://modrinth.com/project/fzSKSXVK) | MelanX | สำรองโลกอัตโนมัติตามเวลาที่ตั้งไว้ | 1.21-4.0.21 | both | modrinth |
 
-## Quality of life (21)
+## Quality of life (25)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -234,6 +250,10 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Explorer's Compass](https://modrinth.com/project/RV1qfVQ8) | Chaosyr | เข็มทิศชี้หาสิ่งก่อสร้างได้ทุกแบบ (ดันเจี้ยน หมู่บ้าน รังบอส) เหมาะกับสายผจญภัย | 1.21.1-3.4.0-neoforge | both | modrinth |
 | [Hands-On Vanilla](https://www.curseforge.com/projects/1809623) | Pocky | คราฟต์/เผา/ตีเหล็กด้วยมือบนบล็อกจริง กล้องเลื่อนไปที่โต๊ะทำงานแทนการเปิดเมนู (ฝั่ง client อย่างเดียว โต๊ะเอนชานต์ของ Apotheosis ใช้ได้ผ่านมอดเชื่อม Hands-On Apothic ที่แพ็คทำเอง) | 1.2.8 | client | curseforge |
 | [Inventory Profiles Next](https://modrinth.com/project/O7RBXm3n) | Mizinkobusters | จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client) | neoforge-1.21.1-2.2.5 | client | modrinth |
+| [Legendary Tooltips](https://modrinth.com/project/atHH8NyV) | Grend | กรอบ tooltip สวยตามความหายากของไอเท็ม (ฝั่งเครื่องผู้เล่น) | 1.5.5 | client | modrinth |
+| [Just Enough Effect Descriptions](https://modrinth.com/project/EO27GKs1) | MehVahdJukaar | อธิบายเอฟเฟกต์ยาและบัฟใน JEI (ฝั่งเครื่องผู้เล่น) | 1.21-2.3.6 | client | modrinth |
+| [Enhanced Boss Bars](https://modrinth.com/project/J5bVsBt9) | Naku | หลอดเลือดบอสแบบสวยขึ้น (ฝั่งเครื่องผู้เล่น) | 1.1.3-1.21.1-neoforge | client | modrinth |
+| [Certain Questing Additions](https://modrinth.com/project/5BPpCYUe) | HollowHorizon | อนิเมชันและความสะดวกในหน้าจอ FTB Quests (ฝั่งเครื่องผู้เล่น) | 1.2.1.1 | client | modrinth |
 
 ## Debug / crash helpers (3)
 
@@ -248,13 +268,13 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
 | [Dynamic FPS](https://modrinth.com/project/LQ3K71Q1) | juliand665 | ลดการใช้ทรัพยากรเมื่อสลับหน้าต่างหรือไม่ได้เล่น | 3.11.4 | client | modrinth |
-| [Entity Culling](https://modrinth.com/project/NNAgCjsB) | tr7zw | ไม่วาด entity หรือ block entity ที่มองไม่เห็น เพื่อเพิ่ม FPS | 1.12.2 | client | modrinth |
+| [Entity Culling](https://modrinth.com/project/NNAgCjsB) | tr7zw | ไม่วาด entity หรือ block entity ที่มองไม่เห็น เพื่อเพิ่ม FPS | 1.12.3 | client | modrinth |
 | [FerriteCore](https://modrinth.com/project/uXXizFIs) | malte0811 | ลดการใช้แรม | 7.0.3-neoforge | both | modrinth |
 | [ImmediatelyFast](https://modrinth.com/project/5ZwdcRci) | RaphiMC | เร่งการเรนเดอร์ HUD ข้อความ และ entity | 1.6.15+1.21.1-neoforge | client | modrinth |
 | [Iris](https://modrinth.com/project/YL57xq9U) | coderbot | ตัวโหลดเชเดอร์ที่ทำงานคู่กับ Sodium | 1.8.14-beta.1+1.21.1-neoforge | client | modrinth |
 | [ModernFix](https://modrinth.com/project/nmDcB62a) | embeddedt | เพิ่มประสิทธิภาพ เปิดเกมเร็วขึ้น ใช้แรมน้อยลง และแก้บั๊กหลายจุด | 5.28.0+mc1.21.1 | both | modrinth |
-| [Reese's Sodium Options](https://modrinth.com/project/Bh37bMuy) | FlashyReese | เมนูตั้งค่ากราฟิกแบบใหม่ของ Sodium | mc1.21.1-2.2.6+neoforge | client | modrinth |
-| [Sodium](https://modrinth.com/project/AANobbMI) | CaffeineMC | เอนจินเรนเดอร์ใหม่ เพิ่ม FPS ได้มาก | mc1.21.1-0.8.13-neoforge | client | modrinth |
+| [Reese's Sodium Options](https://modrinth.com/project/Bh37bMuy) | FlashyReese | เมนูตั้งค่ากราฟิกแบบใหม่ของ Sodium | mc1.21.1-2.2.9+neoforge | client | modrinth |
+| [Sodium](https://modrinth.com/project/AANobbMI) | CaffeineMC | เอนจินเรนเดอร์ใหม่ เพิ่ม FPS ได้มาก | mc1.21.1-0.8.15-neoforge | client | modrinth |
 | [spark](https://modrinth.com/project/l6YH9Als) | lucko | เครื่องมือวัดประสิทธิภาพ หาสาเหตุที่เกมหรือเซิร์ฟเวอร์กระตุก | 1.10.124-neoforge | both | modrinth |
 
 ## Shaders (1)
@@ -263,7 +283,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (64)
+## Libraries (68)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -274,13 +294,13 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [BlockUI](https://www.curseforge.com/projects/522992) | LDTTeam | ไลบรารี UI ของ MineColonies | 1.0.209 | both | curseforge |
 | [Configurable](https://modrinth.com/project/lGffrQ3O) | Bawnorton | ไลบรารี config ของ Neruina | 3.5.3 | both | modrinth |
 | [Curios API](https://modrinth.com/project/vvuO3ImH) | TheIllusiveC4 | ช่องสวมใส่เสริม เช่น แหวนและสร้อย (Iron's Spells ใช้) | 9.6.1+1.21.1 | both | modrinth |
-| [Deployer](https://modrinth.com/project/OZhUIuou) | LIUKRAST | ไลบรารีเสริมระบบลอจิสติกส์และมาตรวัดของ Create | 1.1.0 | both | modrinth |
+| [Deployer](https://modrinth.com/project/OZhUIuou) | LIUKRAST | ไลบรารีเสริมระบบลอจิสติกส์และมาตรวัดของ Create | 1.2.0 | both | modrinth |
 | [Domum Ornamentum](https://www.curseforge.com/projects/527361) | LDTTeam | บล็อกตกแต่งหลายล้านแบบ ใช้กับสิ่งก่อสร้าง MineColonies | 1.0.231 | both | curseforge |
 | [DragonLib](https://modrinth.com/project/sbIsGaOV) | MrJulsen | ไลบรารีของ Create Railways Navigator | 3.1.0-beta.2+1.21.1-neoforge | both | modrinth |
 | [FTB Library](https://www.curseforge.com/projects/404465) | FTB Team | ไลบรารีพื้นฐานของมอด FTB | 2101.1.40 | both | curseforge |
 | [FTB Teams](https://www.curseforge.com/projects/404468) | FTB Team | ระบบทีม ใช้แบ่งความคืบหน้าเควสต์ตามทีม | 2101.1.12 | both | curseforge |
 | [GeckoLib](https://modrinth.com/project/8BmcQJ2H) | Gecko | ไลบรารีแอนิเมชัน 3D ของสัตว์และไอเทม | 4.9.6 | both | modrinth |
-| [Iron's Lib](https://modrinth.com/project/9nfaJPtX) | iron431 | ไลบรารีของ Iron's Spells | 1.21.1-2.4.0 | both | modrinth |
+| [Iron's Lib](https://modrinth.com/project/9nfaJPtX) | iron431 | ไลบรารีของ Iron's Spells | 1.21.1-2.5.0 | both | modrinth |
 | [Jupiter](https://modrinth.com/project/XbiLGMMU) | IAFEnvoy | ไลบรารี config ของ Ice and Fire CE | 2.3.7-1.21.1-neoforge | both | modrinth |
 | [Kotlin for Forge](https://modrinth.com/project/ordsPcFz) | thedarkcolour | ให้มอดที่เขียนด้วย Kotlin ทำงานได้ | 5.13.0 | both | modrinth |
 | [Mechanicals Lib](https://modrinth.com/project/ProvjTA7) | oierbravo | ไลบรารีของ Mechanical Extruder | 1.21.1-1.1.6 | both | modrinth |
@@ -297,12 +317,12 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Uranus](https://modrinth.com/project/3Acxy864) | IAFEnvoy | ไลบรารีแอนิเมชันของ Ice and Fire CE | 2.4.1 | both | modrinth |
 | [HazentouveLib](https://modrinth.com/project/nZaIUw7C) | Hazezntouvel | ไลบรารีของ Hazen 'n Stuff | 1.0.6 | both | modrinth |
 | [Ace's Spell Utils](https://modrinth.com/project/7Jy4rK9m) | AceTheEldritchKing | ไลบรารีของส่วนเสริม Iron's Spells | 1.2.7.5-1.21.1 | both | modrinth |
-| [AzureLib](https://modrinth.com/project/7zlUOZvb) | AzureDoom | ไลบรารีแอนิเมชัน (ส่วนเสริม Iron's Spells ใช้) | 3.2.10 | both | modrinth |
+| [AzureLib](https://modrinth.com/project/7zlUOZvb) | AzureDoom | ไลบรารีแอนิเมชัน (ส่วนเสริม Iron's Spells ใช้) | 3.2.12 | both | modrinth |
 | [Lionfish API](https://modrinth.com/project/FoVacERa) | mcl_ender | ไลบรารีของ L_Ender's Cataclysm | 3.1 | both | modrinth |
-| [Cloth Config](https://modrinth.com/project/9s6osm5g) | shedaniel | ไลบรารีหน้าตั้งค่า (Better Combat และ Epic Knights ใช้) | 15.0.140+neoforge | both | modrinth |
+| [Cloth Config](https://modrinth.com/project/9s6osm5g) | shedaniel | ไลบรารีหน้าตั้งค่า (Better Combat และ Epic Knights ใช้) | 15.0.166+neoforge | both | modrinth |
 | [Cerbons API](https://modrinth.com/project/GkIc6rRo) | CerbonXD | ไลบรารีของ Bosses of Mass Destruction | 1.3.0 | both | modrinth |
 | [Fzzy Config](https://modrinth.com/project/hYykXjDp) | fzzyhmstrs | ไลบรารี config ของ Simply Swords | 0.7.7+fix1+1.21+neoforge | both | modrinth |
-| [Simply Tooltips](https://modrinth.com/project/6avVoBVB) | Sweenus | กล่องคำอธิบายอาวุธของ Simply Swords (ฝั่งเครื่องผู้เล่น) | 0.1.5 | client | modrinth |
+| [Simply Tooltips](https://modrinth.com/project/6avVoBVB) | Sweenus | กล่องคำอธิบายอาวุธของ Simply Swords (ฝั่งเครื่องผู้เล่น) | 0.1.5 | both | modrinth |
 | [NTGL](https://modrinth.com/project/5m2kV8xK) | jetug | ไลบรารีของ Create: Gunsmithing | 3.2.0 | both | modrinth |
 | [Caelus API](https://modrinth.com/project/40FYwb4z) | TheIllusiveC4 | API ปีกและการบิน (HazentouveLib ใช้) | 7.0.1+1.21.1 | both | modrinth |
 | [Apothic Attributes](https://modrinth.com/project/DGaH8Rh0) | Shadows_of_Fire | ระบบค่าสถานะเพิ่มเติม เช่น คริติคอลและดูดเลือด (Hazen 'n Stuff ต้องใช้) | 1.21.1-2.11.0 | both | modrinth |
@@ -331,3 +351,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Sparkweave](https://modrinth.com/project/nf68xfAw) | Lagoon | ไลบรารีของ Icarus | 0.510.0+NeoForge | both | modrinth |
 | [FrogiLib](https://www.curseforge.com/projects/1543125) | Tada_no_ahiru | ไลบรารีของ Bones Uprising | 1.3.0 | both | curseforge |
 | [libIPN](https://modrinth.com/project/onSQdWhM) | Mizinkobusters | ไลบรารีของ Inventory Profiles Next | neoforge-1.21.1-6.6.3 | client | modrinth |
+| [Atlas API](https://modrinth.com/project/7e9kzq9t) | iron431 | ไลบรารีของ Iron's Gems 'n Jewelry | 1.21.1-1.2.0 | both | modrinth |
+| [FDLib](https://modrinth.com/project/LcmGQfK2) | FINDERFEED | ไลบรารีของ Cinematic Cataclysm | 1.0.9 | both | modrinth |
+| [Iceberg](https://modrinth.com/project/5faXoLqX) | Grend | ไลบรารีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น) | 1.3.3 | client | modrinth |
+| [Prism](https://modrinth.com/project/1OE8wbN0) | Grend | ไลบรารีสีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น) | 1.0.11 | client | modrinth |
