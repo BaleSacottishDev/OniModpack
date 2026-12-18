@@ -273,8 +273,8 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [ImmediatelyFast](https://modrinth.com/project/5ZwdcRci) | RaphiMC | เร่งการเรนเดอร์ HUD ข้อความ และ entity | 1.6.15+1.21.1-neoforge | client | modrinth |
 | [Iris](https://modrinth.com/project/YL57xq9U) | coderbot | ตัวโหลดเชเดอร์ที่ทำงานคู่กับ Sodium | 1.8.14-beta.1+1.21.1-neoforge | client | modrinth |
 | [ModernFix](https://modrinth.com/project/nmDcB62a) | embeddedt | เพิ่มประสิทธิภาพ เปิดเกมเร็วขึ้น ใช้แรมน้อยลง และแก้บั๊กหลายจุด | 5.28.0+mc1.21.1 | both | modrinth |
-| [Reese's Sodium Options](https://modrinth.com/project/Bh37bMuy) | FlashyReese | เมนูตั้งค่ากราฟิกแบบใหม่ของ Sodium | mc1.21.1-2.2.9+neoforge | client | modrinth |
-| [Sodium](https://modrinth.com/project/AANobbMI) | CaffeineMC | เอนจินเรนเดอร์ใหม่ เพิ่ม FPS ได้มาก | mc1.21.1-0.8.15-neoforge | client | modrinth |
+| [Reese's Sodium Options](https://modrinth.com/project/Bh37bMuy) | FlashyReese | เมนูตั้งค่ากราฟิกแบบใหม่ของ Sodium | mc1.21.1-2.2.6+neoforge | client | modrinth |
+| [Sodium](https://modrinth.com/project/AANobbMI) | CaffeineMC | เอนจินเรนเดอร์ใหม่ เพิ่ม FPS ได้มาก | mc1.21.1-0.8.13-neoforge | client | modrinth |
 | [spark](https://modrinth.com/project/l6YH9Als) | lucko | เครื่องมือวัดประสิทธิภาพ หาสาเหตุที่เกมหรือเซิร์ฟเวอร์กระตุก | 1.10.124-neoforge | both | modrinth |
 
 ## Shaders (1)

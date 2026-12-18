@@ -1,6 +1,6 @@
-# Test script: Onitensei Empires 0.14.0-kingdoms.43
+# Test script: Onitensei Empires 0.14.0-kingdoms.44
 
-ทดสอบ build `Onitensei-Empires-0.14.0-kingdoms.43.mrpack` (pre-release จาก dev/sacottish)
+ทดสอบ build `Onitensei-Empires-0.14.0-kingdoms.44.mrpack` (pre-release จาก dev/sacottish)
 ในตัวมี: Kingdoms add-on ถึง kingdoms.40 (ทดสอบแล้วในเธรด Kingdoms) + มอดใหม่ 24 ตัว + อัปเดตย่อย 13 ตัว + แก้ 2 จุด (Neo Origins, แท็ก whisper_staff)
 
 ใช้เวลาประมาณ 45-60 นาที ทำตามลำดับ ทุกข้อมีช่อง ✅ / ❌ ถ้า ❌ ให้ถ่ายรูปหรือส่ง `logs/latest.log` มา
@@ -9,12 +9,12 @@
 
 ## 0. เตรียม (5 นาที)
 
-1. Prism Launcher → Add Instance → Import → เลือก `Onitensei-Empires-0.14.0-kingdoms.43.mrpack`
+1. Prism Launcher → Add Instance → Import → เลือก `Onitensei-Empires-0.14.0-kingdoms.44.mrpack`
 2. RAM 8 GB, Java 21
 3. เปิดเกม → Singleplayer → Create New World: Creative, Allow Commands ON
 4. ⬜ เข้าโลกได้ ไม่ crash
 5. ⬜ ตอนเข้าโลก **ไม่มี** ข้อความแดง "KubeJS errors found" ในแชท (ข้อนี้ตรวจจุดแก้แท็ก whisper_staff)
-6. ⬜ กด F3 ดู FPS ยืนนิ่ง ๆ ไม่ต่ำกว่าเดิมชัด ๆ (Sodium 0.8.15, Entity Culling 1.12.3)
+6. ⬜ กด F3 ดู FPS ยืนนิ่ง ๆ ไม่ต่ำกว่าเดิมชัด ๆ (Entity Culling 1.12.3)
 
 ## 1. จุดที่แก้ใน build นี้ (5 นาที)
 
