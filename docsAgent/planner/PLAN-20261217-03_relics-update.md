@@ -61,3 +61,8 @@
 - ไม่มี รออนุมัติแผน
 
 ## บันทึก build (จะเพิ่มตอน /build)
+
+## เพิ่ม (2026-12-18, Sacottish อนุมัติผ่านการ์ด "แก้ในเวอร์ชันถัดไป")
+
+- แก้ `pack/kubejs/server_scripts/dragonfall_coins.js` บรรทัด ~192: `entity.level.players()` ใช้ไม่ได้ใน Rhino (`players` เป็น field ไม่ใช่ method) ทำให้ฆ่าบอสแล้วไม่จ่ายเหรียญ เปลี่ยนเป็นวนผู้เล่นจาก `entity.server.players` แล้วกรองมิติเดียวกันและระยะ 48 บล็อก
+- เจอจาก log ของ kingdoms.43 (`dragonfall_coins.js#192: Error in 'EntityEvents.death'`) ทดสอบ: ฆ่าบอสใน `DF_BOSS_COINS` แล้วได้เหรียญ Numismatics + ข้อความ Bounty paid
