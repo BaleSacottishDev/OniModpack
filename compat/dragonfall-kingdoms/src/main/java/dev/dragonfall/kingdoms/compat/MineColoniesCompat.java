@@ -45,5 +45,36 @@ final class MineColoniesCompat {
         return out;
     }
 
+    record ColonyInfo(int id, ResourceKey<Level> dim, BlockPos center, UUID owner, String name, int hall, int citizens, double happiness, int buildings) {}
+
+    static java.util.List<ColonyInfo> infos(Level level) {
+        java.util.List<ColonyInfo> out = new java.util.ArrayList<>();
+        for (IColony c : IColonyManager.getInstance().getColonies(level)) {
+            UUID owner = null;
+            int hall = 0, buildings = 0, citizens = 0;
+            double happy = 0;
+            try {
+                owner = c.getPermissions().getOwner();
+            } catch (Throwable ignored) {
+                // no owner
+            }
+            try {
+                var bm = c.getServerBuildingManager();
+                if (bm.hasTownHall()) hall = bm.getTownHall().getBuildingLevel();
+                buildings = bm.getBuildings().size();
+            } catch (Throwable ignored) {
+                // building manager not ready
+            }
+            try {
+                citizens = c.getCitizenManager().getCurrentCitizenCount();
+                happy = c.getOverallHappiness();
+            } catch (Throwable ignored) {
+                // citizens not ready
+            }
+            out.add(new ColonyInfo(c.getID(), c.getDimension(), c.getCenter(), owner, c.getName(), hall, citizens, happy, buildings));
+        }
+        return out;
+    }
+
     private MineColoniesCompat() {}
 }

@@ -18,6 +18,7 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue LAND_CHUNKS;
     public static final ModConfigSpec.IntValue LAND_CLIFF;
     public static final ModConfigSpec.IntValue BUILD_TRIGGER_DISTANCE;
+    public static final ModConfigSpec.IntValue PLACE_DELAY_SECONDS;
     public static final ModConfigSpec.DoubleValue NPC_SCALE;
     public static final ModConfigSpec.IntValue NPC_RESPAWN_SECONDS;
     public static final ModConfigSpec.IntValue REP_ENEMY;
@@ -50,6 +51,11 @@ public final class KConfig {
     public static final ModConfigSpec.DoubleValue RAID_CHANCE;
     public static final ModConfigSpec.DoubleValue THREAT_CHANCE;
     public static final ModConfigSpec.BooleanValue DRAGON_GUARD;
+    public static final ModConfigSpec.BooleanValue TOWN_SPAWN_GUARD;
+    public static final ModConfigSpec.BooleanValue SOLDIER_FEEDING;
+    public static final ModConfigSpec.IntValue FEED_INTERVAL_SECONDS;
+    public static final ModConfigSpec.IntValue FEED_BELOW_HUNGER;
+    public static final ModConfigSpec.IntValue FOOD_PER_MEAL;
     public static final ModConfigSpec.IntValue THREAT_DAYS, LAIR_KILLS, INFEST_KILLS, INFEST_AT;
     public static final ModConfigSpec.IntValue THREAT_REWARD_DRAGON, THREAT_REWARD_LAIR, THREAT_REWARD_INFEST;
     public static final ModConfigSpec.IntValue MAX_RAIDERS;
@@ -71,6 +77,9 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue RULER_SHARE;
     public static final ModConfigSpec.IntValue RULER_VACANCY_DAYS;
     public static final ModConfigSpec.IntValue UNREST_DAYS;
+    public static final ModConfigSpec.BooleanValue GROWTH;
+    public static final ModConfigSpec.IntValue GROW_DAYS_RULED, GROW_DAYS_NPC, COLONY_GAP;
+    public static final ModConfigSpec.IntValue T4_PROSPERITY, T4_TREASURY, T4_ARMY, T5_PROSPERITY, T5_TREASURY, T5_ARMY;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -87,6 +96,7 @@ public final class KConfig {
         MAX_PEAK = b.comment("A site whose highest point stands more than this many blocks above the town's ground is avoided (a mountain top)").defineInRange("maxPeak", 20, 4, 200);
         LAND_CHUNKS = b.comment("Chunks of land each kingdom governs (0 = the area of a circle with the kingdom's territory radius)").defineInRange("landChunks", 0, 0, 100000);
         LAND_CLIFF = b.comment("Land stops where the ground between two neighbouring chunks rises or falls more than this many blocks (a cliff)").defineInRange("landCliffHeight", 12, 2, 400);
+        PLACE_DELAY_SECONDS = b.comment("Seconds after the server starts before kingdoms are placed on a new world (the first minutes, when the spawn area is generated, stay smooth)").defineInRange("placeDelaySeconds", 180, 0, 3600);
         BUILD_TRIGGER_DISTANCE = b.comment("Unfinished towns build only while a player is within this many blocks (0 = build whenever the chunks are loaded by the builder itself)").defineInRange("buildTriggerDistance", 0, 0, 10000);
         b.pop();
         b.push("npcs");
@@ -101,7 +111,7 @@ public final class KConfig {
         REP_KILL_SOLDIER = b.defineInRange("killSoldier", -25, -100000, 0);
         REP_ATTACK = b.defineInRange("attackTownsfolk", -5, -100000, 0);
         REP_TRADE = b.defineInRange("trade", 1, 0, 1000);
-        REP_BUFFER_COLONY = b.comment("Founding a MineColonies colony in a kingdom's buffer zone").defineInRange("colonyInBuffer", -30, -100000, 0);
+        REP_BUFFER_COLONY = b.comment("Founding a MineColonies colony in a kingdom's buffer zone").defineInRange("colonyInBuffer", -50, -100000, 0);
         b.pop();
         b.push("economy");
         TAX_CITIZEN = b.comment("Spurs a citizen owes each tax day").defineInRange("taxCitizen", 8, 0, 100000);
@@ -146,6 +156,11 @@ public final class KConfig {
         THREAT_REWARD_LAIR = b.comment("Spurs shared by those who cleared a lair").defineInRange("rewardLair", 96, 0, 100000);
         THREAT_REWARD_INFEST = b.comment("Spurs shared by those who ended an infestation").defineInRange("rewardInfest", 48, 0, 100000);
         DRAGON_GUARD = b.comment("Ice and Fire dragons inside a kingdom's land (town and territory) do not break, burn or freeze blocks").define("dragonGuard", true);
+        TOWN_SPAWN_GUARD = b.comment("Monsters don't spawn on their own inside a town: within the walls of a city or capital (tier 4-5), within the town core of tier 1-3. Spawners, raids and events still work").define("townSpawnGuard", true);
+        SOLDIER_FEEDING = b.comment("Recruits soldiers in a town's land eat from the town's food store: the town's own soldiers, and soldiers hired by players of the family that rules it").define("soldierFeeding", true);
+        FEED_INTERVAL_SECONDS = b.comment("How often hungry soldiers in a town's land are fed").defineInRange("feedIntervalSeconds", 60, 10, 3600);
+        FEED_BELOW_HUNGER = b.comment("Soldiers with Recruits hunger below this (0-100) are fed").defineInRange("feedBelowHunger", 70, 1, 100);
+        FOOD_PER_MEAL = b.comment("Town food units a full meal (hunger 0 -> 100) of a player's soldier costs; the town's own soldiers are paid for in its daily upkeep").defineInRange("foodPerMeal", 10, 1, 1000);
         b.pop();
         b.push("caravans");
         CARAVAN_CHANCE = b.comment("Chance per friendly pair per day that a caravan sets out").defineInRange("caravanChance", 0.3, 0.0, 1.0);
@@ -163,6 +178,18 @@ public final class KConfig {
         RULER_SHARE = b.comment("Percent of the kingdom's daily income that goes to its player ruler").defineInRange("rulerShare", 10, 0, 100);
         RULER_VACANCY_DAYS = b.comment("Real days a player ruler may stay away before the throne falls vacant").defineInRange("rulerVacancyDays", 14, 1, 365);
         UNREST_DAYS = b.comment("Unhappy days in a row under a player ruler before a rebellion can break out").defineInRange("unrestDays", 3, 1, 365);
+        b.pop();
+        b.push("growth");
+        GROWTH = b.comment("Towns grow through tiers 3 (town) -> 4 (city) -> 5 (capital): a wider levelled ring, more buildings, more land").define("enabled", true);
+        GROW_DAYS_RULED = b.comment("Days (counted while the server runs) a player-ruled town waits between upgrades").defineInRange("daysRuled", 50, 0, 100000);
+        GROW_DAYS_NPC = b.comment("Days an NPC town waits between upgrades").defineInRange("daysNpc", 100, 0, 100000);
+        COLONY_GAP = b.comment("A growing town's land and levelling stop this many blocks short of a player colony").defineInRange("colonyGap", 32, 0, 1000);
+        T4_PROSPERITY = b.comment("Tier 4: prosperity needed").defineInRange("tier4Prosperity", 60, 0, 100000);
+        T4_TREASURY = b.comment("Tier 4: spurs the upgrade costs from the treasury").defineInRange("tier4Treasury", 2000, 0, 100000000);
+        T4_ARMY = b.comment("Tier 4: army needed, percent of the kingdom's starting army").defineInRange("tier4ArmyPercent", 120, 0, 10000);
+        T5_PROSPERITY = b.comment("Tier 5: prosperity needed").defineInRange("tier5Prosperity", 85, 0, 100000);
+        T5_TREASURY = b.comment("Tier 5: spurs the upgrade costs from the treasury").defineInRange("tier5Treasury", 6000, 0, 100000000);
+        T5_ARMY = b.comment("Tier 5: army needed, percent of the kingdom's starting army").defineInRange("tier5ArmyPercent", 150, 0, 10000);
         b.pop();
         b.push("dragons");
         DRAGON_FRIENDLY_FIRE_GUARD = b.comment("Tamed Ice and Fire dragons do no direct damage to their owner's team, recruits and pets").define("friendlyFireGuard", true);

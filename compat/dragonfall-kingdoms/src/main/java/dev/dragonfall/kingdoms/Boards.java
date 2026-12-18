@@ -45,10 +45,12 @@ public final class Boards {
 
     /** Places missing boards of a built town whose chunks are loaded and keeps their look current. Called from the NPC upkeep. */
     static void ensure(ServerLevel level, KingdomsData data, KingdomsData.State s, KingdomDef def) {
-        if (!s.placed() || !s.built) return;
+        if (!s.placed() || !s.ready()) return;
         Block board = DragonfallKingdoms.NOTICE_BOARD.get();
         // forget boards that are gone (only checked where the chunk is loaded)
         s.boards.entrySet().removeIf(e -> NpcManager.loaded(level, e.getKey()) && !level.getBlockState(e.getKey()).is(board));
+        int r = gateBoardRadius(def, s.tier);
+        if (s.built) moveGateBoards(level, data, s, r);
         refreshLook(level, s, def);
         pave(level, data, s);
         boolean hasHall = s.boards.containsValue(true);
@@ -67,7 +69,6 @@ public final class Boards {
             }
         }
         if (gates < 4) {
-            int r = Math.max(24, Math.min(def.coreRadius() - 10, 70));
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos want = s.center.relative(d, r);
                 boolean have = s.boards.entrySet().stream().anyMatch(e -> !e.getValue() && e.getKey().distSqr(want) < 30 * 30);
@@ -81,6 +82,31 @@ public final class Boards {
                 if (at == null) at = groundSpot(level, want, 0, 8, Integer.MIN_VALUE, 0);
                 if (at != null) place(level, data, s, def, at, false, d);
             }
+        }
+    }
+
+    /** Gate boards stand just inside the town gates of a city or capital, as before in smaller towns. */
+    static int gateBoardRadius(KingdomDef def, int tier) {
+        if (tier >= 4) return Tiers.gateRadius(def, tier) - 7;
+        return Math.max(24, Math.min(def.coreRadius() - 10, 70));
+    }
+
+    /** After a town grew (kingdoms.28): gate boards still at the old edge come down, new ones go up by the gates. */
+    private static void moveGateBoards(ServerLevel level, KingdomsData data, KingdomsData.State s, int r) {
+        Block board = DragonfallKingdoms.NOTICE_BOARD.get();
+        var it = s.boards.entrySet().iterator();
+        while (it.hasNext()) {
+            var e = it.next();
+            BlockPos pos = e.getKey();
+            if (e.getValue() || !NpcManager.loaded(level, pos)) continue;
+            double d = Math.hypot(pos.getX() - s.center.getX(), pos.getZ() - s.center.getZ());
+            if (Math.abs(d - r) <= 8) continue;
+            if (level.getBlockState(pos.above()).is(board)) level.removeBlock(pos.above(), false);
+            if (level.getBlockState(pos).is(board)) level.removeBlock(pos, false);
+            it.remove();
+            s.paved.remove(pos.asLong());
+            data.setDirty();
+            DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: moved gate board of {} away from {} (town grew)", s.id, pos.toShortString());
         }
     }
 
@@ -154,7 +180,7 @@ public final class Boards {
      * and all the way in to the town centre (kingdoms.12). Only grass and dirt become path, so town floors and structures stay untouched.
      */
     /** One road column: dirt path on natural ground, a plank deck on water. */
-    private static void paveCell(ServerLevel level, KingdomsData.State s, BlockPos col, int refY) {
+    static void paveCell(ServerLevel level, KingdomsData.State s, BlockPos col, int refY) {
         if (s.keptOut(col.getX(), col.getZ())) return; // a structure's ground: the road just stops there
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, col);
         if (Math.abs(top.getY() - refY) > 16) return;
@@ -181,7 +207,8 @@ public final class Boards {
             if (level.getBlockState(top.above()).canBeReplaced() && level.getBlockState(top.above()).getFluidState().isEmpty())
                 level.setBlock(top.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
-        level.setBlock(ground, net.minecraft.world.level.block.Blocks.DIRT_PATH.defaultBlockState(), 2);
+        KingdomDef kd = KingdomDefs.get(s.id);
+        level.setBlock(ground, TownRoads.road(kd == null ? "" : kd.style(), ground.getX(), ground.getZ()), 2);
     }
 
     /** The road all round the town hall (kingdoms.18 layout), joining the north road to the square. */
@@ -281,7 +308,7 @@ public final class Boards {
         Status st = Reputation.status(data, p, def);
         if (st.ordinal() < Status.CITIZEN.ordinal()) return Component.translatable("cmd.dragonfall_kingdoms.not_citizen", def.name());
         if (st == Status.RULER) return Component.translatable("cmd.dragonfall_kingdoms.ruler_cannot_leave");
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (pk.debt > 0) return Component.translatable("cmd.dragonfall_kingdoms.leave_debt", pk.debt);
         Reputation.setRank(data, p, def, Status.STRANGER);
         data.levy.remove(p.getUUID(), def.id());
@@ -289,7 +316,7 @@ public final class Boards {
     }
 
     public static Component pay(KingdomsData data, ServerPlayer p, KingdomDef def) {
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (pk.debt <= 0) return Component.translatable("cmd.dragonfall_kingdoms.no_debt", def.name());
         long paid = Economy.pay(p.server, data, p, def);
         if (paid <= 0) return Component.translatable("cmd.dragonfall_kingdoms.no_coins", pk.debt);
@@ -303,7 +330,7 @@ public final class Boards {
             return Component.translatable(st.ordinal() > Status.CITIZEN.ordinal() ? "cmd.dragonfall_kingdoms.already" : "cmd.dragonfall_kingdoms.petition_citizen", st.label());
         }
         int rep = Reputation.get(data, p, def);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (rep < KConfig.REP_NOBLE.get() || pk.service < KConfig.NOBLE_SERVICE.get() || pk.debt > 0) {
             return Component.translatable("cmd.dragonfall_kingdoms.petition_need", KConfig.REP_NOBLE.get(), rep, KConfig.NOBLE_SERVICE.get(), pk.service, pk.debt);
         }
@@ -453,7 +480,7 @@ public final class Boards {
         if (!s.ecoReady) Economy.init(s, def);
         Status st = Reputation.status(data, player, def);
         int rep = Reputation.get(data, player, def);
-        KingdomsData.PlayerK pk = data.player(player.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, player), def.id());
         Map<String, Runnable> actions = new HashMap<>();
         List<BoardView.Tab> tabs = new ArrayList<>();
         KingdomsData.War war = Diplomacy.warOf(data, def.id());
@@ -466,8 +493,11 @@ public final class Boards {
                 .line(t("treasury", Economy.treasuryBand(s, def)))
                 .line(t("stocks", Economy.stockBand(Economy.level(s, "food")), Economy.stockBand(Economy.level(s, "material"))))
                 .line(t("mood", s.satisfaction, s.taxRate))
-                .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)));
+                .line(t("ruled_by", s.ruler == null ? t("crown") : Component.literal(s.rulerName)))
+                .line(t("tier_line", Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier), s.tier));
         if (foe != null) ov.line(t("at_war", foe.name()).withStyle(ChatFormatting.RED));
+        // the ruler sees the food figures (kingdoms.34): store, brought by supply depots and fed to soldiers yesterday
+        if (st == Status.RULER) ov.line(t("supply_line", s.food, Economy.cap(s), s.depotFoodDay, s.soldierFoodDay, s.soldiersFedDay));
         ov.side(t("side_you")).item(new ItemStack(Items.NAME_TAG), t("you", st.label(), rep));
         if (pk.service > 0) ov.item(new ItemStack(Items.EXPERIENCE_BOTTLE), t("services", pk.service));
         town.add(ov.done("town", actions));
@@ -494,7 +524,7 @@ public final class Boards {
                         .done("town", actions));
             }
         }
-        if (hall && st == Status.RULER && player.getUUID().equals(s.ruler)) {
+        if (hall && st == Status.RULER && Family.id(data, player).equals(s.ruler)) {
             town.add(new E("ruler", t("purse")).tag(t("tag_ruler"))
                     .line(t("purse_lore", s.rulerPurse)).line(t("tax_now", s.baseTax))
                     .side(t("side_purse")).item(coinIcon(s.rulerPurse), t("spurs", s.rulerPurse))
@@ -507,6 +537,28 @@ public final class Boards {
                         }
                     })
                     .done("town", actions));
+            {
+                Component why = Tiers.blocker(data, s, def);
+                int to = s.tier + 1;
+                E up = new E("upgrade", t("upgrade")).tag(Component.translatable("manage.dragonfall_kingdoms.tier." + s.tier))
+                        .line(t("upgrade_desc"));
+                if (s.tier < Tiers.MAX) {
+                    up.line(t("upgrade_to", Component.translatable("manage.dragonfall_kingdoms.tier." + to)))
+                            .line(t("upgrade_need", Tiers.prosperityNeed(to), Tiers.armyNeed(def, to), Tiers.cost(to), Tiers.waitDays(s)))
+                            .line(t("upgrade_have", s.prosperity, s.army, s.treasury))
+                            .side(t("side_cost")).item(coinIcon(Tiers.cost(to)), t("spurs", Tiers.cost(to)));
+                }
+                if (why != null) up.line(why.copy().withStyle(ChatFormatting.DARK_RED));
+                up.primary(t("btn_upgrade"), why == null, () -> {
+                    if (Tiers.start(player.getServer(), data, s, def, false))
+                        player.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.upgrade_started", def.name()));
+                    else {
+                        Component w = Tiers.blocker(data, s, def);
+                        if (w != null) player.sendSystemMessage(w);
+                    }
+                });
+                town.add(up.done("town", actions));
+            }
             town.add(new E("taxrate", t("tax_rate")).tag(t("tag_percent", s.baseTax))
                     .line(t("tax_now", s.baseTax))
                     .primary(t("tax_up"), s.baseTax < 150, () -> Rule.setTax(data, s, s.baseTax + 10))

@@ -72,6 +72,9 @@ public final class KingdomsData extends SavedData {
         public boolean ecoReady;
         public long treasury;
         public long food;
+        /** Food units fed to soldiers and brought by supply depots today, and the totals of the last full day (kingdoms.34). */
+        public long soldierFoodToday, depotFoodToday, soldierFoodDay, depotFoodDay;
+        public int soldiersFedDay, soldiersFedToday;
         public long materials;
         public int satisfaction = 60;
         public int prosperity;
@@ -99,6 +102,34 @@ public final class KingdomsData extends SavedData {
         public boolean lairsScanned;
         /** Gate boards that already got their path (kingdoms.11). */
         public final java.util.Set<Long> paved = new java.util.HashSet<>();
+        /** Town tier 1-5 (kingdoms.26). Towns saved before tiers existed are tier 3. */
+        public int tier = 3;
+        public long lastUpgradeDay;
+        /** While an upgrade levels a wider ring: columns closer than this are left alone. 0 = level everything. */
+        public int prepInner;
+        /** Highest tier whose gates and towers were added to the layout (kingdoms.28), and the tier-5 town wall. */
+        public int gatesTier;
+        public boolean walled;
+        public int wallCursor;
+        /** kingdoms.29: wall version (1 = gaps by the gates filled), streets (ring road, lamps) and paths to buildings. */
+        public int fortVersion;
+        /** Old gate/tower pieces (and the wall beside them) still to take down after an upgrade (kingdoms.30). */
+        public final List<net.minecraft.world.level.levelgen.structure.BoundingBox> demolish = new ArrayList<>();
+        public int demolishCursor;
+        public boolean streetsDone;
+        public int streetCursor;
+        public int roadsBuilt;
+        /** Player colonies a growing town keeps clear of: x, z, radius. */
+        public final List<int[]> guards = new ArrayList<>();
+        /** Built, or built and growing (an upgrade keeps the old town working: NPCs, boards, sieges). */
+        public boolean ready() { return built || prepInner > 0; }
+        public boolean guarded(int x, int z) {
+            for (int[] g : guards) {
+                long dx = x - g[0], dz = z - g[1];
+                if (dx * dx + dz * dz <= (long) g[2] * g[2]) return true;
+            }
+            return false;
+        }
         // a running siege (not saved: a restart ends it)
         public UUID siegeBy;
         public int siegeKills;
@@ -134,6 +165,14 @@ public final class KingdomsData extends SavedData {
                 ko[i * 6 + 3] = b.maxX(); ko[i * 6 + 4] = b.maxY(); ko[i * 6 + 5] = b.maxZ();
             }
             t.putIntArray("keepOut", ko);
+            int[] dm = new int[demolish.size() * 6];
+            for (int i = 0; i < demolish.size(); i++) {
+                var b = demolish.get(i);
+                dm[i * 6] = b.minX(); dm[i * 6 + 1] = b.minY(); dm[i * 6 + 2] = b.minZ();
+                dm[i * 6 + 3] = b.maxX(); dm[i * 6 + 4] = b.maxY(); dm[i * 6 + 5] = b.maxZ();
+            }
+            t.putIntArray("demolish", dm);
+            t.putInt("demolishCursor", demolishCursor);
             t.putLong("sweepUntil", sweepUntil);
             t.putLong("population", population);
             t.putLong("army", army);
@@ -142,6 +181,7 @@ public final class KingdomsData extends SavedData {
             t.putBoolean("ecoReady", ecoReady);
             t.putLong("treasury", treasury);
             t.putLong("food", food);
+            t.putLongArray("supply", new long[] {soldierFoodToday, depotFoodToday, soldierFoodDay, depotFoodDay, soldiersFedDay, soldiersFedToday});
             t.putLong("materials", materials);
             t.putInt("satisfaction", satisfaction);
             t.putInt("prosperity", prosperity);
@@ -174,6 +214,19 @@ public final class KingdomsData extends SavedData {
             t.put("lairs", lr);
             t.putBoolean("lairsScanned", lairsScanned);
             t.putLongArray("paved2", paved.stream().mapToLong(Long::longValue).toArray());
+            t.putInt("tier", tier);
+            t.putLong("lastUpgradeDay", lastUpgradeDay);
+            t.putInt("prepInner", prepInner);
+            t.putInt("gatesTier", gatesTier);
+            t.putBoolean("walled", walled);
+            t.putInt("wallCursor", wallCursor);
+            t.putInt("fortVersion", fortVersion);
+            t.putBoolean("streetsDone", streetsDone);
+            t.putInt("streetCursor", streetCursor);
+            t.putInt("roadsBuilt", roadsBuilt);
+            int[] ga = new int[guards.size() * 3];
+            for (int i = 0; i < guards.size(); i++) System.arraycopy(guards.get(i), 0, ga, i * 3, 3);
+            t.putIntArray("guards", ga);
             return t;
         }
 
@@ -196,6 +249,10 @@ public final class KingdomsData extends SavedData {
             int[] ko = t.getIntArray("keepOut");
             for (int i = 0; i + 5 < ko.length; i += 6)
                 s.keepOut.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(ko[i], ko[i + 1], ko[i + 2], ko[i + 3], ko[i + 4], ko[i + 5]));
+            int[] dm = t.getIntArray("demolish");
+            for (int i = 0; i + 5 < dm.length; i += 6)
+                s.demolish.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(dm[i], dm[i + 1], dm[i + 2], dm[i + 3], dm[i + 4], dm[i + 5]));
+            s.demolishCursor = t.getInt("demolishCursor");
             s.sweepUntil = t.getLong("sweepUntil");
             s.population = t.getLong("population");
             s.army = t.getLong("army");
@@ -204,6 +261,11 @@ public final class KingdomsData extends SavedData {
             s.ecoReady = t.getBoolean("ecoReady");
             s.treasury = t.getLong("treasury");
             s.food = t.getLong("food");
+            long[] sup = t.getLongArray("supply");
+            if (sup.length >= 6) {
+                s.soldierFoodToday = sup[0]; s.depotFoodToday = sup[1]; s.soldierFoodDay = sup[2]; s.depotFoodDay = sup[3];
+                s.soldiersFedDay = (int) sup[4]; s.soldiersFedToday = (int) sup[5];
+            }
             s.materials = t.getLong("materials");
             if (t.contains("satisfaction")) s.satisfaction = t.getInt("satisfaction");
             s.prosperity = t.getInt("prosperity");
@@ -230,6 +292,18 @@ public final class KingdomsData extends SavedData {
             }
             s.lairsScanned = t.getBoolean("lairsScanned");
             for (long v : t.getLongArray("paved2")) s.paved.add(v);
+            if (t.contains("tier")) s.tier = Math.max(1, Math.min(5, t.getInt("tier")));
+            s.lastUpgradeDay = t.getLong("lastUpgradeDay");
+            s.prepInner = t.getInt("prepInner");
+            s.gatesTier = t.getInt("gatesTier");
+            s.walled = t.getBoolean("walled");
+            s.wallCursor = t.getInt("wallCursor");
+            s.fortVersion = t.getInt("fortVersion");
+            s.streetsDone = t.getBoolean("streetsDone");
+            s.streetCursor = t.getInt("streetCursor");
+            s.roadsBuilt = t.getInt("roadsBuilt");
+            int[] ga = t.getIntArray("guards");
+            for (int i = 0; i + 2 < ga.length; i += 3) s.guards.add(new int[] {ga[i], ga[i + 1], ga[i + 2]});
             return s;
         }
 
@@ -333,6 +407,12 @@ public final class KingdomsData extends SavedData {
     public final Map<String, Long> colonyRaids = new HashMap<>();
     /** player -> kingdom id whose war levy they joined. */
     public final Map<UUID, String> levy = new HashMap<>();
+    /** Soldiers of a player who left a family stay with it (kingdoms.34): old owner -> "new owner;family team", for soldiers not loaded then. */
+    public final Map<UUID, String> soldierHandover = new HashMap<>();
+    /** Army uniforms (kingdoms.36): family -> its uniform templates. */
+    public final Map<UUID, List<Army.Uniform>> uniforms = new HashMap<>();
+    /** Recruits group -> uniform id it wears. */
+    public final Map<UUID, String> groupUniform = new HashMap<>();
 
     public static String pair(String a, String b) {
         return a.compareTo(b) < 0 ? a + "|" + b : b + "|" + a;
@@ -425,6 +505,40 @@ public final class KingdomsData extends SavedData {
     public final Map<UUID, Map<String, Status>> ranks = new HashMap<>();
     public boolean autoPlacementDone;
 
+    /** A family = one player Recruits faction. Its reputation, ranks, taxes and rule are kept under its own id. */
+    public static final class FamilyRec {
+        public String faction = "";
+        public String name = "";
+        public String pendingName = "";   // a new faction name waiting for the leader's confirmation
+        public UUID leader;
+        public String leaderName = "";
+
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putString("faction", faction);
+            t.putString("name", name);
+            t.putString("pendingName", pendingName);
+            if (leader != null) t.putUUID("leader", leader);
+            t.putString("leaderName", leaderName);
+            return t;
+        }
+
+        static FamilyRec load(CompoundTag t) {
+            FamilyRec f = new FamilyRec();
+            f.faction = t.getString("faction");
+            f.name = t.getString("name");
+            f.pendingName = t.getString("pendingName");
+            if (t.hasUUID("leader")) f.leader = t.getUUID("leader");
+            f.leaderName = t.getString("leaderName");
+            return f;
+        }
+    }
+    /** family id -> its record. */
+    public final Map<UUID, FamilyRec> families = new HashMap<>();
+    /** player -> the family they currently belong to (absent = a family of one, keyed by the player's own id). */
+    public final Map<UUID, UUID> familyOf = new HashMap<>();
+    public boolean familiesMigrated;
+
     public State state(String id) {
         return kingdoms.computeIfAbsent(id, State::new);
     }
@@ -449,6 +563,13 @@ public final class KingdomsData extends SavedData {
         });
         tag.put("ranks", rk);
         tag.putBoolean("autoPlacementDone", autoPlacementDone);
+        CompoundTag fam = new CompoundTag();
+        families.forEach((u, f) -> fam.put(u.toString(), f.save()));
+        tag.put("families", fam);
+        CompoundTag fo = new CompoundTag();
+        familyOf.forEach((u, f) -> fo.putUUID(u.toString(), f));
+        tag.put("familyOf", fo);
+        tag.putBoolean("familiesMigrated", familiesMigrated);
         CompoundTag pl = new CompoundTag();
         players.forEach((u, m) -> {
             CompoundTag pm = new CompoundTag();
@@ -482,6 +603,19 @@ public final class KingdomsData extends SavedData {
         CompoundTag lv = new CompoundTag();
         levy.forEach((u, k) -> lv.putString(u.toString(), k));
         tag.put("levy", lv);
+        CompoundTag ho = new CompoundTag();
+        soldierHandover.forEach((u, v) -> ho.putString(u.toString(), v));
+        tag.put("soldierHandover", ho);
+        CompoundTag un = new CompoundTag();
+        uniforms.forEach((fid, list) -> {
+            ListTag l = new ListTag();
+            for (Army.Uniform u : list) l.add(u.save(registries));
+            un.put(fid.toString(), l);
+        });
+        tag.put("uniforms", un);
+        CompoundTag gu = new CompoundTag();
+        groupUniform.forEach((g, id) -> gu.putString(g.toString(), id));
+        tag.put("groupUniform", gu);
         return tag;
     }
 
@@ -508,6 +642,11 @@ public final class KingdomsData extends SavedData {
             d.ranks.put(UUID.fromString(k), m);
         }
         d.autoPlacementDone = tag.getBoolean("autoPlacementDone");
+        CompoundTag fam = tag.getCompound("families");
+        for (String k : fam.getAllKeys()) d.families.put(UUID.fromString(k), FamilyRec.load(fam.getCompound(k)));
+        CompoundTag fo = tag.getCompound("familyOf");
+        for (String k : fo.getAllKeys()) d.familyOf.put(UUID.fromString(k), fo.getUUID(k));
+        d.familiesMigrated = tag.getBoolean("familiesMigrated");
         CompoundTag pl = tag.getCompound("players");
         for (String k : pl.getAllKeys()) {
             CompoundTag pm = pl.getCompound(k);
@@ -530,6 +669,16 @@ public final class KingdomsData extends SavedData {
         for (String k : cr.getAllKeys()) d.colonyRaids.put(k, cr.getLong(k));
         CompoundTag lv = tag.getCompound("levy");
         for (String k : lv.getAllKeys()) d.levy.put(UUID.fromString(k), lv.getString(k));
+        CompoundTag ho = tag.getCompound("soldierHandover");
+        for (String k : ho.getAllKeys()) d.soldierHandover.put(UUID.fromString(k), ho.getString(k));
+        CompoundTag un = tag.getCompound("uniforms");
+        for (String k : un.getAllKeys()) {
+            List<Army.Uniform> list = new ArrayList<>();
+            for (Tag e : un.getList(k, Tag.TAG_COMPOUND)) list.add(Army.Uniform.load((CompoundTag) e, registries));
+            d.uniforms.put(UUID.fromString(k), list);
+        }
+        CompoundTag gu = tag.getCompound("groupUniform");
+        for (String k : gu.getAllKeys()) d.groupUniform.put(UUID.fromString(k), gu.getString(k));
         return d;
     }
 

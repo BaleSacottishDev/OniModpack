@@ -1,6 +1,6 @@
 # PLAN-20261212-01 — NPC Kingdoms add-on เฟส 3: raid การทูต และสงคราม
 
-สถานะ: built
+สถานะ: done (ทดสอบผ่านในเกม kingdoms.8-23, merge ใน PR #26)
 วันที่: 2026-12-12
 ผู้ขอ: Sacottish ("merge PR24 และวางแผน เฟส 3")
 เวอร์ชันเป้าหมาย: pre-release `0.14.0-kingdoms.8` (3a+3b รวดเดียว) (บน `claude/project-thread-517jou` เท่านั้น ไม่แตะ main)

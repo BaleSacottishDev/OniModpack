@@ -130,7 +130,7 @@ public final class Economy {
 
     /** Service point, reputation, toast. */
     public static void helped(KingdomsData data, KingdomDef def, ServerPlayer p, EventKind k) {
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         pk.service++;
         data.setDirty();
         p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.helped", def.name(), k.label(), KConfig.REP_EVENT_HELP.get(), pk.service)
@@ -142,7 +142,7 @@ public final class Economy {
 
     static void nobleHint(KingdomsData data, ServerPlayer p, KingdomDef def) {
         if (Reputation.status(data, p, def) != Status.CITIZEN) return;
-        if (Reputation.get(data, p, def) < KConfig.REP_NOBLE.get() || data.player(p.getUUID(), def.id()).service < KConfig.NOBLE_SERVICE.get()) return;
+        if (Reputation.get(data, p, def) < KConfig.REP_NOBLE.get() || data.player(Family.id(data, p), def.id()).service < KConfig.NOBLE_SERVICE.get()) return;
         p.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.can_petition", def.name()));
     }
 
@@ -187,6 +187,11 @@ public final class Economy {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: raid day failed: {}", ex.toString());
         }
         try {
+            Tiers.daily(server, data);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: growth day failed: {}", ex.toString());
+        }
+        try {
             Threats.daily(server, data);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: threat day failed: {}", ex.toString());
@@ -201,6 +206,9 @@ public final class Economy {
 
     public static void daily(MinecraftServer server, KingdomsData data, KingdomsData.State s, KingdomDef def) {
         if (!s.ecoReady) init(s, def);
+        // the day's supply figures for the management screen (kingdoms.34)
+        s.soldierFoodDay = s.soldierFoodToday; s.depotFoodDay = s.depotFoodToday; s.soldiersFedDay = s.soldiersFedToday;
+        s.soldierFoodToday = 0; s.depotFoodToday = 0; s.soldiersFedToday = 0;
         RandomSource rnd = server.overworld().random;
         KingdomDef.Eco e = def.eco();
         s.ecoDay++;
@@ -283,7 +291,7 @@ public final class Economy {
         Component line = Component.translatable("news.dragonfall_kingdoms.prefix").withStyle(ChatFormatting.GOLD).append(" ").append(msg);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (data.newsOff.contains(p.getUUID())) continue;
-            var m = data.players.get(p.getUUID());
+            var m = data.players.get(Family.id(data, p));
             KingdomsData.PlayerK pk = m == null ? null : m.get(def.id());
             if (pk != null && pk.visited) p.sendSystemMessage(line);
         }
@@ -297,11 +305,18 @@ public final class Economy {
 
     // ---------------------------------------------------------------- taxes
 
+    private static final java.util.Map<java.util.UUID, Integer> TAX_SEEN = new java.util.HashMap<>();
+
     /** Called every second for every online player: a tax day passes after taxDayTicks of play. */
     public static void onlineTick(MinecraftServer server, KingdomsData data, ServerPlayer p, int ticks) {
-        int t = data.onlineTicks.merge(p.getUUID(), ticks, Integer::sum);
+        // a family's tax clock runs once per second however many members are online
+        java.util.UUID fam = Family.id(data, p);
+        int now = server.getTickCount();
+        Integer last = TAX_SEEN.put(fam, now);
+        if (last != null && now - last < 10) return;
+        int t = data.onlineTicks.merge(fam, ticks, Integer::sum);
         if (t < KConfig.TAX_DAY_TICKS.get()) return;
-        data.onlineTicks.put(p.getUUID(), t - KConfig.TAX_DAY_TICKS.get());
+        data.onlineTicks.put(fam, t - KConfig.TAX_DAY_TICKS.get());
         data.setDirty();
         for (KingdomDef def : KingdomDefs.all()) {
             try {
@@ -317,7 +332,7 @@ public final class Economy {
         if (st != Status.CITIZEN && st != Status.NOBLE) return;
         KingdomsData.State s = data.state(def.id());
         if (!s.ecoReady) init(s, def);
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         long amount = (long) (st == Status.NOBLE ? KConfig.TAX_NOBLE.get() : KConfig.TAX_CITIZEN.get()) * s.taxRate / 100;
         if (pk.debt > 0) pk.daysOwed++;
         pk.debt += amount;
@@ -341,7 +356,7 @@ public final class Economy {
 
     /** Pays as much of the debt as the coins in the inventory cover. Returns spurs paid. */
     public static long pay(MinecraftServer server, KingdomsData data, ServerPlayer p, KingdomDef def) {
-        KingdomsData.PlayerK pk = data.player(p.getUUID(), def.id());
+        KingdomsData.PlayerK pk = data.player(Family.id(data, p), def.id());
         if (pk.debt <= 0) return 0;
         long have = coinsIn(p);
         if (have <= 0) return 0;

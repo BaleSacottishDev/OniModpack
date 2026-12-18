@@ -18,7 +18,7 @@ public final class Kingdoms {
     public static int blocksToLeave(Hit hit, BlockPos pos) {
         if (hit.state().landReady()) return LandPlanner.blocksToLeave(hit.state(), pos);
         double dx = pos.getX() - hit.state().center.getX(), dz = pos.getZ() - hit.state().center.getZ();
-        return Math.max(1, (int) Math.ceil(hit.def().territoryRadius() - Math.sqrt(dx * dx + dz * dz)) + 1);
+        return Math.max(1, (int) Math.ceil(Tiers.territory(hit.def(), hit.state()) - Math.sqrt(dx * dx + dz * dz)) + 1);
     }
 
     /** Places every kingdom that has no site yet. Returns how many were placed. */
@@ -88,6 +88,20 @@ public final class Kingdoms {
     }
 
     /** The kingdom whose land contains pos (closest one wins), or null. Overworld only. */
+    /** Inside a town's walls (tier 4-5) or its core (tier 1-3): no natural monster spawns there (kingdoms.33). */
+    public static boolean inTown(MinecraftServer server, double x, double z) {
+        KingdomsData data = KingdomsData.get(server);
+        for (KingdomsData.State s : data.kingdoms.values()) {
+            if (!s.placed()) continue;
+            KingdomDef def = KingdomDefs.get(s.id);
+            if (def == null) continue;
+            double r = s.tier >= 4 ? Tiers.gateRadius(def, s.tier) : Tiers.core(def, s);
+            double dx = x - s.center.getX(), dz = z - s.center.getZ();
+            if (dx * dx + dz * dz <= r * r) return true;
+        }
+        return false;
+    }
+
     public static Hit at(MinecraftServer server, ServerLevel level, BlockPos pos) {
         if (level != server.overworld()) return null;
         KingdomsData data = KingdomsData.get(server);
@@ -109,9 +123,10 @@ public final class Kingdoms {
                 }
                 continue;
             }
-            Zone z = d <= def.coreRadius() ? Zone.CORE
-                    : d <= def.territoryRadius() ? Zone.TERRITORY
-                    : d <= def.territoryRadius() + def.bufferRadius() ? Zone.BUFFER : null;
+            int core = Tiers.core(def, s), land = Tiers.territory(def, s);
+            Zone z = d <= core ? Zone.CORE
+                    : d <= land ? Zone.TERRITORY
+                    : d <= land + def.bufferRadius() ? Zone.BUFFER : null;
             if (z != null && d < bestD) {
                 bestD = d;
                 best = new Hit(def, s, z);

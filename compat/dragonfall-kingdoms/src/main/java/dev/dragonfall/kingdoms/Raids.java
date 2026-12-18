@@ -469,11 +469,14 @@ public final class Raids {
         return true;
     }
 
-    /** Admin/test: raid the colony nearest to pos now (ignores the cooldown). */
-    public static boolean colonyRaidNear(ServerLevel level, KingdomsData data, BlockPos pos) {
+    /**
+     * Admin/test: raid the colony nearest to pos now (ignores the cooldown). Returns null when it started, else the
+     * reason: "no_horde", "no_colony" or "no_spot" (kingdoms.33, one message used to cover all three).
+     */
+    public static String colonyRaidNear(ServerLevel level, KingdomsData data, BlockPos pos) {
         KingdomDef horde = null;
         for (KingdomDef d : Diplomacy.placed(data)) if (d.isHorde()) horde = d;
-        if (horde == null) return false;
+        if (horde == null) return "no_horde";
         Compat.NewColony best = null;
         double bd = Double.MAX_VALUE;
         for (Compat.NewColony c : Compat.colonies(level)) {
@@ -481,8 +484,8 @@ public final class Raids {
             double d = c.center().distSqr(pos);
             if (d < bd) { bd = d; best = c; }
         }
-        if (best == null) return false;
-        return colonyRaid(level, data, horde, best, best.dim().location() + "#" + best.id(), 1);
+        if (best == null) return "no_colony";
+        return colonyRaid(level, data, horde, best, best.dim().location() + "#" + best.id(), 1) ? null : "no_spot";
     }
 
     // ---------------------------------------------------------------- war battles (every 5 s)
