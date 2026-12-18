@@ -28,8 +28,8 @@ branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish
 | 2 | wild_intro → umvuthana → **umvuthi** → yeti → **frostmaw** → **sandworm** → pirates → **kraken** → act2_done | lich, corrupted_champion, cornelia, maze_mother, dino_* |
 | 3 | depths_intro → dwarf_city → **skeleton_king** → undergarden → **forgotten_guardian** → **void_blossom** → warden → otherside → **stalker** → act3_done | mythril_pick, ancient_remnant, maledictus |
 | 4 | fire_sky_intro → aether → **slider** → **valkyrie_queen** → **sun_spirit** → helvar → **ashlord** → **netherite_monstrosity** → gauntlet → **ignis** → act4_done | eye_storm, wither, wildfire |
-| 5 | dragon_intro → fire (slay → loot → forge → steel) → ice (…) → lightning (…) → dragon_done | dragon_book |
-| 6 | hunt_end_intro → **pumpkinhead** → **doppelganger** → **harbinger** → **leviathan** → **scylla** → **maledictus** → **ender_dragon** → **ender_guardian** → slayer | obsidilith |
+| - | (Dragon Hunt ออกจากเส้นหลัก ดู T8) | ทั้งบท era6_dragons เป็นบทข้าง ไม่บังคับ |
+| 5 (เดิม 6) | hunt_end_intro → **pumpkinhead** → **doppelganger** → **harbinger** → **leviathan** → **scylla** → **maledictus** → **ender_dragon** → **ender_guardian** → slayer | obsidilith |
 
 - เควสข้างยังทำได้ แต่ไม่ขวางเส้นหลัก และเควสจบ Act ไม่ต้องใช้มัน
 - Maledictus ย้ายจากเป็นเงื่อนไขของ `slayer` ข้าม Act มาอยู่ในเส้นของ Act 6
@@ -48,8 +48,14 @@ branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish
 - ทุก kill task ของบอสบนเส้นหลักใส่ `entity_vis_use_as_quest_icon: true` (ฟิลด์ของ FTB Quests Entity Visualization บน task) โหมดอื่นของ task ปล่อยเป็น "USE_GLOBAL" แบบเดียวกับไฟล์ของ Raven's 0.4.4 ต้องตรวจกับมอด 1.13.1 ตอน build และเขียนค่า default ที่เหลือด้วยถ้าจำเป็น เพื่อไม่ให้ generator มี diff
 - มอด FTB Quests Entity Visualization เป็นของ PLAN-20261218-03 ต้องเข้า mods.csv ก่อนหรือพร้อมแผนนี้
 
+### T8 Dragon Hunt เป็นบทข้าง (คนตอบ Q2 2026-12-19 01:20 น.: "เควสนี้กินเวลานานเกินไป ยิ่งต้องทำชุดยิ่งนาน ให้เป็นเควสข้างก็ได้")
+- บท `era6_dragons` ออกจากสายหลัก (`chain='main'`) เป็นบทข้างไม่บังคับ เปิดหลังจบ Act 4 เควสข้างในและ key เหมือนเดิม
+- "The End of Days" เปิดหลังจบ Act 4 โดยตรง และเปลี่ยนชื่อเป็น Act 5 (สายหลักเหลือ 5 Act)
+- HUD (`dragonfall_acts.js`) สร้างจาก generator จะเหลือ 5 Act เอง; แก้ข้อความที่พูดถึง "6 Acts" ใน welcome/act_intro, `docs/THEME.md`
+- หัวกลุ่มเลทเกม: Act 5 + บท Dragon Hunt (ไม่บังคับ)
+
 ### T6 หัวกลุ่ม ต้นเกม / กลางเกม / เลทเกม (คนตอบแล้ว 2026-12-18 22:59 น.: ใส่)
-- เพิ่ม chapter group 3 กลุ่มครอบ Act: ต้นเกม (Act 1-2), กลางเกม (Act 3-4), เลทเกม (Act 5-6) เนื้อหา Act ไม่เปลี่ยน ชื่อกลุ่มมีทั้งไทยและอังกฤษ
+- เพิ่ม chapter group 3 กลุ่มครอบ Act: ต้นเกม (Act 1-2), กลางเกม (Act 3-4), เลทเกม (Act 5 + Dragon Hunt ไม่บังคับ) ชื่อกลุ่มมีทั้งไทยและอังกฤษ
 
 ### T5 ตรวจ
 - `tools/agent_check.sh` ผ่าน, สคริปต์ยืนยันว่า key เดิมของ 81 เควสใน Act ยังอยู่ครบ, CI smoke test เขียว
@@ -60,12 +66,12 @@ branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish
 - id เควสไม่เปลี่ยน เควสที่ทำไปแล้วยังสำเร็จอยู่ ผู้เล่นที่ข้ามลำดับไปแล้วอาจเห็นเควสถัดไปหลายข้อติ๊กแล้ว ส่วนเควสก่อนหน้าที่ยังไม่ได้ทำจะเปิดให้ทำตามปกติ
 - ไม่เพิ่มหรือลบมอด
 
-## คำถามที่ต้องให้คนตอบ
+## คำตอบของคน (Sacottish 2026-12-19 01:20 น.)
 
-- Q1: ซ่อนเควสที่ยังไปไม่ถึง (เห็นทีละข้อแบบ Raven's) หรือให้เห็นทั้งเส้นแต่ล็อกไว้ **ข้อเสนอ: เห็นทั้งเส้นแต่ล็อกไว้** ผู้เล่นจะได้รู้ว่าทางข้างหน้ายาวแค่ไหน
-- Q2: ลำดับบอสในตาราง T1 ใช้ได้ไหม หรืออยากสลับตัวไหน
-- Q3: บอสข้าง (Night Lich, Corrupted Champion, Cornelia, Maze Mother, Maledictus/Obsidilith ฯลฯ) ให้เป็นเควสข้างตามตาราง หรืออยากให้ทุกตัวอยู่บนเส้นหลัก **ข้อเสนอ: เป็นเควสข้าง** เส้นหลักจะได้ไม่ยาวเกิน
-- Q4: ทำแผนนี้ก่อนสายสร้าง (PLAN-20261218-02) **ข้อเสนอ: ใช่** เพราะคนบอกว่าต้นเกมเคว้งเป็นปัญหาหลัก
+- Q1: ให้เห็นทั้งเส้นแต่ล็อกไว้ (ไม่ทำ T4)
+- Q2: ลำดับตามตาราง แต่เอา Act มังกรออกจากเส้นหลัก เป็นเควสข้าง (T8)
+- Q3: บอสเสริมเป็นเควสข้าง ได้
+- Q4 (ทำก่อนสายสร้าง): ยังไม่ได้ตอบ ใช้ตามข้อเสนอ
 
 ## ความเสี่ยง
 
