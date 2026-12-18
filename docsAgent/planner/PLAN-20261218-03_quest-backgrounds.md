@@ -36,7 +36,7 @@ branch: build บน `claude/**` ที่แตกจาก branch ของ PR
 - [ ] T2: เขียน fragment shader 8 ไฟล์ + json ใน `pack/kubejs/assets/dragonfall/shaders/core/` (เขียนเอง ใช้ noise แบบ public domain)
 - [ ] T3: `tools/gen_quests.py` เขียน `pack/kubejs/assets/certain_questing_additions/chapter_shaders.json` จาก id ของบท (`qid('chapter', file)` ตัวพิมพ์เล็ก) เพื่อไม่ต้องพิมพ์ id ด้วยมือ
 - [ ] T4: ดูตัวอย่าง shader นอกเกมด้วย WebGL ในเบราว์เซอร์ headless แล้วส่งภาพให้คนเลือกก่อนใส่แพ็ก
-- [ ] T4b: ไอคอนบอส 3 มิติ: เพิ่มแถว `ftb-quests-entity-visualization` ใน `mods.csv` และ `tools/mod_info.tsv`, รัน `scripts/sync-mods.sh` และ `python3 tools/gen_modlist.py`; ให้ `tools/gen_quests.py` ใส่ไอคอนเอนทิตีให้เควสฆ่าบอส (ตรวจรูปแบบ icon ของมอดตอน build); ตั้งค่า `pack/config/ftbquestsentityvis/` ถ้าต้องต่างจากค่าเริ่มต้น
+- [ ] T4b: ไอคอนบอส 3 มิติ: เพิ่มแถว `ftb-quests-entity-visualization` ใน `mods.csv` และ `tools/mod_info.tsv`, รัน `scripts/sync-mods.sh` และ `python3 tools/gen_modlist.py`; การใส่ไอคอนให้เควสฆ่าบอสใน `tools/gen_quests.py` ย้ายไปอยู่ใน PLAN-20261218-04 (เธรดเควส) รูปแบบคือฟิลด์ `entity_vis_use_as_quest_icon: true` บน task แบบ kill; ตั้งค่า `pack/config/ftbquestsentityvis/` ถ้าต้องต่างจากค่าเริ่มต้น
 - [ ] T5: `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
 - [ ] T6: รัน `tools/agent_check.sh` ให้ผ่าน
 
