@@ -73,3 +73,8 @@ key_key.ntgl.debug_tuning_mode:key.keyboard.unknown
 key_key.dragonfall_kingdoms.manage:key.keyboard.backslash
 key_key.dragonfall_kingdoms.army:key.keyboard.semicolon
 key_key.lendersdelight.open_stat:key.keyboard.9:ALT
+key_key.legendary_monsters.mossy_chestplate_ability:key.keyboard.unknown
+key_key.legendary_monsters.helmet_ability:key.keyboard.unknown
+key_key.legendary_monsters.roar_ability:key.keyboard.unknown
+key_key.legendary_monsters.skeloraptor_attack_ability:key.keyboard.unknown
+key_key.legendary_monsters.fiery_boots_ability:key.keyboard.unknown

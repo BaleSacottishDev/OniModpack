@@ -6,7 +6,7 @@ hash = "5f7f95874a8b8b783bae9db881b9dc646bdec20aba8b4905dd58afadc027471e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7cbd92a1ec213cf3ca2e9ede5b3746a67f9f2b4f220ba9c1f3850b279df46327"
+hash = "8f00b92b9a6ec45ca594bfa01630f794570494a1de1f60c1f27455f91fc527d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -1082,7 +1082,7 @@ hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "0be102222fcacf9ebc2b180ab614ba425f4e10811df767fff7e8688b6f837879"
+hash = "2a5859fede9635303c26198863f6f9a5e822ce72b2fb50dbef94010d63d6192c"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1141,6 +1141,11 @@ file = "kubejs/server_scripts/dragonfall_vampire_survive.js"
 hash = "e2907fb12c44f7854dcc18708c0786d80cd035910fc190751bce8a453124644b"
 
 [[files]]
+file = "mods/aaa-particles.pw.toml"
+hash = "9a81f91e288bfa2cb0cdaebe775fe0aed2348ea3b18564ec2b45658ec0abd412"
+metafile = true
+
+[[files]]
 file = "mods/aces-spell-utils.pw.toml"
 hash = "74861362fa4cd4d10b2d9f07937526e00c8a2c978ef548f5a7037ba4715261f2"
 metafile = true
@@ -1193,6 +1198,11 @@ metafile = true
 [[files]]
 file = "mods/aquamirae.pw.toml"
 hash = "10dc7afc136128d610ab128437036a531169ed44195386403366336fa831dffb"
+metafile = true
+
+[[files]]
+file = "mods/archaion.pw.toml"
+hash = "d1c945db0127a0a55463f5d02e608e3f8cc1b0dc693c5f6481d6b0409e124070"
 metafile = true
 
 [[files]]
@@ -1975,6 +1985,11 @@ metafile = true
 [[files]]
 file = "mods/l_enders-cataclysm.pw.toml"
 hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
+metafile = true
+
+[[files]]
+file = "mods/legendary-monsters.pw.toml"
+hash = "85ac19bea743012735c5fbad2382abca019e588fa21a515451b9e73197e27c79"
 metafile = true
 
 [[files]]

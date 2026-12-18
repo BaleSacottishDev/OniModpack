@@ -30,6 +30,10 @@ const DF_SCALE = {
     'cataclysm:netherite_monstrosity', 'cataclysm:ignis', 'cataclysm:the_harbinger', 'cataclysm:the_leviathan',
     'cataclysm:ancient_remnant', 'cataclysm:maledictus', 'cataclysm:ender_guardian', 'cataclysm:scylla',
     'iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon', 'illagerinvasion:invoker',
+    // PLAN-20261218-04 phase A: AO bosses from mods we already had, plus Archaion (Legendary Monsters tags its own #c:bosses)
+    'cataclysm:ender_golem', 'cataclysm:ignited_revenant', 'iceandfire:hydra', 'born_in_chaos_v1:pumpkinhead',
+    'born_in_chaos_v1:sir_pumpkinhead', 'born_in_chaos_v1:sir_the_headless', 'discerning_the_eldritch:ascended_one',
+    'cataclysm_spellbooks:ancient_ancient_remnant', 'archaion:last_of_deepslate',
   ],
 }
 // ==================================================

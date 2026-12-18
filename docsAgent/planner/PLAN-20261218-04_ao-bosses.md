@@ -1,6 +1,6 @@
 # PLAN-20261218-04 — เพิ่มบอสให้เท่า Ambient Odyssey (ไม่เอา Twilight Forest)
 
-สถานะ: draft (Sacottish เลือกขอบเขต "ทั้ง 3 เฟส" แล้ว แต่ยังไม่อนุมัติให้ build: "อย่าพึ่งเริ่มงานรอแผนเสร็จก่อน")
+สถานะ: building (อนุมัติ 2026-12-18 ผ่านการ์ด "อนุมัติ เริ่มเฟส A"; เฟส A = 0.14.0-kingdoms.49)
 เจ้าของ: Claude (thread ตรวจสอบและเพิ่มมอด) · branch: claude/project-thread-71k8qv → dev/sacottish
 ที่มา: Sacottish "อยากเพิ่ม บอสให้เท่า AO ไม่ต้องเอามาแค่ Twilight Forest พอ" (2026-12-18), ข้อมูลบอสจาก `docsAgent/context/STUDY-20261218_boss-compare.md`
 ตอนนี้: เรา 46 บอส · AO 89 (ไม่นับ Twilight Forest 8 = 81)
