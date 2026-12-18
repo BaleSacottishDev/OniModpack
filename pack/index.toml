@@ -1667,11 +1667,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "7881ccd2aebd855648cfbde5d66b80a028f6b54f28a2dde257cb6a3e957477a3"
+hash = "b136f7281368cd83ef5988bc813cb85d0b422fa1615307f94edf109a002501e8"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "287c7d70120e6a1374c6b44d8daf417dea589030795286214480486831638f81"
+hash = "8a8d2d5c597a464d5d652a93974eb9494ad5969957cbdcb4aea781b99cdc9a2b"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
