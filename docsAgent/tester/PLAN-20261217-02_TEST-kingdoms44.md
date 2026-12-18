@@ -42,7 +42,7 @@
 | M2 | JEI ค้น `@irons_jewelry` หยิบแหวน (ring) ใส่ช่อง Curios (เปิดกระเป๋าแล้วกดไอคอน Curios) | ใส่ได้ | ⬜ |
 | M3 | JEI ค้น `@apprenticecodex` หยิบ `apprentice_desk` วางและคลิกขวา, หยิบเสื้อ `apprentice_mage_torso` ใส่ | ใช้ได้ ไม่ crash | ⬜ |
 | M4 | `/give @s darkermagic:volume_of_the_deep` วางเมาส์บนเล่ม (กด Shift) ดูรายชื่อเวท แล้วใส่ช่อง Spellbook ใน Curios กด V เปิดวงล้อเวท | มีเวทอัญเชิญ Sculk (Warden, Shattered, Centipede, Snapper) | ⬜ |
-| M5 | (ถ้าสะดวก) เป็นแวมไพร์ด้วย `/vampirism level vampire 5` แล้วร่ายเวทสาย Blood | ใช้เลือดลดคูลดาวน์ได้ (Vampirism ISS compat) | ⬜ |
+| M5 | (ถ้าสะดวก) เป็นแวมไพร์ด้วย `/vampirism level vampirism:vampire 5` (ต้องมี `vampirism:` นำหน้า) แล้วร่ายเวทสาย Blood | ใช้เลือดลดคูลดาวน์ได้ (Vampirism ISS compat) | ⬜ |
 
 ## 4. บอส Cataclysm (10 นาที)
 
@@ -108,7 +108,7 @@
 - W3/W4: สคริปต์ผิด ใช้ id ของ adamantite ซึ่งต้องมี Mythic Metals แก้เป็น iron/diamond แล้ว
 - W5: สคริปต์ผิด JEI `@` ค้นตามชื่อมอด แก้แล้ว (มอดโหลดปกติตาม log)
 - M4: เพิ่มวิธีดูเวทแล้ว
-- M5: `/vampirism level vampire 5` เกมแครช รอไฟล์ crash-reports
+- M5: สคริปต์ผิด ชื่อฝ่ายต้องเป็น `vampirism:vampire` พอพิมพ์ผิด Vampirism ส่งข้อความ error ที่ส่งผ่านเน็ตไม่ได้ เลยเด้งออกจากเซฟ (บั๊กของ Vampirism 1.10.13 ไม่ใช่มอดชุดนี้)
 - B1/B3: สคริปต์ผิด สองมอดนี้ทำงานผ่านแท่นเรียกบอส ไม่ใช่ `/summon` แก้แล้ว
 - U4: ปุ่ม default ของแพ็กใช้กับโปรไฟล์ใหม่เท่านั้น เพิ่มวิธีเช็กแล้ว
 - C1-C3: ยังไม่ทดสอบ
