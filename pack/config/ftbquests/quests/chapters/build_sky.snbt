@@ -1,0 +1,202 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "build_sky"
+	group: "57690735B767071A"
+	icon: { count: 1, id: "aeronautics:wooden_propeller" }
+	id: "4AB3E6ECE7B252A9"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0FDF942487C734FE"
+			icon: { count: 1, id: "minecraft:feather" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: []
+			tasks: [{ id: "24AF251472948DFF", type: "checkmark" }]
+			rewards: [{ id: "16D4BCD89C81EF15", type: "xp", xp: 100 }, { id: "3C1D4DF420AC3A43", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "612C2B37F13CB97C"
+			icon: { count: 1, id: "aeronautics:white_envelope" }
+			x: 2.0d
+			y: -4.5d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "6523B92808346C27", type: "item", item: { count: 1, id: "aeronautics:white_envelope" }, count: 16L }]
+			rewards: [{ id: "0D14BD9336A1681F", type: "xp", xp: 100 }]
+		}
+		{
+			id: "61473D7C8C33949C"
+			icon: { count: 1, id: "aeronautics:adjustable_burner" }
+			x: 3.5d
+			y: -4.5d
+			dependencies: ["612C2B37F13CB97C"]
+			tasks: [{ id: "62D3629A6704C953", type: "item", item: { count: 1, id: "aeronautics:adjustable_burner" }, count: 1L }]
+			rewards: [{ id: "1C74D50CEC8DCFBC", type: "xp", xp: 100 }]
+		}
+		{
+			id: "46A1849561981E8F"
+			icon: { count: 1, id: "simulated:physics_assembler" }
+			x: 5.0d
+			y: -4.5d
+			dependencies: ["61473D7C8C33949C"]
+			tasks: [{ id: "183F2D989D803112", type: "item", item: { count: 1, id: "simulated:physics_assembler" }, count: 1L }]
+			rewards: [{ id: "0819DCB092DB8452", type: "xp", xp: 200 }]
+		}
+		{
+			id: "4B31194C220472D1"
+			icon: { count: 1, id: "minecraft:white_wool" }
+			x: 6.5d
+			y: -4.5d
+			dependencies: ["46A1849561981E8F"]
+			tasks: [{ id: "33F015645D3243CC", type: "checkmark" }]
+			rewards: [{ id: "7608E35AB93F8A9F", type: "xp", xp: 400 }, { id: "0DB00529B9E15781", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "68043AFCDB61E8C3"
+			icon: { count: 1, id: "aeronautics:propeller_bearing" }
+			x: 2.0d
+			y: -3.0d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "2C82D85CF08BA64D", type: "item", item: { count: 1, id: "aeronautics:propeller_bearing" }, count: 1L }]
+			rewards: [{ id: "11D7F51C44230C26", type: "xp", xp: 100 }]
+		}
+		{
+			id: "66D27CED655E0917"
+			icon: { count: 1, id: "aeronautics:wooden_propeller" }
+			x: 3.5d
+			y: -3.0d
+			dependencies: ["68043AFCDB61E8C3"]
+			tasks: [{ id: "2CD402B75CCDBA74", type: "item", item: { count: 1, id: "aeronautics:wooden_propeller" }, count: 1L }]
+			rewards: [{ id: "109BCE11BF82E582", type: "xp", xp: 100 }]
+		}
+		{
+			id: "59206B6BE64FA48A"
+			icon: { count: 1, id: "aeronautics:andesite_propeller" }
+			x: 5.0d
+			y: -3.0d
+			dependencies: ["66D27CED655E0917"]
+			tasks: [{ id: "08AB13F6A27C6E00", type: "item", item: { count: 1, id: "aeronautics:andesite_propeller" }, count: 1L }]
+			rewards: [{ id: "40D86A3105BEE6EB", type: "xp", xp: 150 }]
+		}
+		{
+			id: "450DFCE197997247"
+			icon: { count: 1, id: "create:propeller" }
+			x: 6.5d
+			y: -3.0d
+			dependencies: ["59206B6BE64FA48A"]
+			tasks: [{ id: "15EB56E19505667F", type: "checkmark" }]
+			rewards: [{ id: "3E8396B5CC38770F", type: "xp", xp: 400 }, { id: "60F861D8814CDC1E", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "4722CD385AAAED5B"
+			icon: { count: 1, id: "simulated:steering_wheel" }
+			x: 2.0d
+			y: -1.5d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "06D62417F31D8D9A", type: "item", item: { count: 1, id: "simulated:steering_wheel" }, count: 1L }]
+			rewards: [{ id: "46EBB33C731C2A6E", type: "xp", xp: 100 }]
+		}
+		{
+			id: "125CD2F7E48196D1"
+			icon: { count: 1, id: "simulated:throttle_lever" }
+			x: 3.5d
+			y: -1.5d
+			dependencies: ["4722CD385AAAED5B"]
+			tasks: [{ id: "0A22EDDDE6F76ADA", type: "item", item: { count: 1, id: "simulated:throttle_lever" }, count: 1L }]
+			rewards: [{ id: "28DC52054A725F2F", type: "xp", xp: 100 }]
+		}
+		{
+			id: "2758B16270437384"
+			icon: { count: 1, id: "simulated:navigation_table" }
+			x: 5.0d
+			y: -1.5d
+			dependencies: ["125CD2F7E48196D1"]
+			tasks: [{ id: "1B1D0264310CC705", type: "item", item: { count: 1, id: "simulated:navigation_table" }, count: 1L }]
+			rewards: [{ id: "61400DA19C8649E9", type: "xp", xp: 150 }]
+		}
+		{
+			id: "6507095057F77B09"
+			icon: { count: 1, id: "legworks:simple_leg_mount" }
+			x: 2.0d
+			y: 0.0d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "09116B0FDDE09B97", type: "item", item: { count: 1, id: "legworks:simple_leg_mount" }, count: 1L }]
+			rewards: [{ id: "0D9613A2FF384D6B", type: "xp", xp: 100 }]
+		}
+		{
+			id: "0B07204E80F102D7"
+			icon: { count: 1, id: "simulated:docking_connector" }
+			x: 3.5d
+			y: 0.0d
+			dependencies: ["6507095057F77B09"]
+			tasks: [{ id: "324D3B099B4F7A9B", type: "item", item: { count: 1, id: "simulated:docking_connector" }, count: 1L }]
+			rewards: [{ id: "66AB09BCC34A7347", type: "xp", xp: 150 }]
+		}
+		{
+			id: "6C52651C6D3D9E92"
+			icon: { count: 1, id: "waystones:waystone" }
+			x: 5.0d
+			y: 0.0d
+			dependencies: ["0B07204E80F102D7"]
+			tasks: [{ id: "73C12542992FE014", type: "item", item: { count: 1, id: "waystones:waystone" }, count: 1L }]
+			rewards: [{ id: "5DDC1D046666F594", type: "xp", xp: 200 }, { id: "7E81C6AEA511189C", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "42B7C65706BF5D82"
+			icon: { count: 1, id: "sable_kardanwelle:cardan_connector" }
+			x: 2.0d
+			y: 1.5d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "783E3B1796ABB14F", type: "item", item: { count: 1, id: "sable_kardanwelle:cardan_connector" }, count: 1L }]
+			rewards: [{ id: "7F564587153B5837", type: "xp", xp: 150 }]
+		}
+		{
+			id: "325D03FA6E69B33F"
+			icon: { count: 1, id: "aeronautics:aviators_goggles" }
+			x: 2.0d
+			y: 3.0d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "30BECDD357E11AA4", type: "item", item: { count: 1, id: "aeronautics:aviators_goggles" }, count: 1L }]
+			rewards: [{ id: "70D7F96412D11372", type: "xp", xp: 50 }]
+		}
+		{
+			id: "2115153D791E1263"
+			icon: { count: 1, id: "create:copper_backtank" }
+			x: 3.5d
+			y: 3.0d
+			dependencies: ["325D03FA6E69B33F"]
+			tasks: [{ id: "51F7A06CC4EBC472", type: "item", item: { count: 1, id: "create:copper_backtank" }, count: 1L }]
+			rewards: [{ id: "64EB57AE6678AC39", type: "xp", xp: 200 }, { id: "6773368F7116F283", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "5168AFA9AC6474F0"
+			icon: { count: 1, id: "createbigcannons:cannon_mount" }
+			x: 2.0d
+			y: 4.5d
+			dependencies: ["0FDF942487C734FE"]
+			tasks: [{ id: "275AF9CF337817A4", type: "item", item: { count: 1, id: "createbigcannons:cannon_mount" }, count: 1L }]
+			rewards: [{ id: "3C9675B74C85DDE5", type: "xp", xp: 200 }]
+		}
+		{
+			id: "730021A9735D449E"
+			icon: { count: 1, id: "createbigcannons:solid_shot" }
+			x: 3.5d
+			y: 4.5d
+			dependencies: ["5168AFA9AC6474F0"]
+			tasks: [{ id: "081D3112714CD52C", type: "item", item: { count: 1, id: "createbigcannons:solid_shot" }, count: 8L }]
+			rewards: [{ id: "7A44283CF50D3887", type: "xp", xp: 100 }]
+		}
+		{
+			id: "2D14F9C71D3A6ABF"
+			icon: { count: 1, id: "minecraft:tnt" }
+			x: 5.0d
+			y: 4.5d
+			dependencies: ["730021A9735D449E"]
+			tasks: [{ id: "2F0A2FC76E944C76", type: "checkmark" }]
+			rewards: [{ id: "4CB3FACEBC7A695F", type: "xp", xp: 400 }, { id: "080A01F41376B3AD", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
+		}
+	]
+}
