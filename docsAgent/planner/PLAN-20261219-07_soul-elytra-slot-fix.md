@@ -11,7 +11,7 @@
 - ใส่ Soul Elytra ในช่องเกราะอกยังบูสต์ได้ปกติ
 
 ## เรื่องกระตุก (Can't keep up)
-- 20 ครั้ง ช่วง 2-12 วินาที. ครั้งใหญ่สุด (11.9 s, 4.6 s) เกิดตอน Dragonfall Kingdoms สร้างเมือง (เตรียมพื้น 211-234 chunk, spawn lord) เป็นงานของเธรด NPC Kingdoms
+- 20 ครั้ง ช่วง 2-12 วินาที. ครั้ง 11.9 s คือตอนผู้เล่น teleport ไปเมืองที่ยังไม่ได้สร้าง chunk ราว 900 บล็อก (โลกต้องสร้าง chunk ใหม่ทั้งระยะมองเห็น) ส่วน 4.6 s ตอนเตรียมพื้นเมือง night_dynasty เธรด NPC Kingdoms รับไปตรวจ
 - stack trace ของ Elytra ไม่ใช่ต้นเหตุหลัก แต่ตัดทิ้งได้ด้วยแผนนี้
 - log spam อื่นที่เจอ: Alex's Mobs 3,038 บรรทัด (warn ตอนโหลด), The Abyss `[RingFinisher]` 120 บรรทัด (ทุกครั้งที่ม็อบตาย) ไม่ทำให้ช้าอย่างมีนัย
 
@@ -23,7 +23,7 @@
 ## สิ่งที่จะทำ (A)
 1. `compat/dragonfall-fixes/` (gradle, NeoForge 21.1.268, mixin) + workflow build เหมือน character-dice ใน `build.yml`
 2. compileOnly elytraslot 9.0.2 + deeperdarker 1.4.1 (จาก Modrinth maven)
-3. bump เวอร์ชันถัดไป (ขอเลขจากเธรด NPC Kingdoms ก่อน), agent_check, push dev/sacottish, CI server + client
+3. bump เป็น `0.14.0-kingdoms.64` (เธรด NPC Kingdoms จองให้), agent_check, push dev/sacottish, CI server + client
 
 ## ทดสอบในเกม
 - ใส่ Soul Elytra ในช่อง Elytra Slot บินแล้วกดบูสต์ → พุ่งไปข้างหน้า, มี cooldown, `latest.log` ไม่มี `SoulElytraBoostPayload`
