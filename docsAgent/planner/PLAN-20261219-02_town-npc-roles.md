@@ -16,7 +16,7 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 
 แยกพ่อค้าคนเดียวเป็น NPC ประจำเมือง 6 แบบ แต่ละคนยืนใกล้อาคารที่เข้ากัน มีชื่อและสกินตามอาชีพ:
 
-| NPC | ทำอะไร (ร่าง) | ปลดล็อกที่ขั้นเมือง (ร่าง) |
+| NPC | ทำอะไร (ร่างรอบแรก ดูแบบที่ปรับในหัวข้อคำตอบรอบ 1) | ปลดล็อกที่ขั้นเมือง (ร่าง) |
 |---|---|---|
 | **เจ้าเมือง** | คลิกขวา: ทักทายตามสถานะ บอกวิธีเข้าร่วม/ขึ้นสถานะ เปิดหน้าบอร์ดเมือง (ข่าว ภารกิจ ราคาตลาด) ถ้าตระกูลคุณปกครองเมืองนี้ เปิดหน้าบริหาร | 1 |
 | **พ่อค้าอาหาร** | ของกลุ่ม `food` เดิม (ราคาตามฤดู) + รับซื้ออาหาร/พืชผล | 1 |
@@ -53,6 +53,8 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 - [ ] T8: ราคาทุกแบบใช้สถานะ ฤดู และคลังเหมือนเดิม; ไม่ขายให้ศัตรู
 - [ ] T8b: การเอาบท Market ออกจาก `tools/gen_quests.py` เป็นงานของ PLAN-20261219-01 (thread เควส) ไม่แตะไฟล์นั้นในแผนนี้ ตกลงกันให้ออกในเวอร์ชันเดียวกับที่ NPC เริ่มขายของ เพื่อให้เหรียญมีที่ใช้ตลอด
 - [ ] T9: ภาษา en/th, `docs/KINGDOMS.md`, `KConfig` หมวด `[npcs]`
+- [ ] T9b: ชาวนาและคนเลี้ยงสัตว์ (ยืนใกล้ฟาร์ม/คอกสัตว์ ปลดล็อกขั้น 1 / 2), ช่องของหายากสุ่มรายวัน, ล็อกตาม Act (อ่าน FTB Quests ผ่าน reflection ไม่มี FTB Quests = ไม่ล็อก)
+- [ ] T9c: ปิด Noble Villager และหน่วยลาดตระเวน Recruits ใน `pack/kubejs/server_scripts/dragonfall_recruits_patrols.js` และแก้ `.github/workflows/client-test.yml` ส่วนที่ตรวจหน่วยลาดตระเวน (scope อ่อนไหว: workflow)
 - [ ] T10: ทดสอบเซิร์ฟในเครื่อง (เกิดครบทุก role ทุกเมือง, ค้าขาย, จ้างทหาร), `gen_selfcheck.py` ถ้าเพิ่มไอดี, bump version, `ci/client-test.txt`, `tools/agent_check.sh`
 - [ ] T11: CI build + client test, test script
 
@@ -61,6 +63,7 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 - `compat/dragonfall-kingdoms/src/main/java/dev/dragonfall/kingdoms/` — `KingdomNpc.java`, `NpcManager.java`, `KingdomDef.java`, `Economy.java`, `KConfig.java`, ไฟล์ใหม่สำหรับเจ้าเมือง/จ้างทหาร (เช่น `Mercenaries.java`)
 - `compat/dragonfall-kingdoms/src/main/resources/data/dragonfall_kingdoms/dragonfall_kingdoms/*.json` (4 อาณาจักร)
 - `compat/dragonfall-kingdoms/src/main/resources/assets/dragonfall_kingdoms/lang/en_us.json`, `th_th.json`
+- `pack/kubejs/server_scripts/dragonfall_recruits_patrols.js`, `.github/workflows/client-test.yml` (ส่วนตรวจหน่วยลาดตระเวน)
 - `docs/KINGDOMS.md`, `pack/pack.toml` (version), `ci/client-test.txt`
 - `pack/mods/dragonfall_kingdoms-*.jar` (CI สร้าง)
 
@@ -76,6 +79,59 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 - R2: ทหารรับจ้างจาก Recruits ต้องตั้งเจ้าของและ faction ให้ถูก (เคยทำกับ faction/ตระกูลแล้ว ใช้โค้ดเดิม)
 - R3: NPC เพิ่ม 6 คนต่อเมือง อาจกระทบ FPS เล็กน้อย (ตอนนี้ชาวเมืองมีเพดานต่อเมืองอยู่แล้ว นับ NPC ประจำเมืองรวมในเพดาน)
 
+## คำตอบรอบ 1 (Sacottish 2026-12-19) และแบบที่ปรับตาม
+
+- Q1 (ข): เจ้าเมืองมอบภารกิจทำซ้ำแทน Bounty Board
+- Q2: ขายของหายากด้วย เช่น เกล็ดมังกร (ออกแบบด้านล่าง)
+- Q3: ทหารรับจ้างราคาสูง จ้างแล้วเข้า faction ของผู้เล่น และหาทางปิดการเกิดของ recruit ใกล้ผู้เล่น ให้จ้างได้แค่ในเมือง
+- Q4: พ่อมดขายม้วนเวทตั้งแต่ Common ถึง Legendary
+- Q5: ช่างตีเหล็กมีบริการเอนชานต์ คล้ายช่างตีเหล็กชาวบ้าน
+- Q6: พ่อค้าอัญมณีขายอัญมณี Apotheosis ด้วย
+- Q7 (ค): ของที่เคยล็อกตาม Act ยังล็อกตาม Act (เช็กความคืบหน้า FTB Quests ของผู้เล่น)
+- Q8: เพิ่ม **คนเลี้ยงสัตว์** และ **ชาวนา** คนเลี้ยงสัตว์มีโอกาสขายไข่มังกร และขาย Rabbit's Foot ไว้เทม Hippogryph
+
+NPC รวมเป็น 8 แบบ: เจ้าเมือง, พ่อค้าอาหาร, ชาวนา, คนเลี้ยงสัตว์, ช่างตีเหล็ก, พ่อค้าอัญมณี, หัวหน้ากองทหารรับจ้าง, พ่อมด
+
+### ของหายาก (ร่าง)
+
+แต่ละ NPC มี **ช่องของหายาก** 1-2 ช่อง สุ่มใหม่ทุกวันเศรษฐกิจของเมือง (วันละครั้ง) บางวันไม่มี ขายได้ 1 ชิ้นต่อวันต่อเมือง ราคาสูง และต้องมีสถานะขั้นต่ำ ไอดีตรวจกับ jar ของ Ice and Fire CE 2.2.2 แล้ว
+
+| NPC | ของประจำ | ของหายาก (โอกาสต่อวัน, สถานะขั้นต่ำ) |
+|---|---|---|
+| เจ้าเมือง | Nature's/Explorer's Compass, Waystone, Ender Pearl + ภารกิจล่า/ส่งของ | หัวกะโหลกมังกร (`iceandfire:dragon_skull_*`) เป็นของประดับ 10% พลเมือง |
+| พ่อค้าอาหาร | อาหาร ขนมปัง คบไฟ ลูกธนู Name Tag Saddle | Rabbit Stew ชุดใหญ่, อาหาร Farmer's Delight ระดับสูง 30% |
+| ชาวนา | เมล็ดพันธุ์ พืชผล Bone Meal ปุ๋ย รับซื้อพืชผล | เมล็ด/ต้นกล้าหายากของมอดเกษตร 25% |
+| คนเลี้ยงสัตว์ | Rabbit's Foot (เทม Hippogryph), Rabbit Stew (ผสม Hippogryph), Lead, Saddle, เกราะม้า, Dragon Meal | ไข่ Hippogryph (`iceandfire:hippogryph_egg`) 10% มิตร; **ไข่มังกร** (`iceandfire:dragonegg_<สี>` 11 สี สุ่มสี) 3% พลเมือง สัปดาห์ละไม่เกิน 1 ฟองต่อเมือง |
+| ช่างตีเหล็ก | เกราะ/อาวุธ Epic Knights เบา-กลาง (หนักต้องพลเมือง), Silver Ingot, Netherite template (หลัง Act 3), **เอนชานต์** | **เกล็ดมังกร** (`iceandfire:dragonscales_<สี>` x4) 15% มิตร; Dragon Bone x4 10% มิตร; Sea Serpent Scales 10%; Dragonsteel Ingot (ไฟ/น้ำแข็ง/สายฟ้า) 2% พลเมือง |
+| พ่อค้าอัญมณี | เพชร มรกต อเมทิสต์ Sapphire (Ice and Fire), อัญมณี Apotheosis ระดับต่ำ-กลาง, รับซื้ออัญมณี | อัญมณี Apotheosis ระดับสูง 15% พลเมือง; Siren Tear 10% |
+| พ่อมด | ม้วนเวท Iron's Spells Common-Rare, หมึก, Arcane Essence, Upgrade Orb, XP bottle, Golden Apple, Orb of Origin, Totem (หลัง Act 2), Enchanted Golden Apple (หลัง Act 4) | ม้วนเวท Epic 20% มิตร; Legendary 5% พลเมือง; Pixie Dust, Ectoplasm 20% |
+| หัวหน้ากองทหารรับจ้าง | จ้างทหาร (ด้านล่าง) | กัปตัน (`recruits:captain`) 10% พลเมือง |
+
+### บริการเอนชานต์ของช่างตีเหล็ก
+
+ถือของ (อาวุธ เกราะ เครื่องมือ) แล้วคุยกับช่างตีเหล็ก: เสนอ 3 ตัวเลือกแบบโต๊ะเอนชานต์ (ระดับ 10 / 20 / 30) จ่ายเป็นเหรียญแทนเลเวล XP ราคาตามระดับและสถานะ (ร่าง: 1 Cog / 3 Cog / 1 Crown) ผลสุ่มจากตารางเอนชานต์ปกติของเกม (รวมของ Apotheosis) วันละไม่เกิน 3 ครั้งต่อผู้เล่นต่อเมือง
+
+### ทหารรับจ้าง
+
+| ทหาร | ราคา (ร่าง) |
+|---|---|
+| ทหารราบ `recruits:recruit` | 2 Cog (128) |
+| ทหารโล่ `recruits:recruit_shieldman` | 3 Cog |
+| นักธนู `recruits:bowman` | 3 Cog |
+| พลหน้าไม้ `recruits:crossbowman` | 4 Cog |
+| ทหารม้า `recruits:horseman` | 1 Crown (512) |
+| กัปตัน `recruits:captain` (ของหายาก) | 2 Crown |
+
+ทหารเกิดข้างหัวหน้ากองทหาร เป็นของผู้เล่นและเข้า faction ของตระกูลผู้เล่นทันที เมืองหนึ่งจ้างได้วันละไม่เกิน 4 คน และหักจากกำลังทหารของเมือง ต้องเป็นมิตรขึ้นไป ราคาทั้งหมดปรับใน config ได้
+
+### ปิดทางได้ทหาร Recruits นอกเมือง
+
+ตรวจ Villager Recruits 1.15.2 แล้ว ทางที่ผู้เล่นได้ทหารนอกเมืองมี 3 ทาง:
+1. ชาวบ้านกลายเป็นทหารแทน Iron Golem (`OverrideIronGolemSpawn`): **ปิดอยู่แล้ว** ใน `dragonfall_recruits_patrols.js` (2026-12-12)
+2. **Noble Villager** ในหมู่บ้านขายทหาร (`NobleVillagerSpawns`, ค่าเริ่มต้นเปิด): ปิดด้วยวิธีเดียวกัน (เขียน config ทุกครั้งที่เซิร์ฟเริ่ม)
+3. **หน่วยลาดตระเวน Recruits** ที่เกิดใกล้ผู้เล่น (ตอนนี้สคริปต์ของแพ็กเป็นคนสร้าง ทุก 60 นาที โอกาส 8): ปิดด้วย `DF_RECRUIT_PATROLS.ENABLED = false` แต่ client test ใน CI ตรวจหน่วยลาดตระเวนอยู่ ต้องแก้ test ด้วย
+บล็อกอาชีพของ Recruits ไม่มีสูตรคราฟต์และชาวบ้านไม่ขาย (ค่าเริ่มต้น) จึงไม่ต้องทำอะไร ทหารที่มีอยู่แล้วในโลกไม่หาย
+
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
 - Q1: เจ้าเมือง: (ก) คุย + เปิดบอร์ด/หน้าบริหาร + ขายของเดินทาง เท่านั้น หรือ (ข) มอบภารกิจทำซ้ำแทน Bounty Board ที่ถูกเอาออก (ล่ามอนสเตอร์/ส่งของ จ่ายเหรียญ + ชื่อเสียง ปลดล็อกเพิ่มตาม Act) แนะนำ (ข) เพราะไม่งั้นหาเหรียญแบบทำซ้ำได้น้อยลงมาก
@@ -86,3 +142,10 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 - Q6: พ่อค้าอัญมณีขายอัญมณีของ Apotheosis ด้วยไหม (เป็นของที่ปกติได้จากการดรอป ถ้าขายจะทำให้หาง่ายขึ้นมาก) หรือขายแค่เพชร/มรกต/อเมทิสต์ + รับซื้ออัญมณี?
 - Q7: ของที่เดิมล็อกตาม Act ในสมุดเควส (Totem, Netherite template, Enchanted Golden Apple) ให้ล็อกแบบไหน: (ก) ต้องเป็นพลเมืองของเมืองนั้น (ข) ต้องเมืองขั้น 4 ขึ้นไป (ค) ยังล็อกตาม Act เหมือนเดิม (NPC เช็กว่าผู้เล่นจบ Act แล้วหรือยังจาก FTB Quests)?
 - Q8: ร้านใน Market บางอย่างไม่เข้ากับอาชีพไหนตรง ๆ (Name Tag, Saddle, เข็มทิศ, Waystone) ตามตารางข้างบนโอเคไหม?
+
+### คำถามรอบ 2
+
+- Q9: ปิดทั้ง Noble Villager และหน่วยลาดตระเวน Recruits เลยไหม (หน่วยลาดตระเวนจะไม่มีเดินในโลกอีก) หรือเก็บหน่วยลาดตระเวนไว้เป็นศัตรู/คนเดินผ่าน แต่ห้ามจ้าง?
+- Q10: ราคาทหารรับจ้างตามตาราง (2 Cog ถึง 1 Crown) แพงพอไหม และวันละ 4 คนต่อเมืองโอเคไหม?
+- Q11: ไข่มังกร 3% ต่อวัน สัปดาห์ละไม่เกิน 1 ฟองต่อเมือง ต้องเป็นพลเมือง ราคาร่าง 4 Crown (2,048) หายาก/แพงพอไหม? (ไข่มังกรตอนนี้ได้จากรังมังกรเท่านั้น)
+- Q12: เอนชานต์ด้วยเหรียญ: ราคา 1 Cog / 3 Cog / 1 Crown และวันละ 3 ครั้ง โอเคไหม?
