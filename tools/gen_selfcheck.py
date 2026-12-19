@@ -21,12 +21,12 @@ for f in glob.glob(P('pack', 'kubejs', 'server_scripts', '*.js')):
     for i in re.findall(r"""['"]([a-z0-9_.-]+:[a-z0-9_/.-]+)['"]""", t):
         if not i.startswith('dragonfall:') and i not in ('minecraft:water', 'minecraft:lava'):
             items.add(i)
-# Blessings (tools/gen_blessings.py, v0.12.0): starting items, origin icons and skill tree icons
+# Class skill trees (tools/gen_blessings.py): skill tree icons here; the starting kits are full item ids in
+# server_scripts/dragonfall_blessing_data.js, so the server_scripts scan above already picks them up.
+# Starting items of pack-made Neo Origins powers are still read, in case one is added again.
 for f in glob.glob(P('pack', 'kubejs', 'data', 'dragonfall', 'origins', 'powers', '*.json')):
     d = json.load(open(f, encoding='utf-8'))
     if d.get('type') == 'neoorigins:starting_equipment': items.add(d['item'])
-for f in glob.glob(P('pack', 'kubejs', 'data', 'dragonfall', 'origins', 'origins', 'blessing_*.json')):
-    items.add(json.load(open(f, encoding='utf-8'))['icon'])
 for f in glob.glob(P('pack', 'kubejs', 'data', 'dragonfall', 'puffish_skills', 'categories', '*', '*.json')):
     items.update(re.findall(r'"item": "([a-z0-9_.-]+:[a-z0-9_/.-]+)"', open(f, encoding='utf-8').read()))
 # foods given Survive warming/cooling data (tools/gen_food_temperature.py)

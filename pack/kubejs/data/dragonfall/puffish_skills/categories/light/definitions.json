@@ -1,6 +1,6 @@
 {
   "root": {
-    "title": "Blessing of Light: +5% Holy Spell Power, +5% Healing",
+    "title": "Light: +5% Holy Spell Power, +5% Healing",
     "icon": {
       "type": "item",
       "data": {
@@ -33,6 +33,58 @@
     ],
     "size": 1.5
   },
+  "small_healing": {
+    "title": "+2.5% Healing",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:instant_health"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_holy": {
+    "title": "+2.5% Holy Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:holy_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "healer_0": {
     "title": "+5% Healing",
     "icon": {
@@ -57,6 +109,58 @@
         }
       }
     ]
+  },
+  "small_mana": {
+    "title": "+7.5 Max Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:arcane_essence"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 7.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_manaregen": {
+    "title": "+2.5% Mana Regeneration",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "healer_1": {
     "title": "+5% Holy Spell Power",
@@ -83,6 +187,32 @@
       }
     ]
   },
+  "small_healrecv": {
+    "title": "+2.5% Healing Received",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:healing_received",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "healer_2": {
     "title": "+15 Max Mana",
     "icon": {
@@ -102,7 +232,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 15,
+          "value": 15.0,
           "operation": "addition"
         }
       }
@@ -140,7 +270,7 @@
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "healer_4": {
     "title": "+5% Mana Regeneration",
@@ -219,12 +349,12 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 30,
+          "value": 30.0,
           "operation": "addition"
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "healer_7": {
     "title": "+5% Healing",
@@ -291,12 +421,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Healer Sigil next to it, which only a matching Class has."
+      "text": "Needs the Healer Sigil next to it, which the Classes of this tree have."
     }
   },
   "healer_sigil": {
@@ -315,8 +445,34 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Cleric, Herbalist, Paladin. Opens Healer Mastery."
+      "text": "Granted automatically to Cleric. Opens Healer Mastery."
     }
+  },
+  "small_armor": {
+    "title": "+0.5 Armor",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "templar_0": {
     "title": "+5% Holy Spell Power",
@@ -343,6 +499,58 @@
       }
     ]
   },
+  "small_melee": {
+    "title": "+1.5% Melee Damage",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:strength"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.015,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_hp": {
+    "title": "+0.5 Heart",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:health_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "templar_1": {
     "title": "+1 Armor",
     "icon": {
@@ -362,11 +570,37 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 1,
+          "value": 1.0,
           "operation": "addition"
         }
       }
     ]
+  },
+  "small_magicres": {
+    "title": "+1.5% Magic Resistance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.015,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "templar_2": {
     "title": "+3% Melee Damage",
@@ -420,12 +654,12 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 2,
+          "value": 2.0,
           "operation": "addition"
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "templar_4": {
     "title": "+1 Heart",
@@ -446,7 +680,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2,
+          "value": 2.0,
           "operation": "addition"
         }
       }
@@ -509,7 +743,7 @@
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "templar_7": {
     "title": "+1 Armor",
@@ -530,7 +764,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 1,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -563,7 +797,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 4,
+          "value": 4.0,
           "operation": "addition"
         }
       },
@@ -576,12 +810,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Templar Sigil next to it, which only a matching Class has."
+      "text": "Needs the Templar Sigil next to it, which the Classes of this tree have."
     }
   },
   "templar_sigil": {
@@ -600,8 +834,60 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Cleric, Herbalist, Paladin. Opens Templar Mastery."
+      "text": "Granted automatically to Cleric. Opens Templar Mastery."
     }
+  },
+  "small_nature": {
+    "title": "+2.5% Nature Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:oak_sapling"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:nature_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_regen": {
+    "title": "+2.5% Natural Regeneration",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:regeneration"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "druid_0": {
     "title": "+5% Nature Spell Power",
@@ -652,6 +938,32 @@
         }
       }
     ]
+  },
+  "small_spell": {
+    "title": "+1.5% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "druid_2": {
     "title": "+5% Nature Spell Power",
@@ -710,7 +1022,7 @@
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "druid_4": {
     "title": "+15 Max Mana",
@@ -731,7 +1043,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 15,
+          "value": 15.0,
           "operation": "addition"
         }
       }
@@ -794,7 +1106,7 @@
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "druid_7": {
     "title": "+5% Natural Regeneration",
@@ -861,12 +1173,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Druid Sigil next to it, which only a matching Class has."
+      "text": "Needs the Druid Sigil next to it, which the Classes of this tree have."
     }
   },
   "druid_sigil": {
@@ -885,7 +1197,7 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Cleric, Herbalist, Paladin. Opens Druid Mastery."
+      "text": "Granted automatically to Cleric. Opens Druid Mastery."
     }
   }
 }

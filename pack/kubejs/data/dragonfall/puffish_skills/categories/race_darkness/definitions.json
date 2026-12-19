@@ -1,0 +1,690 @@
+{
+  "root": {
+    "title": "Umbramancy: +2.5% Eldritch Spell Power, +7.5 Max Mana",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 7.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 1.5
+  },
+  "void_0": {
+    "title": "+2.5% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "void_1": {
+    "title": "+2.5% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "void_2": {
+    "title": "+1.5% Cooldown Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "void_3": {
+    "title": "Void: +5% Eldritch Spell Power, +3% Cooldown Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 4
+  },
+  "small_eldritch": {
+    "title": "+1.2% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.0125,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_cdr": {
+    "title": "+0.8% Cooldown Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.0075,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "void_4": {
+    "title": "+2.5% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "void_5": {
+    "title": "+1.5% Cast Time Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "void_6": {
+    "title": "Void: +5% Eldritch Spell Power, +3% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 10
+  },
+  "small_cast": {
+    "title": "+0.8% Cast Time Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.0075,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_spell": {
+    "title": "+0.8% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.0075,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "void_7": {
+    "title": "+2.5% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "void_8": {
+    "title": "Void Mastery: +10% Eldritch Spell Power, +6% Cooldown Reduction, +6% Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 16,
+    "cost": 2,
+    "size": 1.3
+  },
+  "veil_0": {
+    "title": "+1.5% Cast Time Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "veil_1": {
+    "title": "+2.5% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "veil_2": {
+    "title": "+1.5% Cast Time Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "veil_3": {
+    "title": "Veil: +3% Cast Time Reduction, +5% Stealth",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "required_spent_points": 4
+  },
+  "veil_4": {
+    "title": "+2.5% Eldritch Spell Power",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "veil_5": {
+    "title": "+1.5% Cast Time Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "veil_6": {
+    "title": "Veil: +5% Eldritch Spell Power, +3% Cast Time Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 10
+  },
+  "small_stealth": {
+    "title": "+1.2% Stealth",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.0125,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "veil_7": {
+    "title": "+2.5% Stealth",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "veil_8": {
+    "title": "Veil Mastery: +10% Eldritch Spell Power, +6% Cast Time Reduction, +10% Stealth",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sculk"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "required_spent_points": 16,
+    "cost": 2,
+    "size": 1.3
+  }
+}

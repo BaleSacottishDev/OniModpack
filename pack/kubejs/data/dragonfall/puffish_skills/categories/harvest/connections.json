@@ -3,110 +3,422 @@
     "bidirectional": [
       [
         "root",
+        "farmer_s0"
+      ],
+      [
+        "farmer_s0",
+        "farmer_s1"
+      ],
+      [
+        "farmer_s1",
         "farmer_0"
       ],
       [
         "farmer_0",
+        "farmer_s2"
+      ],
+      [
+        "farmer_s2",
+        "farmer_s3"
+      ],
+      [
+        "farmer_s3",
         "farmer_1"
       ],
       [
         "farmer_1",
+        "farmer_s4"
+      ],
+      [
+        "farmer_s4",
+        "farmer_s5"
+      ],
+      [
+        "farmer_s5",
         "farmer_2"
       ],
       [
         "farmer_2",
+        "farmer_s6"
+      ],
+      [
+        "farmer_s6",
+        "farmer_s7"
+      ],
+      [
+        "farmer_s7",
         "farmer_3"
       ],
       [
         "farmer_3",
+        "farmer_t3_0"
+      ],
+      [
+        "farmer_t3_0",
+        "farmer_t3_1"
+      ],
+      [
+        "farmer_t3_1",
+        "farmer_t3_2"
+      ],
+      [
+        "farmer_t3_2",
+        "farmer_t3_3"
+      ],
+      [
+        "farmer_3",
+        "farmer_s8"
+      ],
+      [
+        "farmer_s8",
+        "farmer_s9"
+      ],
+      [
+        "farmer_s9",
         "farmer_4"
       ],
       [
         "farmer_4",
+        "farmer_s10"
+      ],
+      [
+        "farmer_s10",
+        "farmer_s11"
+      ],
+      [
+        "farmer_s11",
         "farmer_5"
       ],
       [
         "farmer_5",
+        "farmer_s12"
+      ],
+      [
+        "farmer_s12",
+        "farmer_s13"
+      ],
+      [
+        "farmer_s13",
         "farmer_6"
       ],
       [
         "farmer_6",
+        "farmer_t6_0"
+      ],
+      [
+        "farmer_t6_0",
+        "farmer_t6_1"
+      ],
+      [
+        "farmer_t6_1",
+        "farmer_t6_2"
+      ],
+      [
+        "farmer_t6_2",
+        "farmer_t6_3"
+      ],
+      [
+        "farmer_6",
+        "farmer_s14"
+      ],
+      [
+        "farmer_s14",
+        "farmer_s15"
+      ],
+      [
+        "farmer_s15",
         "farmer_7"
       ],
       [
         "farmer_7",
+        "farmer_s16"
+      ],
+      [
+        "farmer_s16",
+        "farmer_s17"
+      ],
+      [
+        "farmer_s17",
         "farmer_8"
       ],
       [
         "root",
+        "chef_s0"
+      ],
+      [
+        "chef_s0",
+        "chef_s1"
+      ],
+      [
+        "chef_s1",
         "chef_0"
       ],
       [
         "chef_0",
+        "chef_s2"
+      ],
+      [
+        "chef_s2",
+        "chef_s3"
+      ],
+      [
+        "chef_s3",
         "chef_1"
       ],
       [
         "chef_1",
+        "chef_s4"
+      ],
+      [
+        "chef_s4",
+        "chef_s5"
+      ],
+      [
+        "chef_s5",
         "chef_2"
       ],
       [
         "chef_2",
+        "chef_s6"
+      ],
+      [
+        "chef_s6",
+        "chef_s7"
+      ],
+      [
+        "chef_s7",
         "chef_3"
       ],
       [
         "chef_3",
+        "chef_t3_0"
+      ],
+      [
+        "chef_t3_0",
+        "chef_t3_1"
+      ],
+      [
+        "chef_t3_1",
+        "chef_t3_2"
+      ],
+      [
+        "chef_t3_2",
+        "chef_t3_3"
+      ],
+      [
+        "chef_3",
+        "chef_s8"
+      ],
+      [
+        "chef_s8",
+        "chef_s9"
+      ],
+      [
+        "chef_s9",
         "chef_4"
       ],
       [
         "chef_4",
+        "chef_s10"
+      ],
+      [
+        "chef_s10",
+        "chef_s11"
+      ],
+      [
+        "chef_s11",
         "chef_5"
       ],
       [
         "chef_5",
+        "chef_s12"
+      ],
+      [
+        "chef_s12",
+        "chef_s13"
+      ],
+      [
+        "chef_s13",
         "chef_6"
       ],
       [
         "chef_6",
+        "chef_t6_0"
+      ],
+      [
+        "chef_t6_0",
+        "chef_t6_1"
+      ],
+      [
+        "chef_t6_1",
+        "chef_t6_2"
+      ],
+      [
+        "chef_t6_2",
+        "chef_t6_3"
+      ],
+      [
+        "chef_6",
+        "chef_s14"
+      ],
+      [
+        "chef_s14",
+        "chef_s15"
+      ],
+      [
+        "chef_s15",
         "chef_7"
       ],
       [
         "chef_7",
+        "chef_s16"
+      ],
+      [
+        "chef_s16",
+        "chef_s17"
+      ],
+      [
+        "chef_s17",
         "chef_8"
       ],
       [
         "root",
+        "angler_s0"
+      ],
+      [
+        "angler_s0",
+        "angler_s1"
+      ],
+      [
+        "angler_s1",
         "angler_0"
       ],
       [
         "angler_0",
+        "angler_s2"
+      ],
+      [
+        "angler_s2",
+        "angler_s3"
+      ],
+      [
+        "angler_s3",
         "angler_1"
       ],
       [
         "angler_1",
+        "angler_s4"
+      ],
+      [
+        "angler_s4",
+        "angler_s5"
+      ],
+      [
+        "angler_s5",
         "angler_2"
       ],
       [
         "angler_2",
+        "angler_s6"
+      ],
+      [
+        "angler_s6",
+        "angler_s7"
+      ],
+      [
+        "angler_s7",
         "angler_3"
       ],
       [
         "angler_3",
+        "angler_t3_0"
+      ],
+      [
+        "angler_t3_0",
+        "angler_t3_1"
+      ],
+      [
+        "angler_t3_1",
+        "angler_t3_2"
+      ],
+      [
+        "angler_t3_2",
+        "angler_t3_3"
+      ],
+      [
+        "angler_3",
+        "angler_s8"
+      ],
+      [
+        "angler_s8",
+        "angler_s9"
+      ],
+      [
+        "angler_s9",
         "angler_4"
       ],
       [
         "angler_4",
+        "angler_s10"
+      ],
+      [
+        "angler_s10",
+        "angler_s11"
+      ],
+      [
+        "angler_s11",
         "angler_5"
       ],
       [
         "angler_5",
+        "angler_s12"
+      ],
+      [
+        "angler_s12",
+        "angler_s13"
+      ],
+      [
+        "angler_s13",
         "angler_6"
       ],
       [
         "angler_6",
+        "angler_t6_0"
+      ],
+      [
+        "angler_t6_0",
+        "angler_t6_1"
+      ],
+      [
+        "angler_t6_1",
+        "angler_t6_2"
+      ],
+      [
+        "angler_t6_2",
+        "angler_t6_3"
+      ],
+      [
+        "angler_6",
+        "angler_s14"
+      ],
+      [
+        "angler_s14",
+        "angler_s15"
+      ],
+      [
+        "angler_s15",
         "angler_7"
       ],
       [
         "angler_7",
+        "angler_s16"
+      ],
+      [
+        "angler_s16",
+        "angler_s17"
+      ],
+      [
+        "angler_s17",
         "angler_8"
       ]
     ],

@@ -1,6 +1,6 @@
 {
   "root": {
-    "title": "Blessing of the Hunt: +3% Ranged Damage, +1.5% Movement Speed",
+    "title": "The Hunt: +3% Ranged Damage, +1.5% Movement Speed",
     "icon": {
       "type": "item",
       "data": {
@@ -33,6 +33,58 @@
     ],
     "size": 1.5
   },
+  "small_ranged": {
+    "title": "+1.5% Ranged Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.015,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_bowspd": {
+    "title": "+2.5% Bow Projectile Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:bow_projectile_speed",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "sharpshooter_0": {
     "title": "+3% Ranged Damage",
     "icon": {
@@ -58,6 +110,58 @@
       }
     ]
   },
+  "small_arrowdmg": {
+    "title": "+1.5% Arrow Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_crit": {
+    "title": "+1% Crit Chance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "sharpshooter_1": {
     "title": "+5% Bow Projectile Speed",
     "icon": {
@@ -82,6 +186,58 @@
         }
       }
     ]
+  },
+  "small_draw": {
+    "title": "+2.5% Draw Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:string"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:draw_speed",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_critdmg": {
+    "title": "+2.5% Crit Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "sharpshooter_2": {
     "title": "+3% Arrow Damage",
@@ -140,7 +296,7 @@
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "sharpshooter_4": {
     "title": "+5% Draw Speed",
@@ -224,7 +380,7 @@
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "sharpshooter_7": {
     "title": "+5% Bow Projectile Speed",
@@ -291,12 +447,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Sharpshooter Sigil next to it, which only a matching Class has."
+      "text": "Needs the Sharpshooter Sigil next to it, which the Classes of this tree have."
     }
   },
   "sharpshooter_sigil": {
@@ -315,8 +471,60 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Archer, Scout. Opens Sharpshooter Mastery."
+      "text": "Granted automatically to Archer, Scout. Opens Sharpshooter Mastery."
     }
+  },
+  "small_speed": {
+    "title": "+1.5% Movement Speed",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.015,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_xbowspd": {
+    "title": "+2.5% Crossbow Projectile Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:crossbow_projectile_speed",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "skirmisher_0": {
     "title": "+3% Movement Speed",
@@ -343,6 +551,32 @@
       }
     ]
   },
+  "small_dodge": {
+    "title": "+1% Dodge Chance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "skirmisher_1": {
     "title": "+5% Crossbow Projectile Speed",
     "icon": {
@@ -367,6 +601,58 @@
         }
       }
     ]
+  },
+  "small_jump": {
+    "title": "+2.5% Jump",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:jump_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_sprint": {
+    "title": "+2.5% Sprinting Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "skirmisher_2": {
     "title": "+2% Dodge Chance",
@@ -425,7 +711,7 @@
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "skirmisher_4": {
     "title": "+5% Jump",
@@ -509,7 +795,7 @@
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "skirmisher_7": {
     "title": "+5% Draw Speed",
@@ -576,12 +862,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Skirmisher Sigil next to it, which only a matching Class has."
+      "text": "Needs the Skirmisher Sigil next to it, which the Classes of this tree have."
     }
   },
   "skirmisher_sigil": {
@@ -600,7 +886,370 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Archer, Scout. Opens Skirmisher Mastery."
+      "text": "Granted automatically to Archer, Scout. Opens Skirmisher Mastery."
+    }
+  },
+  "small_stealth": {
+    "title": "+2.5% Stealth",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "stalker_0": {
+    "title": "+5% Stealth",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "small_luck": {
+    "title": "+0.12 Luck",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:luck"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.125,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "stalker_1": {
+    "title": "+3% Ranged Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.03,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "small_fall": {
+    "title": "+5% Fall Damage Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "stalker_2": {
+    "title": "+0.25 Luck",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:luck"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "stalker_3": {
+    "title": "Stalker: +10% Stealth, +4% Crit Chance",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 10
+  },
+  "stalker_4": {
+    "title": "+10% Fall Damage Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "stalker_5": {
+    "title": "+3% Arrow Damage",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "stalker_6": {
+    "title": "Stalker: +4% Crit Chance, +0.5 Luck",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 30
+  },
+  "stalker_7": {
+    "title": "+5% Stealth",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "stalker_8": {
+    "title": "Stalker Mastery: +20% Stealth, +8% Crit Chance, +12% Arrow Damage",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.2,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.12,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 60,
+    "cost": 2,
+    "size": 1.3,
+    "required_skills": 2,
+    "description": {
+      "text": "Needs the Stalker Sigil next to it, which the Classes of this tree have."
+    }
+  },
+  "stalker_sigil": {
+    "title": "Stalker Sigil",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 0.9,
+    "description": {
+      "text": "Granted automatically to Archer, Scout. Opens Stalker Mastery."
     }
   }
 }

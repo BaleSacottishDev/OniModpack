@@ -1,0 +1,138 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "root",
+    "root": true
+  },
+  "void_0": {
+    "x": -120,
+    "y": -90,
+    "definition": "void_0"
+  },
+  "void_1": {
+    "x": -120,
+    "y": -134,
+    "definition": "void_1"
+  },
+  "void_2": {
+    "x": -120,
+    "y": -178,
+    "definition": "void_2"
+  },
+  "void_3": {
+    "x": -120,
+    "y": -222,
+    "definition": "void_3"
+  },
+  "void_t3_0": {
+    "x": -182,
+    "y": -222,
+    "definition": "small_eldritch"
+  },
+  "void_t3_1": {
+    "x": -226,
+    "y": -222,
+    "definition": "small_cdr"
+  },
+  "void_4": {
+    "x": -120,
+    "y": -266,
+    "definition": "void_4"
+  },
+  "void_5": {
+    "x": -120,
+    "y": -310,
+    "definition": "void_5"
+  },
+  "void_6": {
+    "x": -120,
+    "y": -354,
+    "definition": "void_6"
+  },
+  "void_t6_0": {
+    "x": -182,
+    "y": -354,
+    "definition": "small_cast"
+  },
+  "void_t6_1": {
+    "x": -226,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "void_7": {
+    "x": -120,
+    "y": -398,
+    "definition": "void_7"
+  },
+  "void_8": {
+    "x": -120,
+    "y": -442,
+    "definition": "void_8"
+  },
+  "veil_0": {
+    "x": 120,
+    "y": -90,
+    "definition": "veil_0"
+  },
+  "veil_1": {
+    "x": 120,
+    "y": -134,
+    "definition": "veil_1"
+  },
+  "veil_2": {
+    "x": 120,
+    "y": -178,
+    "definition": "veil_2"
+  },
+  "veil_3": {
+    "x": 120,
+    "y": -222,
+    "definition": "veil_3"
+  },
+  "veil_t3_0": {
+    "x": 182,
+    "y": -222,
+    "definition": "small_cast"
+  },
+  "veil_t3_1": {
+    "x": 226,
+    "y": -222,
+    "definition": "small_eldritch"
+  },
+  "veil_4": {
+    "x": 120,
+    "y": -266,
+    "definition": "veil_4"
+  },
+  "veil_5": {
+    "x": 120,
+    "y": -310,
+    "definition": "veil_5"
+  },
+  "veil_6": {
+    "x": 120,
+    "y": -354,
+    "definition": "veil_6"
+  },
+  "veil_t6_0": {
+    "x": 182,
+    "y": -354,
+    "definition": "small_stealth"
+  },
+  "veil_t6_1": {
+    "x": 226,
+    "y": -354,
+    "definition": "small_cast"
+  },
+  "veil_7": {
+    "x": 120,
+    "y": -398,
+    "definition": "veil_7"
+  },
+  "veil_8": {
+    "x": 120,
+    "y": -442,
+    "definition": "veil_8"
+  }
+}

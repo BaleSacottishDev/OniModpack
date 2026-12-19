@@ -73,9 +73,10 @@ def Q(key, title, icon, desc, tasks, rewards=(), deps=(), x=0, y=0, shape=None, 
 XP = lambda n: ('xp', n)
 LV = lambda n: ('levels', n)
 IT = lambda i, c=1: ('item', i, c)
-# Pufferfish's Skills points in the player's own Blessing tree (v0.12.0, tools/gen_blessings.py: function
-# dragonfall:blessing_point_<n> adds n points to the tree tagged on the player by dragonfall_blessings.js)
-BP = lambda n=1: ('command', 'execute as {p} run function dragonfall:blessing_point_%d' % n, '+%d Blessing skill point%s' % (n, 's' if n > 1 else ''))
+# Pufferfish's Skills points in the skill tree of the player's Class (tools/gen_blessings.py: function
+# dragonfall:blessing_point_<n> adds n points to the tree tagged on the player by dragonfall_blessings.js;
+# the function keeps its old name from the Blessing system of v0.12.0)
+BP = lambda n=1: ('command', 'execute as {p} run function dragonfall:blessing_point_%d' % n, '+%d Class skill point%s' % (n, 's' if n > 1 else ''))
 # Create: Numismatics coins (value in spurs): spur 1, bevel 8, sprocket 16, cog 64, crown 512, sun 4096
 COIN = lambda kind, n=1: ('item', 'numismatics:' + kind, n)
 
@@ -103,14 +104,14 @@ CHAPTERS = [
      'Building is optional and open from the start: the Colony chapters (MineColonies, soldiers) and the Technology chapters (Create, airships, power, space) do not depend on each other', '',
      'Press the checkmark to begin'], [C()], [IT('minecraft:bread', 16), XP(50)], x=0, y=0, shape='gear'),
   Q('origin', 'Choose Your Race', 'neoorigins:orb_of_origin',
-    ['When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing',
+    ['When you first join, Neo Origins you settle your race (Origin) and your Class: roll the two dice, or choose either one yourself',
      'Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark',
      'You can change race later with an Orb of Origin'], [C()], [XP(100)], ['welcome'], 2, -2),
-  Q('path', 'Receive Your Blessing', 'minecraft:nether_star',
-    ['After your race and Class, Neo Origins asks you to pick a &lBlessing&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest or Fortune',
-     'Your Blessing gives you starting items and its own skill tree (press the Skills key). You earn points by playing it, and from the big quests',
-     'Any Class can take any Blessing. If your Class matches it, you also unlock its Mastery skills',
-     'Every player picks their own Blessing, so a team can cover what it is missing. Press the checkmark once you have picked'],
+  Q('path', 'Your Class Skill Tree', 'minecraft:nether_star',
+    ['Your &lClass&r opens its own skill tree: Blade, Bulwark, Hunt, Shadow, Light, Command, Forge, Harvest or Fortune',
+     'The tree comes with starting items and three branches, each ending in a Mastery skill. Press the Skills key (K) to open it',
+     'You earn a point for every level of the tree, by playing the way your Class plays, and a few more from the quests that end an Act',
+     'A Nitwit has no tree of its own, but may spend points in every Class tree (without Mastery). Press the checkmark to continue'],
     [C()], [XP(50), BP(1)], ['origin'], 4, -3),
   Q('hunt_start', 'The Hunters\' Guild', 'minecraft:iron_sword',
     ['Better Combat lets you chain combos, and each weapon type has its own moves',
@@ -593,7 +594,7 @@ def add_economy():
     for ch in CHAPTERS + SIDES:
         main = ch.get('chain') == 'main' or ch.get('econ_main')
         for q in ch['quests']:
-            if q['key'] == 'path':  # the Blessing quest has its own rewards
+            if q['key'] == 'path':  # the skill tree quest has its own rewards
                 continue
             lv = sum(r[1] for r in q['rewards'] if r[0] == 'levels')
             xp = sum(r[1] for r in q['rewards'] if r[0] == 'xp')
@@ -604,9 +605,9 @@ def add_economy():
                 extra.append(COIN('bevel', max(1, round(xp / 100))))
             if q['key'] in finals:
                 extra.append(COIN('crown', 1))
-                if not q.get('no_bp'): extra.append(BP(3) if main else BP(1))
-            elif main and lv >= 10 and any(t[0] == 'kill' for t in q['tasks']) and not q.get('no_bp'):
-                extra.append(BP(1))
+                # skill points from quests: only the quest that ends a main Act (PLAN-20261219-05: about 15 in total,
+                # so a Class tree of 112 points fills up late in the game together with its 100 levels)
+                if main and not q.get('no_bp'): extra.append(BP(2))
             q['rewards'] += extra
 add_economy()
 

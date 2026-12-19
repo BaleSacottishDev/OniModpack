@@ -4,7 +4,7 @@ import re
 
 SUB = {
  # Act 1
- 'welcome': 'Your adventure starts here', 'origin': 'Race, Class and Blessing', 'path': '10 Blessings, each with a skill tree',
+ 'welcome': 'Your adventure starts here', 'origin': 'Race and Class: roll or choose', 'path': 'The skill tree of your Class',
  'hunt_start': 'Combos and weapons', 'compass': 'Find any structure', 'chaos_night': 'Hunt 10 Decaying Zombies', 'graveyard': 'Hunt 5 Ghouls',
  'first_dungeon': 'Clear your first dungeon', 'bonescaller': 'Boss: Supreme Bonescaller', 'mutant': 'Boss: Mutant Zombie',
  'wroughtnaut': 'Boss: Ferrous Wroughtnaut', 'act1_done': 'End of Act 1',

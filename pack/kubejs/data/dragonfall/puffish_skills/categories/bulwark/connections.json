@@ -3,110 +3,422 @@
     "bidirectional": [
       [
         "root",
+        "shieldwall_s0"
+      ],
+      [
+        "shieldwall_s0",
+        "shieldwall_s1"
+      ],
+      [
+        "shieldwall_s1",
         "shieldwall_0"
       ],
       [
         "shieldwall_0",
+        "shieldwall_s2"
+      ],
+      [
+        "shieldwall_s2",
+        "shieldwall_s3"
+      ],
+      [
+        "shieldwall_s3",
         "shieldwall_1"
       ],
       [
         "shieldwall_1",
+        "shieldwall_s4"
+      ],
+      [
+        "shieldwall_s4",
+        "shieldwall_s5"
+      ],
+      [
+        "shieldwall_s5",
         "shieldwall_2"
       ],
       [
         "shieldwall_2",
+        "shieldwall_s6"
+      ],
+      [
+        "shieldwall_s6",
+        "shieldwall_s7"
+      ],
+      [
+        "shieldwall_s7",
         "shieldwall_3"
       ],
       [
         "shieldwall_3",
+        "shieldwall_t3_0"
+      ],
+      [
+        "shieldwall_t3_0",
+        "shieldwall_t3_1"
+      ],
+      [
+        "shieldwall_t3_1",
+        "shieldwall_t3_2"
+      ],
+      [
+        "shieldwall_t3_2",
+        "shieldwall_t3_3"
+      ],
+      [
+        "shieldwall_3",
+        "shieldwall_s8"
+      ],
+      [
+        "shieldwall_s8",
+        "shieldwall_s9"
+      ],
+      [
+        "shieldwall_s9",
         "shieldwall_4"
       ],
       [
         "shieldwall_4",
+        "shieldwall_s10"
+      ],
+      [
+        "shieldwall_s10",
+        "shieldwall_s11"
+      ],
+      [
+        "shieldwall_s11",
         "shieldwall_5"
       ],
       [
         "shieldwall_5",
+        "shieldwall_s12"
+      ],
+      [
+        "shieldwall_s12",
+        "shieldwall_s13"
+      ],
+      [
+        "shieldwall_s13",
         "shieldwall_6"
       ],
       [
         "shieldwall_6",
+        "shieldwall_t6_0"
+      ],
+      [
+        "shieldwall_t6_0",
+        "shieldwall_t6_1"
+      ],
+      [
+        "shieldwall_t6_1",
+        "shieldwall_t6_2"
+      ],
+      [
+        "shieldwall_t6_2",
+        "shieldwall_t6_3"
+      ],
+      [
+        "shieldwall_6",
+        "shieldwall_s14"
+      ],
+      [
+        "shieldwall_s14",
+        "shieldwall_s15"
+      ],
+      [
+        "shieldwall_s15",
         "shieldwall_7"
       ],
       [
         "shieldwall_7",
+        "shieldwall_s16"
+      ],
+      [
+        "shieldwall_s16",
+        "shieldwall_s17"
+      ],
+      [
+        "shieldwall_s17",
         "shieldwall_8"
       ],
       [
         "root",
+        "juggernaut_s0"
+      ],
+      [
+        "juggernaut_s0",
+        "juggernaut_s1"
+      ],
+      [
+        "juggernaut_s1",
         "juggernaut_0"
       ],
       [
         "juggernaut_0",
+        "juggernaut_s2"
+      ],
+      [
+        "juggernaut_s2",
+        "juggernaut_s3"
+      ],
+      [
+        "juggernaut_s3",
         "juggernaut_1"
       ],
       [
         "juggernaut_1",
+        "juggernaut_s4"
+      ],
+      [
+        "juggernaut_s4",
+        "juggernaut_s5"
+      ],
+      [
+        "juggernaut_s5",
         "juggernaut_2"
       ],
       [
         "juggernaut_2",
+        "juggernaut_s6"
+      ],
+      [
+        "juggernaut_s6",
+        "juggernaut_s7"
+      ],
+      [
+        "juggernaut_s7",
         "juggernaut_3"
       ],
       [
         "juggernaut_3",
+        "juggernaut_t3_0"
+      ],
+      [
+        "juggernaut_t3_0",
+        "juggernaut_t3_1"
+      ],
+      [
+        "juggernaut_t3_1",
+        "juggernaut_t3_2"
+      ],
+      [
+        "juggernaut_t3_2",
+        "juggernaut_t3_3"
+      ],
+      [
+        "juggernaut_3",
+        "juggernaut_s8"
+      ],
+      [
+        "juggernaut_s8",
+        "juggernaut_s9"
+      ],
+      [
+        "juggernaut_s9",
         "juggernaut_4"
       ],
       [
         "juggernaut_4",
+        "juggernaut_s10"
+      ],
+      [
+        "juggernaut_s10",
+        "juggernaut_s11"
+      ],
+      [
+        "juggernaut_s11",
         "juggernaut_5"
       ],
       [
         "juggernaut_5",
+        "juggernaut_s12"
+      ],
+      [
+        "juggernaut_s12",
+        "juggernaut_s13"
+      ],
+      [
+        "juggernaut_s13",
         "juggernaut_6"
       ],
       [
         "juggernaut_6",
+        "juggernaut_t6_0"
+      ],
+      [
+        "juggernaut_t6_0",
+        "juggernaut_t6_1"
+      ],
+      [
+        "juggernaut_t6_1",
+        "juggernaut_t6_2"
+      ],
+      [
+        "juggernaut_t6_2",
+        "juggernaut_t6_3"
+      ],
+      [
+        "juggernaut_6",
+        "juggernaut_s14"
+      ],
+      [
+        "juggernaut_s14",
+        "juggernaut_s15"
+      ],
+      [
+        "juggernaut_s15",
         "juggernaut_7"
       ],
       [
         "juggernaut_7",
+        "juggernaut_s16"
+      ],
+      [
+        "juggernaut_s16",
+        "juggernaut_s17"
+      ],
+      [
+        "juggernaut_s17",
         "juggernaut_8"
       ],
       [
         "root",
+        "guardian_s0"
+      ],
+      [
+        "guardian_s0",
+        "guardian_s1"
+      ],
+      [
+        "guardian_s1",
         "guardian_0"
       ],
       [
         "guardian_0",
+        "guardian_s2"
+      ],
+      [
+        "guardian_s2",
+        "guardian_s3"
+      ],
+      [
+        "guardian_s3",
         "guardian_1"
       ],
       [
         "guardian_1",
+        "guardian_s4"
+      ],
+      [
+        "guardian_s4",
+        "guardian_s5"
+      ],
+      [
+        "guardian_s5",
         "guardian_2"
       ],
       [
         "guardian_2",
+        "guardian_s6"
+      ],
+      [
+        "guardian_s6",
+        "guardian_s7"
+      ],
+      [
+        "guardian_s7",
         "guardian_3"
       ],
       [
         "guardian_3",
+        "guardian_t3_0"
+      ],
+      [
+        "guardian_t3_0",
+        "guardian_t3_1"
+      ],
+      [
+        "guardian_t3_1",
+        "guardian_t3_2"
+      ],
+      [
+        "guardian_t3_2",
+        "guardian_t3_3"
+      ],
+      [
+        "guardian_3",
+        "guardian_s8"
+      ],
+      [
+        "guardian_s8",
+        "guardian_s9"
+      ],
+      [
+        "guardian_s9",
         "guardian_4"
       ],
       [
         "guardian_4",
+        "guardian_s10"
+      ],
+      [
+        "guardian_s10",
+        "guardian_s11"
+      ],
+      [
+        "guardian_s11",
         "guardian_5"
       ],
       [
         "guardian_5",
+        "guardian_s12"
+      ],
+      [
+        "guardian_s12",
+        "guardian_s13"
+      ],
+      [
+        "guardian_s13",
         "guardian_6"
       ],
       [
         "guardian_6",
+        "guardian_t6_0"
+      ],
+      [
+        "guardian_t6_0",
+        "guardian_t6_1"
+      ],
+      [
+        "guardian_t6_1",
+        "guardian_t6_2"
+      ],
+      [
+        "guardian_t6_2",
+        "guardian_t6_3"
+      ],
+      [
+        "guardian_6",
+        "guardian_s14"
+      ],
+      [
+        "guardian_s14",
+        "guardian_s15"
+      ],
+      [
+        "guardian_s15",
         "guardian_7"
       ],
       [
         "guardian_7",
+        "guardian_s16"
+      ],
+      [
+        "guardian_s16",
+        "guardian_s17"
+      ],
+      [
+        "guardian_s17",
         "guardian_8"
       ]
     ],

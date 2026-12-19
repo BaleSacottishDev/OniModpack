@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Tidecalling",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:heart_of_the_sea"
+    }
+  },
+  "background": "minecraft:textures/block/prismarine_bricks.png"
+}

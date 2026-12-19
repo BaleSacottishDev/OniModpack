@@ -3,110 +3,422 @@
     "bidirectional": [
       [
         "root",
+        "smith_s0"
+      ],
+      [
+        "smith_s0",
+        "smith_s1"
+      ],
+      [
+        "smith_s1",
         "smith_0"
       ],
       [
         "smith_0",
+        "smith_s2"
+      ],
+      [
+        "smith_s2",
+        "smith_s3"
+      ],
+      [
+        "smith_s3",
         "smith_1"
       ],
       [
         "smith_1",
+        "smith_s4"
+      ],
+      [
+        "smith_s4",
+        "smith_s5"
+      ],
+      [
+        "smith_s5",
         "smith_2"
       ],
       [
         "smith_2",
+        "smith_s6"
+      ],
+      [
+        "smith_s6",
+        "smith_s7"
+      ],
+      [
+        "smith_s7",
         "smith_3"
       ],
       [
         "smith_3",
+        "smith_t3_0"
+      ],
+      [
+        "smith_t3_0",
+        "smith_t3_1"
+      ],
+      [
+        "smith_t3_1",
+        "smith_t3_2"
+      ],
+      [
+        "smith_t3_2",
+        "smith_t3_3"
+      ],
+      [
+        "smith_3",
+        "smith_s8"
+      ],
+      [
+        "smith_s8",
+        "smith_s9"
+      ],
+      [
+        "smith_s9",
         "smith_4"
       ],
       [
         "smith_4",
+        "smith_s10"
+      ],
+      [
+        "smith_s10",
+        "smith_s11"
+      ],
+      [
+        "smith_s11",
         "smith_5"
       ],
       [
         "smith_5",
+        "smith_s12"
+      ],
+      [
+        "smith_s12",
+        "smith_s13"
+      ],
+      [
+        "smith_s13",
         "smith_6"
       ],
       [
         "smith_6",
+        "smith_t6_0"
+      ],
+      [
+        "smith_t6_0",
+        "smith_t6_1"
+      ],
+      [
+        "smith_t6_1",
+        "smith_t6_2"
+      ],
+      [
+        "smith_t6_2",
+        "smith_t6_3"
+      ],
+      [
+        "smith_6",
+        "smith_s14"
+      ],
+      [
+        "smith_s14",
+        "smith_s15"
+      ],
+      [
+        "smith_s15",
         "smith_7"
       ],
       [
         "smith_7",
+        "smith_s16"
+      ],
+      [
+        "smith_s16",
+        "smith_s17"
+      ],
+      [
+        "smith_s17",
         "smith_8"
       ],
       [
         "root",
+        "engineer_s0"
+      ],
+      [
+        "engineer_s0",
+        "engineer_s1"
+      ],
+      [
+        "engineer_s1",
         "engineer_0"
       ],
       [
         "engineer_0",
+        "engineer_s2"
+      ],
+      [
+        "engineer_s2",
+        "engineer_s3"
+      ],
+      [
+        "engineer_s3",
         "engineer_1"
       ],
       [
         "engineer_1",
+        "engineer_s4"
+      ],
+      [
+        "engineer_s4",
+        "engineer_s5"
+      ],
+      [
+        "engineer_s5",
         "engineer_2"
       ],
       [
         "engineer_2",
+        "engineer_s6"
+      ],
+      [
+        "engineer_s6",
+        "engineer_s7"
+      ],
+      [
+        "engineer_s7",
         "engineer_3"
       ],
       [
         "engineer_3",
+        "engineer_t3_0"
+      ],
+      [
+        "engineer_t3_0",
+        "engineer_t3_1"
+      ],
+      [
+        "engineer_t3_1",
+        "engineer_t3_2"
+      ],
+      [
+        "engineer_t3_2",
+        "engineer_t3_3"
+      ],
+      [
+        "engineer_3",
+        "engineer_s8"
+      ],
+      [
+        "engineer_s8",
+        "engineer_s9"
+      ],
+      [
+        "engineer_s9",
         "engineer_4"
       ],
       [
         "engineer_4",
+        "engineer_s10"
+      ],
+      [
+        "engineer_s10",
+        "engineer_s11"
+      ],
+      [
+        "engineer_s11",
         "engineer_5"
       ],
       [
         "engineer_5",
+        "engineer_s12"
+      ],
+      [
+        "engineer_s12",
+        "engineer_s13"
+      ],
+      [
+        "engineer_s13",
         "engineer_6"
       ],
       [
         "engineer_6",
+        "engineer_t6_0"
+      ],
+      [
+        "engineer_t6_0",
+        "engineer_t6_1"
+      ],
+      [
+        "engineer_t6_1",
+        "engineer_t6_2"
+      ],
+      [
+        "engineer_t6_2",
+        "engineer_t6_3"
+      ],
+      [
+        "engineer_6",
+        "engineer_s14"
+      ],
+      [
+        "engineer_s14",
+        "engineer_s15"
+      ],
+      [
+        "engineer_s15",
         "engineer_7"
       ],
       [
         "engineer_7",
+        "engineer_s16"
+      ],
+      [
+        "engineer_s16",
+        "engineer_s17"
+      ],
+      [
+        "engineer_s17",
         "engineer_8"
       ],
       [
         "root",
+        "delver_s0"
+      ],
+      [
+        "delver_s0",
+        "delver_s1"
+      ],
+      [
+        "delver_s1",
         "delver_0"
       ],
       [
         "delver_0",
+        "delver_s2"
+      ],
+      [
+        "delver_s2",
+        "delver_s3"
+      ],
+      [
+        "delver_s3",
         "delver_1"
       ],
       [
         "delver_1",
+        "delver_s4"
+      ],
+      [
+        "delver_s4",
+        "delver_s5"
+      ],
+      [
+        "delver_s5",
         "delver_2"
       ],
       [
         "delver_2",
+        "delver_s6"
+      ],
+      [
+        "delver_s6",
+        "delver_s7"
+      ],
+      [
+        "delver_s7",
         "delver_3"
       ],
       [
         "delver_3",
+        "delver_t3_0"
+      ],
+      [
+        "delver_t3_0",
+        "delver_t3_1"
+      ],
+      [
+        "delver_t3_1",
+        "delver_t3_2"
+      ],
+      [
+        "delver_t3_2",
+        "delver_t3_3"
+      ],
+      [
+        "delver_3",
+        "delver_s8"
+      ],
+      [
+        "delver_s8",
+        "delver_s9"
+      ],
+      [
+        "delver_s9",
         "delver_4"
       ],
       [
         "delver_4",
+        "delver_s10"
+      ],
+      [
+        "delver_s10",
+        "delver_s11"
+      ],
+      [
+        "delver_s11",
         "delver_5"
       ],
       [
         "delver_5",
+        "delver_s12"
+      ],
+      [
+        "delver_s12",
+        "delver_s13"
+      ],
+      [
+        "delver_s13",
         "delver_6"
       ],
       [
         "delver_6",
+        "delver_t6_0"
+      ],
+      [
+        "delver_t6_0",
+        "delver_t6_1"
+      ],
+      [
+        "delver_t6_1",
+        "delver_t6_2"
+      ],
+      [
+        "delver_t6_2",
+        "delver_t6_3"
+      ],
+      [
+        "delver_6",
+        "delver_s14"
+      ],
+      [
+        "delver_s14",
+        "delver_s15"
+      ],
+      [
+        "delver_s15",
         "delver_7"
       ],
       [
         "delver_7",
+        "delver_s16"
+      ],
+      [
+        "delver_s16",
+        "delver_s17"
+      ],
+      [
+        "delver_s17",
         "delver_8"
       ]
     ],

@@ -3,110 +3,422 @@
     "bidirectional": [
       [
         "root",
+        "assassin_s0"
+      ],
+      [
+        "assassin_s0",
+        "assassin_s1"
+      ],
+      [
+        "assassin_s1",
         "assassin_0"
       ],
       [
         "assassin_0",
+        "assassin_s2"
+      ],
+      [
+        "assassin_s2",
+        "assassin_s3"
+      ],
+      [
+        "assassin_s3",
         "assassin_1"
       ],
       [
         "assassin_1",
+        "assassin_s4"
+      ],
+      [
+        "assassin_s4",
+        "assassin_s5"
+      ],
+      [
+        "assassin_s5",
         "assassin_2"
       ],
       [
         "assassin_2",
+        "assassin_s6"
+      ],
+      [
+        "assassin_s6",
+        "assassin_s7"
+      ],
+      [
+        "assassin_s7",
         "assassin_3"
       ],
       [
         "assassin_3",
+        "assassin_t3_0"
+      ],
+      [
+        "assassin_t3_0",
+        "assassin_t3_1"
+      ],
+      [
+        "assassin_t3_1",
+        "assassin_t3_2"
+      ],
+      [
+        "assassin_t3_2",
+        "assassin_t3_3"
+      ],
+      [
+        "assassin_3",
+        "assassin_s8"
+      ],
+      [
+        "assassin_s8",
+        "assassin_s9"
+      ],
+      [
+        "assassin_s9",
         "assassin_4"
       ],
       [
         "assassin_4",
+        "assassin_s10"
+      ],
+      [
+        "assassin_s10",
+        "assassin_s11"
+      ],
+      [
+        "assassin_s11",
         "assassin_5"
       ],
       [
         "assassin_5",
+        "assassin_s12"
+      ],
+      [
+        "assassin_s12",
+        "assassin_s13"
+      ],
+      [
+        "assassin_s13",
         "assassin_6"
       ],
       [
         "assassin_6",
+        "assassin_t6_0"
+      ],
+      [
+        "assassin_t6_0",
+        "assassin_t6_1"
+      ],
+      [
+        "assassin_t6_1",
+        "assassin_t6_2"
+      ],
+      [
+        "assassin_t6_2",
+        "assassin_t6_3"
+      ],
+      [
+        "assassin_6",
+        "assassin_s14"
+      ],
+      [
+        "assassin_s14",
+        "assassin_s15"
+      ],
+      [
+        "assassin_s15",
         "assassin_7"
       ],
       [
         "assassin_7",
+        "assassin_s16"
+      ],
+      [
+        "assassin_s16",
+        "assassin_s17"
+      ],
+      [
+        "assassin_s17",
         "assassin_8"
       ],
       [
         "root",
+        "phantom_s0"
+      ],
+      [
+        "phantom_s0",
+        "phantom_s1"
+      ],
+      [
+        "phantom_s1",
         "phantom_0"
       ],
       [
         "phantom_0",
+        "phantom_s2"
+      ],
+      [
+        "phantom_s2",
+        "phantom_s3"
+      ],
+      [
+        "phantom_s3",
         "phantom_1"
       ],
       [
         "phantom_1",
+        "phantom_s4"
+      ],
+      [
+        "phantom_s4",
+        "phantom_s5"
+      ],
+      [
+        "phantom_s5",
         "phantom_2"
       ],
       [
         "phantom_2",
+        "phantom_s6"
+      ],
+      [
+        "phantom_s6",
+        "phantom_s7"
+      ],
+      [
+        "phantom_s7",
         "phantom_3"
       ],
       [
         "phantom_3",
+        "phantom_t3_0"
+      ],
+      [
+        "phantom_t3_0",
+        "phantom_t3_1"
+      ],
+      [
+        "phantom_t3_1",
+        "phantom_t3_2"
+      ],
+      [
+        "phantom_t3_2",
+        "phantom_t3_3"
+      ],
+      [
+        "phantom_3",
+        "phantom_s8"
+      ],
+      [
+        "phantom_s8",
+        "phantom_s9"
+      ],
+      [
+        "phantom_s9",
         "phantom_4"
       ],
       [
         "phantom_4",
+        "phantom_s10"
+      ],
+      [
+        "phantom_s10",
+        "phantom_s11"
+      ],
+      [
+        "phantom_s11",
         "phantom_5"
       ],
       [
         "phantom_5",
+        "phantom_s12"
+      ],
+      [
+        "phantom_s12",
+        "phantom_s13"
+      ],
+      [
+        "phantom_s13",
         "phantom_6"
       ],
       [
         "phantom_6",
+        "phantom_t6_0"
+      ],
+      [
+        "phantom_t6_0",
+        "phantom_t6_1"
+      ],
+      [
+        "phantom_t6_1",
+        "phantom_t6_2"
+      ],
+      [
+        "phantom_t6_2",
+        "phantom_t6_3"
+      ],
+      [
+        "phantom_6",
+        "phantom_s14"
+      ],
+      [
+        "phantom_s14",
+        "phantom_s15"
+      ],
+      [
+        "phantom_s15",
         "phantom_7"
       ],
       [
         "phantom_7",
+        "phantom_s16"
+      ],
+      [
+        "phantom_s16",
+        "phantom_s17"
+      ],
+      [
+        "phantom_s17",
         "phantom_8"
       ],
       [
         "root",
+        "thief_s0"
+      ],
+      [
+        "thief_s0",
+        "thief_s1"
+      ],
+      [
+        "thief_s1",
         "thief_0"
       ],
       [
         "thief_0",
+        "thief_s2"
+      ],
+      [
+        "thief_s2",
+        "thief_s3"
+      ],
+      [
+        "thief_s3",
         "thief_1"
       ],
       [
         "thief_1",
+        "thief_s4"
+      ],
+      [
+        "thief_s4",
+        "thief_s5"
+      ],
+      [
+        "thief_s5",
         "thief_2"
       ],
       [
         "thief_2",
+        "thief_s6"
+      ],
+      [
+        "thief_s6",
+        "thief_s7"
+      ],
+      [
+        "thief_s7",
         "thief_3"
       ],
       [
         "thief_3",
+        "thief_t3_0"
+      ],
+      [
+        "thief_t3_0",
+        "thief_t3_1"
+      ],
+      [
+        "thief_t3_1",
+        "thief_t3_2"
+      ],
+      [
+        "thief_t3_2",
+        "thief_t3_3"
+      ],
+      [
+        "thief_3",
+        "thief_s8"
+      ],
+      [
+        "thief_s8",
+        "thief_s9"
+      ],
+      [
+        "thief_s9",
         "thief_4"
       ],
       [
         "thief_4",
+        "thief_s10"
+      ],
+      [
+        "thief_s10",
+        "thief_s11"
+      ],
+      [
+        "thief_s11",
         "thief_5"
       ],
       [
         "thief_5",
+        "thief_s12"
+      ],
+      [
+        "thief_s12",
+        "thief_s13"
+      ],
+      [
+        "thief_s13",
         "thief_6"
       ],
       [
         "thief_6",
+        "thief_t6_0"
+      ],
+      [
+        "thief_t6_0",
+        "thief_t6_1"
+      ],
+      [
+        "thief_t6_1",
+        "thief_t6_2"
+      ],
+      [
+        "thief_t6_2",
+        "thief_t6_3"
+      ],
+      [
+        "thief_6",
+        "thief_s14"
+      ],
+      [
+        "thief_s14",
+        "thief_s15"
+      ],
+      [
+        "thief_s15",
         "thief_7"
       ],
       [
         "thief_7",
+        "thief_s16"
+      ],
+      [
+        "thief_s16",
+        "thief_s17"
+      ],
+      [
+        "thief_s17",
         "thief_8"
       ]
     ],

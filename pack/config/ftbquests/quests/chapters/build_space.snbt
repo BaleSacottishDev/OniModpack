@@ -116,7 +116,7 @@
 			shape: "hexagon"
 			dependencies: ["5ED55CF48EF04F4C"]
 			tasks: [{ id: "68161275D5D8D016", type: "item", item: { count: 1, id: "minecolonies:colony_banner" }, count: 1L }, { id: "1DD56FF5949EB6BE", type: "checkmark" }]
-			rewards: [{ id: "1AB396208824FCCA", type: "xp_levels", xp_levels: 30 }, { id: "4E9FE788B713E50E", type: "item", item: { count: 6, id: "numismatics:cog" } }, { id: "7EEB1B1EC7F76357", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "05F39E454BF422E2", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "1AB396208824FCCA", type: "xp_levels", xp_levels: 30 }, { id: "4E9FE788B713E50E", type: "item", item: { count: 6, id: "numismatics:cog" } }, { id: "7EEB1B1EC7F76357", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 	]
 }

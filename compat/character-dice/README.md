@@ -4,15 +4,25 @@ NeoForge 1.21.1 companion mod for the pack's pinned Neo Origins 2.2.44.
 Install the same JAR on clients and dedicated servers. Existing characters and
 Orb/admin reselection keep the original Neo Origins picker.
 
-First-time players choose Normal (the original picker) or Random. Random consumes
-one of two full Origin + Class rolls. The second pair replaces the first; a
-confirmation click is required. Normal can return to the mode chooser until an Origin is confirmed. The original Random button routes into the same server-limited dice flow. Normal cannot be selected after rolling.
+First-time players see two dice side by side (v1.3.0): the race die and the Class die. Each side is
+settled on its own, either by rolling its die or by choosing by hand in the original Neo Origins picker:
 
-The server chooses and persists the pair before responding. Choices and the
-consumed budget survive disconnects and respawns. It rejects a third roll,
-premature acceptance, and the ordinary choose-origin packet while Random is active.
-Acceptance uses Neo Origins' own selection handler, preserving equipment,
-power application, first-selection events and spawn handling.
+- Race die: 2 rolls. Class die: 4 rolls. Each button press rolls one die only. A new roll replaces the
+  result on the table and needs a second click to confirm.
+- "Choose myself" opens the Neo Origins picker for that layer only. It is offered while that die has never
+  been rolled; once a die is rolled, that layer can no longer be chosen by hand (the server refuses the
+  choose-origin packet for it), and a layer chosen by hand cannot be rolled.
+- The race is settled before the Class, because the Class pool can depend on the race. Re-rolling the race
+  keeps a rolled Class when the new race still allows it; otherwise the Class result is cleared and that
+  roll is handed back.
+- Mixing is allowed: race by hand + Class by die, or race by die + Class by hand. Choosing the Class by hand
+  after rolling the race locks in the rolled race first (second click to confirm).
+- "Accept Fate" commits the rolled results through Neo Origins' own selection handler, preserving equipment,
+  power application, first-selection events and spawn handling.
+
+The server chooses and persists every roll before responding. Results and the consumed rolls survive
+disconnects and respawns. It rejects extra rolls, premature acceptance, and hand-made choices for a rolled
+layer. Existing characters and Orb/admin reselection keep the original Neo Origins picker.
 
 The random tables use every eligible entry of the Origin and Class layers in datapack order, without a size cap. Disabled, unchoosable and excluded-from-random entries are filtered first. The dice labels and result numbers use the actual server pool size (currently 56 Origins and 20 Classes with this pack's defaults: Neo Origins' three dragon origins need Dragon Survival, which the pack does not include, and Farmer/Rancher are classic-mode only). Each die is drawn with exactly as many faces as its pool (an icosahedron for 20, otherwise a convex hull with that many triangular faces; an odd pool gets one extra face whose number wraps). Normal selection retains all available options.
 Unique-origin servers require reservation support and currently refuse Random
@@ -24,7 +34,7 @@ lift and rock between 4 and 6 seconds, then highlight the same saved result at
 
 ## Build and development
 
-Requires JDK 21 and Gradle 8.10.2:
+Requires JDK 21 and Gradle 8.10.2 or newer:
 
 ```sh
 gradle --no-daemon build
@@ -70,3 +80,19 @@ Validation: Java 21 build passed. Isolated NeoForge client loaded the menu video
 Merged main v0.10.15 without dropping its Vampire, Vampire Hunter, temperature or enchantment changes. Random selection and acceptance both use uncapped eligible layer pools. Saved pairs and the two-roll budget are unchanged.
 
 Video recompressed at the same 960x540/30 fps baseline H.264 format (CRF 26), reducing the source asset from 17,736,785 to 6,114,606 bytes. The soundtrack and duration are unchanged. Modrinth searches for the companion's title and mod ID returned no artifact. The pack-made JAR remains bundled: current sync-mods only resolves published Modrinth/CurseForge IDs, and referencing a same-release JAR before that release exists would break clean installs. Publishing a standalone mod is separate work.
+
+## v1.3.0 two dice
+
+Race and Class are rolled separately (race 2 rolls, Class 4 rolls) and either one can be chosen by hand
+instead; see the top of this file. Network protocol "3": the reply carries both roll counters, both reveal
+times and whether each layer is already committed. Player data keys under `dragonfall_character_dice`:
+`originRolls`, `classRolls`, `origin`, `class`, `originRoll`, `classRoll`, `originCount`, `classCount`,
+`originRevealAt`, `classRevealAt`, `mode` (`done` when finished). Data saved by 1.2.x (`rolls`) is ignored.
+
+The Gradle artifact keeps the file name `dragonfall_character_dice-1.2.2.jar` because the pack build
+workflow copies the jar by that name; the mod itself reports version 1.3.0.
+
+Validation for v1.3.0: Java 21 Gradle build passed. Not run in a game yet: the full flow (roll race twice,
+roll Class four times, hand-made race + rolled Class, rolled race + hand-made Class, reconnect during a roll,
+refusal of a hand-made choice after a roll, existing character) needs the client smoke test and an in-game
+check.

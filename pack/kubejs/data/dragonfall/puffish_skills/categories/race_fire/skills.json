@@ -1,0 +1,138 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "root",
+    "root": true
+  },
+  "inferno_0": {
+    "x": -120,
+    "y": -90,
+    "definition": "inferno_0"
+  },
+  "inferno_1": {
+    "x": -120,
+    "y": -134,
+    "definition": "inferno_1"
+  },
+  "inferno_2": {
+    "x": -120,
+    "y": -178,
+    "definition": "inferno_2"
+  },
+  "inferno_3": {
+    "x": -120,
+    "y": -222,
+    "definition": "inferno_3"
+  },
+  "inferno_t3_0": {
+    "x": -182,
+    "y": -222,
+    "definition": "small_fire"
+  },
+  "inferno_t3_1": {
+    "x": -226,
+    "y": -222,
+    "definition": "small_cdr"
+  },
+  "inferno_4": {
+    "x": -120,
+    "y": -266,
+    "definition": "inferno_4"
+  },
+  "inferno_5": {
+    "x": -120,
+    "y": -310,
+    "definition": "inferno_5"
+  },
+  "inferno_6": {
+    "x": -120,
+    "y": -354,
+    "definition": "inferno_6"
+  },
+  "inferno_t6_0": {
+    "x": -182,
+    "y": -354,
+    "definition": "small_mana"
+  },
+  "inferno_t6_1": {
+    "x": -226,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "inferno_7": {
+    "x": -120,
+    "y": -398,
+    "definition": "inferno_7"
+  },
+  "inferno_8": {
+    "x": -120,
+    "y": -442,
+    "definition": "inferno_8"
+  },
+  "ember_0": {
+    "x": 120,
+    "y": -90,
+    "definition": "ember_0"
+  },
+  "ember_1": {
+    "x": 120,
+    "y": -134,
+    "definition": "ember_1"
+  },
+  "ember_2": {
+    "x": 120,
+    "y": -178,
+    "definition": "ember_2"
+  },
+  "ember_3": {
+    "x": 120,
+    "y": -222,
+    "definition": "ember_3"
+  },
+  "ember_t3_0": {
+    "x": 182,
+    "y": -222,
+    "definition": "small_mana"
+  },
+  "ember_t3_1": {
+    "x": 226,
+    "y": -222,
+    "definition": "small_fire"
+  },
+  "ember_4": {
+    "x": 120,
+    "y": -266,
+    "definition": "ember_4"
+  },
+  "ember_5": {
+    "x": 120,
+    "y": -310,
+    "definition": "ember_5"
+  },
+  "ember_6": {
+    "x": 120,
+    "y": -354,
+    "definition": "ember_6"
+  },
+  "ember_t6_0": {
+    "x": 182,
+    "y": -354,
+    "definition": "small_cast"
+  },
+  "ember_t6_1": {
+    "x": 226,
+    "y": -354,
+    "definition": "small_mana"
+  },
+  "ember_7": {
+    "x": 120,
+    "y": -398,
+    "definition": "ember_7"
+  },
+  "ember_8": {
+    "x": 120,
+    "y": -442,
+    "definition": "ember_8"
+  }
+}

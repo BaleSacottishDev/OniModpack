@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Stormcalling",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "background": "minecraft:textures/block/white_concrete_powder.png"
+}

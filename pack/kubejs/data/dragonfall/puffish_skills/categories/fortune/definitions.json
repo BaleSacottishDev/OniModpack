@@ -1,6 +1,6 @@
 {
   "root": {
-    "title": "Blessing of Fortune: +0.25 Luck, +1.5% Movement Speed",
+    "title": "Fortune: +0.25 Luck, +1.5% Movement Speed",
     "icon": {
       "type": "item",
       "data": {
@@ -33,6 +33,58 @@
     ],
     "size": 1.5
   },
+  "small_luck": {
+    "title": "+0.12 Luck",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:luck"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.125,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_xp": {
+    "title": "+2.5% Experience Gained",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:experience_gained",
+          "value": 0.025,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "merchant_0": {
     "title": "+0.25 Luck",
     "icon": {
@@ -57,6 +109,58 @@
         }
       }
     ]
+  },
+  "small_fortune": {
+    "title": "+0.05 Fortune",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_lifesteal": {
+    "title": "+0.5% Life Steal",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ghast_tear"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.005,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "merchant_1": {
     "title": "+5% Experience Gained",
@@ -140,7 +244,7 @@
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "merchant_4": {
     "title": "+0.1 Fortune",
@@ -224,7 +328,7 @@
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "merchant_7": {
     "title": "+5% Experience Gained",
@@ -291,12 +395,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Merchant Sigil next to it, which only a matching Class has."
+      "text": "Needs the Merchant Sigil next to it, which the Classes of this tree have."
     }
   },
   "merchant_sigil": {
@@ -315,8 +419,60 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Merchant, Explorer. Opens Merchant Mastery."
+      "text": "Granted automatically to Merchant, Explorer. Opens Merchant Mastery."
     }
+  },
+  "small_speed": {
+    "title": "+1.5% Movement Speed",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.015,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_sprint": {
+    "title": "+2.5% Sprinting Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "wayfarer_0": {
     "title": "+3% Movement Speed",
@@ -343,6 +499,58 @@
       }
     ]
   },
+  "small_jump": {
+    "title": "+2.5% Jump",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:jump_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_fall": {
+    "title": "+5% Fall Damage Reduction",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
   "wayfarer_1": {
     "title": "+5% Sprinting Speed",
     "icon": {
@@ -367,6 +575,58 @@
         }
       }
     ]
+  },
+  "small_mount": {
+    "title": "+2.5% Mount Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:saddle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.025,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_dodge": {
+    "title": "+1% Dodge Chance",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.01,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
   },
   "wayfarer_2": {
     "title": "+5% Jump",
@@ -425,7 +685,7 @@
         }
       }
     ],
-    "required_spent_points": 4
+    "required_spent_points": 10
   },
   "wayfarer_4": {
     "title": "+5% Mount Speed",
@@ -509,7 +769,7 @@
         }
       }
     ],
-    "required_spent_points": 10
+    "required_spent_points": 30
   },
   "wayfarer_7": {
     "title": "+5% Jump",
@@ -576,12 +836,12 @@
         }
       }
     ],
-    "required_spent_points": 16,
+    "required_spent_points": 60,
     "cost": 2,
-    "required_skills": 2,
     "size": 1.3,
+    "required_skills": 2,
     "description": {
-      "text": "Needs the Wayfarer Sigil next to it, which only a matching Class has."
+      "text": "Needs the Wayfarer Sigil next to it, which the Classes of this tree have."
     }
   },
   "wayfarer_sigil": {
@@ -600,7 +860,396 @@
     },
     "size": 0.9,
     "description": {
-      "text": "Granted automatically when your Class matches this Blessing: Merchant, Explorer. Opens Wayfarer Mastery."
+      "text": "Granted automatically to Merchant, Explorer. Opens Wayfarer Mastery."
+    }
+  },
+  "small_mining": {
+    "title": "+2% Mining Speed",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:haste"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.02,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "prospector_0": {
+    "title": "+0.1 Fortune",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "small_reach": {
+    "title": "+0.25 Block Reach",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:scaffolding"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "small_oxygen": {
+    "title": "+0.5 Oxygen",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:water_breathing"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "prospector_1": {
+    "title": "+4% Mining Speed",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:haste"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "small_swim": {
+    "title": "+2.5% Swim Speed",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:dolphins_grace"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "neoforge:swim_speed",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "size": 0.8
+  },
+  "prospector_2": {
+    "title": "+0.5 Block Reach",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:scaffolding"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "prospector_3": {
+    "title": "Prospector: +0.2 Fortune, +8% Mining Speed",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "required_spent_points": 10
+  },
+  "prospector_4": {
+    "title": "+1 Oxygen",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:water_breathing"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "prospector_5": {
+    "title": "+5% Swim Speed",
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:dolphins_grace"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "neoforge:swim_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "prospector_6": {
+    "title": "Prospector: +1 Block Reach, +0.5 Luck",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:scaffolding"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 30
+  },
+  "prospector_7": {
+    "title": "+0.1 Fortune",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "prospector_8": {
+    "title": "Prospector Mastery: +0.4 Fortune, +16% Mining Speed, +2 Block Reach",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ],
+    "required_spent_points": 60,
+    "cost": 2,
+    "size": 1.3,
+    "required_skills": 2,
+    "description": {
+      "text": "Needs the Prospector Sigil next to it, which the Classes of this tree have."
+    }
+  },
+  "prospector_sigil": {
+    "title": "Prospector Sigil",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 0.9,
+    "description": {
+      "text": "Granted automatically to Merchant, Explorer. Opens Prospector Mastery."
     }
   }
 }

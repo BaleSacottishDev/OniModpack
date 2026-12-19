@@ -131,7 +131,7 @@
 			progression_mode: "flexible"
 			dependencies: ["7DE890CFC210ADDB"]
 			tasks: [{ id: "2E669169EF220EE0", type: "kill", entity: "cataclysm:netherite_monstrosity", value: 1L }]
-			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }, { id: "32E6194EDAA15A80", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "47027171F24A7824", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }, { id: "32E6194EDAA15A80", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "0E61DBC06EF383A2"
@@ -141,7 +141,7 @@
 			progression_mode: "flexible"
 			dependencies: ["26B0F4733C53446E"]
 			tasks: [{ id: "6358E20A6C33E359", type: "kill", entity: "block_factorys_bosses:underworld_knight", value: 1L }]
-			rewards: [{ id: "120DBDBACEB25338", type: "xp_levels", xp_levels: 10 }, { id: "600052A90058C7D3", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "10BFEDB07AE167B7", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "120DBDBACEB25338", type: "xp_levels", xp_levels: 10 }, { id: "600052A90058C7D3", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "7DE890CFC210ADDB"
@@ -151,7 +151,7 @@
 			progression_mode: "flexible"
 			dependencies: ["0E61DBC06EF383A2"]
 			tasks: [{ id: "42D5DEFBA11498C5", type: "kill", entity: "block_factorys_bosses:infernal_dragon", value: 1L }]
-			rewards: [{ id: "6F25F9A68C0ECAE5", type: "xp_levels", xp_levels: 15 }, { id: "2760C51790FA2B6A", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "4155C3231CA0403D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "6F25F9A68C0ECAE5", type: "xp_levels", xp_levels: 15 }, { id: "2760C51790FA2B6A", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
 			id: "5A4BC12F54B4CC03"
@@ -161,7 +161,7 @@
 			progression_mode: "flexible"
 			dependencies: ["2B88553CBD0A66AD"]
 			tasks: [{ id: "7467DEA9B13092C5", type: "kill", entity: "bosses_of_mass_destruction:gauntlet", value: 1L }, { id: "5759AE50604BF5F2", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }, count: 1L }]
-			rewards: [{ id: "16E001D69B87E731", type: "xp_levels", xp_levels: 10 }, { id: "5880D6B659820D40", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "225F96124054D127", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "16E001D69B87E731", type: "xp_levels", xp_levels: 10 }, { id: "5880D6B659820D40", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "1753F379A445F45A"
@@ -171,7 +171,7 @@
 			progression_mode: "flexible"
 			dependencies: ["19638B143FD81D36"]
 			tasks: [{ id: "65D80CC3A6CE4F36", type: "kill", entity: "cataclysm:ignis", value: 1L }, { id: "2E69AAADE3D1C9F0", type: "item", item: { count: 1, id: "cataclysm:ignitium_ingot" }, count: 1L }]
-			rewards: [{ id: "5BA66748E68D6009", type: "xp_levels", xp_levels: 15 }, { id: "62C5554D4CDC3A7E", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "145074A2D411778B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "5BA66748E68D6009", type: "xp_levels", xp_levels: 15 }, { id: "62C5554D4CDC3A7E", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
 			id: "2B95B18A89743C6D"
@@ -182,7 +182,7 @@
 			progression_mode: "flexible"
 			dependencies: ["2B88553CBD0A66AD"]
 			tasks: [{ id: "32004F30808345F9", type: "kill", entity: "minecraft:wither", value: 1L }]
-			rewards: [{ id: "5A6F320E1C839413", type: "xp_levels", xp_levels: 15 }, { id: "1212DDF193939B8C", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "591E8F66287A538D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "5A6F320E1C839413", type: "xp_levels", xp_levels: 15 }, { id: "1212DDF193939B8C", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
 			id: "6D3E039122B14DA0"

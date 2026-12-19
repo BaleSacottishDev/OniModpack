@@ -5,104 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "sharpshooter_0": {
-    "x": -96,
+  "sharpshooter_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_ranged"
+  },
+  "sharpshooter_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_bowspd"
+  },
+  "sharpshooter_0": {
+    "x": -340,
+    "y": -178,
     "definition": "sharpshooter_0"
   },
+  "sharpshooter_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_arrowdmg"
+  },
+  "sharpshooter_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_crit"
+  },
   "sharpshooter_1": {
-    "x": -144,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "sharpshooter_1"
   },
+  "sharpshooter_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_draw"
+  },
+  "sharpshooter_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_critdmg"
+  },
   "sharpshooter_2": {
-    "x": -96,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "sharpshooter_2"
   },
+  "sharpshooter_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_ranged"
+  },
+  "sharpshooter_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_bowspd"
+  },
   "sharpshooter_3": {
-    "x": -120,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "sharpshooter_3"
   },
+  "sharpshooter_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_arrowdmg"
+  },
+  "sharpshooter_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_crit"
+  },
+  "sharpshooter_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_draw"
+  },
+  "sharpshooter_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_critdmg"
+  },
+  "sharpshooter_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_ranged"
+  },
+  "sharpshooter_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_bowspd"
+  },
   "sharpshooter_4": {
-    "x": -144,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "sharpshooter_4"
   },
+  "sharpshooter_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_arrowdmg"
+  },
+  "sharpshooter_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_crit"
+  },
   "sharpshooter_5": {
-    "x": -96,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "sharpshooter_5"
   },
+  "sharpshooter_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_draw"
+  },
+  "sharpshooter_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_critdmg"
+  },
   "sharpshooter_6": {
-    "x": -120,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "sharpshooter_6"
   },
+  "sharpshooter_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_ranged"
+  },
+  "sharpshooter_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_bowspd"
+  },
+  "sharpshooter_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_arrowdmg"
+  },
+  "sharpshooter_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_crit"
+  },
+  "sharpshooter_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_draw"
+  },
+  "sharpshooter_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_critdmg"
+  },
   "sharpshooter_7": {
-    "x": -144,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "sharpshooter_7"
   },
+  "sharpshooter_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_ranged"
+  },
+  "sharpshooter_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_bowspd"
+  },
   "sharpshooter_8": {
-    "x": -120,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "sharpshooter_8"
   },
   "sharpshooter_sigil": {
-    "x": -68,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "sharpshooter_sigil"
   },
-  "skirmisher_0": {
-    "x": 144,
+  "skirmisher_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_speed"
+  },
+  "skirmisher_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_xbowspd"
+  },
+  "skirmisher_0": {
+    "x": 0,
+    "y": -178,
     "definition": "skirmisher_0"
   },
+  "skirmisher_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_dodge"
+  },
+  "skirmisher_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_ranged"
+  },
   "skirmisher_1": {
-    "x": 96,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "skirmisher_1"
   },
+  "skirmisher_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_jump"
+  },
+  "skirmisher_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_sprint"
+  },
   "skirmisher_2": {
-    "x": 144,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "skirmisher_2"
   },
+  "skirmisher_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_draw"
+  },
+  "skirmisher_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_speed"
+  },
   "skirmisher_3": {
-    "x": 120,
-    "y": -228,
+    "x": 0,
+    "y": -574,
     "definition": "skirmisher_3"
   },
+  "skirmisher_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_xbowspd"
+  },
+  "skirmisher_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_dodge"
+  },
+  "skirmisher_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_ranged"
+  },
+  "skirmisher_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_jump"
+  },
+  "skirmisher_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_sprint"
+  },
+  "skirmisher_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_draw"
+  },
   "skirmisher_4": {
-    "x": 96,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "skirmisher_4"
   },
+  "skirmisher_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_speed"
+  },
+  "skirmisher_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_xbowspd"
+  },
   "skirmisher_5": {
-    "x": 144,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "skirmisher_5"
   },
+  "skirmisher_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_dodge"
+  },
+  "skirmisher_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_ranged"
+  },
   "skirmisher_6": {
-    "x": 120,
-    "y": -366,
+    "x": 0,
+    "y": -970,
     "definition": "skirmisher_6"
   },
+  "skirmisher_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_jump"
+  },
+  "skirmisher_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_sprint"
+  },
+  "skirmisher_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_draw"
+  },
+  "skirmisher_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_speed"
+  },
+  "skirmisher_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_xbowspd"
+  },
+  "skirmisher_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_dodge"
+  },
   "skirmisher_7": {
-    "x": 96,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "skirmisher_7"
   },
+  "skirmisher_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_ranged"
+  },
+  "skirmisher_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_jump"
+  },
   "skirmisher_8": {
-    "x": 120,
-    "y": -458,
+    "x": 0,
+    "y": -1234,
     "definition": "skirmisher_8"
   },
   "skirmisher_sigil": {
-    "x": 172,
-    "y": -458,
+    "x": 52,
+    "y": -1234,
     "definition": "skirmisher_sigil"
+  },
+  "stalker_s0": {
+    "x": 366,
+    "y": -90,
+    "definition": "small_stealth"
+  },
+  "stalker_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_ranged"
+  },
+  "stalker_0": {
+    "x": 340,
+    "y": -178,
+    "definition": "stalker_0"
+  },
+  "stalker_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_luck"
+  },
+  "stalker_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_crit"
+  },
+  "stalker_1": {
+    "x": 340,
+    "y": -310,
+    "definition": "stalker_1"
+  },
+  "stalker_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_fall"
+  },
+  "stalker_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_arrowdmg"
+  },
+  "stalker_2": {
+    "x": 340,
+    "y": -442,
+    "definition": "stalker_2"
+  },
+  "stalker_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_stealth"
+  },
+  "stalker_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_ranged"
+  },
+  "stalker_3": {
+    "x": 340,
+    "y": -574,
+    "definition": "stalker_3"
+  },
+  "stalker_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "stalker_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_crit"
+  },
+  "stalker_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_fall"
+  },
+  "stalker_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_arrowdmg"
+  },
+  "stalker_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_stealth"
+  },
+  "stalker_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_ranged"
+  },
+  "stalker_4": {
+    "x": 340,
+    "y": -706,
+    "definition": "stalker_4"
+  },
+  "stalker_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_luck"
+  },
+  "stalker_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_crit"
+  },
+  "stalker_5": {
+    "x": 340,
+    "y": -838,
+    "definition": "stalker_5"
+  },
+  "stalker_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_fall"
+  },
+  "stalker_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_arrowdmg"
+  },
+  "stalker_6": {
+    "x": 340,
+    "y": -970,
+    "definition": "stalker_6"
+  },
+  "stalker_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_stealth"
+  },
+  "stalker_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_ranged"
+  },
+  "stalker_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "stalker_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_crit"
+  },
+  "stalker_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_fall"
+  },
+  "stalker_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_arrowdmg"
+  },
+  "stalker_7": {
+    "x": 340,
+    "y": -1102,
+    "definition": "stalker_7"
+  },
+  "stalker_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_stealth"
+  },
+  "stalker_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_ranged"
+  },
+  "stalker_8": {
+    "x": 340,
+    "y": -1234,
+    "definition": "stalker_8"
+  },
+  "stalker_sigil": {
+    "x": 392,
+    "y": -1234,
+    "definition": "stalker_sigil"
   }
 }

@@ -5,154 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "assassin_0": {
-    "x": -146,
+  "assassin_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_crit"
+  },
+  "assassin_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_critdmg"
+  },
+  "assassin_0": {
+    "x": -340,
+    "y": -178,
     "definition": "assassin_0"
   },
+  "assassin_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_atkspd"
+  },
+  "assassin_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_shred"
+  },
   "assassin_1": {
-    "x": -194,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "assassin_1"
   },
+  "assassin_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_crit"
+  },
+  "assassin_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_critdmg"
+  },
   "assassin_2": {
-    "x": -146,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "assassin_2"
   },
+  "assassin_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_atkspd"
+  },
+  "assassin_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_shred"
+  },
   "assassin_3": {
-    "x": -170,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "assassin_3"
   },
+  "assassin_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_crit"
+  },
+  "assassin_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_critdmg"
+  },
+  "assassin_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_atkspd"
+  },
+  "assassin_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_shred"
+  },
+  "assassin_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_crit"
+  },
+  "assassin_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_critdmg"
+  },
   "assassin_4": {
-    "x": -194,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "assassin_4"
   },
+  "assassin_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_atkspd"
+  },
+  "assassin_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_shred"
+  },
   "assassin_5": {
-    "x": -146,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "assassin_5"
   },
+  "assassin_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_crit"
+  },
+  "assassin_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_critdmg"
+  },
   "assassin_6": {
-    "x": -170,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "assassin_6"
   },
+  "assassin_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_atkspd"
+  },
+  "assassin_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_shred"
+  },
+  "assassin_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_crit"
+  },
+  "assassin_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_critdmg"
+  },
+  "assassin_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_atkspd"
+  },
+  "assassin_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_shred"
+  },
   "assassin_7": {
-    "x": -194,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "assassin_7"
   },
+  "assassin_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_crit"
+  },
+  "assassin_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_critdmg"
+  },
   "assassin_8": {
-    "x": -170,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "assassin_8"
   },
   "assassin_sigil": {
-    "x": -118,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "assassin_sigil"
   },
-  "phantom_0": {
-    "x": 24,
+  "phantom_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_stealth"
+  },
+  "phantom_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_speed"
+  },
+  "phantom_0": {
+    "x": 0,
+    "y": -178,
     "definition": "phantom_0"
   },
+  "phantom_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_fall"
+  },
+  "phantom_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_dodge"
+  },
   "phantom_1": {
-    "x": -24,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "phantom_1"
   },
+  "phantom_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_sprint"
+  },
+  "phantom_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_jump"
+  },
   "phantom_2": {
-    "x": 24,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "phantom_2"
+  },
+  "phantom_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_stealth"
+  },
+  "phantom_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_speed"
   },
   "phantom_3": {
     "x": 0,
-    "y": -228,
+    "y": -574,
     "definition": "phantom_3"
   },
+  "phantom_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_fall"
+  },
+  "phantom_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_dodge"
+  },
+  "phantom_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_sprint"
+  },
+  "phantom_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_jump"
+  },
+  "phantom_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_stealth"
+  },
+  "phantom_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_speed"
+  },
   "phantom_4": {
-    "x": -24,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "phantom_4"
   },
+  "phantom_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_fall"
+  },
+  "phantom_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_dodge"
+  },
   "phantom_5": {
-    "x": 24,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "phantom_5"
+  },
+  "phantom_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_sprint"
+  },
+  "phantom_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_jump"
   },
   "phantom_6": {
     "x": 0,
-    "y": -366,
+    "y": -970,
     "definition": "phantom_6"
   },
+  "phantom_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_stealth"
+  },
+  "phantom_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_speed"
+  },
+  "phantom_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_fall"
+  },
+  "phantom_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_dodge"
+  },
+  "phantom_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_sprint"
+  },
+  "phantom_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_jump"
+  },
   "phantom_7": {
-    "x": -24,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "phantom_7"
+  },
+  "phantom_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_stealth"
+  },
+  "phantom_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_speed"
   },
   "phantom_8": {
     "x": 0,
-    "y": -458,
+    "y": -1234,
     "definition": "phantom_8"
   },
   "phantom_sigil": {
     "x": 52,
-    "y": -458,
+    "y": -1234,
     "definition": "phantom_sigil"
   },
-  "thief_0": {
-    "x": 194,
+  "thief_s0": {
+    "x": 366,
     "y": -90,
+    "definition": "small_luck"
+  },
+  "thief_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_fortune"
+  },
+  "thief_0": {
+    "x": 340,
+    "y": -178,
     "definition": "thief_0"
   },
+  "thief_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_xp"
+  },
+  "thief_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_lifesteal"
+  },
   "thief_1": {
-    "x": 146,
-    "y": -136,
+    "x": 340,
+    "y": -310,
     "definition": "thief_1"
   },
+  "thief_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_luck"
+  },
+  "thief_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_fortune"
+  },
   "thief_2": {
-    "x": 194,
-    "y": -182,
+    "x": 340,
+    "y": -442,
     "definition": "thief_2"
   },
+  "thief_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_xp"
+  },
+  "thief_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_lifesteal"
+  },
   "thief_3": {
-    "x": 170,
-    "y": -228,
+    "x": 340,
+    "y": -574,
     "definition": "thief_3"
   },
+  "thief_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "thief_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_fortune"
+  },
+  "thief_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_xp"
+  },
+  "thief_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_lifesteal"
+  },
+  "thief_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_luck"
+  },
+  "thief_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_fortune"
+  },
   "thief_4": {
-    "x": 146,
-    "y": -274,
+    "x": 340,
+    "y": -706,
     "definition": "thief_4"
   },
+  "thief_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_xp"
+  },
+  "thief_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_lifesteal"
+  },
   "thief_5": {
-    "x": 194,
-    "y": -320,
+    "x": 340,
+    "y": -838,
     "definition": "thief_5"
   },
+  "thief_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_luck"
+  },
+  "thief_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_fortune"
+  },
   "thief_6": {
-    "x": 170,
-    "y": -366,
+    "x": 340,
+    "y": -970,
     "definition": "thief_6"
   },
+  "thief_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_xp"
+  },
+  "thief_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_lifesteal"
+  },
+  "thief_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "thief_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_fortune"
+  },
+  "thief_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_xp"
+  },
+  "thief_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_lifesteal"
+  },
   "thief_7": {
-    "x": 146,
-    "y": -412,
+    "x": 340,
+    "y": -1102,
     "definition": "thief_7"
   },
+  "thief_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_luck"
+  },
+  "thief_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_fortune"
+  },
   "thief_8": {
-    "x": 170,
-    "y": -458,
+    "x": 340,
+    "y": -1234,
     "definition": "thief_8"
   },
   "thief_sigil": {
-    "x": 222,
-    "y": -458,
+    "x": 392,
+    "y": -1234,
     "definition": "thief_sigil"
   }
 }

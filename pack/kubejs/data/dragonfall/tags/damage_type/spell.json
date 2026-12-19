@@ -36,6 +36,14 @@
     {
       "id": "#irons_spellbooks:nature_magic",
       "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:abyssal_magic",
+      "required": false
+    },
+    {
+      "id": "wind_spellbooks:wind_magic",
+      "required": false
     }
   ]
 }

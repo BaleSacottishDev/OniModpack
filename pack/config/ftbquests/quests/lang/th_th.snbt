@@ -363,9 +363,9 @@
 	quest.13E4E3E0679387B7.quest_desc: ["Remnants: ปลุก Hollow Sovereign ใน Hollow Citadel และชิงมงกุฎของเขา", "", "&6&lถัดไป: &rกลับสู่ The Abyss", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rHollow Citadel ใน Eclipsed Realm", "&6&lเริ่มสู้: &rวาง Ancient Pedestal สี่อันห่างจาก Ancient Altar 3 บล็อก พร้อมของบูชา สมุด Boss Hunts บอกว่าใช้อะไร"]
 	quest.13E4E3E0679387B7.quest_subtitle: "บอส: Hollow Sovereign | Act 7 | Eclipsed Realm"
 	quest.13E4E3E0679387B7.title: "Hollow Sovereign"
-	quest.1463455586458B35.quest_desc: ["Neo Origins ให้เผ่า Class และพร สกิลของเผ่าใช้ปุ่ม Z, X, C และ Y", "กด K เพื่อเปิดต้นสกิล แต้มได้จากการเล่นตามสายพรและจากเควสใหญ่"]
+	quest.1463455586458B35.quest_desc: ["Neo Origins ให้เผ่าและ Class สกิลของเผ่าใช้ปุ่ม Z, X, C และ Y", "กด K เพื่อเปิดต้นสกิลของ Class แต้มได้จากการเล่นตามแนวของ Class และจากเควสจบแต่ละ Act"]
 	quest.1463455586458B35.quest_subtitle: "ตัวละครของคุณ"
-	quest.1463455586458B35.title: "เผ่า Class พร และสกิล"
+	quest.1463455586458B35.title: "เผ่า Class และสกิล"
 	quest.1469DDE484F795A9.quest_desc: ["ใช้ทำ Rune ธาตุ (Mixer) และสูตรพิเศษอื่น ๆ"]
 	quest.1469DDE484F795A9.quest_subtitle: "วัตถุดิบมังกร"
 	quest.1469DDE484F795A9.title: "เลือดและเกล็ดมังกรน้ำแข็ง"
@@ -1343,8 +1343,8 @@
 	quest.517391902DED03CB.title: "กองร้อย"
 	quest.5185C07DCCD01C10.quest_desc: ["หาแล้วเข้าไปข้างใน: Scorched Mines (When Dungeons Arise) Explorer's Compass: ค้น \"scorched_mines\""]
 	quest.5185C07DCCD01C10.title: "Scorched Mines"
-	quest.51C9709537CF3309.quest_desc: ["ตอนเข้าเกมครั้งแรก Neo Origins จะให้เลือกเผ่า (Origin), Class และพร (Blessing)", "แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน เลือกให้เข้ากับสไตล์การเล่น แล้วกดเครื่องหมายถูก", "เปลี่ยนเผ่าทีหลังได้ด้วย Orb of Origin", "", "&6&lถัดไป: &rรับพรของคุณ"]
-	quest.51C9709537CF3309.quest_subtitle: "เผ่า Class และพร"
+	quest.51C9709537CF3309.quest_desc: ["ตอนเข้าเกมครั้งแรกคุณกำหนดเผ่า (Origin) และ Class: ทอยลูกเต๋าสองลูก หรือเลือกเองทีละอย่างก็ได้", "แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน เลือกให้เข้ากับสไตล์การเล่น แล้วกดเครื่องหมายถูก", "เปลี่ยนเผ่าทีหลังได้ด้วย Orb of Origin", "", "&6&lถัดไป: &rต้นสกิลของ Class"]
+	quest.51C9709537CF3309.quest_subtitle: "เผ่าและ Class: ทอยหรือเลือกเอง"
 	quest.51C9709537CF3309.title: "เลือกเผ่าพันธุ์"
 	quest.51D38A93895BDBE3.quest_desc: ["เยือน Dwarven Federation (นักขุดและช่างตีเหล็ก หิวตลอดเวลา)"]
 	quest.51D38A93895BDBE3.quest_subtitle: "Dwarven Federation"
@@ -1991,9 +1991,9 @@
 	quest.755B20BF70984185.quest_desc: ["อัดไฟฟ้าใส่ไอเท็มเพื่อสูตรใหม่"]
 	quest.755B20BF70984185.quest_subtitle: "มอเตอร์"
 	quest.755B20BF70984185.title: "Energiser"
-	quest.75759F7F0F59ECD5.quest_desc: ["หลังเลือกเผ่าและ Class แล้ว Neo Origins จะให้เลือก &lพร&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest หรือ Fortune", "พรให้ของเริ่มต้นและต้นสกิลของตัวเอง (กดปุ่ม Skills) ได้แต้มจากการเล่นสายนั้น และจากเควสใหญ่", "Class ไหนก็เลือกพรไหนได้ ถ้า Class ตรงกับพร จะปลดล็อกสกิล Mastery ด้วย", "ผู้เล่นแต่ละคนเลือกพรของตัวเอง ทีมจึงเติมส่วนที่ขาดให้กันได้ เลือกแล้วกดเครื่องหมายถูก", "", "&6&lถัดไป: &rสมาคมนักล่า"]
-	quest.75759F7F0F59ECD5.quest_subtitle: "พร 10 สาย พร้อมต้นสกิล"
-	quest.75759F7F0F59ECD5.title: "รับพรของคุณ"
+	quest.75759F7F0F59ECD5.quest_desc: ["&lClass&r ของคุณเปิดต้นสกิลของตัวเอง: Blade, Bulwark, Hunt, Shadow, Light, Command, Forge, Harvest หรือ Fortune", "ต้นสกิลมาพร้อมของเริ่มต้นและ 3 สาย ปลายแต่ละสายเป็นสกิล Mastery กดปุ่ม Skills (K) เพื่อเปิด", "ได้ 1 แต้มทุกเลเวลของต้น จากการเล่นตามแนวของ Class และได้เพิ่มอีกเล็กน้อยจากเควสจบแต่ละ Act", "Nitwit ไม่มีต้นของตัวเอง แต่ใช้แต้มได้ในต้นของทุก Class (ไม่มี Mastery) กดเครื่องหมายถูกเพื่อไปต่อ", "", "&6&lถัดไป: &rสมาคมนักล่า"]
+	quest.75759F7F0F59ECD5.quest_subtitle: "ต้นสกิลประจำ Class ของคุณ"
+	quest.75759F7F0F59ECD5.title: "ต้นสกิลของ Class"
 	quest.75B92C5A57EB377D.quest_desc: ["ร่ายเวทถูกขัดจังหวะยากขึ้น (Iron's Spells)"]
 	quest.75B92C5A57EB377D.title: "Amulet of Concentration"
 	quest.76083381063D4431.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 35 ข้อ"]

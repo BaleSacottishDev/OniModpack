@@ -1,6 +1,6 @@
 # PLAN-20261219-05 — ตัด Blessing ให้ Class เปิดต้นไม้สกิล และแยกลูกเต๋าเผ่ากับ Class
 
-สถานะ: built (build รอบ 1 เสร็จ 2026-12-19 23:10 ยกเว้น T4 และ T11 ซึ่งเป็นงานของเธรดเควสหลัง PR 29 merge; ไฟล์ยังไม่ commit ตามกฎ /build) | approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
+สถานะ: built (รอบ 2, 2026-12-19: ครบทุก task รวม T4 และ T11; push เป็น v0.19.0 บน `claude/project-thread-17xeib` ตามคำสั่ง Sacottish "งั้นทำให้เสร็จทั้งหมดเดี๋ยวทดสอบให้ทีเดียว")
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("อยากตัดระบบ blessing ออก แต่ยังอยากเก็บ skill tree ไว้" และ "ปรับให้การทอยลูกเต๋าแบ่งเป็น เผ่ากับ class แยกกัน ถ้าอยากสุ่มกดทอยทีละลูกเอา เพิ่มการสุ่มของ class เป็น 4 ครั้ง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
@@ -109,7 +109,7 @@
 - [x] T1: `tools/gen_blessings.py`: เลิกสร้างชั้นและ origin ของ Blessing กับ power kit; คงต้นไม้ 10 ต้น; สร้างข้อมูลจับคู่ Class/เผ่ากับต้นไม้และ kit ลง `dragonfall_blessing_data.js`; `blessing_point_<n>` เติมเข้าต้นหลักตาม tag ใหม่
 - [x] T2: `pack/kubejs/server_scripts/dragonfall_blessings.js`: เปิดต้นตาม Class (และ Arcana ตามเผ่า), เปิด Sigil เสมอ, แจก kit ครั้งเดียว, ล้างต้นเมื่อเปลี่ยน Class, เอาการเด้งหน้า Blessing ออก; ทำตามข้อควรระวัง Rhino ใน AGENTS.md
 - [x] T3: `compat/character-dice`: แยกสถานะและการทอยเป็นสองชั้น, Class 4 ครั้ง, หน้า `FateScreen` สองปุ่มทอยสองตัวนับ, เลือกเองได้รายชั้น (ถ้า Q6 ใช่), อัปเดต README; build ด้วย Java 21 แล้วเปลี่ยน jar ใน `pack/mods/`
-- [ ] T4: ข้อความเควส: `path` และข้อความที่พูดถึง Blessing ใน `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`, `tools/quest_chapters_new.py`; ชื่อรางวัลของ `BP`
+- [x] T4: ข้อความเควส: `path` และข้อความที่พูดถึง Blessing ใน `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`, `tools/quest_chapters_new.py`; ชื่อรางวัลของ `BP`
 - [x] T5: `docs/THEME.md` และ `docsAgent/STATE.md` (ปิด PLAN-20261210-06 เป็น superseded)
 - [x] T6: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
 - [x] T7: bump `version` ใน `pack/pack.toml`; เพิ่มบรรทัดใน `ci/client-test.txt` (แตะมอดฝั่ง client)
@@ -242,3 +242,11 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
   6. เผ่าสายเวท 7 เผ่าได้ต้น Arcana; เปลี่ยน Class ด้วย Orb of Origin แล้วต้นเดิมถูกลบและต้นใหม่เปิด
   7. log เซิร์ฟเวอร์ต้องมี `[Dragonfall] skill trees: data ok (10 trees, 22 classes)` และไม่มี `skill trees FAILED`
 - หมายเหตุ: jar ของลูกเต๋าต่างไบต์กับ branch อื่นทุกครั้งที่ build (จุดชนที่รู้อยู่แล้วกับเธรดเควสและเธรด kingdoms)
+
+รอบ 2 (2026-12-19, ตามคำสั่ง Sacottish 23:49 "งั้นทำให้เสร็จทั้งหมดเดี๋ยวทดสอบให้ทีเดียว"):
+
+- ย้ายงานมาต่อบนชุดรวม `claude/project-thread-517jou` (v0.18.4 = PR 29 เควส 0.18.3 + dev/sacottish kingdoms.64 + NPC เมือง) แล้วรวมกับ PLAN-20261219-06 เป็น v0.19.0
+- T4 (ตกลงกับเธรดเควสแล้วว่าเธรดนี้ทำ): เควส `path` เปลี่ยนเป็น "Your Class Skill Tree", ข้อความ `origin`, `guide_skills` และคำแปลไทยไม่พูดถึง Blessing แล้ว; ป้ายรางวัลเป็น "Class skill point"
+- T11: แต้มสกิลจากเควสลดจาก 57 เหลือ 13 (เควส `path` +1 และเควสจบ Act หลัก 6 เควส เควสละ +2); ต้นของ Class ราคา 108 แต้ม ได้จากเลเวล 100 + เควส 13
+- agent_check: ผ่านทั้งหมดเทียบกับ `origin/claude/project-thread-517jou` (SKIP: packwiz)
+- jar ลูกเต๋า build ใหม่บนฐานนี้

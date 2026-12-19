@@ -34,7 +34,7 @@
 			y: 0.0d
 			dependencies: ["51C9709537CF3309"]
 			tasks: [{ id: "122396AF34EA0623", type: "checkmark" }]
-			rewards: [{ id: "4861AEDD1EE22428", type: "xp", xp: 50 }, { id: "7A959F21FBE5F587", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "4861AEDD1EE22428", type: "xp", xp: 50 }, { id: "7A959F21FBE5F587", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Class skill point" }]
 		}
 		{
 			id: "6B04978EC8BD4A29"
@@ -119,7 +119,7 @@
 			shape: "hexagon"
 			dependencies: ["01313D86C16BF6A0"]
 			tasks: [{ id: "5BEA2F55E6582C46", type: "checkmark" }]
-			rewards: [{ id: "3D46D547C681A879", type: "xp_levels", xp_levels: 5 }, { id: "60BB61FCBB520238", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "4CAA8E047097E8DA", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "562A6AAC6348C3F9", type: "command", command: "execute as {p} run function dragonfall:blessing_point_3", permission_level: 2, silent: true, feedback_message: "+3 Blessing skill points" }]
+			rewards: [{ id: "3D46D547C681A879", type: "xp_levels", xp_levels: 5 }, { id: "60BB61FCBB520238", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "4CAA8E047097E8DA", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "562A6AAC6348C3F9", type: "command", command: "execute as {p} run function dragonfall:blessing_point_2", permission_level: 2, silent: true, feedback_message: "+2 Class skill points" }]
 		}
 		{
 			id: "0821C84E32AF0E79"

@@ -3,75 +3,423 @@
     "bidirectional": [
       [
         "root",
+        "sharpshooter_s0"
+      ],
+      [
+        "sharpshooter_s0",
+        "sharpshooter_s1"
+      ],
+      [
+        "sharpshooter_s1",
         "sharpshooter_0"
       ],
       [
         "sharpshooter_0",
+        "sharpshooter_s2"
+      ],
+      [
+        "sharpshooter_s2",
+        "sharpshooter_s3"
+      ],
+      [
+        "sharpshooter_s3",
         "sharpshooter_1"
       ],
       [
         "sharpshooter_1",
+        "sharpshooter_s4"
+      ],
+      [
+        "sharpshooter_s4",
+        "sharpshooter_s5"
+      ],
+      [
+        "sharpshooter_s5",
         "sharpshooter_2"
       ],
       [
         "sharpshooter_2",
+        "sharpshooter_s6"
+      ],
+      [
+        "sharpshooter_s6",
+        "sharpshooter_s7"
+      ],
+      [
+        "sharpshooter_s7",
         "sharpshooter_3"
       ],
       [
         "sharpshooter_3",
+        "sharpshooter_t3_0"
+      ],
+      [
+        "sharpshooter_t3_0",
+        "sharpshooter_t3_1"
+      ],
+      [
+        "sharpshooter_t3_1",
+        "sharpshooter_t3_2"
+      ],
+      [
+        "sharpshooter_t3_2",
+        "sharpshooter_t3_3"
+      ],
+      [
+        "sharpshooter_3",
+        "sharpshooter_s8"
+      ],
+      [
+        "sharpshooter_s8",
+        "sharpshooter_s9"
+      ],
+      [
+        "sharpshooter_s9",
         "sharpshooter_4"
       ],
       [
         "sharpshooter_4",
+        "sharpshooter_s10"
+      ],
+      [
+        "sharpshooter_s10",
+        "sharpshooter_s11"
+      ],
+      [
+        "sharpshooter_s11",
         "sharpshooter_5"
       ],
       [
         "sharpshooter_5",
+        "sharpshooter_s12"
+      ],
+      [
+        "sharpshooter_s12",
+        "sharpshooter_s13"
+      ],
+      [
+        "sharpshooter_s13",
         "sharpshooter_6"
       ],
       [
         "sharpshooter_6",
+        "sharpshooter_t6_0"
+      ],
+      [
+        "sharpshooter_t6_0",
+        "sharpshooter_t6_1"
+      ],
+      [
+        "sharpshooter_t6_1",
+        "sharpshooter_t6_2"
+      ],
+      [
+        "sharpshooter_t6_2",
+        "sharpshooter_t6_3"
+      ],
+      [
+        "sharpshooter_6",
+        "sharpshooter_s14"
+      ],
+      [
+        "sharpshooter_s14",
+        "sharpshooter_s15"
+      ],
+      [
+        "sharpshooter_s15",
         "sharpshooter_7"
       ],
       [
         "sharpshooter_7",
+        "sharpshooter_s16"
+      ],
+      [
+        "sharpshooter_s16",
+        "sharpshooter_s17"
+      ],
+      [
+        "sharpshooter_s17",
         "sharpshooter_8"
       ],
       [
         "root",
+        "skirmisher_s0"
+      ],
+      [
+        "skirmisher_s0",
+        "skirmisher_s1"
+      ],
+      [
+        "skirmisher_s1",
         "skirmisher_0"
       ],
       [
         "skirmisher_0",
+        "skirmisher_s2"
+      ],
+      [
+        "skirmisher_s2",
+        "skirmisher_s3"
+      ],
+      [
+        "skirmisher_s3",
         "skirmisher_1"
       ],
       [
         "skirmisher_1",
+        "skirmisher_s4"
+      ],
+      [
+        "skirmisher_s4",
+        "skirmisher_s5"
+      ],
+      [
+        "skirmisher_s5",
         "skirmisher_2"
       ],
       [
         "skirmisher_2",
+        "skirmisher_s6"
+      ],
+      [
+        "skirmisher_s6",
+        "skirmisher_s7"
+      ],
+      [
+        "skirmisher_s7",
         "skirmisher_3"
       ],
       [
         "skirmisher_3",
+        "skirmisher_t3_0"
+      ],
+      [
+        "skirmisher_t3_0",
+        "skirmisher_t3_1"
+      ],
+      [
+        "skirmisher_t3_1",
+        "skirmisher_t3_2"
+      ],
+      [
+        "skirmisher_t3_2",
+        "skirmisher_t3_3"
+      ],
+      [
+        "skirmisher_3",
+        "skirmisher_s8"
+      ],
+      [
+        "skirmisher_s8",
+        "skirmisher_s9"
+      ],
+      [
+        "skirmisher_s9",
         "skirmisher_4"
       ],
       [
         "skirmisher_4",
+        "skirmisher_s10"
+      ],
+      [
+        "skirmisher_s10",
+        "skirmisher_s11"
+      ],
+      [
+        "skirmisher_s11",
         "skirmisher_5"
       ],
       [
         "skirmisher_5",
+        "skirmisher_s12"
+      ],
+      [
+        "skirmisher_s12",
+        "skirmisher_s13"
+      ],
+      [
+        "skirmisher_s13",
         "skirmisher_6"
       ],
       [
         "skirmisher_6",
+        "skirmisher_t6_0"
+      ],
+      [
+        "skirmisher_t6_0",
+        "skirmisher_t6_1"
+      ],
+      [
+        "skirmisher_t6_1",
+        "skirmisher_t6_2"
+      ],
+      [
+        "skirmisher_t6_2",
+        "skirmisher_t6_3"
+      ],
+      [
+        "skirmisher_6",
+        "skirmisher_s14"
+      ],
+      [
+        "skirmisher_s14",
+        "skirmisher_s15"
+      ],
+      [
+        "skirmisher_s15",
         "skirmisher_7"
       ],
       [
         "skirmisher_7",
+        "skirmisher_s16"
+      ],
+      [
+        "skirmisher_s16",
+        "skirmisher_s17"
+      ],
+      [
+        "skirmisher_s17",
         "skirmisher_8"
+      ],
+      [
+        "root",
+        "stalker_s0"
+      ],
+      [
+        "stalker_s0",
+        "stalker_s1"
+      ],
+      [
+        "stalker_s1",
+        "stalker_0"
+      ],
+      [
+        "stalker_0",
+        "stalker_s2"
+      ],
+      [
+        "stalker_s2",
+        "stalker_s3"
+      ],
+      [
+        "stalker_s3",
+        "stalker_1"
+      ],
+      [
+        "stalker_1",
+        "stalker_s4"
+      ],
+      [
+        "stalker_s4",
+        "stalker_s5"
+      ],
+      [
+        "stalker_s5",
+        "stalker_2"
+      ],
+      [
+        "stalker_2",
+        "stalker_s6"
+      ],
+      [
+        "stalker_s6",
+        "stalker_s7"
+      ],
+      [
+        "stalker_s7",
+        "stalker_3"
+      ],
+      [
+        "stalker_3",
+        "stalker_t3_0"
+      ],
+      [
+        "stalker_t3_0",
+        "stalker_t3_1"
+      ],
+      [
+        "stalker_t3_1",
+        "stalker_t3_2"
+      ],
+      [
+        "stalker_t3_2",
+        "stalker_t3_3"
+      ],
+      [
+        "stalker_3",
+        "stalker_s8"
+      ],
+      [
+        "stalker_s8",
+        "stalker_s9"
+      ],
+      [
+        "stalker_s9",
+        "stalker_4"
+      ],
+      [
+        "stalker_4",
+        "stalker_s10"
+      ],
+      [
+        "stalker_s10",
+        "stalker_s11"
+      ],
+      [
+        "stalker_s11",
+        "stalker_5"
+      ],
+      [
+        "stalker_5",
+        "stalker_s12"
+      ],
+      [
+        "stalker_s12",
+        "stalker_s13"
+      ],
+      [
+        "stalker_s13",
+        "stalker_6"
+      ],
+      [
+        "stalker_6",
+        "stalker_t6_0"
+      ],
+      [
+        "stalker_t6_0",
+        "stalker_t6_1"
+      ],
+      [
+        "stalker_t6_1",
+        "stalker_t6_2"
+      ],
+      [
+        "stalker_t6_2",
+        "stalker_t6_3"
+      ],
+      [
+        "stalker_6",
+        "stalker_s14"
+      ],
+      [
+        "stalker_s14",
+        "stalker_s15"
+      ],
+      [
+        "stalker_s15",
+        "stalker_7"
+      ],
+      [
+        "stalker_7",
+        "stalker_s16"
+      ],
+      [
+        "stalker_s16",
+        "stalker_s17"
+      ],
+      [
+        "stalker_s17",
+        "stalker_8"
       ]
     ],
     "unidirectional": [
@@ -82,6 +430,10 @@
       [
         "skirmisher_sigil",
         "skirmisher_8"
+      ],
+      [
+        "stalker_sigil",
+        "stalker_8"
       ]
     ]
   }

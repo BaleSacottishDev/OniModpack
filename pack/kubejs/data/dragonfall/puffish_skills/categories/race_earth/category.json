@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Geomancy",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:oak_sapling"
+    }
+  },
+  "background": "minecraft:textures/block/rooted_dirt.png"
+}

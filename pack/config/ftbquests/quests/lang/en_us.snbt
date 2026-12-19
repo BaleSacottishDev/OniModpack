@@ -363,9 +363,9 @@
 	quest.13E4E3E0679387B7.quest_desc: ["Remnants: raise the Hollow Sovereign in the Hollow Citadel and take his crown", "", "&6&lNext: &rReturn to The Abyss", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rThe Hollow Citadel in the Eclipsed Realm", "&6&lStart: &rFour Ancient Pedestals 3 blocks from the Ancient Altar, each with its offering. The Boss Hunts journal names them"]
 	quest.13E4E3E0679387B7.quest_subtitle: "Boss: Hollow Sovereign | Act 7 | The Eclipsed Realm"
 	quest.13E4E3E0679387B7.title: "Hollow Sovereign"
-	quest.1463455586458B35.quest_desc: ["Neo Origins gives you a race, a Class and a Blessing. Race skills use Z, X, C and Y", "Press K to open your skill trees. Points come from playing your Blessing and from big quests"]
+	quest.1463455586458B35.quest_desc: ["Neo Origins gives you a race and a Class. Race skills use Z, X, C and Y", "Press K to open the skill tree of your Class. Points come from playing your Class and from the quests that end an Act"]
 	quest.1463455586458B35.quest_subtitle: "Your character"
-	quest.1463455586458B35.title: "Race, Class, Blessing and Skills"
+	quest.1463455586458B35.title: "Race, Class and Skills"
 	quest.1469DDE484F795A9.quest_desc: ["Used for elemental Runes (Mixer) and other special recipes"]
 	quest.1469DDE484F795A9.quest_subtitle: "Dragon materials"
 	quest.1469DDE484F795A9.title: "Ice Dragon Blood and Scales"
@@ -1343,8 +1343,8 @@
 	quest.517391902DED03CB.title: "A Full Company"
 	quest.5185C07DCCD01C10.quest_desc: ["Find and step inside: Scorched Mines (When Dungeons Arise). Explorer's Compass: search \"scorched_mines\""]
 	quest.5185C07DCCD01C10.title: "Scorched Mines"
-	quest.51C9709537CF3309.quest_desc: ["When you first join, Neo Origins asks you to pick a race (Origin), a Class and a Blessing", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin", "", "&6&lNext: &rReceive Your Blessing"]
-	quest.51C9709537CF3309.quest_subtitle: "Race, Class and Blessing"
+	quest.51C9709537CF3309.quest_desc: ["When you first join, Neo Origins you settle your race (Origin) and your Class: roll the two dice, or choose either one yourself", "Each race has its own powers and weaknesses. Pick one that suits your play style, then press the checkmark", "You can change race later with an Orb of Origin", "", "&6&lNext: &rYour Class Skill Tree"]
+	quest.51C9709537CF3309.quest_subtitle: "Race and Class: roll or choose"
 	quest.51C9709537CF3309.title: "Choose Your Race"
 	quest.51D38A93895BDBE3.quest_desc: ["Visit the Dwarven Federation (miners and smiths, always hungry)"]
 	quest.51D38A93895BDBE3.quest_subtitle: "Dwarven Federation"
@@ -1991,9 +1991,9 @@
 	quest.755B20BF70984185.quest_desc: ["Charges items with electricity for new recipes"]
 	quest.755B20BF70984185.quest_subtitle: "Motors"
 	quest.755B20BF70984185.title: "Energiser"
-	quest.75759F7F0F59ECD5.quest_desc: ["After your race and Class, Neo Origins asks you to pick a &lBlessing&r: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest or Fortune", "Your Blessing gives you starting items and its own skill tree (press the Skills key). You earn points by playing it, and from the big quests", "Any Class can take any Blessing. If your Class matches it, you also unlock its Mastery skills", "Every player picks their own Blessing, so a team can cover what it is missing. Press the checkmark once you have picked", "", "&6&lNext: &rThe Hunters' Guild"]
-	quest.75759F7F0F59ECD5.quest_subtitle: "10 Blessings, each with a skill tree"
-	quest.75759F7F0F59ECD5.title: "Receive Your Blessing"
+	quest.75759F7F0F59ECD5.quest_desc: ["Your &lClass&r opens its own skill tree: Blade, Bulwark, Hunt, Shadow, Light, Command, Forge, Harvest or Fortune", "The tree comes with starting items and three branches, each ending in a Mastery skill. Press the Skills key (K) to open it", "You earn a point for every level of the tree, by playing the way your Class plays, and a few more from the quests that end an Act", "A Nitwit has no tree of its own, but may spend points in every Class tree (without Mastery). Press the checkmark to continue", "", "&6&lNext: &rThe Hunters' Guild"]
+	quest.75759F7F0F59ECD5.quest_subtitle: "The skill tree of your Class"
+	quest.75759F7F0F59ECD5.title: "Your Class Skill Tree"
 	quest.75B92C5A57EB377D.quest_desc: ["Casting is not interrupted as easily (Iron's Spells)"]
 	quest.75B92C5A57EB377D.title: "Amulet of Concentration"
 	quest.76083381063D4431.quest_desc: ["Complete 18 of the 35 quests in this chapter"]

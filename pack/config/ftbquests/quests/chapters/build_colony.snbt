@@ -359,7 +359,7 @@
 			shape: "hexagon"
 			dependencies: ["7FAF341136AD899F"]
 			tasks: [{ id: "2E68E94301A60D49", type: "item", item: { count: 1, id: "minecolonies:blockhutbarracks" }, count: 1L }]
-			rewards: [{ id: "44E8CE49A3B90A4F", type: "xp", xp: 400 }, { id: "075785BE3874E88E", type: "item", item: { count: 4, id: "numismatics:bevel" } }, { id: "647DF8D82DFAD2AC", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "2B9C8E3D74E7DE48", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "44E8CE49A3B90A4F", type: "xp", xp: 400 }, { id: "075785BE3874E88E", type: "item", item: { count: 4, id: "numismatics:bevel" } }, { id: "647DF8D82DFAD2AC", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 		{
 			id: "56FE3F17A3F1E429"
@@ -396,7 +396,7 @@
 			shape: "hexagon"
 			dependencies: ["1199BAEFF8C5ABBE"]
 			tasks: [{ id: "4520AED959DE1EDA", type: "checkmark" }]
-			rewards: [{ id: "71B410CB56663A82", type: "xp_levels", xp_levels: 4 }, { id: "383F320855331352", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "2157A3090B4EA7E6", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "6056C90D24D412BA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "71B410CB56663A82", type: "xp_levels", xp_levels: 4 }, { id: "383F320855331352", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "2157A3090B4EA7E6", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 		{
 			id: "49B4C6C0AE961F54"
@@ -406,7 +406,7 @@
 			shape: "hexagon"
 			dependencies: ["4443AAEB8C057ADD"]
 			tasks: [{ id: "4A0B081FF0CEDB75", type: "checkmark" }]
-			rewards: [{ id: "605E8D4EA97EF8DE", type: "xp_levels", xp_levels: 6 }, { id: "286EED64ACE709DA", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "24DFD89016685345", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "2D8A119C1C4A6CDA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "605E8D4EA97EF8DE", type: "xp_levels", xp_levels: 6 }, { id: "286EED64ACE709DA", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "24DFD89016685345", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 		{
 			id: "3305E24723005917"
@@ -416,7 +416,7 @@
 			shape: "hexagon"
 			dependencies: ["49B4C6C0AE961F54"]
 			tasks: [{ id: "78F944BE72CC5996", type: "checkmark" }]
-			rewards: [{ id: "084918AEC6ABBDD9", type: "xp_levels", xp_levels: 8 }, { id: "205D5FA48A71F685", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "6782D075AB618715", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "33A610E680AA2D9B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "084918AEC6ABBDD9", type: "xp_levels", xp_levels: 8 }, { id: "205D5FA48A71F685", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "6782D075AB618715", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 		{
 			id: "319B8AB813C9FD45"
@@ -426,7 +426,7 @@
 			shape: "hexagon"
 			dependencies: ["3305E24723005917"]
 			tasks: [{ id: "1853F561C89847F2", type: "checkmark" }]
-			rewards: [{ id: "043E0F5ED9B0DB66", type: "xp_levels", xp_levels: 10 }, { id: "78692EA09A98DDB5", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "7067455E0BD72A6C", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "1805B46EBD62D49B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "043E0F5ED9B0DB66", type: "xp_levels", xp_levels: 10 }, { id: "78692EA09A98DDB5", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "7067455E0BD72A6C", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 	]
 }

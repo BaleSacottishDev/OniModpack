@@ -5,154 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "smith_0": {
-    "x": -146,
+  "smith_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_repair"
+  },
+  "smith_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_tough"
+  },
+  "smith_0": {
+    "x": -340,
+    "y": -178,
     "definition": "smith_0"
   },
+  "smith_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_axespd"
+  },
+  "smith_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_armor"
+  },
   "smith_1": {
-    "x": -194,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "smith_1"
   },
+  "smith_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_hp"
+  },
+  "smith_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_repair"
+  },
   "smith_2": {
-    "x": -146,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "smith_2"
   },
+  "smith_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_tough"
+  },
+  "smith_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_axespd"
+  },
   "smith_3": {
-    "x": -170,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "smith_3"
   },
+  "smith_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_armor"
+  },
+  "smith_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_hp"
+  },
+  "smith_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_repair"
+  },
+  "smith_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_tough"
+  },
+  "smith_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_axespd"
+  },
+  "smith_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_armor"
+  },
   "smith_4": {
-    "x": -194,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "smith_4"
   },
+  "smith_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_hp"
+  },
+  "smith_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_repair"
+  },
   "smith_5": {
-    "x": -146,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "smith_5"
   },
+  "smith_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_tough"
+  },
+  "smith_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_axespd"
+  },
   "smith_6": {
-    "x": -170,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "smith_6"
   },
+  "smith_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_armor"
+  },
+  "smith_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_hp"
+  },
+  "smith_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_repair"
+  },
+  "smith_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_tough"
+  },
+  "smith_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_axespd"
+  },
+  "smith_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_armor"
+  },
   "smith_7": {
-    "x": -194,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "smith_7"
   },
+  "smith_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_hp"
+  },
+  "smith_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_repair"
+  },
   "smith_8": {
-    "x": -170,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "smith_8"
   },
   "smith_sigil": {
-    "x": -118,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "smith_sigil"
   },
-  "engineer_0": {
-    "x": 24,
+  "engineer_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_reach"
+  },
+  "engineer_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_speed"
+  },
+  "engineer_0": {
+    "x": 0,
+    "y": -178,
     "definition": "engineer_0"
   },
+  "engineer_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_shovelspd"
+  },
+  "engineer_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_ereach"
+  },
   "engineer_1": {
-    "x": -24,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "engineer_1"
   },
+  "engineer_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_fall"
+  },
+  "engineer_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_axespd"
+  },
   "engineer_2": {
-    "x": 24,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "engineer_2"
+  },
+  "engineer_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_ranged"
+  },
+  "engineer_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_reach"
   },
   "engineer_3": {
     "x": 0,
-    "y": -228,
+    "y": -574,
     "definition": "engineer_3"
   },
+  "engineer_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_speed"
+  },
+  "engineer_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_shovelspd"
+  },
+  "engineer_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_ereach"
+  },
+  "engineer_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_fall"
+  },
+  "engineer_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_axespd"
+  },
+  "engineer_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_ranged"
+  },
   "engineer_4": {
-    "x": -24,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "engineer_4"
   },
+  "engineer_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_reach"
+  },
+  "engineer_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_speed"
+  },
   "engineer_5": {
-    "x": 24,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "engineer_5"
+  },
+  "engineer_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_shovelspd"
+  },
+  "engineer_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_ereach"
   },
   "engineer_6": {
     "x": 0,
-    "y": -366,
+    "y": -970,
     "definition": "engineer_6"
   },
+  "engineer_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_fall"
+  },
+  "engineer_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_axespd"
+  },
+  "engineer_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_ranged"
+  },
+  "engineer_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_reach"
+  },
+  "engineer_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_speed"
+  },
+  "engineer_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_shovelspd"
+  },
   "engineer_7": {
-    "x": -24,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "engineer_7"
+  },
+  "engineer_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_ereach"
+  },
+  "engineer_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_fall"
   },
   "engineer_8": {
     "x": 0,
-    "y": -458,
+    "y": -1234,
     "definition": "engineer_8"
   },
   "engineer_sigil": {
     "x": 52,
-    "y": -458,
+    "y": -1234,
     "definition": "engineer_sigil"
   },
-  "delver_0": {
-    "x": 194,
+  "delver_s0": {
+    "x": 366,
     "y": -90,
+    "definition": "small_mining"
+  },
+  "delver_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_pickspd"
+  },
+  "delver_0": {
+    "x": 340,
+    "y": -178,
     "definition": "delver_0"
   },
+  "delver_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_fortune"
+  },
+  "delver_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_luck"
+  },
   "delver_1": {
-    "x": 146,
-    "y": -136,
+    "x": 340,
+    "y": -310,
     "definition": "delver_1"
   },
+  "delver_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_mining"
+  },
+  "delver_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_pickspd"
+  },
   "delver_2": {
-    "x": 194,
-    "y": -182,
+    "x": 340,
+    "y": -442,
     "definition": "delver_2"
   },
+  "delver_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_fortune"
+  },
+  "delver_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_luck"
+  },
   "delver_3": {
-    "x": 170,
-    "y": -228,
+    "x": 340,
+    "y": -574,
     "definition": "delver_3"
   },
+  "delver_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_mining"
+  },
+  "delver_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_pickspd"
+  },
+  "delver_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_fortune"
+  },
+  "delver_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "delver_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_mining"
+  },
+  "delver_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_pickspd"
+  },
   "delver_4": {
-    "x": 146,
-    "y": -274,
+    "x": 340,
+    "y": -706,
     "definition": "delver_4"
   },
+  "delver_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_fortune"
+  },
+  "delver_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_luck"
+  },
   "delver_5": {
-    "x": 194,
-    "y": -320,
+    "x": 340,
+    "y": -838,
     "definition": "delver_5"
   },
+  "delver_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_mining"
+  },
+  "delver_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_pickspd"
+  },
   "delver_6": {
-    "x": 170,
-    "y": -366,
+    "x": 340,
+    "y": -970,
     "definition": "delver_6"
   },
+  "delver_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_fortune"
+  },
+  "delver_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "delver_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_mining"
+  },
+  "delver_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_pickspd"
+  },
+  "delver_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_fortune"
+  },
+  "delver_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_luck"
+  },
   "delver_7": {
-    "x": 146,
-    "y": -412,
+    "x": 340,
+    "y": -1102,
     "definition": "delver_7"
   },
+  "delver_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_mining"
+  },
+  "delver_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_pickspd"
+  },
   "delver_8": {
-    "x": 170,
-    "y": -458,
+    "x": 340,
+    "y": -1234,
     "definition": "delver_8"
   },
   "delver_sigil": {
-    "x": 222,
-    "y": -458,
+    "x": 392,
+    "y": -1234,
     "definition": "delver_sigil"
   }
 }

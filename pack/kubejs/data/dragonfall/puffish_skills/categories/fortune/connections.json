@@ -3,75 +3,423 @@
     "bidirectional": [
       [
         "root",
+        "merchant_s0"
+      ],
+      [
+        "merchant_s0",
+        "merchant_s1"
+      ],
+      [
+        "merchant_s1",
         "merchant_0"
       ],
       [
         "merchant_0",
+        "merchant_s2"
+      ],
+      [
+        "merchant_s2",
+        "merchant_s3"
+      ],
+      [
+        "merchant_s3",
         "merchant_1"
       ],
       [
         "merchant_1",
+        "merchant_s4"
+      ],
+      [
+        "merchant_s4",
+        "merchant_s5"
+      ],
+      [
+        "merchant_s5",
         "merchant_2"
       ],
       [
         "merchant_2",
+        "merchant_s6"
+      ],
+      [
+        "merchant_s6",
+        "merchant_s7"
+      ],
+      [
+        "merchant_s7",
         "merchant_3"
       ],
       [
         "merchant_3",
+        "merchant_t3_0"
+      ],
+      [
+        "merchant_t3_0",
+        "merchant_t3_1"
+      ],
+      [
+        "merchant_t3_1",
+        "merchant_t3_2"
+      ],
+      [
+        "merchant_t3_2",
+        "merchant_t3_3"
+      ],
+      [
+        "merchant_3",
+        "merchant_s8"
+      ],
+      [
+        "merchant_s8",
+        "merchant_s9"
+      ],
+      [
+        "merchant_s9",
         "merchant_4"
       ],
       [
         "merchant_4",
+        "merchant_s10"
+      ],
+      [
+        "merchant_s10",
+        "merchant_s11"
+      ],
+      [
+        "merchant_s11",
         "merchant_5"
       ],
       [
         "merchant_5",
+        "merchant_s12"
+      ],
+      [
+        "merchant_s12",
+        "merchant_s13"
+      ],
+      [
+        "merchant_s13",
         "merchant_6"
       ],
       [
         "merchant_6",
+        "merchant_t6_0"
+      ],
+      [
+        "merchant_t6_0",
+        "merchant_t6_1"
+      ],
+      [
+        "merchant_t6_1",
+        "merchant_t6_2"
+      ],
+      [
+        "merchant_t6_2",
+        "merchant_t6_3"
+      ],
+      [
+        "merchant_6",
+        "merchant_s14"
+      ],
+      [
+        "merchant_s14",
+        "merchant_s15"
+      ],
+      [
+        "merchant_s15",
         "merchant_7"
       ],
       [
         "merchant_7",
+        "merchant_s16"
+      ],
+      [
+        "merchant_s16",
+        "merchant_s17"
+      ],
+      [
+        "merchant_s17",
         "merchant_8"
       ],
       [
         "root",
+        "wayfarer_s0"
+      ],
+      [
+        "wayfarer_s0",
+        "wayfarer_s1"
+      ],
+      [
+        "wayfarer_s1",
         "wayfarer_0"
       ],
       [
         "wayfarer_0",
+        "wayfarer_s2"
+      ],
+      [
+        "wayfarer_s2",
+        "wayfarer_s3"
+      ],
+      [
+        "wayfarer_s3",
         "wayfarer_1"
       ],
       [
         "wayfarer_1",
+        "wayfarer_s4"
+      ],
+      [
+        "wayfarer_s4",
+        "wayfarer_s5"
+      ],
+      [
+        "wayfarer_s5",
         "wayfarer_2"
       ],
       [
         "wayfarer_2",
+        "wayfarer_s6"
+      ],
+      [
+        "wayfarer_s6",
+        "wayfarer_s7"
+      ],
+      [
+        "wayfarer_s7",
         "wayfarer_3"
       ],
       [
         "wayfarer_3",
+        "wayfarer_t3_0"
+      ],
+      [
+        "wayfarer_t3_0",
+        "wayfarer_t3_1"
+      ],
+      [
+        "wayfarer_t3_1",
+        "wayfarer_t3_2"
+      ],
+      [
+        "wayfarer_t3_2",
+        "wayfarer_t3_3"
+      ],
+      [
+        "wayfarer_3",
+        "wayfarer_s8"
+      ],
+      [
+        "wayfarer_s8",
+        "wayfarer_s9"
+      ],
+      [
+        "wayfarer_s9",
         "wayfarer_4"
       ],
       [
         "wayfarer_4",
+        "wayfarer_s10"
+      ],
+      [
+        "wayfarer_s10",
+        "wayfarer_s11"
+      ],
+      [
+        "wayfarer_s11",
         "wayfarer_5"
       ],
       [
         "wayfarer_5",
+        "wayfarer_s12"
+      ],
+      [
+        "wayfarer_s12",
+        "wayfarer_s13"
+      ],
+      [
+        "wayfarer_s13",
         "wayfarer_6"
       ],
       [
         "wayfarer_6",
+        "wayfarer_t6_0"
+      ],
+      [
+        "wayfarer_t6_0",
+        "wayfarer_t6_1"
+      ],
+      [
+        "wayfarer_t6_1",
+        "wayfarer_t6_2"
+      ],
+      [
+        "wayfarer_t6_2",
+        "wayfarer_t6_3"
+      ],
+      [
+        "wayfarer_6",
+        "wayfarer_s14"
+      ],
+      [
+        "wayfarer_s14",
+        "wayfarer_s15"
+      ],
+      [
+        "wayfarer_s15",
         "wayfarer_7"
       ],
       [
         "wayfarer_7",
+        "wayfarer_s16"
+      ],
+      [
+        "wayfarer_s16",
+        "wayfarer_s17"
+      ],
+      [
+        "wayfarer_s17",
         "wayfarer_8"
+      ],
+      [
+        "root",
+        "prospector_s0"
+      ],
+      [
+        "prospector_s0",
+        "prospector_s1"
+      ],
+      [
+        "prospector_s1",
+        "prospector_0"
+      ],
+      [
+        "prospector_0",
+        "prospector_s2"
+      ],
+      [
+        "prospector_s2",
+        "prospector_s3"
+      ],
+      [
+        "prospector_s3",
+        "prospector_1"
+      ],
+      [
+        "prospector_1",
+        "prospector_s4"
+      ],
+      [
+        "prospector_s4",
+        "prospector_s5"
+      ],
+      [
+        "prospector_s5",
+        "prospector_2"
+      ],
+      [
+        "prospector_2",
+        "prospector_s6"
+      ],
+      [
+        "prospector_s6",
+        "prospector_s7"
+      ],
+      [
+        "prospector_s7",
+        "prospector_3"
+      ],
+      [
+        "prospector_3",
+        "prospector_t3_0"
+      ],
+      [
+        "prospector_t3_0",
+        "prospector_t3_1"
+      ],
+      [
+        "prospector_t3_1",
+        "prospector_t3_2"
+      ],
+      [
+        "prospector_t3_2",
+        "prospector_t3_3"
+      ],
+      [
+        "prospector_3",
+        "prospector_s8"
+      ],
+      [
+        "prospector_s8",
+        "prospector_s9"
+      ],
+      [
+        "prospector_s9",
+        "prospector_4"
+      ],
+      [
+        "prospector_4",
+        "prospector_s10"
+      ],
+      [
+        "prospector_s10",
+        "prospector_s11"
+      ],
+      [
+        "prospector_s11",
+        "prospector_5"
+      ],
+      [
+        "prospector_5",
+        "prospector_s12"
+      ],
+      [
+        "prospector_s12",
+        "prospector_s13"
+      ],
+      [
+        "prospector_s13",
+        "prospector_6"
+      ],
+      [
+        "prospector_6",
+        "prospector_t6_0"
+      ],
+      [
+        "prospector_t6_0",
+        "prospector_t6_1"
+      ],
+      [
+        "prospector_t6_1",
+        "prospector_t6_2"
+      ],
+      [
+        "prospector_t6_2",
+        "prospector_t6_3"
+      ],
+      [
+        "prospector_6",
+        "prospector_s14"
+      ],
+      [
+        "prospector_s14",
+        "prospector_s15"
+      ],
+      [
+        "prospector_s15",
+        "prospector_7"
+      ],
+      [
+        "prospector_7",
+        "prospector_s16"
+      ],
+      [
+        "prospector_s16",
+        "prospector_s17"
+      ],
+      [
+        "prospector_s17",
+        "prospector_8"
       ]
     ],
     "unidirectional": [
@@ -82,6 +430,10 @@
       [
         "wayfarer_sigil",
         "wayfarer_8"
+      ],
+      [
+        "prospector_sigil",
+        "prospector_8"
       ]
     ]
   }
