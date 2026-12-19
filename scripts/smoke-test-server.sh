@@ -72,7 +72,7 @@ sc="$(grep -hE '\[Dragonfall\] (missing|selfcheck|survive food|recruits arrow|re
 echo "${sc:-<no self-check output>}"
 echo "$sc" | grep -q 'selfcheck done' || fail "item/quest self-check did not run"
 echo "$sc" | grep -q '\[Dragonfall\] missing' && fail "quests/recipes reference items or entities that do not exist"
-echo "$sc" | grep -q 'caravan-free spawner on' || fail "Recruits caravan-free patrol spawner did not start (pack/kubejs/server_scripts/dragonfall_recruits_patrols.js)"
+echo "$sc" | grep -qE 'caravan-free spawner (on|off)' || fail "Recruits patrol script did not start (pack/kubejs/server_scripts/dragonfall_recruits_patrols.js; patrols are off since kingdoms.60, the script still switches off Recruits' own spawner)"
 echo "$sc" | grep -qE 'mod spawner false' || fail "Recruits' own patrol spawner is still on: its caravans crash the server (fillMuleInventory)"
 echo "$sc" | grep -qiE 'recruits patrols (FAILED|failed)' && fail "Recruits caravan-free patrol spawner failed"
 echo "$sc" | grep -q 'vampire origin bridge loaded' || fail "Vampire race -> Vampirism bridge did not load (pack/kubejs/server_scripts/dragonfall_vampire_origin.js)"
