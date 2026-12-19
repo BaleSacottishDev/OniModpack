@@ -54,7 +54,7 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 - [ ] T8b: การเอาบท Market ออกจาก `tools/gen_quests.py` เป็นงานของ PLAN-20261219-01 (thread เควส) ไม่แตะไฟล์นั้นในแผนนี้ ตกลงกันให้ออกในเวอร์ชันเดียวกับที่ NPC เริ่มขายของ เพื่อให้เหรียญมีที่ใช้ตลอด
 - [ ] T9: ภาษา en/th, `docs/KINGDOMS.md`, `KConfig` หมวด `[npcs]`
 - [ ] T9b: ชาวนาและคนเลี้ยงสัตว์ (ยืนใกล้ฟาร์ม/คอกสัตว์ ปลดล็อกขั้น 1 / 2), ช่องของหายากสุ่มรายวัน, ล็อกตาม Act (อ่าน FTB Quests ผ่าน reflection ไม่มี FTB Quests = ไม่ล็อก)
-- [ ] T9c: ปิด Noble Villager และหน่วยลาดตระเวน Recruits ใน `pack/kubejs/server_scripts/dragonfall_recruits_patrols.js` และแก้ `.github/workflows/client-test.yml` ส่วนที่ตรวจหน่วยลาดตระเวน (scope อ่อนไหว: workflow)
+- [ ] T9c: ปิดหน่วยลาดตระเวน Recruits (Noble Villager คงไว้) ใน `pack/kubejs/server_scripts/dragonfall_recruits_patrols.js` และแก้ `.github/workflows/client-test.yml` ส่วนที่ตรวจหน่วยลาดตระเวน (scope อ่อนไหว: workflow)
 - [ ] T10: ทดสอบเซิร์ฟในเครื่อง (เกิดครบทุก role ทุกเมือง, ค้าขาย, จ้างทหาร), `gen_selfcheck.py` ถ้าเพิ่มไอดี, bump version, `ci/client-test.txt`, `tools/agent_check.sh`
 - [ ] T11: CI build + client test, test script
 
@@ -101,7 +101,7 @@ NPC รวมเป็น 8 แบบ: เจ้าเมือง, พ่อค
 | เจ้าเมือง | Nature's/Explorer's Compass, Waystone, Ender Pearl + ภารกิจล่า/ส่งของ | หัวกะโหลกมังกร (`iceandfire:dragon_skull_*`) เป็นของประดับ 10% พลเมือง |
 | พ่อค้าอาหาร | อาหาร ขนมปัง คบไฟ ลูกธนู Name Tag Saddle | Rabbit Stew ชุดใหญ่, อาหาร Farmer's Delight ระดับสูง 30% |
 | ชาวนา | เมล็ดพันธุ์ พืชผล Bone Meal ปุ๋ย รับซื้อพืชผล | เมล็ด/ต้นกล้าหายากของมอดเกษตร 25% |
-| คนเลี้ยงสัตว์ | Rabbit's Foot (เทม Hippogryph), Rabbit Stew (ผสม Hippogryph), Lead, Saddle, เกราะม้า, Dragon Meal | ไข่ Hippogryph (`iceandfire:hippogryph_egg`) 10% มิตร; **ไข่มังกร** (`iceandfire:dragonegg_<สี>` 11 สี สุ่มสี) 3% พลเมือง สัปดาห์ละไม่เกิน 1 ฟองต่อเมือง |
+| คนเลี้ยงสัตว์ | Rabbit's Foot (เทม Hippogryph), Rabbit Stew (ผสม Hippogryph), Lead, Saddle, เกราะม้า, Dragon Meal | ไข่ Hippogryph (`iceandfire:hippogryph_egg`) 10% มิตร; **ไข่มังกร** (`iceandfire:dragonegg_<สี>` 11 สี สุ่มสี) 3% พลเมือง สัปดาห์ละไม่เกิน 1 ฟองต่อเมือง ราคา 1 Sun (4,096) |
 | ช่างตีเหล็ก | เกราะ/อาวุธ Epic Knights เบา-กลาง (หนักต้องพลเมือง), Silver Ingot, Netherite template (หลัง Act 3), **เอนชานต์** | **เกล็ดมังกร** (`iceandfire:dragonscales_<สี>` x4) 15% มิตร; Dragon Bone x4 10% มิตร; Sea Serpent Scales 10%; Dragonsteel Ingot (ไฟ/น้ำแข็ง/สายฟ้า) 2% พลเมือง |
 | พ่อค้าอัญมณี | เพชร มรกต อเมทิสต์ Sapphire (Ice and Fire), อัญมณี Apotheosis ระดับต่ำ-กลาง, รับซื้ออัญมณี | อัญมณี Apotheosis ระดับสูง 15% พลเมือง; Siren Tear 10% |
 | พ่อมด | ม้วนเวท Iron's Spells Common-Rare, หมึก, Arcane Essence, Upgrade Orb, XP bottle, Golden Apple, Orb of Origin, Totem (หลัง Act 2), Enchanted Golden Apple (หลัง Act 4) | ม้วนเวท Epic 20% มิตร; Legendary 5% พลเมือง; Pixie Dust, Ectoplasm 20% |
@@ -128,7 +128,7 @@ NPC รวมเป็น 8 แบบ: เจ้าเมือง, พ่อค
 
 ตรวจ Villager Recruits 1.15.2 แล้ว ทางที่ผู้เล่นได้ทหารนอกเมืองมี 3 ทาง:
 1. ชาวบ้านกลายเป็นทหารแทน Iron Golem (`OverrideIronGolemSpawn`): **ปิดอยู่แล้ว** ใน `dragonfall_recruits_patrols.js` (2026-12-12)
-2. **Noble Villager** ในหมู่บ้านขายทหาร (`NobleVillagerSpawns`, ค่าเริ่มต้นเปิด): ปิดด้วยวิธีเดียวกัน (เขียน config ทุกครั้งที่เซิร์ฟเริ่ม)
+2. **Noble Villager** ในหมู่บ้านขายทหาร (`NobleVillagerSpawns`, ค่าเริ่มต้นเปิด): **คงไว้** (Q9: ยังจ้างตามหมู่บ้านได้)
 3. **หน่วยลาดตระเวน Recruits** ที่เกิดใกล้ผู้เล่น (ตอนนี้สคริปต์ของแพ็กเป็นคนสร้าง ทุก 60 นาที โอกาส 8): ปิดด้วย `DF_RECRUIT_PATROLS.ENABLED = false` แต่ client test ใน CI ตรวจหน่วยลาดตระเวนอยู่ ต้องแก้ test ด้วย
 บล็อกอาชีพของ Recruits ไม่มีสูตรคราฟต์และชาวบ้านไม่ขาย (ค่าเริ่มต้น) จึงไม่ต้องทำอะไร ทหารที่มีอยู่แล้วในโลกไม่หาย
 
@@ -149,3 +149,10 @@ NPC รวมเป็น 8 แบบ: เจ้าเมือง, พ่อค
 - Q10: ราคาทหารรับจ้างตามตาราง (2 Cog ถึง 1 Crown) แพงพอไหม และวันละ 4 คนต่อเมืองโอเคไหม?
 - Q11: ไข่มังกร 3% ต่อวัน สัปดาห์ละไม่เกิน 1 ฟองต่อเมือง ต้องเป็นพลเมือง ราคาร่าง 4 Crown (2,048) หายาก/แพงพอไหม? (ไข่มังกรตอนนี้ได้จากรังมังกรเท่านั้น)
 - Q12: เอนชานต์ด้วยเหรียญ: ราคา 1 Cog / 3 Cog / 1 Crown และวันละ 3 ครั้ง โอเคไหม?
+
+### คำตอบรอบ 2 (Sacottish 2026-12-19)
+
+- Q9: คง Noble Villager ไว้ (จ้างทหารตามหมู่บ้านได้) ปิดเฉพาะหน่วยลาดตระเวน Recruits
+- Q10: ราคาทหารรับจ้างตามตาราง วันละ 4 คนต่อเมือง
+- Q11: ไข่มังกรแพงขึ้น: 1 Sun (4,096 Spur, เดิมร่าง 4 Crown = 2,048)
+- Q12: เอนชานต์ 1 Cog / 3 Cog / 1 Crown วันละ 3 ครั้ง ตามร่าง
