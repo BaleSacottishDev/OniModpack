@@ -85,4 +85,6 @@ v0.14.0-kingdoms.54 AO bosses phase C: 7 dimension/boss mods
 v0.14.0-kingdoms.55 fix Remnants boss ids
 v0.14.0-kingdoms.56 client test heap 5.5G -> 10G (OOM with AO boss/dimension mods)
 v0.14.0-kingdoms.56 rerun: picker close waits 5400 client ticks so the Vampire Hunter step runs
+v0.14.0-kingdoms.57 Mine Cells original assets jar in resourcepacks (link only)
+v0.14.0-kingdoms.58 Mine Cells original assets 2.0.4 (the version tested by hand)
 v0.18.0 quest book: 7 Acts, new bosses on the main path, boss tiers and server difficulty (PLAN-20261219-01)

@@ -1,0 +1,13 @@
+name = "Mine Cells - Dead Cells Mod"
+filename = "minecells-2.0.4.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/9Qdvz1OV/versions/Xd8BLi8C/minecells-2.0.4.jar"
+hash-format = "sha512"
+hash = "dba3730a7db74333957a466488f904a5bba0c3bcc10deba3827836eb4eedc2d60ce4fe377d92885108d9e4ec5eae8b18ac1d3b79abbc79220541779501a0fcab"
+
+[update]
+[update.modrinth]
+mod-id = "9Qdvz1OV"
+version = "Xd8BLi8C"

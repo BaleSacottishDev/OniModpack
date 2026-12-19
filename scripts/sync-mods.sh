@@ -29,7 +29,10 @@ tail -n +2 "$ROOT/mods.csv" | while IFS=, read -r source slug pid vid side group
     # (e.g. a CurseForge mod re-adding GeckoLib as geckolib.pw.toml). Snapshot and restore those.
     snap="$(mktemp -d)"; cp -p mods/*.pw.toml "$snap"/ 2>/dev/null || true
     if [ "$source" = "modrinth" ]; then
-      "$PACKWIZ" -y modrinth add --project-id "$pid" --version-id "$vid" </dev/null
+      # group resourcepack-assets: a jar that a mod reads from resourcepacks/ (e.g. the original Mine Cells jar
+      # for the NeoForge port's textures/sounds). Link only, never bundle (ARR); build.sh keeps it out of the CF zip.
+      if [ "$group" = "resourcepack-assets" ]; then folder=(--meta-folder resourcepacks); else folder=(); fi
+      "$PACKWIZ" -y modrinth add --project-id "$pid" --version-id "$vid" "${folder[@]}" </dev/null
     else
       "$PACKWIZ" -y curseforge add --addon-id "$pid" --file-id "$vid" </dev/null
     fi
