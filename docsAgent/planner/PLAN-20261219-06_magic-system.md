@@ -1,0 +1,123 @@
+# PLAN-20261219-06 — ระบบเวทใหม่ แยกจาก Class
+
+สถานะ: draft
+วันที่: 2026-12-19
+ผู้ขอ: Sacottish
+เวอร์ชันเป้าหมาย: bump minor (เพิ่มหน้า skill tree ให้ผู้เล่นทุกคน) เลขจริงกำหนดตอน build หลัง PLAN-20261219-05
+
+## ที่มา
+
+คำสั่งของคน (คำต่อคำ, 2026-12-19 21:58): "ออกแบบใหม่แบบนี้ ระบบ skill tree ของ class เดิมที่มีอยู่ ให้ผูกกับ class ไปเลย เราจะออกแบบ ระบบเวทใหม่ ระบบนี้จะใช้แบบ บวก maxmana manaregent cooldown spellpower แทน ส่วน 7 เผ่านที่มีอยู่แล้ว skill tree ของ class ให้บวกความสามารถของ เวทนั้นๆ เช่น Fire Mage บวก firespellpower เป็นต้น"
+
+ก่อนหน้านั้น (21:53): "ออกแบบระบบเวท ออกจาก class เลยดีมั้ย skill tree ของ class ส่วนของ class ของ เวทก็เป็นงานอื่นไปเลย"
+
+การตีความ (ของ agent, คนยืนยันแล้ว 2026-12-19 22:04):
+1. หน้าเวทกลางหนึ่งหน้าสำหรับผู้เล่นทุกคน ไม่ขึ้นกับ Class หรือเผ่า ให้ค่า max mana, mana regen, cooldown reduction, spell power
+2. เผ่าสายเวท 7 เผ่าได้หน้าเพิ่มของเผ่าตัวเอง ที่บวกพลังเวทของธาตุหรือแนวของเผ่านั้น
+3. ต้น Arcana เดิมถูกแทนด้วยข้อ 1 และ 2 แล้วลบออก
+
+## ตอนนี้เป็นยังไง (อ่านจาก `dev/sacottish`)
+
+- ทุก Class และทุกเผ่าร่ายเวทของ Iron's Spells ได้ ไม่มีสคริปต์ของแพ็กห้าม
+- ค่าพลังเวทจาก skill tree มีแค่ต้น Arcana (เผ่าสายเวท 7 เผ่า), ต้น Light (ตอนนี้ Cleric, Herbalist, Paladin; หลังแผน 05 เหลือ Cleric) และ summon damage เล็กน้อยในต้น Command
+- ต้น Arcana (`tools/gen_blessings.py`): Elementalist (fire, ice, lightning), Arcanist (max mana, mana regen, cooldown, cast time), Occultist (blood, eldritch, ender, summon) เลเวลขึ้นจากการฆ่าด้วยเวทและ enchant
+- พลังเวทในตัวเผ่าจาก Neo Origins 2.2.44 (อ่านจากไฟล์ `*_irons_attunement.json` ในตัวมอด):
+
+| เผ่า | โบนัสในตัวเผ่า |
+|---|---|
+| fire_mage | spell power +15% (และมี power cooldown, max mana) |
+| water_mage | mana regen +20% (และ spell power, cooldown) |
+| earth_mage | spell resist +20% (และ spell power, max mana) |
+| air_mage | cast time reduction +0.1 (และ max mana, mana regen) |
+| gravity_mage | spell power +12% (และ cooldown) |
+| darkness_mage | spell power +12% (และ cooldown, ความเร็วขณะร่าย) |
+| necromancer | summon damage +20% (และ spell power, max mana) |
+
+  ตัวมอดไม่ได้ให้พลังเวทแยกสำนักกับเผ่าใดเลย การผูกสำนักจึงเป็นการออกแบบของแพ็ก
+
+## ตรวจกับ PLAN-20261219-05 (2026-12-19 22:15)
+
+- แผนนี้ build หลังแผน 05 (Q6) จุดเริ่มต้นจึงเป็น: ไม่มี Blessing, Class เปิดต้นของตัวเอง, เผ่าสายเวท 7 เผ่ามี Arcana ขนาดเดิมเป็นหน้าชั่วคราว
+- เมื่อแผนนี้ build: Arcana ถูกลบ เผ่าสายเวทได้หน้าเวทกลาง + หน้าเผ่าแทน ทุกคนได้หน้าเวทกลาง
+- แต้มสกิลจากเควส (`blessing_point_<n>`) เข้าต้นของ Class เท่านั้น หน้าเวทกลางและหน้าเผ่าโตจากเลเวลของหน้าเอง
+- Nitwit ได้หน้าเวทกลางเหมือนทุกคน ไม่นับในงบ 9 ต้นของแผน 05
+- ตารางเพดาน (T6) ต้องรวมต้น Light ของ Cleric (holy, nature, mana) ที่ซ้อนกับหน้าเวทกลาง
+- ของเริ่มเกมสายเวท: kit ของ Arcana เดิม (copper spell book, inscription table, arcane essence) หายไปพร้อม Blessing ในแผน 05 ข้อเสนอของ agent: หน้าเผ่าของเผ่าสายเวทแจก copper spell book หนึ่งเล่มครั้งเดียว (คนตอบ 2026-12-19 22:21: "อิงงานตามแผนเวท" agent ตีความว่าให้ใช้ข้อเสนอนี้ในแผนนี้; เพิ่มเป็นงาน T4 ของแผนนี้)
+- สองแผนแก้ไฟล์เดียวกัน (`tools/gen_blessings.py`, `dragonfall_blessings.js`) ต้องทำต่อกัน
+
+## เป้าหมาย
+
+- ผู้เล่นทุกคนมีหน้าเวทที่โตจากการใช้เวท แยกจากหน้าของ Class
+- เผ่าสายเวทเด่นกว่าด้วยหน้าของเผ่าที่ให้พลังเวทเฉพาะทาง
+- ไม่คัดลอกผังหรือไฟล์ของมอด Unofficial Iron's Spells 'n Spellbooks Skill Tree (ใช้เป็นแนวคิดเท่านั้น)
+
+## ส่วน A: หน้าเวทกลาง (ชื่อชั่วคราว "Spellcraft")
+
+- หน้า `dragonfall:spellcraft` ของ Pufferfish's Skills เปิดให้ทุกคนตั้งแต่เริ่ม (`unlocked_by_default: true`)
+- 4 สาย ตามค่าพลังที่คนกำหนด: Max Mana, Mana Regen, Cooldown, Spell Power
+- ขนาดหน้าใหญ่ตามแนวของ PLAN-20261219-05 ส่วน C (จำนวนช่องเคาะใน Q3)
+- เลเวลขึ้นจากการฆ่าด้วยเวท (`#dragonfall:spell`) ถ้าต้องการให้ขึ้นจากการร่ายเวทโดยตรงต้องมีแหล่งค่าประสบการณ์แบบ spell casting ซึ่งมอดเราไม่มีในตัว (Ascendra ใช้มอดเสริม Pufferfish's Unofficial Additions) ยังไม่ได้ตรวจว่ามีรุ่น 1.21.1 NeoForge
+- ไม่มีพลังเวทแยกสำนักในหน้านี้
+
+## ส่วน B: หน้าของเผ่าสายเวท 7 เผ่า
+
+หน้าเล็กหนึ่งหน้าต่อเผ่า เปิดอัตโนมัติตามเผ่า ข้อเสนอการจับคู่ (ของ agent รอเคาะ Q2):
+
+| เผ่า | ค่าพลังหลักของหน้า | หมายเหตุ |
+|---|---|---|
+| fire_mage | fire spell power | ตามตัวอย่างของคน |
+| water_mage | ice spell power | Iron's Spells ไม่มีสำนักน้ำ; Cataclysm Spellbooks อาจมีสำนัก abyssal ยังไม่ได้ตรวจ attribute |
+| earth_mage | nature spell power | |
+| air_mage | lightning spell power | Wind's Spellbooks อาจมีสำนักลม ยังไม่ได้ตรวจ attribute |
+| gravity_mage | ender spell power | ทางเลือก: evocation |
+| darkness_mage | eldritch spell power | |
+| necromancer | blood spell power และ summon damage | |
+
+- แต่ละหน้ามีค่าพลังรองตามแนวเผ่า (เช่น cast time, spell resist) และมี Mastery ปลายสาย
+- เลเวลขึ้นจากการฆ่าด้วยเวทของสำนักนั้น
+
+## ส่วน C: เลิกต้น Arcana
+
+- ลบต้น `arcana` จาก `tools/gen_blessings.py` เมื่อส่วน A และ B พร้อม
+- ถ้ายังมี Blessing อยู่ตอน build (PLAN-20261219-05 ยังไม่เสร็จ) ต้อง build แผน 05 ก่อน
+
+## Tasks
+
+- [ ] T1: ตรวจ attribute ของสำนักจากมอดเสริม (Cataclysm Spellbooks, Wind's Spellbooks, Deeper and Darker Spellbooks ฯลฯ) และยืนยันตารางส่วน B
+- [ ] T2: ตรวจว่ามีแหล่งค่าประสบการณ์จากการร่ายเวทสำหรับ Pufferfish's Skills บน 1.21.1 NeoForge หรือทำด้วย KubeJS ได้
+- [ ] T3: เพิ่มหน้า Spellcraft และหน้าเผ่า 7 หน้าใน `tools/gen_blessings.py`, ลบ Arcana
+- [ ] T4: แก้ `pack/kubejs/server_scripts/dragonfall_blessings.js` ให้เปิดหน้าเผ่าตามเผ่า
+- [ ] T5: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
+- [ ] T6: ตารางเพดานพลังเวทรวม (เผ่า + หน้าเวท + หน้าเผ่า) เทียบกับตารางขั้นบอสของ PLAN-20261219-01
+- [ ] T7: bump `version` ใน `pack/pack.toml`
+- [ ] T8: `tools/agent_check.sh` ผ่าน
+
+## ไฟล์ที่จะแตะ
+
+- `tools/gen_blessings.py` (ตัวสร้าง)
+- `pack/kubejs/data/dragonfall/puffish_skills/**` (generated)
+- `pack/kubejs/data/puffish_skills/**` config รายชื่อหน้า (generated)
+- `pack/kubejs/server_scripts/dragonfall_blessings.js`, `dragonfall_blessing_data.js` (generated ส่วนข้อมูล)
+- `pack/pack.toml` (`version`), `pack/index.toml` (generated)
+- `docs/THEME.md` ส่วนอธิบายระบบ
+
+## กระทบโลก/เซิร์ฟเวอร์เดิม
+
+- ผู้เล่นเผ่าสายเวทจะเสียต้น Arcana และได้หน้าใหม่แทน แต้มเดิมหาย คนแจ้งแล้ว (2026-12-19) ว่ายังไม่มีโลกจริง
+
+## ความเสี่ยง
+
+- R1: พลังเวทรวมสูงเกิน เมื่อบวกกับของสวมใส่และโบนัสในตัวเผ่า ต้องมีตารางเพดาน (T6)
+- R2: สำนักของมอดเสริมอาจไม่มี attribute ให้บวก ตารางส่วน B อาจต้องเปลี่ยน
+- R3: agent เปิดเกมไม่ได้ ต้องให้คนลองในเกมว่าหน้าเปิดถูกเผ่าและค่าพลังขึ้นจริง
+
+## คำถาม Q (คนต้องตอบก่อน approved)
+
+- Q1 (ตอบแล้ว Sacottish 2026-12-19 22:04: "ตีความถูกต้อง"): การตีความ 3 ข้อในหัวข้อที่มาถูกไหม โดยเฉพาะข้อ 2: เผ่าสายเวทได้ "หน้าของเผ่า" แยกอีกหน้า (ไม่ใช่เอาช่องธาตุไปใส่ในต้นของ Class)
+- Q2 (ตอบแล้ว Sacottish 2026-12-19 22:04: "ค่อนข้างโอเค ยังต้องตรวจเผ่าอื่นๆอีกที่อาจจะมีเวท"; ผลตรวจ: จาก 58 เผ่าของ Neo Origins 2.2.44 มีเพียง 7 เผ่านี้ที่มี power อ้าง `irons_spellbooks` ไม่มีเผ่าอื่น ตารางจึงใช้ 7 เผ่าตามเดิม จุด water/air/gravity ยังรอ T1): ตารางจับคู่เผ่ากับสำนักในส่วน B ใช้ได้ไหม (จุดที่ไม่ชัด: water, air, gravity)
+- Q3 (ตอบแล้ว Sacottish 2026-12-19 22:04: "ขนาดเอาตานี้" คือใช้ขนาดที่แนะนำ): ขนาดหน้า Spellcraft (แนะนำ 4 สาย รวมราว 80 ถึง 100 ช่อง) และหน้าเผ่า (แนะนำราว 20 ถึง 30 ช่อง)
+- Q4 (ตอบแล้ว Sacottish 2026-12-19 22:05: "คงไว้" คือต้น Light อยู่กับ Class; หลัง Q2 ของแผน 05 ต้น Light เป็นของ Cleric คนเดียว Paladin ใช้ Bulwark และ Herbalist ใช้ Harvest): ต้น Light ของ Cleric, Herbalist, Paladin คงไว้กับ Class (แนะนำ) หรือย้ายเข้าระบบเวท
+- Q5 (ตอบแล้ว Sacottish 2026-12-19 22:05: "ยังไม่ต้องทำ") (ข้อมูลเพิ่ม: เผ่าเหล่านี้ไม่มี power ของ Iron's Spells ในตัวมอด พลังของเผ่าเป็นสกิลของ Neo Origins เอง): เผ่าอื่นที่ออกแนวพลังพิเศษ (qi_cultivator, sword_immortal, wraith, enderian, voidwalker, siren ฯลฯ) จะได้หน้าเผ่าด้วยไหม (แนะนำ: ไม่ ในแผนนี้)
+- Q6 (ตอบแล้ว Sacottish 2026-12-19 22:05: "ตกลง"): ลำดับงาน: build PLAN-20261219-05 ก่อน แล้วค่อยแผนนี้ (แนะนำ)
+
+## บันทึก build (จะเพิ่มตอน /build)
