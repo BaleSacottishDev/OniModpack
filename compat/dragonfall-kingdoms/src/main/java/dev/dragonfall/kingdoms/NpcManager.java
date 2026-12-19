@@ -121,7 +121,7 @@ public final class NpcManager {
         return null;
     }
 
-    private static final int MERCHANT_RADIUS = 12;
+    private static final int MERCHANT_RADIUS = 8;
 
     private static BlockPos spotNear(ServerLevel level, BlockPos c, RandomSource rnd) {
         // ground level near the building first (not its roof), then anything dry
@@ -171,7 +171,8 @@ public final class NpcManager {
         String[] pool = rd != null && !rd.skins().isEmpty() ? rd.skins().toArray(new String[0]) : FOLK_SKINS;
         String gender = rnd.nextBoolean() ? "female" : "male";
         String skin = def.skinSet() + "/" + String.format(pool[rnd.nextInt(pool.length)], gender) + TONES[rnd.nextInt(TONES.length)];
-        npc.setup(def, role.id, skin, special ? home : s.center, special ? MERCHANT_RADIUS : Tiers.core(def, s)); // town NPCs keep near their building
+        // town NPCs keep near their building, around the ground spot they spawn on (the blueprint origin can be inside it)
+        npc.setup(def, role.id, skin, special ? pos : s.center, special ? MERCHANT_RADIUS : Tiers.core(def, s));
         npc.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, rnd.nextFloat() * 360F, 0F);
         if (special) nameRole(npc, def);
         level.addFreshEntity(npc);

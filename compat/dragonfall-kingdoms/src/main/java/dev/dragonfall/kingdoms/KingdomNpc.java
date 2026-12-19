@@ -109,6 +109,7 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         if (hasRestriction()) {
             t.putLong("Home", getRestrictCenter().asLong());
             t.putInt("HomeRadius", (int) getRestrictRadius());
+            t.putBoolean("GroundHome", true);
         }
     }
 
@@ -120,8 +121,14 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         entityData.set(ROLE, t.getInt("Role"));
         if (t.contains("Home")) {
             int r = t.getInt("HomeRadius");
-            if (t.getInt("Role") != ROLE_TOWNSFOLK) r = Math.min(r, 12); // merchants from older versions wandered the whole core
-            restrictTo(BlockPos.of(t.getLong("Home")), r);
+            BlockPos h = BlockPos.of(t.getLong("Home"));
+            if (t.getInt("Role") != ROLE_TOWNSFOLK) {
+                r = Math.min(r, 12); // merchants from older versions wandered the whole core
+                // before kingdoms.62 a role NPC's home was its building's blueprint origin, often inside or above the
+                // building: walking back to it failed and the NPC jerked back and forth. Home becomes where it stands.
+                if (!t.getBoolean("GroundHome")) h = blockPosition();
+            }
+            restrictTo(h, r);
         }
     }
 
@@ -174,7 +181,10 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         int pct = (int) Math.round(st.priceFactor * 100);
         DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} trades with {} {} as {} (prices {}%)", sp.getGameProfile().getName(), def.id(), tr.key, st, pct);
         if (tr == TownRole.SMITH) sp.displayClientMessage(Component.translatable("msg.dragonfall_kingdoms.smith_enchant_hint"), true);
-        openTradingScreen(sp, Component.translatable("gui.dragonfall_kingdoms.merchant_title", getDisplayName(), st.label(), pct), 1);
+        Component title = Component.translatable("gui.dragonfall_kingdoms.merchant_title", getDisplayName(), st.label(), pct);
+        // our menu makes change from bigger coins; the client still sees the vanilla merchant screen
+        java.util.OptionalInt id = sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, p) -> new TownMerchantMenu(i, inv, this), title));
+        if (id.isPresent()) sp.sendMerchantOffers(id.getAsInt(), getOffers(), 1, getVillagerXp(), showProgressBar(), canRestock());
     }
 
     private MerchantOffers buildOffers(ServerPlayer sp, KingdomsData data, KingdomDef def, Status st, TownRole role) {
