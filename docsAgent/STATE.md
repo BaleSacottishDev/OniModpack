@@ -17,7 +17,7 @@
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
 | PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
-| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | built (ยังไม่ commit; T4, T11 รอเธรดเควส) | claude/project-thread-17xeib (local) | Claude (เธรดศึกษา AO) | 2026-12-19 |
 | PLAN-20261218-05 | Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's + บอกทางแบบตามรอย | testing (ใน 0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261218-02 | สายสร้าง (อาณาจักร + เทคโนโลยี) แบบ Tech ของ Ascendra, บทไม่ล็อกกัน | testing (0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | testing (0.15.3 = 0.15.0 + dev/sacottish kingdoms.48, PR #29) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
@@ -44,7 +44,7 @@
 | PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | done | claude/enchant-fx | Claude | 2026-12-10 |
 | PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | done | claude/project-thread-ncninr | Claude | 2026-12-10 |
 | PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | done | claude/project-thread-aos6rl | Claude | 2026-12-10 |
-| PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
+| PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | superseded (แทนด้วย PLAN-20261219-05) | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
 
