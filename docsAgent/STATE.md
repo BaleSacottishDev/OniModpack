@@ -16,7 +16,8 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | draft | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
 | PLAN-20261218-05 | Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's + บอกทางแบบตามรอย | testing (ใน 0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261218-02 | สายสร้าง (อาณาจักร + เทคโนโลยี) แบบ Tech ของ Ascendra, บทไม่ล็อกกัน | testing (0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | testing (0.15.3 = 0.15.0 + dev/sacottish kingdoms.48, PR #29) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |

@@ -3,7 +3,7 @@ name: Build modpack
 on:
   push:
     branches: ["main", "claude/**", "dev/**"]
-    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", "compat/character-dice/**", "compat/dragonfall-kingdoms/**", ".github/workflows/**"]
+    paths: ["mods.csv", "pack/**", "server/**", "scripts/**", "compat/character-dice/**", "compat/dragonfall-kingdoms/**", "compat/dragonfall-fixes/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -45,6 +45,12 @@ jobs:
           gradle -p compat/dragonfall-kingdoms --no-daemon build
           rm -f pack/mods/dragonfall_kingdoms-*.jar
           cp compat/dragonfall-kingdoms/build/libs/dragonfall_kingdoms-*.jar pack/mods/
+
+      - name: Build pack fixes mod from source
+        run: |
+          gradle -p compat/dragonfall-fixes --no-daemon build
+          rm -f pack/mods/dragonfall_fixes-*.jar
+          cp compat/dragonfall-fixes/build/libs/dragonfall_fixes-*.jar pack/mods/
 
       - name: Install packwiz
         run: |
