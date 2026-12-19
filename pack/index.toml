@@ -1078,7 +1078,7 @@ hash = "007d96f1743f01fcdf44834fbb467789609f6c0234c0ad1f300baf801e9135ef"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "f0fd6a0070e8ebd99fd7bbbf773b990d6b4f250a3178bc85f0a039a33c8f95c2"
+hash = "796708fb7b0a06fcdf89d133a99e056634fe0c348fd06d03d0037b1e23887048"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_data.js"
@@ -1086,7 +1086,7 @@ hash = "98db2bafed5a0b6fe20124dea3929a029101fd192d24d51565c4428d9f3715e2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "f3b418780d0e0b952664f6eaf832f116452326ed6078060505f57bbbcfc80be5"
+hash = "2e5af2729b532c85e9412f7c0c5f82009405b728b8c654ff91d3e3181edbd5bf"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1098,7 +1098,7 @@ hash = "593758d76e271a643333d1e2047df7b24f4b8c30a171f9ead264760cd81caf71"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_enchant_fx.js"
-hash = "73e499ef0cd30d643b5f6b5cd7e08b40c4a2a150b13165054918bb0ffe65de8a"
+hash = "5e76655e542d13fa7a1528ec72dc77421f035d4110f83a4419ec7425707f0c6e"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
@@ -1676,15 +1676,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "00fa8b74abd97e8a3ab6d5ad5cdd7a3dea85823ab5c87a0dafb5433f5adf757b"
+hash = "b878616cc2243e2e1ecf099e41a234aace9194fbf6eee05e7a90008a9e216618"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "e983a9350e81be45b3d116cddedd27f51278161121a680ef0b2359e63e984b0e"
+hash = "5cafeff2aad2826fd3f1de0339ad0acd5842ca375015920642cf3ee07cb3eb78"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "367797062327db5903765ce2dc3963e0c4f3fe5d28b396f2dde469880909d99d"
+hash = "7d068d582d6dc02bbacc30991424a1665c005748c0a30e5e26ddb8235ff4ee1f"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
