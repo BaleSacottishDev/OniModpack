@@ -577,6 +577,59 @@ MARKET = dict(file='market', title='Market', icon='numismatics:cog', side=True, 
  ])
 SIDES = [BOUNTY, MARKET] + SIDES
 
+# ---- side chapter: the NPC kingdoms of the Dragonfall Kingdoms add-on (compat/dragonfall-kingdoms, phase 2) ----
+# Tasks are the add-on's advancements (granted from its code); /kingdoms list shows where the kingdoms are.
+KA = lambda path: A('dragonfall_kingdoms:' + path)
+# a clickable line in the quest book that opens the add-on's management screen (same as the \ key)
+MANAGE_LINK = '{"text":"[Open the management screen]","color":"gold","underlined":true,"clickEvent":{"action":"run_command","value":"/kingdoms manage"}}'
+REALMS = dict(file='realms', title='Side Chapter: Kingdoms of the Realm', icon='minecolonies:blockhuttownhall', side=True, group='world',
+  sub='Four NPC kingdoms: visit them, swear in, pay taxes, help in hard times, rise to nobility, defend, fight their wars or take a throne', final=None, quests=[
+  Q('realm_intro', 'Kingdoms of the Realm', 'minecolonies:blockhuttownhall',
+    ['Four kingdoms already rule parts of the world: Aldria (humans), the Dwarven Federation, the Night Dynasty and the Illager Horde',
+     'Type /kingdoms list to see how far each one is and in which direction, then set foot in any kingdom\'s land', '',
+     'Press the backslash key (\\) or click below to open the management screen: your family\'s kingdoms and MineColonies colonies', MANAGE_LINK],
+    [KA('root')], [XP(100)], [], 0, 0, 'gear'),
+  Q('realm_aldria', 'Aldria', 'minecraft:white_banner', ['Visit the Kingdom of Aldria (humans, farmland)'], [KA('visit_human_kingdom')], [COIN('bevel', 2)], ['realm_intro'], 2, -2),
+  Q('realm_dwarves', 'Under the Mountain', 'minecraft:iron_pickaxe', ['Visit the Dwarven Federation (miners and smiths, always hungry)'], [KA('visit_dwarven_federation')], [COIN('bevel', 2)], ['realm_intro'], 2, -1),
+  Q('realm_night', 'The Night Court', 'minecraft:red_banner', ['Visit the Night Dynasty (vampires; vampires and hunters are welcomed very differently)'], [KA('visit_night_dynasty')], [COIN('bevel', 2)], ['realm_intro'], 2, 1),
+  Q('realm_horde', 'Into the Horde', 'minecraft:crossbow', ['Find the camp of the Illager Horde. It takes no citizens and raids its neighbours: go armed'], [KA('visit_illager_horde')], [COIN('sprocket', 2)], ['realm_intro'], 2, 2),
+  Q('realm_citizen', 'Sworn In', 'minecraft:name_tag',
+    ['Raise your reputation with a kingdom to 50 (trade with its merchant, help it), then swear in at the notice board by its town hall',
+     'Citizens pay 8 spur of taxes per day played and get fair prices. Nobody reminds you: check what you owe and pay at a notice board (town hall or the edge of town)'],
+    [KA('citizen')], [COIN('cog', 1)], ['realm_aldria', 'realm_dwarves', 'realm_night'], 4, 0),
+  Q('realm_helper', 'A Friend in Need', 'minecraft:bread',
+    ['Kingdoms fall into food or material shortages. Hand in the goods they need at a notice board, or sell them to the merchant, while it lasts',
+     'Running events are posted on the notice boards; /kingdoms events lists them all'],
+    [KA('helped_event')], [COIN('cog', 1), XP(300)], ['realm_citizen'], 6, -1),
+  Q('realm_taxes', 'Model Citizen', 'numismatics:cog', ['Pay 7 days of taxes in full'], [KA('taxes_7')], [COIN('cog', 2)], ['realm_citizen'], 6, 1),
+  Q('realm_noble', 'Of Noble Blood', 'minecraft:golden_helmet',
+    ['With 800 reputation, 5 service points (events helped) and no tax debt, petition at the town hall notice board',
+     'Nobles pay half the tax, get 15% lower prices and a daily stipend from the treasury'],
+    [KA('noble')], [COIN('crown', 1), LV(10)], ['realm_helper', 'realm_taxes'], 8, 0, 'hexagon'),
+  Q('realm_envoy', 'Envoy', 'minecraft:paper',
+    ['Take a sealed letter from a town hall notice board to a notice board of another kingdom (one a day)',
+     'Both kingdoms like you better, and they like each other a little better too'],
+    [KA('envoy')], [COIN('cog', 1)], ['realm_intro'], 4, -2),
+  Q('realm_escort', 'Safe Roads', 'minecraft:chest',
+    ['Friendly kingdoms send caravans (pack mules and guards) along the road between their towns',
+     'Walk with one until it arrives. Robbing one instead costs 150 reputation with its owner (enemy at once) and 30 with its allies'],
+    [KA('escort_caravan')], [COIN('cog', 1), XP(200)], ['realm_envoy'], 6, -3),
+  Q('realm_defend', 'Hold the Line', 'minecraft:shield',
+    ['Hostile kingdoms raid each other. When war horns sound in a town you are in, fight the raiders off',
+     'The Illager Horde also raids player colonies near its camp, at most once every 13 days and only while someone is near'],
+    [KA('defend_raid')], [COIN('cog', 2), XP(300)], ['realm_citizen'], 6, 2),
+  Q('realm_war', 'To Victory', 'minecraft:golden_sword',
+    ['When your kingdom is at war, join its levy at a notice board and enter the enemy\'s land to fight a battle beside its soldiers',
+     'If your kingdom wins the war the levy is paid'],
+    [KA('war_victory')], [COIN('crown', 1)], ['realm_defend'], 8, 2),
+  Q('realm_conquer', 'Usurper', 'minecraft:golden_helmet',
+    ['An enemy of a kingdom who reaches its town centre lays siege: defeat 15 of its soldiers, then hold the centre for 60 seconds',
+     'The conqueror rules: sets the tax and takes a share of the income at the town hall board or from the management screen. A rebellion, a lost war or two weeks away ends the rule',
+     'Your Recruits faction is your family: every member shares its standing and rules with you', MANAGE_LINK],
+    [KA('conquer')], [COIN('crown', 2), LV(15)], ['realm_war'], 10, 2, 'hexagon'),
+ ])
+SIDES = SIDES + [REALMS]
+
 # ---- chapter groups: main story stays on top (no group), side lines are folded into groups ----
 GROUPS = [('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('kingdom', 'Kingdom (Optional)')]
 FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'
@@ -707,16 +760,27 @@ function dfCoinDrop(event, entity) {
   }
 }
 
+// Pays every player within 48 blocks in the boss's dimension.
+// level.players() can't be called from Rhino (a field named players hides it), so use the server list.
+function dfPayBossBounty(entity, boss) {
+  var dim = String(entity.level.dimension)
+  entity.server.players.forEach(p => {
+    if (String(p.level.dimension) == dim && p.distanceTo(entity) <= 48) {
+      p.give(Item.of('numismatics:' + boss[0], boss[1]))
+      p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
+    }
+  })
+}
+
 EntityEvents.death(event => {
   const entity = event.entity
   const boss = DF_BOSS_COINS[String(entity.getEncodeId())]
   if (boss) {
-    entity.level.players().forEach(p => {
-      if (p.distanceTo(entity) <= 48) {
-        p.give(Item.of('numismatics:' + boss[0], boss[1]))
-        p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
-      }
-    })
+    try {
+      dfPayBossBounty(entity, boss)
+    } catch (e) {
+      console.error(`[Dragonfall] boss bounty failed: ${e}`)
+    }
     return
   }
   try {

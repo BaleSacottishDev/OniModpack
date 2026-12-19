@@ -3,8 +3,8 @@
 สถานะ: draft
 วันที่: 2026-12-13
 ผู้ขอ: Sacottish
-branch: `claude/project-thread-17xeib` (แตกจาก `main` v0.12.5)
-เวอร์ชันเป้าหมาย: แบ่ง 3 PR (Q5) ใช้ 0.15.0 (เควส + ภาษา), 0.15.1 (รางวัล/BP), 0.15.2 (มอดใหม่) ปัจจุบัน main 0.12.5 เลข 0.12.6, 0.13.x ข้ามตามที่คนขอ (Q6) และ 0.14.0-kingdoms.* ใช้อยู่ใน dev/sacottish ต้องเช็กซ้ำก่อน build แต่ละ PR
+branch: แผนอยู่ใน `dev/sacottish` (คนขอ 2026-12-18) งาน build ทำบน branch `claude/**` ที่แตกจาก `dev/sacottish` แล้วเปิด PR เข้า `dev/sacottish` (เดิมร่างไว้บน `claude/project-thread-17xeib` จาก main 0.12.5)
+เวอร์ชันเป้าหมาย: แบ่ง 3 PR (Q5) ใช้ 0.15.0 (เควส + ภาษา), 0.15.1 (รางวัล/BP), 0.15.2 (มอดใหม่) ปัจจุบัน main 0.12.5, dev/sacottish 0.14.0-kingdoms.* เลข 0.12.6, 0.13.x ข้ามตามที่คนขอ (Q6) และ 0.14.0-kingdoms.* ใช้อยู่ใน dev/sacottish ต้องเช็กซ้ำก่อน build แต่ละ PR
 อ้างอิง: [`docsAgent/context/STUDY-20261213_ambient-odyssey.md`](../context/STUDY-20261213_ambient-odyssey.md)
 
 ## เป้าหมาย
@@ -162,6 +162,21 @@ id ของ structure/biome/entity ทุกตัวต้องผ่าน `
 - R8: ข้อความไทยต้องเขียนเองทั้งหมด (~500 เควส x 2 ภาษา) ใช้เวลามาก แบ่งทำใน PR แรก
 - R9: Lootr แตะโลกเดิม (Q10)
 - R7: ตรวจในเกมไม่ได้จาก agent: ต้องให้คนเช็กหน้าจอเควส รางวัล choice และอาวุธ/เวทใหม่ในเกม
+
+## ปรับตามผลเปรียบเทียบ 3 แพ็ก (2026-12-18)
+
+คนขอเปลี่ยนโจทย์ให้ศึกษาระบบเควสของ Ascendra และ Ambient Odyssey แล้วเทียบกับแพ็กเราก่อน ผลอยู่ที่ [`docsAgent/context/STUDY-20261218_quest-systems-compare.md`](../context/STUDY-20261218_quest-systems-compare.md) สิ่งที่เพิ่ม/เปลี่ยนในแผน (ยังเป็น draft รอคนยืนยัน Q11-Q13):
+
+- เพิ่มใน 1.1: generator จัด chapter group ตามช่วงเกม (เส้นหลัก / ต้นเกม / บอส / เวท / อาณาจักร / สำรวจ / อาหาร / ตลาด), รองรับ `progression_mode` รายบท (เส้นหลัก linear, สารบัญ/checklist flexible), รางวัลชนิด `loot`
+- เพิ่มใน 1.2: บทสารบัญของแบบ Ascendra (อาวุธ, เกราะ, curios/relic, spellbook/scroll) ไม่มีรางวัล สร้างจากรายการไอเท็ม ~200-300 ข้อ
+- ปรับเควสบอสเดิมและใหม่เป็นรูปแบบ kill + structure พร้อมคำอธิบาย "อยู่ที่ไหน ปลุกยังไง" (ใช้ข้อมูลจาก `tools/boss_guide.py`) และรางวัลกล่อง loot
+- เป้าจำนวนเควสใหม่: ~900-1,100 ข้อ ใน ~30 บท (เดิมร่างไว้ 450-550)
+- มอดเพิ่มในส่วนที่ 3D: `certain-questing-additions` 1.2.1.1 (client, อนิเมชันหน้าจอเควส)
+
+คำถามเพิ่ม:
+- Q11: เอาบทสารบัญของ/tier list แบบ Ascendra ไหม
+- Q12: เป้า ~900-1,100 เควส โอเคไหม หรือคงไว้ ~500
+- Q13: เอา Certain Questing Additions ไหม
 
 ## คำตอบจากคน (2026-12-13)
 

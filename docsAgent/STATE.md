@@ -6,22 +6,42 @@
 ## ตอนนี้
 
 - Gate ปัจจุบัน: 3 (PLAN-20261211-01 outdoor spawn testing; prior plan rows retained)
-- Active plan: PLAN-20261213-05 (draft; quest expansion, branch claude/project-thread-17xeib). PLAN-20261211-01 still testing.
-- เวอร์ชันแพ็กล่าสุดบน main: 0.11.5
-- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05
+- PLAN-20261217-02 และ -03 done: Sacottish ยืนยันผ่านในเกมบน 0.14.0-kingdoms.47 (2026-12-18). PLAN-20261214-02 (building; round A-1 kingdoms.34-35 tested, round A-2b kingdoms.37 army screen redesign pushed, CI passed, waiting for the user's in-game test with docsAgent/tester/PLAN-20261214-02_TEST-A2b.md). PR #27 (kingdoms.24-33) open into dev/sacottish, waiting for the user to merge. PLAN-20261213-04 (draft; after-phases cleanup). Handoff: docsAgent/worklog/2026-12-16.md. Older plans: see table.
+- เวอร์ชันแพ็กล่าสุดบน main: 0.12.5
+- เวอร์ชันที่จองไว้ (ทำพร้อมกันหลายคน): 0.10.10 #11, 0.10.11 #14, 0.10.12 #15, 0.10.14 #16 (merged), 0.10.15 PLAN-20261210-01 (#17), 0.11.2 #12 (อยู่บน mirror แล้ว), 0.11.3 #12, 0.11.4 PLAN-20261210-03, 0.11.5 PLAN-20261210-04, 0.12.0-0.12.4 PLAN-20261210-05, 0.14.0-kingdoms.38 PLAN-20261217-01 (รวม kingdoms.37), 0.14.0-kingdoms.41 PLAN-20261217-02 (รวม kingdoms.40), 0.14.0-mods.2 PLAN-20261217-03
+
+- แบ่งงาน (Sacottish 2026-12-19): งานระบบ = Sacottish บน `dev/sacottish`, งาน UI = yermirr บน `dev/yermirr` ดู `context/WORK-SPLIT-20261219_system-ui.md` พื้นหลังสมุดเควสและแอนิเมชันส่งต่อ yermirr แล้ว (`context/quest-backgrounds/README.md`)
 
 ## ตารางแผน
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261213-05 | ขยายเควส + รางวัล/skill point + อาวุธ/เวทจาก Ambient Odyssey | draft | claude/project-thread-17xeib | Claude | 2026-12-13 |
-| PLAN-20261211-04 | Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) + mirror จาก main เท่านั้น | testing | claude/project-thread-egzflw | Claude | 2026-12-11 |
-| PLAN-20261211-01 | Calmer outdoor spawns | testing | dev/outdoor-spawns | Codex | 2026-12-11 |
-| PLAN-20261210-04 | ลูกเต๋า Origin มีหน้าเท่าจำนวนเผ่าจริง (D56) | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
-| PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | testing | dev/animated-origin-dice | Codex | 2026-12-10 |
-| PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | testing | claude/enchant-fx | Claude | 2026-12-10 |
-| PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | testing | claude/project-thread-ncninr | Claude | 2026-12-10 |
-| PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | testing | claude/project-thread-aos6rl | Claude | 2026-12-10 |
+| PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-01 | เอาบอสใหม่เติมเนื้อเรื่อง: ฉบับ 4: สายหลัก 7 Act 64 บอส (ใหม่ 35), แบบผสมรายมิติ, ตารางขั้น T1-T14 เป็นค่าขั้นต่ำ, ระดับความยากเซิร์ฟเวอร์ 4 ระดับ, เก็บการฆ่าก่อนเวลา, ตารางขั้น T1-T10, ล็อกมิติ; เป้า 0.18.0 บน PR #29 | approved | ยังไม่มี (ต่อจาก PLAN-20261218-05) | Claude (เธรดศึกษา AO) เขียนแผน, เสนอให้เธรดเควส build |
+| PLAN-20261218-03 | พื้นหลังสมุดเควสรายบท (shader ของ Certain Questing Additions) | approved | ยังไม่มี (ต่อจาก PR 29) | Claude | 2026-12-18 |
+| PLAN-20261217-03 | อัปเดต Relics 0.10 → 0.12 (beta) + Reliquified ISS (ประเมินผลกระทบ) | done | claude/project-thread-71k8qv | Claude | 2026-12-17 |
+| PLAN-20261217-02 | เพิ่มมอดชุด ★ จาก Ambient Odyssey 14 มอด + dep 4 + Create addon 4 + CQA + Epic Knights Addon + อัปเดตย่อย 14 มอด (ไม่เอา Lootr) | done | claude/project-thread-71k8qv | Claude | 2026-12-18 |
+| PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point + อาวุธ/เวทจาก Ambient Odyssey | draft | dev/sacottish (build บน claude/**) | Claude | 2026-12-18 |
+| PLAN-20261217-01 | เพิ่มมอดกล่องเก็บของ Sophisticated Storage (+ Create Integration) | built | claude/project-thread-nff09x | Claude | 2026-12-17 |
+| PLAN-20261211-06 | FPS ในเมืองอาณาจักร (ปิดป้าย claim ของ Recruits, ลดภาระ NPC) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
+| PLAN-20261211-05 | NPC Kingdoms add-on เฟส 2 (เศรษฐกิจและการปกครอง) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
+| PLAN-20261212-01 | NPC Kingdoms add-on เฟส 3 (raid การทูต สงคราม) | done | claude/project-thread-517jou | Claude | 2026-12-12 |
+| PLAN-20261213-01 | เตรียมพื้นที่เมืองแบบใหม่: เลี่ยงสิ่งปลูกสร้าง เคลียร์และเกลี่ยพื้นทั้งเขตสร้าง | done | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261213-04 | งานเก็บหลังจบทุกเฟส (dev/sacottish) | building | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261214-02 | งานต่อ: เสบียงทหาร คลังเสบียง กล่องเก็บของ Epic Knights Addon | building | claude/project-thread-517jou | Claude | 2026-12-14 |
+| PLAN-20261214-01 | แก้บั๊กเล็ก NPC Kingdoms ก่อน merge | done | claude/project-thread-517jou | Claude | 2026-12-14 |
+| PLAN-20261213-03 | ถนนเข้าตึก ไฟในเมือง อุดช่องกำแพง | done | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261213-02 | NPC Kingdoms เฟส 4: ตระกูล = faction, หน้าจอบริหาร, การเติบโต 5 ขั้น | done | claude/project-thread-517jou | Claude | 2026-12-13 |
+| PLAN-20261212-02 | บอร์ดประกาศอาณาจักร: โมเดลใหม่ + UI กระดานติดใบประกาศ | done | claude/project-thread-517jou | Claude | 2026-12-12 |
+| PLAN-20261211-03 | NPC Kingdoms add-on เฟส 1 (รากฐาน) | done | claude/project-thread-517jou | Claude | 2026-12-11 |
+| PLAN-20261211-04 | Branch ต่อผู้พัฒนา (dev/sacottish, dev/yermirr) + mirror จาก main เท่านั้น | done | claude/project-thread-egzflw | Claude | 2026-12-11 |
+| PLAN-20261211-01 | Calmer outdoor spawns | done | dev/outdoor-spawns | Codex | 2026-12-11 |
+| PLAN-20261210-04 | ลูกเต๋า Origin มีหน้าเท่าจำนวนเผ่าจริง (D56) | done | claude/project-thread-ncninr | Claude | 2026-12-10 |
+| PLAN-20261210-02 | PR #12 integration, complete random pools, asset size | done | dev/animated-origin-dice | Codex | 2026-12-10 |
+| PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | done | claude/enchant-fx | Claude | 2026-12-10 |
+| PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | done | claude/project-thread-ncninr | Claude | 2026-12-10 |
+| PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | done | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 | PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
@@ -36,6 +56,8 @@
 
 | วันที่ | สรุป |
 |---|---|
+| 2026-12-11 | PLAN-20261211-06 done: kingdoms.6 ปิดป้าย claim ของ Recruits + ลดภาระ NPC, FPS ในเมืองบนเครื่องเพื่อน 17-20 → ~50 |
+| 2026-12-11 | NPC Kingdoms เฟส 1 จบ (PLAN-20261211-03 done, 0.14.0-kingdoms.5, PR #23 → dev/sacottish); เริ่มวางแผนเฟส 2 (PLAN-20261211-05) |
 | 2026-12-11 | สร้าง branch รวมงาน `dev/sacottish` และ `dev/yermirr` จาก main v0.12.5; PLAN-20261211-04 (draft) |
 | 2026-12-10 | ตั้ง workflow แบบ gate (`.claude/commands/`, `docsAgent/`, `tools/agent_check.sh`) |
 
@@ -44,3 +66,5 @@ PR #12 reserves v0.11.3. User approved PLAN-20261210-02 including Java companion
 Version reservation: 0.12.5 for PLAN-20261211-01 (testing; verify concurrent reservations before build).
 
 2026-12-11: PLAN-20261211-01, v0.12.5, draft PR #21. Offline checks + build/server/client CI passed; local game updated with backups. Human day/night balance test pending; plan remains testing.
+
+Version reservation: 0.14.0 for PLAN-20261211-03 and its later phases (test pre-releases `0.14.0-kingdoms.N` from claude/project-thread-517jou, never published to the server mirror).

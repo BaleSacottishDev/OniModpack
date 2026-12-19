@@ -34,6 +34,9 @@ if [ "$WHAT" = client ] || [ "$WHAT" = all ]; then
     fname="$(grep -E '^filename = ' "$meta" | head -n1 | sed -E 's/^filename = "(.*)"/\1/')"
     curl -fsSL -o "$CFP/mods/$fname" "$url" && rm "$meta"
   done
+  # resourcepacks/*.pw.toml from Modrinth would be downloaded INTO the zip by curseforge export; the Mine Cells
+  # original jar is All Rights Reserved, so CurseForge app users add it themselves (docs/INSTALL notes)
+  rm -f "$CFP"/resourcepacks/minecells.pw.toml
   (cd "$CFP" && "$PACKWIZ" refresh >/dev/null && "$PACKWIZ" curseforge detect && "$PACKWIZ" refresh >/dev/null)
   echo "CurseForge pack: $(grep -l '^\[update.curseforge\]' "$CFP"/mods/*.pw.toml | wc -l) mods linked to CurseForge, $(ls "$CFP"/mods/*.jar 2>/dev/null | wc -l) jars bundled"
   (cd "$CFP" && "$PACKWIZ" curseforge export -s client -o "$OUT/$NAME-$VER-curseforge.zip")

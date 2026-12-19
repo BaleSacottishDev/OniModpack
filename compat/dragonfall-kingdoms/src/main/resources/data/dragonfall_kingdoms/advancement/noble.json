@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancements.dragonfall_kingdoms.noble.title"
+    },
+    "description": {
+      "translate": "advancements.dragonfall_kingdoms.noble.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "dragonfall_kingdoms:root"
+}

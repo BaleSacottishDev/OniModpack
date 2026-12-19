@@ -24,5 +24,11 @@ type="required"
 versionRange="[2.2.44,2.2.45)"
 ordering="AFTER"
 side="BOTH"
+[[dependencies.dragonfall_dice]]
+modId="citadel"
+type="required"
+versionRange="[2.7.0,)"
+ordering="NONE"
+side="BOTH"
 [[mixins]]
 config="dragonfall_dice.mixins.json"

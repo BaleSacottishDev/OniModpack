@@ -1,0 +1,13 @@
+name = "Create Aeronautics: Landing Legs"
+filename = "legworks-1.0.0+mc1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c07375631bc05c3779600839db9359bd15cb20f4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9108516
+project-id = 1735173

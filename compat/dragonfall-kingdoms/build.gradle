@@ -1,0 +1,33 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+// the jar keeps a fixed name so CI replaces it in pack/mods/ without leaving old copies
+version = '0.1.0'
+group = 'dev.dragonfall'
+base { archivesName = 'dragonfall_kingdoms' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.268'
+    runs {
+        client { client(); gameDirectory = file('run') }
+        server { server(); programArgument '--nogui'; gameDirectory = file('server-run') }
+    }
+    mods { dragonfall_kingdoms { sourceSet sourceSets.main } }
+}
+repositories {
+    mavenCentral()
+    maven { url = 'https://api.modrinth.com/maven' }
+    // MineColonies and Structurize are published on CurseForge only
+    maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+}
+dependencies {
+    // all optional at runtime except Structurize/MineColonies (declared in neoforge.mods.toml)
+    compileOnly 'curse.maven:structurize-298744:9680037'
+    compileOnly 'curse.maven:blockui-522992:7541336'      // com.ldtteam.common, needed by Structurize's Blueprint
+    compileOnly 'curse.maven:minecolonies-245506:9624268'
+    compileOnly 'maven.modrinth:WOg9lm4u:IYZdzeH9'   // Villager Recruits 1.15.2
+    compileOnly 'maven.modrinth:jVZ0F1wn:8KCSZKt6'   // Vampirism 1.10.13
+    compileOnly 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'   // Neo Origins 2.2.44
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
