@@ -316,6 +316,15 @@
 - ชื่อกลุ่มห้ามใช้ "Realms" เพราะชนกับบท "Kingdoms of the Realm" (ไฟล์ `realms`) จึงใช้ "Hidden Dimensions"
 - ตัวเลือกลำดับล็อกมิติอีกแบบ (ของเธรดเควส) สำหรับ Q3: Bumblezone เปิดอิสระ; Mine Cells กับ NeoPasterDream หลัง Act 2; Eternal Starlight กับ The Abyss หลัง Act 3; Astral Dimension กับ Remnants หลัง Act 4
 
+หมายเหตุเพิ่มเรื่อง 7 Act (เธรดเควส 2026-12-19 12:24):
+
+- id ของเควสมาจาก key ของเควส จึงย้ายเควสข้ามไฟล์บทได้; id ของบทมาจากชื่อไฟล์ ให้คงไฟล์เดิม 5 ไฟล์ (`act1_wanderer`, `act2_wilds`, `act3_depths`, `act4_fire_sky`, `boss_hunt`) ไว้กับ Act ที่ได้เควสส่วนใหญ่ และเพิ่มไฟล์ใหม่ 2 ไฟล์สำหรับ Act ที่แยกออก
+- key `act1_done` ถึง `act4_done` และ `slayer` ถูกใช้เป็นประตูทั่วสมุด (bounty, ตลาด, คลังอาวุธ, สาย vampire/hunter, ล็อก Nether กับอวกาศ, The End) ให้คง key เดิมและความหมายให้ใกล้เดิมที่สุด Act ใหม่ใช้ key ใหม่ (เช่น `act5_done`, `act6_done`) ตารางสุดท้ายต้องระบุว่า key เดิมแต่ละตัวจบ Act ไหน โลกที่ผ่าน `act4_done` ไปแล้วอาจได้ The End เปิดก่อนเวลา (คนยืนยันว่ามีแค่โลกทดสอบ)
+- Nether ย้ายจาก `act3_done` ไปหลังจบ Act 4: bounty และของในตลาดที่อิง `act3_done` (Blaze, Wither Skeleton, Ghast, netherite template) ต้องย้ายตามประตู Nether ใหม่
+- id ของรางวัลเรียงตามตำแหน่งในเควส ให้เพิ่มรางวัลต่อท้ายเควสเดิมเท่านั้น
+- ที่ต้องแก้ตามจำนวน Act: `dragonfall_acts.js` (generated), ป้าย READY, กลุ่มต้น/กลาง/เลทเกม, `COIN_ACTS`, ชื่อไทยใน `quest_text_th.py`, การอ้าง Act ใน boss_guide, `docs/THEME.md`
+- เมื่อคนตอบ Q12 ถึง Q14 แล้ว ส่งตารางรายบอสพร้อม key ประตูให้เธรดเควส
+
 ## Tasks
 
 - [ ] T1: **วัดและยืนยันข้อมูลบอสทุกตัว** ให้ server smoke test พิมพ์ `[Dragonfall] boss <id> hp=<..> atk=<..> armor=<..>` จากค่าเริ่มต้นของ entity (สคริปต์ชั่วคราวหรือส่วนใน `tools/gen_selfcheck.py`); เปิด jar และไฟล์ worldgen ยืนยัน id, ที่อยู่, วิธีเข้ามิติ, วิธีเรียกบอส และเงื่อนไขลำดับของมอด; สรุปใน `docsAgent/context/` แล้วปรับตารางถ้าไม่ตรง
