@@ -1,0 +1,139 @@
+{
+  "tier": 1,
+  "near": [
+    "farmer",
+    "horticulture"
+  ],
+  "skins": [
+    "farmer%s1"
+  ],
+  "trades": [
+    {
+      "item": "minecraft:wheat_seeds",
+      "count": 16,
+      "price": 4
+    },
+    {
+      "item": "minecraft:beetroot_seeds",
+      "count": 16,
+      "price": 4
+    },
+    {
+      "item": "minecraft:pumpkin_seeds",
+      "count": 8,
+      "price": 8
+    },
+    {
+      "item": "minecraft:melon_seeds",
+      "count": 8,
+      "price": 8
+    },
+    {
+      "item": "minecraft:carrot",
+      "count": 8,
+      "price": 8,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:potato",
+      "count": 8,
+      "price": 8,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "count": 16,
+      "price": 12
+    },
+    {
+      "item": "farmersdelight:tomato_seeds",
+      "count": 4,
+      "price": 8
+    },
+    {
+      "item": "farmersdelight:cabbage_seeds",
+      "count": 4,
+      "price": 8
+    },
+    {
+      "item": "farmersdelight:rice",
+      "count": 4,
+      "price": 8
+    },
+    {
+      "item": "farmersdelight:onion",
+      "count": 4,
+      "price": 8
+    },
+    {
+      "item": "farmersdelight:organic_compost",
+      "count": 4,
+      "price": 24
+    },
+    {
+      "item": "farmersdelight:rich_soil",
+      "count": 8,
+      "price": 32
+    },
+    {
+      "item": "minecraft:torchflower_seeds",
+      "count": 2,
+      "price": 48,
+      "items": [
+        "minecraft:torchflower_seeds",
+        "minecraft:pitcher_pod",
+        "minecraft:glow_berries"
+      ],
+      "rare": 0.25
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 32,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:carrot",
+      "count": 32,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:potato",
+      "count": 32,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:beetroot",
+      "count": 32,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:pumpkin",
+      "count": 8,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:melon_slice",
+      "count": 32,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:sugar_cane",
+      "count": 32,
+      "price": 8,
+      "type": "sell",
+      "tag": "material"
+    }
+  ]
+}

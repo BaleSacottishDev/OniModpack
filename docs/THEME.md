@@ -88,19 +88,29 @@
 
 ## เส้นทางเควส (v0.8.0): ผจญภัยเป็นหลัก + อาณาจักรเป็นเควสเสริม (FTB Quests, 168 เควส)
 
-**เส้นทางหลัก = 6 องก์ผจญภัยและปราบบอส** แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
+**เส้นทางหลัก = 7 องก์ผจญภัยและปราบบอส** (v0.18.0, เดิม 5 องก์) แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
 
-| องก์ | ธีม | บอส/เป้าหมายหลัก |
-|---|---|---|
-| 1. The Wanderer | เลือกเผ่า, เข้ากิลด์นักล่า, Explorer's Compass, ดันเจี้ยนแรก | Supreme Bonescaller, Mutant Zombie, Ferrous Wroughtnaut |
-| 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | Umvuthi, Frostmaw, Skor the Yeti, Sirok the Sandworm, Kraken, Captain Cornelia, Night Lich |
-| 3. The Deep Below | เมืองคนแคระ (Dwarf's Tyranny), Undergarden, Deep Dark, Otherside | Skeleton Dwarf King, Forgotten Guardian, Warden, Stalker, Void Blossom, Maledictus |
-| 4. Fire and Sky | Aether และ Nether | Slider, Valkyrie Queen, Sun Spirit, Eye of the Storm, Ignis, Helvar, Ashlord, Wither |
-| 5. The Dragon Hunt | Ice and Fire | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
-| 6. The End of Days | บอสสุดท้าย | Harbinger, Leviathan, Scylla, Ender Dragon, Ender Guardian, Lord Pumpkinhead, Dark Doppelganger |
+แต่ละองก์เป็นเส้นเดียว: บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า บอสเสริมเป็นเควสข้างไม่บังคับ บอสทุกตัวมีขั้น T1-T14 (องก์ละ 2 ขั้น) ที่กำหนดเลือด พลังโจมตี และเกราะขั้นต่ำ (ดู `docs/BOSS_SCALING.md`) ตารางบอสกลางอยู่ใน `tools/boss_table.py` และลำดับเควสอยู่ใน `tools/quest_linear.py` ตัว generator ตรวจให้ว่าไม่มีบอสซ้ำ ขั้นไม่ย้อนลง และมิติของบอสเปิดก่อนถึงบอส
+
+- สมุดเควสแบ่งหัวกลุ่ม ต้นเกม (องก์ 1-2) / กลางเกม (องก์ 3-5) / เลทเกม (องก์ 6-7 + ล่ามังกร)
+- บอสที่ฆ่าก่อนเควสเปิดยังนับ (เควสฆ่าบอสใช้โหมด Flexible) และตอนตีบอสครั้งแรกเกมบอกว่าบอสอยู่องก์ไหน
+- มิติใหม่เปิดด้วยเควส "Gate" ในองก์ของมัน: Mine Cells (องก์ 1), The Abyss (องก์ 3), Eternal Starlight และ NeoPasterDream (องก์ 4), Astral Dimension (องก์ 5); Bumblezone ไม่ล็อก
+- The Abyss และ Astral Dimension แบ่งเป็น 2 ภาค มีเควส "กลับไป" ในองก์หลัง
+- การล่ามังกรเป็นบทไม่บังคับที่เปิดตั้งแต่เริ่มเกม
+
+| องก์ | ธีม | ขั้น | บอสบนสายหลัก (ตามลำดับ) |
+|---|---|---|---|
+| 1. The Wanderer | เลือกเผ่า, กิลด์นักล่า, Explorer's Compass, ดันเจี้ยนแรก, Mine Cells | T1-T2 | Supreme Bonescaller, Mutant Zombie, Beheaded Knight, Resurrected Knight, The Dead King, Conjunctivius, The Concierge, Ferrous Wroughtnaut |
+| 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | T3-T4 | Overgrown Colossus, Umvuthi, Frostbitten Golem, Frostmaw, Skor, the Yeti, Dune Sentinel, Sirok, the Sandworm, Nerakyss, the Kraken |
+| 3. The Deep Below | เมืองคนแคระ, Undergarden, Deep Dark, Otherside, The Abyss ภาค 1 | T5-T6 | Skeleton Dwarf King, Possessed Paladin, Forgotten Guardian, Void Blossom, Sculksaur, Warden, Stalker, Last of Deepslate, Elder, The Roka, Crystal Golem |
+| 4. Skies and Stars | Aether, Eternal Starlight, NeoPasterDream | T7-T8 | Slider, Valkyrie Queen, Sun Spirit, Cumulonimbus, The Gatekeeper, Starlight Golem, Lunar Monstrosity, Black Beetle Mother, Touch of Aaroncos |
+| 5. The Burning Depths | Nether, Astral Dimension ภาค 1 | T9-T10 | Withered Abomination, Helvar, the Underworld Knight, Ashlord, the Infernal Dragon, Netherite Monstrosity, Gauntlet, Ignited Revenant, Ignis, Void Titan, Void Visage |
+| 6. The Gathering Dark | บอสปลายเกมบนโลกปกติ, Astral Dimension ภาค 2 | T11-T12 | Lord Pumpkinhead, Dark Doppelganger, The Harbinger, The Leviathan, Scylla, Maledictus, Tower of Malice, Anomal, Void Giant |
+| 7. The End of Days | Remnants, The Abyss ภาค 2, The End | T13-T14 | Gravebound Warden, Ossukage, The Forgotten Watcher, Hollow Sovereign, Nightblade, Ender Dragon, Endstone Golem, Ender Golem, Ender Guardian, The Obliterator |
+| (ไม่บังคับ) The Dragon Hunt | Ice and Fire | | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
 
 **เควสเสริม (ไม่บังคับ)**
-- **Kingdom 1–7**: สายสร้างอาณาจักรเดิม (MineColonies → Create → ทองเหลือง/เวท → รถไฟ → เรือเหาะ → ไฟฟ้า → อวกาศ) ยังต่อกันเป็นสายของตัวเอง เปิดได้ตั้งแต่จบเควสแรก
+- **สายสร้าง (v0.17.0)**: 7 บท บทละระบบ แบบกลุ่ม Tech ของ Ascendra: อาณาจักร 2 บท (MineColonies สร้างเมือง, กองทัพและการปกครอง) และเทคโนโลยี 5 บท (Create พื้นฐาน, ทองเหลือง/ไอน้ำ/รถไฟ, เรือเหาะ, ไฟฟ้าและน้ำมัน, อวกาศ) ทุกบทเปิดตั้งแต่เริ่มเกมและไม่ล็อกกัน จะสร้างเมืองอย่างเดียวหรือโรงงานอย่างเดียวก็ได้ (โครงอยู่ใน `tools/quest_building.py`)
 - **Races and Factions** และ **Armory, Magic and Companions**: ตอนนี้ปลดล็อกตามองก์ผจญภัยแทนระดับ Town Hall
 
 ID ของเควสเดิมยังเหมือนเดิม ความคืบหน้าในเซฟเก่าจึงไม่หาย
@@ -119,10 +129,9 @@ ID ของเควสเดิมยังเหมือนเดิม ค�
 
 - **Blessing (พร)** (v0.12.0, องก์ 1 ต่อจากเลือกเผ่า): หลังเลือกเผ่าและ Class แล้ว Neo Origins ถามชั้นที่ 3 คือ Blessing 10 แบบ: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest, Fortune เลือกเองต่อคน (ไม่ผูกทีม) ได้ของเริ่มเกมและต้นไม้สกิลของพรนั้น (Pufferfish's Skills, ต้นละ 2–3 สายย่อย) ทุก Class เลือกพรไหนก็ได้ แต่ถ้า Class (หรือเผ่าสายเวท สำหรับ Arcana) ตรงกับพร จะได้ Sigil ที่เปิดสกิล Mastery ปลายแต่ละสาย เปลี่ยนพรด้วย Orb of Origin ได้ แต่ต้นไม้เดิมรีเซ็ต ข้อมูลทั้งหมดสร้างจาก `tools/gen_blessings.py` ส่วนการปลด/ล็อกต้นไม้อยู่ใน `kubejs/server_scripts/dragonfall_blessings.js` (Default Skill Trees ที่มี Combat/Mining ถูกเอาออก)
 - **เหรียญ** (Create: Numismatics): ทุกเควสให้เหรียญ (XP → Bevel, เลเวล → Cog, จบองก์ → Crown) บอสเนื้อเรื่องหลักจ่าย Cog/Crown ให้ผู้เล่นในระยะ 48 บล็อก มอนทั่วไปมีโอกาส 15% ดรอป Spur แลกเหรียญขึ้นลงได้ในโต๊ะคราฟต์ (`dragonfall_coins.js`)
-- **กระดานค่าหัว** (Bounty Board) เควสล่ามอน/ส่งของ ทำซ้ำได้ ได้เหรียญ ค่าหัวใหม่ปลดล็อกตามองก์
-- **ตลาด** (Market) เอาเหรียญแลกของ (ทำซ้ำได้): อาหาร, เข็มทิศ, Waystone, Upgrade Orb, Orb of Origin, Totem ฯลฯ
+- **กระดานค่าหัวและตลาด**: เอาออกจากสมุดเควสใน v0.18.0 การซื้อขายและงานค่าหัวย้ายไปอยู่กับพ่อค้าและกระดานประกาศของอาณาจักร NPC (addon kingdoms)
 - **แต้มสกิล** (Pufferfish's Skills): ต้นไม้ของพรได้ XP จากการเล่นตามพร (ฆ่าประชิด, ยิง, เวท, ฮีล, ขุดแร่, ทำอาหาร ฯลฯ) 1 แต้มต่อเลเวล เพดาน 25 เลเวล และเควสต์ให้แต้มเพิ่มในต้นของพรตัวเอง: รับพร +1, บอสหลัก (รางวัลเลเวล 10+) +1, จบองก์ +3, จบยุคอาณาจักร +1 (`function dragonfall:blessing_point_<n>`)
-- **ล็อกมิติ** (`dragonfall_dimension_lock.js`): Undergarden/Otherside เปิดหลังจบองก์ 2, Nether/Aether หลังจบองก์ 3, อวกาศ (Creating Space) หลังจบองก์ 4, The End หลังจบองก์ 5 เช็กจากความคืบหน้าเควสของทีมโดยตรง (เซฟเก่าที่ผ่านองก์ไปแล้วเข้าได้เลย) ผู้เล่น creative ไม่โดนล็อก
+- **ล็อกมิติ** (`dragonfall_dimension_lock.js`, v0.18.0): Mine Cells เปิดด้วยเควส Gate ในองก์ 1; Undergarden/Otherside หลังจบองก์ 2; The Abyss ด้วย Gate ในองก์ 3; Aether หลังจบองก์ 3; Eternal Starlight และ NeoPasterDream ด้วย Gate ในองก์ 4; Nether และอวกาศ (Creating Space) หลังจบองก์ 4; Astral Dimension ด้วย Gate ในองก์ 5; The End และ Remnants หลังจบองก์ 6 เช็กจากความคืบหน้าเควสของทีมโดยตรง (เซฟเก่าที่ผ่านองก์ไปแล้วเข้าได้เลย) ผู้เล่น creative ไม่โดนล็อก
 - ย้าย Wildfire (อยู่ใน Nether) ไปองก์ 4 และ Obsidilith (อยู่ใน The End) ไปองก์ 6; Void Blossom ไม่ต้องรอ Obsidilith แล้ว
-- หมวดในสมุดเควส: เนื้อเรื่องหลักอยู่บนสุด ส่วนเสริมแยกเป็นกลุ่ม "Bounties and Market", "Races, Armory and Magic", "Kingdom (Optional)"
+- หมวดในสมุดเควส: เนื้อเรื่องหลักอยู่บนสุด ส่วนเสริมแยกเป็นกลุ่ม "Races, Armory and Magic" และสายสร้าง (กลุ่ม "Bounties and Market" ถูกเอาออกใน v0.18.0)
 - รางวัลใหม่ต่อท้ายรางวัลเดิมเสมอ ID เดิมไม่เปลี่ยน เซฟเก่ากดรับเหรียญ/แต้มสกิลย้อนหลังของเควสที่ทำไปแล้วได้

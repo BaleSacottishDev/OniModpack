@@ -434,6 +434,32 @@ public final class Economy {
         p.getInventory().setChanged();
     }
 
+    /** Takes a price in spurs from the player's coins (gives change). False when they don't have enough. */
+    public static boolean spend(ServerPlayer p, long price) {
+        long have = coinsIn(p);
+        if (have < price) return false;
+        removeCoins(p);
+        giveCoins(p, have - price);
+        return true;
+    }
+
+    /** "1 Cog 2 Bevel" for a price in spurs. */
+    public static Component coinsText(long spurs) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        boolean first = true;
+        for (String[] c : KingdomNpc.COINS) {
+            Item it = KingdomNpc.coin(c[0]);
+            long v = Long.parseLong(c[1]);
+            long n = spurs / v;
+            if (n <= 0 || it == null) continue;
+            spurs -= n * v;
+            if (!first) out.append(" ");
+            out.append(n + " ").append(it.getDescription());
+            first = false;
+        }
+        return first ? Component.literal("0") : out;
+    }
+
     /** Gives spurs as the largest coins, dropping what does not fit. */
     public static void giveCoins(ServerPlayer p, long spurs) {
         for (String[] c : KingdomNpc.COINS) {

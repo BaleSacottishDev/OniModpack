@@ -89,3 +89,9 @@ v0.14.0-kingdoms.57 Mine Cells original assets jar in resourcepacks (link only)
 v0.14.0-kingdoms.58 Mine Cells original assets 2.0.4 (the version tested by hand)
 v0.14.0-kingdoms.59 Kings & Monsters (Ogre King boss)
 v0.14.0-kingdoms.64 Dragonfall Fixes mod: Soul Elytra boost in Elytra Slot
+v0.18.0 quest book: 7 Acts, new bosses on the main path, boss tiers and server difficulty (PLAN-20261219-01)
+v0.18.1 quest ids: clear the top bit so FTB Quests can read them (names, groups, dependencies)
+v0.18.2 Ogre King (Kings & Monsters) as an optional Act 2 boss quest
+v0.18.3 merge dev/sacottish kingdoms.64 (Dragonfall Fixes mod) into the quest book branch
+v0.14.0-kingdoms.60 town NPC roles (lord, food, farmer, rancher, smith, jeweler, captain, wizard), Recruits patrols off
+v0.18.4 combined test build: quests 0.18.3 + town NPC roles (kingdoms.60-63)
