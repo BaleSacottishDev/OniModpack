@@ -35,10 +35,11 @@ public record KingdomDef(
         List<Trade> trades,
         String factionName,
         Eco eco,
-        Map<String, Integer> relations) {
+        Map<String, Integer> relations,
+        Map<String, Integer> npcs) {
 
-    /** A shop line. price is in Numismatics spurs; buy = the kingdom sells to the player. */
-    public record Trade(ResourceLocation item, int count, int price, boolean buy, String tag) {}
+    /** A shop line. price is in Numismatics spurs; buy = the kingdom sells to the player; npc = the town role that sells it (empty: by tag). */
+    public record Trade(ResourceLocation item, int count, int price, boolean buy, String tag, String npc) {}
 
     /**
      * Daily economy numbers (phase 2). Amounts are stock units per 100 people (food, materials) or spurs.
@@ -89,12 +90,16 @@ public record KingdomDef(
         Map<String, Integer> rel = new LinkedHashMap<>();
         JsonObject rl = GsonHelper.getAsJsonObject(o, "relations", new JsonObject());
         for (var e : rl.entrySet()) rel.put(e.getKey(), e.getValue().getAsInt());
+        // town NPC roles: role -> town tier that unlocks it, -1 = this kingdom has none (default: the role's shop file)
+        Map<String, Integer> npcs = new LinkedHashMap<>();
+        JsonObject nr = GsonHelper.getAsJsonObject(o, "npcs", new JsonObject());
+        for (var e : nr.entrySet()) npcs.put(e.getKey(), e.getValue().getAsInt());
         List<Trade> trades = new ArrayList<>();
         for (JsonElement e : GsonHelper.getAsJsonArray(o, "trades", new JsonArray())) {
             JsonObject t = e.getAsJsonObject();
             trades.add(new Trade(ResourceLocation.parse(GsonHelper.getAsString(t, "item")), GsonHelper.getAsInt(t, "count", 1),
                     GsonHelper.getAsInt(t, "price"), "buy".equals(GsonHelper.getAsString(t, "type", "buy")),
-                    GsonHelper.getAsString(t, "tag", "goods")));
+                    GsonHelper.getAsString(t, "tag", "goods"), GsonHelper.getAsString(t, "npc", "")));
         }
         return new KingdomDef(id,
                 GsonHelper.getAsInt(o, "order", 0),
@@ -114,6 +119,6 @@ public record KingdomDef(
                 origin, vamp, buildings, trades,
                 GsonHelper.getAsString(o, "faction_name", id),
                 Eco.parse(GsonHelper.getAsJsonObject(o, "economy", new JsonObject())),
-                rel);
+                rel, npcs);
     }
 }

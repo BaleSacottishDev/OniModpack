@@ -1,0 +1,106 @@
+{
+  "tier": 1,
+  "near": [
+    "baker",
+    "tavern",
+    "citysquare",
+    "towncenter"
+  ],
+  "skins": [
+    "cook%s1",
+    "baker%s1"
+  ],
+  "trades": [
+    {
+      "item": "minecraft:bread",
+      "count": 16,
+      "price": 16,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 8,
+      "price": 12,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:baked_potato",
+      "count": 16,
+      "price": 12,
+      "tag": "food"
+    },
+    {
+      "item": "farmersdelight:beef_stew",
+      "count": 2,
+      "price": 12,
+      "tag": "food"
+    },
+    {
+      "item": "farmersdelight:vegetable_soup",
+      "count": 2,
+      "price": 12,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 64,
+      "price": 16
+    },
+    {
+      "item": "minecraft:arrow",
+      "count": 64,
+      "price": 24
+    },
+    {
+      "item": "minecraft:name_tag",
+      "count": 1,
+      "price": 32
+    },
+    {
+      "item": "minecraft:saddle",
+      "count": 1,
+      "price": 32
+    },
+    {
+      "item": "minecraft:rabbit_stew",
+      "count": 4,
+      "price": 32,
+      "tag": "food",
+      "rare": 0.3
+    },
+    {
+      "item": "farmersdelight:shepherds_pie",
+      "count": 1,
+      "price": 48,
+      "items": [
+        "farmersdelight:shepherds_pie",
+        "farmersdelight:honey_glazed_ham",
+        "farmersdelight:roast_chicken"
+      ],
+      "tag": "food",
+      "rare": 0.3,
+      "min": "friendly"
+    },
+    {
+      "item": "minecraft:bread",
+      "count": 16,
+      "price": 10,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 16,
+      "price": 10,
+      "type": "sell",
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:cooked_chicken",
+      "count": 16,
+      "price": 8,
+      "type": "sell",
+      "tag": "food"
+    }
+  ]
+}

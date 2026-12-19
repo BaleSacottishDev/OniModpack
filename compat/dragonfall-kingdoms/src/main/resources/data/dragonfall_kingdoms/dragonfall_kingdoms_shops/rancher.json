@@ -1,0 +1,117 @@
+{
+  "tier": 2,
+  "near": [
+    "farmer",
+    "pond",
+    "bigwell"
+  ],
+  "skins": [
+    "cowfarmer%s1"
+  ],
+  "trades": [
+    {
+      "item": "minecraft:rabbit_foot",
+      "count": 1,
+      "price": 64
+    },
+    {
+      "item": "minecraft:rabbit_stew",
+      "count": 2,
+      "price": 24,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:lead",
+      "count": 2,
+      "price": 16
+    },
+    {
+      "item": "minecraft:saddle",
+      "count": 1,
+      "price": 32
+    },
+    {
+      "item": "minecraft:iron_horse_armor",
+      "count": 1,
+      "price": 96
+    },
+    {
+      "item": "minecraft:golden_horse_armor",
+      "count": 1,
+      "price": 160
+    },
+    {
+      "item": "minecraft:diamond_horse_armor",
+      "count": 1,
+      "price": 384,
+      "min": "friendly"
+    },
+    {
+      "item": "iceandfire:dragon_meal",
+      "count": 4,
+      "price": 64
+    },
+    {
+      "item": "minecraft:egg",
+      "count": 16,
+      "price": 8,
+      "tag": "food"
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 16,
+      "price": 8,
+      "tag": "food"
+    },
+    {
+      "item": "iceandfire:hippogryph_egg",
+      "count": 1,
+      "price": 1024,
+      "rare": 0.1,
+      "min": "friendly"
+    },
+    {
+      "item": "iceandfire:dragonegg_red",
+      "count": 1,
+      "price": 4096,
+      "items": [
+        "iceandfire:dragonegg_amethyst",
+        "iceandfire:dragonegg_black",
+        "iceandfire:dragonegg_blue",
+        "iceandfire:dragonegg_bronze",
+        "iceandfire:dragonegg_copper",
+        "iceandfire:dragonegg_electric",
+        "iceandfire:dragonegg_gray",
+        "iceandfire:dragonegg_green",
+        "iceandfire:dragonegg_red",
+        "iceandfire:dragonegg_sapphire",
+        "iceandfire:dragonegg_silver",
+        "iceandfire:dragonegg_white"
+      ],
+      "rare": 0.03,
+      "weekly": true,
+      "min": "citizen"
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 8,
+      "price": 16,
+      "type": "sell",
+      "tag": "material"
+    },
+    {
+      "item": "minecraft:white_wool",
+      "count": 16,
+      "price": 8,
+      "type": "sell",
+      "tag": "material"
+    },
+    {
+      "item": "minecraft:feather",
+      "count": 16,
+      "price": 8,
+      "type": "sell",
+      "tag": "material"
+    }
+  ]
+}

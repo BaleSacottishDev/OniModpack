@@ -319,6 +319,11 @@ final class RecruitsCompat {
         cm.broadcastClaimsToAll(level);
     }
 
+    static boolean hireFor(Mob mob, net.minecraft.world.entity.player.Player p) {
+        if (!(mob instanceof AbstractRecruitEntity r)) return false;
+        return r.hire(p, null, true);
+    }
+
     /** Joins a freshly spawned recruit to the kingdom's faction. */
     static boolean enlist(ServerLevel level, Mob mob, KingdomDef def) {
         if (!(mob instanceof AbstractRecruitEntity r)) return false;

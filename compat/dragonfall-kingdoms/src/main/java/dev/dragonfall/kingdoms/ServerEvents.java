@@ -41,6 +41,7 @@ public final class ServerEvents {
     @SubscribeEvent
     public static void onReload(AddReloadListenerEvent e) {
         e.addListener(new KingdomDefs());
+        e.addListener(new Shops());
     }
 
     @SubscribeEvent
@@ -54,6 +55,11 @@ public final class ServerEvents {
 
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent e) {
+        try {
+            Shops.check(e.getServer());
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: town shop check failed: {}", ex.toString());
+        }
         MinecraftServer server = e.getServer();
         if (!siegeHooked) {
             siegeHooked = true;
@@ -455,6 +461,7 @@ public final class ServerEvents {
                 if (dead.getTags().contains(Caravans.PACK_TAG)) Caravans.onPackDeath(sl, dead, k);
                 if (dead.getTags().contains(Raids.TAG) || dead.getTags().contains(Raids.BATTLE_TAG)) Raids.onRaiderDeath(dead, k);
                 Threats.onKill(sl, dead, k);
+                if (k != null) Bounties.onKill(k, dead);
                 KingdomDef sd = kingdomOf(dead);
                 // siege: any soldier of the town counts (battle soldiers too), also when fire or a fall finished it
                 ServerPlayer credit = k != null ? k : dead.getKillCredit() instanceof ServerPlayer kc ? kc : null;

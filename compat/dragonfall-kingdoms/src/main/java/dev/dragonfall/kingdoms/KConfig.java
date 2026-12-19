@@ -21,6 +21,8 @@ public final class KConfig {
     public static final ModConfigSpec.IntValue PLACE_DELAY_SECONDS;
     public static final ModConfigSpec.DoubleValue NPC_SCALE;
     public static final ModConfigSpec.IntValue NPC_RESPAWN_SECONDS;
+    public static final ModConfigSpec.IntValue NPC_HIRES_PER_DAY;
+    public static final ModConfigSpec.IntValue NPC_ENCHANTS_PER_DAY;
     public static final ModConfigSpec.IntValue REP_ENEMY;
     public static final ModConfigSpec.IntValue REP_CITIZEN;
     public static final ModConfigSpec.IntValue REP_NOBLE;
@@ -104,6 +106,8 @@ public final class KConfig {
         b.push("npcs");
         NPC_SCALE = b.comment("Multiplier on every kingdom's live NPC and soldier caps (1.0 = the kingdom file values)").defineInRange("npcScale", 1.0, 0.0, 4.0);
         NPC_RESPAWN_SECONDS = b.comment("Seconds between top-ups of missing NPCs while a player is near").defineInRange("respawnSeconds", 120, 10, 36000);
+        NPC_HIRES_PER_DAY = b.comment("Mercenaries the captain of one town hires out per day (each one is taken from the town's army)").defineInRange("hiresPerDay", 4, 0, 64);
+        NPC_ENCHANTS_PER_DAY = b.comment("Enchantments the smith of one town does for one player per day").defineInRange("enchantsPerDay", 3, 0, 64);
         b.pop();
         b.push("reputation");
         REP_ENEMY = b.comment("At or below this a player is an enemy").defineInRange("enemyAtOrBelow", -100, -100000, 0);

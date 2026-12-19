@@ -3,6 +3,7 @@ package dev.dragonfall.kingdoms;
 import dev.dragonfall.kingdoms.compat.Compat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,11 +65,18 @@ public final class NpcManager {
         int folkBatch = Math.min(3, Math.max(1, folkCap / 4));
         int soldierBatch = Math.min(3, Math.max(1, soldierCap / 4));
         RandomSource rnd = level.getRandom();
-        boolean hasMerchant = folk.stream().anyMatch(n -> n.role() == KingdomNpc.ROLE_MERCHANT);
-        for (int i = 0; i < folkBatch && folk.size() + i < folkCap; i++) {
-            int role = !hasMerchant && !def.trades().isEmpty() ? KingdomNpc.ROLE_MERCHANT : KingdomNpc.ROLE_TOWNSFOLK;
-            hasMerchant |= role == KingdomNpc.ROLE_MERCHANT;
-            spawnFolk(level, def, s, role, rnd);
+        // one NPC per town role (kingdoms.60): lord, food merchant, smith, ... near a matching building
+        int specials = 0;
+        for (TownRole r : TownRole.values()) {
+            if (r == TownRole.TOWNSFOLK || specials >= 2 || !Shops.present(def, s, r)) continue;
+            if (folk.stream().anyMatch(n -> n.role() == r.id)) continue;
+            spawnFolk(level, def, s, r, rnd);
+            specials++;
+        }
+        for (KingdomNpc n : folk) if (n.role() != TownRole.TOWNSFOLK.id) nameRole(n, def);
+        long townsfolk = folk.stream().filter(n -> n.role() == TownRole.TOWNSFOLK.id).count();
+        for (int i = 0; i < folkBatch && townsfolk + i < folkCap; i++) {
+            spawnFolk(level, def, s, TownRole.TOWNSFOLK, rnd);
         }
         for (int i = 0; i < soldierBatch && soldiers.size() + i < soldierCap; i++) {
             spawnSoldier(level, def, s, rnd);
@@ -116,6 +124,15 @@ public final class NpcManager {
     private static final int MERCHANT_RADIUS = 12;
 
     private static BlockPos spotNear(ServerLevel level, BlockPos c, RandomSource rnd) {
+        // ground level near the building first (not its roof), then anything dry
+        for (int i = 0; i < 16; i++) {
+            BlockPos base = c.offset(rnd.nextInt(17) - 8, 0, rnd.nextInt(17) - 8);
+            if (!loaded(level, base)) continue;
+            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
+            if (Math.abs(top.getY() - c.getY()) > 3) continue;
+            if (!level.getFluidState(top.below()).isEmpty() || !level.getFluidState(top).isEmpty()) continue;
+            return top;
+        }
         for (int i = 0; i < 12; i++) {
             BlockPos base = c.offset(rnd.nextInt(17) - 8, 0, rnd.nextInt(17) - 8);
             if (!loaded(level, base)) continue;
@@ -127,24 +144,47 @@ public final class NpcManager {
     }
 
     private static final String[] FOLK_SKINS = {"citizen%s1", "citizen%s2", "citizen%s3", "settler%s1", "settler%s2", "settler%s3"};
-    private static final String[] MERCHANT_SKINS = {"crafter%s1", "baker%s1", "blacksmith%s1"};
     private static final String[] TONES = {"_a", "_b", "_d", "_w"};
 
-    private static void spawnFolk(ServerLevel level, KingdomDef def, KingdomsData.State s, int role, RandomSource rnd) {
-        boolean merchant = role == KingdomNpc.ROLE_MERCHANT;
-        BlockPos pos = merchant ? spotNear(level, s.center, rnd) : spot(level, def, s, rnd);
+    /** Where a role stands: the first building of the town whose blueprint path has one of the role's words, else the centre. */
+    static BlockPos home(KingdomsData.State s, TownRole role) {
+        if (role == TownRole.TOWNSFOLK) return s.center;
+        Shops.RoleDef rd = Shops.role(role);
+        if (rd != null) {
+            for (String word : rd.near()) {
+                for (KingdomsData.Planned pl : s.layout) {
+                    if (pl.blueprint().contains(word)) return pl.origin();
+                }
+            }
+        }
+        return s.center;
+    }
+
+    private static void spawnFolk(ServerLevel level, KingdomDef def, KingdomsData.State s, TownRole role, RandomSource rnd) {
+        boolean special = role != TownRole.TOWNSFOLK;
+        BlockPos home = home(s, role);
+        BlockPos pos = special ? spotNear(level, home, rnd) : spot(level, def, s, rnd);
         if (pos == null) return;
         KingdomNpc npc = DragonfallKingdoms.TOWNSFOLK.get().create(level);
         if (npc == null) return;
-        String[] pool = role == KingdomNpc.ROLE_MERCHANT ? MERCHANT_SKINS : FOLK_SKINS;
+        Shops.RoleDef rd = special ? Shops.role(role) : null;
+        String[] pool = rd != null && !rd.skins().isEmpty() ? rd.skins().toArray(new String[0]) : FOLK_SKINS;
         String gender = rnd.nextBoolean() ? "female" : "male";
         String skin = def.skinSet() + "/" + String.format(pool[rnd.nextInt(pool.length)], gender) + TONES[rnd.nextInt(TONES.length)];
-        npc.setup(def, role, skin, s.center, merchant ? MERCHANT_RADIUS : Tiers.core(def, s)); // the merchant keeps to the town centre
+        npc.setup(def, role.id, skin, special ? home : s.center, special ? MERCHANT_RADIUS : Tiers.core(def, s)); // town NPCs keep near their building
         npc.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, rnd.nextFloat() * 360F, 0F);
-        if (role == KingdomNpc.ROLE_MERCHANT) {
-            npc.setCustomName(net.minecraft.network.chat.Component.translatable("entity.dragonfall_kingdoms.merchant", def.name()));
-        }
+        if (special) nameRole(npc, def);
         level.addFreshEntity(npc);
+        if (special) DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} {} spawned at {}", def.id(), role.key, pos.toShortString());
+    }
+
+    /** "Lord of Aldria" etc. Also renames merchants from before kingdoms.60. */
+    static void nameRole(KingdomNpc npc, KingdomDef def) {
+        Component want = TownRole.of(npc.role()).title(def);
+        if (!want.equals(npc.getCustomName())) {
+            npc.setCustomName(want);
+            npc.setCustomNameVisible(true);
+        }
     }
 
     private static void spawnSoldier(ServerLevel level, KingdomDef def, KingdomsData.State s, RandomSource rnd) {
@@ -192,6 +232,42 @@ public final class NpcManager {
         data.setDirty();
         Boards.ensure(level, data, s, def);
         return n;
+    }
+
+    /** /kingdoms npcs: spawns the missing role NPCs of a loaded town (nobody needs to be near) and lists every role. */
+    static List<String> roleReport(ServerLevel level, KingdomsData.State s, KingdomDef def) {
+        List<String> out = new java.util.ArrayList<>();
+        if (!s.placed() || !s.ready() || !loaded(level, s.center)) {
+            out.add(def.id() + ": town not placed, not built or not loaded (forceload its centre " + (s.center == null ? "?" : s.center.toShortString()) + ")");
+            return out;
+        }
+        AABB box = new AABB(s.center).inflate(Tiers.territory(def, s), 96, Tiers.territory(def, s));
+        List<KingdomNpc> folk = level.getEntitiesOfClass(KingdomNpc.class, box, e -> e.kingdom().equals(def.id()));
+        RandomSource rnd = level.getRandom();
+        out.add(def.id() + ": tier " + s.tier + ", day " + s.ecoDay);
+        for (TownRole r : TownRole.values()) {
+            if (r == TownRole.TOWNSFOLK) continue;
+            if (!Shops.present(def, s, r)) {
+                out.add("  " + r.key + ": not in this town (or tier too low)");
+                continue;
+            }
+            KingdomNpc n = folk.stream().filter(e -> e.role() == r.id).findFirst().orElse(null);
+            boolean fresh = false;
+            if (n == null) {
+                spawnFolk(level, def, s, r, rnd);
+                fresh = true;
+                n = level.getEntitiesOfClass(KingdomNpc.class, box, e -> e.kingdom().equals(def.id()) && e.role() == r.id).stream().findFirst().orElse(null);
+            }
+            int lines = 0, have = 0, rare = 0;
+            for (Shops.ShopTrade t : Shops.tradesFor(def, r)) {
+                lines++;
+                if (t.isRare()) { if (Shops.rolled(def, s, t)) rare++; continue; }
+                if (t.loot() != null || BuiltInRegistries.ITEM.containsKey(t.variants().isEmpty() ? t.base().item() : t.variants().get(0))) have++;
+            }
+            out.add("  " + r.key + (fresh ? " (spawned)" : "") + ": " + (n == null ? "NOT SPAWNED" : n.blockPosition().toShortString() + " home " + home(s, r).toShortString() + " skin " + n.skin())
+                    + ", lines " + lines + " (" + have + " regular items present, " + rare + " rare rolled today)");
+        }
+        return out;
     }
 
     /** Kingdom soldiers carry the kingdom's name, so they aren't mistaken for hireable recruits (shown when looked at). */

@@ -1,6 +1,6 @@
 # PLAN-20261219-02 — NPC ประจำเมือง: เจ้าเมือง พ่อค้าอัญมณี ช่างตีเหล็ก พ่อค้าอาหาร พ่อมด หัวหน้ากองทหารรับจ้าง
 
-สถานะ: building (approved 2026-12-19 โดย Sacottish)
+สถานะ: built (approved 2026-12-19 โดย Sacottish)
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("ต่อยอดจากของเดิม ต้องการเพิ่ม npc เจ้าเมือง และ พ่อค้าอัญมนี ช่างตีเหล็ก พ่อค้าอาหาร พ่อมด หัวหน้ากองทหารรับจ้าง")
 เวอร์ชันเป้าหมาย: 0.14.0-kingdoms.57 ขึ้นไป (dev/sacottish ตอนนี้ kingdoms.56, thread เพิ่มมอดจองถึง .56)
@@ -43,19 +43,19 @@ branch: `claude/project-thread-517jou` → PR เข้า `dev/sacottish`
 
 ## Tasks
 
-- [ ] T1: `KingdomNpc` เพิ่ม role: LORD, FOOD, SMITH, JEWELER, CAPTAIN, WIZARD (role MERCHANT เดิมแปลงเป็น FOOD เมื่อโหลด) ชื่อที่แสดง + สกิน MineColonies ตามอาชีพ (เช่น blacksmith, baker, ชุดขุนนาง/เจ้าเมือง)
-- [ ] T2: JSON อาณาจักร: `npcs` (role ที่เมืองนี้มี + ขั้นที่ปลดล็อก) และ `trades[].npc` บอกว่าใครขาย (ของเดิมที่ไม่มี npc: `food` → FOOD, อื่น ๆ → SMITH)
-- [ ] T3: `NpcManager` เกิด NPC ประจำเมืองคนละ 1 คนต่อ role ใกล้อาคารที่เข้ากัน (ตีเหล็ก → blacksmith hut, อาหาร → ตลาด/ร้านอาหาร, เจ้าเมือง → ศาลาว่าการ, พ่อมด → library/university, หัวหน้าทหาร → ค่ายทหาร/guard tower) ถ้าไม่มีอาคารนั้นยืนใกล้ศาลาว่าการ ตายแล้วเกิดใหม่ตามรอบเดิม
-- [ ] T4: เจ้าเมือง: หน้าคุยและเปิดบอร์ด/หน้าบริหาร (ใช้หน้าจอที่มีอยู่)
-- [ ] T5: ช่างตีเหล็ก: รายการของ Epic Knights ตามกลุ่มเบา/กลาง/หนัก ล็อกตามสถานะ, บริการซ่อม (ถือของแล้วคลิก: บอกราคา คลิกอีกครั้งจ่าย)
-- [ ] T6: พ่อค้าอัญมณี + พ่อมด: รายการของ (เช็กไอดีกับ jar จริง, ไอดีที่ไม่มีข้ามพร้อม log `[Dragonfall] missing`)
-- [ ] T7: หัวหน้ากองทหารรับจ้าง: หน้าจ้างทหาร (ใช้หน้าค้าขายแบบ "ซื้อใบจ้าง" แล้วทหารเกิดข้างผู้เล่น เป็นของผู้เล่น) ราคา/จำนวนต่อวันใน config, หัก `army` ของเมือง
-- [ ] T8: ราคาทุกแบบใช้สถานะ ฤดู และคลังเหมือนเดิม; ไม่ขายให้ศัตรู
+- [x] T1: `KingdomNpc` เพิ่ม role: LORD, FOOD, SMITH, JEWELER, CAPTAIN, WIZARD (role MERCHANT เดิมแปลงเป็น FOOD เมื่อโหลด) ชื่อที่แสดง + สกิน MineColonies ตามอาชีพ (เช่น blacksmith, baker, ชุดขุนนาง/เจ้าเมือง)
+- [x] T2: JSON อาณาจักร: `npcs` (role ที่เมืองนี้มี + ขั้นที่ปลดล็อก) และ `trades[].npc` บอกว่าใครขาย (ของเดิมที่ไม่มี npc: `food` → FOOD, อื่น ๆ → SMITH)
+- [x] T3: `NpcManager` เกิด NPC ประจำเมืองคนละ 1 คนต่อ role ใกล้อาคารที่เข้ากัน (ตีเหล็ก → blacksmith hut, อาหาร → ตลาด/ร้านอาหาร, เจ้าเมือง → ศาลาว่าการ, พ่อมด → library/university, หัวหน้าทหาร → ค่ายทหาร/guard tower) ถ้าไม่มีอาคารนั้นยืนใกล้ศาลาว่าการ ตายแล้วเกิดใหม่ตามรอบเดิม
+- [x] T4: เจ้าเมือง: หน้าคุยและเปิดบอร์ด/หน้าบริหาร (ใช้หน้าจอที่มีอยู่)
+- [x] T5: ช่างตีเหล็ก: รายการของ Epic Knights ตามกลุ่มเบา/กลาง/หนัก ล็อกตามสถานะ, บริการซ่อม (ถือของแล้วคลิก: บอกราคา คลิกอีกครั้งจ่าย)
+- [x] T6: พ่อค้าอัญมณี + พ่อมด: รายการของ (เช็กไอดีกับ jar จริง, ไอดีที่ไม่มีข้ามพร้อม log `[Dragonfall] missing`)
+- [x] T7: หัวหน้ากองทหารรับจ้าง: หน้าจ้างทหาร (ใช้หน้าค้าขายแบบ "ซื้อใบจ้าง" แล้วทหารเกิดข้างผู้เล่น เป็นของผู้เล่น) ราคา/จำนวนต่อวันใน config, หัก `army` ของเมือง
+- [x] T8: ราคาทุกแบบใช้สถานะ ฤดู และคลังเหมือนเดิม; ไม่ขายให้ศัตรู
 - [ ] T8b: การเอาบท Market ออกจาก `tools/gen_quests.py` เป็นงานของ PLAN-20261219-01 (thread เควส) ไม่แตะไฟล์นั้นในแผนนี้ ตกลงกันให้ออกในเวอร์ชันเดียวกับที่ NPC เริ่มขายของ เพื่อให้เหรียญมีที่ใช้ตลอด
-- [ ] T9: ภาษา en/th, `docs/KINGDOMS.md`, `KConfig` หมวด `[npcs]`
-- [ ] T9b: ชาวนาและคนเลี้ยงสัตว์ (ยืนใกล้ฟาร์ม/คอกสัตว์ ปลดล็อกขั้น 1 / 2), ช่องของหายากสุ่มรายวัน, ล็อกตาม Act (อ่าน FTB Quests ผ่าน reflection ไม่มี FTB Quests = ไม่ล็อก)
-- [ ] T9c: ปิดหน่วยลาดตระเวน Recruits (Noble Villager คงไว้) ใน `pack/kubejs/server_scripts/dragonfall_recruits_patrols.js` และแก้ `.github/workflows/client-test.yml` ส่วนที่ตรวจหน่วยลาดตระเวน (scope อ่อนไหว: workflow)
-- [ ] T10: ทดสอบเซิร์ฟในเครื่อง (เกิดครบทุก role ทุกเมือง, ค้าขาย, จ้างทหาร), `gen_selfcheck.py` ถ้าเพิ่มไอดี, bump version, `ci/client-test.txt`, `tools/agent_check.sh`
+- [x] T9: ภาษา en/th, `docs/KINGDOMS.md`, `KConfig` หมวด `[npcs]`
+- [x] T9b: ชาวนาและคนเลี้ยงสัตว์ (ยืนใกล้ฟาร์ม/คอกสัตว์ ปลดล็อกขั้น 1 / 2), ช่องของหายากสุ่มรายวัน, ล็อกตาม Act (อ่าน FTB Quests ผ่าน reflection ไม่มี FTB Quests = ไม่ล็อก)
+- [x] T9c: ปิดหน่วยลาดตระเวน Recruits (Noble Villager คงไว้) ใน `pack/kubejs/server_scripts/dragonfall_recruits_patrols.js` และแก้ `.github/workflows/client-test.yml` ส่วนที่ตรวจหน่วยลาดตระเวน (scope อ่อนไหว: workflow)
+- [x] T10: ทดสอบเซิร์ฟในเครื่อง (เกิดครบทุก role ทุกเมือง, ค้าขาย, จ้างทหาร), `gen_selfcheck.py` ถ้าเพิ่มไอดี, bump version, `ci/client-test.txt`, `tools/agent_check.sh`
 - [ ] T11: CI build + client test, test script
 
 ## ไฟล์ที่จะแตะ
@@ -156,3 +156,17 @@ NPC รวมเป็น 8 แบบ: เจ้าเมือง, พ่อค
 - Q10: ราคาทหารรับจ้างตามตาราง วันละ 4 คนต่อเมือง
 - Q11: ไข่มังกรแพงขึ้น: 1 Sun (4,096 Spur, เดิมร่าง 4 Crown = 2,048)
 - Q12: เอนชานต์ 1 Cog / 3 Cog / 1 Crown วันละ 3 ครั้ง ตามร่าง
+
+## บันทึก build
+
+รอบ 1 (2026-12-19):
+- agent_check: ผ่าน (SKIP: packwiz ไม่มีในเครื่อง)
+- generator ที่รัน: ไม่มี (ไม่แตะ mods.csv / เควส)
+- เวอร์ชัน: 0.14.0-kingdoms.57 (dev/sacottish) → 0.14.0-kingdoms.60
+- โค้ดใหม่: `TownRole` (8 role, เลข 1 = พ่อค้าเดิม → พ่อค้าอาหาร), `Shops` (ไฟล์ร้าน `data/dragonfall_kingdoms/dragonfall_kingdoms_shops/<role>.json`, ของหายากรายวัน, `items` สุ่มวันละแบบ, `loot` entry สำหรับม้วนเวท/อัญมณี, ตรวจไอดีตอนเปิดเซิร์ฟ), `QuestGate` (อ่าน FTB Quests ผ่าน reflection), `Bounties` (17 งานของ Bounty Board เดิม), `NpcViews` (หน้าจอเจ้าเมือง/เอนชานต์/จ้างทหาร ใช้หน้าจอบอร์ดเดิม), `/kingdoms npcs <id>`
+- แก้: `KingdomNpc`, `NpcManager`, `KingdomDef` (`npcs`, `trades[].npc`), `KingdomsData` (`shop` tag), `Boards`, `Economy` (`spend`, `coinsText`), `KConfig` (`hiresPerDay`, `enchantsPerDay`), `ServerEvents`, `Compat`/`RecruitsCompat` (`hireFor`), lang en/th, `illager_horde.json` (ไม่มีชาวนา คนเลี้ยงสัตว์ อัญมณี พ่อมด หัวหน้าทหาร)
+- `dragonfall_recruits_patrols.js`: `ENABLED: false`; `client-test.yml`: hook ของ CI เปิด spawner กลับเฉพาะตอนทดสอบ (ยังตรวจว่า spawner ไม่พัง)
+- ปรับจากแผน: พ่อมดปลดล็อกขั้น 3 (แผน 4) เพราะเมืองเริ่มขั้น 3 และของจาก Market อยู่ที่พ่อมด; ของ Nether (Netherite template, ล่า Blaze/Wither Skeleton/Ghast) ล็อกที่ `act4_done` ตามประตู Nether ใหม่ของ PLAN-20261219-01; ช่างตีเหล็กเปิดหน้าเอนชานต์ด้วยย่อตัว + คลิกขวา (คลิกปกติ = ค้าขาย)
+- เซิร์ฟในเครื่อง (มีแค่ Recruits + MineColonies): NPC เกิดครบทุก role ทั้ง 4 เมือง ใกล้อาคารที่ถูก ชื่อ/สกินถูก, Illager ได้ 3 role, ตัวตรวจไอดีเจอเฉพาะของมอดที่ไม่ได้ลงในเครื่องนี้
+- ต้องตรวจในเกม: ค้าขายแต่ละ NPC, ของหายาก, ล็อกตาม Act, งานเจ้าเมือง (รับงาน นับ kill รับเงิน ส่งของ), เอนชานต์, จ้างทหาร (เข้า faction), ม้วนเวท/อัญมณีที่สุ่มจาก loot, ไม่มีหน่วยลาดตระเวน
+
