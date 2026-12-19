@@ -42,7 +42,7 @@
 - แต้มสกิลจากเควส (`blessing_point_<n>`) เข้าต้นของ Class เท่านั้น หน้าเวทกลางและหน้าเผ่าโตจากเลเวลของหน้าเอง
 - Nitwit ได้หน้าเวทกลางเหมือนทุกคน ไม่นับในงบ 9 ต้นของแผน 05
 - ตารางเพดาน (T6) ต้องรวมต้น Light ของ Cleric (holy, nature, mana) ที่ซ้อนกับหน้าเวทกลาง
-- ของเริ่มเกมสายเวท: kit ของ Arcana เดิม (copper spell book, inscription table, arcane essence) หายไปพร้อม Blessing ในแผน 05 ข้อเสนอของ agent: หน้าเผ่าของเผ่าสายเวทแจก copper spell book หนึ่งเล่มครั้งเดียว (ยังไม่ได้ถามคน)
+- ของเริ่มเกมสายเวท: kit ของ Arcana เดิม (copper spell book, inscription table, arcane essence) หายไปพร้อม Blessing ในแผน 05 ข้อเสนอของ agent: หน้าเผ่าของเผ่าสายเวทแจก copper spell book หนึ่งเล่มครั้งเดียว (คนตอบ 2026-12-19 22:21: "อิงงานตามแผนเวท" agent ตีความว่าให้ใช้ข้อเสนอนี้ในแผนนี้; เพิ่มเป็นงาน T4 ของแผนนี้)
 - สองแผนแก้ไฟล์เดียวกัน (`tools/gen_blessings.py`, `dragonfall_blessings.js`) ต้องทำต่อกัน
 
 ## เป้าหมาย
