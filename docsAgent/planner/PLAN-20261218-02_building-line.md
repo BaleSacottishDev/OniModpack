@@ -1,6 +1,6 @@
 # PLAN-20261218-02: สายสร้าง (อาณาจักร + เทคโนโลยี) แบบกลุ่ม Tech ของ Ascendra
 
-สถานะ: built (0.17.0, ยังไม่ push) (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
+สถานะ: testing (0.17.0, push 2026-12-19 ตามคำสั่ง "push ทั้งหมด") (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
 วันที่: 2026-12-18
 ผู้ขอ: Sacottish (คุยในเธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey" แล้วส่งต่อมาเธรดเควส)
 branch: ต่อจาก PR #29 (`claude/project-thread-i777hq`) หลัง PR #29 merge เข้า `dev/sacottish` แล้วจะแตก branch `claude/**` ใหม่จาก `dev/sacottish` แล้วเปิด PR กลับเข้าไป

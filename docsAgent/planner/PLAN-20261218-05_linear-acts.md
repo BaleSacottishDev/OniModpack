@@ -1,6 +1,6 @@
 # PLAN-20261218-05: Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's High Fantasy
 
-สถานะ: built (0.16.0, ยังไม่ push) (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
+สถานะ: testing (อยู่ใน 0.17.0, push 2026-12-19 ตามคำสั่ง "push ทั้งหมด") (approved โดย Sacottish 2026-12-19 01:26 น. "อนุมัติ 1 2"; build ต่อบน branch ของ PR #29 เพราะ PR ยังไม่ merge)
 วันที่: 2026-12-18
 ผู้ขอ: Sacottish (คุยในเธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey" แล้วส่งต่อมาเธรดเควส)
 branch: ต่อจาก PR #29 หลัง merge เข้า `dev/sacottish` แตก `claude/**` ใหม่จาก `dev/sacottish`
