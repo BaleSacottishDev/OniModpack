@@ -97,3 +97,6 @@ key_key.theabyss.wraith_form:key.keyboard.unknown
 key_key.remnant_bosses.throw_shuriken_key_bind:key.keyboard.unknown
 key_key.remnant_ossukage.throw_shuriken_key_bind:key.keyboard.unknown
 key_key.astral_dimension.magma_wings_fly:key.keyboard.unknown
+key_key.kingsandmonsters.view_anger_hud:key.keyboard.unknown
+key_key.kingsandmonsters.open_backpack:key.keyboard.unknown
+key_key.kingsandmonsters.summon_army:key.keyboard.unknown

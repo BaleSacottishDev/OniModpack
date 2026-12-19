@@ -232,6 +232,10 @@ const DF_BOSS_COINS = {
   "cog",
   5
  ],
+ "kingsandmonsters:ogre_lord": [
+  "cog",
+  2
+ ],
  "legendary_monsters:ancient_guardian": [
   "cog",
   3

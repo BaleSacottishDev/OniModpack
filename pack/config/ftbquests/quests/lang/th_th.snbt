@@ -625,7 +625,7 @@
 	quest.26076859839F5D37.title: "Zombie Bruiser"
 	quest.265B1B7128CA24B7.quest_desc: ["ปราบ Deathworm 3 ตัว (Ice and Fire)"]
 	quest.265B1B7128CA24B7.title: "Deathworm"
-	quest.267B21CA8B6C67A6.quest_desc: ["บอสซุ่มอยู่ในทุก biome Act นี้พาไปเยือนรังของพวกมันทีละแห่ง", "", "&6&lถัดไป: &rOvergrown Colossus", "{@pagebreak}", "&6&lAct 2: คู่มือบอส&r", "&eเส้นหลัก ขั้น T3 ถึง T4:&r 1. Overgrown Colossus  2. Umvuthi  3. Frostbitten Golem  4. Frostmaw  5. Skor, the Yeti  6. Dune Sentinel  7. Sirok, the Sandworm  8. Nerakyss, the Kraken", "&7ไม่บังคับ:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother, Hydra, The Rift Weaver, Tongbi, the Sculptor", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุดเพชร (หรือชุดอัศวินของ Epic Knights), โล่, ธนูกับลูกธนูเยอะ ๆ, golden apple, ยา Water Breathing สำหรับ Kraken", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Soul Star 4 อัน โยนหนึ่งอันเพื่อหาหอคอยของ Night Lich"]
+	quest.267B21CA8B6C67A6.quest_desc: ["บอสซุ่มอยู่ในทุก biome Act นี้พาไปเยือนรังของพวกมันทีละแห่ง", "", "&6&lถัดไป: &rOvergrown Colossus", "{@pagebreak}", "&6&lAct 2: คู่มือบอส&r", "&eเส้นหลัก ขั้น T3 ถึง T4:&r 1. Overgrown Colossus  2. Umvuthi  3. Frostbitten Golem  4. Frostmaw  5. Skor, the Yeti  6. Dune Sentinel  7. Sirok, the Sandworm  8. Nerakyss, the Kraken", "&7ไม่บังคับ:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother, Hydra, Ogre King, The Rift Weaver, Tongbi, the Sculptor", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุดเพชร (หรือชุดอัศวินของ Epic Knights), โล่, ธนูกับลูกธนูเยอะ ๆ, golden apple, ยา Water Breathing สำหรับ Kraken", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Soul Star 4 อัน โยนหนึ่งอันเพื่อหาหอคอยของ Night Lich"]
 	quest.267B21CA8B6C67A6.quest_subtitle: "เริ่ม Act 2"
 	quest.267B21CA8B6C67A6.title: "พ้นถนนออกไป"
 	quest.26B0F4733C53446E.quest_desc: ["Legendary Monsters: Withered Abomination สิงอยู่ใน Soul Fortress Remains", "", "&6&lถัดไป: &rHelvar อัศวินแห่งยมโลก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rSoul Fortress Remains ใน Nether Explorer's Compass: ค้นคำว่า \"soul fortress\"", "&6&lการสู้: &rติดสถานะ Wither เตรียมนมและ Golden Apple"]
@@ -1015,6 +1015,9 @@
 	quest.3ED6991F80938201.quest_desc: ["Mechanical Crafter สำหรับสูตรขนาดใหญ่"]
 	quest.3ED6991F80938201.quest_subtitle: "Mechanical Crafter"
 	quest.3ED6991F80938201.title: "คราฟต์ด้วยเครื่องจักร"
+	quest.3F0B3446CCCB8FCA.quest_desc: ["Kings & Monsters: ราชาอสูรยักษ์หลับอยู่ในโถงของป้อม ปลุกเขาถ้ากล้าพอ", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rป้อมของราชาอสูรยักษ์ (Ogre King's Fort) ซื้อ Fort Map จาก Ogre Merchant เพื่อหาทาง", "&6&lการสู้: &rในป้อมเต็มไปด้วยอสูรยักษ์ ทั้งนักรบ ตัวใหญ่ จอมเวท และพลธนู เคลียร์ทางก่อนปลุกราชา"]
+	quest.3F0B3446CCCB8FCA.quest_subtitle: "บอสไม่บังคับ: Ogre King | Act 2 | โลกปกติ"
+	quest.3F0B3446CCCB8FCA.title: "Ogre King"
 	quest.3F18C699B76943CB.quest_desc: ["ไปเยือน biome Yagroot Swamp (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.3F18C699B76943CB.title: "Yagroot Swamp"
 	quest.3F2E8BB64B783CBC.quest_desc: ["ไปเยือน biome Jungle (Minecraft) ใช้ Nature's Compass หาได้"]

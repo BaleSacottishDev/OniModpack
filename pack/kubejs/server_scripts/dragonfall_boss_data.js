@@ -340,6 +340,12 @@ const DF_BOSS_DATA = {
   2,
   "Echo of Tyros"
  ],
+ "kingsandmonsters:ogre_lord": [
+  2,
+  3,
+  2,
+  "Ogre King"
+ ],
  "legendary_monsters:ancient_guardian": [
   3,
   5,

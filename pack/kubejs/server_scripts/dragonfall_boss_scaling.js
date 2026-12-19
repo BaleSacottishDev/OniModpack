@@ -50,6 +50,8 @@ const DF_SCALE = {
     'theabyss:crystal_golem', 'theabyss:elder', 'theabyss:nightblade_boss', 'theabyss:the_roka',
     'remnants:forgotten_watcher', 'remnants:gravebound_warden', 'remnants:hollow_sovereign', 'remnants:ossukage',  // entities use the 'remnants' namespace (mod id is remnant_bosses)
     'pasterdream:black_beetle_mother',
+    // PLAN-20261219-04: Kings & Monsters (no #c:bosses tag in the mod)
+    'kingsandmonsters:ogre_lord',
   ],
 }
 const DF_DIFF = {

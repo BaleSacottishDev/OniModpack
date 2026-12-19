@@ -6,7 +6,7 @@ hash = "5f7f95874a8b8b783bae9db881b9dc646bdec20aba8b4905dd58afadc027471e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "19c0c126ab28db1de152905ca670e022d21ab1f69c5f502decc25fc54dc4c792"
+hash = "83689b2c3602b09c7a7f6281c1315933224fe8f9cafd5c2e5206a5c92f661a09"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -18,7 +18,7 @@ hash = "92d7e578887dc631bb2eb8a1d88e0b8ffd9f05ed3cd82c7fcedbb33a5b805cb1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act2_wilds.snbt"
-hash = "dd15e64c11da7b35dc18f259c7551f87a421937c266fd8135f3638dbbddfcd4b"
+hash = "5cfc17800e49dc837853b1b4ce77800d7686d99e82ed28563c24147f210318b9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act3_depths.snbt"
@@ -142,11 +142,11 @@ hash = "f29eaba84e726d070c38de06348da70053a078a25f08d06ca37942346c4abcce"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "e30b1dec76ddc462fdf1ad094f2097d058f690d28a0e22fdf262dc5669ec6010"
+hash = "a97c0702e3b7ef1b7b44d85edc38b861fdb3f9b56ff8b5f595ddea434b10aa7d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/th_th.snbt"
-hash = "9b62dd051f42c7b3a33ee9187ab765d5fb91ef54e14eef4691869e41fc101ce5"
+hash = "f4cca7d91bef090be79188599d4a5545d0f196ec375f42a0bce000e1a8f92710"
 
 [[files]]
 file = "config/graveyard/graveyard.json5"
@@ -1138,15 +1138,15 @@ hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_data.js"
-hash = "cc8b5488a8e153634a988b149f0159242aaffbb8c35be0687ee1ab8f1a56bae7"
+hash = "98db2bafed5a0b6fe20124dea3929a029101fd192d24d51565c4428d9f3715e2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "24bf6be70da62ffbe17d0715f0de3ef94e0fd8fc2dcdfe22c14292ae39bfe70f"
+hash = "f3b418780d0e0b952664f6eaf832f116452326ed6078060505f57bbbcfc80be5"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
-hash = "14e2e0d1d1fb418bf1c8c384cbd7fa2101d257e0dab913cfe26eb2cb6f352181"
+hash = "756f1134b1b7b1f8db6dfe24ea10d709693a890dc80dff09ce23cbfb50be90af"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
@@ -1182,7 +1182,7 @@ hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "124f00fa2ed088d93885b0f1f74a05648ad14073fc00a4b2b9cf4108cc51af5b"
+hash = "6879868d8d374c49c2acb98dab3bb0f8960b39aa517b6a525b1333a2e191758e"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
@@ -2055,6 +2055,11 @@ metafile = true
 [[files]]
 file = "mods/kaleidoscopetavern.pw.toml"
 hash = "64b32907185ca1477a4f1335af4cc3068c4ea9e5ea537ce408b360d595609acc"
+metafile = true
+
+[[files]]
+file = "mods/kings-monsters.pw.toml"
+hash = "b38f603475fa0e627f39f0dca66c2bd11ee686d75c1192c5d609e782a8933867"
 metafile = true
 
 [[files]]

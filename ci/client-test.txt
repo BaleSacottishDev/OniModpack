@@ -1,5 +1,4 @@
 
-# line 1: mods to leave out for the client smoke test (empty = full pack). Change this file to re-run the test.
 # run 1: full pack
 # run 2: full pack (fix regex)
 # run 3: full pack, 5.5G heap
@@ -36,20 +35,17 @@ v0.10.9 retest 5: with the vampire race guard fix merged
 v0.10.10 move minimap below the top-left Day/Act HUD
 v0.11.0 animated first-join Origin/Class dice and server-persisted two-roll limit
 v0.11.1 reversible Normal picker, unified Random flow, sliding summaries and full details
-
 v0.11.2 looping supplied main-menu video and soundtrack, menu-only vanilla music suppression
 v0.10.11 Vampire race makes the player a Vampirism vampire (CI sets the race and checks the faction)
 v0.10.11 retest: Vampire race keeps Neo Origins evolution tier bonuses (attack, speed, fire resistance)
 v0.10.12 every race but Human has its own Survive heat/cold tolerance (CI checks Frostborn)
 v0.10.14 every race can be rolled; new Vampire Hunter race (CI checks vampire -> human -> hunter)
 v0.10.15 enchant animation, Hands-On enchanting table off
-
 v0.11.3 main v0.10.15 integration: all 59 rollable origins, Vampire/Hunter/temperature retained, compressed video
 v0.11.3 integration retest: close FateScreen and current NeoOrigins PickerScreen after all gameplay probes
 v0.11.5 dice faces follow the real pool size (Origin D56, Class D20/D22), companion 1.2.2
 v0.12.0 Blessings: third Neo Origins layer (10 Blessings) + Pufferfish trees, Simply Bows added, Default Skill Trees removed, Farmer/Rancher class copies
 v0.12.1 merge main v0.11.5 (dice faces) into Blessings; client test re-run on new runner image
-
 v0.12.5 outdoor spawn balance: Born habitats/groups, Bones 20/10/20, Graveyard hordes disabled
 v0.14.0-kingdoms.24 NPC kingdoms phase 4a: families (Recruits factions) + management screen (backslash key, FTB Quests link)
 v0.14.0-kingdoms.25 town site search on a background worker (kingdoms.24 client test: 40-78 s server ticks on a new world)
@@ -87,5 +83,7 @@ v0.14.0-kingdoms.56 client test heap 5.5G -> 10G (OOM with AO boss/dimension mod
 v0.14.0-kingdoms.56 rerun: picker close waits 5400 client ticks so the Vampire Hunter step runs
 v0.14.0-kingdoms.57 Mine Cells original assets jar in resourcepacks (link only)
 v0.14.0-kingdoms.58 Mine Cells original assets 2.0.4 (the version tested by hand)
+v0.14.0-kingdoms.59 Kings & Monsters (Ogre King boss)
 v0.18.0 quest book: 7 Acts, new bosses on the main path, boss tiers and server difficulty (PLAN-20261219-01)
 v0.18.1 quest ids: clear the top bit so FTB Quests can read them (names, groups, dependencies)
+v0.18.2 Ogre King (Kings & Monsters) as an optional Act 2 boss quest

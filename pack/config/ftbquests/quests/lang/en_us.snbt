@@ -625,7 +625,7 @@
 	quest.26076859839F5D37.title: "Zombie Bruiser"
 	quest.265B1B7128CA24B7.quest_desc: ["Defeat 3 Deathworm (Ice and Fire)"]
 	quest.265B1B7128CA24B7.title: "Deathworm"
-	quest.267B21CA8B6C67A6.quest_desc: ["Bosses lurk in every biome. This act takes you through their lairs one by one", "", "&6&lNext: &rOvergrown Colossus", "{@pagebreak}", "&6&lAct 2: Boss Guide&r", "&eMain line, tier T3 to T4:&r 1. Overgrown Colossus  2. Umvuthi  3. Frostbitten Golem  4. Frostmaw  5. Skor, the Yeti  6. Dune Sentinel  7. Sirok, the Sandworm  8. Nerakyss, the Kraken", "&7Optional:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother, Hydra, The Rift Weaver, Tongbi, the Sculptor", "Each quest opens when the one before it is done", "", "&6&lGear&r", "Diamond armor (or Epic Knights knight armor), a shield, a bow with plenty of arrows, golden apples, Water Breathing for the Kraken", "", "&6&lLocator&r", "Reward: 4 Soul Stars. Throw one to find a Night Lich tower"]
+	quest.267B21CA8B6C67A6.quest_desc: ["Bosses lurk in every biome. This act takes you through their lairs one by one", "", "&6&lNext: &rOvergrown Colossus", "{@pagebreak}", "&6&lAct 2: Boss Guide&r", "&eMain line, tier T3 to T4:&r 1. Overgrown Colossus  2. Umvuthi  3. Frostbitten Golem  4. Frostmaw  5. Skor, the Yeti  6. Dune Sentinel  7. Sirok, the Sandworm  8. Nerakyss, the Kraken", "&7Optional:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother, Hydra, Ogre King, The Rift Weaver, Tongbi, the Sculptor", "Each quest opens when the one before it is done", "", "&6&lGear&r", "Diamond armor (or Epic Knights knight armor), a shield, a bow with plenty of arrows, golden apples, Water Breathing for the Kraken", "", "&6&lLocator&r", "Reward: 4 Soul Stars. Throw one to find a Night Lich tower"]
 	quest.267B21CA8B6C67A6.quest_subtitle: "Start of Act 2"
 	quest.267B21CA8B6C67A6.title: "Beyond the Roads"
 	quest.26B0F4733C53446E.quest_desc: ["Legendary Monsters: the Withered Abomination haunts the Soul Fortress Remains", "", "&6&lNext: &rHelvar, the Underworld Knight", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rSoul Fortress Remains in the Nether. Explorer's Compass: search \"soul fortress\"", "&6&lFight: &rWither effect: bring milk and golden apples"]
@@ -1015,6 +1015,9 @@
 	quest.3ED6991F80938201.quest_desc: ["Mechanical Crafters for large recipes"]
 	quest.3ED6991F80938201.quest_subtitle: "Mechanical Crafters"
 	quest.3ED6991F80938201.title: "Mechanical Crafting"
+	quest.3F0B3446CCCB8FCA.quest_desc: ["Kings & Monsters: the Ogre King sleeps in the hall of his fort. Wake him if you dare", "", "&7Optional: the main story does not need this quest&r", "{@pagebreak}", "&6&lBoss Guide&r", "&6&lWhere: &rThe Ogre King's Fort. Buy a Fort Map from an Ogre Merchant to find it", "&6&lFight: &rThe fort is full of ogres: grunts, brutes, mages and archers. Clear the way in before you wake the king"]
+	quest.3F0B3446CCCB8FCA.quest_subtitle: "Optional boss: Ogre King | Act 2 | Overworld"
+	quest.3F0B3446CCCB8FCA.title: "Ogre King"
 	quest.3F18C699B76943CB.quest_desc: ["Visit the Yagroot Swamp biome (Deep Aether). Nature's Compass can find it"]
 	quest.3F18C699B76943CB.title: "Yagroot Swamp"
 	quest.3F2E8BB64B783CBC.quest_desc: ["Visit the Jungle biome (Minecraft). Nature's Compass can find it"]

@@ -711,6 +711,7 @@ const DF_ENTITIES = [
  "irons_spellbooks:ice_spider",
  "irons_spellbooks:necromancer",
  "irons_spellbooks:pyromancer",
+ "kingsandmonsters:ogre_lord",
  "legendary_monsters:ancient_guardian",
  "legendary_monsters:beheaded_knight",
  "legendary_monsters:cloud_golem",
