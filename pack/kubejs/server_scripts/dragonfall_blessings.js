@@ -22,6 +22,8 @@ const DF_RACE_KIT_KEY = 'dragonfall_race_page_kit'  // persistent data: the race
 const DF_KIT_KEY = 'dragonfall_tree_kit'         // persistent data: the starting kit was handed out
 const DF_NITWIT_ADJ = 'dragonfall' + ':nitwit_adj'   // points source that evens out the Nitwit's nine trees
 const DF_QUEST_SRC = 'dragonfall' + ':quest'         // points source of quest rewards for the Nitwit
+const DF_NITWIT_EVERY = 5                           // server ticks between two Nitwit budget passes
+let DF_NitwitClock = 0
 let DF_BlessAPI = null
 let DF_BlessRL = null
 let DF_BlessSkills = null
@@ -168,10 +170,15 @@ function dfNitwitBalance(player, again) {
     return
   }
   let left = pool - spent
+  let changed = 0
   for (let i = 0; i < cats.length; i++) {
     let want = left - (cats[i].own - cats[i].used)
-    if (want !== cats[i].adj) cats[i].cat.setPointsSilently(player, adjId, want)
+    if (want !== cats[i].adj) {
+      cats[i].cat.setPointsSilently(player, adjId, want)
+      changed++
+    }
   }
+  if (changed > 0) console.info(`[Dragonfall] skill trees: Nitwit ${player.username} budget ${pool}, spent ${spent}, left ${left} (${changed} trees adjusted)`)
 }
 
 function dfBlessingSync(player) {
@@ -264,6 +271,13 @@ function dfBlessingSyncSafe(player) {
   }
 }
 
+function dfNitwitBalanceAll(server) {
+  let list = server.getPlayerList().getPlayers()
+  for (let i = 0; i < list.size(); i++) {
+    let player = list.get(i)
+    if (player.getTags().contains('df_tree_nitwit')) dfNitwitBalanceSafe(player)
+  }
+}
 function dfNitwitBalanceSafe(player) {
   try {
     dfNitwitBalance(player, false)
@@ -319,11 +333,11 @@ if (DF_BlessAPI) {
     player.server.runCommandSilent('scoreboard objectives add df_bless_pending dummy')
     player.server.scheduleInTicks(40, () => dfBlessingSyncSafe(player))
   })
-  PlayerEvents.tick(event => {
-    let player = event.player
-    if (player.tickCount % 20 !== 7) return
-    if (!player.tags.contains('df_tree_nitwit')) return
-    dfNitwitBalanceSafe(player)
+  // Own counter: the shared Nitwit budget must not depend on how a player's tickCount advances (v0.19.1).
+  ServerEvents.tick(event => {
+    DF_NitwitClock++
+    if (DF_NitwitClock % DF_NITWIT_EVERY !== 0) return
+    dfNitwitBalanceAll(event.server)
   })
   ServerEvents.loaded(event => {
     try {
