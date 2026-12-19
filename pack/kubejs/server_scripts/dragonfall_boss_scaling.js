@@ -339,6 +339,18 @@ function dfBossSelfTest(event) {
   boss.discard()
 }
 
+// KubeJS does not expose Object.equals on game objects ("Cannot find function equals in object ServerLevel"),
+// so players are matched to a boss by the id of the dimension they stand in.
+function dfDimId(level) {
+  var tries = [() => level.dimension, () => level.getDimension(), () => level.dimension().location(), () => level.dimension()]
+  for (var i = 0; i < tries.length; i++) {
+    var v = null
+    try { v = tries[i]() } catch (err) { v = null }
+    if (v != null && typeof v !== 'function' && String(v) !== 'undefined' && String(v) !== '') return String(v)
+  }
+  return 'unknown'
+}
+
 function dfBossScaleTick(event) {
   const all = event.server.getPlayerList().getPlayers()
   const players = []
@@ -347,7 +359,8 @@ function dfBossScaleTick(event) {
   const seen = {}
   const level = dfDifficultyLevel(event.server)
   const r2 = DF_SCALE.RANGE * DF_SCALE.RANGE
-  players.forEach(p => {
+  const dims = players.map(p => dfDimId(p.level))
+  players.forEach((p, pi) => {
     let near = p.level.getEntitiesOfClass(DF_LivingEntity, p.getBoundingBox().inflate(DF_SCALE.RANGE))
     for (let i = 0; i < near.size(); i++) {
       let e = near.get(i)
@@ -355,7 +368,8 @@ function dfBossScaleTick(event) {
       if (seen[key] || !e.isAlive() || !dfIsBoss(e)) continue
       seen[key] = true
       let count = 0
-      players.forEach(q => { if (q.level.equals(e.level) && q.distanceToSqr(e) <= r2) count++ })
+      // e was found in p's level, so "same level as e" is "same dimension as p"
+      players.forEach((q, qi) => { if (dims[qi] === dims[pi] && q.distanceToSqr(e) <= r2) count++ })
       dfPrepareBoss(e, level)
       dfApplyScale(e, count)
       dfSyncHealthCap(e)

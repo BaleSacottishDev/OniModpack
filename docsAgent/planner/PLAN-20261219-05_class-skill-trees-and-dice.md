@@ -263,3 +263,9 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - agent_check: ผ่านทั้งหมด (`tools/agent_check.sh origin/claude/project-thread-17xeib`; SKIP: packwiz)
 - ต้องตรวจในเกม: หัวข้อ "รอบ 2 (v0.19.1)" ในคู่มือทดสอบ
 
+รอบ 3 เพิ่มเติม (2026-12-20 01:19, Sacottish เลือก "รวมเป็น v0.19.2" บนการ์ด): รวมตัวแก้ 2 ไฟล์ที่เธรดเควสเขียน (นอก scope ของแผนนี้ รวมตามคำอนุมัติของคน) เพื่อให้เหลือ build ทดสอบชุดเดียว
+
+- `pack/kubejs/server_scripts/dragonfall_boss_scaling.js`: เลิกใช้ `q.level.equals(e.level)` (Rhino ไม่เปิด `equals`) เทียบด้วย id ของมิติแทน; error เดิมทำให้ตัวปรับพลังบอสปิดทั้ง session ในรอบทดสอบ v0.19.0
+- `pack/kubejs/server_scripts/dragonfall_enchant_fx.js`: เลิกใช้ `menu.equals(player.inventoryMenu)` เทียบ `containerId` แทน
+- เวอร์ชัน: 0.19.1 → 0.19.2; agent_check ผ่าน (SKIP: packwiz); ยังไม่มีการรันในเกม ต้องตรวจ: เข้าใกล้บอสแล้ว log ไม่มี `boss scaling failed`, เปิดโต๊ะเอนชานต์แล้วไม่มี `enchant fx failed`
+
