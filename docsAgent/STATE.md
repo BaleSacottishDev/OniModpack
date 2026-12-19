@@ -17,7 +17,7 @@
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
 | PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
-| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | approved | ยังไม่มี | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | built (ยังไม่ commit; T4, T11 รอเธรดเควส) | claude/project-thread-17xeib (local) | Claude (เธรดศึกษา AO) | 2026-12-19 |
 | PLAN-20261219-01 | เอาบอสใหม่เติมเนื้อเรื่อง: ฉบับ 4: สายหลัก 7 Act 64 บอส (ใหม่ 35), แบบผสมรายมิติ, ตารางขั้น T1-T14 เป็นค่าขั้นต่ำ, ระดับความยากเซิร์ฟเวอร์ 4 ระดับ, เก็บการฆ่าก่อนเวลา, ตารางขั้น T1-T10, ล็อกมิติ; เป้า 0.18.0 บน PR #29 | approved | ยังไม่มี (ต่อจาก PLAN-20261218-05) | Claude (เธรดศึกษา AO) เขียนแผน, เสนอให้เธรดเควส build |
 | PLAN-20261218-03 | พื้นหลังสมุดเควสรายบท (shader ของ Certain Questing Additions) | approved | ยังไม่มี (ต่อจาก PR 29) | Claude | 2026-12-18 |
 | PLAN-20261217-03 | อัปเดต Relics 0.10 → 0.12 (beta) + Reliquified ISS (ประเมินผลกระทบ) | done | claude/project-thread-71k8qv | Claude | 2026-12-17 |
@@ -42,7 +42,7 @@
 | PLAN-20261210-01 | อนิเมชันหลังเอนชานต์ แทน bridge PR #3 | done | claude/enchant-fx | Claude | 2026-12-10 |
 | PLAN-20261210-03 | เปลี่ยนชื่อที่แสดงบน GitHub เป็น Onitensei Empires + disclaimer | done | claude/project-thread-ncninr | Claude | 2026-12-10 |
 | PLAN-20261210-05 | ระบบ Blessing (พร) 10 พร + ต้นไม้สกิล + Simply Bows + เปิด Farmer/Rancher | done | claude/project-thread-aos6rl | Claude | 2026-12-10 |
-| PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | draft | claude/project-thread-aos6rl | Claude | 2026-12-10 |
+| PLAN-20261210-06 | ต้นไม้สกิลของ class 22 ต้น (หลัง -05) | superseded (แทนด้วย PLAN-20261219-05) | claude/project-thread-aos6rl | Claude | 2026-12-10 |
 
 ## งานค้าง / ต้องติดตาม
 

@@ -1,6 +1,6 @@
 # PLAN-20261219-05 — ตัด Blessing ให้ Class เปิดต้นไม้สกิล และแยกลูกเต๋าเผ่ากับ Class
 
-สถานะ: approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
+สถานะ: built (build รอบ 1 เสร็จ 2026-12-19 23:10 ยกเว้น T4 และ T11 ซึ่งเป็นงานของเธรดเควสหลัง PR 29 merge; ไฟล์ยังไม่ commit ตามกฎ /build) | approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("อยากตัดระบบ blessing ออก แต่ยังอยากเก็บ skill tree ไว้" และ "ปรับให้การทอยลูกเต๋าแบ่งเป็น เผ่ากับ class แยกกัน ถ้าอยากสุ่มกดทอยทีละลูกเอา เพิ่มการสุ่มของ class เป็น 4 ครั้ง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
@@ -106,14 +106,14 @@
 
 ## Tasks
 
-- [ ] T1: `tools/gen_blessings.py`: เลิกสร้างชั้นและ origin ของ Blessing กับ power kit; คงต้นไม้ 10 ต้น; สร้างข้อมูลจับคู่ Class/เผ่ากับต้นไม้และ kit ลง `dragonfall_blessing_data.js`; `blessing_point_<n>` เติมเข้าต้นหลักตาม tag ใหม่
-- [ ] T2: `pack/kubejs/server_scripts/dragonfall_blessings.js`: เปิดต้นตาม Class (และ Arcana ตามเผ่า), เปิด Sigil เสมอ, แจก kit ครั้งเดียว, ล้างต้นเมื่อเปลี่ยน Class, เอาการเด้งหน้า Blessing ออก; ทำตามข้อควรระวัง Rhino ใน AGENTS.md
-- [ ] T3: `compat/character-dice`: แยกสถานะและการทอยเป็นสองชั้น, Class 4 ครั้ง, หน้า `FateScreen` สองปุ่มทอยสองตัวนับ, เลือกเองได้รายชั้น (ถ้า Q6 ใช่), อัปเดต README; build ด้วย Java 21 แล้วเปลี่ยน jar ใน `pack/mods/`
+- [x] T1: `tools/gen_blessings.py`: เลิกสร้างชั้นและ origin ของ Blessing กับ power kit; คงต้นไม้ 10 ต้น; สร้างข้อมูลจับคู่ Class/เผ่ากับต้นไม้และ kit ลง `dragonfall_blessing_data.js`; `blessing_point_<n>` เติมเข้าต้นหลักตาม tag ใหม่
+- [x] T2: `pack/kubejs/server_scripts/dragonfall_blessings.js`: เปิดต้นตาม Class (และ Arcana ตามเผ่า), เปิด Sigil เสมอ, แจก kit ครั้งเดียว, ล้างต้นเมื่อเปลี่ยน Class, เอาการเด้งหน้า Blessing ออก; ทำตามข้อควรระวัง Rhino ใน AGENTS.md
+- [x] T3: `compat/character-dice`: แยกสถานะและการทอยเป็นสองชั้น, Class 4 ครั้ง, หน้า `FateScreen` สองปุ่มทอยสองตัวนับ, เลือกเองได้รายชั้น (ถ้า Q6 ใช่), อัปเดต README; build ด้วย Java 21 แล้วเปลี่ยน jar ใน `pack/mods/`
 - [ ] T4: ข้อความเควส: `path` และข้อความที่พูดถึง Blessing ใน `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`, `tools/quest_chapters_new.py`; ชื่อรางวัลของ `BP`
-- [ ] T5: `docs/THEME.md` และ `docsAgent/STATE.md` (ปิด PLAN-20261210-06 เป็น superseded)
-- [ ] T6: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
-- [ ] T7: bump `version` ใน `pack/pack.toml`; เพิ่มบรรทัดใน `ci/client-test.txt` (แตะมอดฝั่ง client)
-- [ ] T8: รัน `tools/agent_check.sh` ให้ผ่าน
+- [x] T5: `docs/THEME.md` และ `docsAgent/STATE.md` (ปิด PLAN-20261210-06 เป็น superseded)
+- [x] T6: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
+- [x] T7: bump `version` ใน `pack/pack.toml`; เพิ่มบรรทัดใน `ci/client-test.txt` (แตะมอดฝั่ง client)
+- [x] T8: รัน `tools/agent_check.sh` ให้ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
@@ -212,4 +212,33 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - Q12 (ตอบแล้ว Sacottish 2026-12-19 22:07: "เอาที่แนะนำ"): Nitwit เปิดได้ทั้ง 9 ต้น ใช้แต้มรวมได้เท่ากับ Class อื่นหนึ่งต้น และไม่มี Mastery (แนะนำ) หรือให้แต้มมากกว่านั้น
 - Q13 (ยกเลิก ย้ายไป PLAN-20261219-06): หน้าเวท Spellcraft ครึ่งค่าสำหรับทุก Class และ Arcana เต็มสำหรับเผ่าสายเวท ตามส่วน D ใช้ได้ไหม (แทน Q1 เดิมบางส่วน: เผ่าสายเวทได้ Arcana เป็นหน้าที่สอง)
 
-## บันทึก build (จะเพิ่มตอน /build)
+## บันทึก build
+
+รอบ 1 (2026-12-19, เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey", ฐาน `dev/sacottish` ที่ v0.14.0-kingdoms.64):
+
+- agent_check: ผ่านทั้งหมด (`tools/agent_check.sh origin/dev/sacottish`; SKIP: packwiz ไม่ได้ติดตั้ง ให้ CI ตรวจ index)
+- generator ที่รัน: `gen_blessings.py` (10 ต้น 1012 ช่อง: ต้นของ Class 9 ต้น ต้นละ 109 ช่อง ราคารวม 112 แต้ม, Arcana 31 ช่องเท่าเดิม), `gen_quests.py` (ไม่มี diff), `gen_selfcheck.py` (ไม่มี diff); ไม่ได้รัน `packwiz refresh` (ไม่มี packwiz ในเครื่อง, `pack/index.toml` ยังมีรายการไฟล์ Blessing ที่ลบไปแล้ว CI จะ refresh ให้)
+- มอดลูกเต๋า: `gradle --no-daemon build` ผ่านบน Java 21 แล้วคัดลอก jar ลง `pack/mods/`
+- เวอร์ชัน: 0.14.0-kingdoms.64 → 0.19.0 (ตั้งให้สูงกว่า PR 29 ที่ 0.18.3; ต้องปรับอีกทีถ้า PR 29 หรือเธรดอื่นขยับเลขก่อน push)
+- ไฟล์ที่แก้ (ยังไม่ commit ไม่ push; สำเนา patch อยู่ที่ `/mnt/project-files/agent-builds/PLAN-20261219-05.patch`):
+  - `tools/gen_blessings.py`, `tools/gen_selfcheck.py`
+  - `pack/kubejs/server_scripts/dragonfall_blessings.js` (เขียนใหม่), `dragonfall_blessing_data.js` (generated)
+  - `pack/kubejs/data/dragonfall/**` (generated: ลบ 49 ไฟล์ของชั้น Blessing, origin ของ Blessing และ power kit; แก้ต้นสกิล 10 ต้นและ `blessing_point_<n>.mcfunction`)
+  - `compat/character-dice/` (DiceServer, DiceClient, DiceMod, FateScreen, mixin ChoiceGuard, `neoforge.mods.toml`, README), `pack/mods/dragonfall_character_dice-1.2.2.jar`
+  - `docs/THEME.md`, `pack/pack.toml`, `ci/client-test.txt`
+- สิ่งที่ทำต่างจากแผน:
+  - ชื่อไฟล์ jar ยังเป็น `dragonfall_character_dice-1.2.2.jar` (ตัวมอดรายงานเวอร์ชัน 1.3.0) เพราะ `.github/workflows/build.yml` คัดลอก jar ด้วยชื่อนี้ และ workflow เป็น scope อ่อนไหวที่ไม่อยู่ในแผน ถ้าต้องการเปลี่ยนชื่อไฟล์ต้องขออนุมัติแก้ workflow แยก
+  - ลำดับในหน้าลูกเต๋า: ต้องได้เผ่าก่อน (ทอยหรือเลือกเอง) จึงทอยหรือเลือก Class ได้ เพราะรายการ Class อาจขึ้นกับเผ่า; ถ้าทอยเผ่าใหม่แล้ว Class ที่ทอยไว้ใช้กับเผ่าใหม่ไม่ได้ ผลของ Class ถูกล้างและคืนสิทธิ์ทอยครั้งนั้น
+  - "เลือก Class เอง" หลังทอยเผ่า จะยืนยันเผ่าที่ทอยได้ก่อน (ต้องกดซ้ำเพื่อยืนยัน) แล้วเปิดหน้าเลือกของ Neo Origins เฉพาะชั้น Class
+  - ของเริ่มเกมย้ายจาก power ของ Neo Origins มาแจกโดยสคริปต์ 1 ครั้งต่อตัวละคร เมื่อมีทั้งเผ่าและ Class (Nitwit ได้ขนมปัง 16)
+  - Nitwit: งบรวม = min(100, แต้มจากเลเวลของ 9 ต้นรวมกัน) + แต้มจากเควส; สคริปต์ปรับแต้มคงเหลือของทั้ง 9 ต้นทุก 1 วินาที ถ้าใช้เกินงบในช่วงนั้นจะรีเซ็ตสกิลทั้ง 9 ต้นและคืนแต้ม (ใช้ทางสำรองเลือก 2 ต้นไม่จำเป็นแล้ว)
+- ยังไม่ได้ทำ: T4 (ข้อความเควสที่ยังพูดถึง Blessing) และ T11 (แต้มเควสรวมราว 15) เป็นของเธรดเควส ทำหลัง PR 29 merge; ปิด PLAN-20261210-06 เป็น superseded ใน STATE แล้ว
+- ต้องตรวจในเกม (ยังไม่มีการรันเกมเลย):
+  1. เข้าโลกใหม่: หน้าลูกเต๋าสองลูก ทอยเผ่า 2 ครั้ง ทอย Class 4 ครั้ง ปุ่มครั้งที่เกินถูกปิด กด Accept แล้วได้เผ่าและ Class ตามที่ทอย
+  2. ผสม: เลือกเผ่าเอง + ทอย Class, และทอยเผ่า + เลือก Class เอง; หลังเลือกเองหน้าลูกเต๋าต้องกลับมาเองสำหรับชั้นที่เหลือ
+  3. ชั้นที่ทอยแล้วเลือกเองไม่ได้ (ปุ่ม Choose myself หาย และเซิร์ฟเวอร์ปฏิเสธ); ออกเข้าใหม่ระหว่างทอย ผลและจำนวนครั้งต้องคงเดิม
+  4. ต้นสกิล: Class เปิดต้นของตัวเองพร้อม Mastery, ต้นอื่นล็อก, ได้ของเริ่มเกมครั้งเดียว; ผังต้นใหญ่ 109 ช่องอ่านได้ ไม่ซ้อนกัน
+  5. Nitwit: เปิด 9 ต้น ไม่มี Mastery แต้มคงเหลือเท่ากันทุกต้นและลดพร้อมกันเมื่อใช้ (จุดเสี่ยง: แต้มติดลบของ source `dragonfall:nitwit_adj` และการ sync ไป client ของ `setPointsSilently`)
+  6. เผ่าสายเวท 7 เผ่าได้ต้น Arcana; เปลี่ยน Class ด้วย Orb of Origin แล้วต้นเดิมถูกลบและต้นใหม่เปิด
+  7. log เซิร์ฟเวอร์ต้องมี `[Dragonfall] skill trees: data ok (10 trees, 22 classes)` และไม่มี `skill trees FAILED`
+- หมายเหตุ: jar ของลูกเต๋าต่างไบต์กับ branch อื่นทุกครั้งที่ build (จุดชนที่รู้อยู่แล้วกับเธรดเควสและเธรด kingdoms)
