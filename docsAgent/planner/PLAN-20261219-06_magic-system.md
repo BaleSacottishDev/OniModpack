@@ -19,7 +19,7 @@
 ## ตอนนี้เป็นยังไง (อ่านจาก `dev/sacottish`)
 
 - ทุก Class และทุกเผ่าร่ายเวทของ Iron's Spells ได้ ไม่มีสคริปต์ของแพ็กห้าม
-- ค่าพลังเวทจาก skill tree มีแค่ต้น Arcana (เผ่าสายเวท 7 เผ่า), ต้น Light (Cleric, Herbalist, Paladin) และ summon damage เล็กน้อยในต้น Command
+- ค่าพลังเวทจาก skill tree มีแค่ต้น Arcana (เผ่าสายเวท 7 เผ่า), ต้น Light (ตอนนี้ Cleric, Herbalist, Paladin; หลังแผน 05 เหลือ Cleric) และ summon damage เล็กน้อยในต้น Command
 - ต้น Arcana (`tools/gen_blessings.py`): Elementalist (fire, ice, lightning), Arcanist (max mana, mana regen, cooldown, cast time), Occultist (blood, eldritch, ender, summon) เลเวลขึ้นจากการฆ่าด้วยเวทและ enchant
 - พลังเวทในตัวเผ่าจาก Neo Origins 2.2.44 (อ่านจากไฟล์ `*_irons_attunement.json` ในตัวมอด):
 
@@ -34,6 +34,16 @@
 | necromancer | summon damage +20% (และ spell power, max mana) |
 
   ตัวมอดไม่ได้ให้พลังเวทแยกสำนักกับเผ่าใดเลย การผูกสำนักจึงเป็นการออกแบบของแพ็ก
+
+## ตรวจกับ PLAN-20261219-05 (2026-12-19 22:15)
+
+- แผนนี้ build หลังแผน 05 (Q6) จุดเริ่มต้นจึงเป็น: ไม่มี Blessing, Class เปิดต้นของตัวเอง, เผ่าสายเวท 7 เผ่ามี Arcana ขนาดเดิมเป็นหน้าชั่วคราว
+- เมื่อแผนนี้ build: Arcana ถูกลบ เผ่าสายเวทได้หน้าเวทกลาง + หน้าเผ่าแทน ทุกคนได้หน้าเวทกลาง
+- แต้มสกิลจากเควส (`blessing_point_<n>`) เข้าต้นของ Class เท่านั้น หน้าเวทกลางและหน้าเผ่าโตจากเลเวลของหน้าเอง
+- Nitwit ได้หน้าเวทกลางเหมือนทุกคน ไม่นับในงบ 9 ต้นของแผน 05
+- ตารางเพดาน (T6) ต้องรวมต้น Light ของ Cleric (holy, nature, mana) ที่ซ้อนกับหน้าเวทกลาง
+- ของเริ่มเกมสายเวท: kit ของ Arcana เดิม (copper spell book, inscription table, arcane essence) หายไปพร้อม Blessing ในแผน 05 ข้อเสนอของ agent: หน้าเผ่าของเผ่าสายเวทแจก copper spell book หนึ่งเล่มครั้งเดียว (ยังไม่ได้ถามคน)
+- สองแผนแก้ไฟล์เดียวกัน (`tools/gen_blessings.py`, `dragonfall_blessings.js`) ต้องทำต่อกัน
 
 ## เป้าหมาย
 
@@ -106,7 +116,7 @@
 - Q1 (ตอบแล้ว Sacottish 2026-12-19 22:04: "ตีความถูกต้อง"): การตีความ 3 ข้อในหัวข้อที่มาถูกไหม โดยเฉพาะข้อ 2: เผ่าสายเวทได้ "หน้าของเผ่า" แยกอีกหน้า (ไม่ใช่เอาช่องธาตุไปใส่ในต้นของ Class)
 - Q2 (ตอบแล้ว Sacottish 2026-12-19 22:04: "ค่อนข้างโอเค ยังต้องตรวจเผ่าอื่นๆอีกที่อาจจะมีเวท"; ผลตรวจ: จาก 58 เผ่าของ Neo Origins 2.2.44 มีเพียง 7 เผ่านี้ที่มี power อ้าง `irons_spellbooks` ไม่มีเผ่าอื่น ตารางจึงใช้ 7 เผ่าตามเดิม จุด water/air/gravity ยังรอ T1): ตารางจับคู่เผ่ากับสำนักในส่วน B ใช้ได้ไหม (จุดที่ไม่ชัด: water, air, gravity)
 - Q3 (ตอบแล้ว Sacottish 2026-12-19 22:04: "ขนาดเอาตานี้" คือใช้ขนาดที่แนะนำ): ขนาดหน้า Spellcraft (แนะนำ 4 สาย รวมราว 80 ถึง 100 ช่อง) และหน้าเผ่า (แนะนำราว 20 ถึง 30 ช่อง)
-- Q4 (ตอบแล้ว Sacottish 2026-12-19 22:05: "คงไว้" คือต้น Light อยู่กับ Class): ต้น Light ของ Cleric, Herbalist, Paladin คงไว้กับ Class (แนะนำ) หรือย้ายเข้าระบบเวท
+- Q4 (ตอบแล้ว Sacottish 2026-12-19 22:05: "คงไว้" คือต้น Light อยู่กับ Class; หลัง Q2 ของแผน 05 ต้น Light เป็นของ Cleric คนเดียว Paladin ใช้ Bulwark และ Herbalist ใช้ Harvest): ต้น Light ของ Cleric, Herbalist, Paladin คงไว้กับ Class (แนะนำ) หรือย้ายเข้าระบบเวท
 - Q5 (ตอบแล้ว Sacottish 2026-12-19 22:05: "ยังไม่ต้องทำ") (ข้อมูลเพิ่ม: เผ่าเหล่านี้ไม่มี power ของ Iron's Spells ในตัวมอด พลังของเผ่าเป็นสกิลของ Neo Origins เอง): เผ่าอื่นที่ออกแนวพลังพิเศษ (qi_cultivator, sword_immortal, wraith, enderian, voidwalker, siren ฯลฯ) จะได้หน้าเผ่าด้วยไหม (แนะนำ: ไม่ ในแผนนี้)
 - Q6 (ตอบแล้ว Sacottish 2026-12-19 22:05: "ตกลง"): ลำดับงาน: build PLAN-20261219-05 ก่อน แล้วค่อยแผนนี้ (แนะนำ)
 
