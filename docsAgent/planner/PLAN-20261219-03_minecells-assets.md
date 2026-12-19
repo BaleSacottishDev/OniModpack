@@ -1,6 +1,6 @@
 # PLAN-20261219-03 — ให้ Mine Cells มี texture/เสียงครบอัตโนมัติ
 
-สถานะ: draft (รออนุมัติจาก Sacottish)
+สถานะ: approved (Sacottish 2026-12-19 ผ่านการ์ด)
 เจ้าของ: เธรด "ตรวจสอบและเพิ่มมอดในแพ็ก" (Claude), ทำบน dev/sacottish
 
 ## ปัญหา
@@ -31,3 +31,7 @@
 
 ## ผลทดสอบมือ (2026-12-19)
 - Sacottish ใส่ jar ต้นฉบับใน resourcepacks เองแล้ว: "คาดว่าน่าจะครบเพราะไม่มีข้อความเตือนแล้วว่า Mine Cells ใช้ไม่ได้" ยืนยันว่าวิธีนี้ใช้ได้ แผนนี้แค่ทำให้เป็นอัตโนมัติ
+
+## build log
+- kingdoms.57: เพิ่มแถว csv (group resourcepack-assets) → `pack/resourcepacks/minecells.pw.toml` (side client, ลิงก์ cdn.modrinth.com), sync-mods.sh ใช้ `--meta-folder resourcepacks`, build.sh ลบ metafile นี้ออกจาก cfpack ก่อน export, README มีวิธีใส่เองสำหรับ CurseForge app
+- ข้อ 7 (เช็ก ORIGINAL_ASSETS_FOUND ใน client-test.yml) ยังไม่ทำ เพราะเธรด NPC Kingdoms ขอให้งดแก้ไฟล์นั้นระหว่าง PLAN-20261219-02. จะ grep log ของ CI เองแทน

@@ -2548,6 +2548,11 @@ hash = "03084966c05070b5c4b17cd89234f3c0d813940a2d76b405a6699deac10a0ab8"
 metafile = true
 
 [[files]]
+file = "resourcepacks/minecells.pw.toml"
+hash = "171b450a9752ab7256a021524e86217602c684394158381157fd8ff97668d8d6"
+metafile = true
+
+[[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
 hash = "49a78441f92ca290d17cbbb288c96e058f5cf34950b459eef79f92d002d7b80a"
 metafile = true
