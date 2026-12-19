@@ -1142,7 +1142,7 @@ hash = "c60b2d5217b92ac18fd463b20a2aa803faf6d3206fb2a2dea0e8e4885c1fd7af"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "65afc6cda4894bf542cabc18be30d476e1417290c1fc0fa3aa343db417cf803c"
+hash = "41427ee9028d99cdcc807d058b325c0dff51b6d81f6ebe23217c7a29a966eec7"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
