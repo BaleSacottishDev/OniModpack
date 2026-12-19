@@ -432,12 +432,12 @@ function dfBossHurt(event) {
       }
     }
   } else if (attacker != null) {
-    const data = attacker.persistentData
-    if (data.contains('df_scale_players')) {
-      var n = data.getInt('df_scale_players')
+    var adata = attacker.persistentData
+    if (adata.contains('df_scale_players')) {
+      var n = adata.getInt('df_scale_players')
       if (n > 1) mult *= 1 + DF_SCALE.DMG_PER_PLAYER * (n - 1)
     }
-    if (data.contains('df_diff')) mult *= DF_DIFF.LEVELS[Math.min(Math.max(data.getInt('df_diff'), 0), 3)][2]
+    if (adata.contains('df_diff')) mult *= DF_DIFF.LEVELS[Math.min(Math.max(adata.getInt('df_diff'), 0), 3)][2]
   }
   if (mult !== 1) event.setDamage(event.getDamage() * mult)
 }
