@@ -19,7 +19,7 @@
 | PLAN-20261218-05 | Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's + บอกทางแบบตามรอย | testing (ใน 0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261218-02 | สายสร้าง (อาณาจักร + เทคโนโลยี) แบบ Tech ของ Ascendra, บทไม่ล็อกกัน | testing (0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | testing (0.15.3 = 0.15.0 + dev/sacottish kingdoms.48, PR #29) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
-| PLAN-20261219-01 | เอาบอสใหม่เติมเนื้อเรื่อง: ฉบับ 3 แบบผสม: สายหลัก 64 บอส (ใหม่ 35), จบมิติรอบเดียว 4 มิติ แบ่งสองภาค 3 มิติ, เก็บการฆ่าก่อนเวลา, ตารางขั้น T1-T10, ล็อกมิติ; เป้า 0.18.0 บน PR #29 | draft | ยังไม่มี (ต่อจาก PLAN-20261218-05) | Claude (เธรดศึกษา AO) เขียนแผน, เสนอให้เธรดเควส build |
+| PLAN-20261219-01 | เอาบอสใหม่เติมเนื้อเรื่อง: ฉบับ 4: สายหลัก 7 Act 64 บอส (ใหม่ 35), แบบผสมรายมิติ, ตารางขั้น T1-T14 เป็นค่าขั้นต่ำ, ระดับความยากเซิร์ฟเวอร์ 4 ระดับ, เก็บการฆ่าก่อนเวลา, ตารางขั้น T1-T10, ล็อกมิติ; เป้า 0.18.0 บน PR #29 | approved | ยังไม่มี (ต่อจาก PLAN-20261218-05) | Claude (เธรดศึกษา AO) เขียนแผน, เสนอให้เธรดเควส build |
 | PLAN-20261218-03 | พื้นหลังสมุดเควสรายบท (shader ของ Certain Questing Additions) | approved | ยังไม่มี (ต่อจาก PR 29) | Claude | 2026-12-18 |
 | PLAN-20261217-03 | อัปเดต Relics 0.10 → 0.12 (beta) + Reliquified ISS (ประเมินผลกระทบ) | done | claude/project-thread-71k8qv | Claude | 2026-12-17 |
 | PLAN-20261217-02 | เพิ่มมอดชุด ★ จาก Ambient Odyssey 14 มอด + dep 4 + Create addon 4 + CQA + Epic Knights Addon + อัปเดตย่อย 14 มอด (ไม่เอา Lootr) | done | claude/project-thread-71k8qv | Claude | 2026-12-18 |
