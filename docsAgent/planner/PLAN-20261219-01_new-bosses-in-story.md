@@ -5,7 +5,7 @@
 ผู้ขอ: Sacottish ("ตอนนี้มอดบอสถูกเพิ่มมาแล้ว วางแผนเอามอดเหล่านั้นมาเติมส่วนต่างๆของเนื้อเรื่อง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
 ผู้ build ที่เสนอ: เธรดเควส เพราะแก้ `tools/gen_quests.py` ชุดเดียวกับ PR #29 และ PLAN-20261218-05
-เวอร์ชันเป้าหมาย: 0.16.0 รวมกับแผนเรียงบอสเส้นเดียว PLAN-20261218-05 (คนเลือก Q5 ข) minor เพราะเปลี่ยนสายหลักทั้งเส้น
+เวอร์ชันเป้าหมาย: 0.18.0 บน branch และ PR เดียวกับแผนเรียงบอส (PR #29) ก่อน PR นั้น merge คนเลือก Q5 ข (รวมกับแผนเรียงบอส) แต่ 0.16.0 กับ 0.17.0 ถูก push รวมเป็น v0.17.0 ไปแล้วตามคำสั่ง "push ทั้งหมด" ของคนในเธรดเควส (2026-12-19 11:24) จึงรวมได้ในระดับ PR ไม่ใช่เลขเวอร์ชัน
 อ้างอิง: `docsAgent/planner/PLAN-20261218-04_ao-bosses.md` (มอดที่เพิ่ม, kingdoms.49-56), `docsAgent/context/STUDY-20261218_boss-compare.md`, PLAN-20261218-05 บน branch ของ PR #29 (ลำดับบอสเส้นเดียว)
 
 ## ตอนนี้เป็นยังไง
@@ -226,7 +226,7 @@
 - [ ] T4: เพิ่มเควสข้างของบอสใหม่ 13 ตัว
 - [ ] T5: `tools/boss_guide.py` เพิ่ม GUIDE และ LOCATORS ของบอสใหม่; เควสก่อนบอสให้ไอเท็มนำทาง
 - [ ] T6: ล็อกมิติใหม่ใน `DIM_LOCKS` ให้เปิดด้วยเควสประตูตามตาราง (Bumblezone ไม่ล็อก)
-- [ ] T7: `pack/kubejs/server_scripts/dragonfall_boss_scaling.js` ตั้งเลือด พลังโจมตีพื้นฐาน และเกราะตามขั้นจากตารางกลาง (generator เขียนตารางลงสคริปต์) แล้วคูณตามจำนวนผู้เล่นแบบเดิม; อัปเดต `docs/BOSS_SCALING.md`
+- [ ] T7: generator เขียนตารางขั้นลงไฟล์ generated ใหม่ `pack/kubejs/server_scripts/dragonfall_boss_data.js` (โหลดก่อน `dragonfall_boss_scaling.js` ตามลำดับชื่อไฟล์); `dragonfall_boss_scaling.js` ยังเป็นไฟล์เขียนมือ แก้ให้อ่านตารางนั้นแล้วตั้งเลือด พลังโจมตีพื้นฐาน และเกราะตามขั้น แล้วคูณตามจำนวนผู้เล่นแบบเดิม; อัปเดต `docs/BOSS_SCALING.md`
 - [ ] T8: เหรียญบอส (`DF_BOSS_COINS`) และรางวัลตามขั้น
 - [ ] T9: ตัวตรวจใน generator (บอสซ้ำ, ขั้นย้อน, มิติยังไม่เปิด, key เดิมของ Act หายไหม)
 - [ ] T10: รัน `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
@@ -237,6 +237,8 @@
 - `tools/gen_quests.py`, `tools/quest_linear.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`, `tools/boss_guide.py`, `tools/boss_guide_th.py`, `tools/gen_selfcheck.py`, ไฟล์ตารางบอสกลางใหม่ใน `tools/`
 - generated: `pack/config/ftbquests/quests/**`, `pack/kubejs/client_scripts/dragonfall_acts.js`, `pack/kubejs/server_scripts/dragonfall_selfcheck.js`, ไฟล์ dimension lock ที่ generator เขียน
 - `pack/kubejs/server_scripts/dragonfall_boss_scaling.js`, `docs/BOSS_SCALING.md`
+- `pack/kubejs/server_scripts/dragonfall_boss_data.js` (ใหม่, generated)
+- `tools/quest_building.py` ไม่แตะ
 - `pack/index.toml` (generated), `pack/pack.toml` (`version`), `ci/client-test.txt`
 - ไม่เพิ่มหรือลบมอด
 
@@ -253,7 +255,7 @@
 - R2: ค่าในตารางขั้นยังไม่ได้ทดสอบกับอาวุธและเวทจริงของแพ็ก (Apotheosis, Iron's Spells) อาจต้องปรับหลายรอบหลังคนลองในเกม
 - R3: การตั้งพลังโจมตีพื้นฐานไม่ครอบท่าพิเศษของบอสบางมอด บอสขั้นสูงบางตัวอาจตีเบากว่าที่ตารางตั้งใจ
 - R4: เงื่อนไขภายในของมอดมิติยังไม่ได้ตรวจ (T1) อาจต้องสลับลำดับ
-- R5: งานนี้รวมกับ 0.16.0 ที่เธรดเควส build ไว้แล้วแต่ยังไม่ push ทำให้ 0.16.0 ใหญ่ขึ้นและออกช้าลง
+- R5: งานนี้ต่อท้าย PR #29 (ตอนนี้ v0.17.0) ทำให้ PR นั้นใหญ่ขึ้นและ merge ช้าลง ถ้าคนอยากได้เควสสองภาษากับสายสร้างก่อน ให้ merge PR #29 ที่ v0.17.0 แล้วทำแผนนี้เป็น PR ใหม่
 - R6: agent เปิดเกมไม่ได้ ความยากจริงและการหาโครงสร้างต้องให้คนทดสอบ
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
