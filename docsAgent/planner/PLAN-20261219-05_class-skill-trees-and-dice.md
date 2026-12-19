@@ -40,6 +40,14 @@
 - แก้แล้ว: (ก) ส่วน A เคยเขียนว่า paladin และ herbalist ได้สองต้น ขัดกับคำตอบ Q2 (ข) ส่วน E และ Q4 ของแผน 06 เคยเขียนว่า Light เป็นของ Cleric, Herbalist, Paladin (ค) ส่วน C เคยขยาย Arcana ด้วย ซึ่งแผน 06 จะลบ จึงตัดออกไม่ให้ทำงานซ้ำ (ง) เป้าหมายข้อ 2 เคยเขียนว่าสกิลทุกอันคงเดิม ขัดกับส่วน C (จ) T13 หน้า Spellcraft ครึ่งค่าในแผนนี้ขัดกับหน้าเวทกลางเต็มค่าของแผน 06
 - ต้องระวังตอน build แผน 06: ทั้งสองแผนแก้ `tools/gen_blessings.py` และ `dragonfall_blessings.js` ไฟล์เดียวกัน ต้องทำต่อกัน ไม่ทำคู่ขนาน; Cleric ได้พลังเวท holy จากต้น Light ซ้อนกับ spell power ของหน้าเวทกลาง ต้องรวมในตารางเพดานของแผน 06
 
+จุดที่ต้องประสานกับงานอื่น (ตรวจ 2026-12-19 22:25 เทียบ `dev/sacottish` กับ branch ของเธรดเควส `claude/project-thread-i777hq` และเธรด kingdoms `claude/project-thread-517jou`):
+- `tools/gen_selfcheck.py` อ่านไฟล์ `blessing_*.json` (ของเริ่มเกมและไอคอน) แผนฉบับก่อนไม่ได้ใส่ไฟล์นี้ในรายการไฟล์ที่จะแตะ: เพิ่มแล้ว ต้องแก้ให้อ่าน kit จากข้อมูล Class แทน
+- ข้อความเควสที่พูดถึง Blessing อยู่ใน `tools/gen_quests.py`, `tools/quest_chapters_new.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py` โดยสามไฟล์หลังมีเฉพาะบน branch ของเธรดเควส (PR 29 ยังไม่ merge) งาน T4 และ T11 จึงต้องให้เธรดเควสทำ หรือทำหลัง PR 29 merge
+- `pack/mods/dragonfall_character_dice-1.2.2.jar` ถูก commit ซ้ำด้วยเนื้อไฟล์ต่างกัน (ขนาดเท่าเดิม) บนทั้งสอง branch ของเธรดอื่น จาก commit "sync packwiz metadata" เมื่อเปลี่ยนเป็น 1.3.0 จะเกิด conflict ของไฟล์ไบนารีตอน merge ได้ ต้องแจ้งสองเธรดให้ลบ 1.2.2 ตาม และตรวจว่าทำไม CI เขียน jar ซ้ำ
+- มอด kingdoms (`compat/dragonfall-kingdoms`) ไม่อ้าง Blessing หรือ tag `df_blessing_` (grep แล้วไม่พบ)
+- `docs/THEME.md` ถูกแก้บน branch ของเธรดเควสด้วย การแก้ส่วน Blessing ต้องทำต่อจากฉบับนั้น
+- ค่าพลังรวมของต้นหน้าใหญ่ยังไม่ได้เทียบกับตารางขั้นบอสของ PLAN-20261219-01 ซึ่งตัวเลขยังไม่นิ่ง (R-C1)
+
 ## ตอนนี้เป็นยังไง (อ่านจาก `dev/sacottish`)
 
 - เริ่มเกม Neo Origins ถาม 3 ชั้น: เผ่า (`neoorigins:origin`), Class (`neoorigins:class`), Blessing (`dragonfall:blessing`, 10 แบบ)
@@ -110,6 +118,7 @@
 ## ไฟล์ที่จะแตะ
 
 - `tools/gen_blessings.py`
+- `tools/gen_selfcheck.py` (อ่าน kit จากข้อมูล Class แทน `blessing_*.json`) และ `pack/kubejs/server_scripts/dragonfall_selfcheck.js` (generated)
 - generated: `pack/kubejs/data/dragonfall/origins/origin_layers/blessing.json` (ลบ), `pack/kubejs/data/dragonfall/origins/origins/blessing_*.json` (ลบ 10), `pack/kubejs/data/dragonfall/origins/powers/blessing_*_kit_*.json` (ลบ), `pack/kubejs/data/dragonfall/function/blessing_point_*.mcfunction`, `pack/kubejs/server_scripts/dragonfall_blessing_data.js`, `pack/kubejs/data/dragonfall/puffish_skills/**` (เฉพาะข้อความ Sigil ถ้าเปลี่ยน)
 - `pack/kubejs/server_scripts/dragonfall_blessings.js`
 - `compat/character-dice/src/**`, `compat/character-dice/build.gradle`, `compat/character-dice/README.md`
