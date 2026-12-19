@@ -1,6 +1,6 @@
 # PLAN-20261219-07 — แก้ Soul Elytra ในช่อง Elytra Slot (error ทุกครั้งที่บูสต์)
 
-สถานะ: approved (Sacottish 2026-12-19 ผ่านการ์ด, ทางเลือก A)
+สถานะ: testing (kingdoms.64, CI ผ่าน, รอทดสอบในเกม)
 เจ้าของ: เธรด "ตรวจสอบและเพิ่มมอดในแพ็ก" (Claude), ทำบน dev/sacottish
 
 ## ปัญหา (จาก log ผู้เล่น kingdoms.62)
@@ -30,3 +30,4 @@
 
 ## build log
 - kingdoms.64: `compat/dragonfall-fixes` 1.0.0 (mixin 2 ตัว: SoulElytraBoostPayload.lambda$handle$0 และ DeeperDarkerPlugin.tick, @Redirect GETSTATIC soulElytraCooldown → DeeperDarkerConfig.CONFIG.soulElytraCooldown.get(); mixin plugin ใช้เฉพาะเมื่อมีทั้ง elytraslot และ deeperdarker). build.yml build jar เข้า pack/mods. build ในเครื่องผ่าน ทดสอบ runtime ได้ใน CI/ในเกมเท่านั้น
+- CI kingdoms.64: client smoke ผ่าน (โหลด Dragonfall Fixes 1.0.0, ไม่มี mixin error), server build ของ branch claude/project-thread-71k8qv ที่ SHA เดียวกันผ่าน; build บน dev ล้มแค่ตอน push metadata ชนกับ commit ของเธรดอื่น. mixin ทำงานตอนคลาส Elytra Slot ถูกโหลด (ตอนบูสต์) จึงต้องยืนยันในเกม
