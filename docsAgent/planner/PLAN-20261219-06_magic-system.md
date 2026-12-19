@@ -1,6 +1,6 @@
 # PLAN-20261219-06 — ระบบเวทใหม่ แยกจาก Class
 
-สถานะ: testing (คู่มือ `docsAgent/tester/PLAN-20261219-05-06_TEST-v0.19.0.md`, 2026-12-20) | built (2026-12-19, รวมอยู่ใน v0.19.0 บน `claude/project-thread-17xeib`) | approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
+สถานะ: testing (ผลรอบ 1 Sacottish 2026-12-20: E1-E6, F1-F7, G1-G4 ผ่านทั้งหมด; รอคนประกาศผ่านและทดสอบ M3) | built (2026-12-19, รวมอยู่ใน v0.19.0 บน `claude/project-thread-17xeib`) | approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: bump minor (เพิ่มหน้า skill tree ให้ผู้เล่นทุกคน) เลขจริงกำหนดตอน build หลัง PLAN-20261219-05

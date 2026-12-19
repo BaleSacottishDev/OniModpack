@@ -1,6 +1,6 @@
 # PLAN-20261219-05 — ตัด Blessing ให้ Class เปิดต้นไม้สกิล และแยกลูกเต๋าเผ่ากับ Class
 
-สถานะ: testing (คู่มือ `docsAgent/tester/PLAN-20261219-05-06_TEST-v0.19.0.md`, 2026-12-20) | built (รอบ 2, 2026-12-19: ครบทุก task รวม T4 และ T11; push เป็น v0.19.0 บน `claude/project-thread-17xeib` ตามคำสั่ง Sacottish "งั้นทำให้เสร็จทั้งหมดเดี๋ยวทดสอบให้ทีเดียว")
+สถานะ: built (รอบ 3, 2026-12-20: แก้ defect D2/D3 ของ Nitwit เป็น v0.19.1 รอทดสอบซ้ำ; ผลรอบ 1 ผ่าน 43/45 ดู `docsAgent/tester/PLAN-20261219-05-06_TEST-v0.19.0.md`)
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("อยากตัดระบบ blessing ออก แต่ยังอยากเก็บ skill tree ไว้" และ "ปรับให้การทอยลูกเต๋าแบ่งเป็น เผ่ากับ class แยกกัน ถ้าอยากสุ่มกดทอยทีละลูกเอา เพิ่มการสุ่มของ class เป็น 4 ครั้ง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
@@ -250,3 +250,16 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - T11: แต้มสกิลจากเควสลดจาก 57 เหลือ 13 (เควส `path` +1 และเควสจบ Act หลัก 6 เควส เควสละ +2); ต้นของ Class ราคา 108 แต้ม ได้จากเลเวล 100 + เควส 13
 - agent_check: ผ่านทั้งหมดเทียบกับ `origin/claude/project-thread-517jou` (SKIP: packwiz)
 - jar ลูกเต๋า build ใหม่บนฐานนี้
+
+## defect จาก round 1 (ผลทดสอบ Sacottish 2026-12-20, v0.19.0)
+
+- D2/D3: งบแต้มรวมของ Nitwit ไม่ถูกกระจายให้ 9 ต้นทันเวลา แต้มของแต่ละต้นจึงไม่เท่ากันและไม่ลดตามกัน log มี `over budget (8 > 3), trees reset` ครั้งเดียวและไม่มี error ของสคริปต์
+- สาเหตุ: ยังยืนยันไม่ได้ (ไม่มีรายละเอียดจากผู้ทดสอบและรันเกมเองไม่ได้) ข้อสันนิษฐานของ agent: ตัวจับเวลาเดิมอิง `player.tickCount % 20` ใน `PlayerEvents.tick` ซึ่งอาจไม่ตรงทุกวินาที
+
+รอบ 3 (2026-12-20):
+
+- แก้ `pack/kubejs/server_scripts/dragonfall_blessings.js`: ย้ายการปรับงบ Nitwit ไป `ServerEvents.tick` ด้วยตัวนับของสคริปต์เอง ทุก 5 tick (0.25 วินาที) วนผู้เล่นที่มี tag `df_tree_nitwit`; เพิ่ม log `Nitwit <ชื่อ> budget X, spent Y, left Z (N trees adjusted)` ทุกครั้งที่มีการปรับ เพื่อให้รอบทดสอบถัดไปชี้สาเหตุได้ถ้ายังไม่ผ่าน
+- เวอร์ชัน: 0.19.0 → 0.19.1 (patch, แก้บั๊ก); ไม่แตะ client จึงไม่เพิ่มบรรทัดใน `ci/client-test.txt`
+- agent_check: ผ่านทั้งหมด (`tools/agent_check.sh origin/claude/project-thread-17xeib`; SKIP: packwiz)
+- ต้องตรวจในเกม: หัวข้อ "รอบ 2 (v0.19.1)" ในคู่มือทดสอบ
+
