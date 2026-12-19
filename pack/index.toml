@@ -1178,7 +1178,7 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recruits_patrols.js"
-hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
+hash = "d1d60237e3a7999753db5f4fa69b1d9a8f2af53706500d3af660d8b808f62d65"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
@@ -1732,15 +1732,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "78ec40d36da36b5b6cfe73fcee30ffa05adce21c0ee8e902aef1ec051c025720"
+hash = "f857a35342137285ca3bd904d7c8f9861c147dfb54f4106738c930af4fc6d7bc"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "28031c8b983c5348d1e452f217ba02a1c89e36f6687af293ae6b0760ece5211e"
+hash = "39d468d3008c5fdfcf8b3c12dc203902f2c18f5a55d5b9df2e220366230af51c"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "5c42427651b8bb032e40bbd6af2bcd9e2891279f549827412658e4e38d1f2d98"
+hash = "c1a4bf236b3025a4da13ba7a5c2520c18f7bd19be59558ada836909c37043548"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
