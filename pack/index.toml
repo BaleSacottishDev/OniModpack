@@ -1675,6 +1675,10 @@ file = "mods/dragonfall_character_dice-1.2.2.jar"
 hash = "449f29a2175c62d11cee8998ab57faa5a929a627fe034f1058b43f37072362d8"
 
 [[files]]
+file = "mods/dragonfall_fixes-1.0.0.jar"
+hash = "4c485172f888d07c44d78b4a9a5f70d56eb47b316d982924adb717951f00f52a"
+
+[[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
 hash = "502b4d1f98c4744ee247c9deaf363c1212035f66c3595858ebbe3c771253e8ee"
 

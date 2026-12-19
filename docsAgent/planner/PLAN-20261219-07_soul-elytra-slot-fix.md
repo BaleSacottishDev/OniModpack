@@ -1,6 +1,6 @@
 # PLAN-20261219-07 — แก้ Soul Elytra ในช่อง Elytra Slot (error ทุกครั้งที่บูสต์)
 
-สถานะ: draft (รออนุมัติจาก Sacottish)
+สถานะ: approved (Sacottish 2026-12-19 ผ่านการ์ด, ทางเลือก A)
 เจ้าของ: เธรด "ตรวจสอบและเพิ่มมอดในแพ็ก" (Claude), ทำบน dev/sacottish
 
 ## ปัญหา (จาก log ผู้เล่น kingdoms.62)
@@ -27,3 +27,6 @@
 
 ## ทดสอบในเกม
 - ใส่ Soul Elytra ในช่อง Elytra Slot บินแล้วกดบูสต์ → พุ่งไปข้างหน้า, มี cooldown, `latest.log` ไม่มี `SoulElytraBoostPayload`
+
+## build log
+- kingdoms.64: `compat/dragonfall-fixes` 1.0.0 (mixin 2 ตัว: SoulElytraBoostPayload.lambda$handle$0 และ DeeperDarkerPlugin.tick, @Redirect GETSTATIC soulElytraCooldown → DeeperDarkerConfig.CONFIG.soulElytraCooldown.get(); mixin plugin ใช้เฉพาะเมื่อมีทั้ง elytraslot และ deeperdarker). build.yml build jar เข้า pack/mods. build ในเครื่องผ่าน ทดสอบ runtime ได้ใน CI/ในเกมเท่านั้น

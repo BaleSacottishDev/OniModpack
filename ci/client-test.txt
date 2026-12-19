@@ -88,3 +88,4 @@ v0.14.0-kingdoms.56 rerun: picker close waits 5400 client ticks so the Vampire H
 v0.14.0-kingdoms.57 Mine Cells original assets jar in resourcepacks (link only)
 v0.14.0-kingdoms.58 Mine Cells original assets 2.0.4 (the version tested by hand)
 v0.14.0-kingdoms.59 Kings & Monsters (Ogre King boss)
+v0.14.0-kingdoms.64 Dragonfall Fixes mod: Soul Elytra boost in Elytra Slot
