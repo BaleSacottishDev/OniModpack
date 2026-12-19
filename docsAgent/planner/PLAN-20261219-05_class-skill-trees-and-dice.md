@@ -1,0 +1,116 @@
+# PLAN-20261219-05 — ตัด Blessing ให้ Class เปิดต้นไม้สกิล และแยกลูกเต๋าเผ่ากับ Class
+
+สถานะ: draft
+วันที่: 2026-12-19
+ผู้ขอ: Sacottish ("อยากตัดระบบ blessing ออก แต่ยังอยากเก็บ skill tree ไว้" และ "ปรับให้การทอยลูกเต๋าแบ่งเป็น เผ่ากับ class แยกกัน ถ้าอยากสุ่มกดทอยทีละลูกเอา เพิ่มการสุ่มของ class เป็น 4 ครั้ง")
+ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
+เวอร์ชันเป้าหมาย: bump minor (กระทบผู้เล่นทุกคนตอนสร้างตัวละคร) เลขจริงกำหนดตอน build ตาม branch ที่ต่อ (ตอนนี้ `dev/sacottish` อยู่ที่ 0.14.0-kingdoms.59 และ PR #29 อยู่สาย 0.18.x)
+อ้างอิง: PLAN-20261210-05 (ระบบ Blessing เดิม, done), PLAN-20261210-06 (ต้นไม้สกิลของ class 22 ต้น, draft ค้าง จะถูกแทนด้วยแผนนี้), `compat/character-dice/README.md`
+
+## ตอนนี้เป็นยังไง (อ่านจาก `dev/sacottish`)
+
+- เริ่มเกม Neo Origins ถาม 3 ชั้น: เผ่า (`neoorigins:origin`), Class (`neoorigins:class`), Blessing (`dragonfall:blessing`, 10 แบบ)
+- ต้นไม้สกิล 10 ต้นของ Pufferfish's Skills (`dragonfall:blade`, `bulwark`, `hunt`, `shadow`, `arcana`, `light`, `command`, `forge`, `harvest`, `fortune`) สร้างจาก `tools/gen_blessings.py` ทุกต้นเริ่มแบบล็อก
+- `dragonfall_blessings.js` เปิดต้นของ Blessing ที่เลือก, เปิด Sigil (ทางไปสกิล Mastery) เมื่อ Class หรือเผ่าตรงกับ Blessing, ใส่ tag `df_blessing_<id>` ให้ผู้เล่น และเด้งหน้าเลือก Blessing ซ้ำทุก 30 วินาทีถ้ายังไม่เลือก
+- Blessing ให้ของเริ่มเกม (kit) ผ่าน power `blessing_<id>_kit_N`
+- รางวัลเควสให้แต้มสกิลด้วย `function dragonfall:blessing_point_<n>` ซึ่งเติมแต้มเข้าต้นตาม tag
+- Class ทุกตัวมีต้นคู่กันอยู่แล้วในข้อมูล affinity:
+
+| ต้นไม้ | Class ที่คู่ |
+|---|---|
+| Blade | warrior, berserker |
+| Bulwark | sentinel, titan, paladin |
+| Hunt | archer, scout |
+| Shadow | rogue |
+| Light | cleric, herbalist, paladin |
+| Command | beastmaster, rancher |
+| Forge | blacksmith, miner, mason, lumberjack |
+| Harvest | farmer, cook, fisher, herbalist |
+| Fortune | merchant, explorer |
+| Arcana | ไม่มี Class; คู่กับเผ่าสายเวท fire_mage, water_mage, earth_mage, air_mage, gravity_mage, darkness_mage, necromancer |
+
+- ลูกเต๋า (`compat/character-dice` 1.2.2): โหมด Random ทอยครั้งเดียวได้ทั้งเผ่าและ Class เป็นคู่ มี 2 ครั้ง ครั้งที่สองแทนครั้งแรก เซิร์ฟเวอร์เป็นคนสุ่มและจำผล หลังรับผลแล้วสคริปต์ Blessing จะเด้งหน้าเลือก Blessing
+
+## เป้าหมาย
+
+1. เริ่มเกมเลือกแค่ **เผ่ากับ Class** ไม่มีชั้น Blessing
+2. **Class เป็นตัวเปิดต้นไม้สกิล** พร้อม Mastery ต้นไม้ 10 ต้นและสกิลทุกอันคงเดิม
+3. ลูกเต๋าแยกเป็น **ลูกเผ่า กับ ลูก Class** ทอยทีละลูก ลูก Class ทอยได้ **4 ครั้ง**
+
+## ส่วน A: ตัด Blessing, Class เปิดต้นไม้
+
+ข้อที่มี (Q) เป็นค่าที่แนะนำ รอคนยืนยัน
+
+- เอาชั้น `dragonfall:blessing` และ origin `blessing_*` 10 ตัวออก (ไฟล์ generated ของ `tools/gen_blessings.py`)
+- ต้นไม้ของผู้เล่น = ต้นที่คู่กับ Class ตามตารางข้างบน เปิดพร้อม Sigil เสมอ (ไม่มีกรณี "ไม่ตรง" อีก)
+- Class ที่คู่สองต้น (paladin, herbalist) ได้ทั้งสองต้น (Q2)
+- เผ่าสายเวทได้ต้น Arcana เพิ่มเป็นต้นที่สอง (Q1)
+- ของเริ่มเกมย้ายมาผูกกับต้นหลักของ Class: สคริปต์แจกครั้งเดียวตอนได้ Class ครั้งแรก (จำใน persistent data) เพราะ Class ส่วนใหญ่เป็นของมอด Neo Origins เอง ถ้าตอน build พบว่าใส่ power `starting_equipment` ให้ Class ของมอดผ่าน datapack ได้ ให้ใช้ทางนั้นแทน
+- แต้มสกิลจากเควส: คงชื่อ `function dragonfall:blessing_point_<n>` ไว้ (เควสเดิมอ้างชื่อนี้ และ id รางวัลเรียงตามตำแหน่ง) แต่ให้เติมเข้า**ต้นหลัก**ของผู้เล่น (Q4) ต้นหลัก = ต้นแรกของ Class ตามตาราง; ข้อความรางวัลเปลี่ยนเป็น "skill point"
+- เปลี่ยน Class ด้วย Orb of Origin: ต้นเดิมถูกล้าง ต้นใหม่เปิด (พฤติกรรมเดียวกับการเปลี่ยน Blessing เดิม)
+- เอาการเด้งหน้าเลือก Blessing ออก
+- เควส `path` "Receive Your Blessing" คง key เดิม เปลี่ยนชื่อและข้อความเป็นเรื่องต้นไม้สกิลของ Class; ข้อความเควสต้อนรับและคู่มือที่พูดถึง Blessing แก้ตาม (ไฟล์เควสเป็นของเธรดเควส ดู "ใคร build")
+- tag ผู้เล่น `df_blessing_<id>` เปลี่ยนเป็น `df_tree_<id>`
+
+## ส่วน B: ลูกเต๋าแยกเผ่ากับ Class
+
+- หน้า Random มีลูกเต๋า 2 ลูก แต่ละลูกมีปุ่มทอยและตัวนับของตัวเอง: **เผ่า 2 ครั้ง** (เท่าเดิม, Q5) **Class 4 ครั้ง**
+- ทอยลูกไหนก็ได้ก่อน ผลของอีกลูกไม่เปลี่ยน การทอยซ้ำแทนผลเดิมของลูกนั้น และยังต้องกดยืนยันก่อนทอยซ้ำเหมือนเดิม
+- ปุ่มรับผลใช้ได้เมื่อทั้งสองชั้นมีผลแล้ว
+- ผสมได้ (Q6): ชั้นไหนไม่อยากสุ่มให้เลือกเองจากรายการของ Neo Origins ได้ ตราบใดที่ยังไม่ได้ทอยลูกของชั้นนั้น เมื่อทอยแล้วชั้นนั้นเลือกเองไม่ได้อีก (กันการทอยดูแล้วกลับไปเลือกเอง)
+- เซิร์ฟเวอร์ยังเป็นคนสุ่มและจำผลกับจำนวนครั้งแยกสองชั้น (`rolls_origin`, `rolls_class`) รอดจากการหลุดและเข้าใหม่; ปฏิเสธการทอยเกินจำนวน
+- ข้อมูลเดิม `rolls` ของตัวละครที่ทอยค้างไว้: คนยืนยันว่ายังไม่มีโลกจริง จึงไม่ทำตัวแปลง ผู้เล่นที่ค้างอยู่จะเริ่มหน้าทอยใหม่
+- หลังรับผลไม่มีหน้า Blessing ตามมาแล้ว (ส่วน A)
+- เวอร์ชันมอด 1.2.2 เป็น 1.3.0; jar ใหม่แทน `pack/mods/dragonfall_character_dice-1.2.2.jar`
+
+## Tasks
+
+- [ ] T1: `tools/gen_blessings.py`: เลิกสร้างชั้นและ origin ของ Blessing กับ power kit; คงต้นไม้ 10 ต้น; สร้างข้อมูลจับคู่ Class/เผ่ากับต้นไม้และ kit ลง `dragonfall_blessing_data.js`; `blessing_point_<n>` เติมเข้าต้นหลักตาม tag ใหม่
+- [ ] T2: `pack/kubejs/server_scripts/dragonfall_blessings.js`: เปิดต้นตาม Class (และ Arcana ตามเผ่า), เปิด Sigil เสมอ, แจก kit ครั้งเดียว, ล้างต้นเมื่อเปลี่ยน Class, เอาการเด้งหน้า Blessing ออก; ทำตามข้อควรระวัง Rhino ใน AGENTS.md
+- [ ] T3: `compat/character-dice`: แยกสถานะและการทอยเป็นสองชั้น, Class 4 ครั้ง, หน้า `FateScreen` สองปุ่มทอยสองตัวนับ, เลือกเองได้รายชั้น (ถ้า Q6 ใช่), อัปเดต README; build ด้วย Java 21 แล้วเปลี่ยน jar ใน `pack/mods/`
+- [ ] T4: ข้อความเควส: `path` และข้อความที่พูดถึง Blessing ใน `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`, `tools/quest_chapters_new.py`; ชื่อรางวัลของ `BP`
+- [ ] T5: `docs/THEME.md` และ `docsAgent/STATE.md` (ปิด PLAN-20261210-06 เป็น superseded)
+- [ ] T6: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
+- [ ] T7: bump `version` ใน `pack/pack.toml`; เพิ่มบรรทัดใน `ci/client-test.txt` (แตะมอดฝั่ง client)
+- [ ] T8: รัน `tools/agent_check.sh` ให้ผ่าน
+
+## ไฟล์ที่จะแตะ
+
+- `tools/gen_blessings.py`
+- generated: `pack/kubejs/data/dragonfall/origins/origin_layers/blessing.json` (ลบ), `pack/kubejs/data/dragonfall/origins/origins/blessing_*.json` (ลบ 10), `pack/kubejs/data/dragonfall/origins/powers/blessing_*_kit_*.json` (ลบ), `pack/kubejs/data/dragonfall/function/blessing_point_*.mcfunction`, `pack/kubejs/server_scripts/dragonfall_blessing_data.js`, `pack/kubejs/data/dragonfall/puffish_skills/**` (เฉพาะข้อความ Sigil ถ้าเปลี่ยน)
+- `pack/kubejs/server_scripts/dragonfall_blessings.js`
+- `compat/character-dice/src/**`, `compat/character-dice/build.gradle`, `compat/character-dice/README.md`
+- `pack/mods/dragonfall_character_dice-1.2.2.jar` (ลบ), `pack/mods/dragonfall_character_dice-1.3.0.jar` (ใหม่)
+- `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`, `tools/quest_chapters_new.py` และไฟล์เควสที่ generator เขียน
+- `docs/THEME.md`, `pack/index.toml` (generated), `pack/pack.toml` (`version`), `ci/client-test.txt`
+- ไม่เพิ่มหรือลบมอดใน `mods.csv`
+
+## ใคร build
+
+- T1, T2, T3: เธรดนี้ (ไม่ชนกับไฟล์ของเธรดอื่น)
+- T4: ไฟล์เควสเป็นของเธรด "ปรับปรุงและเพิ่มระบบเควส" ซึ่งกำลัง build PLAN-20261219-01 จะส่งรายการข้อความให้ทางนั้นทำ หรือทำหลัง PR ของทางนั้น merge เพื่อไม่ชนกัน
+
+## กระทบโลก/เซิร์ฟเวอร์เดิม
+
+- คนยืนยัน (2026-12-19 20:57): "ตอนนี้ยังไม่มีโลก ไม่ต้องกังวลผลกระทบ"
+- ถ้ามีตัวละครเดิม: ชั้น Blessing หายไป ต้นไม้เปลี่ยนเป็นของ Class; ไม่ลบมอด ไม่เปลี่ยน worldgen
+
+## ความเสี่ยง
+
+- R1: ยังไม่ได้ทดสอบว่าเมื่อเอาชั้น `dragonfall:blessing` ออก Neo Origins จัดการผู้เล่นที่มีค่าในชั้นนั้นอย่างไร (ไม่มีโลกจริง จึงเสี่ยงต่ำ)
+- R2: การแจก kit ด้วยสคริปต์ต้องกันการแจกซ้ำเมื่อเปลี่ยน Class ด้วย Orb of Origin (แจกเฉพาะครั้งแรกของตัวละคร)
+- R3: ผู้เล่นที่ได้สองต้น (paladin, herbalist, เผ่าสายเวท) แข็งกว่าคนอื่นเล็กน้อย เพราะต้นที่สองขึ้นเลเวลจากการเล่นได้ แม้แต้มเควสจะเข้าต้นหลักต้นเดียว
+- R4: มอดลูกเต๋าแก้ทั้งฝั่ง client และ server และผูกกับ Neo Origins 2.2.44 ผ่าน mixin; agent เปิดเกมไม่ได้ จึง build และตรวจด้วย CI (server smoke test, client test) แล้วให้คนลองทอยจริง
+- R5: `.github/workflows/compat-build.yml` build เฉพาะ `handson-apothic` jar ของลูกเต๋าจึงต้อง build ในเครื่อง agent แล้ว commit ลง `pack/mods/` เหมือนรุ่นก่อน
+
+## คำถาม Q (คนต้องตอบก่อน approved)
+
+- Q1: เผ่าสายเวทได้ต้น Arcana เพิ่มเป็นต้นที่สอง (แนะนำ) หรือให้ Arcana แทนต้นของ Class
+- Q2: Paladin และ Herbalist ได้ทั้งสองต้น (แนะนำ) หรือกำหนดต้นเดียว (Paladin = Bulwark, Herbalist = Harvest)
+- Q3: ใช้แบบ "Class เปิดต้นของตัวเอง" (แนะนำ) หรือแบบ "เปิดทั้ง 10 ต้นให้ทุกคน Class เปิดแค่ Mastery ของต้นตัวเอง"
+- Q4: แต้มสกิลจากเควสเข้าต้นหลักต้นเดียว (แนะนำ) หรือเข้าทุกต้นที่ผู้เล่นมี
+- Q5: ลูกเผ่าทอยได้ 2 ครั้งเท่าเดิมไหม (คนระบุแค่ Class 4 ครั้ง)
+- Q6: ให้ผสมได้ไหม คือเลือกเผ่าเองแล้วทอยแค่ Class หรือกลับกัน (แนะนำ ให้ได้)
+- Q7 (ขออนุมัติแยก scope อ่อนไหว): แก้ `compat/character-dice` ซึ่งเป็น Java mod ของแพ็กเอง และเปลี่ยน jar ใน `pack/mods/`
+
+## บันทึก build (จะเพิ่มตอน /build)
