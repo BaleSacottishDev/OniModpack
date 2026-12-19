@@ -286,7 +286,7 @@ const DF_ITEMS = [
  "irons_spellbooks:rare_ink",
  "irons_spellbooks:scroll",
  "irons_spellbooks:scroll_forge",
- "irons_spellbooks:tarnished_crown",
+ "irons_spellbooks:tarnished_helmet",
  "irons_spellbooks:upgrade_orb",
  "kaleidoscope_tavern:brandy",
  "kaleidoscope_tavern:ice_wine",

@@ -96,4 +96,4 @@
 - เลือดสูงสุด: `/attribute @e[type=cataclysm:ignis,limit=1,sort=nearest] minecraft:generic.max_health get`
 - ค่าที่สคริปต์ตั้งไว้ (`df_diff` ระดับ, `df_scale_players` จำนวนผู้เล่น, `df_hp_div` ตัวหารดาเมจ): `/data get entity @e[type=cataclysm:ignis,limit=1,sort=nearest] KubeJSPersistentData`
 
-ตอนเปิดเซิร์ฟเวอร์ log จะมีบรรทัด `[Dragonfall] boss scaling stats <id> ...` บอกค่าของมอดเทียบกับค่าขั้นต่ำของบอสทุกตัว
+ตอนเปิดเซิร์ฟเวอร์ log จะมีบรรทัด `[Dragonfall] boss stats <id> ...` บอกค่าของมอดเทียบกับค่าขั้นต่ำของบอสทุกตัว

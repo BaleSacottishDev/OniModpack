@@ -143,7 +143,7 @@
 		}
 		{
 			id: "20FC1AF385562F2A"
-			icon: { count: 1, id: "irons_spellbooks:tarnished_crown" }
+			icon: { count: 1, id: "irons_spellbooks:tarnished_helmet" }
 			x: 24.0d
 			y: 0.0d
 			progression_mode: "flexible"

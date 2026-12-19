@@ -313,7 +313,7 @@ function dfLogBossStats() {
       line = 'no default attributes'
     }
     var t = DF_TIERS[String(row[1])] || [0, 0, 0]
-    console.info(`[Dragonfall] boss scaling stats ${id} Act ${row[0]} T${row[1]}: mod ${line}, floor hp=${row[2] === 1 ? t[0] / 2 : t[0]} atk=${t[1]} armor=${t[2]}`)
+    console.info(`[Dragonfall] boss stats ${id} Act ${row[0]} T${row[1]}: mod ${line}, floor hp=${row[2] === 1 ? t[0] / 2 : t[0]} atk=${t[1]} armor=${t[2]}`)
   })
 }
 

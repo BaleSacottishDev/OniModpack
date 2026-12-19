@@ -458,7 +458,7 @@ T1 (ยืนยัน id จากไฟล์ jar ของมอด ไม่
 - Legendary Monsters: `beheaded_knight`, `resurrected_knight`, `posessed_paladin`, `overgrown_colossus`, `frostbitten_golem`, `dune_sentinel`, `cloud_golem` (ชื่อในเกม Cumulonimbus), `withered_abomination`, `the_obliterator`, `skeletosaurus`, `ancient_guardian`, `lava_eater`, `warped_fungussus`, `shulker_mimic`
 - Eternal Starlight ตัวที่ 4 คือ `permafrost` (เควสข้าง Act 4); Astral มี `anomal` เพิ่ม; NeoPasterDream Aaroncos ใช้ `aaroncos_lefthand_0` และ `aaroncos_righthand_0`; Mine Cells มี `conjunctivius` และ `concierge`
 - Born in Chaos: `pumpkinhead`, `sir_pumpkinhead`, `sir_the_headless` อยู่ในเควสเดียว (Pumpkinhead) นับตัวไหนก็ได้
-- ค่าเลือด/โจมตี/เกราะของมอดยังไม่ได้วัด: สคริปต์เขียนบรรทัด `[Dragonfall] boss scaling stats <id> ...` ลง log ตอนเปิดเซิร์ฟเวอร์ (เห็นใน CI) ให้เทียบกับตารางขั้นหลัง push
+- ค่าเลือด/โจมตี/เกราะของมอดยังไม่ได้วัด: สคริปต์เขียนบรรทัด `[Dragonfall] boss stats <id> ...` ลง log ตอนเปิดเซิร์ฟเวอร์ (เห็นใน CI) ให้เทียบกับตารางขั้นหลัง push
 
 สิ่งที่ต่างจากแผน:
 1. **เพดานเลือดของเกมคือ 1,024** (แพ็กไม่มีมอดยกเพดาน; Nightblade ของ The Abyss ก็ติด 1,024) ค่าขั้น T5 ขึ้นไปจึงตั้งเป็นเลือดจริงไม่ได้ สคริปต์เก็บส่วนเกินเป็นการลดดาเมจที่บอสได้รับแทน (`df_hp_div`) ผลรวมเท่ากับเลือดตามตาราง แต่ตัวเลขเลือดที่เห็นจะไม่เกิน 1,024 และการฟื้นเลือดของบอสแรงขึ้นตามสัดส่วน ถ้าอยากเห็นเลขเลือดจริงต้องเพิ่มมอดยกเพดาน (เช่น AttributeFix) ซึ่งเป็นงานของเธรดมอด

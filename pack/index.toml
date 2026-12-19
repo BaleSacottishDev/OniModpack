@@ -14,7 +14,7 @@ hash = "4a209be03f96c642dba529af2d88f1e22d15488545e57c4786174fb3d42aa42e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act1_wanderer.snbt"
-hash = "60580170e9d7d2ea9c160501d6118c176978ba4fa734cd9b2c211cd7952cfcba"
+hash = "0b337290cd123981cb73aae87f3d3488a1ac3ecf5447e005934b684b61958b34"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act2_wilds.snbt"
@@ -1142,7 +1142,7 @@ hash = "c60b2d5217b92ac18fd463b20a2aa803faf6d3206fb2a2dea0e8e4885c1fd7af"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "41427ee9028d99cdcc807d058b325c0dff51b6d81f6ebe23217c7a29a966eec7"
+hash = "24bf6be70da62ffbe17d0715f0de3ef94e0fd8fc2dcdfe22c14292ae39bfe70f"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1182,7 +1182,7 @@ hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "7e7c7431026db7728f3f834448455084fe226cfb9fad8aa51e7f03630b4fcfae"
+hash = "124f00fa2ed088d93885b0f1f74a05648ad14073fc00a4b2b9cf4108cc51af5b"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"

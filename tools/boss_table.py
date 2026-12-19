@@ -165,7 +165,7 @@ NEW = {
         '&7The Possessed Paladin in the arena of this castle belongs to Act 3. You can leave it for later&r'],
   g_th=[WT + 'Collapsed Kingdom แห่งเดียวกับ Beheaded Knight ลึกเข้าไปในดันเจี้ยน',
         '&7Possessed Paladin ในลานประลองของปราสาทนี้เป็นบอสของ Act 3 เก็บไว้ทีหลังได้&r']),
- 'dead_king': N(icon='irons_spellbooks:tarnished_crown', lv=5, en=['Iron\'s Spells: a dead king sleeps on his throne in the Catacombs. Wake him and put him back to rest'],
+ 'dead_king': N(icon='irons_spellbooks:tarnished_helmet', lv=5, en=['Iron\'s Spells: a dead king sleeps on his throne in the Catacombs. Wake him and put him back to rest'],
   th=['Iron\'s Spells: ราชาผู้ล่วงลับหลับอยู่บนบัลลังก์ใน Catacombs ปลุกเขาแล้วส่งกลับสู่ความสงบ'],
   g_en=[W + 'The Catacombs, an underground crypt of Iron\'s Spells. Explorer\'s Compass: search "catacombs"',
         S + 'Right-click the corpse on the throne', F + 'Two phases. He casts blood and ice magic: keep moving and interrupt him with hits'],
