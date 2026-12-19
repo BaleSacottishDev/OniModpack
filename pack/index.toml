@@ -1672,11 +1672,11 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "44f8edfbb4b88d4c4b3fc29b1e81e55e5188ebbff5310a757833ea96b0f16de3"
+hash = "d137f969d2929c4d8fd78730bb36481a1abfc9a1619562e3add7ec7b5af2f195"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "241d1ed6ac26d00cbfd4e781dcdb4a2fb20e0c38362fb069113112e2901d93a6"
+hash = "6811c33585d4f353c4c02c2342d147bf5d5deec8b7d03f8ea66222d71a448874"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
@@ -2545,6 +2545,11 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-strongholds.pw.toml"
 hash = "03084966c05070b5c4b17cd89234f3c0d813940a2d76b405a6699deac10a0ab8"
+metafile = true
+
+[[files]]
+file = "resourcepacks/minecells.pw.toml"
+hash = "171b450a9752ab7256a021524e86217602c684394158381157fd8ff97668d8d6"
 metafile = true
 
 [[files]]

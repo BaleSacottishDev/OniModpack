@@ -42,6 +42,8 @@
 - `server` = SableCompat (ฝั่งเซิร์ฟเวอร์อย่างเดียว) → ไม่อยู่ในแพ็คฝั่ง client
 - `both` = ที่เหลือทั้งหมด
 
+**Mine Cells:** มอด Mine Cells ในแพ็กเป็น port สำหรับ NeoForge ที่ไม่มี texture, เสียง และข้อความในตัว มันอ่านจาก jar ต้นฉบับ `minecells-2.0.3.jar` ในโฟลเดอร์ `resourcepacks` (ไม่ต้องเปิดในเมนู Resource Packs). `.mrpack` (Prism/Modrinth App) โหลดไฟล์นี้ให้อัตโนมัติ แต่ **`-curseforge.zip` ไม่มีไฟล์นี้** เพราะลิขสิทธิ์ ARR ห้ามแจกต่อ ผู้ใช้ CurseForge app ให้โหลด [minecells-2.0.3.jar](https://modrinth.com/mod/minecells/version/2.0.3) แล้ววางในโฟลเดอร์ `resourcepacks` ของ instance เอง
+
 packwiz เก็บค่านี้ไว้ใน `.pw.toml` และ packwiz-installer จะเลือกดาวน์โหลดตาม side เอง (`-s server` ตอนสร้างเซิร์ฟเวอร์)
 
 ## Build
