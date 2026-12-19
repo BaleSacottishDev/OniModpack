@@ -10,11 +10,11 @@ const DF_HUD_ACTS = [
   "Act 2: Beasts of the Wild"
  ],
  [
-  "9B53E2983150677D",
+  "1B53E2983150677D",
   "Act 3: The Deep Below"
  ],
  [
-  "B90779FD8B55AFD7",
+  "390779FD8B55AFD7",
   "Act 4: Skies and Stars"
  ],
  [
@@ -26,7 +26,7 @@ const DF_HUD_ACTS = [
   "Act 6: The Gathering Dark"
  ],
  [
-  "E0BFEAA8BC8072A2",
+  "60BFEAA8BC8072A2",
   "Act 7: The End of Days"
  ]
 ]

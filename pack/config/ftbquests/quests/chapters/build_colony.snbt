@@ -4,62 +4,62 @@
 	filename: "build_colony"
 	group: "57690735B767071A"
 	icon: { count: 1, id: "minecolonies:blockhuttownhall" }
-	id: "D41684DC5A9D2A6C"
+	id: "541684DC5A9D2A6C"
 	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{
-			id: "9199BAEFF8C5ABBE"
+			id: "1199BAEFF8C5ABBE"
 			icon: { count: 1, id: "minecolonies:supplycampdeployer" }
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
 			dependencies: []
-			tasks: [{ id: "A56E403D0E96191C", type: "item", item: { count: 1, id: "minecolonies:supplycampdeployer" }, count: 1L }]
-			rewards: [{ id: "D45BFD7ED6951B24", type: "xp", xp: 100 }, { id: "FCA8BDA0D6FECA30", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
+			tasks: [{ id: "256E403D0E96191C", type: "item", item: { count: 1, id: "minecolonies:supplycampdeployer" }, count: 1L }]
+			rewards: [{ id: "545BFD7ED6951B24", type: "xp", xp: 100 }, { id: "7CA8BDA0D6FECA30", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "B4BA8794F1827D73"
+			id: "34BA8794F1827D73"
 			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 			x: 2.0d
 			y: -5.2d
-			dependencies: ["9199BAEFF8C5ABBE"]
+			dependencies: ["1199BAEFF8C5ABBE"]
 			tasks: [{ id: "5DF14A3FB6E23BF2", type: "item", item: { count: 1, id: "minecolonies:blockhuttownhall" }, count: 1L }]
-			rewards: [{ id: "A4E5CC0DFFDA35CA", type: "item", item: { count: 1, id: "minecolonies:build_goggles" } }, { id: "4663B6B132163ED4", type: "xp", xp: 150 }, { id: "1A33B3DAD8E928EA", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "24E5CC0DFFDA35CA", type: "item", item: { count: 1, id: "minecolonies:build_goggles" } }, { id: "4663B6B132163ED4", type: "xp", xp: 150 }, { id: "1A33B3DAD8E928EA", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "5390A1222DFF3320"
 			icon: { count: 1, id: "minecolonies:blockhutbuilder" }
 			x: 3.5d
 			y: -5.2d
-			dependencies: ["B4BA8794F1827D73"]
+			dependencies: ["34BA8794F1827D73"]
 			tasks: [{ id: "7FAF1B3B2F5B2FD4", type: "item", item: { count: 1, id: "minecolonies:blockhutbuilder" }, count: 1L }]
-			rewards: [{ id: "F86AFABD89F1F2DB", type: "xp", xp: 150 }, { id: "A2A08BC6AEB98FDC", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "786AFABD89F1F2DB", type: "xp", xp: 150 }, { id: "22A08BC6AEB98FDC", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "93967044E7FF8CAD"
+			id: "13967044E7FF8CAD"
 			icon: { count: 1, id: "minecolonies:blockhutlumberjack" }
 			x: 5.0d
 			y: -5.2d
 			dependencies: ["5390A1222DFF3320"]
 			tasks: [{ id: "64E1BA5B62FE82BF", type: "item", item: { count: 1, id: "minecolonies:blockhutlumberjack" }, count: 1L }, { id: "3B35FECFE9E071C6", type: "item", item: { count: 1, id: "minecolonies:blockhutminer" }, count: 1L }]
-			rewards: [{ id: "06FB2F40E3CBDB72", type: "xp", xp: 200 }, { id: "84DF117BFC36E39B", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "06FB2F40E3CBDB72", type: "xp", xp: 200 }, { id: "04DF117BFC36E39B", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "99B9DBFF22B9576D"
+			id: "19B9DBFF22B9576D"
 			icon: { count: 1, id: "minecolonies:blockhutwarehouse" }
 			x: 6.5d
 			y: -5.2d
-			dependencies: ["93967044E7FF8CAD"]
-			tasks: [{ id: "73D2BFA8E82E5595", type: "item", item: { count: 1, id: "minecolonies:blockhutwarehouse" }, count: 1L }, { id: "93BB36113AE65FB1", type: "item", item: { count: 1, id: "minecolonies:blockhutdeliveryman" }, count: 1L }]
-			rewards: [{ id: "1B0324D17220EB4A", type: "xp", xp: 250 }, { id: "D2E3259E3D3EC177", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			dependencies: ["13967044E7FF8CAD"]
+			tasks: [{ id: "73D2BFA8E82E5595", type: "item", item: { count: 1, id: "minecolonies:blockhutwarehouse" }, count: 1L }, { id: "13BB36113AE65FB1", type: "item", item: { count: 1, id: "minecolonies:blockhutdeliveryman" }, count: 1L }]
+			rewards: [{ id: "1B0324D17220EB4A", type: "xp", xp: 250 }, { id: "52E3259E3D3EC177", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "22A3CFFD1D3BE991"
 			icon: { count: 1, id: "minecolonies:blockhutcitizen" }
 			x: 2.0d
 			y: -3.8d
-			dependencies: ["9199BAEFF8C5ABBE"]
+			dependencies: ["1199BAEFF8C5ABBE"]
 			tasks: [{ id: "57161A547D770249", type: "item", item: { count: 1, id: "minecolonies:blockhutcitizen" }, count: 1L }]
 			rewards: [{ id: "152CB06109030110", type: "xp", xp: 150 }]
 		}
@@ -78,8 +78,8 @@
 			x: 5.0d
 			y: -3.8d
 			dependencies: ["218BD6E07C5015B4"]
-			tasks: [{ id: "C75E551F8F278BCC", type: "item", item: { count: 1, id: "minecolonies:blockhuthospital" }, count: 1L }]
-			rewards: [{ id: "97BCD0045761B172", type: "xp", xp: 150 }]
+			tasks: [{ id: "475E551F8F278BCC", type: "item", item: { count: 1, id: "minecolonies:blockhuthospital" }, count: 1L }]
+			rewards: [{ id: "17BCD0045761B172", type: "xp", xp: 150 }]
 		}
 		{
 			id: "48F2AB4DD189B207"
@@ -87,7 +87,7 @@
 			x: 6.5d
 			y: -3.8d
 			dependencies: ["60550A45ADA4CF51"]
-			tasks: [{ id: "E77BA9B2DA7277E8", type: "item", item: { count: 1, id: "minecolonies:blockhutlibrary" }, count: 1L }]
+			tasks: [{ id: "677BA9B2DA7277E8", type: "item", item: { count: 1, id: "minecolonies:blockhutlibrary" }, count: 1L }]
 			rewards: [{ id: "3D65FFF24FD3DF51", type: "xp", xp: 150 }]
 		}
 		{
@@ -96,11 +96,11 @@
 			x: 8.0d
 			y: -3.8d
 			dependencies: ["48F2AB4DD189B207"]
-			tasks: [{ id: "8632FD26230A4831", type: "item", item: { count: 1, id: "minecolonies:blockhutschool" }, count: 1L }]
+			tasks: [{ id: "0632FD26230A4831", type: "item", item: { count: 1, id: "minecolonies:blockhutschool" }, count: 1L }]
 			rewards: [{ id: "66C2BDEB578291AF", type: "xp", xp: 150 }]
 		}
 		{
-			id: "C1B9D56F85056E2E"
+			id: "41B9D56F85056E2E"
 			icon: { count: 1, id: "minecolonies:blockhutgraveyard" }
 			x: 9.5d
 			y: -3.8d
@@ -113,9 +113,9 @@
 			icon: { count: 1, id: "minecolonies:blockhutfarmer" }
 			x: 2.0d
 			y: -2.2d
-			dependencies: ["9199BAEFF8C5ABBE"]
-			tasks: [{ id: "ED1DD4A667E03E7D", type: "item", item: { count: 1, id: "minecolonies:blockhutfarmer" }, count: 1L }, { id: "68FD453B33425353", type: "item", item: { count: 1, id: "minecolonies:blockhutcook" }, count: 1L }]
-			rewards: [{ id: "7F060E708E84DCDE", type: "item", item: { count: 1, id: "farmersdelight:cooking_pot" } }, { id: "0B2AE9D969E40D7A", type: "xp", xp: 200 }, { id: "A28D10ACAFEE00DC", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			dependencies: ["1199BAEFF8C5ABBE"]
+			tasks: [{ id: "6D1DD4A667E03E7D", type: "item", item: { count: 1, id: "minecolonies:blockhutfarmer" }, count: 1L }, { id: "68FD453B33425353", type: "item", item: { count: 1, id: "minecolonies:blockhutcook" }, count: 1L }]
+			rewards: [{ id: "7F060E708E84DCDE", type: "item", item: { count: 1, id: "farmersdelight:cooking_pot" } }, { id: "0B2AE9D969E40D7A", type: "xp", xp: 200 }, { id: "228D10ACAFEE00DC", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "5E4B410C65E33280"
@@ -127,48 +127,48 @@
 			rewards: [{ id: "240A1ECFAA98E8F5", type: "xp", xp: 150 }]
 		}
 		{
-			id: "8B02DE66755B5506"
+			id: "0B02DE66755B5506"
 			icon: { count: 1, id: "minecolonies:blockhutcowboy" }
 			x: 5.0d
 			y: -2.2d
 			dependencies: ["5E4B410C65E33280"]
-			tasks: [{ id: "EC78DE17827051AD", type: "item", item: { count: 1, id: "minecolonies:blockhutcowboy" }, count: 1L }]
+			tasks: [{ id: "6C78DE17827051AD", type: "item", item: { count: 1, id: "minecolonies:blockhutcowboy" }, count: 1L }]
 			rewards: [{ id: "25081F4CC0BF4004", type: "xp", xp: 150 }]
 		}
 		{
-			id: "A55DB6B981DAD48D"
+			id: "255DB6B981DAD48D"
 			icon: { count: 1, id: "minecolonies:blockhutshepherd" }
 			x: 6.5d
 			y: -2.2d
-			dependencies: ["8B02DE66755B5506"]
+			dependencies: ["0B02DE66755B5506"]
 			tasks: [{ id: "601398AE19A171D7", type: "item", item: { count: 1, id: "minecolonies:blockhutshepherd" }, count: 1L }]
-			rewards: [{ id: "F56791FBBA024093", type: "xp", xp: 150 }]
+			rewards: [{ id: "756791FBBA024093", type: "xp", xp: 150 }]
 		}
 		{
-			id: "A2DCD8634647F296"
+			id: "22DCD8634647F296"
 			icon: { count: 1, id: "minecolonies:blockhutchickenherder" }
 			x: 8.0d
 			y: -2.2d
-			dependencies: ["A55DB6B981DAD48D"]
+			dependencies: ["255DB6B981DAD48D"]
 			tasks: [{ id: "3A0E053CF24F3533", type: "item", item: { count: 1, id: "minecolonies:blockhutchickenherder" }, count: 1L }]
-			rewards: [{ id: "ED592301F53D4552", type: "xp", xp: 150 }]
+			rewards: [{ id: "6D592301F53D4552", type: "xp", xp: 150 }]
 		}
 		{
 			id: "1AC10CCEB46DF936"
 			icon: { count: 1, id: "minecolonies:blockhutswineherder" }
 			x: 9.5d
 			y: -2.2d
-			dependencies: ["A2DCD8634647F296"]
+			dependencies: ["22DCD8634647F296"]
 			tasks: [{ id: "02940E40004D9893", type: "item", item: { count: 1, id: "minecolonies:blockhutswineherder" }, count: 1L }]
 			rewards: [{ id: "13EFEADA4684683E", type: "xp", xp: 150 }]
 		}
 		{
-			id: "B367A011B4C4626A"
+			id: "3367A011B4C4626A"
 			icon: { count: 1, id: "minecolonies:blockhutbaker" }
 			x: 11.0d
 			y: -2.2d
 			dependencies: ["1AC10CCEB46DF936"]
-			tasks: [{ id: "CDDAA8221DDC2817", type: "item", item: { count: 1, id: "minecolonies:blockhutbaker" }, count: 1L }]
+			tasks: [{ id: "4DDAA8221DDC2817", type: "item", item: { count: 1, id: "minecolonies:blockhutbaker" }, count: 1L }]
 			rewards: [{ id: "51F959102A7735E8", type: "xp", xp: 150 }]
 		}
 		{
@@ -176,9 +176,9 @@
 			icon: { count: 1, id: "minecolonies:blockhutbeekeeper" }
 			x: 12.5d
 			y: -2.2d
-			dependencies: ["B367A011B4C4626A"]
+			dependencies: ["3367A011B4C4626A"]
 			tasks: [{ id: "22970493E3ABA51E", type: "item", item: { count: 1, id: "minecolonies:blockhutbeekeeper" }, count: 1L }]
-			rewards: [{ id: "C40BD9372452DBA5", type: "xp", xp: 150 }]
+			rewards: [{ id: "440BD9372452DBA5", type: "xp", xp: 150 }]
 		}
 		{
 			id: "3318012A31015BEC"
@@ -194,12 +194,12 @@
 			icon: { count: 1, id: "minecolonies:blockhutstonemason" }
 			x: 2.0d
 			y: -0.8d
-			dependencies: ["9199BAEFF8C5ABBE"]
-			tasks: [{ id: "AAF290319F3BEE53", type: "item", item: { count: 1, id: "minecolonies:blockhutstonemason" }, count: 1L }, { id: "EE72EC02A9534450", type: "item", item: { count: 1, id: "minecolonies:blockhutsawmill" }, count: 1L }]
-			rewards: [{ id: "468052121DF74A07", type: "xp", xp: 200 }, { id: "CAA687F78C4FDC9A", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			dependencies: ["1199BAEFF8C5ABBE"]
+			tasks: [{ id: "2AF290319F3BEE53", type: "item", item: { count: 1, id: "minecolonies:blockhutstonemason" }, count: 1L }, { id: "6E72EC02A9534450", type: "item", item: { count: 1, id: "minecolonies:blockhutsawmill" }, count: 1L }]
+			rewards: [{ id: "468052121DF74A07", type: "xp", xp: 200 }, { id: "4AA687F78C4FDC9A", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "FF976C5B8D147AFB"
+			id: "7F976C5B8D147AFB"
 			icon: { count: 1, id: "minecolonies:blockhutcrusher" }
 			x: 3.5d
 			y: -0.8d
@@ -208,39 +208,39 @@
 			rewards: [{ id: "2DD67EF2284D5796", type: "xp", xp: 150 }]
 		}
 		{
-			id: "A10B9951D05A8574"
+			id: "210B9951D05A8574"
 			icon: { count: 1, id: "minecolonies:blockhutsifter" }
 			x: 5.0d
 			y: -0.8d
-			dependencies: ["FF976C5B8D147AFB"]
-			tasks: [{ id: "9B184FF79A6D5F81", type: "item", item: { count: 1, id: "minecolonies:blockhutsifter" }, count: 1L }]
-			rewards: [{ id: "B178BA45ADC91907", type: "xp", xp: 150 }]
+			dependencies: ["7F976C5B8D147AFB"]
+			tasks: [{ id: "1B184FF79A6D5F81", type: "item", item: { count: 1, id: "minecolonies:blockhutsifter" }, count: 1L }]
+			rewards: [{ id: "3178BA45ADC91907", type: "xp", xp: 150 }]
 		}
 		{
-			id: "88D4305219C9AAE9"
+			id: "08D4305219C9AAE9"
 			icon: { count: 1, id: "minecolonies:blockhutsmeltery" }
 			x: 6.5d
 			y: -0.8d
-			dependencies: ["A10B9951D05A8574"]
+			dependencies: ["210B9951D05A8574"]
 			tasks: [{ id: "0F781A2F81DD725A", type: "item", item: { count: 1, id: "minecolonies:blockhutsmeltery" }, count: 1L }]
-			rewards: [{ id: "6E6D861217064E5D", type: "xp", xp: 200 }, { id: "C703653FFE1BE964", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "6E6D861217064E5D", type: "xp", xp: 200 }, { id: "4703653FFE1BE964", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "2E8877A110CE1C7F"
 			icon: { count: 1, id: "minecolonies:blockhutstonesmeltery" }
 			x: 8.0d
 			y: -0.8d
-			dependencies: ["88D4305219C9AAE9"]
+			dependencies: ["08D4305219C9AAE9"]
 			tasks: [{ id: "5360703BB2ED21EC", type: "item", item: { count: 1, id: "minecolonies:blockhutstonesmeltery" }, count: 1L }]
 			rewards: [{ id: "48145FFCDBC02DB2", type: "xp", xp: 150 }]
 		}
 		{
-			id: "B9A404C4B800163B"
+			id: "39A404C4B800163B"
 			icon: { count: 1, id: "minecolonies:blockhutglassblower" }
 			x: 9.5d
 			y: -0.8d
 			dependencies: ["2E8877A110CE1C7F"]
-			tasks: [{ id: "BBC7C0C0B1CEF70F", type: "item", item: { count: 1, id: "minecolonies:blockhutglassblower" }, count: 1L }]
+			tasks: [{ id: "3BC7C0C0B1CEF70F", type: "item", item: { count: 1, id: "minecolonies:blockhutglassblower" }, count: 1L }]
 			rewards: [{ id: "78E9998A0552EA48", type: "xp", xp: 150 }]
 		}
 		{
@@ -248,62 +248,62 @@
 			icon: { count: 1, id: "minecolonies:blockhutcomposter" }
 			x: 11.0d
 			y: -0.8d
-			dependencies: ["B9A404C4B800163B"]
-			tasks: [{ id: "DCC965196B1396FC", type: "item", item: { count: 1, id: "minecolonies:blockhutcomposter" }, count: 1L }]
-			rewards: [{ id: "CCA9264EDF5EB916", type: "xp", xp: 150 }]
+			dependencies: ["39A404C4B800163B"]
+			tasks: [{ id: "5CC965196B1396FC", type: "item", item: { count: 1, id: "minecolonies:blockhutcomposter" }, count: 1L }]
+			rewards: [{ id: "4CA9264EDF5EB916", type: "xp", xp: 150 }]
 		}
 		{
-			id: "8E0281BDA874F2AF"
+			id: "0E0281BDA874F2AF"
 			icon: { count: 1, id: "minecolonies:blockhutfletcher" }
 			x: 2.0d
 			y: 0.8d
-			dependencies: ["9199BAEFF8C5ABBE"]
+			dependencies: ["1199BAEFF8C5ABBE"]
 			tasks: [{ id: "769BD9E8EC9569EB", type: "item", item: { count: 1, id: "minecolonies:blockhutfletcher" }, count: 1L }]
-			rewards: [{ id: "E3A71EDD0C5BAE72", type: "xp", xp: 150 }]
+			rewards: [{ id: "63A71EDD0C5BAE72", type: "xp", xp: 150 }]
 		}
 		{
-			id: "F121D29410454E1E"
+			id: "7121D29410454E1E"
 			icon: { count: 1, id: "minecolonies:blockhutmechanic" }
 			x: 3.5d
 			y: 0.8d
-			dependencies: ["8E0281BDA874F2AF"]
+			dependencies: ["0E0281BDA874F2AF"]
 			tasks: [{ id: "2223A52E1A35EE58", type: "item", item: { count: 1, id: "minecolonies:blockhutmechanic" }, count: 1L }]
 			rewards: [{ id: "36088C88366FB8D7", type: "xp", xp: 150 }]
 		}
 		{
-			id: "F4D865FB7FB30F86"
+			id: "74D865FB7FB30F86"
 			icon: { count: 1, id: "minecolonies:blockhutdyer" }
 			x: 5.0d
 			y: 0.8d
-			dependencies: ["F121D29410454E1E"]
+			dependencies: ["7121D29410454E1E"]
 			tasks: [{ id: "13F1710F07B4E3BC", type: "item", item: { count: 1, id: "minecolonies:blockhutdyer" }, count: 1L }]
 			rewards: [{ id: "586B1D2AB011B0DD", type: "xp", xp: 150 }]
 		}
 		{
-			id: "E566C3053E33FA5F"
+			id: "6566C3053E33FA5F"
 			icon: { count: 1, id: "minecolonies:blockhutconcretemixer" }
 			x: 6.5d
 			y: 0.8d
-			dependencies: ["F4D865FB7FB30F86"]
+			dependencies: ["74D865FB7FB30F86"]
 			tasks: [{ id: "4BB6CF8BDA081349", type: "item", item: { count: 1, id: "minecolonies:blockhutconcretemixer" }, count: 1L }]
-			rewards: [{ id: "A970B4C9557F66E2", type: "xp", xp: 150 }]
+			rewards: [{ id: "2970B4C9557F66E2", type: "xp", xp: 150 }]
 		}
 		{
 			id: "52A629D56DF714BF"
 			icon: { count: 1, id: "minecolonies:blockhutflorist" }
 			x: 8.0d
 			y: 0.8d
-			dependencies: ["E566C3053E33FA5F"]
+			dependencies: ["6566C3053E33FA5F"]
 			tasks: [{ id: "4D1B2CEA538BF8C7", type: "item", item: { count: 1, id: "minecolonies:blockhutflorist" }, count: 1L }]
 			rewards: [{ id: "3D75C6DBB0FCC592", type: "xp", xp: 150 }]
 		}
 		{
-			id: "87839D9085111381"
+			id: "07839D9085111381"
 			icon: { count: 1, id: "minecolonies:blockhutuniversity" }
 			x: 2.0d
 			y: 2.2d
-			dependencies: ["9199BAEFF8C5ABBE"]
-			tasks: [{ id: "ABB648B2444B7FD1", type: "item", item: { count: 1, id: "minecolonies:blockhutuniversity" }, count: 1L }, { id: "6AF477D203723ACA", type: "item", item: { count: 1, id: "minecolonies:blockhutblacksmith" }, count: 1L }]
+			dependencies: ["1199BAEFF8C5ABBE"]
+			tasks: [{ id: "2BB648B2444B7FD1", type: "item", item: { count: 1, id: "minecolonies:blockhutuniversity" }, count: 1L }, { id: "6AF477D203723ACA", type: "item", item: { count: 1, id: "minecolonies:blockhutblacksmith" }, count: 1L }]
 			rewards: [{ id: "58918AF259D5AE5A", type: "xp", xp: 300 }, { id: "27FACC26CB8DDC7C", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
@@ -311,7 +311,7 @@
 			icon: { count: 1, id: "minecolonies:blockhutuniversity" }
 			x: 3.5d
 			y: 2.2d
-			dependencies: ["87839D9085111381"]
+			dependencies: ["07839D9085111381"]
 			tasks: [{ id: "6A79C82B6438D2CE", type: "checkmark" }]
 			rewards: [{ id: "1CA279745D42D9C5", type: "xp", xp: 300 }, { id: "07C7590A9E8225F5", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
@@ -322,7 +322,7 @@
 			y: 2.2d
 			dependencies: ["2E72757FF25F85B0"]
 			tasks: [{ id: "138DE5D46E576FB3", type: "item", item: { count: 1, id: "minecolonies:blockhutenchanter" }, count: 1L }]
-			rewards: [{ id: "E7B0A514D77F4D89", type: "xp", xp: 250 }]
+			rewards: [{ id: "67B0A514D77F4D89", type: "xp", xp: 250 }]
 		}
 		{
 			id: "03BF6C628A31AF7F"
@@ -330,7 +330,7 @@
 			x: 6.5d
 			y: 2.2d
 			dependencies: ["73FA23174837AD92"]
-			tasks: [{ id: "B7587FF2C82004D8", type: "item", item: { count: 1, id: "minecolonies:blockhutalchemist" }, count: 1L }]
+			tasks: [{ id: "37587FF2C82004D8", type: "item", item: { count: 1, id: "minecolonies:blockhutalchemist" }, count: 1L }]
 			rewards: [{ id: "31C28EE4D5C1CA4B", type: "xp", xp: 250 }]
 		}
 		{
@@ -347,44 +347,44 @@
 			icon: { count: 1, id: "minecolonies:blockhutguardtower" }
 			x: 2.0d
 			y: 3.8d
-			dependencies: ["9199BAEFF8C5ABBE"]
-			tasks: [{ id: "DE3150915B4E3DD0", type: "item", item: { count: 1, id: "minecolonies:blockhutguardtower" }, count: 1L }]
-			rewards: [{ id: "9E7BCA37D6CC24CC", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "E6A7199ADA800A30", type: "xp", xp: 200 }, { id: "E058CD428106EEA4", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			dependencies: ["1199BAEFF8C5ABBE"]
+			tasks: [{ id: "5E3150915B4E3DD0", type: "item", item: { count: 1, id: "minecolonies:blockhutguardtower" }, count: 1L }]
+			rewards: [{ id: "1E7BCA37D6CC24CC", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "66A7199ADA800A30", type: "xp", xp: 200 }, { id: "6058CD428106EEA4", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "D8A4A8E036F67693"
+			id: "58A4A8E036F67693"
 			icon: { count: 1, id: "minecolonies:blockhutbarracks" }
 			x: 3.5d
 			y: 3.8d
 			shape: "hexagon"
 			dependencies: ["7FAF341136AD899F"]
-			tasks: [{ id: "AE68E94301A60D49", type: "item", item: { count: 1, id: "minecolonies:blockhutbarracks" }, count: 1L }]
-			rewards: [{ id: "44E8CE49A3B90A4F", type: "xp", xp: 400 }, { id: "075785BE3874E88E", type: "item", item: { count: 4, id: "numismatics:bevel" } }, { id: "E47DF8D82DFAD2AC", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "AB9C8E3D74E7DE48", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			tasks: [{ id: "2E68E94301A60D49", type: "item", item: { count: 1, id: "minecolonies:blockhutbarracks" }, count: 1L }]
+			rewards: [{ id: "44E8CE49A3B90A4F", type: "xp", xp: 400 }, { id: "075785BE3874E88E", type: "item", item: { count: 4, id: "numismatics:bevel" } }, { id: "647DF8D82DFAD2AC", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "2B9C8E3D74E7DE48", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "D6FE3F17A3F1E429"
+			id: "56FE3F17A3F1E429"
 			icon: { count: 1, id: "minecolonies:blockhutarchery" }
 			x: 5.0d
 			y: 3.8d
-			dependencies: ["D8A4A8E036F67693"]
+			dependencies: ["58A4A8E036F67693"]
 			tasks: [{ id: "1BE5277FBEA6D3B2", type: "item", item: { count: 1, id: "minecolonies:blockhutarchery" }, count: 1L }]
-			rewards: [{ id: "A21DA4A606B639D5", type: "xp", xp: 150 }]
+			rewards: [{ id: "221DA4A606B639D5", type: "xp", xp: 150 }]
 		}
 		{
-			id: "CDCF379EADDAD3F2"
+			id: "4DCF379EADDAD3F2"
 			icon: { count: 1, id: "minecolonies:blockhutcombatacademy" }
 			x: 6.5d
 			y: 3.8d
-			dependencies: ["D6FE3F17A3F1E429"]
-			tasks: [{ id: "DFD77EC63FDE83DF", type: "item", item: { count: 1, id: "minecolonies:blockhutcombatacademy" }, count: 1L }]
-			rewards: [{ id: "8D7A650BF5CEA110", type: "xp", xp: 150 }]
+			dependencies: ["56FE3F17A3F1E429"]
+			tasks: [{ id: "5FD77EC63FDE83DF", type: "item", item: { count: 1, id: "minecolonies:blockhutcombatacademy" }, count: 1L }]
+			rewards: [{ id: "0D7A650BF5CEA110", type: "xp", xp: 150 }]
 		}
 		{
 			id: "386D95828773E615"
 			icon: { count: 1, id: "minecolonies:blockhutgatehouse" }
 			x: 8.0d
 			y: 3.8d
-			dependencies: ["CDCF379EADDAD3F2"]
+			dependencies: ["4DCF379EADDAD3F2"]
 			tasks: [{ id: "29834A5A57D2B8D4", type: "item", item: { count: 1, id: "minecolonies:blockhutgatehouse" }, count: 1L }]
 			rewards: [{ id: "7C9F4862D562DB71", type: "xp", xp: 200 }]
 		}
@@ -394,29 +394,29 @@
 			x: 2.0d
 			y: 5.2d
 			shape: "hexagon"
-			dependencies: ["9199BAEFF8C5ABBE"]
-			tasks: [{ id: "C520AED959DE1EDA", type: "checkmark" }]
-			rewards: [{ id: "F1B410CB56663A82", type: "xp_levels", xp_levels: 4 }, { id: "383F320855331352", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "A157A3090B4EA7E6", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "6056C90D24D412BA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			dependencies: ["1199BAEFF8C5ABBE"]
+			tasks: [{ id: "4520AED959DE1EDA", type: "checkmark" }]
+			rewards: [{ id: "71B410CB56663A82", type: "xp_levels", xp_levels: 4 }, { id: "383F320855331352", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "2157A3090B4EA7E6", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "6056C90D24D412BA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "C9B4C6C0AE961F54"
+			id: "49B4C6C0AE961F54"
 			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 			x: 3.5d
 			y: 5.2d
 			shape: "hexagon"
 			dependencies: ["4443AAEB8C057ADD"]
 			tasks: [{ id: "4A0B081FF0CEDB75", type: "checkmark" }]
-			rewards: [{ id: "605E8D4EA97EF8DE", type: "xp_levels", xp_levels: 6 }, { id: "A86EED64ACE709DA", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "24DFD89016685345", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "AD8A119C1C4A6CDA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "605E8D4EA97EF8DE", type: "xp_levels", xp_levels: 6 }, { id: "286EED64ACE709DA", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "24DFD89016685345", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "2D8A119C1C4A6CDA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "B305E24723005917"
+			id: "3305E24723005917"
 			icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 			x: 5.0d
 			y: 5.2d
 			shape: "hexagon"
-			dependencies: ["C9B4C6C0AE961F54"]
-			tasks: [{ id: "F8F944BE72CC5996", type: "checkmark" }]
-			rewards: [{ id: "884918AEC6ABBDD9", type: "xp_levels", xp_levels: 8 }, { id: "A05D5FA48A71F685", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "6782D075AB618715", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "33A610E680AA2D9B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			dependencies: ["49B4C6C0AE961F54"]
+			tasks: [{ id: "78F944BE72CC5996", type: "checkmark" }]
+			rewards: [{ id: "084918AEC6ABBDD9", type: "xp_levels", xp_levels: 8 }, { id: "205D5FA48A71F685", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "6782D075AB618715", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "33A610E680AA2D9B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "319B8AB813C9FD45"
@@ -424,9 +424,9 @@
 			x: 6.5d
 			y: 5.2d
 			shape: "hexagon"
-			dependencies: ["B305E24723005917"]
+			dependencies: ["3305E24723005917"]
 			tasks: [{ id: "1853F561C89847F2", type: "checkmark" }]
-			rewards: [{ id: "043E0F5ED9B0DB66", type: "xp_levels", xp_levels: 10 }, { id: "78692EA09A98DDB5", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "F067455E0BD72A6C", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "9805B46EBD62D49B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "043E0F5ED9B0DB66", type: "xp_levels", xp_levels: 10 }, { id: "78692EA09A98DDB5", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "7067455E0BD72A6C", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "1805B46EBD62D49B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 	]
 }

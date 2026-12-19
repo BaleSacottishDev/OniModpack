@@ -10,7 +10,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.dirname(__file__), '..', 'pack', 'config', 'ftbquests', 'quests')
 
 def qid(*parts):
-    return hashlib.sha1('/'.join(parts).encode()).hexdigest()[:16].upper()
+    # FTB Quests reads ids with Long.parseLong(hex, 16): a 16-digit hex id whose first digit is 8-F overflows a signed
+    # long, the id is read as 0 and the object gets a random id on every load (titles, chapter groups, dependencies and
+    # the dimension locks then miss it). So the top bit is cleared: the first digit is always 0-7.
+    h = hashlib.sha1('/'.join(parts).encode()).hexdigest()[:16].upper()
+    return '%X' % (int(h[0], 16) & 7) + h[1:]
 
 def s(v):  # snbt string
     return '"' + v.replace('\\', '\\\\').replace('"', '\\"') + '"'

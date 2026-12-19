@@ -2,12 +2,12 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "act5_burning"
-	group: "D6115F1708336AD8"
+	group: "56115F1708336AD8"
 	icon: { count: 1, id: "minecraft:blaze_powder" }
 	id: "7FF1CBBC87CE106D"
 	order_index: 5
 	quest_links: [
-		{ id: "F9C553914772885F", linked_quest: "2125A99FAD0308C0", shape: "diamond", x: 20.0d, y: 2.0d }
+		{ id: "79C553914772885F", linked_quest: "2125A99FAD0308C0", shape: "diamond", x: 20.0d, y: 2.0d }
 	]
 	quests: [
 		{
@@ -16,29 +16,29 @@
 			x: 2.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["B31C94C6B60DCE5F"]
+			dependencies: ["331C94C6B60DCE5F"]
 			tasks: [{ id: "082310EFDB074972", type: "kill", entity: "legendary_monsters:withered_abomination", value: 1L }]
 			rewards: [{ id: "0B32155C0DB97C68", type: "xp_levels", xp_levels: 15 }, { id: "2A71B94A6C66FA13", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
-			id: "99638B143FD81D36"
+			id: "19638B143FD81D36"
 			icon: { count: 1, id: "minecraft:blaze_rod" }
 			x: 12.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["DA4BC12F54B4CC03"]
-			tasks: [{ id: "AAA58D5EFAC4F287", type: "kill", entity: "cataclysm:ignited_revenant", value: 1L }]
-			rewards: [{ id: "A03443AC72AD6961", type: "xp_levels", xp_levels: 10 }, { id: "125F68C6505108F7", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			dependencies: ["5A4BC12F54B4CC03"]
+			tasks: [{ id: "2AA58D5EFAC4F287", type: "kill", entity: "cataclysm:ignited_revenant", value: 1L }]
+			rewards: [{ id: "203443AC72AD6961", type: "xp_levels", xp_levels: 10 }, { id: "125F68C6505108F7", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
-			id: "A2D9F5C8F8E503BF"
+			id: "22D9F5C8F8E503BF"
 			icon: { count: 1, id: "astral_dimension:void_shards" }
 			x: 18.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["50849BBE95F58AF8"]
 			tasks: [{ id: "4B9D5DFA5DFB7FC6", type: "kill", entity: "astral_dimension:void_titan", value: 1L }]
-			rewards: [{ id: "B73DB01876AD21E8", type: "xp_levels", xp_levels: 15 }, { id: "0D4E319AAA2F1711", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+			rewards: [{ id: "373DB01876AD21E8", type: "xp_levels", xp_levels: 15 }, { id: "0D4E319AAA2F1711", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
 			id: "450AD4F2E33BD953"
@@ -46,12 +46,12 @@
 			x: 20.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["A2D9F5C8F8E503BF"]
-			tasks: [{ id: "BD1B6B498F3ED64F", type: "kill", entity: "astral_dimension:void_visage", value: 1L }, { id: "F0827908FB82877F", type: "item", item: { count: 1, id: "astral_dimension:void_shards" }, count: 1L }]
-			rewards: [{ id: "3327A6121298BF3B", type: "xp_levels", xp_levels: 15 }, { id: "B86929783EFCB4B7", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+			dependencies: ["22D9F5C8F8E503BF"]
+			tasks: [{ id: "3D1B6B498F3ED64F", type: "kill", entity: "astral_dimension:void_visage", value: 1L }, { id: "70827908FB82877F", type: "item", item: { count: 1, id: "astral_dimension:void_shards" }, count: 1L }]
+			rewards: [{ id: "3327A6121298BF3B", type: "xp_levels", xp_levels: 15 }, { id: "386929783EFCB4B7", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
-			id: "DC704C60A56EA7A2"
+			id: "5C704C60A56EA7A2"
 			icon: { count: 1, id: "minecraft:magma_block" }
 			x: 2.0d
 			y: -2.0d
@@ -68,12 +68,12 @@
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
-			dependencies: ["8E61DBC06EF383A2"]
-			tasks: [{ id: "C082491CE120F98C", type: "kill", entity: "legendary_monsters:warped_fungussus", value: 1L }]
-			rewards: [{ id: "8893A7A3F8901AAA", type: "xp_levels", xp_levels: 10 }, { id: "C7BF4B9B683D6668", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			dependencies: ["0E61DBC06EF383A2"]
+			tasks: [{ id: "4082491CE120F98C", type: "kill", entity: "legendary_monsters:warped_fungussus", value: 1L }]
+			rewards: [{ id: "0893A7A3F8901AAA", type: "xp_levels", xp_levels: 10 }, { id: "47BF4B9B683D6668", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
-			id: "C7744D5C420DC490"
+			id: "47744D5C420DC490"
 			icon: { count: 1, id: "minecraft:fire_charge" }
 			x: 6.0d
 			y: -2.0d
@@ -90,9 +90,9 @@
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
-			dependencies: ["A2D9F5C8F8E503BF"]
+			dependencies: ["22D9F5C8F8E503BF"]
 			tasks: [{ id: "573D593F9D82B08C", type: "kill", entity: "astral_dimension:jailor", value: 1L }]
-			rewards: [{ id: "BAC558F5D497210C", type: "xp_levels", xp_levels: 12 }, { id: "B5D33B0CA974AB61", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			rewards: [{ id: "3AC558F5D497210C", type: "xp_levels", xp_levels: 12 }, { id: "35D33B0CA974AB61", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "50849BBE95F58AF8"
@@ -100,18 +100,18 @@
 			x: 16.0d
 			y: 0.0d
 			dependencies: ["1753F379A445F45A"]
-			tasks: [{ id: "FFD1340AD085D1EE", type: "checkmark" }]
-			rewards: [{ id: "850372EAA0D43703", type: "xp", xp: 200 }, { id: "D586E9969FCAE5D8", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			tasks: [{ id: "7FD1340AD085D1EE", type: "checkmark" }]
+			rewards: [{ id: "050372EAA0D43703", type: "xp", xp: 200 }, { id: "5586E9969FCAE5D8", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "B31C94C6B60DCE5F"
+			id: "331C94C6B60DCE5F"
 			icon: { count: 1, id: "minecraft:flint_and_steel" }
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
-			dependencies: ["B90779FD8B55AFD7"]
-			tasks: [{ id: "C61BE49788C33FAF", type: "checkmark" }]
-			rewards: [{ id: "B074376FFA1FC047", type: "xp", xp: 300 }, { id: "7E014D159EC2CB02", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			dependencies: ["390779FD8B55AFD7"]
+			tasks: [{ id: "461BE49788C33FAF", type: "checkmark" }]
+			rewards: [{ id: "3074376FFA1FC047", type: "xp", xp: 300 }, { id: "7E014D159EC2CB02", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "3DE30B8213E9F4B6"
@@ -121,7 +121,7 @@
 			shape: "hexagon"
 			dependencies: ["450AD4F2E33BD953"]
 			tasks: [{ id: "4CFBA32EABDEE931", type: "checkmark" }]
-			rewards: [{ id: "0D84B9CCA75F6307", type: "xp_levels", xp_levels: 15 }, { id: "BBC72EAB1F666451", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "F96FC763EA63A366", type: "item", item: { count: 1, id: "numismatics:crown" } }]
+			rewards: [{ id: "0D84B9CCA75F6307", type: "xp_levels", xp_levels: 15 }, { id: "3BC72EAB1F666451", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "796FC763EA63A366", type: "item", item: { count: 1, id: "numismatics:crown" } }]
 		}
 		{
 			id: "2B88553CBD0A66AD"
@@ -131,17 +131,17 @@
 			progression_mode: "flexible"
 			dependencies: ["7DE890CFC210ADDB"]
 			tasks: [{ id: "2E669169EF220EE0", type: "kill", entity: "cataclysm:netherite_monstrosity", value: 1L }]
-			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }, { id: "B2E6194EDAA15A80", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "47027171F24A7824", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }, { id: "32E6194EDAA15A80", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "47027171F24A7824", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "8E61DBC06EF383A2"
+			id: "0E61DBC06EF383A2"
 			icon: { count: 1, id: "minecraft:netherite_sword" }
 			x: 4.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["26B0F4733C53446E"]
-			tasks: [{ id: "E358E20A6C33E359", type: "kill", entity: "block_factorys_bosses:underworld_knight", value: 1L }]
-			rewards: [{ id: "120DBDBACEB25338", type: "xp_levels", xp_levels: 10 }, { id: "E00052A90058C7D3", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "90BFEDB07AE167B7", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			tasks: [{ id: "6358E20A6C33E359", type: "kill", entity: "block_factorys_bosses:underworld_knight", value: 1L }]
+			rewards: [{ id: "120DBDBACEB25338", type: "xp_levels", xp_levels: 10 }, { id: "600052A90058C7D3", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "10BFEDB07AE167B7", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "7DE890CFC210ADDB"
@@ -149,19 +149,19 @@
 			x: 6.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["8E61DBC06EF383A2"]
-			tasks: [{ id: "C2D5DEFBA11498C5", type: "kill", entity: "block_factorys_bosses:infernal_dragon", value: 1L }]
+			dependencies: ["0E61DBC06EF383A2"]
+			tasks: [{ id: "42D5DEFBA11498C5", type: "kill", entity: "block_factorys_bosses:infernal_dragon", value: 1L }]
 			rewards: [{ id: "6F25F9A68C0ECAE5", type: "xp_levels", xp_levels: 15 }, { id: "2760C51790FA2B6A", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "4155C3231CA0403D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "DA4BC12F54B4CC03"
+			id: "5A4BC12F54B4CC03"
 			icon: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }
 			x: 10.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["2B88553CBD0A66AD"]
 			tasks: [{ id: "7467DEA9B13092C5", type: "kill", entity: "bosses_of_mass_destruction:gauntlet", value: 1L }, { id: "5759AE50604BF5F2", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }, count: 1L }]
-			rewards: [{ id: "96E001D69B87E731", type: "xp_levels", xp_levels: 10 }, { id: "D880D6B659820D40", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "A25F96124054D127", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "16E001D69B87E731", type: "xp_levels", xp_levels: 10 }, { id: "5880D6B659820D40", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "225F96124054D127", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "1753F379A445F45A"
@@ -169,19 +169,19 @@
 			x: 14.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["99638B143FD81D36"]
-			tasks: [{ id: "E5D80CC3A6CE4F36", type: "kill", entity: "cataclysm:ignis", value: 1L }, { id: "2E69AAADE3D1C9F0", type: "item", item: { count: 1, id: "cataclysm:ignitium_ingot" }, count: 1L }]
-			rewards: [{ id: "DBA66748E68D6009", type: "xp_levels", xp_levels: 15 }, { id: "62C5554D4CDC3A7E", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "945074A2D411778B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			dependencies: ["19638B143FD81D36"]
+			tasks: [{ id: "65D80CC3A6CE4F36", type: "kill", entity: "cataclysm:ignis", value: 1L }, { id: "2E69AAADE3D1C9F0", type: "item", item: { count: 1, id: "cataclysm:ignitium_ingot" }, count: 1L }]
+			rewards: [{ id: "5BA66748E68D6009", type: "xp_levels", xp_levels: 15 }, { id: "62C5554D4CDC3A7E", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "145074A2D411778B", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "AB95B18A89743C6D"
+			id: "2B95B18A89743C6D"
 			icon: { count: 1, id: "minecraft:nether_star" }
 			x: 8.0d
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
 			dependencies: ["2B88553CBD0A66AD"]
-			tasks: [{ id: "B2004F30808345F9", type: "kill", entity: "minecraft:wither", value: 1L }]
+			tasks: [{ id: "32004F30808345F9", type: "kill", entity: "minecraft:wither", value: 1L }]
 			rewards: [{ id: "5A6F320E1C839413", type: "xp_levels", xp_levels: 15 }, { id: "1212DDF193939B8C", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "591E8F66287A538D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
@@ -191,9 +191,9 @@
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
-			dependencies: ["B31C94C6B60DCE5F"]
-			tasks: [{ id: "82CBF0712843332D", type: "kill", entity: "friendsandfoes:wildfire", value: 1L }]
-			rewards: [{ id: "9E7E794D630E69BC", type: "xp_levels", xp_levels: 5 }, { id: "EE20BFD0B1616014", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			dependencies: ["331C94C6B60DCE5F"]
+			tasks: [{ id: "02CBF0712843332D", type: "kill", entity: "friendsandfoes:wildfire", value: 1L }]
+			rewards: [{ id: "1E7E794D630E69BC", type: "xp_levels", xp_levels: 5 }, { id: "6E20BFD0B1616014", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 	]
 }

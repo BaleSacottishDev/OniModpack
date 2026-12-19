@@ -2,9 +2,9 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "act1_wanderer"
-	group: "EAB742D3DEE8FE24"
+	group: "6AB742D3DEE8FE24"
 	icon: { count: 1, id: "minecraft:filled_map" }
-	id: "D0314E3940BA3055"
+	id: "50314E3940BA3055"
 	order_index: 1
 	quest_links: [ ]
 	quests: [
@@ -15,16 +15,16 @@
 			y: 0.0d
 			shape: "gear"
 			dependencies: []
-			tasks: [{ id: "C66E028F34AB2065", type: "checkmark" }]
-			rewards: [{ id: "EB0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }, { id: "A9CA34D471B66953", type: "item", item: { count: 1, id: "explorerscompass:explorerscompass" } }, { id: "08EAC3D278F85D73", type: "item", item: { count: 1, id: "naturescompass:naturescompass" } }, { id: "D33C7E8124675EF6", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
+			tasks: [{ id: "466E028F34AB2065", type: "checkmark" }]
+			rewards: [{ id: "6B0046D4611FA2E5", type: "item", item: { count: 16, id: "minecraft:bread" } }, { id: "6D946514E58D8D58", type: "xp", xp: 50 }, { id: "29CA34D471B66953", type: "item", item: { count: 1, id: "explorerscompass:explorerscompass" } }, { id: "08EAC3D278F85D73", type: "item", item: { count: 1, id: "naturescompass:naturescompass" } }, { id: "533C7E8124675EF6", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "D1C9709537CF3309"
+			id: "51C9709537CF3309"
 			icon: { count: 1, id: "neoorigins:orb_of_origin" }
 			x: 2.0d
 			y: 0.0d
 			dependencies: ["3AB709CBFC164331"]
-			tasks: [{ id: "B2C6C290729A1D9B", type: "checkmark" }]
+			tasks: [{ id: "32C6C290729A1D9B", type: "checkmark" }]
 			rewards: [{ id: "3CAC962EE94EA01C", type: "xp", xp: 100 }, { id: "17A482CC3DA28F7C", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
 		}
 		{
@@ -32,36 +32,36 @@
 			icon: { count: 1, id: "minecraft:nether_star" }
 			x: 4.0d
 			y: 0.0d
-			dependencies: ["D1C9709537CF3309"]
-			tasks: [{ id: "922396AF34EA0623", type: "checkmark" }]
-			rewards: [{ id: "4861AEDD1EE22428", type: "xp", xp: 50 }, { id: "FA959F21FBE5F587", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			dependencies: ["51C9709537CF3309"]
+			tasks: [{ id: "122396AF34EA0623", type: "checkmark" }]
+			rewards: [{ id: "4861AEDD1EE22428", type: "xp", xp: 50 }, { id: "7A959F21FBE5F587", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "EB04978EC8BD4A29"
+			id: "6B04978EC8BD4A29"
 			icon: { count: 1, id: "minecraft:iron_sword" }
 			x: 6.0d
 			y: 0.0d
 			dependencies: ["75759F7F0F59ECD5"]
 			tasks: [{ id: "3023552D0ACF810B", type: "checkmark" }]
-			rewards: [{ id: "55089C985D11B7A5", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "D9C0009E36DF1B47", type: "xp", xp: 100 }, { id: "CD0C19BED06271C0", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
+			rewards: [{ id: "55089C985D11B7A5", type: "item", item: { count: 1, id: "minecraft:shield" } }, { id: "59C0009E36DF1B47", type: "xp", xp: 100 }, { id: "4D0C19BED06271C0", type: "item", item: { count: 1, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "8B83A541DE778901"
+			id: "0B83A541DE778901"
 			icon: { count: 1, id: "explorerscompass:explorerscompass" }
 			x: 16.0d
 			y: 0.0d
-			dependencies: ["E897477B5EAAF379"]
+			dependencies: ["6897477B5EAAF379"]
 			tasks: [{ id: "2B09D67C7A3C5856", type: "item", item: { count: 1, id: "explorerscompass:explorerscompass" }, count: 1L }]
-			rewards: [{ id: "AACA9C2ED71AB1CD", type: "xp", xp: 150 }, { id: "3C4E99C0411F225C", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "2ACA9C2ED71AB1CD", type: "xp", xp: 150 }, { id: "3C4E99C0411F225C", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "7333DCBE7D049CC5"
 			icon: { count: 1, id: "minecraft:carved_pumpkin" }
 			x: 8.0d
 			y: 0.0d
-			dependencies: ["EB04978EC8BD4A29"]
+			dependencies: ["6B04978EC8BD4A29"]
 			tasks: [{ id: "52A54974EA5B693A", type: "kill", entity: "born_in_chaos_v1:decaying_zombie", value: 10L }]
-			rewards: [{ id: "835272B4043D5169", type: "xp", xp: 200 }, { id: "B9E24162D338A821", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "035272B4043D5169", type: "xp", xp: 200 }, { id: "39E24162D338A821", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "0B04C895AF0F00BA"
@@ -70,16 +70,16 @@
 			y: 0.0d
 			dependencies: ["010B4DE14E6F7518"]
 			tasks: [{ id: "29CC14293EE9B037", type: "kill", entity: "graveyard:ghoul", value: 5L }]
-			rewards: [{ id: "FC0D54C076387BE7", type: "xp", xp: 200 }, { id: "FDC44CEF70BF2666", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "7C0D54C076387BE7", type: "xp", xp: 200 }, { id: "7DC44CEF70BF2666", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "052E7317C3D52D57"
 			icon: { count: 1, id: "minecraft:spawner" }
 			x: 18.0d
 			y: 0.0d
-			dependencies: ["8B83A541DE778901"]
+			dependencies: ["0B83A541DE778901"]
 			tasks: [{ id: "1227B29E3726CAE1", type: "checkmark" }]
-			rewards: [{ id: "6633EB0CB3B31AB5", type: "item", item: { count: 2, id: "minecraft:golden_apple" } }, { id: "F8C467D7AF85CBCF", type: "xp", xp: 300 }, { id: "6240BE03F7B8854C", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			rewards: [{ id: "6633EB0CB3B31AB5", type: "item", item: { count: 2, id: "minecraft:golden_apple" } }, { id: "78C467D7AF85CBCF", type: "xp", xp: 300 }, { id: "6240BE03F7B8854C", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "010B4DE14E6F7518"
@@ -88,21 +88,21 @@
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["7333DCBE7D049CC5"]
-			tasks: [{ id: "C843DCAAB969709E", type: "kill", entity: "born_in_chaos_v1:supreme_bonescaller", value: 1L }]
-			rewards: [{ id: "A0271EE73A5B43A5", type: "xp_levels", xp_levels: 5 }, { id: "38F85D21ABF9545B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			tasks: [{ id: "4843DCAAB969709E", type: "kill", entity: "born_in_chaos_v1:supreme_bonescaller", value: 1L }]
+			rewards: [{ id: "20271EE73A5B43A5", type: "xp_levels", xp_levels: 5 }, { id: "38F85D21ABF9545B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "E897477B5EAAF379"
+			id: "6897477B5EAAF379"
 			icon: { count: 1, id: "minecraft:rotten_flesh" }
 			x: 14.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["0B04C895AF0F00BA"]
 			tasks: [{ id: "1D3A172CB6B56AE9", type: "kill", entity: "mutantmonsters:mutant_zombie", value: 1L }]
-			rewards: [{ id: "9656509344C3B018", type: "xp_levels", xp_levels: 5 }, { id: "0253F12E9E7E5F3A", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			rewards: [{ id: "1656509344C3B018", type: "xp_levels", xp_levels: 5 }, { id: "0253F12E9E7E5F3A", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "81313D86C16BF6A0"
+			id: "01313D86C16BF6A0"
 			icon: { count: 1, id: "mowziesmobs:wrought_axe" }
 			x: 32.0d
 			y: 0.0d
@@ -117,29 +117,29 @@
 			x: 34.0d
 			y: 0.0d
 			shape: "hexagon"
-			dependencies: ["81313D86C16BF6A0"]
+			dependencies: ["01313D86C16BF6A0"]
 			tasks: [{ id: "5BEA2F55E6582C46", type: "checkmark" }]
-			rewards: [{ id: "BD46D547C681A879", type: "xp_levels", xp_levels: 5 }, { id: "60BB61FCBB520238", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "CCAA8E047097E8DA", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "562A6AAC6348C3F9", type: "command", command: "execute as {p} run function dragonfall:blessing_point_3", permission_level: 2, silent: true, feedback_message: "+3 Blessing skill points" }]
+			rewards: [{ id: "3D46D547C681A879", type: "xp_levels", xp_levels: 5 }, { id: "60BB61FCBB520238", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "4CAA8E047097E8DA", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "562A6AAC6348C3F9", type: "command", command: "execute as {p} run function dragonfall:blessing_point_3", permission_level: 2, silent: true, feedback_message: "+3 Blessing skill points" }]
 		}
 		{
-			id: "8821C84E32AF0E79"
+			id: "0821C84E32AF0E79"
 			icon: { count: 1, id: "minecraft:iron_helmet" }
 			x: 20.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["052E7317C3D52D57"]
-			tasks: [{ id: "8DC73820E4A2A95A", type: "kill", entity: "legendary_monsters:beheaded_knight", value: 1L }]
-			rewards: [{ id: "E7D66B05AD197BEC", type: "xp_levels", xp_levels: 5 }, { id: "EF55CE6CB87CD2FD", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			tasks: [{ id: "0DC73820E4A2A95A", type: "kill", entity: "legendary_monsters:beheaded_knight", value: 1L }]
+			rewards: [{ id: "67D66B05AD197BEC", type: "xp_levels", xp_levels: 5 }, { id: "6F55CE6CB87CD2FD", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "B4A7FB56ED04CE92"
+			id: "34A7FB56ED04CE92"
 			icon: { count: 1, id: "minecraft:iron_sword" }
 			x: 22.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["8821C84E32AF0E79"]
-			tasks: [{ id: "EDD603A26DD523D3", type: "kill", entity: "legendary_monsters:resurrected_knight", value: 1L }]
-			rewards: [{ id: "9C39A0A491A71C0D", type: "xp_levels", xp_levels: 5 }, { id: "42747B69ED173BAA", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			dependencies: ["0821C84E32AF0E79"]
+			tasks: [{ id: "6DD603A26DD523D3", type: "kill", entity: "legendary_monsters:resurrected_knight", value: 1L }]
+			rewards: [{ id: "1C39A0A491A71C0D", type: "xp_levels", xp_levels: 5 }, { id: "42747B69ED173BAA", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "20FC1AF385562F2A"
@@ -147,7 +147,7 @@
 			x: 24.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["B4A7FB56ED04CE92"]
+			dependencies: ["34A7FB56ED04CE92"]
 			tasks: [{ id: "35E715516119064B", type: "kill", entity: "irons_spellbooks:dead_king", value: 1L }]
 			rewards: [{ id: "018A070E6521B107", type: "xp_levels", xp_levels: 5 }, { id: "728ABF1DCAE4EA1E", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
@@ -157,9 +157,9 @@
 			x: 28.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["F31616C872A6B8BE"]
+			dependencies: ["731616C872A6B8BE"]
 			tasks: [{ id: "7B2329B5F1D383B8", type: "kill", entity: "minecells:conjunctivius", value: 1L }]
-			rewards: [{ id: "B0C6CC73E499B6FF", type: "xp_levels", xp_levels: 5 }, { id: "6BECDBF8286A804B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			rewards: [{ id: "30C6CC73E499B6FF", type: "xp_levels", xp_levels: 5 }, { id: "6BECDBF8286A804B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "5E2E8413CF1ACC2E"
@@ -172,24 +172,24 @@
 			rewards: [{ id: "7C6DA9A130939059", type: "xp_levels", xp_levels: 5 }, { id: "7EF0A98E9529498D", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "E14DA1924CE274DA"
+			id: "614DA1924CE274DA"
 			icon: { count: 1, id: "minecraft:bone_block" }
 			x: 18.0d
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
 			dependencies: ["052E7317C3D52D57"]
-			tasks: [{ id: "83AD1C76DB011AD3", type: "kill", entity: "legendary_monsters:skeletosaurus", value: 1L }]
+			tasks: [{ id: "03AD1C76DB011AD3", type: "kill", entity: "legendary_monsters:skeletosaurus", value: 1L }]
 			rewards: [{ id: "6105FBDC505BCECC", type: "xp_levels", xp_levels: 5 }, { id: "011ABBA01CBA4BA9", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "F31616C872A6B8BE"
+			id: "731616C872A6B8BE"
 			icon: { count: 1, id: "minecraft:iron_bars" }
 			x: 26.0d
 			y: 0.0d
 			dependencies: ["20FC1AF385562F2A"]
 			tasks: [{ id: "60849BED42B73B4E", type: "checkmark" }]
-			rewards: [{ id: "81AAB244D048560D", type: "xp", xp: 200 }, { id: "C77E1212876B5CB1", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "01AAB244D048560D", type: "xp", xp: 200 }, { id: "477E1212876B5CB1", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 	]
 }

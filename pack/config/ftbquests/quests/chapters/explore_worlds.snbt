@@ -4,7 +4,7 @@
 	filename: "explore_worlds"
 	group: "76581968F62E459A"
 	icon: { count: 1, id: "minecraft:ender_eye" }
-	id: "8CD9177649CD5313"
+	id: "0CD9177649CD5313"
 	order_index: 21
 	quest_links: [ ]
 	quests: [
@@ -15,28 +15,28 @@
 			y: 0.0d
 			shape: "gear"
 			dependencies: []
-			tasks: [{ id: "B00539D514B56317", type: "checkmark" }]
-			rewards: [{ id: "E8E06A39CB5FE09D", type: "xp", xp: 50 }]
+			tasks: [{ id: "300539D514B56317", type: "checkmark" }]
+			rewards: [{ id: "68E06A39CB5FE09D", type: "xp", xp: 50 }]
 		}
 		{
-			id: "D85D3A86641982AB"
+			id: "585D3A86641982AB"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 2.0d
 			y: -2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "8D0E63D8A499566D", type: "biome", biome: "minecraft:nether_wastes" }]
-			rewards: [{ id: "A3957467E59F20C1", type: "xp", xp: 150 }]
+			tasks: [{ id: "0D0E63D8A499566D", type: "biome", biome: "minecraft:nether_wastes" }]
+			rewards: [{ id: "23957467E59F20C1", type: "xp", xp: 150 }]
 		}
 		{
-			id: "E8E23EAB85B62768"
+			id: "68E23EAB85B62768"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 3.0d
 			y: -2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "84184DC534BCD0F8", type: "biome", biome: "minecraft:crimson_forest" }]
-			rewards: [{ id: "921D0EEBBE2A1D34", type: "xp", xp: 150 }]
+			tasks: [{ id: "04184DC534BCD0F8", type: "biome", biome: "minecraft:crimson_forest" }]
+			rewards: [{ id: "121D0EEBBE2A1D34", type: "xp", xp: 150 }]
 		}
 		{
 			id: "289C9DDB52A81F3C"
@@ -56,10 +56,10 @@
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "135913630222B3C4", type: "biome", biome: "minecraft:soul_sand_valley" }]
-			rewards: [{ id: "C77094632F15E8E5", type: "xp", xp: 150 }]
+			rewards: [{ id: "477094632F15E8E5", type: "xp", xp: 150 }]
 		}
 		{
-			id: "9855D1F4401735FB"
+			id: "1855D1F4401735FB"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 6.0d
 			y: -2.0d
@@ -76,7 +76,7 @@
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "53F74C87089CDD94", type: "biome", biome: "minecraft:end_highlands" }]
-			rewards: [{ id: "E264846FC348A603", type: "xp", xp: 150 }]
+			rewards: [{ id: "6264846FC348A603", type: "xp", xp: 150 }]
 		}
 		{
 			id: "53EFB49471732989"
@@ -85,11 +85,11 @@
 			y: -2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "C8760F6409E8C7B6", type: "biome", biome: "biomesoplenty:erupting_inferno" }]
-			rewards: [{ id: "DAE93F09FEA0281A", type: "xp", xp: 150 }]
+			tasks: [{ id: "48760F6409E8C7B6", type: "biome", biome: "biomesoplenty:erupting_inferno" }]
+			rewards: [{ id: "5AE93F09FEA0281A", type: "xp", xp: 150 }]
 		}
 		{
-			id: "B3C1EBD48D89E1B8"
+			id: "33C1EBD48D89E1B8"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 2.0d
 			y: -1.0d
@@ -99,14 +99,14 @@
 			rewards: [{ id: "24F22DA7A2EF516A", type: "xp", xp: 150 }]
 		}
 		{
-			id: "DEFC1FD76CB2961E"
+			id: "5EFC1FD76CB2961E"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 3.0d
 			y: -1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "79FD6E2CEEEC7585", type: "biome", biome: "biomesoplenty:crystalline_chasm" }]
-			rewards: [{ id: "8F3D28FF5F2110A9", type: "xp", xp: 150 }]
+			rewards: [{ id: "0F3D28FF5F2110A9", type: "xp", xp: 150 }]
 		}
 		{
 			id: "7CD46BC74C25C70C"
@@ -115,7 +115,7 @@
 			y: -1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "9588A80CF534EDE9", type: "biome", biome: "biomesoplenty:visceral_heap" }]
+			tasks: [{ id: "1588A80CF534EDE9", type: "biome", biome: "biomesoplenty:visceral_heap" }]
 			rewards: [{ id: "65BD2A9CA62F89E7", type: "xp", xp: 150 }]
 		}
 		{
@@ -125,7 +125,7 @@
 			y: -1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "E2FC4E868BEE5B86", type: "biome", biome: "biomesoplenty:undergrowth" }]
+			tasks: [{ id: "62FC4E868BEE5B86", type: "biome", biome: "biomesoplenty:undergrowth" }]
 			rewards: [{ id: "415FD98248480127", type: "xp", xp: 150 }]
 		}
 		{
@@ -135,11 +135,11 @@
 			y: -1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "F99E00DDB6A66293", type: "biome", biome: "biomesoplenty:end_wilds" }]
-			rewards: [{ id: "F694B71DAE5EA0AD", type: "xp", xp: 150 }]
+			tasks: [{ id: "799E00DDB6A66293", type: "biome", biome: "biomesoplenty:end_wilds" }]
+			rewards: [{ id: "7694B71DAE5EA0AD", type: "xp", xp: 150 }]
 		}
 		{
-			id: "82438FB5B76B37CB"
+			id: "02438FB5B76B37CB"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 7.0d
 			y: -1.0d
@@ -149,13 +149,13 @@
 			rewards: [{ id: "34544AE985AABC99", type: "xp", xp: 150 }]
 		}
 		{
-			id: "EA7685CCB647A31B"
+			id: "6A7685CCB647A31B"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 8.0d
 			y: -1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "91AF0123DAA7BBBC", type: "biome", biome: "biomesoplenty:end_reef" }]
+			tasks: [{ id: "11AF0123DAA7BBBC", type: "biome", biome: "biomesoplenty:end_reef" }]
 			rewards: [{ id: "1CB27DB70B583045", type: "xp", xp: 150 }]
 		}
 		{
@@ -165,8 +165,8 @@
 			y: 0.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "DF59448A6EE8680A", type: "biome", biome: "aether:skyroot_meadow" }]
-			rewards: [{ id: "D5EFF7585CB7AB44", type: "xp", xp: 150 }]
+			tasks: [{ id: "5F59448A6EE8680A", type: "biome", biome: "aether:skyroot_meadow" }]
+			rewards: [{ id: "55EFF7585CB7AB44", type: "xp", xp: 150 }]
 		}
 		{
 			id: "7B2DC414E58DA2A7"
@@ -186,7 +186,7 @@
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "2F45E33DA94D4A9C", type: "biome", biome: "aether:skyroot_woodland" }]
-			rewards: [{ id: "C9A409F8273E5DB3", type: "xp", xp: 150 }]
+			rewards: [{ id: "49A409F8273E5DB3", type: "xp", xp: 150 }]
 		}
 		{
 			id: "7E1DEB913DA26628"
@@ -195,11 +195,11 @@
 			y: 0.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "C1E29604890FDDF2", type: "biome", biome: "aether:skyroot_grove" }]
+			tasks: [{ id: "41E29604890FDDF2", type: "biome", biome: "aether:skyroot_grove" }]
 			rewards: [{ id: "5AB599D7520D47BC", type: "xp", xp: 150 }]
 		}
 		{
-			id: "AC6D447F69CE0C24"
+			id: "2C6D447F69CE0C24"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 6.0d
 			y: 0.0d
@@ -219,14 +219,14 @@
 			rewards: [{ id: "1D09681D21E35575", type: "xp", xp: 150 }]
 		}
 		{
-			id: "87FDF29470A6377E"
+			id: "07FDF29470A6377E"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 8.0d
 			y: 0.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "9B957C7D1CF84583", type: "biome", biome: "deep_aether:golden_heights" }]
-			rewards: [{ id: "D7194E2DDBCE15B6", type: "xp", xp: 150 }]
+			tasks: [{ id: "1B957C7D1CF84583", type: "biome", biome: "deep_aether:golden_heights" }]
+			rewards: [{ id: "57194E2DDBCE15B6", type: "xp", xp: 150 }]
 		}
 		{
 			id: "442AC2920B908101"
@@ -235,48 +235,48 @@
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "8B86F678DE74D785", type: "biome", biome: "deep_aether:golden_grove" }]
+			tasks: [{ id: "0B86F678DE74D785", type: "biome", biome: "deep_aether:golden_grove" }]
 			rewards: [{ id: "09340FC9D819AF26", type: "xp", xp: 150 }]
 		}
 		{
-			id: "ED5EF154BDFFD615"
+			id: "6D5EF154BDFFD615"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 3.0d
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "04CEC220404380E6", type: "biome", biome: "deep_aether:mystic_aerglow_forest" }]
-			rewards: [{ id: "897E92BD39CB6E62", type: "xp", xp: 150 }]
+			rewards: [{ id: "097E92BD39CB6E62", type: "xp", xp: 150 }]
 		}
 		{
-			id: "BF18C699B76943CB"
+			id: "3F18C699B76943CB"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 4.0d
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "7E147F29E783DD54", type: "biome", biome: "deep_aether:yagroot_swamp" }]
-			rewards: [{ id: "BDBA19558FC45132", type: "xp", xp: 150 }]
+			rewards: [{ id: "3DBA19558FC45132", type: "xp", xp: 150 }]
 		}
 		{
-			id: "FF08A79B6591E0D1"
+			id: "7F08A79B6591E0D1"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 5.0d
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "4FFD564F248767A4", type: "biome", biome: "undergarden:forgotten_field" }]
-			rewards: [{ id: "DCB1BE9EBE184BE4", type: "xp", xp: 150 }]
+			rewards: [{ id: "5CB1BE9EBE184BE4", type: "xp", xp: 150 }]
 		}
 		{
-			id: "C6C70C9955851CC8"
+			id: "46C70C9955851CC8"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 6.0d
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "66CD95A971B179D6", type: "biome", biome: "undergarden:smogstem_forest" }]
-			rewards: [{ id: "E30C5FCF83AA9584", type: "xp", xp: 150 }]
+			rewards: [{ id: "630C5FCF83AA9584", type: "xp", xp: 150 }]
 		}
 		{
 			id: "60DEAD0456F5C790"
@@ -285,17 +285,17 @@
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "FF919F268F8A3121", type: "biome", biome: "undergarden:wigglewood_forest" }]
-			rewards: [{ id: "85AE5AD0F2D9BAFE", type: "xp", xp: 150 }]
+			tasks: [{ id: "7F919F268F8A3121", type: "biome", biome: "undergarden:wigglewood_forest" }]
+			rewards: [{ id: "05AE5AD0F2D9BAFE", type: "xp", xp: 150 }]
 		}
 		{
-			id: "C7AE96EDCAFC3ECB"
+			id: "47AE96EDCAFC3ECB"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 8.0d
 			y: 1.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "F58D54F40C12FF7F", type: "biome", biome: "undergarden:gronglegrowth" }]
+			tasks: [{ id: "758D54F40C12FF7F", type: "biome", biome: "undergarden:gronglegrowth" }]
 			rewards: [{ id: "17DAA1E7F1BF5557", type: "xp", xp: 150 }]
 		}
 		{
@@ -305,48 +305,48 @@
 			y: 2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "969EC52ED8087C66", type: "biome", biome: "undergarden:frostfields" }]
-			rewards: [{ id: "968EF5C03D877A64", type: "xp", xp: 150 }]
+			tasks: [{ id: "169EC52ED8087C66", type: "biome", biome: "undergarden:frostfields" }]
+			rewards: [{ id: "168EF5C03D877A64", type: "xp", xp: 150 }]
 		}
 		{
-			id: "CF57A27B31539687"
+			id: "4F57A27B31539687"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 3.0d
 			y: 2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "F31EE6C09E25D668", type: "biome", biome: "undergarden:blood_mushroom_bog" }]
-			rewards: [{ id: "910A2A2F225B69CB", type: "xp", xp: 150 }]
+			tasks: [{ id: "731EE6C09E25D668", type: "biome", biome: "undergarden:blood_mushroom_bog" }]
+			rewards: [{ id: "110A2A2F225B69CB", type: "xp", xp: 150 }]
 		}
 		{
-			id: "A7FB3E244A8461D4"
+			id: "27FB3E244A8461D4"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 4.0d
 			y: 2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "70665397943000A1", type: "biome", biome: "undergarden:infected_depths" }]
-			rewards: [{ id: "D979633C89CC1586", type: "xp", xp: 150 }]
+			rewards: [{ id: "5979633C89CC1586", type: "xp", xp: 150 }]
 		}
 		{
-			id: "CF655A7DEB255685"
+			id: "4F655A7DEB255685"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 5.0d
 			y: 2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
 			tasks: [{ id: "0D01CBA4D722BDAB", type: "biome", biome: "undergarden:dense_forest" }]
-			rewards: [{ id: "9AB90A2D047C43B1", type: "xp", xp: 150 }]
+			rewards: [{ id: "1AB90A2D047C43B1", type: "xp", xp: 150 }]
 		}
 		{
-			id: "9A08E4EA5AB586BA"
+			id: "1A08E4EA5AB586BA"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 6.0d
 			y: 2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "83C0E00AA061689C", type: "biome", biome: "deeperdarker:deeplands" }]
-			rewards: [{ id: "AC44249689B5B191", type: "xp", xp: 150 }]
+			tasks: [{ id: "03C0E00AA061689C", type: "biome", biome: "deeperdarker:deeplands" }]
+			rewards: [{ id: "2C44249689B5B191", type: "xp", xp: 150 }]
 		}
 		{
 			id: "36EDCA11D845F7AE"
@@ -355,11 +355,11 @@
 			y: 2.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "C6D48597754E0517", type: "biome", biome: "deeperdarker:echoing_forest" }]
+			tasks: [{ id: "46D48597754E0517", type: "biome", biome: "deeperdarker:echoing_forest" }]
 			rewards: [{ id: "3AE3DB4A58EBA6D2", type: "xp", xp: 150 }]
 		}
 		{
-			id: "F2FDD7C8AB4134DE"
+			id: "72FDD7C8AB4134DE"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 8.0d
 			y: 2.0d
@@ -375,42 +375,42 @@
 			y: 3.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "E09F9B2147336A9A", type: "biome", biome: "deeperdarker:blooming_caverns" }]
-			rewards: [{ id: "EAC792C1FD35399D", type: "xp", xp: 150 }]
+			tasks: [{ id: "609F9B2147336A9A", type: "biome", biome: "deeperdarker:blooming_caverns" }]
+			rewards: [{ id: "6AC792C1FD35399D", type: "xp", xp: 150 }]
 		}
 		{
-			id: "9AE7A5E743877160"
+			id: "1AE7A5E743877160"
 			icon: { count: 1, id: "naturescompass:naturescompass" }
 			x: 3.0d
 			y: 3.0d
 			hide_dependency_lines: true
 			dependencies: ["43E3726642E6E99C"]
-			tasks: [{ id: "C1A319DFEDA4B1CC", type: "biome", biome: "vampirism:vampire_forest" }]
-			rewards: [{ id: "ACB8CDD528887891", type: "xp", xp: 150 }]
+			tasks: [{ id: "41A319DFEDA4B1CC", type: "biome", biome: "vampirism:vampire_forest" }]
+			rewards: [{ id: "2CB8CDD528887891", type: "xp", xp: 150 }]
 		}
 		{
-			id: "F48C60B5770CA3C5"
+			id: "748C60B5770CA3C5"
 			icon: { count: 1, id: "minecraft:ender_eye" }
 			x: 10.0d
 			y: -2.0d
 			shape: "diamond"
 			min_required_dependencies: 9
 			hide_dependency_lines: true
-			dependencies: ["D85D3A86641982AB", "E8E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "9855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "B3C1EBD48D89E1B8", "DEFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "82438FB5B76B37CB", "EA7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "AC6D447F69CE0C24", "47B4B70906EF51DC", "87FDF29470A6377E", "442AC2920B908101", "ED5EF154BDFFD615", "BF18C699B76943CB", "FF08A79B6591E0D1", "C6C70C9955851CC8", "60DEAD0456F5C790", "C7AE96EDCAFC3ECB", "6AE065DD7E65857B", "CF57A27B31539687", "A7FB3E244A8461D4", "CF655A7DEB255685", "9A08E4EA5AB586BA", "36EDCA11D845F7AE", "F2FDD7C8AB4134DE", "697EEBAAA80DCE16", "9AE7A5E743877160"]
+			dependencies: ["585D3A86641982AB", "68E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "1855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "33C1EBD48D89E1B8", "5EFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "02438FB5B76B37CB", "6A7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "2C6D447F69CE0C24", "47B4B70906EF51DC", "07FDF29470A6377E", "442AC2920B908101", "6D5EF154BDFFD615", "3F18C699B76943CB", "7F08A79B6591E0D1", "46C70C9955851CC8", "60DEAD0456F5C790", "47AE96EDCAFC3ECB", "6AE065DD7E65857B", "4F57A27B31539687", "27FB3E244A8461D4", "4F655A7DEB255685", "1A08E4EA5AB586BA", "36EDCA11D845F7AE", "72FDD7C8AB4134DE", "697EEBAAA80DCE16", "1AE7A5E743877160"]
 			tasks: [{ id: "1FE047FF9EEF6871", type: "checkmark" }]
 			rewards: [{ id: "6395E143476A68B9", type: "xp_levels", xp_levels: 5 }]
 		}
 		{
-			id: "9091DCA0D3D4F841"
+			id: "1091DCA0D3D4F841"
 			icon: { count: 1, id: "minecraft:ender_eye" }
 			x: 10.0d
 			y: -0.5d
 			shape: "diamond"
 			min_required_dependencies: 18
 			hide_dependency_lines: true
-			dependencies: ["D85D3A86641982AB", "E8E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "9855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "B3C1EBD48D89E1B8", "DEFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "82438FB5B76B37CB", "EA7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "AC6D447F69CE0C24", "47B4B70906EF51DC", "87FDF29470A6377E", "442AC2920B908101", "ED5EF154BDFFD615", "BF18C699B76943CB", "FF08A79B6591E0D1", "C6C70C9955851CC8", "60DEAD0456F5C790", "C7AE96EDCAFC3ECB", "6AE065DD7E65857B", "CF57A27B31539687", "A7FB3E244A8461D4", "CF655A7DEB255685", "9A08E4EA5AB586BA", "36EDCA11D845F7AE", "F2FDD7C8AB4134DE", "697EEBAAA80DCE16", "9AE7A5E743877160"]
+			dependencies: ["585D3A86641982AB", "68E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "1855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "33C1EBD48D89E1B8", "5EFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "02438FB5B76B37CB", "6A7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "2C6D447F69CE0C24", "47B4B70906EF51DC", "07FDF29470A6377E", "442AC2920B908101", "6D5EF154BDFFD615", "3F18C699B76943CB", "7F08A79B6591E0D1", "46C70C9955851CC8", "60DEAD0456F5C790", "47AE96EDCAFC3ECB", "6AE065DD7E65857B", "4F57A27B31539687", "27FB3E244A8461D4", "4F655A7DEB255685", "1A08E4EA5AB586BA", "36EDCA11D845F7AE", "72FDD7C8AB4134DE", "697EEBAAA80DCE16", "1AE7A5E743877160"]
 			tasks: [{ id: "034718DE819893AE", type: "checkmark" }]
-			rewards: [{ id: "A432082C81113787", type: "xp_levels", xp_levels: 10 }]
+			rewards: [{ id: "2432082C81113787", type: "xp_levels", xp_levels: 10 }]
 		}
 		{
 			id: "638A71B12F4BA976"
@@ -420,19 +420,19 @@
 			shape: "diamond"
 			min_required_dependencies: 28
 			hide_dependency_lines: true
-			dependencies: ["D85D3A86641982AB", "E8E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "9855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "B3C1EBD48D89E1B8", "DEFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "82438FB5B76B37CB", "EA7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "AC6D447F69CE0C24", "47B4B70906EF51DC", "87FDF29470A6377E", "442AC2920B908101", "ED5EF154BDFFD615", "BF18C699B76943CB", "FF08A79B6591E0D1", "C6C70C9955851CC8", "60DEAD0456F5C790", "C7AE96EDCAFC3ECB", "6AE065DD7E65857B", "CF57A27B31539687", "A7FB3E244A8461D4", "CF655A7DEB255685", "9A08E4EA5AB586BA", "36EDCA11D845F7AE", "F2FDD7C8AB4134DE", "697EEBAAA80DCE16", "9AE7A5E743877160"]
+			dependencies: ["585D3A86641982AB", "68E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "1855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "33C1EBD48D89E1B8", "5EFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "02438FB5B76B37CB", "6A7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "2C6D447F69CE0C24", "47B4B70906EF51DC", "07FDF29470A6377E", "442AC2920B908101", "6D5EF154BDFFD615", "3F18C699B76943CB", "7F08A79B6591E0D1", "46C70C9955851CC8", "60DEAD0456F5C790", "47AE96EDCAFC3ECB", "6AE065DD7E65857B", "4F57A27B31539687", "27FB3E244A8461D4", "4F655A7DEB255685", "1A08E4EA5AB586BA", "36EDCA11D845F7AE", "72FDD7C8AB4134DE", "697EEBAAA80DCE16", "1AE7A5E743877160"]
 			tasks: [{ id: "436E9E51B8F9CC1A", type: "checkmark" }]
-			rewards: [{ id: "EE7F5C41CD908108", type: "xp_levels", xp_levels: 15 }]
+			rewards: [{ id: "6E7F5C41CD908108", type: "xp_levels", xp_levels: 15 }]
 		}
 		{
-			id: "C1E4A7016CD5CB8E"
+			id: "41E4A7016CD5CB8E"
 			icon: { count: 1, id: "minecraft:ender_eye" }
 			x: 10.0d
 			y: 2.5d
 			shape: "hexagon"
 			min_required_dependencies: 37
 			hide_dependency_lines: true
-			dependencies: ["D85D3A86641982AB", "E8E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "9855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "B3C1EBD48D89E1B8", "DEFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "82438FB5B76B37CB", "EA7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "AC6D447F69CE0C24", "47B4B70906EF51DC", "87FDF29470A6377E", "442AC2920B908101", "ED5EF154BDFFD615", "BF18C699B76943CB", "FF08A79B6591E0D1", "C6C70C9955851CC8", "60DEAD0456F5C790", "C7AE96EDCAFC3ECB", "6AE065DD7E65857B", "CF57A27B31539687", "A7FB3E244A8461D4", "CF655A7DEB255685", "9A08E4EA5AB586BA", "36EDCA11D845F7AE", "F2FDD7C8AB4134DE", "697EEBAAA80DCE16", "9AE7A5E743877160"]
+			dependencies: ["585D3A86641982AB", "68E23EAB85B62768", "289C9DDB52A81F3C", "3DEB311D0596DC87", "1855D1F4401735FB", "6D3DA38B3944B4B3", "53EFB49471732989", "33C1EBD48D89E1B8", "5EFC1FD76CB2961E", "7CD46BC74C25C70C", "776477BEE46180EC", "4403C441BB05F86E", "02438FB5B76B37CB", "6A7685CCB647A31B", "681A0D4ADAE2BDE8", "7B2DC414E58DA2A7", "728BAED70A2B9E47", "7E1DEB913DA26628", "2C6D447F69CE0C24", "47B4B70906EF51DC", "07FDF29470A6377E", "442AC2920B908101", "6D5EF154BDFFD615", "3F18C699B76943CB", "7F08A79B6591E0D1", "46C70C9955851CC8", "60DEAD0456F5C790", "47AE96EDCAFC3ECB", "6AE065DD7E65857B", "4F57A27B31539687", "27FB3E244A8461D4", "4F655A7DEB255685", "1A08E4EA5AB586BA", "36EDCA11D845F7AE", "72FDD7C8AB4134DE", "697EEBAAA80DCE16", "1AE7A5E743877160"]
 			tasks: [{ id: "3DE8B9F823EC2763", type: "checkmark" }]
 			rewards: [{ id: "557696EEA9A85FFE", type: "xp_levels", xp_levels: 25 }]
 		}

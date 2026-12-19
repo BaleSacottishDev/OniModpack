@@ -2,9 +2,9 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "act2_wilds"
-	group: "EAB742D3DEE8FE24"
+	group: "6AB742D3DEE8FE24"
 	icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
-	id: "B6642F3DB9719C7A"
+	id: "36642F3DB9719C7A"
 	order_index: 2
 	quest_links: [ ]
 	quests: [
@@ -16,16 +16,16 @@
 			shape: "gear"
 			dependencies: ["2E82D279D49093C6"]
 			tasks: [{ id: "5F3DE8712AB1EE74", type: "checkmark" }]
-			rewards: [{ id: "8E9EC9EB35494853", type: "xp", xp: 200 }, { id: "A0B6FF1790C0C3C2", type: "item", item: { count: 4, id: "bosses_of_mass_destruction:soul_star" } }, { id: "98DD5C7CA48B6547", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+			rewards: [{ id: "0E9EC9EB35494853", type: "xp", xp: 200 }, { id: "20B6FF1790C0C3C2", type: "item", item: { count: 4, id: "bosses_of_mass_destruction:soul_star" } }, { id: "18DD5C7CA48B6547", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "94A586B01DD84117"
+			id: "14A586B01DD84117"
 			icon: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }
 			x: 4.0d
 			y: 0.0d
-			dependencies: ["F8F2BC5CD585ECA4"]
+			dependencies: ["78F2BC5CD585ECA4"]
 			tasks: [{ id: "423EB0B6420F5B77", type: "item", item: { count: 1, id: "mowziesmobs:umvuthana_mask_fury" }, count: 1L }]
-			rewards: [{ id: "180B8B55C0356A57", type: "xp", xp: 300 }, { id: "EF4994B27623253A", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			rewards: [{ id: "180B8B55C0356A57", type: "xp", xp: 300 }, { id: "6F4994B27623253A", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "42F00694CAEE57A4"
@@ -33,9 +33,9 @@
 			x: 6.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["94A586B01DD84117"]
+			dependencies: ["14A586B01DD84117"]
 			tasks: [{ id: "4CA5BB106EE05B63", type: "kill", entity: "mowziesmobs:umvuthi", value: 1L }]
-			rewards: [{ id: "B40C2E96EA34B16B", type: "xp_levels", xp_levels: 10 }, { id: "69A4C894C09355B2", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "64E9DF5A65B29820", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "340C2E96EA34B16B", type: "xp_levels", xp_levels: 10 }, { id: "69A4C894C09355B2", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "64E9DF5A65B29820", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "79502184371516DB"
@@ -45,7 +45,7 @@
 			progression_mode: "flexible"
 			dependencies: ["0DDA1F9E0613FD02"]
 			tasks: [{ id: "1DE44216179BD049", type: "kill", entity: "block_factorys_bosses:yeti", value: 1L }]
-			rewards: [{ id: "6594965626C0A55A", type: "xp_levels", xp_levels: 8 }, { id: "F970FB0B69B83A99", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			rewards: [{ id: "6594965626C0A55A", type: "xp_levels", xp_levels: 8 }, { id: "7970FB0B69B83A99", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "0DDA1F9E0613FD02"
@@ -53,20 +53,20 @@
 			x: 10.0d
 			y: 0.0d
 			progression_mode: "flexible"
-			dependencies: ["EBACC1E37D23B821"]
+			dependencies: ["6BACC1E37D23B821"]
 			tasks: [{ id: "74EC230294A69515", type: "kill", entity: "mowziesmobs:frostmaw", value: 1L }]
 			rewards: [{ id: "049131FA811841CB", type: "xp_levels", xp_levels: 10 }, { id: "514AD6975A841007", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "6A39721F22D63661", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
-			id: "F18F6924EE8E5EB6"
+			id: "718F6924EE8E5EB6"
 			icon: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }
 			x: 12.0d
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
 			dependencies: ["79502184371516DB"]
-			tasks: [{ id: "8151BFC9E15FE9F7", type: "kill", entity: "bosses_of_mass_destruction:lich", value: 1L }, { id: "47716D521C916A6B", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }, count: 1L }]
-			rewards: [{ id: "A20E36FB65D4E899", type: "xp_levels", xp_levels: 10 }, { id: "FC4E4D788D25B542", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "93B7F2083763963D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			tasks: [{ id: "0151BFC9E15FE9F7", type: "kill", entity: "bosses_of_mass_destruction:lich", value: 1L }, { id: "47716D521C916A6B", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:ancient_anima" }, count: 1L }]
+			rewards: [{ id: "220E36FB65D4E899", type: "xp_levels", xp_levels: 10 }, { id: "7C4E4D788D25B542", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "13B7F2083763963D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "410EC6B910CB18CE"
@@ -76,7 +76,7 @@
 			progression_mode: "flexible"
 			dependencies: ["514156AF468615A6"]
 			tasks: [{ id: "3BC985C2156AE8D8", type: "kill", entity: "block_factorys_bosses:sandworm", value: 1L }]
-			rewards: [{ id: "7CAFC83E76539F2A", type: "xp_levels", xp_levels: 8 }, { id: "A91D8FF2A8C3142B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			rewards: [{ id: "7CAFC83E76539F2A", type: "xp_levels", xp_levels: 8 }, { id: "291D8FF2A8C3142B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "73C4FDB209E1C681"
@@ -86,8 +86,8 @@
 			optional: true
 			progression_mode: "flexible"
 			dependencies: ["410EC6B910CB18CE"]
-			tasks: [{ id: "BB54FE8CB8DD5C96", type: "kill", entity: "graveyard:lich", value: 1L }]
-			rewards: [{ id: "C8785F77D987EB09", type: "xp_levels", xp_levels: 10 }, { id: "5E5C47BA7E7D87E3", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "FE8638D1B7662AFA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			tasks: [{ id: "3B54FE8CB8DD5C96", type: "kill", entity: "graveyard:lich", value: 1L }]
+			rewards: [{ id: "48785F77D987EB09", type: "xp_levels", xp_levels: 10 }, { id: "5E5C47BA7E7D87E3", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "7E8638D1B7662AFA", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "752064DD62B0996E"
@@ -96,17 +96,17 @@
 			y: 0.0d
 			dependencies: ["410EC6B910CB18CE"]
 			tasks: [{ id: "1DC72C4A6EE8CE50", type: "kill", entity: "block_factorys_bosses:pirate_captain", value: 1L }]
-			rewards: [{ id: "3A23DA919F594017", type: "xp_levels", xp_levels: 8 }, { id: "F6670D42D9D32545", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			rewards: [{ id: "3A23DA919F594017", type: "xp_levels", xp_levels: 8 }, { id: "76670D42D9D32545", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "C69E8F03986E5E18"
+			id: "469E8F03986E5E18"
 			icon: { count: 1, id: "minecraft:nautilus_shell" }
 			x: 20.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["752064DD62B0996E"]
 			tasks: [{ id: "7D4F2AB79F40580E", type: "kill", entity: "block_factorys_bosses:kraken", value: 1L }]
-			rewards: [{ id: "E09FC915A2F85EC9", type: "xp_levels", xp_levels: 10 }, { id: "958D44BE22056BF1", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "C3D9E7C0F251FE2D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "609FC915A2F85EC9", type: "xp_levels", xp_levels: 10 }, { id: "158D44BE22056BF1", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "43D9E7C0F251FE2D", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "222804AE70E1D205"
@@ -117,7 +117,7 @@
 			progression_mode: "flexible"
 			dependencies: ["752064DD62B0996E"]
 			tasks: [{ id: "1AA8A0C0A50E00A3", type: "kill", entity: "aquamirae:captain_cornelia", value: 1L }]
-			rewards: [{ id: "FF1AC973750ED5ED", type: "xp_levels", xp_levels: 10 }, { id: "B8F5E44E8ECAC24A", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "F361C26BC5910BF7", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "7F1AC973750ED5ED", type: "xp_levels", xp_levels: 10 }, { id: "38F5E44E8ECAC24A", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "7361C26BC5910BF7", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 		{
 			id: "4613D13D44C5FBDF"
@@ -127,8 +127,8 @@
 			optional: true
 			progression_mode: "flexible"
 			dependencies: ["222804AE70E1D205"]
-			tasks: [{ id: "95BE06AAE0E9FBDB", type: "kill", entity: "aquamirae:maze_mother", value: 1L }]
-			rewards: [{ id: "4DE4BE556053D92F", type: "xp_levels", xp_levels: 8 }, { id: "BF616A00C194A367", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			tasks: [{ id: "15BE06AAE0E9FBDB", type: "kill", entity: "aquamirae:maze_mother", value: 1L }]
+			rewards: [{ id: "4DE4BE556053D92F", type: "xp_levels", xp_levels: 8 }, { id: "3F616A00C194A367", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "177686281D574CEA"
@@ -141,24 +141,24 @@
 			rewards: [{ id: "058E61F34BFDEDBD", type: "xp", xp: 200 }, { id: "6B6AAE350854D81D", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "A417DA0556520957"
+			id: "2417DA0556520957"
 			icon: { count: 1, id: "ec_ad:raptor_talon" }
 			x: 0.0d
 			y: -4.0d
 			optional: true
 			dependencies: ["177686281D574CEA"]
-			tasks: [{ id: "A8C0B0E022C18738", type: "kill", entity: "ec_ad:sculkraptor", value: 1L }, { id: "256006E4D7B1DD2E", type: "item", item: { count: 1, id: "ec_ad:raptor_talon" }, count: 1L }]
-			rewards: [{ id: "666A20B46051F071", type: "xp_levels", xp_levels: 5 }, { id: "E49E9CECA2D59E16", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			tasks: [{ id: "28C0B0E022C18738", type: "kill", entity: "ec_ad:sculkraptor", value: 1L }, { id: "256006E4D7B1DD2E", type: "item", item: { count: 1, id: "ec_ad:raptor_talon" }, count: 1L }]
+			rewards: [{ id: "666A20B46051F071", type: "xp_levels", xp_levels: 5 }, { id: "649E9CECA2D59E16", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "93C9AFB3864E9438"
+			id: "13C9AFB3864E9438"
 			icon: { count: 1, id: "ec_ad:lushsaur_spawn_egg" }
 			x: 1.0d
 			y: -4.0d
 			optional: true
 			dependencies: ["177686281D574CEA"]
 			tasks: [{ id: "7884B8778A4349E2", type: "checkmark" }]
-			rewards: [{ id: "3B041B967CC20FA8", type: "xp", xp: 300 }, { id: "CDA7E95C4604BEF2", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			rewards: [{ id: "3B041B967CC20FA8", type: "xp", xp: 300 }, { id: "4DA7E95C4604BEF2", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "2744D6EC1078C1F9"
@@ -166,9 +166,9 @@
 			x: 0.0d
 			y: -6.0d
 			optional: true
-			dependencies: ["A417DA0556520957"]
-			tasks: [{ id: "FA08D52F0CAFFF92", type: "item", item: { count: 1, id: "ec_ad:obsidiceratops_chestplate" }, count: 1L }]
-			rewards: [{ id: "228627592CDE89A7", type: "xp_levels", xp_levels: 10 }, { id: "CA59D2B5F14168CE", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			dependencies: ["2417DA0556520957"]
+			tasks: [{ id: "7A08D52F0CAFFF92", type: "item", item: { count: 1, id: "ec_ad:obsidiceratops_chestplate" }, count: 1L }]
+			rewards: [{ id: "228627592CDE89A7", type: "xp_levels", xp_levels: 10 }, { id: "4A59D2B5F14168CE", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "1D882B6CD01005FE"
@@ -176,29 +176,29 @@
 			x: 22.0d
 			y: 0.0d
 			shape: "hexagon"
-			dependencies: ["C69E8F03986E5E18"]
-			tasks: [{ id: "D6569E7F387CDAC4", type: "checkmark" }]
-			rewards: [{ id: "EE5CCBF6C04D8AD0", type: "xp_levels", xp_levels: 10 }, { id: "76558C7AD74414EF", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "800D1B5BE108EE54", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "D98DE20E5ACAA94F", type: "command", command: "execute as {p} run function dragonfall:blessing_point_3", permission_level: 2, silent: true, feedback_message: "+3 Blessing skill points" }]
+			dependencies: ["469E8F03986E5E18"]
+			tasks: [{ id: "56569E7F387CDAC4", type: "checkmark" }]
+			rewards: [{ id: "6E5CCBF6C04D8AD0", type: "xp_levels", xp_levels: 10 }, { id: "76558C7AD74414EF", type: "item", item: { count: 2, id: "numismatics:cog" } }, { id: "000D1B5BE108EE54", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "598DE20E5ACAA94F", type: "command", command: "execute as {p} run function dragonfall:blessing_point_3", permission_level: 2, silent: true, feedback_message: "+3 Blessing skill points" }]
 		}
 		{
-			id: "F8F2BC5CD585ECA4"
+			id: "78F2BC5CD585ECA4"
 			icon: { count: 1, id: "minecraft:moss_block" }
 			x: 2.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["267B21CA8B6C67A6"]
-			tasks: [{ id: "F1C24A2BDBFB90FA", type: "kill", entity: "legendary_monsters:overgrown_colossus", value: 1L }]
-			rewards: [{ id: "6FAD135DA06F6C11", type: "xp_levels", xp_levels: 8 }, { id: "893EEDE4A964CE00", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			tasks: [{ id: "71C24A2BDBFB90FA", type: "kill", entity: "legendary_monsters:overgrown_colossus", value: 1L }]
+			rewards: [{ id: "6FAD135DA06F6C11", type: "xp_levels", xp_levels: 8 }, { id: "093EEDE4A964CE00", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
-			id: "EBACC1E37D23B821"
+			id: "6BACC1E37D23B821"
 			icon: { count: 1, id: "minecraft:packed_ice" }
 			x: 8.0d
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["42F00694CAEE57A4"]
 			tasks: [{ id: "38E78277D826AB9E", type: "kill", entity: "legendary_monsters:frostbitten_golem", value: 1L }]
-			rewards: [{ id: "5AE6408C2359901C", type: "xp_levels", xp_levels: 8 }, { id: "E0A916DC5BE23104", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			rewards: [{ id: "5AE6408C2359901C", type: "xp_levels", xp_levels: 8 }, { id: "60A916DC5BE23104", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "514156AF468615A6"
@@ -207,8 +207,8 @@
 			y: 0.0d
 			progression_mode: "flexible"
 			dependencies: ["79502184371516DB"]
-			tasks: [{ id: "C3FDCC71A3D76566", type: "kill", entity: "legendary_monsters:dune_sentinel", value: 1L }]
-			rewards: [{ id: "B0161A6E897B7276", type: "xp_levels", xp_levels: 10 }, { id: "7F16B20EBA3DDADB", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			tasks: [{ id: "43FDCC71A3D76566", type: "kill", entity: "legendary_monsters:dune_sentinel", value: 1L }]
+			rewards: [{ id: "30161A6E897B7276", type: "xp_levels", xp_levels: 10 }, { id: "7F16B20EBA3DDADB", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "382B5D3CEA64F27A"
@@ -217,20 +217,20 @@
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
-			dependencies: ["F8F2BC5CD585ECA4"]
-			tasks: [{ id: "C3324C81AE3379EC", type: "kill", entity: "iceandfire:hydra", value: 1L }]
+			dependencies: ["78F2BC5CD585ECA4"]
+			tasks: [{ id: "43324C81AE3379EC", type: "kill", entity: "iceandfire:hydra", value: 1L }]
 			rewards: [{ id: "61AB19C6B8EE49B8", type: "xp_levels", xp_levels: 10 }, { id: "20C14BEC25A03620", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
-			id: "F6EA9DE9C67B6B29"
+			id: "76EA9DE9C67B6B29"
 			icon: { count: 1, id: "minecraft:prismarine_shard" }
 			x: 20.0d
 			y: -2.0d
 			optional: true
 			progression_mode: "flexible"
-			dependencies: ["C69E8F03986E5E18"]
-			tasks: [{ id: "A12DF6E9DD5FCA3C", type: "kill", entity: "ftboceanmobs:rift_weaver", value: 1L }]
-			rewards: [{ id: "F67A45223FA6DD32", type: "xp_levels", xp_levels: 10 }, { id: "747AD3B28728B4F5", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			dependencies: ["469E8F03986E5E18"]
+			tasks: [{ id: "212DF6E9DD5FCA3C", type: "kill", entity: "ftboceanmobs:rift_weaver", value: 1L }]
+			rewards: [{ id: "767A45223FA6DD32", type: "xp_levels", xp_levels: 10 }, { id: "747AD3B28728B4F5", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
 			id: "65A801089DE2AFFE"
@@ -239,8 +239,8 @@
 			y: -2.0d
 			optional: true
 			dependencies: ["42F00694CAEE57A4"]
-			tasks: [{ id: "A24D85C077CF9350", type: "checkmark" }]
-			rewards: [{ id: "5FC0720A751E6ED1", type: "xp_levels", xp_levels: 8 }, { id: "86199906D0430B40", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+			tasks: [{ id: "224D85C077CF9350", type: "checkmark" }]
+			rewards: [{ id: "5FC0720A751E6ED1", type: "xp_levels", xp_levels: 8 }, { id: "06199906D0430B40", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 	]
 }

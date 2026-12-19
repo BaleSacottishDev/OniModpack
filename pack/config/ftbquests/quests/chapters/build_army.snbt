@@ -15,33 +15,33 @@
 			y: 0.0d
 			shape: "gear"
 			dependencies: []
-			tasks: [{ id: "9290242BF0156DBC", type: "item", item: { count: 1, id: "recruits:recruit_block" }, count: 1L }]
-			rewards: [{ id: "1A3097663DC21809", type: "item", item: { count: 16, id: "minecraft:emerald" } }, { id: "0BDD2A3A1D9ACA50", type: "xp", xp: 300 }, { id: "85476F0D779B3A27", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			tasks: [{ id: "1290242BF0156DBC", type: "item", item: { count: 1, id: "recruits:recruit_block" }, count: 1L }]
+			rewards: [{ id: "1A3097663DC21809", type: "item", item: { count: 16, id: "minecraft:emerald" } }, { id: "0BDD2A3A1D9ACA50", type: "xp", xp: 300 }, { id: "05476F0D779B3A27", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "AA06E57D63060508"
+			id: "2A06E57D63060508"
 			icon: { count: 1, id: "recruits:recruit_shield_block" }
 			x: 2.0d
 			y: -2.2d
 			dependencies: ["098695A71AF54C4F"]
-			tasks: [{ id: "CB7A1D34BBFBE82C", type: "item", item: { count: 1, id: "recruits:recruit_shield_block" }, count: 1L }]
+			tasks: [{ id: "4B7A1D34BBFBE82C", type: "item", item: { count: 1, id: "recruits:recruit_shield_block" }, count: 1L }]
 			rewards: [{ id: "005476536A5208D1", type: "xp", xp: 100 }]
 		}
 		{
-			id: "F6AB5A1AB5731F65"
+			id: "76AB5A1AB5731F65"
 			icon: { count: 1, id: "recruits:bowman_block" }
 			x: 3.5d
 			y: -2.2d
-			dependencies: ["AA06E57D63060508"]
-			tasks: [{ id: "F050F18D13E82192", type: "item", item: { count: 1, id: "recruits:bowman_block" }, count: 1L }]
-			rewards: [{ id: "D695D3A5CF9BEB34", type: "xp", xp: 100 }]
+			dependencies: ["2A06E57D63060508"]
+			tasks: [{ id: "7050F18D13E82192", type: "item", item: { count: 1, id: "recruits:bowman_block" }, count: 1L }]
+			rewards: [{ id: "5695D3A5CF9BEB34", type: "xp", xp: 100 }]
 		}
 		{
 			id: "2EBF3C644488FADA"
 			icon: { count: 1, id: "recruits:crossbowman_block" }
 			x: 5.0d
 			y: -2.2d
-			dependencies: ["F6AB5A1AB5731F65"]
+			dependencies: ["76AB5A1AB5731F65"]
 			tasks: [{ id: "3E1BA3755A5803FA", type: "item", item: { count: 1, id: "recruits:crossbowman_block" }, count: 1L }]
 			rewards: [{ id: "2D4512651216E1D4", type: "xp", xp: 100 }]
 		}
@@ -51,8 +51,8 @@
 			x: 6.5d
 			y: -2.2d
 			dependencies: ["2EBF3C644488FADA"]
-			tasks: [{ id: "C609448BFB52C513", type: "item", item: { count: 1, id: "recruits:horseman_block" }, count: 1L }]
-			rewards: [{ id: "97A62D2E03EACBCE", type: "xp", xp: 200 }]
+			tasks: [{ id: "4609448BFB52C513", type: "item", item: { count: 1, id: "recruits:horseman_block" }, count: 1L }]
+			rewards: [{ id: "17A62D2E03EACBCE", type: "xp", xp: 200 }]
 		}
 		{
 			id: "1E66FC756DC342F5"
@@ -61,7 +61,7 @@
 			y: -2.2d
 			dependencies: ["4198192B309F14B9"]
 			tasks: [{ id: "6CFCBE42E2FB6BDC", type: "item", item: { count: 1, id: "recruits:nomad_block" }, count: 1L }]
-			rewards: [{ id: "E4A461D203A1E210", type: "xp", xp: 200 }]
+			rewards: [{ id: "64A461D203A1E210", type: "xp", xp: 200 }]
 		}
 		{
 			id: "17462DAC67F34659"
@@ -69,8 +69,8 @@
 			x: 2.0d
 			y: -0.8d
 			dependencies: ["098695A71AF54C4F"]
-			tasks: [{ id: "D767389840AFD629", type: "checkmark" }]
-			rewards: [{ id: "9BE20781BB2C0117", type: "xp", xp: 200 }]
+			tasks: [{ id: "5767389840AFD629", type: "checkmark" }]
+			rewards: [{ id: "1BE20781BB2C0117", type: "xp", xp: 200 }]
 		}
 		{
 			id: "5E83D51F17F5A516"
@@ -79,10 +79,10 @@
 			y: -0.8d
 			dependencies: ["17462DAC67F34659"]
 			tasks: [{ id: "1C3AA2D306AB6D59", type: "checkmark" }]
-			rewards: [{ id: "BE8DF83053FB1C02", type: "xp", xp: 200 }]
+			rewards: [{ id: "3E8DF83053FB1C02", type: "xp", xp: 200 }]
 		}
 		{
-			id: "E730A961556D1004"
+			id: "6730A961556D1004"
 			icon: { count: 1, id: "minecraft:white_banner" }
 			x: 5.0d
 			y: -0.8d
@@ -91,16 +91,16 @@
 			rewards: [{ id: "4E8DA68E7CE79DA7", type: "xp", xp: 100 }]
 		}
 		{
-			id: "D17391902DED03CB"
+			id: "517391902DED03CB"
 			icon: { count: 1, id: "minecraft:writable_book" }
 			x: 6.5d
 			y: -0.8d
-			dependencies: ["E730A961556D1004"]
-			tasks: [{ id: "89A42224BFCB4ECA", type: "checkmark" }]
+			dependencies: ["6730A961556D1004"]
+			tasks: [{ id: "09A42224BFCB4ECA", type: "checkmark" }]
 			rewards: [{ id: "03AA15463598C236", type: "xp", xp: 400 }]
 		}
 		{
-			id: "CB1B7136FF6F429E"
+			id: "4B1B7136FF6F429E"
 			icon: { count: 1, id: "numismatics:bank_terminal" }
 			x: 2.0d
 			y: 0.8d
@@ -113,8 +113,8 @@
 			icon: { count: 1, id: "numismatics:vendor" }
 			x: 3.5d
 			y: 0.8d
-			dependencies: ["CB1B7136FF6F429E"]
-			tasks: [{ id: "EC7C78CDF799038D", type: "item", item: { count: 1, id: "numismatics:vendor" }, count: 1L }]
+			dependencies: ["4B1B7136FF6F429E"]
+			tasks: [{ id: "6C7C78CDF799038D", type: "item", item: { count: 1, id: "numismatics:vendor" }, count: 1L }]
 			rewards: [{ id: "30023E076ADC73FB", type: "xp", xp: 100 }]
 		}
 		{
@@ -123,8 +123,8 @@
 			x: 5.0d
 			y: 0.8d
 			dependencies: ["4527C6AB904C2250"]
-			tasks: [{ id: "E34D3C7DECDA3248", type: "item", item: { count: 1, id: "numismatics:andesite_depositor" }, count: 1L }]
-			rewards: [{ id: "89C5738705AB1930", type: "xp", xp: 100 }]
+			tasks: [{ id: "634D3C7DECDA3248", type: "item", item: { count: 1, id: "numismatics:andesite_depositor" }, count: 1L }]
+			rewards: [{ id: "09C5738705AB1930", type: "xp", xp: 100 }]
 		}
 		{
 			id: "555CE33F5E25482D"

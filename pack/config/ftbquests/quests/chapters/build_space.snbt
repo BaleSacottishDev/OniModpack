@@ -4,27 +4,27 @@
 	filename: "build_space"
 	group: "57690735B767071A"
 	icon: { count: 1, id: "creatingspace:rocket_engine" }
-	id: "CD25D39E420AE536"
+	id: "4D25D39E420AE536"
 	order_index: 15
 	quest_links: [ ]
 	quests: [
 		{
-			id: "D3BFAFC713D28D59"
+			id: "53BFAFC713D28D59"
 			icon: { count: 1, id: "creatingspace:rocket_engineer_table" }
 			x: 0.0d
 			y: 0.0d
 			shape: "gear"
 			dependencies: []
-			tasks: [{ id: "AE5B50730340309E", type: "item", item: { count: 1, id: "creatingspace:rocket_engineer_table" }, count: 1L }]
-			rewards: [{ id: "17ADF757BF7680CD", type: "xp", xp: 300 }, { id: "A0B96EF9487DF633", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			tasks: [{ id: "2E5B50730340309E", type: "item", item: { count: 1, id: "creatingspace:rocket_engineer_table" }, count: 1L }]
+			rewards: [{ id: "17ADF757BF7680CD", type: "xp", xp: 300 }, { id: "20B96EF9487DF633", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "29356A176605D27C"
 			icon: { count: 1, id: "creatingspace:air_liquefier" }
 			x: 2.0d
 			y: -1.0d
-			dependencies: ["D3BFAFC713D28D59"]
-			tasks: [{ id: "CE920D8059249F78", type: "item", item: { count: 1, id: "creatingspace:air_liquefier" }, count: 1L }, { id: "65AD87B0B23865A5", type: "checkmark" }]
+			dependencies: ["53BFAFC713D28D59"]
+			tasks: [{ id: "4E920D8059249F78", type: "item", item: { count: 1, id: "creatingspace:air_liquefier" }, count: 1L }, { id: "65AD87B0B23865A5", type: "checkmark" }]
 			rewards: [{ id: "0FE223F71F672937", type: "xp", xp: 300 }, { id: "1546F94B1AD8E738", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
@@ -32,7 +32,7 @@
 			icon: { count: 1, id: "creatingspace:mechanical_electrolyzer" }
 			x: 2.0d
 			y: 1.0d
-			dependencies: ["D3BFAFC713D28D59"]
+			dependencies: ["53BFAFC713D28D59"]
 			tasks: [{ id: "15650E6049BCB7C5", type: "item", item: { count: 1, id: "creatingspace:mechanical_electrolyzer" }, count: 1L }, { id: "0483E4D2CA31AB25", type: "checkmark" }]
 			rewards: [{ id: "6BA09FDD230E9465", type: "xp", xp: 300 }, { id: "0E932771D306FE49", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
@@ -43,16 +43,16 @@
 			y: 0.0d
 			dependencies: ["29356A176605D27C", "7986ADA75F8823CA"]
 			tasks: [{ id: "5FAD0BD360C3029C", type: "item", item: { count: 1, id: "creatingspace:rocket_engine" }, count: 1L }]
-			rewards: [{ id: "106C10A59E3EC252", type: "xp", xp: 400 }, { id: "D745505AA5D12409", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
+			rewards: [{ id: "106C10A59E3EC252", type: "xp", xp: 400 }, { id: "5745505AA5D12409", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "18D739E181D6FC22"
 			icon: { count: 1, id: "creatingspace:basic_spacesuit_helmet" }
 			x: 2.0d
 			y: 3.0d
-			dependencies: ["D3BFAFC713D28D59"]
+			dependencies: ["53BFAFC713D28D59"]
 			tasks: [{ id: "05DE86F0DAA6162A", type: "item", item: { count: 1, id: "creatingspace:basic_spacesuit_helmet" }, count: 1L }, { id: "2A2AB6E4D13F1DD6", type: "item", item: { count: 1, id: "creatingspace:basic_spacesuit_leggings" }, count: 1L }, { id: "1404FA855650F0AA", type: "item", item: { count: 1, id: "creatingspace:basic_spacesuit_boots" }, count: 1L }, { id: "166865E9B6B22B52", type: "item", item: { count: 1, id: "creatingspace:copper_oxygen_backtank" }, count: 1L }]
-			rewards: [{ id: "C7A112F1E379D350", type: "xp", xp: 300 }, { id: "D50D94EA108197DF", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+			rewards: [{ id: "47A112F1E379D350", type: "xp", xp: 300 }, { id: "550D94EA108197DF", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "082658E2395D56EF"
@@ -61,7 +61,7 @@
 			y: 1.0d
 			dependencies: ["52BA5FFAF748FFD9", "18D739E181D6FC22"]
 			tasks: [{ id: "705DEFFC11C6861C", type: "item", item: { count: 1, id: "creatingspace:rocket_controls" }, count: 1L }]
-			rewards: [{ id: "527B5B66E1C32B86", type: "xp", xp: 400 }, { id: "B1C5FD0E9B6091D4", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
+			rewards: [{ id: "527B5B66E1C32B86", type: "xp", xp: 400 }, { id: "31C5FD0E9B6091D4", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
 		}
 		{
 			id: "700FCCB82BAC8ABF"
@@ -69,54 +69,54 @@
 			x: 8.0d
 			y: 1.0d
 			dependencies: ["082658E2395D56EF"]
-			tasks: [{ id: "E98453F6F5AC391A", type: "dimension", dimension: "creatingspace:earth_orbit" }]
-			rewards: [{ id: "A7832BEF70997ADC", type: "xp_levels", xp_levels: 10 }, { id: "184D2D90B62C8978", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+			tasks: [{ id: "698453F6F5AC391A", type: "dimension", dimension: "creatingspace:earth_orbit" }]
+			rewards: [{ id: "27832BEF70997ADC", type: "xp_levels", xp_levels: 10 }, { id: "184D2D90B62C8978", type: "item", item: { count: 2, id: "numismatics:cog" } }]
 		}
 		{
-			id: "C404DC330E82A677"
+			id: "4404DC330E82A677"
 			icon: { count: 1, id: "creatingspace:moon_regolith" }
 			x: 10.0d
 			y: 0.0d
 			dependencies: ["700FCCB82BAC8ABF"]
-			tasks: [{ id: "5B074405800D2254", type: "dimension", dimension: "creatingspace:the_moon" }, { id: "F1882FD8446CE6B9", type: "item", item: { count: 1, id: "creatingspace:moon_regolith" }, count: 16L }]
+			tasks: [{ id: "5B074405800D2254", type: "dimension", dimension: "creatingspace:the_moon" }, { id: "71882FD8446CE6B9", type: "item", item: { count: 1, id: "creatingspace:moon_regolith" }, count: 16L }]
 			rewards: [{ id: "58CF487EFA085296", type: "xp_levels", xp_levels: 15 }, { id: "2DFEE4B32CB8C8D3", type: "item", item: { count: 3, id: "numismatics:cog" } }]
 		}
 		{
-			id: "D201519C91414C8A"
+			id: "5201519C91414C8A"
 			icon: { count: 1, id: "creatingspace:oxygen_sealer" }
 			x: 12.0d
 			y: -1.0d
-			dependencies: ["C404DC330E82A677"]
-			tasks: [{ id: "89EB2246BAD023D4", type: "item", item: { count: 1, id: "creatingspace:oxygen_sealer" }, count: 1L }, { id: "B2D6D52B7A80ED9A", type: "checkmark" }]
-			rewards: [{ id: "FBB7F60452F70534", type: "xp", xp: 500 }, { id: "27FF37C24DD23256", type: "item", item: { count: 5, id: "numismatics:bevel" } }]
+			dependencies: ["4404DC330E82A677"]
+			tasks: [{ id: "09EB2246BAD023D4", type: "item", item: { count: 1, id: "creatingspace:oxygen_sealer" }, count: 1L }, { id: "32D6D52B7A80ED9A", type: "checkmark" }]
+			rewards: [{ id: "7BB7F60452F70534", type: "xp", xp: 500 }, { id: "27FF37C24DD23256", type: "item", item: { count: 5, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "A7BF89C1FB19508A"
+			id: "27BF89C1FB19508A"
 			icon: { count: 1, id: "creatingspace:advanced_spacesuit_helmet" }
 			x: 12.0d
 			y: 1.0d
-			dependencies: ["C404DC330E82A677"]
+			dependencies: ["4404DC330E82A677"]
 			tasks: [{ id: "0C7307C2DDB1ECEF", type: "item", item: { count: 1, id: "creatingspace:advanced_spacesuit_helmet" }, count: 1L }]
 			rewards: [{ id: "7B2CD9A8AF4B564F", type: "xp", xp: 400 }, { id: "1C5EA194C2CDB979", type: "item", item: { count: 4, id: "numismatics:bevel" } }]
 		}
 		{
-			id: "DED55CF48EF04F4C"
+			id: "5ED55CF48EF04F4C"
 			icon: { count: 1, id: "creatingspace:mars_regolith" }
 			x: 14.0d
 			y: 0.0d
-			dependencies: ["A7BF89C1FB19508A", "D201519C91414C8A"]
-			tasks: [{ id: "1EB852C69E2726AE", type: "dimension", dimension: "creatingspace:mars" }, { id: "E0A1A2E7A723BF87", type: "item", item: { count: 1, id: "creatingspace:mars_regolith" }, count: 16L }]
-			rewards: [{ id: "D341C1DC3050F614", type: "xp_levels", xp_levels: 20 }, { id: "80755793B39439D2", type: "item", item: { count: 4, id: "numismatics:cog" } }]
+			dependencies: ["27BF89C1FB19508A", "5201519C91414C8A"]
+			tasks: [{ id: "1EB852C69E2726AE", type: "dimension", dimension: "creatingspace:mars" }, { id: "60A1A2E7A723BF87", type: "item", item: { count: 1, id: "creatingspace:mars_regolith" }, count: 16L }]
+			rewards: [{ id: "5341C1DC3050F614", type: "xp_levels", xp_levels: 20 }, { id: "00755793B39439D2", type: "item", item: { count: 4, id: "numismatics:cog" } }]
 		}
 		{
-			id: "9EF68F092A00FCF8"
+			id: "1EF68F092A00FCF8"
 			icon: { count: 1, id: "iceandfire:dragonsteel_fire_block" }
 			x: 16.0d
 			y: 0.0d
 			shape: "hexagon"
-			dependencies: ["DED55CF48EF04F4C"]
+			dependencies: ["5ED55CF48EF04F4C"]
 			tasks: [{ id: "68161275D5D8D016", type: "item", item: { count: 1, id: "minecolonies:colony_banner" }, count: 1L }, { id: "1DD56FF5949EB6BE", type: "checkmark" }]
-			rewards: [{ id: "1AB396208824FCCA", type: "xp_levels", xp_levels: 30 }, { id: "CE9FE788B713E50E", type: "item", item: { count: 6, id: "numismatics:cog" } }, { id: "FEEB1B1EC7F76357", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "85F39E454BF422E2", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
+			rewards: [{ id: "1AB396208824FCCA", type: "xp_levels", xp_levels: 30 }, { id: "4E9FE788B713E50E", type: "item", item: { count: 6, id: "numismatics:cog" } }, { id: "7EEB1B1EC7F76357", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "05F39E454BF422E2", type: "command", command: "execute as {p} run function dragonfall:blessing_point_1", permission_level: 2, silent: true, feedback_message: "+1 Blessing skill point" }]
 		}
 	]
 }

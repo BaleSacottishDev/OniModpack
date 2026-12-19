@@ -5,7 +5,7 @@
 // If FTB Quests cannot be read for any reason the portal is allowed (fail open), never a hard lock.
 const DF_LOCKS = {
  "minecells:*": [
-  "F31616C872A6B8BE",
+  "731616C872A6B8BE",
   "Act 1: The Wanderer | Iron armor",
   "Gate: Mine Cells"
  ],
@@ -25,7 +25,7 @@ const DF_LOCKS = {
   "Gate: The Abyss I"
  ],
  "aether:the_aether": [
-  "9B53E2983150677D",
+  "1B53E2983150677D",
   "Act 3: The Deep Below | Diamond armor + Rare gear",
   "Master of the Deep"
  ],
@@ -40,7 +40,7 @@ const DF_LOCKS = {
   "Gate: NeoPasterDream"
  ],
  "minecraft:the_nether": [
-  "B90779FD8B55AFD7",
+  "390779FD8B55AFD7",
   "Act 4: Skies and Stars | Enchanted diamond armor + Epic gear",
   "Above the Clouds"
  ],
@@ -60,7 +60,7 @@ const DF_LOCKS = {
   "Before the End"
  ],
  "creatingspace:*": [
-  "B90779FD8B55AFD7",
+  "390779FD8B55AFD7",
   "Act 4: Skies and Stars | Enchanted diamond armor + Epic gear",
   "Above the Clouds"
  ]
