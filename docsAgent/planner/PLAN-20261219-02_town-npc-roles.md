@@ -171,3 +171,4 @@ NPC รวมเป็น 8 แบบ: เจ้าเมือง, พ่อค
 - ต้องตรวจในเกม: ค้าขายแต่ละ NPC, ของหายาก, ล็อกตาม Act, งานเจ้าเมือง (รับงาน นับ kill รับเงิน ส่งของ), เอนชานต์, จ้างทหาร (เข้า faction), ม้วนเวท/อัญมณีที่สุ่มจาก loot, ไม่มีหน่วยลาดตระเวน
 - รอบ 1 แก้ CI: server smoke test เคยบังคับให้ spawner ของหน่วยลาดตระเวน "on" แก้ `scripts/smoke-test-server.sh` ให้รับ on หรือ off (ยังตรวจว่าสคริปต์โหลดและปิด spawner ของ Recruits เอง) ตัวตรวจไอดีของร้านในแพ็กเต็มไม่เจอ `[Dragonfall] missing`
 
+- รอบ 2 (2026-12-19, kingdoms.61): QuestGate ล้างบิตบนของ quest id ให้ตรงกับ gen_quests.py ตั้งแต่เควส 0.18.1 (FTB Quests อ่าน id เป็น signed long) ก่อนหน้านี้ act3_done/act4_done/dragon_done หาไม่เจอจึงปลดล็อกตลอด

@@ -10,7 +10,7 @@ import java.util.Map;
 
 /**
  * Whether a player's FTB Quests team has finished a quest of the pack's quest book, by the quest key that
- * tools/gen_quests.py uses (its id is sha1("quest/" + key), first 16 hex digits). Read through reflection so the
+ * tools/gen_quests.py uses (its id is sha1("quest/" + key), first 16 hex digits with the top bit cleared). Read through reflection so the
  * add-on still runs without FTB Quests; then, or when the quest is not in the book, nothing is locked.
  */
 public final class QuestGate {
@@ -67,6 +67,7 @@ public final class QuestGate {
         try {
             byte[] h = MessageDigest.getInstance("SHA-1").digest(("quest/" + key).getBytes(StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
+            h[0] &= 0x7F; // FTB Quests parses ids as signed longs, so gen_quests.py clears the top bit (quest 0.18.1+)
             for (int i = 0; i < 8; i++) sb.append(String.format("%02X", h[i]));
             return sb.toString();
         } catch (Exception e) {
