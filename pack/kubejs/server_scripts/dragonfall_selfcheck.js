@@ -505,7 +505,6 @@ const DF_ITEMS = [
  "numismatics:vendor",
  "recruits:bowman_block",
  "recruits:crossbowman_block",
- "recruits:held_banner_item",
  "recruits:horseman_block",
  "recruits:nomad_block",
  "recruits:recruit_block",

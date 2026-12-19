@@ -69,7 +69,7 @@ CHAPTERS = [
   ('Command', 'บัญชาการ', [
     ('army_hire', None, 'Your First Squad', 'หมู่แรกของคุณ', 'Hire 5 recruits with emeralds, then press the checkmark', 'จ้างทหาร 5 นายด้วยมรกต แล้วกดเครื่องหมายถูก', 200),
     ('army_orders', None, 'Giving Orders', 'การออกคำสั่ง', 'Open the command screen and order your squad to follow you and to hold a position, then press the checkmark', 'เปิดหน้าจอสั่งการ สั่งให้หมู่ทหารตามคุณและตรึงตำแหน่ง แล้วกดเครื่องหมายถูก', 200),
-    ('army_banner', 'recruits:held_banner_item', 'Banner', 'ธงประจำกอง', 'Carry a banner so your soldiers know their company', 'ถือธงให้ทหารรู้ว่าอยู่กองไหน'),
+    ('army_banner', 'minecraft:white_banner', 'Banner', 'ธงประจำกอง', 'Craft a banner for your company: soldiers rally around their colours', 'คราฟต์ธงประจำกอง ทหารจะรวมพลใต้ธงของตัวเอง'),
     ('army_company', None, 'A Full Company', 'กองร้อย', 'Lead 15 recruits at once, feed and pay them, then press the checkmark', 'นำทหาร 15 นายพร้อมกัน ให้อาหารและค่าจ้าง แล้วกดเครื่องหมายถูก', 400)]),
   ('Currency', 'เงินตรา', [
     'coin',

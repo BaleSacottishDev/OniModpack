@@ -83,11 +83,11 @@
 		}
 		{
 			id: "E730A961556D1004"
-			icon: { count: 1, id: "recruits:held_banner_item" }
+			icon: { count: 1, id: "minecraft:white_banner" }
 			x: 5.0d
 			y: -0.8d
 			dependencies: ["5E83D51F17F5A516"]
-			tasks: [{ id: "045E0B7794E78514", type: "item", item: { count: 1, id: "recruits:held_banner_item" }, count: 1L }]
+			tasks: [{ id: "045E0B7794E78514", type: "item", item: { count: 1, id: "minecraft:white_banner" }, count: 1L }]
 			rewards: [{ id: "4E8DA68E7CE79DA7", type: "xp", xp: 100 }]
 		}
 		{
