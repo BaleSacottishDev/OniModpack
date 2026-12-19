@@ -35,3 +35,4 @@
 ## build log
 - kingdoms.57: เพิ่มแถว csv (group resourcepack-assets) → `pack/resourcepacks/minecells.pw.toml` (side client, ลิงก์ cdn.modrinth.com), sync-mods.sh ใช้ `--meta-folder resourcepacks`, build.sh ลบ metafile นี้ออกจาก cfpack ก่อน export, README มีวิธีใส่เองสำหรับ CurseForge app
 - ข้อ 7 (เช็ก ORIGINAL_ASSETS_FOUND ใน client-test.yml) ยังไม่ทำ เพราะเธรด NPC Kingdoms ขอให้งดแก้ไฟล์นั้นระหว่าง PLAN-20261219-02. จะ grep log ของ CI เองแทน
+- kingdoms.58: เปลี่ยนเป็น 2.0.4 (Xd8BLi8C) ตามไฟล์ที่ Sacottish ทดสอบมือแล้วใช้ได้
