@@ -4,6 +4,11 @@
 // The check reads FTB Quests progress directly, so old saves that already finished an act are unlocked.
 // If FTB Quests cannot be read for any reason the portal is allowed (fail open), never a hard lock.
 const DF_LOCKS = {
+ "minecells:*": [
+  "F31616C872A6B8BE",
+  "Act 1: The Wanderer | Iron armor",
+  "Gate: Mine Cells"
+ ],
  "undergarden:undergarden": [
   "1D882B6CD01005FE",
   "Act 2: Beasts of the Wild | Full iron or diamond armor",
@@ -14,25 +19,50 @@ const DF_LOCKS = {
   "Act 2: Beasts of the Wild | Full iron or diamond armor",
   "Tamer of the Wilds"
  ],
- "minecraft:the_nether": [
-  "9B53E2983150677D",
+ "theabyss:*": [
+  "4CF0D9DBEF70A741",
   "Act 3: The Deep Below | Diamond armor + Rare gear",
-  "Master of the Deep"
+  "Gate: The Abyss I"
  ],
  "aether:the_aether": [
   "9B53E2983150677D",
   "Act 3: The Deep Below | Diamond armor + Rare gear",
   "Master of the Deep"
  ],
- "creatingspace:*": [
+ "eternal_starlight:*": [
+  "390ECF1AFFF5F3BC",
+  "Act 4: Skies and Stars | Enchanted diamond armor + Epic gear",
+  "Gate: Eternal Starlight"
+ ],
+ "pasterdream:*": [
+  "0D99304D5B4554DE",
+  "Act 4: Skies and Stars | Enchanted diamond armor + Epic gear",
+  "Gate: NeoPasterDream"
+ ],
+ "minecraft:the_nether": [
   "B90779FD8B55AFD7",
-  "Act 4: Fire and Sky | Enchanted diamond or netherite + Epic gear",
-  "Between Heaven and Hell"
+  "Act 4: Skies and Stars | Enchanted diamond armor + Epic gear",
+  "Above the Clouds"
+ ],
+ "astral_dimension:*": [
+  "50849BBE95F58AF8",
+  "Act 5: The Burning Depths | Netherite armor + Epic gear",
+  "Gate: Astral Dimension I"
  ],
  "minecraft:the_end": [
+  "2F37310F89F957A2",
+  "Act 6: The Gathering Dark | Netherite or Ignitium + Mythic gear",
+  "Before the End"
+ ],
+ "remnant_bosses:*": [
+  "2F37310F89F957A2",
+  "Act 6: The Gathering Dark | Netherite or Ignitium + Mythic gear",
+  "Before the End"
+ ],
+ "creatingspace:*": [
   "B90779FD8B55AFD7",
-  "Act 4: Fire and Sky | Enchanted diamond or netherite + Epic gear",
-  "Between Heaven and Hell"
+  "Act 4: Skies and Stars | Enchanted diamond armor + Epic gear",
+  "Above the Clouds"
  ]
 }
 

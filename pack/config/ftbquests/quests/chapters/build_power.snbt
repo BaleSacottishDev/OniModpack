@@ -5,7 +5,7 @@
 	group: "57690735B767071A"
 	icon: { count: 1, id: "create_new_age:basic_motor" }
 	id: "D10E41AB3359F96F"
-	order_index: 12
+	order_index: 14
 	quest_links: [ ]
 	quests: [
 		{

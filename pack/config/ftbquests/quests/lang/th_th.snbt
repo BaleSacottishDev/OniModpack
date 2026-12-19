@@ -11,20 +11,22 @@
 	chapter.36BC07F1975DC0ED.title: "เวทมนตร์และคาถา"
 	chapter.3DD424E22B345CB4.chapter_subtitle: ["biome ของเกมและ Biomes O' Plenty"]
 	chapter.3DD424E22B345CB4.title: "นักสำรวจ biome: โลกปกติ"
-	chapter.4A8E2C35E49876BF.chapter_subtitle: ["บอสสุดท้าย: Cataclysm, End และเงาของตัวเอง"]
-	chapter.4A8E2C35E49876BF.title: "Act 5: วันสิ้นยุค | เนเธอไรต์หรือ Dragonsteel + ของระดับ Mythic"
+	chapter.4A8E2C35E49876BF.chapter_subtitle: ["Eclipsed Realm, Night Altar และ The End"]
+	chapter.4A8E2C35E49876BF.title: "Act 7: วันสิ้นยุค | ของที่ดีที่สุดในแผ่นดิน"
+	chapter.517C599C9E203AA8.chapter_subtitle: ["ภัยสุดท้ายของโลกปกติ และ Setback ของ Astral Dimension"]
+	chapter.517C599C9E203AA8.title: "Act 6: ความมืดก่อตัว | เนเธอไรต์หรือ Ignitium + ของระดับ Mythic"
 	chapter.72480A3D04D5EBF1.chapter_subtitle: ["หอเวท ถ้ำอสูร สุสาน และที่ซ่อนลัทธิ"]
 	chapter.72480A3D04D5EBF1.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร"
 	chapter.763EDF41F20C7088.chapter_subtitle: ["มอนสเตอร์กลางคืน ผีดิบ อิลเลเจอร์ และจอมเวทนอกรีต"]
 	chapter.763EDF41F20C7088.title: "สารานุกรมอสูร: สิ่งที่อยู่ในความมืด"
 	chapter.7BD000706BD2C91F.chapter_subtitle: ["Villager Recruits, เงินตรา และอาณาจักร NPC"]
 	chapter.7BD000706BD2C91F.title: "อาณาจักร: กองทัพและการปกครอง"
-	chapter.846D6C1B3CCE7BF3.chapter_subtitle: ["ล่าและส่งของซ้ำได้ ได้เหรียญตอบแทน"]
-	chapter.846D6C1B3CCE7BF3.title: "กระดานค่าหัว"
+	chapter.7FF1CBBC87CE106D.chapter_subtitle: ["Nether และครึ่งแรกของ Astral Dimension"]
+	chapter.7FF1CBBC87CE106D.title: "Act 5: ห้วงเพลิง | เกราะเนเธอไรต์ + ของระดับ Epic"
 	chapter.8601A18D09AB786B.chapter_subtitle: ["ดันเจี้ยน สุสาน ปราสาท และเมืองจากหลายมอด"]
 	chapter.8601A18D09AB786B.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม"
-	chapter.896AACF808585A26.chapter_subtitle: ["Aether เบื้องบน Nether เบื้องล่าง"]
-	chapter.896AACF808585A26.title: "Act 4: ไฟและฟ้า | เกราะเพชรลงมนตร์หรือเนเธอไรต์ + ของระดับ Epic"
+	chapter.896AACF808585A26.chapter_subtitle: ["Aether มิติ Starlight และ Dyedream"]
+	chapter.896AACF808585A26.title: "Act 4: ฟากฟ้าและดวงดาว | เกราะเพชรลงมนตร์ + ของระดับ Epic"
 	chapter.8CD9177649CD5313.chapter_subtitle: ["Nether, End, Aether, Undergarden และ Otherside"]
 	chapter.8CD9177649CD5313.title: "นักสำรวจ biome: โลกอื่น"
 	chapter.96A1C542CB785D23.chapter_subtitle: ["Ice and Fire: ปราบมังกรสามธาตุได้ทุกเมื่อที่พร้อม"]
@@ -33,8 +35,6 @@
 	chapter.AF43F8D5BC51992D.title: "Act 3: ใต้พิภพ | เกราะเพชร + ของระดับ Rare"
 	chapter.B6642F3DB9719C7A.chapter_subtitle: ["รังบอสบนโลก: ชนเผ่า เยติ หนอนทราย โจรสลัด และเรือผี"]
 	chapter.B6642F3DB9719C7A.title: "Act 2: อสูรแห่งพงไพร | เกราะเหล็กครบชุดหรือเกราะเพชร"
-	chapter.BA787643DDD6EB71.chapter_subtitle: ["ใช้เหรียญซื้อเสบียง ไอเทมชี้ทาง และของหายาก"]
-	chapter.BA787643DDD6EB71.title: "ตลาด"
 	chapter.BFAA4D006044AFAA.chapter_subtitle: ["Apotheosis: affix, Gem, แยกของ, reforge และ world tier"]
 	chapter.BFAA4D006044AFAA.title: "อุปกรณ์และของดรอป"
 	chapter.C4148E87696A0EFA.chapter_subtitle: ["อาวุธ ชุดเกราะ addon เวท เมด และสัตว์หุ่นยนต์"]
@@ -64,7 +64,6 @@
 	chapter_group.57690735B767071A.title: "สายสร้าง: อาณาจักรและเทคโนโลยี (ไม่บังคับ)"
 	chapter_group.76581968F62E459A.title: "สำรวจและสารานุกรมอสูร"
 	chapter_group.7AD2791A2D1C5F1D.title: "เลทเกม"
-	chapter_group.9CF4D28CC04FC46D.title: "ค่าหัวและตลาด"
 	chapter_group.D1C7157F1269A7DC.title: "เผ่า คลังอาวุธ และเวทมนตร์"
 	chapter_group.D6115F1708336AD8.title: "กลางเกม"
 	chapter_group.EAB742D3DEE8FE24.title: "ต้นเกม"
@@ -75,13 +74,16 @@
 	quest.00D7A5861128C921.quest_desc: ["หาแล้วเข้าไปข้างใน: Shiraz Palace (When Dungeons Arise) Explorer's Compass: ค้น \"shiraz_palace\""]
 	quest.00D7A5861128C921.title: "Shiraz Palace"
 	quest.010B4DE14E6F7518.quest_desc: ["ปราบ Supreme Bonescaller", "", "&6&lถัดไป: &rสุสานผีสิง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rBorn in Chaos: รออยู่บนยอดหอคอยมืด มอนสเตอร์ของ Born in Chaos ออกบ่อยขึ้นในคืนมืดด้วย", "&6&lวิธีสู้: &rมันเรียกโครงกระดูกออกมา ฆ่าตัวที่เรียกมาใกล้ตัวก่อน แล้วพุ่งเข้าหา Bonescaller", "&6&lเตรียม: &rชุดเหล็ก โล่ ธนู และอาหาร"]
-	quest.010B4DE14E6F7518.quest_subtitle: "บอส: Supreme Bonescaller"
+	quest.010B4DE14E6F7518.quest_subtitle: "บอส: Supreme Bonescaller | Act 1 | โลกปกติ"
 	quest.010B4DE14E6F7518.title: "ผู้เรียกกระดูก"
 	quest.0228C82F3742C4FF.quest_desc: ["ไปถึงเลเวลนักล่าสูงสุดแล้วรับตำแหน่ง Lord แรก (lord task ของ Vampirism) จากนั้นกดเครื่องหมายถูก"]
 	quest.0228C82F3742C4FF.quest_subtitle: "จบสายนักล่า"
 	quest.0228C82F3742C4FF.title: "นักล่าระดับปรมาจารย์"
 	quest.0274C1524719E1BA.quest_desc: ["ปราบ Cockatrice 3 ตัว (The Aether)"]
 	quest.0274C1524719E1BA.title: "Cockatrice"
+	quest.02B2C1F98CCD1437.quest_desc: ["Unusual End: Endstone Golem เฝ้าเกาะรอบนอกของ The End", "", "&6&lถัดไป: &rEnder Golem", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rเกาะรอบนอกของ The End ในโครงสร้างของ Unusual End"]
+	quest.02B2C1F98CCD1437.quest_subtitle: "บอส: Endstone Golem | Act 7 | The End"
+	quest.02B2C1F98CCD1437.title: "Endstone Golem"
 	quest.0371E0FE8AA27394.quest_desc: ["ทำ an Apple Pie (Farmer's Delight) "]
 	quest.0371E0FE8AA27394.title: "an Apple Pie"
 	quest.03BF6C628A31AF7F.quest_desc: ["ปรุงยาให้เมือง"]
@@ -94,7 +96,7 @@
 	quest.0474E8F828464B46.quest_desc: ["ทำเควสในบทนี้ให้ครบ 27 จาก 36 ข้อ"]
 	quest.0474E8F828464B46.quest_subtitle: "เป้าหมายสะสม"
 	quest.0474E8F828464B46.title: "อาหารและการเกษตร: 75%"
-	quest.052E7317C3D52D57.quest_desc: ["ใช้เข็มทิศหาดันเจี้ยน (YUNG's Better Dungeons, When Dungeons Arise หรือ Dungeons and Taverns)", "เคลียร์ให้หมดแล้วเก็บของในหีบ จากนั้นกดเครื่องหมายถูก", "", "&6&lถัดไป: &rอัศวินเหล็กใต้พิภพ"]
+	quest.052E7317C3D52D57.quest_desc: ["ใช้เข็มทิศหาดันเจี้ยน (YUNG's Better Dungeons, When Dungeons Arise หรือ Dungeons and Taverns)", "เคลียร์ให้หมดแล้วเก็บของในหีบ จากนั้นกดเครื่องหมายถูก", "", "&6&lถัดไป: &rBeheaded Knight"]
 	quest.052E7317C3D52D57.quest_subtitle: "เคลียร์ดันเจี้ยนแรก"
 	quest.052E7317C3D52D57.title: "บุกดันเจี้ยน"
 	quest.0615B4911EEC9675.quest_desc: ["หาแล้วเข้าไปข้างใน: Abandoned Temple (When Dungeons Arise) Explorer's Compass: ค้น \"abandoned_temple\""]
@@ -131,6 +133,9 @@
 	quest.0B04C895AF0F00BA.quest_desc: ["The Graveyard: สุสานและห้องเก็บศพเต็มไปด้วย Ghoul ปราบ Ghoul 5 ตัว", "", "&6&lถัดไป: &rมีตัวใหญ่กว่านั้น"]
 	quest.0B04C895AF0F00BA.quest_subtitle: "ล่า Ghoul 5 ตัว"
 	quest.0B04C895AF0F00BA.title: "สุสานผีสิง"
+	quest.0B4B54CCDCCA76C2.quest_desc: ["Eternal Starlight: Permafrost เป็นบอสเสริมที่ถูกแช่แข็งอยู่ใน Golem Forge", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rภายใน Golem Forge"]
+	quest.0B4B54CCDCCA76C2.quest_subtitle: "บอสไม่บังคับ: Permafrost | Act 4 | Eternal Starlight"
+	quest.0B4B54CCDCCA76C2.title: "Permafrost"
 	quest.0B59F365F297B210.quest_desc: ["หาแล้วเข้าไปข้างใน: Coliseum (When Dungeons Arise) Explorer's Compass: ค้น \"coliseum\""]
 	quest.0B59F365F297B210.title: "Coliseum"
 	quest.0BE973CF8FA4F642.quest_desc: ["ไปเยือน biome Ice Spikes (Minecraft) ใช้ Nature's Compass หาได้"]
@@ -146,13 +151,16 @@
 	quest.0D053F0E9A9B2822.title: "Deep Frozen Ocean"
 	quest.0D3EB6EBCAD0CFA2.quest_desc: ["จารึก scroll เวทลงในสมุดเวท (Iron's Spells)"]
 	quest.0D3EB6EBCAD0CFA2.title: "Inscription Table"
+	quest.0D99304D5B4554DE.quest_desc: ["โลกของ NeoPasterDream ถูกผนึกไว้จนกว่าจะถึงขั้นนี้ กดเครื่องหมายถูกเพื่อเปิด", "", "ทำตามคู่มือของมอดเพื่อไปยังโลก Dyedream ระหว่างทางเจอ Black Beetle Mother ส่วนบอสจริงคือ Touch of Aaroncos", "", "&6&lถัดไป: &rBlack Beetle Mother"]
+	quest.0D99304D5B4554DE.quest_subtitle: "เปิดโลก Dyedream"
+	quest.0D99304D5B4554DE.title: "ประตู: NeoPasterDream"
 	quest.0DA7A99433B3D9E2.quest_desc: ["โลหะที่แข็งแกร่งที่สุดในแผ่นดิน"]
 	quest.0DA7A99433B3D9E2.quest_subtitle: "โลหะที่แข็งที่สุด"
 	quest.0DA7A99433B3D9E2.title: "Dragonsteel น้ำแข็ง"
 	quest.0DD8A4A7D62E518B.quest_desc: ["ทำ a Shepherd's Pie (Farmer's Delight) "]
 	quest.0DD8A4A7D62E518B.title: "a Shepherd's Pie"
-	quest.0DDA1F9E0613FD02.quest_desc: ["สัตว์โบราณแห่งดินแดนหิมะ หรือมันจะเป็นญาติห่าง ๆ ของมังกรน้ำแข็ง?", "", "&6&lถัดไป: &rSirok หนอนทราย", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rbiome หิมะ: อสูรสีขาวตัวใหญ่ มักหลับอยู่ข้าง Ice Crystal Explorer's Compass: ค้น \"frostmaw\"", "&6&lวิธีสู้: &rฝึกหลบการพุ่งชนและลมหายใจน้ำแข็งก่อน แล้วตีหลังมันพุ่งเสร็จ อย่ายืนหน้ามัน", "&6&lเตรียม: &rโล่ ธนู ชุดเพชร รางวัล: Ice Crystal"]
-	quest.0DDA1F9E0613FD02.quest_subtitle: "บอส: Frostmaw"
+	quest.0DDA1F9E0613FD02.quest_desc: ["สัตว์โบราณแห่งดินแดนหิมะ หรือมันจะเป็นญาติห่าง ๆ ของมังกรน้ำแข็ง?", "", "&6&lถัดไป: &rSkor มนุษย์หิมะ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rbiome หิมะ: อสูรสีขาวตัวใหญ่ มักหลับอยู่ข้าง Ice Crystal Explorer's Compass: ค้น \"frostmaw\"", "&6&lวิธีสู้: &rฝึกหลบการพุ่งชนและลมหายใจน้ำแข็งก่อน แล้วตีหลังมันพุ่งเสร็จ อย่ายืนหน้ามัน", "&6&lเตรียม: &rโล่ ธนู ชุดเพชร รางวัล: Ice Crystal"]
+	quest.0DDA1F9E0613FD02.quest_subtitle: "บอส: Frostmaw | Act 2 | โลกปกติ"
 	quest.0DDA1F9E0613FD02.title: "Frostmaw อสูรน้ำแข็ง"
 	quest.0E4ADBF35EE39C9F.quest_desc: ["Illager (Illager Invasion) คือศัตรูหลักบนบก มีทั้ง Firecaller, Necromancer และ Sorcerer", "ปราบ Marauder 5 ตัว"]
 	quest.0E4ADBF35EE39C9F.quest_subtitle: "ล่า Marauder 5 ตัว"
@@ -201,11 +209,17 @@
 	quest.13582F9B92A8CA25.title: "แท่นบูชาแรงบันดาลใจ"
 	quest.13BD30EBF985FFB5.quest_desc: ["หาแล้วเข้าไปข้างใน: Undead Pirate Ship (When Dungeons Arise) Explorer's Compass: ค้น \"undead_pirate_ship\""]
 	quest.13BD30EBF985FFB5.title: "Undead Pirate Ship"
+	quest.13E4E3E0679387B7.quest_desc: ["Remnants: ปลุก Hollow Sovereign ใน Hollow Citadel และชิงมงกุฎของเขา", "", "&6&lถัดไป: &rกลับสู่ The Abyss", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rHollow Citadel ใน Eclipsed Realm", "&6&lเริ่มสู้: &rวาง Ancient Pedestal สี่อันห่างจาก Ancient Altar 3 บล็อก พร้อมของบูชา สมุด Boss Hunts บอกว่าใช้อะไร"]
+	quest.13E4E3E0679387B7.quest_subtitle: "บอส: Hollow Sovereign | Act 7 | Eclipsed Realm"
+	quest.13E4E3E0679387B7.title: "Hollow Sovereign"
 	quest.1463455586458B35.quest_desc: ["Neo Origins ให้เผ่า Class และพร สกิลของเผ่าใช้ปุ่ม Z, X, C และ Y", "กด K เพื่อเปิดต้นสกิล แต้มได้จากการเล่นตามสายพรและจากเควสใหญ่"]
 	quest.1463455586458B35.quest_subtitle: "ตัวละครของคุณ"
 	quest.1463455586458B35.title: "เผ่า Class พร และสกิล"
 	quest.14F8DA961288CDC6.quest_desc: ["ปราบ Vampire Hunter 3 ตัว (Vampirism)"]
 	quest.14F8DA961288CDC6.title: "Vampire Hunter"
+	quest.1536C3850757D4B1.quest_desc: ["Setback: ส่ง Void Giant สู่ความสงบ เป็นการจบ Astral Dimension", "", "&6&lถัดไป: &rก่อนวันสิ้นยุค", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCrystal Pool ใน Setback ใส่ Astral Amulet ลงใน Final Crystal"]
+	quest.1536C3850757D4B1.quest_subtitle: "บอส: Void Giant | Act 6 | Astral Dimension"
+	quest.1536C3850757D4B1.title: "Astral Dimension II: Void Giant"
 	quest.155B6C9932804389.quest_desc: ["ทำเควสในบทนี้ให้ครบ 9 จาก 35 ข้อ"]
 	quest.155B6C9932804389.quest_subtitle: "เป้าหมายสะสม"
 	quest.155B6C9932804389.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร: 25%"
@@ -218,14 +232,17 @@
 	quest.17462DAC67F34659.quest_desc: ["จ้างทหาร 5 นายด้วยมรกต แล้วกดเครื่องหมายถูก"]
 	quest.17462DAC67F34659.quest_subtitle: "บัญชาการ"
 	quest.17462DAC67F34659.title: "หมู่แรกของคุณ"
-	quest.1753F379A445F45A.quest_desc: ["ปราบ Ignis แล้วนำ Ignitium Ingot กลับมา", "", "&6&lถัดไป: &rระหว่างสวรรค์กับนรก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rBurning Arena ใน Nether Wastes &aโยน Eye of Flame (รางวัลเควส \"สองโลก\")&r", "&6&lวิธีสู้: &rโล่ของเขากันการโจมตีด้านหน้า: &aตีลูกไฟสีฟ้า Abyss Fireball สะท้อนกลับใส่เขา 3 ครั้ง&r (ฟันด้วยดาบ) เพื่อทำลายโล่ การโจมตีของเขาเผาเกราะ อย่ายืนแลกดาเมจ", "&6&lเตรียม: &rยา Fire Resistance โล่ ชุด Netherite golden apple"]
-	quest.1753F379A445F45A.quest_subtitle: "บอส: Ignis"
+	quest.1753F379A445F45A.quest_desc: ["ปราบ Ignis แล้วนำ Ignitium Ingot กลับมา", "", "&6&lถัดไป: &rประตู: Astral Dimension I", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rBurning Arena ใน Nether Wastes &aโยน Eye of Flame (รางวัลเควส \"สองโลก\")&r", "&6&lวิธีสู้: &rโล่ของเขากันการโจมตีด้านหน้า: &aตีลูกไฟสีฟ้า Abyss Fireball สะท้อนกลับใส่เขา 3 ครั้ง&r (ฟันด้วยดาบ) เพื่อทำลายโล่ การโจมตีของเขาเผาเกราะ อย่ายืนแลกดาเมจ", "&6&lเตรียม: &rยา Fire Resistance โล่ ชุด Netherite golden apple"]
+	quest.1753F379A445F45A.quest_subtitle: "บอส: Ignis | Act 5 | Nether"
 	quest.1753F379A445F45A.title: "Ignis อัศวินเปลวไฟ"
 	quest.177686281D574CEA.quest_desc: ["Archie's Dinosaurs: ไดโนเสาร์ที่กลายพันธุ์ตาม biome (Sculk, Coral, Lush, Obsidian, Chorus) เก็บอำพันชิ้นแรก", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r"]
 	quest.177686281D574CEA.quest_subtitle: "เริ่มสายไดโนเสาร์"
 	quest.177686281D574CEA.title: "อำพันยุคดึกดำบรรพ์"
 	quest.17BD0A3A4086015B.quest_desc: ["ถอด Gem ออกจากอุปกรณ์โดยไม่แตก"]
 	quest.17BD0A3A4086015B.title: "Sigil of Withdrawal"
+	quest.17C5E1C3A1D8AC25.quest_desc: ["Eternal Starlight: Starlight Golem ให้พลังแก่ Golem Forge", "", "&6&lถัดไป: &rLunar Monstrosity", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rGolem Forge ในมิติ Starlight Explorer's Compass: ค้นคำว่า \"golem forge\"", "&6&lการสู้: &rทำลายบล็อกพลังงานที่เลี้ยงมันก่อน แล้วค่อยโจมตี"]
+	quest.17C5E1C3A1D8AC25.quest_subtitle: "บอส: Starlight Golem | Act 4 | Eternal Starlight"
+	quest.17C5E1C3A1D8AC25.title: "Starlight Golem"
 	quest.180219582FEEA39A.quest_desc: ["ชิ้นส่วนของเครื่องกำเนิดไฟฟ้าขั้นสูง"]
 	quest.180219582FEEA39A.quest_subtitle: "Layered Magnet"
 	quest.180219582FEEA39A.title: "แม่เหล็กไฟฟ้า"
@@ -242,8 +259,11 @@
 	quest.19420340C06252B5.title: "สารานุกรมอสูร: หลังประตูมิติ: 75%"
 	quest.197D7547C259D1AD.quest_desc: ["สมุดเวทธรรมดาที่ดีที่สุด (Iron's Spells)"]
 	quest.197D7547C259D1AD.title: "Ancient Codex"
+	quest.19E14E02087808A0.quest_desc: ["Astral Dimension: ปราบ Jailor (advancement \"Break Through\")", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAstral Dimension บอสเสริม"]
+	quest.19E14E02087808A0.quest_subtitle: "บอสไม่บังคับ: Jailor | Act 5 | Astral Dimension"
+	quest.19E14E02087808A0.title: "Jailor"
 	quest.19FCC425C75B9246.quest_desc: ["L_Ender's Cataclysm: ปราบ Ancient Remnant ในสุสานใต้ทราย", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และยากระดับท้ายเกม (450 HP): เก็บไว้ทีหลัง&r", "&6&lอยู่ที่: &rCursed Pyramid ในทะเลทราย ฝังอยู่ครึ่งหนึ่ง &aโยน Eye of Desert (รางวัลเควส \"ลงสู่เบื้องลึก\")&r มันลอยไปทางพีระมิดและไม่หาย", "&6&lเริ่ม: &rใช้แปรงปัด Suspicious Sand ข้างในเพื่อหา Necklace of the Desert แล้วยื่นให้ Remnant ที่หลับอยู่", "&6&lวิธีสู้: &rเมื่อเกจโกรธเต็ม มันจะมึน: จังหวะนั้นยิงธนู", "&6&lเตรียม: &rชุด Netherite หรือ Mythril ธนู แปรง ยารักษา"]
-	quest.19FCC425C75B9246.quest_subtitle: "บอสไม่บังคับ: Ancient Remnant"
+	quest.19FCC425C75B9246.quest_subtitle: "บอสไม่บังคับ: Ancient Remnant | Act 3 | โลกปกติ"
 	quest.19FCC425C75B9246.title: "Ancient Remnant แห่งทะเลทราย"
 	quest.1ABFCA55FFB35504.quest_desc: ["ปราบ Draugr 3 ตัว (L_Ender's Cataclysm)"]
 	quest.1ABFCA55FFB35504.title: "Draugr"
@@ -269,11 +289,8 @@
 	quest.1D114BDDA49199F3.quest_desc: ["ทำ Black Mushroom Soup (Vampire's Delight) "]
 	quest.1D114BDDA49199F3.title: "Black Mushroom Soup"
 	quest.1D1FE3C275CE390C.quest_desc: ["ปราบ Forgotten Guardian แห่ง Catacombs", "", "&6&lถัดไป: &rVoid Blossom", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rใน Catacombs ของ Undergarden Explorer's Compass (ใช้ที่นั่นได้): ค้น \"catacombs\"", "&6&lวิธีสู้: &rช้าแต่ตีแรง: ตีแล้วถอย อย่ายืนนิ่งหน้ามัน", "&6&lเตรียม: &rชุดเพชรหรือ Mythril ยารักษา"]
-	quest.1D1FE3C275CE390C.quest_subtitle: "บอส: Forgotten Guardian"
+	quest.1D1FE3C275CE390C.quest_subtitle: "บอส: Forgotten Guardian | Act 3 | Undergarden"
 	quest.1D1FE3C275CE390C.title: "ผู้พิทักษ์ที่ถูกลืม"
-	quest.1D33C5DFC6F1D566.quest_desc: ["ราคา: 4 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.1D33C5DFC6F1D566.quest_subtitle: "ราคา 4 Cog"
-	quest.1D33C5DFC6F1D566.title: "Orb of Origin (เปลี่ยนเผ่า)"
 	quest.1D882B6CD01005FE.quest_desc: ["ปราบอสูรใหญ่แห่งโลก: Umvuthi, Frostmaw, Sandworm และ Kraken", "", "&6&lถัดไป: &rลงสู่เบื้องลึก"]
 	quest.1D882B6CD01005FE.quest_subtitle: "จบ Act 2"
 	quest.1D882B6CD01005FE.title: "ผู้สยบพงไพร"
@@ -291,22 +308,31 @@
 	quest.1EEC17B5EED20F51.quest_desc: ["ทำเควสในบทนี้ให้ครบ 35 จาก 35 ข้อ"]
 	quest.1EEC17B5EED20F51.quest_subtitle: "เป้าหมายสะสม"
 	quest.1EEC17B5EED20F51.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร: 100%"
-	quest.1FFD07019AE2307A.quest_desc: ["ฆ่า Decaying Zombie 15 ตัว (Born in Chaos)", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.1FFD07019AE2307A.quest_subtitle: "ทำซ้ำได้"
-	quest.1FFD07019AE2307A.title: "ค่าหัว: ราตรีแห่งความโกลาหล"
+	quest.1F564EB8ABEFE4EE.quest_desc: ["Cataclysm: Spellbooks: Remnant ที่เก่าแก่ยิ่งกว่า", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rดูคู่มือของ Cataclysm: Spellbooks แข็งกว่า Ancient Remnant มาก กลับมาพร้อมของปลายเกม"]
+	quest.1F564EB8ABEFE4EE.quest_subtitle: "บอสไม่บังคับ: Ancient Ancient Remnant | Act 3 | โลกปกติ"
+	quest.1F564EB8ABEFE4EE.title: "Ancient Ancient Remnant"
 	quest.2046FA76B21477D2.quest_desc: ["Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยงเอง"]
 	quest.2046FA76B21477D2.quest_subtitle: "เตาหลอมมังกร"
 	quest.2046FA76B21477D2.title: "Dragonforge น้ำแข็ง"
 	quest.20A760E2DD1A4144.quest_desc: ["ไปเยือน biome Rainforest (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.20A760E2DD1A4144.title: "Rainforest"
+	quest.20FC1AF385562F2A.quest_desc: ["Iron's Spells: ราชาผู้ล่วงลับหลับอยู่บนบัลลังก์ใน Catacombs ปลุกเขาแล้วส่งกลับสู่ความสงบ", "", "&6&lถัดไป: &rประตู: Mine Cells", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCatacombs สุสานใต้ดินของ Iron's Spells Explorer's Compass: ค้นคำว่า \"catacombs\"", "&6&lเริ่มสู้: &rคลิกขวาที่ศพบนบัลลังก์", "&6&lการสู้: &rมีสองช่วง เขาใช้เวทเลือดและน้ำแข็ง ขยับตลอดและตีขัดจังหวะ"]
+	quest.20FC1AF385562F2A.quest_subtitle: "บอส: The Dead King | Act 1 | โลกปกติ"
+	quest.20FC1AF385562F2A.title: "The Dead King"
 	quest.2115153D791E1263.quest_desc: ["ทำ Backtank แล้วอัปเกรดเป็น Jetpack (Create Jetpack)"]
 	quest.2115153D791E1263.quest_subtitle: "Backtank สู่ Jetpack"
 	quest.2115153D791E1263.title: "Jetpack"
+	quest.2125A99FAD0308C0.quest_desc: ["ถึงเวลากลับไป ใช้ Void Shards จาก Void Visage เปิดทางสู่ Setback แล้วเข้าไป", "วัสดุที่นั่นดีกว่าเนเธอไรต์ อัปเกรดของก่อนเจอบอสทั้งสาม", "", "&6&lถัดไป: &rAstral Dimension II: Tower of Malice"]
+	quest.2125A99FAD0308C0.quest_subtitle: "Astral Dimension II: เข้าสู่ Setback"
+	quest.2125A99FAD0308C0.title: "กลับสู่ Astral Dimension"
 	quest.218BD6E07C5015B4.quest_desc: ["ดึงดูดผู้คนใหม่ ๆ เข้าสู่อาณาจักร"]
 	quest.218BD6E07C5015B4.quest_subtitle: "Tavern"
 	quest.218BD6E07C5015B4.title: "โรงเตี๊ยม"
+	quest.21FF946010B5B2F4.quest_desc: ["Bumblezone: ทำสาย Queen's Desire ของ Bee Queen ให้ครบ (รวมการฆ่า Ender Dragon ขณะใส่ชุดเกราะผึ้ง) แล้วผ่านอีเวนต์ทั้งหกของ Sempiternal Sanctum", "กดเครื่องหมายถูกเมื่อครบทั้งหก", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rBumblezone: ปา Ender Pearl ใส่รังผึ้งเพื่อเข้า Honey Compass จาก Bee Queen ชี้ไปยัง Sanctum แต่ละแห่ง"]
+	quest.21FF946010B5B2F4.quest_subtitle: "บอสไม่บังคับ: Sempiternal Sanctum | Act 7 | Bumblezone"
+	quest.21FF946010B5B2F4.title: "The Bumblezone II: Sempiternal Sanctum"
 	quest.222804AE70E1D205.quest_desc: ["Aquamirae: หาเขาวงกตน้ำแข็งในมหาสมุทรเยือกแข็งแล้วปราบกัปตันผี", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ&r", "&6&lอยู่ที่: &rIce Maze ของ Aquamirae (มหาสมุทรเยือกแข็ง) Explorer's Compass: ค้น \"ice_maze\"", "&6&lเริ่ม: &rหา Shell Horn จาก Frozen Pirate Ship ในเขาวงกต แล้วเป่าในเขาวงกตใกล้น้ำเปิด", "&6&lวิธีสู้: &r&cระยะประชิดเท่านั้น&r: ธนูและตรีศูลไม่ได้ผล ดาบธรรมดาทำดาเมจแค่ 20% (ใช้ดาบของ Aquamirae) Smite ได้ผล เมื่อเลือดต่ำกว่า 20 นางจะฟื้นเลือด: ปา Splash Potion of Weakness", "&6&lเตรียม: &rโล่ golden apple ยา Splash Potion of Weakness"]
-	quest.222804AE70E1D205.quest_subtitle: "บอสไม่บังคับ: Captain Cornelia"
+	quest.222804AE70E1D205.quest_subtitle: "บอสไม่บังคับ: Captain Cornelia | Act 2 | โลกปกติ"
 	quest.222804AE70E1D205.title: "วิญญาณกัปตัน Cornelia"
 	quest.2232F17EEFE24AB6.quest_desc: ["ปราบ Skeleton Thrasher 3 ตัว (Born in Chaos)"]
 	quest.2232F17EEFE24AB6.title: "Skeleton Thrasher"
@@ -323,9 +349,12 @@
 	quest.257E507F44E63FCD.title: "Sentry"
 	quest.25B1DBEE3EF19B55.quest_desc: ["ปราบ Provoker 3 ตัว (Illager Invasion)"]
 	quest.25B1DBEE3EF19B55.title: "Provoker"
-	quest.267B21CA8B6C67A6.quest_desc: ["บอสซุ่มอยู่ในทุก biome ล่าตามลำดับไหนก็ได้", "", "&6&lถัดไป: &rชนเผ่าสวมหน้ากากแห่งทุ่งหญ้า", "{@pagebreak}", "&6&lAct 2: คู่มือบอส&r", "&eต้องผ่านเพื่อจบ Act:&r Umvuthi, Frostmaw, Sandworm และ Kraken (รวมหน้ากาก Umvuthana, Skor the Yeti และโจรสลัดที่นำไปสู่บอสเหล่านี้)", "&7ไม่บังคับ:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother และไดโนเสาร์", "", "&6&lลำดับที่แนะนำ&r", "1. Umvuthi (หลังได้หน้ากาก Umvuthana)  2. Skor the Yeti แล้วต่อด้วย Frostmaw  3. Sirok the Sandworm  4. โจรสลัด แล้วปิดท้ายด้วย Kraken (500 HP ยากสุด)  เควสเปิดตามลำดับนี้", "", "&6&lอุปกรณ์&r", "ชุดเพชร (หรือชุดอัศวินของ Epic Knights), โล่, ธนูกับลูกธนูเยอะ ๆ, golden apple, ยา Water Breathing สำหรับ Kraken", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Soul Star 4 อัน โยนหนึ่งอันเพื่อหาหอคอยของ Night Lich"]
+	quest.267B21CA8B6C67A6.quest_desc: ["บอสซุ่มอยู่ในทุก biome Act นี้พาไปเยือนรังของพวกมันทีละแห่ง", "", "&6&lถัดไป: &rOvergrown Colossus", "{@pagebreak}", "&6&lAct 2: คู่มือบอส&r", "&eเส้นหลัก ขั้น T3 ถึง T4:&r 1. Overgrown Colossus  2. Umvuthi  3. Frostbitten Golem  4. Frostmaw  5. Skor, the Yeti  6. Dune Sentinel  7. Sirok, the Sandworm  8. Nerakyss, the Kraken", "&7ไม่บังคับ:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother, Hydra, The Rift Weaver, Tongbi, the Sculptor", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุดเพชร (หรือชุดอัศวินของ Epic Knights), โล่, ธนูกับลูกธนูเยอะ ๆ, golden apple, ยา Water Breathing สำหรับ Kraken", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Soul Star 4 อัน โยนหนึ่งอันเพื่อหาหอคอยของ Night Lich"]
 	quest.267B21CA8B6C67A6.quest_subtitle: "เริ่ม Act 2"
 	quest.267B21CA8B6C67A6.title: "พ้นถนนออกไป"
+	quest.26B0F4733C53446E.quest_desc: ["Legendary Monsters: Withered Abomination สิงอยู่ใน Soul Fortress Remains", "", "&6&lถัดไป: &rHelvar อัศวินแห่งยมโลก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rSoul Fortress Remains ใน Nether Explorer's Compass: ค้นคำว่า \"soul fortress\"", "&6&lการสู้: &rติดสถานะ Wither เตรียมนมและ Golden Apple"]
+	quest.26B0F4733C53446E.quest_subtitle: "บอส: Withered Abomination | Act 5 | Nether"
+	quest.26B0F4733C53446E.title: "Withered Abomination"
 	quest.26BCD976E1851397.quest_desc: ["หาแล้วเข้าไปข้างใน: Bunker (Dungeons and Taverns) Explorer's Compass: ค้น \"bunker\""]
 	quest.26BCD976E1851397.title: "Bunker"
 	quest.27363CBC40622735.quest_desc: ["หาแล้วเข้าไปข้างใน: Piglin Donjon (Dungeons and Taverns) Explorer's Compass: ค้น \"piglin_donjon\""]
@@ -341,7 +370,7 @@
 	quest.2812499B9BF87B55.quest_desc: ["เวทห้วงลึกจาก Leviathan (Cataclysm: Spellbooks)"]
 	quest.2812499B9BF87B55.title: "Book o' R'lyeh"
 	quest.2855F38929606A2C.quest_desc: ["ปราบ Scylla", "", "&6&lถัดไป: &rMaledictus วิญญาณต้องสาป", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rAcropolis ลอยสูงเหนือมหาสมุทรอุ่น &aโยน Eye of Storm (รางวัลเควส \"การล่าครั้งสุดท้าย\")&r", "&6&lเริ่ม: &rเคลียร์ทหารเฝ้า แล้วคลิกขวาที่นางกลางวิหาร", "&6&lวิธีสู้: &rสายฟ้าของนางไม่สนโล่และเกราะ (Protection ยังช่วย) เคลื่อนที่ตลอด", "&6&lเตรียม: &rชุด Protection IV ยา Slow Falling golden apple"]
-	quest.2855F38929606A2C.quest_subtitle: "บอส: Scylla"
+	quest.2855F38929606A2C.quest_subtitle: "บอส: Scylla | Act 6 | โลกปกติ"
 	quest.2855F38929606A2C.title: "Scylla ราชินีแห่งพายุ"
 	quest.288731F813402C3B.quest_desc: ["ทำปืนลูกโม่ (Revolver)"]
 	quest.288731F813402C3B.quest_subtitle: "Revolver"
@@ -373,13 +402,16 @@
 	quest.2B400E705D98B198.quest_subtitle: "ชาวเมือง"
 	quest.2B400E705D98B198.title: "โรงเรียน"
 	quest.2B88553CBD0A66AD.quest_desc: ["ปราบ Netherite Monstrosity ใน Soul Black Smith", "", "&6&lถัดไป: &rGauntlet", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rSoul Forge (blackstone) ใน Nether &aโยน Eye of Monstrous (รางวัลเควส \"สองโลก\")&r", "&6&lเริ่ม: &rมันหลับในโพรงลาวาและตื่นเมื่อเราเข้าใกล้", "&6&lวิธีสู้: &r600 HP มันฟื้นเลือดด้วยการดูดลาวารอบตัว: ล่อมันออกห่างลาวา เลือดน้อยแล้วจะคลั่ง", "&6&lเตรียม: &rยา Fire Resistance (เยอะ ๆ) ชุดเพชรหรือ Netherite"]
-	quest.2B88553CBD0A66AD.quest_subtitle: "บอส: Netherite Monstrosity"
+	quest.2B88553CBD0A66AD.quest_subtitle: "บอส: Netherite Monstrosity | Act 5 | Nether"
 	quest.2B88553CBD0A66AD.title: "Netherite Monstrosity"
 	quest.2BA69B7A3CA67C38.quest_desc: ["ปราบ Dread Thrall 5 ตัว (Ice and Fire)"]
 	quest.2BA69B7A3CA67C38.title: "Dread Thrall"
 	quest.2BAE90ECDB216027.quest_desc: ["มังกรสายฟ้ามักทำรังในbadlands และ savanna", "เวทของ Iron's Spells ชุดเกราะดี ๆ และธนูแรง ๆ ช่วยได้มาก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rมังกรสายฟ้าทำรังใน badlands และ savanna", "&6&lวิธีสู้: &rเคลื่อนที่ตลอดและหลบให้พ้นแนวสายตาตอนมันพ่น", "&6&lเตรียม: &rธนู golden apple ชุดดี ๆ"]
 	quest.2BAE90ECDB216027.quest_subtitle: "บอส: มังกรสายฟ้า"
 	quest.2BAE90ECDB216027.title: "ล่ามังกรสายฟ้า"
+	quest.2CC37CC2D865902C.quest_desc: ["Setback: ปราบ Anomal (advancement \"Unleash It\")", "", "&6&lถัดไป: &rAstral Dimension II: Void Giant", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rSetback"]
+	quest.2CC37CC2D865902C.quest_subtitle: "บอส: Anomal | Act 6 | Astral Dimension"
+	quest.2CC37CC2D865902C.title: "Astral Dimension II: Anomal"
 	quest.2D14F9C71D3A6ABF.quest_desc: ["ติดปืนใหญ่ของ Create Big Cannons บนเรือเหาะ แล้วกดเครื่องหมายถูก"]
 	quest.2D14F9C71D3A6ABF.quest_subtitle: "Create Big Cannons"
 	quest.2D14F9C71D3A6ABF.title: "ปืนใหญ่ประจำเรือ"
@@ -410,6 +442,9 @@
 	quest.2EEED96AA7FB2FB2.quest_desc: ["มังกรครองท้องฟ้าเกือบทั่วโลก พร้อมเมื่อไหร่ก็ถึงเวลาทวงคืน", "ล่ามังกรสามธาตุแล้วตี Dragonsteel", "{@pagebreak}", "&6&lคู่มือล่ามังกร&r", "การล่ามังกรไม่บังคับและเปิดตั้งแต่เริ่มเกม มังกรเกิดเกือบทั่วโลก พร้อมเมื่อไหร่ก็ล่าได้เลย", "มังกรเด็ก (stage 1-2) ง่ายกว่าตัวโตมาก มังกรธาตุที่ถูกต้องตัวไหนก็นับในเควสล่าได้", "Nature's Compass หา biome ที่ใช่: ทะเลทราย (ไฟ), ดินแดนหิมะ (น้ำแข็ง), badlands และ savanna (สายฟ้า)", "Dragonsteel ทำใน Dragonforge ที่ใช้ลมหายใจของมังกร (ดู JEI และ Bestiary) มังกรที่เลี้ยงเองช่วยได้มาก ขโมยไข่จากรังมาเลี้ยงตั้งแต่เนิ่น ๆ", "", "&6&lอุปกรณ์&r", "ชุด Netherite หรือ Dragonbone, ธนูหรือหน้าไม้ดี ๆ, ยา Fire Resistance สำหรับมังกรไฟ, golden apple"]
 	quest.2EEED96AA7FB2FB2.quest_subtitle: "ไม่บังคับ ทำได้ทุกเมื่อ"
 	quest.2EEED96AA7FB2FB2.title: "ฤดูล่ามังกร"
+	quest.2F37310F89F957A2.quest_desc: ["ภัยใหญ่ของโลกปกติล้มหมดแล้ว และ Astral Dimension สงบลง The End และ Eclipsed Realm เปิดแล้ว กดเครื่องหมายถูก", "", "&6&lถัดไป: &rวันสิ้นยุค"]
+	quest.2F37310F89F957A2.quest_subtitle: "จบ Act 6"
+	quest.2F37310F89F957A2.title: "ก่อนวันสิ้นยุค"
 	quest.2F9708DC1FF85DAA.quest_desc: ["ปราบ Zephyr 3 ตัว (The Aether)"]
 	quest.2F9708DC1FF85DAA.title: "Zephyr"
 	quest.2FC00491A37BDAE5.quest_desc: ["ปราบ Hydra (Ice and Fire)"]
@@ -426,11 +461,14 @@
 	quest.319B8AB813C9FD45.quest_desc: ["อัปเกรดศาลากลางเป็นระดับ 5 แล้วกดเครื่องหมายถูก", "ศาลากลางที่ใหญ่ขึ้นทำให้อาคารอื่นทุกหลังอัปเกรดได้สูงขึ้น"]
 	quest.319B8AB813C9FD45.quest_subtitle: "ศาลากลาง"
 	quest.319B8AB813C9FD45.title: "ศาลากลางระดับ 5"
-	quest.31AC44E59BC59924.quest_desc: ["หมู่บ้านคนแคระที่ล่มสลายถูกปกครองโดยราชาอันเดด ส่งเขาไปสู่สุคติ", "", "&6&lถัดไป: &rUndergarden", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rหมู่บ้านคนแคระร้าง (อันเดด) ลึกใต้ดิน", "&6&lวิธีสู้: &rเขาเรียกทหารโครงกระดูกและแข็งแกร่งขึ้นหลังเรียก: ฆ่าทหารให้ไว กระโดดข้ามหรือถอยหนีคลื่นกระแทกพื้น", "&6&lเตรียม: &rชุด Mythril หรือเพชร อาวุธที่มี Smite"]
-	quest.31AC44E59BC59924.quest_subtitle: "บอส: Skeleton Dwarf King"
+	quest.31AC44E59BC59924.quest_desc: ["หมู่บ้านคนแคระที่ล่มสลายถูกปกครองโดยราชาอันเดด ส่งเขาไปสู่สุคติ", "", "&6&lถัดไป: &rPossessed Paladin", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rหมู่บ้านคนแคระร้าง (อันเดด) ลึกใต้ดิน", "&6&lวิธีสู้: &rเขาเรียกทหารโครงกระดูกและแข็งแกร่งขึ้นหลังเรียก: ฆ่าทหารให้ไว กระโดดข้ามหรือถอยหนีคลื่นกระแทกพื้น", "&6&lเตรียม: &rชุด Mythril หรือเพชร อาวุธที่มี Smite"]
+	quest.31AC44E59BC59924.quest_subtitle: "บอส: Skeleton Dwarf King | Act 3 | โลกปกติ"
 	quest.31AC44E59BC59924.title: "ราชาคนแคระโครงกระดูก"
 	quest.324D9245C90E5840.quest_desc: ["หาแล้วเข้าไปข้างใน: Fort (Medieval Buildings) Explorer's Compass: ค้น \"fort\""]
 	quest.324D9245C90E5840.title: "Fort"
+	quest.32D6CF9909558DA3.quest_desc: ["Archie's Dinosaurs: Sculksaur ออกล่าใน Deep Dark", "", "&6&lถัดไป: &rความเงียบ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rไบโอม Deep Dark ใกล้ sculk", "&6&lการสู้: &rย่องเพื่อเลือกจุดเริ่มสู้ ได้วัสดุทำเกราะ Sculksaur"]
+	quest.32D6CF9909558DA3.quest_subtitle: "บอส: Sculksaur | Act 3 | โลกปกติ"
+	quest.32D6CF9909558DA3.title: "Sculksaur"
 	quest.32DD39E3A150FF1E.quest_desc: ["ปราบ Acolyte 3 ตัว (The Graveyard)"]
 	quest.32DD39E3A150FF1E.title: "Acolyte"
 	quest.32F514DEC612EA68.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 36 ข้อ"]
@@ -448,12 +486,9 @@
 	quest.34710DDEB68E44C8.title: "Lightning Rune"
 	quest.349A9FE0DC6FB21B.quest_desc: ["หาแล้วเข้าไปข้างใน: Blood Cultist Hut (Discerning the Eldritch) Explorer's Compass: ค้น \"blood_cultist_hut\""]
 	quest.349A9FE0DC6FB21B.title: "Blood Cultist Hut"
-	quest.349B358030A2F3F5.quest_desc: ["&6Act&r ทั้งห้าคือเส้นเรื่องหลัก บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า ส่วนการล่ามังกรไม่บังคับและทำได้ทุกเมื่อ", "บทเสริม (ค่าหัว ตลาด เผ่า คลังอาวุธ สำรวจ สายสร้าง) ไม่บังคับ และให้รางวัลระหว่างทาง", "ทุกเควสมีคำอธิบายสั้น ๆ ใต้ชื่อ เควสที่มีหน้าสองจะมีคู่มือ พลิกหน้าด้วยลูกศรด้านล่าง", "ตั้งภาษาเกมเป็นภาษาไทยเพื่ออ่านเควสเป็นภาษาไทย"]
+	quest.349B358030A2F3F5.quest_desc: ["&6Act&r ทั้งเจ็ดคือเส้นเรื่องหลัก บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า บอสที่ฆ่าไปก่อนยังนับเมื่อถึงคิว ส่วนการล่ามังกรไม่บังคับและทำได้ทุกเมื่อ", "บทเสริม (เผ่า คลังอาวุธ สำรวจ สายสร้าง) ไม่บังคับ และให้รางวัลระหว่างทาง", "ทุกเควสมีคำอธิบายสั้น ๆ ใต้ชื่อ เควสที่มีหน้าสองจะมีคู่มือ พลิกหน้าด้วยลูกศรด้านล่าง", "ตั้งภาษาเกมเป็นภาษาไทยเพื่ออ่านเควสเป็นภาษาไทย"]
 	quest.349B358030A2F3F5.quest_subtitle: "สมุดเควส"
 	quest.349B358030A2F3F5.title: "วิธีใช้สมุดเล่มนี้"
-	quest.34A749474A842202.quest_desc: ["ฆ่า Pillager 15 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.34A749474A842202.quest_subtitle: "ทำซ้ำได้"
-	quest.34A749474A842202.title: "ค่าหัว: Pillager"
 	quest.34E2BFC44284541A.quest_desc: ["ปราบ Great White Shark (Naturalist)"]
 	quest.34E2BFC44284541A.title: "Great White Shark"
 	quest.3602200220FD091B.quest_desc: ["จอมเวทประจำราชสำนักคนแรกของอาณาจักรถือกำเนิด"]
@@ -474,19 +509,25 @@
 	quest.37DF02855689D3C1.title: "Mechanical Press"
 	quest.37E7C54378F3B284.quest_desc: ["ไปเยือน biome Bayou (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.37E7C54378F3B284.title: "Bayou"
+	quest.382B5D3CEA64F27A.quest_desc: ["Ice and Fire: งูหลายหัวอาศัยในถ้ำกลางบึง หัวของมันงอกใหม่ได้", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rHydra Cave ในบึง Explorer's Compass: ค้นคำว่า \"hydra\"", "&6&lการสู้: &rไฟหยุดการงอกของหัว ใช้ดาบ Fire Aspect หรือลูกธนูไฟ"]
+	quest.382B5D3CEA64F27A.quest_subtitle: "บอสไม่บังคับ: Hydra | Act 2 | โลกปกติ"
+	quest.382B5D3CEA64F27A.title: "Hydra"
 	quest.386D95828773E615.quest_desc: ["ประตูป้องกันสำหรับกำแพงเมือง"]
 	quest.386D95828773E615.quest_subtitle: "ป้องกัน"
 	quest.386D95828773E615.title: "ประตูเมือง"
 	quest.38D7950BC846244B.quest_desc: ["หาแล้วเข้าไปข้างใน: Ship (Medieval Buildings) Explorer's Compass: ค้น \"ship\""]
 	quest.38D7950BC846244B.title: "Ship"
+	quest.390ECF1AFFF5F3BC.quest_desc: ["มิติ Starlight ถูกผนึกไว้จนกว่าจะถึงขั้นนี้ กดเครื่องหมายถูกเพื่อเปิด", "", "ใช้ Orb of Prophecy ที่ได้จาก The Gatekeeper กับกรอบพอร์ทัลที่ Portal Ruins", "มิตินี้จบใน Act นี้ทั้งหมด: Starlight Golem แล้วต่อด้วย Lunar Monstrosity", "", "&6&lถัดไป: &rStarlight Golem"]
+	quest.390ECF1AFFF5F3BC.quest_subtitle: "เปิดมิติ Starlight"
+	quest.390ECF1AFFF5F3BC.title: "ประตู: Eternal Starlight"
 	quest.3999B923FEFD2274.quest_desc: ["หาแล้วเข้าไปข้างใน: Spider Dungeon (YUNG's Better Dungeons) Explorer's Compass: ค้น \"spider_dungeon\""]
 	quest.3999B923FEFD2274.title: "Spider Dungeon"
-	quest.39BAC3FFA4969C88.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.39BAC3FFA4969C88.quest_subtitle: "ราคา 1 Cog"
-	quest.39BAC3FFA4969C88.title: "Golden Apple"
-	quest.3AB709CBFC164331.quest_desc: ["มังกรครองฟ้า อาณาจักรเก่าล่มสลาย และมอนสเตอร์ออกอาละวาดทั่วแผ่นดิน", "", "เรื่องของคุณคือการผจญภัย: บุกดันเจี้ยน มิติอื่น และรังอสูร แล้วปราบบอสที่ครองพวกมัน", "", "สายสร้างไม่บังคับและเปิดตั้งแต่เริ่มเกม: บทอาณาจักร (MineColonies, ทหาร) กับบทเทคโนโลยี (Create, เรือเหาะ, ไฟฟ้า, อวกาศ) ไม่ขึ้นต่อกัน", "", "กดเครื่องหมายถูกเพื่อเริ่ม", "", "&6&lถัดไป: &rเลือกเผ่าพันธุ์", "{@pagebreak}", "&6&lคู่มือบอส&r", "", "เควสบอสทุกข้อมี &eคู่มือบอส&r อยู่หน้าที่สอง: บอสอยู่ที่ไหน เริ่มสู้ยังไง ต้องระวังอะไร และควรเตรียมอะไรไป กดลูกศรด้านล่างเพื่อพลิกหน้า", "", "&6&lวิธีหาบอส&r", "&aExplorer's Compass&r (ได้จากรางวัลด้านล่าง): เปิดแล้วพิมพ์ชื่อโครงสร้างในช่องค้นหา เช่น \"yeti\" หรือ \"sandworm\" เข็มจะชี้ไปที่อันใกล้ที่สุด", "&aNature's Compass&r (ได้จากรางวัลด้านล่าง): หา biome ใช้หารังมังกรได้ดี", "เควสเปิดของแต่ละ Act ยังให้ไอเทมชี้ทางด้วย (Cataclysm Eye, Soul Star, Void Lily) โยน Eye แบบเดียวกับ Eye of Ender แล้วมันจะลอยไปทางบอส และไม่หายไป", "", "&6&lเคล็ดลับทั่วไป&r", "บอสหลายตัวไม่ฟื้นเลือดเมื่อเราเดินหนี ถอยไปรักษาตัวแล้วกลับมาสู้ต่อได้ คู่มือจะเตือนไว้ถ้าบอสตัวไหนฟื้นเลือด", "บอสที่ไม่บังคับมีเขียนไว้ในคู่มือ ถ้าสู้ยากเกินไปข้ามไปก่อน แล้วค่อยกลับมาตอนอุปกรณ์ดีขึ้น"]
+	quest.3AB709CBFC164331.quest_desc: ["มังกรครองฟ้า อาณาจักรเก่าล่มสลาย และมอนสเตอร์ออกอาละวาดทั่วแผ่นดิน", "", "เรื่องของคุณคือการผจญภัย: บุกดันเจี้ยน มิติอื่น และรังอสูร แล้วปราบบอสที่ครองพวกมัน", "", "สายสร้างไม่บังคับและเปิดตั้งแต่เริ่มเกม: บทอาณาจักร (MineColonies, ทหาร) กับบทเทคโนโลยี (Create, เรือเหาะ, ไฟฟ้า, อวกาศ) ไม่ขึ้นต่อกัน", "", "กดเครื่องหมายถูกเพื่อเริ่ม", "", "&6&lถัดไป: &rเลือกเผ่าพันธุ์", "{@pagebreak}", "&6&lคู่มือบอส&r", "", "เควสบอสทุกข้อมี &eคู่มือบอส&r อยู่หน้าที่สอง: บอสอยู่ที่ไหน เริ่มสู้ยังไง ต้องระวังอะไร และควรเตรียมอะไรไป กดลูกศรด้านล่างเพื่อพลิกหน้า", "", "&6&lวิธีหาบอส&r", "&aExplorer's Compass&r (ได้จากรางวัลด้านล่าง): เปิดแล้วพิมพ์ชื่อโครงสร้างในช่องค้นหา เช่น \"yeti\" หรือ \"sandworm\" เข็มจะชี้ไปที่อันใกล้ที่สุด", "&aNature's Compass&r (ได้จากรางวัลด้านล่าง): หา biome ใช้หารังมังกรได้ดี", "เควสเปิดของแต่ละ Act ยังให้ไอเทมชี้ทางด้วย (Cataclysm Eye, Soul Star, Void Lily) โยน Eye แบบเดียวกับ Eye of Ender แล้วมันจะลอยไปทางบอส และไม่หายไป", "", "&6&lเคล็ดลับทั่วไป&r", "บอสหลายตัวไม่ฟื้นเลือดเมื่อเราเดินหนี ถอยไปรักษาตัวแล้วกลับมาสู้ต่อได้ คู่มือจะเตือนไว้ถ้าบอสตัวไหนฟื้นเลือด", "บอสที่ไม่บังคับมีเขียนไว้ในคู่มือ ถ้าสู้ยากเกินไปข้ามไปก่อน แล้วค่อยกลับมาตอนอุปกรณ์ดีขึ้น", "บอสที่ฆ่าไปก่อนเควสเปิดยังนับ เควสจะผ่านเองเมื่อถึงคิวของมัน"]
 	quest.3AB709CBFC164331.quest_subtitle: "เริ่มต้นการผจญภัย"
 	quest.3AB709CBFC164331.title: "ยินดีต้อนรับสู่อาณาจักรมังกรเหล็ก"
+	quest.3BBBB8506A8EF5CE.quest_desc: ["Eternal Starlight: ดอกไม้ยักษ์แห่ง Cursed Garden บอสตัวสุดท้ายของมิติ Starlight", "", "&6&lถัดไป: &rประตู: NeoPasterDream", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCursed Garden ในมิติ Starlight Explorer's Compass: ค้นคำว่า \"cursed garden\"", "&6&lการสู้: &rลมหายใจพิษและหนาม เตรียมนมและรักษาระยะ"]
+	quest.3BBBB8506A8EF5CE.quest_subtitle: "บอส: Lunar Monstrosity | Act 4 | Eternal Starlight"
+	quest.3BBBB8506A8EF5CE.title: "Lunar Monstrosity"
 	quest.3C3AF58C956E7EEE.quest_desc: ["โรงงานใหญ่ต้องใช้ไอน้ำ"]
 	quest.3C3AF58C956E7EEE.quest_subtitle: "Steam Engine"
 	quest.3C3AF58C956E7EEE.title: "พลังไอน้ำ"
@@ -494,18 +535,15 @@
 	quest.3C49415F9D974FAA.title: "Ender Paella"
 	quest.3DB87559C5DC6886.quest_desc: ["ปราบ Cockatrice (Ice and Fire)"]
 	quest.3DB87559C5DC6886.title: "Cockatrice"
-	quest.3DE3B45DC713F4E9.quest_desc: ["ส่งกระดูก 32 ชิ้น", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.3DE3B45DC713F4E9.quest_subtitle: "ทำซ้ำได้"
-	quest.3DE3B45DC713F4E9.title: "ส่งของ: กระดูก"
+	quest.3DE30B8213E9F4B6.quest_desc: ["คุณผ่าน Nether และครึ่งแรกของ Astral Dimension มาแล้ว กดเครื่องหมายถูกเพื่อไปต่อ", "", "&6&lถัดไป: &rความมืดก่อตัว"]
+	quest.3DE30B8213E9F4B6.quest_subtitle: "จบ Act 5"
+	quest.3DE30B8213E9F4B6.title: "ผ่านกองเพลิง"
 	quest.3DE4F15A463C24C8.quest_desc: ["หาแล้วเข้าไปข้างใน: Giant Mushroom (When Dungeons Arise) Explorer's Compass: ค้น \"giant_mushroom\""]
 	quest.3DE4F15A463C24C8.title: "Giant Mushroom"
 	quest.3DEB311D0596DC87.quest_desc: ["ไปเยือน biome Soul Sand Valley (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.3DEB311D0596DC87.title: "Soul Sand Valley"
 	quest.3E3F10C743ED7BDC.quest_desc: ["หาแล้วเข้าไปข้างใน: Fishing Hut (When Dungeons Arise) Explorer's Compass: ค้น \"fishing_hut\""]
 	quest.3E3F10C743ED7BDC.title: "Fishing Hut"
-	quest.3E63241A8DC34DA5.quest_desc: ["ฆ่า Marauder 10 ตัว (Illager Invasion)", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.3E63241A8DC34DA5.quest_subtitle: "ทำซ้ำได้"
-	quest.3E63241A8DC34DA5.title: "ค่าหัว: Marauder"
 	quest.3E7801C23AA6B81A.quest_desc: ["ได้จาก Archevoker (Iron's Spells)"]
 	quest.3E7801C23AA6B81A.title: "Grimoire of Evokation"
 	quest.3EC5770FC80999FE.quest_desc: ["ทำเควสในบทนี้ให้ครบ 9 จาก 36 ข้อ"]
@@ -513,6 +551,9 @@
 	quest.3EC5770FC80999FE.title: "อาหารและการเกษตร: 25%"
 	quest.3F2E8BB64B783CBC.quest_desc: ["ไปเยือน biome Jungle (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.3F2E8BB64B783CBC.title: "Jungle"
+	quest.3FACEF0C7FA7F653.quest_desc: ["บอสตัวสุดท้ายของ The Abyss คราฟต์ Eye of Abyss จาก Elder Eye, Roka Horn และ Crystal Hand จุด Night Altar แล้วปราบ Nightblade", "เป็นการจบ The Abyss", "", "&6&lถัดไป: &rEnder Dragon", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rNight Altar ใน The Abyss", "&6&lการสู้: &rแข็งกว่าบอสอาณาเขตทั้งสามมาก เขาแยกร่างและปล่อยหนามเต็มพื้น"]
+	quest.3FACEF0C7FA7F653.quest_subtitle: "บอส: Nightblade | Act 7 | The Abyss"
+	quest.3FACEF0C7FA7F653.title: "The Abyss II: Nightblade"
 	quest.4031B528B9507DC1.quest_desc: ["มือกล: วางบล็อกและใช้ไอเท็มแทนคุณ"]
 	quest.4031B528B9507DC1.quest_subtitle: "แปรรูป"
 	quest.4031B528B9507DC1.title: "Deployer"
@@ -521,26 +562,20 @@
 	quest.403A08F1F6F2D4D5.title: "Stock Ticker"
 	quest.40AF63AFCAB70776.quest_desc: ["อัปเกรดสมุดเวทและฝังเวทลงในอาวุธ (Iron's Spells)"]
 	quest.40AF63AFCAB70776.title: "Arcane Anvil"
-	quest.40C5411DD43080D0.quest_desc: ["ฆ่า Shulker 5 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.40C5411DD43080D0.quest_subtitle: "ทำซ้ำได้"
-	quest.40C5411DD43080D0.title: "ค่าหัว: Shulker"
 	quest.40CABA46FDD80D34.quest_desc: ["ทำเควสในบทนี้ให้ครบ 9 จาก 35 ข้อ"]
 	quest.40CABA46FDD80D34.quest_subtitle: "เป้าหมายสะสม"
 	quest.40CABA46FDD80D34.title: "เวทมนตร์และคาถา: 25%"
-	quest.4102A3D5AB493014.quest_desc: ["ราคา: 2 Crown", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.4102A3D5AB493014.quest_subtitle: "ราคา 2 Crown"
-	quest.4102A3D5AB493014.title: "Enchanted Golden Apple"
 	quest.410EC6B910CB18CE.quest_desc: ["Bosses'Rise: มีอะไรใหญ่มากเคลื่อนไหวใต้ผืนทราย", "", "&6&lถัดไป: &rกัปตันโจรสลัด", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rSandworm Nest ของ Bosses'Rise ในทะเลทราย Explorer's Compass: ค้น \"sandworm\"", "&6&lเริ่ม: &rจะมองไม่เห็นมัน: มันวนอยู่ใต้ทรายและโผล่ขึ้นมาหลังคำราม", "&6&lวิธีสู้: &r200 HP เคลื่อนที่ตลอดเมื่อทรายสั่น และตีตอนมันอยู่เหนือพื้น", "&6&lเตรียม: &rชุดเพชร ยารักษา golden apple"]
-	quest.410EC6B910CB18CE.quest_subtitle: "บอส: Sandworm"
+	quest.410EC6B910CB18CE.quest_subtitle: "บอส: Sirok, the Sandworm | Act 2 | โลกปกติ"
 	quest.410EC6B910CB18CE.title: "Sirok หนอนทราย"
 	quest.41281750D6ECE33D.quest_desc: ["ในโลกนี้แวมไพร์ทุกตัวคือแวมไพร์ของ Vampirism: เกิดเป็นแวมไพร์ด้วยการเลือกเผ่า Vampire หรือติดคำสาปทีหลัง", "นักล่าก็เช่นกัน: เลือกเผ่า Vampire Hunter เพื่อเริ่มเป็นนักล่าของ Vampirism หรือสาบานตนทีหลัง", "เลือก &lหนึ่ง&r ในสองสาย: ท่องราตรีในฐานะแวมไพร์ หรือล่าพวกมันในฐานะนักล่าแวมไพร์", "แวมไพร์ดื่มเลือดแทนการกิน ไหม้ในแดด และได้สกิลแรง ๆ แพ็กนี้ทำให้แวมไพร์ไม่กระหายน้ำ ไม่มีอุณหภูมิร่างกาย และไม่เสียสตามินา (Survive)", "&cเมื่อทำเควสแรกของสายหนึ่งแล้ว อีกสายจะถูกล็อก&r"]
 	quest.41281750D6ECE33D.quest_subtitle: "เลือกแวมไพร์หรือนักล่า"
 	quest.41281750D6ECE33D.title: "สายเลือดแห่งรัตติกาล"
 	quest.41375A74BBBDA7ED.quest_desc: ["ทำ a Cutting Board (Farmer's Delight) "]
 	quest.41375A74BBBDA7ED.title: "a Cutting Board"
-	quest.41452D0E0D28DCB1.quest_desc: ["เหลือเพียงภัยที่ยิ่งใหญ่ที่สุด แต่ละตัวเฝ้ารางวัลในตำนาน", "", "&6&lถัดไป: &rLord Pumpkinhead", "{@pagebreak}", "&6&lAct 5: คู่มือบอส&r", "&eบทสุดท้ายเป็นบอสเส้นเดียว:&r เควสถัดไปเปิดเมื่อปราบบอสตัวก่อนหน้าได้", "", "&6&lลำดับ&r", "1. Lord Pumpkinhead  2. Dark Doppelganger  3. Harbinger (ต้องใช้ Nether Star)  4. Leviathan  5. Scylla  6. Maledictus  7. Ender Dragon  8. Ender Guardian", "&7ไม่บังคับ:&r Obsidilith บนเกาะรอบนอกของ End", "ถ้าเล่นบนเซิร์ฟเวอร์ ชวนเพื่อนไปด้วย บอสสุดท้ายทุกตัวง่ายขึ้นเมื่อไปสองคน", "", "&6&lอุปกรณ์&r", "ชุด Dragonsteel, Ignitium หรือ Cursium, ธนูดี ๆ, ยา Slow Falling, Water Breathing, golden apple", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Eye of Mech, Abyss, Storm และ Void แต่ละอันลอยไปหาบอส Cataclysm ของมัน"]
-	quest.41452D0E0D28DCB1.quest_subtitle: "เริ่ม Act 5"
-	quest.41452D0E0D28DCB1.title: "การล่าครั้งสุดท้าย"
+	quest.41452D0E0D28DCB1.quest_desc: ["เหลือเพียงภัยที่ยิ่งใหญ่ที่สุดของโลกปกติ แต่ละตัวเฝ้ารางวัลในตำนาน", "", "&6&lถัดไป: &rLord Pumpkinhead", "{@pagebreak}", "&6&lAct 6: คู่มือบอส&r", "&eเส้นหลัก ขั้น T11 ถึง T12:&r 1. Lord Pumpkinhead  2. Dark Doppelganger  3. The Harbinger  4. The Leviathan  5. Scylla  6. Maledictus  7. Tower of Malice  8. Anomal  9. Void Giant", "&7ไม่บังคับ:&r Sir Pumpkinhead, The Ascended One, Invoker, Angel", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุด Netherite, Ignitium หรือ Cursium, ธนูดี ๆ, ยา Water Breathing, golden apple ถ้าเล่นบนเซิร์ฟเวอร์ ชวนเพื่อนไปด้วย", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Eye of Mech (Harbinger), Abyss (Leviathan), Storm (Scylla) และ Void (Ender Guardian ใน Act 7) แต่ละอันลอยไปหาบอส Cataclysm ของมัน"]
+	quest.41452D0E0D28DCB1.quest_subtitle: "เริ่ม Act 6"
+	quest.41452D0E0D28DCB1.title: "ความมืดก่อตัว"
 	quest.4150332DEA25DE33.quest_desc: ["หาแล้วเข้าไปข้างใน: Labyrinth (Illager Invasion) Explorer's Compass: ค้น \"labyrinth\""]
 	quest.4150332DEA25DE33.title: "Labyrinth"
 	quest.4198192B309F14B9.quest_desc: ["ทหารม้าเร็วสำหรับที่โล่ง"]
@@ -555,10 +590,10 @@
 	quest.42B7C65706BF5D82.title: "Cardan Shaft"
 	quest.42E770E3EC3697E2.quest_desc: ["ทำ a Monster Cake (Dungeons' Delight) "]
 	quest.42E770E3EC3697E2.title: "a Monster Cake"
-	quest.42F00694CAEE57A4.quest_desc: ["ท้าสู้หัวหน้าเผ่าแห่งดวงอาทิตย์", "", "&6&lถัดไป: &rSkor มนุษย์หิมะ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rบนบัลลังก์กลาง Umvuthana Grove", "&6&lวิธีสู้: &rเคลียร์นักรบของเขาก่อน หลบออกจากจุดแสงแดดบนพื้น (Sunstrike) เมื่อเขาชาร์จแสงใหญ่ (Supernova) ให้วิ่งหนีไกล ๆ", "&6&lเตรียม: &rยา Fire Resistance, ธนู, ชุดเหล็กหรือเพชร"]
-	quest.42F00694CAEE57A4.quest_subtitle: "บอส: Umvuthi"
+	quest.42F00694CAEE57A4.quest_desc: ["ท้าสู้หัวหน้าเผ่าแห่งดวงอาทิตย์", "", "&6&lถัดไป: &rFrostbitten Golem", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rบนบัลลังก์กลาง Umvuthana Grove", "&6&lวิธีสู้: &rเคลียร์นักรบของเขาก่อน หลบออกจากจุดแสงแดดบนพื้น (Sunstrike) เมื่อเขาชาร์จแสงใหญ่ (Supernova) ให้วิ่งหนีไกล ๆ", "&6&lเตรียม: &rยา Fire Resistance, ธนู, ชุดเหล็กหรือเพชร"]
+	quest.42F00694CAEE57A4.quest_subtitle: "บอส: Umvuthi | Act 2 | โลกปกติ"
 	quest.42F00694CAEE57A4.title: "หัวหน้าเผ่า Umvuthi"
-	quest.43E3726642E6E99C.quest_desc: ["มิติอื่นก็มี biome ของมันเอง ประตูมิติเปิดตามเส้นเรื่องหลัก (ดู Act 3 ถึง Act 5)", "Nature's Compass ใช้ได้ในทุกมิติ"]
+	quest.43E3726642E6E99C.quest_desc: ["มิติอื่นก็มี biome ของมันเอง ประตูมิติเปิดตามเส้นเรื่องหลัก (ดูหน้า โลกที่ถูกผนึก ในบทเริ่มต้น)", "Nature's Compass ใช้ได้ในทุกมิติ"]
 	quest.43E3726642E6E99C.quest_subtitle: "Nether, End, Aether, Undergarden และ Otherside"
 	quest.43E3726642E6E99C.title: "นักสำรวจ biome: โลกอื่น"
 	quest.43EBB633DE100C32.quest_desc: ["รวม Gem ชนิดเดียวกันให้คุณภาพสูงขึ้นที่ Gem Cutting Table"]
@@ -574,6 +609,9 @@
 	quest.447C7BEF59F7A2E8.title: "Augmenting Table"
 	quest.44C25113ABB2490C.quest_desc: ["ปราบ Koboleton 3 ตัว (L_Ender's Cataclysm)"]
 	quest.44C25113ABB2490C.title: "Koboleton"
+	quest.450AD4F2E33BD953.quest_desc: ["Astral Dimension: ทำลาย Void Visage และเก็บ Void Shards", "", "&eAstral Dimension ยังไม่จบ&r Void Shards ใช้เปิดมิติ Setback ที่มีบอสอีกสามตัว คุณจะกลับมาใน Act 6 (Astral Dimension II)", "", "&6&lถัดไป: &rผ่านกองเพลิง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAstral Dimension หลังจาก Void Titan"]
+	quest.450AD4F2E33BD953.quest_subtitle: "บอส: Void Visage | Act 5 | Astral Dimension"
+	quest.450AD4F2E33BD953.title: "Astral Dimension I: Void Visage"
 	quest.4527C6AB904C2250.quest_desc: ["ขายของให้ผู้เล่นอื่นแลกเหรียญ"]
 	quest.4527C6AB904C2250.quest_subtitle: "เงินตรา"
 	quest.4527C6AB904C2250.title: "ตู้ขายของ"
@@ -583,7 +621,7 @@
 	quest.4601C521BF73730F.quest_desc: ["ทำ a Keg (Brewin' and Chewin') "]
 	quest.4601C521BF73730F.title: "a Keg"
 	quest.4613D13D44C5FBDF.quest_desc: ["Aquamirae: มารดาแห่งเขาวงกตน้ำแข็ง", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และต้องดวง&r", "&6&lอยู่ที่: &rนางอาจโผล่มากับ Anglerfish ตอนว่ายผ่าน Ice Maze ไม่มีไอเทมเรียก: สำรวจเขาวงกตเยอะ ๆ เพื่อเพิ่มโอกาส", "&6&lวิธีสู้: &rสร้างแท่นหินเล็ก ๆ (นางทุบน้ำแข็งได้) ตีตอนนางโผล่ขึ้นจากน้ำ", "&6&lเตรียม: &rยา Water Breathing, golden apple"]
-	quest.4613D13D44C5FBDF.quest_subtitle: "บอสไม่บังคับ: Maze Mother"
+	quest.4613D13D44C5FBDF.quest_subtitle: "บอสไม่บังคับ: Maze Mother | Act 2 | โลกปกติ"
 	quest.4613D13D44C5FBDF.title: "มารดาแห่งเขาวงกต"
 	quest.462377D11A709C82.quest_desc: ["ชาวนา (Farmer) และร้านอาหาร (Cook)"]
 	quest.462377D11A709C82.quest_subtitle: "ชาวนาและร้านอาหาร"
@@ -594,8 +632,8 @@
 	quest.46A1849561981E8F.quest_desc: ["เปลี่ยนสิ่งก่อสร้างของคุณเป็นเรือที่เคลื่อนที่ได้จริง"]
 	quest.46A1849561981E8F.quest_subtitle: "ลอยตัว"
 	quest.46A1849561981E8F.title: "Physics Assembler"
-	quest.46C1F3FC7CDC478D.quest_desc: ["ปราบ Maledictus แล้วนำ Cursium Ingot กลับมา", "", "&6&lถัดไป: &rEnder Dragon", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับใน Act นี้ (420 HP ท้ายเกม) อยู่ในเส้นของ Act 5 จะทำตอนนั้นก็ได้&r", "&6&lอยู่ที่: &rFrosted Prison ใน Snowy Plains &aโยน Eye of Curse (รางวัลเควส \"ลงสู่เบื้องลึก\")&r", "&6&lเริ่ม: &rAptrgangr ในคุกดรอป Strange Key ที่เปิดประตูผนึกชั้นล่าง Cursed Tombstone ข้างหลังจะเรียกเขาออกมา", "&6&lวิธีสู้: &rทุกครั้งที่เขาตีโดน เขาจะแรงขึ้น ให้เน้นหลบมากกว่าแลกดาเมจ", "&6&lเตรียม: &rชุดระดับ Netherite โล่ golden apple"]
-	quest.46C1F3FC7CDC478D.quest_subtitle: "บอส: Maledictus"
+	quest.46C1F3FC7CDC478D.quest_desc: ["ปราบ Maledictus แล้วนำ Cursium Ingot กลับมา", "", "&6&lถัดไป: &rกลับสู่ Astral Dimension", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7บอสท้ายเกมของ Cataclysm: คุณยังมี Eye of Curse จาก Act 3 อยู่&r", "&6&lอยู่ที่: &rFrosted Prison ใน Snowy Plains &aโยน Eye of Curse (รางวัลเควส \"ลงสู่เบื้องลึก\")&r", "&6&lเริ่ม: &rAptrgangr ในคุกดรอป Strange Key ที่เปิดประตูผนึกชั้นล่าง Cursed Tombstone ข้างหลังจะเรียกเขาออกมา", "&6&lวิธีสู้: &rทุกครั้งที่เขาตีโดน เขาจะแรงขึ้น ให้เน้นหลบมากกว่าแลกดาเมจ", "&6&lเตรียม: &rชุดระดับ Netherite โล่ golden apple"]
+	quest.46C1F3FC7CDC478D.quest_subtitle: "บอส: Maledictus | Act 6 | โลกปกติ"
 	quest.46C1F3FC7CDC478D.title: "Maledictus วิญญาณต้องสาป"
 	quest.46EE0A3F3B4BF226.quest_desc: ["ปราบ Rotwalker 5 ตัว (The Undergarden)"]
 	quest.46EE0A3F3B4BF226.title: "Rotwalker"
@@ -631,6 +669,9 @@
 	quest.4C3E1F590308B684.title: "World Tier: Ascent"
 	quest.4CC69BA1F1A2291E.quest_desc: ["ปราบ Necromancer (Illager Invasion)"]
 	quest.4CC69BA1F1A2291E.title: "Necromancer"
+	quest.4CF0D9DBEF70A741.quest_desc: ["The Abyss ถูกผนึกไว้จนกว่าจะถึงขั้นนี้ กดเครื่องหมายถูกเพื่อเปิด", "", "สร้างพอร์ทัลจาก Unstable Obsidian แล้วจุดด้วย Abyss Portal Activator", "การมาครั้งแรกนี้เพื่อบอสอาณาเขตสามตัว: Elder, The Roka และ Crystal Golem ส่วน Nightblade มาทีหลังใน Act 7", "", "&6&lถัดไป: &rThe Abyss I: Elder"]
+	quest.4CF0D9DBEF70A741.quest_subtitle: "เปิดมิติ The Abyss"
+	quest.4CF0D9DBEF70A741.title: "ประตู: The Abyss I"
 	quest.4D0D6A248FDA9B75.quest_desc: ["หาแล้วเข้าไปข้างใน: Heavenly Challenger (When Dungeons Arise) Explorer's Compass: ค้น \"heavenly_challenger\""]
 	quest.4D0D6A248FDA9B75.title: "Heavenly Challenger"
 	quest.4DB1140BB10FC003.quest_desc: ["หาแล้วเข้าไปข้างใน: Illager Campsite (When Dungeons Arise) Explorer's Compass: ค้น \"illager_campsite\""]
@@ -642,13 +683,22 @@
 	quest.4F7432EE95D1F2B1.quest_desc: ["ทำเควสในบทนี้ให้ครบ 14 จาก 29 ข้อ"]
 	quest.4F7432EE95D1F2B1.quest_subtitle: "เป้าหมายสะสม"
 	quest.4F7432EE95D1F2B1.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม: 50%"
+	quest.4FBA17830AF77D40.quest_desc: ["ถึงเวลากลับไป เข้า The Abyss อีกครั้งพร้อม Elder Eye, Roka Horn และ Crystal Hand จาก Act 3", "ทั้งสามใช้ทำ Eye of Abyss สำหรับจุด Night Altar", "", "&6&lถัดไป: &rThe Abyss II: Nightblade"]
+	quest.4FBA17830AF77D40.quest_subtitle: "The Abyss II: กลับไปหา Nightblade"
+	quest.4FBA17830AF77D40.title: "กลับสู่ The Abyss"
 	quest.4FF6DC2D6E388ABA.quest_desc: ["สูบหรือเติมทั้งบ่อ"]
 	quest.4FF6DC2D6E388ABA.quest_subtitle: "ของเหลว"
 	quest.4FF6DC2D6E388ABA.title: "Hose Pulley"
 	quest.5062032F3DC9200C.quest_desc: ["รูนสำนักเลือด ใช้ทำ Upgrade Orb และอุปกรณ์ของสำนัก (Iron's Spells)"]
 	quest.5062032F3DC9200C.title: "Blood Rune"
+	quest.50849BBE95F58AF8.quest_desc: ["Astral Dimension ถูกผนึกไว้จนกว่าจะถึงขั้นนี้ กดเครื่องหมายถูกเพื่อเปิด", "", "แท็บ advancement ของมอด (\"Astral\") บอกวิธีสร้างพอร์ทัล", "การมาครั้งแรกนี้เพื่อ Void Titan และ Void Visage ส่วน Setback กับบอสอีกสามตัวอยู่ใน Act 6", "", "&6&lถัดไป: &rAstral Dimension I: Void Titan"]
+	quest.50849BBE95F58AF8.quest_subtitle: "เปิดมิติ Astral"
+	quest.50849BBE95F58AF8.title: "ประตู: Astral Dimension I"
 	quest.5101E36271AD27AA.quest_desc: ["ไปเยือน biome Lush Desert (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.5101E36271AD27AA.title: "Lush Desert"
+	quest.514156AF468615A6.quest_desc: ["Legendary Monsters: Dune Sentinel เฝ้า Ruined Pyramid", "", "&6&lถัดไป: &rSirok หนอนทราย", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rRuined Pyramid ในทะเลทราย Explorer's Compass: ค้นคำว่า \"ruined pyramid\"", "&6&lการสู้: &rเร็วเกินตัว ใช้โล่ และธนูตอนที่มันมุดดิน"]
+	quest.514156AF468615A6.quest_subtitle: "บอส: Dune Sentinel | Act 2 | โลกปกติ"
+	quest.514156AF468615A6.title: "Dune Sentinel"
 	quest.5168AFA9AC6474F0.quest_desc: ["Create Big Cannons: ฐานเล็งปืนใหญ่ที่คุณสร้าง"]
 	quest.5168AFA9AC6474F0.quest_subtitle: "ปืนใหญ่"
 	quest.5168AFA9AC6474F0.title: "Cannon Mount"
@@ -687,25 +737,31 @@
 	quest.55C5CD5576870AEE.quest_desc: ["Mixing: Ink Sac + Arcane Essence + น้ำ 250mB"]
 	quest.55C5CD5576870AEE.quest_subtitle: "Arcane Ink"
 	quest.55C5CD5576870AEE.title: "หมึกเวท"
+	quest.55FC3E549CF21790.quest_desc: ["บอสอาณาเขตตัวที่สองของ The Abyss", "ปราบ The Roka และเก็บ Roka Horn ไว้", "", "&6&lถัดไป: &rThe Abyss I: Crystal Golem", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rThe Abyss"]
+	quest.55FC3E549CF21790.quest_subtitle: "บอส: The Roka | Act 3 | The Abyss"
+	quest.55FC3E549CF21790.title: "The Abyss I: The Roka"
 	quest.563E558E1E033AD1.quest_desc: ["ปราบ Pumpkin Bruiser (Born in Chaos)"]
 	quest.563E558E1E033AD1.title: "Pumpkin Bruiser"
-	quest.56C78E0FB318FA69.quest_desc: ["ฆ่าครีปเปอร์ 10 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.56C78E0FB318FA69.quest_subtitle: "ทำซ้ำได้"
-	quest.56C78E0FB318FA69.title: "ค่าหัว: ครีปเปอร์"
 	quest.56E2D271440DF9EB.quest_desc: ["ปราบ Mimic (The Aether)"]
 	quest.56E2D271440DF9EB.title: "Mimic"
 	quest.5793A9ED0987A016.quest_desc: ["สำนักลม (Wind's Spellbooks)"]
 	quest.5793A9ED0987A016.title: "Book of Tempests"
+	quest.5799B2E8CD88178F.quest_desc: ["Archaion: Last of Deepslate เฝ้า Ancient Keep", "", "&6&lถัดไป: &rประตู: The Abyss I", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAncient Keep ลึกใต้ดิน Explorer's Compass: ค้นคำว่า \"ancient keep\"", "&6&lการสู้: &rมันทุบพื้นและขว้างบล็อก ขยับด้านข้างตลอด"]
+	quest.5799B2E8CD88178F.quest_subtitle: "บอส: Last of Deepslate | Act 3 | โลกปกติ"
+	quest.5799B2E8CD88178F.title: "Last of Deepslate"
 	quest.57CE15C507879225.quest_desc: ["ทำเควสในบทนี้ให้ครบ 37 จาก 37 ข้อ"]
 	quest.57CE15C507879225.quest_subtitle: "เป้าหมายสะสม"
 	quest.57CE15C507879225.title: "ซากปรักหักพัง: When Dungeons Arise: 100%"
 	quest.5819AE5DBB1A5E40.quest_desc: ["When Dungeons Arise สร้างดันเจี้ยน เรือ และหอคอยขนาดใหญ่ที่เต็มไปด้วยของทั่วโลก", "เข้าไปข้างในแต่ละแห่งเพื่อทำเควส Explorer's Compass หาได้จากชื่อ"]
 	quest.5819AE5DBB1A5E40.quest_subtitle: "ดันเจี้ยนและหอคอยใหญ่ทั่วโลก"
 	quest.5819AE5DBB1A5E40.title: "ซากปรักหักพัง: When Dungeons Arise"
+	quest.585C52F1363A386D.quest_desc: ["Mine Cells: ดวงตายักษ์ที่ถูกล่ามโซ่รออยู่ท้าย Insufferable Crypt", "", "&6&lถัดไป: &rThe Concierge", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rMine Cells เส้นทาง: Prisoners' Quarters, Promenade แล้วเข้า Insufferable Crypt", "&6&lการสู้: &rทำลายโซ่ตอนที่มันเรืองแสง หลบหนวดที่กวาดพื้น"]
+	quest.585C52F1363A386D.quest_subtitle: "บอส: Conjunctivius | Act 1 | Mine Cells"
+	quest.585C52F1363A386D.title: "Conjunctivius"
 	quest.5896D446C56A559B.quest_desc: ["ไปเยือน biome Volcano (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.5896D446C56A559B.title: "Volcano"
 	quest.5A285B1202111507.quest_desc: ["ปราบ Lord Pumpkinhead ราชาแห่งคืนฮาโลวีน", "", "&6&lถัดไป: &rเงาของตัวเอง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lเริ่ม: &rวาง Infernal Evil Pumpkin แล้วคลิกขวาด้วย Transmuting Elixir (ดูสูตรทั้งสองใน JEI) &cอย่าทุบฟักทอง&r เพราะจะเรียก Sir Pumpkinhead ที่อ่อนกว่ามาแทน", "&6&lวิธีสู้: &rเฟส 1: การโจมตีของเขาติดไฟและน้ำดับไม่ได้ (Fire Resistance) เฟส 2: ฆ่าม้าของเขาก่อน เฟส 3: ตีหัวที่ลอยอยู่ มันวาร์ปและทิ้งระเบิดฟักทอง", "&6&lเตรียม: &rยา Fire Resistance โล่ พื้นที่โล่งเรียบ"]
-	quest.5A285B1202111507.quest_subtitle: "บอส: Lord Pumpkinhead"
+	quest.5A285B1202111507.quest_subtitle: "บอส: Lord Pumpkinhead | Act 6 | โลกปกติ"
 	quest.5A285B1202111507.title: "Lord Pumpkinhead"
 	quest.5A5560AF9AF96EF1.quest_desc: ["ปราบ Firecaller (Illager Invasion)"]
 	quest.5A5560AF9AF96EF1.title: "Firecaller"
@@ -733,6 +789,9 @@
 	quest.5D16658E510FA7F6.quest_desc: ["Apotheosis ให้อาวุธและชุดเกราะมีระดับความหายาก (Common ถึง Mythic) และ affix สุ่ม ยิ่ง world tier สูง ของดีก็ยิ่งดรอป", "แยกของที่ไม่ใช้ ใส่ Gem และ reforge ชิ้นโปรดจนสมบูรณ์แบบ", "world tier ขึ้นเมื่อทำเป้าหมายของมันครบ (ดู advancement ของ Apotheosis) tier สูงขึ้น มอนสเตอร์แรงขึ้นและของดีขึ้น"]
 	quest.5D16658E510FA7F6.quest_subtitle: "Apotheosis: affix, Gem, แยกของ, reforge และ world tier"
 	quest.5D16658E510FA7F6.title: "อุปกรณ์และของดรอป"
+	quest.5E2E8413CF1ACC2E.quest_desc: ["Mine Cells: Concierge ขวางอยู่บน Black Bridge", "", "&6&lถัดไป: &rอัศวินเหล็กใต้พิภพ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rMine Cells เส้นทาง: Prisoners' Quarters, Ramparts แล้วเข้า Black Bridge", "&6&lการสู้: &rบอสสายชก ถอยออกจากท่ากระโดดและคลื่นกระแทก แล้วสวนกลับ"]
+	quest.5E2E8413CF1ACC2E.quest_subtitle: "บอส: The Concierge | Act 1 | Mine Cells"
+	quest.5E2E8413CF1ACC2E.title: "The Concierge"
 	quest.5E4B410C65E33280.quest_desc: ["ปลาสำหรับครัว สร้างติดน้ำ"]
 	quest.5E4B410C65E33280.quest_subtitle: "อาหาร"
 	quest.5E4B410C65E33280.title: "กระท่อมชาวประมง"
@@ -744,6 +803,9 @@
 	quest.5EA221FA040FB896.title: "โรงปุ๋ยหมัก"
 	quest.5FD06B8DB3020184.quest_desc: ["ปราบ Pyromancer (Iron's Spells)"]
 	quest.5FD06B8DB3020184.title: "Pyromancer"
+	quest.600AE3E582D056CA.quest_desc: ["Eternal Starlight: The Gatekeeper ทดสอบนักเดินทางที่ Portal Ruins ในโลกปกติ", "ชนะเขาแล้วจะได้ Orb of Prophecy ตั๋วเข้าสู่มิติ Starlight", "", "&6&lถัดไป: &rประตู: Eternal Starlight", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rPortal Ruins ในโลกปกติ Explorer's Compass: ค้นคำว่า \"portal ruins\"", "&6&lเริ่มสู้: &rคุยกับ The Gatekeeper เพื่อเริ่มดวล"]
+	quest.600AE3E582D056CA.quest_subtitle: "บอส: The Gatekeeper | Act 4 | โลกปกติ"
+	quest.600AE3E582D056CA.title: "The Gatekeeper"
 	quest.600B313B163BF54C.quest_desc: ["แยกและรวมสายพาน"]
 	quest.600B313B163BF54C.quest_subtitle: "ขนของ"
 	quest.600B313B163BF54C.title: "Andesite Tunnel"
@@ -765,9 +827,6 @@
 	quest.6280EA1E8CEBAE27.quest_desc: ["เมื่ออาณาจักรของคุณอยู่ในสงคราม ลงชื่อเป็นทหารเกณฑ์ที่บอร์ดประกาศ แล้วเข้าดินแดนศัตรูเพื่อรบเคียงข้างทหาร", "ถ้าอาณาจักรของคุณชนะ ทหารเกณฑ์จะได้ค่าจ้าง"]
 	quest.6280EA1E8CEBAE27.quest_subtitle: "ร่วมรบในสงคราม"
 	quest.6280EA1E8CEBAE27.title: "สู่ชัยชนะ"
-	quest.628B0CA2B44E0EA3.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.628B0CA2B44E0EA3.quest_subtitle: "ราคา 1 Cog"
-	quest.628B0CA2B44E0EA3.title: "Ender Pearl x4"
 	quest.638A71B12F4BA976.quest_desc: ["ทำเควสในบทนี้ให้ครบ 28 จาก 37 ข้อ"]
 	quest.638A71B12F4BA976.quest_subtitle: "เป้าหมายสะสม"
 	quest.638A71B12F4BA976.title: "นักสำรวจ biome: โลกอื่น: 75%"
@@ -775,9 +834,6 @@
 	quest.63BE3AFF536E4A58.title: "Skeleton Dungeon"
 	quest.63D546CF87B25850.quest_desc: ["ปราบ Missioner (Born in Chaos)"]
 	quest.63D546CF87B25850.title: "Missioner"
-	quest.6402F48346098009.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.6402F48346098009.quest_subtitle: "ราคา 1 Cog"
-	quest.6402F48346098009.title: "Nature's Compass"
 	quest.64580DF07568EB77.quest_desc: ["หมุนสิ่งก่อสร้างที่ทากาวไว้ทั้งชิ้น"]
 	quest.64580DF07568EB77.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
 	quest.64580DF07568EB77.title: "Mechanical Bearing"
@@ -786,7 +842,7 @@
 	quest.649DC2CB633E51E0.quest_desc: ["หาแล้วเข้าไปข้างใน: Shrine Tower (Dungeons and Taverns) Explorer's Compass: ค้น \"shrine_tower\""]
 	quest.649DC2CB633E51E0.title: "Shrine Tower"
 	quest.64A65DC80F32CE66.quest_desc: ["ปราบ Leviathan ในเมืองใต้ทะเล", "", "&6&lถัดไป: &rScylla ราชินีแห่งพายุ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rSunken City บนพื้นมหาสมุทรลึก &aโยน Eye of Abyss (รางวัลเควส \"การล่าครั้งสุดท้าย\")&r", "&6&lเริ่ม: &rวาง Abyssal Sacrifice บน Altar of Abyss ในลานที่น้ำท่วม", "&6&lวิธีสู้: &rมันโดนดาเมจเฉพาะในน้ำ Blessed Amethyst Crab Meat กันผล Abyssal Burn และ Fear ของมัน", "&6&lเตรียม: &rยา Water Breathing (หรือ Conduit) Depth Strider ตรีศูลหรืออาวุธประชิด"]
-	quest.64A65DC80F32CE66.quest_subtitle: "บอส: Leviathan"
+	quest.64A65DC80F32CE66.quest_subtitle: "บอส: The Leviathan | Act 6 | โลกปกติ"
 	quest.64A65DC80F32CE66.title: "Leviathan แห่งห้วงลึก"
 	quest.64A83455FD581278.quest_desc: ["ปราบ Electromancer (Discerning the Eldritch)"]
 	quest.64A83455FD581278.title: "Electromancer"
@@ -801,15 +857,15 @@
 	quest.65924BCE5C05138C.quest_desc: ["ไปถึงเลเวลแวมไพร์สูงสุดแล้วรับตำแหน่ง Lord แรก (lord task ของ Vampirism) จากนั้นกดเครื่องหมายถูก"]
 	quest.65924BCE5C05138C.quest_subtitle: "จบสายแวมไพร์"
 	quest.65924BCE5C05138C.title: "เจ้าแห่งรัตติกาล"
-	quest.65CE434C7A7562F2.quest_desc: ["ส่งเนื้อเน่า 64 ชิ้น", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.65CE434C7A7562F2.quest_subtitle: "ทำซ้ำได้"
-	quest.65CE434C7A7562F2.title: "ส่งของ: เนื้อเน่า"
+	quest.65A801089DE2AFFE.quest_desc: ["Mowzie's Mobs: Tongbi ช่างปั้น ไม่สู้กับคุณ แต่ให้ทดสอบการปีน", "ปีนถึงยอดสนามทดสอบ แล้วกดเครื่องหมายถูก", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rบนยอดเขา เทรดกับเขาเพื่อเริ่มการทดสอบ", "&6&lการสู้: &rระหว่างทดสอบห้ามวางบล็อก ทุบบล็อก วาร์ป หรือบิน"]
+	quest.65A801089DE2AFFE.quest_subtitle: "บอสไม่บังคับ: Tongbi, the Sculptor | Act 2 | โลกปกติ"
+	quest.65A801089DE2AFFE.title: "Tongbi, the Sculptor"
 	quest.65EADE25F7B80603.quest_desc: ["ทำเควสในบทนี้ให้ครบ 26 จาก 35 ข้อ"]
 	quest.65EADE25F7B80603.quest_subtitle: "เป้าหมายสะสม"
 	quest.65EADE25F7B80603.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร: 75%"
-	quest.6718C50D714FD9A4.quest_desc: ["จุดประตู Nether แล้วสร้างประตู Aether (กรอบ Glowstone เทน้ำด้วยถังน้ำ)", "", "&6&lถัดไป: &rAether", "{@pagebreak}", "&6&lAct 4: คู่มือบอส&r", "&eต้องผ่านเพื่อจบ Act:&r Sun Spirit (หลัง Slider และ Valkyrie Queen), Ignis (หลัง Netherite Monstrosity และ Gauntlet) และ Ashlord (หลัง Helvar)", "&7ไม่บังคับ:&r Eye of the Storm, Wildfire และ Wither (แต่ควรฆ่า Wither สักครั้ง เพราะ Harbinger ใน Act 5 ต้องใช้ Nether Star)", "", "&6&lลำดับที่แนะนำ&r", "เริ่มที่ Aether: Slider, Valkyrie Queen, Sun Spirit  แล้วไป Nether: Helvar, Ashlord, Netherite Monstrosity, Gauntlet, Ignis  เควสเปิดตามลำดับนี้", "", "&6&lอุปกรณ์&r", "ชุด Netherite หรือชุดของ Aether (Zanite/Gravitite), อีเต้อดี ๆ ไว้สู้ Slider, ยา Fire Resistance เยอะ ๆ, golden apple", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Eye of Flame (Ignis) และ Eye of Monstrous (Netherite Monstrosity) Explorer's Compass ใช้ใน Nether และ Aether ได้ด้วย"]
+	quest.6718C50D714FD9A4.quest_desc: ["สร้างประตู Aether: กรอบ Glowstone แล้วเทน้ำด้วยถังน้ำ", "Nether ยังถูกผนึกจนกว่าจะจบ Act นี้", "", "&6&lถัดไป: &rAether", "{@pagebreak}", "&6&lAct 4: คู่มือบอส&r", "&eเส้นหลัก ขั้น T7 ถึง T8:&r 1. Slider  2. Valkyrie Queen  3. Sun Spirit  4. Cumulonimbus  5. The Gatekeeper  6. Starlight Golem  7. Lunar Monstrosity  8. Black Beetle Mother (ด่านหน้า)  9. Touch of Aaroncos", "&7ไม่บังคับ:&r Eye of the Storm, Permafrost", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุดเพชรลงมนตร์หรือชุดของ Aether (Zanite/Gravitite), อีเต้อดี ๆ ไว้สู้ Slider, ยา Slow Falling, golden apple", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Eye of Flame (Ignis) และ Eye of Monstrous (Netherite Monstrosity) เก็บไว้ใช้ใน Act 5 Explorer's Compass ใช้ใน Aether และมิติใหม่ได้ด้วย"]
 	quest.6718C50D714FD9A4.quest_subtitle: "เริ่ม Act 4"
-	quest.6718C50D714FD9A4.title: "สองโลก"
+	quest.6718C50D714FD9A4.title: "แหงนมองฟ้า"
 	quest.673FAF70EF98CA75.quest_desc: ["แวมไพร์นอนเตียงไม่ได้ คราฟต์โลงศพ (Coffin) แล้วนอนผ่านกลางวันให้พ้นแดด"]
 	quest.673FAF70EF98CA75.quest_subtitle: "โลงศพ"
 	quest.673FAF70EF98CA75.title: "นอนกลางวัน"
@@ -830,7 +886,7 @@
 	quest.689438F772DE947B.quest_subtitle: "สัตว์ในตำนาน อสูรทะเล แวมไพร์ และสัตว์ป่า"
 	quest.689438F772DE947B.title: "สารานุกรมอสูร: สัตว์ในตำนาน"
 	quest.68C858A9C8388264.quest_desc: ["Warden หลับอยู่ลึกใน Ancient City ปราบมัน", "", "&6&lถัดไป: &rOtherside", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rAncient City ใน Deep Dark (Explorer's Compass: ค้น \"ancient_city\")", "&6&lวิธีสู้: &rย่อตัวเดินเพื่อไม่ให้มันตื่น ระยะใกล้มันแรงมาก: อยู่ห่าง ๆ แล้วยิงธนู Sonic Boom ทะลุกำแพงและโล่ จึงต้องเคลื่อนไปด้านข้างให้พ้นแนวยิง", "มันดรอป Heart of the Deep ซึ่งต้องใช้เปิด Otherside", "&6&lเตรียม: &rธนู Power ลูกธนูเยอะ ๆ บล็อก ชุดเพชรขึ้นไป"]
-	quest.68C858A9C8388264.quest_subtitle: "บอส: Warden"
+	quest.68C858A9C8388264.quest_subtitle: "บอส: Warden | Act 3 | โลกปกติ"
 	quest.68C858A9C8388264.title: "ความเงียบ"
 	quest.68DDA738EB2FC8F4.quest_desc: ["มังกรไฟมักทำรังในทะเลทรายและทุ่งหญ้าร้อน", "เวทของ Iron's Spells ชุดเกราะดี ๆ และธนูแรง ๆ ช่วยได้มาก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rมังกรไฟทำรังในทะเลทรายและทุ่งหญ้าร้อน: มองหาพื้นไหม้และกองทอง Nature's Compass ช่วยหา biome", "&6&lวิธีสู้: &rมังกรเด็ก (ตัวเล็ก stage 1-2) ง่ายกว่ามาก สู้จากที่กำบังแล้วยิงตอนมันลงพื้น", "&6&lเตรียม: &rยา Fire Resistance ธนู/หน้าไม้ อุปกรณ์ Dragonbone หรือ Netherite"]
 	quest.68DDA738EB2FC8F4.quest_subtitle: "บอส: มังกรไฟ"
@@ -867,7 +923,7 @@
 	quest.6D3DA38B3944B4B3.quest_desc: ["ไปเยือน biome End Highlands (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.6D3DA38B3944B4B3.title: "End Highlands"
 	quest.6D3E039122B14DA0.quest_desc: ["Friends&Foes: Wildfire นำฝูง Blaze ใน Bastion", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และค่อนข้างง่าย&r", "&6&lอยู่ที่: &rใน Nether ภายใน Bastion Remnant", "&6&lวิธีสู้: &rทุบโล่ Blaze ที่หมุนรอบตัวก่อน แล้วค่อยตี Wildfire", "&6&lเตรียม: &rยา Fire Resistance ก้อนหิมะหรือธนู"]
-	quest.6D3E039122B14DA0.quest_subtitle: "บอสไม่บังคับ: Wildfire"
+	quest.6D3E039122B14DA0.quest_subtitle: "บอสไม่บังคับ: Wildfire | Act 5 | Nether"
 	quest.6D3E039122B14DA0.title: "Wildfire"
 	quest.6DB25B7F04267EA7.quest_desc: ["เวทนอกรีตของลัทธิ (Discerning the Eldritch)"]
 	quest.6DB25B7F04267EA7.title: "Black Book"
@@ -878,9 +934,6 @@
 	quest.6DC6F6A8735ADF51.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม: 25%"
 	quest.6ED582C710BB78FC.quest_desc: ["หาแล้วเข้าไปข้างใน: Citadel (Iron's Spells) Explorer's Compass: ค้น \"citadel\""]
 	quest.6ED582C710BB78FC.title: "Citadel"
-	quest.6F0D4B76AC4A649D.quest_desc: ["ราคา: 2 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.6F0D4B76AC4A649D.quest_subtitle: "ราคา 2 Cog"
-	quest.6F0D4B76AC4A649D.title: "Explorer's Compass"
 	quest.6F0EB26479DA5A26.quest_desc: ["บันทึกของนักล่าเรื่องมอนสเตอร์บนโลก ล่าให้ครบเพื่อเติมสมุดเล่มนี้"]
 	quest.6F0EB26479DA5A26.quest_subtitle: "มอนสเตอร์กลางคืน ผีดิบ อิลเลเจอร์ และจอมเวทนอกรีต"
 	quest.6F0EB26479DA5A26.title: "สารานุกรมอสูร: สิ่งที่อยู่ในความมืด"
@@ -929,11 +982,8 @@
 	quest.73816FB10657E8AD.quest_desc: ["ติดบนสิ่งประดิษฐ์เพื่อทำฟาร์มอัตโนมัติ"]
 	quest.73816FB10657E8AD.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
 	quest.73816FB10657E8AD.title: "Mechanical Harvester"
-	quest.73C3B610DDAAE1EB.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.73C3B610DDAAE1EB.quest_subtitle: "ราคา 1 Cog"
-	quest.73C3B610DDAAE1EB.title: "ขวดประสบการณ์ x16"
 	quest.73C4FDB209E1C681.quest_desc: ["The Graveyard: ปราบ Corrupted Champion ที่เฝ้าสุสานใหญ่", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ และเตรียมนาน&r", "&6&lอยู่ที่: &rLich Prison เกาะลอยเหนือมหาสมุทร (Explorer's Compass: ค้น \"lich\")", "&6&lเริ่ม: &rรวม Ominous Bone Staff Fragment 3 ชิ้นจากซากปรักหักพังของ Graveyard, เติม Vial of Blood (ถือ Bone Dagger + ขวดแก้วมือรอง) แล้วตอนกลางคืนวางชิ้นส่วนหน้าแท่นบูชาและเทเลือดลงไป", "&6&lวิธีสู้: &rเมื่อความมืดปกคลุม (ช่วงล่า) ให้หนีห่างจากมันแล้วรอ", "&6&lเตรียม: &rชุดเพชร ยารักษา ธนู"]
-	quest.73C4FDB209E1C681.quest_subtitle: "บอสไม่บังคับ: Corrupted Champion"
+	quest.73C4FDB209E1C681.quest_subtitle: "บอสไม่บังคับ: Corrupted Champion | Act 2 | โลกปกติ"
 	quest.73C4FDB209E1C681.title: "แชมป์เปี้ยนผู้แปดเปื้อน"
 	quest.73CCE4CA62021148.quest_desc: ["รีดแท่งโลหะเป็นแท่งกลมและลวด"]
 	quest.73CCE4CA62021148.quest_subtitle: "เดินสาย"
@@ -960,8 +1010,8 @@
 	quest.74BBD8D9E9A5C58F.title: "สารานุกรมอสูร: สิ่งที่อยู่ในความมืด: 50%"
 	quest.74C7CDED9DA0E9D6.quest_desc: ["ปราบ Tortured Soul 3 ตัว (Aquamirae)"]
 	quest.74C7CDED9DA0E9D6.title: "Tortured Soul"
-	quest.7506D534209D12E7.quest_desc: ["ปราบ Ender Guardian แล้วนำ Void Core กลับมา", "", "&6&lถัดไป: &rผู้สังหารอสูรทั้งปวง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rRuined Citadel บนเกาะรอบนอกของ End (หลังปราบมังกร) &aโยน Eye of Void (รางวัลเควส \"การล่าครั้งสุดท้าย\")&r", "&6&lเริ่ม: &rเดินเข้าใกล้ Altar of Void ชั้นล่างของป้อม ฆ่า Ender Golem 3 ตัวก่อนเพื่อเอา Void Core", "&6&lวิธีสู้: &rลูกธนูเด้งออกจนกว่าหมวกของมันจะแตกตอนเลือดครึ่ง เฟส 2 มันทุบพื้น: พกยา Slow Falling", "&6&lเตรียม: &rชุด Netherite ยา Slow Falling อาวุธประชิด แล้วตามด้วยธนู"]
-	quest.7506D534209D12E7.quest_subtitle: "บอส: Ender Guardian"
+	quest.7506D534209D12E7.quest_desc: ["ปราบ Ender Guardian แล้วนำ Void Core กลับมา", "", "&6&lถัดไป: &rThe Obliterator", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rRuined Citadel บนเกาะรอบนอกของ End (หลังปราบมังกร) &aโยน Eye of Void (รางวัลเควส \"การล่าครั้งสุดท้าย\")&r", "&6&lเริ่ม: &rเดินเข้าใกล้ Altar of Void ชั้นล่างของป้อม ฆ่า Ender Golem 3 ตัวก่อนเพื่อเอา Void Core", "&6&lวิธีสู้: &rลูกธนูเด้งออกจนกว่าหมวกของมันจะแตกตอนเลือดครึ่ง เฟส 2 มันทุบพื้น: พกยา Slow Falling", "&6&lเตรียม: &rชุด Netherite ยา Slow Falling อาวุธประชิด แล้วตามด้วยธนู"]
+	quest.7506D534209D12E7.quest_subtitle: "บอส: Ender Guardian | Act 7 | The End"
 	quest.7506D534209D12E7.title: "ผู้พิทักษ์แห่ง End"
 	quest.752064DD62B0996E.quest_desc: ["Bosses'Rise: บุกเรือโจรสลัดแล้วปราบกัปตัน", "", "&6&lถัดไป: &rNerakyss คราเคน", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rKraken Ship ของ Bosses'Rise ในมหาสมุทรลึก Explorer's Compass: ค้น \"kraken\"", "&6&lเริ่ม: &rเดินเข้าใกล้ spawner หน้าเรือในระยะ 32 บล็อก: Pirate Captain และโจรสลัด 2 คนจะโผล่ ฆ่าครบ 3 คนจะเรียก Kraken", "&6&lเตรียม: &rเรือ บล็อกไว้ทำแท่นยืน"]
 	quest.752064DD62B0996E.quest_subtitle: "บุกเรือโจรสลัด"
@@ -986,18 +1036,15 @@
 	quest.7792340D40A3DEB7.quest_desc: ["คราฟต์ Basic Crossbow (Hunter Weapon Table)"]
 	quest.7792340D40A3DEB7.quest_subtitle: "Basic Crossbow"
 	quest.7792340D40A3DEB7.title: "หน้าไม้นักล่า"
+	quest.77D9D6E1B2D720BE.quest_desc: ["Legendary Monsters: Warped Fungussus เติบโตใน Warped Forest", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rWarped Fungussus Nest ใน Warped Forest ของ Nether"]
+	quest.77D9D6E1B2D720BE.quest_subtitle: "บอสไม่บังคับ: Warped Fungussus | Act 5 | Nether"
+	quest.77D9D6E1B2D720BE.title: "Warped Fungussus"
 	quest.782EE211F6968733.quest_desc: ["หาแล้วเข้าไปข้างใน: End Castle (Dungeons and Taverns) Explorer's Compass: ค้น \"end_castle\""]
 	quest.782EE211F6968733.title: "End Castle"
-	quest.78A4E0A0640A80F6.quest_desc: ["ฆ่า Wither Skeleton 10 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.78A4E0A0640A80F6.quest_subtitle: "ทำซ้ำได้"
-	quest.78A4E0A0640A80F6.title: "ค่าหัว: Wither Skeleton"
 	quest.78CDCB196BEA2DC5.quest_desc: ["เขียน scroll เวทเองด้วยหมึกและกระดาษ (Iron's Spells)"]
 	quest.78CDCB196BEA2DC5.title: "Scroll Forge"
-	quest.792753AEB86EC8BC.quest_desc: ["ส่งดินปืน 16 ชิ้น", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.792753AEB86EC8BC.quest_subtitle: "ทำซ้ำได้"
-	quest.792753AEB86EC8BC.title: "ส่งของ: ดินปืน"
-	quest.79502184371516DB.quest_desc: ["Bosses'Rise: เยติยักษ์ครองยอดเขาน้ำแข็ง", "", "&6&lถัดไป: &rFrostmaw อสูรน้ำแข็ง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rYeti Hideout ของ Bosses'Rise ใน Snowy Plains Explorer's Compass: ค้น \"yeti\"", "&6&lเริ่ม: &rมันถูกแช่แข็งอยู่ในน้ำแข็ง: ทุบบล็อก Ice ธรรมดาที่อยู่ใกล้มัน มันใช้เวลาราว 10 วินาทีกว่าจะหลุดออกมา", "&6&lวิธีสู้: &r250 HP เป็นบอส Bosses'Rise ที่ง่ายตัวหนึ่ง บอสไม่ฟื้นเลือดถ้าเราออกไป ถอยแล้วกลับมาได้", "&6&lเตรียม: &rชุดเหล็กหรือเพชร อาหาร"]
-	quest.79502184371516DB.quest_subtitle: "บอส: Yeti"
+	quest.79502184371516DB.quest_desc: ["Bosses'Rise: เยติยักษ์ครองยอดเขาน้ำแข็ง", "", "&6&lถัดไป: &rDune Sentinel", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rYeti Hideout ของ Bosses'Rise ใน Snowy Plains Explorer's Compass: ค้น \"yeti\"", "&6&lเริ่ม: &rมันถูกแช่แข็งอยู่ในน้ำแข็ง: ทุบบล็อก Ice ธรรมดาที่อยู่ใกล้มัน มันใช้เวลาราว 10 วินาทีกว่าจะหลุดออกมา", "&6&lวิธีสู้: &r250 HP เป็นบอส Bosses'Rise ที่ง่ายตัวหนึ่ง บอสไม่ฟื้นเลือดถ้าเราออกไป ถอยแล้วกลับมาได้", "&6&lเตรียม: &rชุดเหล็กหรือเพชร อาหาร"]
+	quest.79502184371516DB.quest_subtitle: "บอส: Skor, the Yeti | Act 2 | โลกปกติ"
 	quest.79502184371516DB.title: "Skor มนุษย์หิมะ"
 	quest.797D27474C150F76.quest_desc: ["หาแล้วเข้าไปข้างใน: Evoker Fort (Iron's Spells) Explorer's Compass: ค้น \"evoker_fort\""]
 	quest.797D27474C150F76.title: "Evoker Fort"
@@ -1021,29 +1068,26 @@
 	quest.7CD46BC74C25C70C.quest_desc: ["ไปเยือน biome Visceral Heap (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.7CD46BC74C25C70C.title: "Visceral Heap"
 	quest.7DBC93848E77C4E2.quest_desc: ["เสาออบซิเดียนที่มีชีวิตบนเกาะรอบนอกของ End ปราบมันแล้วเก็บ Obsidian Heart", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ อยู่ใน End ซึ่งเปิดหลัง Act 4&r", "&6&lอยู่ที่: &rยอดแหลมสูงทำจาก End Stone Brick บนเกาะรอบนอกของ End มี Elytra จะหาเร็วขึ้นมาก", "&6&lวิธีสู้: &rทำดาเมจไม่ได้ตราบที่ Obsidian Rune ยังตั้งอยู่: ทุบรูนก่อน การโจมตีพื้นของมันทะลุโล่", "&6&lเตรียม: &rชุดระดับ Netherite ยา Slow Falling บล็อก"]
-	quest.7DBC93848E77C4E2.quest_subtitle: "บอสไม่บังคับ: Obsidilith"
+	quest.7DBC93848E77C4E2.quest_subtitle: "บอสไม่บังคับ: Obsidilith | Act 7 | The End"
 	quest.7DBC93848E77C4E2.title: "Obsidilith"
 	quest.7DE890CFC210ADDB.quest_desc: ["Bosses'Rise: มังกรแห่งเถ้าและไฟ ฝึกมือก่อนล่ามังกรจริง", "", "&6&lถัดไป: &rNetherite Monstrosity", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rDragon Tower ของ Bosses'Rise ในโลกปกติ (plains, jungle, swamp, savanna, windswept hills) Explorer's Compass: ค้น \"dragon_tower\"", "&6&lเริ่ม: &rปีนหอคอย (มีทหารเฝ้าระหว่างทาง) แล้วเข้าใกล้ spawner บนยอด &cจะมีกำแพงปิดขังเรา&r เตรียมของให้พร้อมก่อนขึ้นยอด", "&6&lวิธีสู้: &r250 HP เกราะ 15 โจมตีด้วยไฟ: ต้องมี Fire Resistance", "&6&lเตรียม: &rยา Fire Resistance golden apple ธนู ชุดดี ๆ"]
-	quest.7DE890CFC210ADDB.quest_subtitle: "บอส: Infernal Dragon"
+	quest.7DE890CFC210ADDB.quest_subtitle: "บอส: Ashlord, the Infernal Dragon | Act 5 | Nether"
 	quest.7DE890CFC210ADDB.title: "Ashlord มังกรนรก"
 	quest.7E1DEB913DA26628.quest_desc: ["ไปเยือน biome Skyroot Grove (The Aether) ใช้ Nature's Compass หาได้"]
 	quest.7E1DEB913DA26628.title: "Skyroot Grove"
 	quest.7E993D3CD54926C9.quest_desc: ["ไปถึง world tier Frontier: ของดีขึ้น มอนสเตอร์แข็งขึ้น"]
 	quest.7E993D3CD54926C9.title: "World Tier: Frontier"
 	quest.7EE9F5B1F8EA2A13.quest_desc: ["Dark Doppelganger คือจอมเวทเงาที่ลอกเลียนแบบคุณ หาหรือคราฟต์ Summon Scroll แล้วเรียกมันออกมา", "ชนะแล้วกดเครื่องหมายถูก", "", "&6&lถัดไป: &rHarbinger เครื่องจักรวันสิ้นโลก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lเริ่ม: &rดู Summon Scroll ใน JEI (กด R ที่ไอเทม) ว่าได้มายังไง แล้วเรียกบอส", "&6&lวิธีสู้: &rมันลอกรูปลักษณ์ อุปกรณ์ และอาวุธของคุณ แล้วร่ายเวทและเรียกลูกสมุน ถ้าผลักมันตกโลก มันจะวาร์ปกลับมา", "&6&lเตรียม: &rอุปกรณ์ที่ดีที่สุด (มันลอกไปอยู่ดี) ยามานา ยารักษา"]
-	quest.7EE9F5B1F8EA2A13.quest_subtitle: "บอส: Dark Doppelganger"
+	quest.7EE9F5B1F8EA2A13.quest_subtitle: "บอส: Dark Doppelganger | Act 6 | โลกปกติ"
 	quest.7EE9F5B1F8EA2A13.title: "เงาของตัวเอง"
-	quest.7F4832BF4E345975.quest_desc: ["ดอกไม้แห่งความว่างเปล่าใต้ดิน ปราบมันแล้วเก็บ Void Thorn", "", "&6&lถัดไป: &rความเงียบ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rโพรงลึกในชั้น deepslate &aปลูก Void Lily (รางวัลเควส \"ลงสู่เบื้องลึก\")&r ละอองเกสรจะลอยไปทางโพรง ปลูกใหม่เพื่อดูทิศอีกครั้ง", "&6&lวิธีสู้: &rมันไม่ขยับ: ยิงธนูจากระยะไกล หนามของมันทะลุโล่ จึงต้องเคลื่อนที่ตลอด", "&6&lเตรียม: &rธนู + ลูกธนู ยา Night Vision อาหาร"]
-	quest.7F4832BF4E345975.quest_subtitle: "บอส: Void Blossom"
+	quest.7F4832BF4E345975.quest_desc: ["ดอกไม้แห่งความว่างเปล่าใต้ดิน ปราบมันแล้วเก็บ Void Thorn", "", "&6&lถัดไป: &rSculksaur", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rโพรงลึกในชั้น deepslate &aปลูก Void Lily (รางวัลเควส \"ลงสู่เบื้องลึก\")&r ละอองเกสรจะลอยไปทางโพรง ปลูกใหม่เพื่อดูทิศอีกครั้ง", "&6&lวิธีสู้: &rมันไม่ขยับ: ยิงธนูจากระยะไกล หนามของมันทะลุโล่ จึงต้องเคลื่อนที่ตลอด", "&6&lเตรียม: &rธนู + ลูกธนู ยา Night Vision อาหาร"]
+	quest.7F4832BF4E345975.quest_subtitle: "บอส: Void Blossom | Act 3 | โลกปกติ"
 	quest.7F4832BF4E345975.title: "Void Blossom"
 	quest.7FAF341136AD899F.quest_desc: ["กลางคืนอันตราย สร้าง Guard Tower อย่างน้อย 1 หลัง"]
 	quest.7FAF341136AD899F.quest_subtitle: "Guard Tower"
 	quest.7FAF341136AD899F.title: "ทหารยาม"
-	quest.80F79F5872A12517.quest_desc: ["ราคา: 1 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.80F79F5872A12517.quest_subtitle: "ราคา 1 Cog"
-	quest.80F79F5872A12517.title: "Arcane Essence x8"
 	quest.81313D86C16BF6A0.quest_desc: ["Ferrous Wroughtnaut เฝ้าห้องลับใต้ดิน", "ปราบมันแล้วนำ Wrought Axe กลับมา", "", "&6&lถัดไป: &rชื่อหนึ่งในหมู่วีรชน", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rห้องเหล็กลับใต้ดินลึก Explorer's Compass: ค้น \"wrought\"", "&6&lวิธีสู้: &r&cโดนดาเมจจากด้านหลังเท่านั้น&r ตอนมันเพิ่งเหวี่ยงขวานเสร็จ ล่อให้มันเหวี่ยง หลบไปด้านข้าง วิ่งอ้อมไปด้านหลังแล้วฟัน", "ใจเย็นสำคัญกว่าอุปกรณ์: อย่าแลกดาเมจกับมันจากด้านหน้า", "&6&lเตรียม: &rชุดอะไรก็ได้ อาวุธที่ตีเร็ว รางวัล: Wrought Axe และ Wrought Helm ที่ไม่มีวันพัง"]
-	quest.81313D86C16BF6A0.quest_subtitle: "บอส: Ferrous Wroughtnaut"
+	quest.81313D86C16BF6A0.quest_subtitle: "บอส: Ferrous Wroughtnaut | Act 1 | โลกปกติ"
 	quest.81313D86C16BF6A0.title: "อัศวินเหล็กใต้พิภพ"
 	quest.81609A06F769645D.quest_desc: ["ใช้ทำ Rune ธาตุ (Mixer) และสูตรพิเศษอื่น ๆ"]
 	quest.81609A06F769645D.quest_subtitle: "วัตถุดิบมังกร"
@@ -1062,9 +1106,6 @@
 	quest.827CE6D5104C17E1.title: "Naga"
 	quest.82C696F6863B22BD.quest_desc: ["ปราบ Dread Hound 5 ตัว (Born in Chaos)"]
 	quest.82C696F6863B22BD.title: "Dread Hound"
-	quest.83DE73B0BAE5302F.quest_desc: ["ฆ่า Blaze 10 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.83DE73B0BAE5302F.quest_subtitle: "ทำซ้ำได้"
-	quest.83DE73B0BAE5302F.title: "ค่าหัว: Blaze"
 	quest.83ED26F554A127FA.quest_desc: ["ให้พนักงานขับรถไฟวิ่งตามเส้นทางเอง"]
 	quest.83ED26F554A127FA.quest_subtitle: "รถไฟ"
 	quest.83ED26F554A127FA.title: "Train Schedule"
@@ -1079,9 +1120,6 @@
 	quest.854266EC803A4A56.title: "Gem Dust"
 	quest.85FD7D68BBBEE891.quest_desc: ["ทำ a Salmon Roll (Farmer's Delight) "]
 	quest.85FD7D68BBBEE891.title: "a Salmon Roll"
-	quest.8603A20A2A16EC57.quest_desc: ["ฆ่าโครงกระดูก 20 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.8603A20A2A16EC57.quest_subtitle: "ทำซ้ำได้"
-	quest.8603A20A2A16EC57.title: "ค่าหัว: โครงกระดูก"
 	quest.8654964963F01E0A.quest_desc: ["ปราบ Basher 3 ตัว (Illager Invasion)"]
 	quest.8654964963F01E0A.title: "Basher"
 	quest.866640DC4CE984B9.quest_desc: ["ไปถึง world tier Pinnacle ขั้นสูงสุด"]
@@ -1093,21 +1131,18 @@
 	quest.87839D9085111381.quest_desc: ["งานวิจัยปลดล็อกอาคารขั้นสูง: University และ Blacksmith"]
 	quest.87839D9085111381.quest_subtitle: "University และ Blacksmith"
 	quest.87839D9085111381.title: "มหาวิทยาลัย"
-	quest.87B5D55E307138B1.quest_desc: ["ฆ่าแม่มด 5 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.87B5D55E307138B1.quest_subtitle: "ทำซ้ำได้"
-	quest.87B5D55E307138B1.title: "ค่าหัว: แม่มด"
 	quest.87F9269F2711C9E8.quest_desc: ["ผูกพันธะกับสัตว์เวท (Alshanex's Familiars)"]
 	quest.87F9269F2711C9E8.title: "Tome of Familiar Alignment"
 	quest.87FDF29470A6377E.quest_desc: ["ไปเยือน biome Golden Heights (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.87FDF29470A6377E.title: "Golden Heights"
+	quest.8821C84E32AF0E79.quest_desc: ["Legendary Monsters: อัศวินไร้หัวเดินอยู่ในโถงของ Collapsed Kingdom", "", "&6&lถัดไป: &rResurrected Knight", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCollapsed Kingdom ปราสาทร้างบนพื้นดิน Explorer's Compass: ค้นคำว่า \"collapsed kingdom\"", "&6&lการสู้: &rบอสด่านหน้า เลือดครึ่งหนึ่งของบอสอื่นใน Act นี้ ใช้ฝึกจังหวะก่อนเจอ Resurrected Knight ในปราสาทเดียวกัน"]
+	quest.8821C84E32AF0E79.quest_subtitle: "บอสด่านหน้า: Beheaded Knight | Act 1 | โลกปกติ"
+	quest.8821C84E32AF0E79.title: "Beheaded Knight"
 	quest.88A904CAF8590558.quest_desc: ["ปราบ Amphithere (Ice and Fire)"]
 	quest.88A904CAF8590558.title: "Amphithere"
 	quest.88D4305219C9AAE9.quest_desc: ["ให้ประชาชนหลอมแร่ให้คุณ"]
 	quest.88D4305219C9AAE9.quest_subtitle: "Smeltery"
 	quest.88D4305219C9AAE9.title: "โรงหลอมของอาณาจักร"
-	quest.893E6B62D73E84E9.quest_desc: ["ราคา: 3 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.893E6B62D73E84E9.quest_subtitle: "ราคา 3 Cog"
-	quest.893E6B62D73E84E9.title: "Upgrade Orb"
 	quest.89598A2E0EFD098C.quest_desc: ["ไปเยือน biome Warm Ocean (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.89598A2E0EFD098C.title: "Warm Ocean"
 	quest.897A7507375F887C.quest_desc: ["ทำ a Nether Stove (My Nether's Delight) "]
@@ -1130,14 +1165,11 @@
 	quest.8B83A541DE778901.quest_desc: ["Explorer's Compass ชี้ไปที่โครงสร้างได้ทุกแบบ: ดันเจี้ยนของ YUNG's, When Dungeons Arise, Towns and Towers, Dungeons and Taverns...", "Nature's Compass ทำแบบเดียวกันกับ biome", "", "&6&lถัดไป: &rบุกดันเจี้ยน"]
 	quest.8B83A541DE778901.quest_subtitle: "เข็มทิศหาโครงสร้าง"
 	quest.8B83A541DE778901.title: "Explorer's Compass"
-	quest.8BA90E97838F0C30.quest_desc: ["เควสและบอสจ่ายเป็นเหรียญ Numismatics ใช้ในบทตลาดหรือซื้อขายกับผู้เล่นอื่น", "กระดานค่าหัวมีงานล่าและส่งของที่ทำซ้ำได้"]
+	quest.8BA90E97838F0C30.quest_desc: ["เควสและบอสจ่ายเป็นเหรียญ Numismatics ใช้กับพ่อค้าของอาณาจักร NPC หรือซื้อขายกับผู้เล่นอื่น", "กระดานประกาศของอาณาจักรมีงานทำซ้ำได้ที่จ่ายเป็นเหรียญ"]
 	quest.8BA90E97838F0C30.quest_subtitle: "ระบบเศรษฐกิจ"
-	quest.8BA90E97838F0C30.title: "เหรียญ ค่าหัว และตลาด"
+	quest.8BA90E97838F0C30.title: "เหรียญและการค้า"
 	quest.8D570F9F88D746D0.quest_desc: ["หาแล้วเข้าไปข้างใน: Hydra Cave (Ice and Fire) Explorer's Compass: ค้น \"hydra_cave\""]
 	quest.8D570F9F88D746D0.title: "Hydra Cave"
-	quest.8D7BC435F70D8428.quest_desc: ["แต่ละเควสในบทนี้คือสินค้าหนึ่งชิ้น ส่งเหรียญ (กด Submit) แล้วรับของ", "จ่ายด้วยเหรียญชนิดที่แสดงเท่านั้น แลกเหรียญในโต๊ะคราฟต์ได้: 8 Spur = 1 Bevel, 2 Bevel = 1 Sprocket, 4 Sprocket = 1 Cog, 8 Cog = 1 Crown"]
-	quest.8D7BC435F70D8428.quest_subtitle: "ใช้เหรียญซื้อของ"
-	quest.8D7BC435F70D8428.title: "ตลาด"
 	quest.8D825433C00F8B79.quest_desc: ["หาแล้วเข้าไปข้างใน: Gorgon Temple (Ice and Fire) Explorer's Compass: ค้น \"gorgon_temple\""]
 	quest.8D825433C00F8B79.title: "Gorgon Temple"
 	quest.8DCFDA70FD3ADEA2.quest_desc: ["หมุนและเก็บบล็อกของ Create"]
@@ -1147,18 +1179,18 @@
 	quest.8E0281BDA874F2AF.quest_subtitle: "ช่าง"
 	quest.8E0281BDA874F2AF.title: "ช่างธนู"
 	quest.8E61DBC06EF383A2.quest_desc: ["Bosses'Rise: อัศวินแห่งยมโลกรออยู่ในป้อมของเขา", "", "&6&lถัดไป: &rAshlord มังกรนรก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rUnderworld Arena ของ Bosses'Rise ใน Nether Wastes หรือ Soul Sand Valley Explorer's Compass (ใช้ใน Nether ได้): ค้น \"underworld\"", "&6&lเริ่ม: &rเดินเข้าลาน: คัตซีนจะเริ่มและเคลียร์มอนตัวอื่น เหลือแค่เรากับเขา", "&6&lเตรียม: &rชุด Netherite หรือเพชร ยา Fire Resistance ยารักษา"]
-	quest.8E61DBC06EF383A2.quest_subtitle: "บอส: Underworld Knight"
+	quest.8E61DBC06EF383A2.quest_subtitle: "บอส: Helvar, the Underworld Knight | Act 5 | Nether"
 	quest.8E61DBC06EF383A2.title: "Helvar อัศวินแห่งยมโลก"
 	quest.8E7AE864BFCCC414.quest_desc: ["ทำ a Cooking Pot (Farmer's Delight) "]
 	quest.8E7AE864BFCCC414.title: "a Cooking Pot"
-	quest.8E951F5387813CEC.quest_desc: ["ราคา: 3 Bevel", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.8E951F5387813CEC.quest_subtitle: "ราคา 3 Bevel"
-	quest.8E951F5387813CEC.title: "ลูกธนู x64"
 	quest.8F2E99B42AFCDAA3.quest_desc: ["สร้างเตาปฏิกรณ์ของ New Age เพื่อพลังงานมหาศาล"]
 	quest.8F2E99B42AFCDAA3.quest_subtitle: "เตาปฏิกรณ์ New Age"
 	quest.8F2E99B42AFCDAA3.title: "พลังงานนิวเคลียร์ (ไม่บังคับ)"
 	quest.8F36322E492F8537.quest_desc: ["ปราบ Necromancer (Iron's Spells)"]
 	quest.8F36322E492F8537.title: "Necromancer"
+	quest.8FC8035098632BD5.quest_desc: ["Setback: โค่น Tower of Malice", "", "&6&lถัดไป: &rAstral Dimension II: Anomal", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rSetback โลกที่สองของ Astral Dimension"]
+	quest.8FC8035098632BD5.quest_subtitle: "บอส: Tower of Malice | Act 6 | Astral Dimension"
+	quest.8FC8035098632BD5.title: "Astral Dimension II: Tower of Malice"
 	quest.9091DCA0D3D4F841.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 37 ข้อ"]
 	quest.9091DCA0D3D4F841.quest_subtitle: "เป้าหมายสะสม"
 	quest.9091DCA0D3D4F841.title: "นักสำรวจ biome: โลกอื่น: 50%"
@@ -1167,6 +1199,9 @@
 	quest.90AAA2CC1AD15A3C.title: "ซากปรักหักพัง: When Dungeons Arise: 25%"
 	quest.90DB8C2F8E057EBD.quest_desc: ["ทำ a Hamburger (Farmer's Delight) "]
 	quest.90DB8C2F8E057EBD.title: "a Hamburger"
+	quest.917FBEB891E4F9FD.quest_desc: ["Legendary Monsters: Possessed Paladin ครองลานประลองของ Collapsed Kingdom", "", "&6&lถัดไป: &rUndergarden", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rลานประลองของ Collapsed Kingdom ปราสาทเดียวกับอัศวินใน Act 1", "&6&lการสู้: &rเกราะหนาและท่าโจมตีศักดิ์สิทธิ์ สู้โดยใช้เสาบัง"]
+	quest.917FBEB891E4F9FD.quest_subtitle: "บอส: Possessed Paladin | Act 3 | โลกปกติ"
+	quest.917FBEB891E4F9FD.title: "Possessed Paladin"
 	quest.9199BAEFF8C5ABBE.quest_desc: ["สายอาณาจักรไม่บังคับ: คราฟต์ Supply Camp (บนบก) หรือ Supply Ship (บนน้ำ) แล้ววางเพื่อเริ่มอาณานิคม", "อาณานิคมเป็นฐานที่ปลอดภัย มีทหารยาม อาหาร และอุปกรณ์ระหว่างที่คุณออกผจญภัย"]
 	quest.9199BAEFF8C5ABBE.quest_subtitle: "เริ่มอาณาจักร"
 	quest.9199BAEFF8C5ABBE.title: "ค่ายเสบียง"
@@ -1176,6 +1211,9 @@
 	quest.921B11B25D83FA59.quest_desc: ["ส่งพัสดุไปตามสายพานโซ่"]
 	quest.921B11B25D83FA59.quest_subtitle: "พัสดุ"
 	quest.921B11B25D83FA59.title: "Package Frogport"
+	quest.923869B58F825222.quest_desc: ["NeoPasterDream: Black Beetle Mother เป็นบอสด่านหน้าระหว่างทางไปหา Aaroncos", "", "&6&lถัดไป: &rTouch of Aaroncos", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rโลก Dyedream ของ NeoPasterDream", "&6&lการสู้: &rกำจัดด้วงตัวเล็กก่อน"]
+	quest.923869B58F825222.quest_subtitle: "บอสด่านหน้า: Black Beetle Mother | Act 4 | NeoPasterDream"
+	quest.923869B58F825222.title: "Black Beetle Mother"
 	quest.92847DFC0F95477F.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 35 ข้อ"]
 	quest.92847DFC0F95477F.quest_subtitle: "เป้าหมายสะสม"
 	quest.92847DFC0F95477F.title: "เวทมนตร์และคาถา: 50%"
@@ -1235,12 +1273,12 @@
 	quest.991A71706452D30C.quest_desc: ["Windmill Bearing ติดใบพัด ให้พลังงานสม่ำเสมอได้ทุกที่"]
 	quest.991A71706452D30C.quest_subtitle: "พลังงาน"
 	quest.991A71706452D30C.title: "กังหันลม"
+	quest.99638B143FD81D36.quest_desc: ["Cataclysm: Ignited Revenant เฝ้า Burning Arena ด่านหน้าก่อนถึง Ignis", "", "&6&lถัดไป: &rIgnis อัศวินเปลวไฟ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rBurning Arena ใน Nether (Eye of Flame ชี้ทางให้)", "&6&lการสู้: &rโล่กระดูกกันลูกธนู ต้องตีระยะประชิดให้แตก"]
+	quest.99638B143FD81D36.quest_subtitle: "บอสด่านหน้า: Ignited Revenant | Act 5 | Nether"
+	quest.99638B143FD81D36.title: "Ignited Revenant"
 	quest.99B9DBFF22B9576D.quest_desc: ["Warehouse และ Courier ทำให้อาณาจักรเดินได้เอง"]
 	quest.99B9DBFF22B9576D.quest_subtitle: "Warehouse และ Courier"
 	quest.99B9DBFF22B9576D.title: "คลังกลาง"
-	quest.99C1DABB30A042C1.quest_desc: ["ราคา: 4 Bevel", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.99C1DABB30A042C1.quest_subtitle: "ราคา 4 Bevel"
-	quest.99C1DABB30A042C1.title: "อานม้า"
 	quest.9A08E4EA5AB586BA.quest_desc: ["ไปเยือน biome Deeplands (Deeper and Darker) ใช้ Nature's Compass หาได้"]
 	quest.9A08E4EA5AB586BA.title: "Deeplands"
 	quest.9A3AAD44FAF79590.quest_desc: ["Simply Swords: คราฟต์ Iron Katana"]
@@ -1256,14 +1294,11 @@
 	quest.9B50E2432AE60204.quest_desc: ["ทำเควสในบทนี้ให้ครบ 29 จาก 29 ข้อ"]
 	quest.9B50E2432AE60204.quest_subtitle: "เป้าหมายสะสม"
 	quest.9B50E2432AE60204.title: "ซากปรักหักพัง: ถนนเก่าและสถานที่ที่ถูกลืม: 100%"
-	quest.9B53E2983150677D.quest_desc: ["ใต้พิภพก้มหัวให้คุณ: Dwarf King, Forgotten Guardian, Warden และ Void Blossom พ่ายแพ้แล้ว", "", "&6&lถัดไป: &rสองโลก"]
+	quest.9B53E2983150677D.quest_desc: ["ใต้พิภพก้มหัวให้คุณ: Dwarf King, Forgotten Guardian, Warden และ Void Blossom พ่ายแพ้แล้ว", "", "&6&lถัดไป: &rแหงนมองฟ้า"]
 	quest.9B53E2983150677D.quest_subtitle: "จบ Act 3"
 	quest.9B53E2983150677D.title: "เจ้าแห่งใต้พิภพ"
 	quest.9B7313F6A9216152.quest_desc: ["ปราบ Citadel Keeper (Iron's Spells)"]
 	quest.9B7313F6A9216152.title: "Citadel Keeper"
-	quest.9BD8594C03C1E862.quest_desc: ["ราคา: 1 Crown", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.9BD8594C03C1E862.quest_subtitle: "ราคา 1 Crown"
-	quest.9BD8594C03C1E862.title: "Totem of Undying"
 	quest.9C17E604314076F4.quest_desc: ["ปราบ Komodo Dragon (Naturalist)"]
 	quest.9C17E604314076F4.title: "Komodo Dragon"
 	quest.9D0BF96ACEDE2696.quest_desc: ["ปราบ Umvuthana Raptor (Mowzie's Mobs)"]
@@ -1294,11 +1329,14 @@
 	quest.A266713E97D20EFC.title: "Reforging Table"
 	quest.A27224B876AE7F02.quest_desc: ["หาแล้วเข้าไปข้างใน: Conduit Ruin (Dungeons and Taverns) Explorer's Compass: ค้น \"conduit_ruin\""]
 	quest.A27224B876AE7F02.title: "Conduit Ruin"
+	quest.A2D9F5C8F8E503BF.quest_desc: ["Astral Dimension: เรียก Void Titan แล้วปราบมัน", "", "&6&lถัดไป: &rAstral Dimension I: Void Visage", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAstral Dimension ดูขั้นตอนเรียกบอสในแท็บ advancement ของมอด (\"Emerging Darkness\", \"Titan Slayer\")"]
+	quest.A2D9F5C8F8E503BF.quest_subtitle: "บอส: Void Titan | Act 5 | Astral Dimension"
+	quest.A2D9F5C8F8E503BF.title: "Astral Dimension I: Void Titan"
 	quest.A2DCD8634647F296.quest_desc: ["ไข่ ขนนก และเนื้อไก่"]
 	quest.A2DCD8634647F296.quest_subtitle: "อาหาร"
 	quest.A2DCD8634647F296.title: "เล้าไก่"
 	quest.A2DD23B8F855F12B.quest_desc: ["เครื่องจักรสงครามล้างโลกจากอดีต", "ปราบ Harbinger แล้วนำ Witherite Ingot กลับมา", "", "&6&lถัดไป: &rLeviathan แห่งห้วงลึก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rAncient Factory ใต้ดิน (ราว Y -30) &aโยน Eye of Mech (รางวัลเควส \"การล่าครั้งสุดท้าย\")&r เข้าทางด้านข้าง", "&6&lเริ่ม: &r&cต้องใช้ Nether Star ปลุกมัน&r (ฆ่า Wither ก่อน)", "&6&lวิธีสู้: &rเลือดต่ำกว่าครึ่ง ธนูจะใช้ไม่ได้: เปลี่ยนเป็นประชิด EMP ทำให้มันมึนและทำลาย Watcher ของมัน", "&6&lเตรียม: &rNether Star ชุด Netherite อาวุธประชิดแรง ๆ"]
-	quest.A2DD23B8F855F12B.quest_subtitle: "บอส: Harbinger"
+	quest.A2DD23B8F855F12B.quest_subtitle: "บอส: The Harbinger | Act 6 | โลกปกติ"
 	quest.A2DD23B8F855F12B.title: "Harbinger เครื่องจักรวันสิ้นโลก"
 	quest.A317F21894D0C2DE.quest_desc: ["หาแล้วเข้าไปข้างใน: Lighthouse (When Dungeons Arise) Explorer's Compass: ค้น \"lighthouse\""]
 	quest.A317F21894D0C2DE.title: "Lighthouse"
@@ -1344,13 +1382,16 @@
 	quest.A94912DAD6AC0B56.title: "Maw"
 	quest.A9632D737A8B8FC9.quest_desc: ["ปราบ Ignited Revenant (L_Ender's Cataclysm)"]
 	quest.A9632D737A8B8FC9.title: "Ignited Revenant"
+	quest.A9F6230B0182FA30.quest_desc: ["Discerning the Eldritch: ปราบ The Ascended One และสาวกของมัน", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rดูคู่มือของ Discerning the Eldritch ต้องใช้ Ascended Key ในการเข้า"]
+	quest.A9F6230B0182FA30.quest_subtitle: "บอสไม่บังคับ: The Ascended One | Act 6 | โลกปกติ"
+	quest.A9F6230B0182FA30.title: "The Ascended One"
 	quest.AA06E57D63060508.quest_desc: ["บล็อกพลโล่ให้ชาวบ้านมาเป็นทหารแนวหน้า"]
 	quest.AA06E57D63060508.quest_subtitle: "ทหาร"
 	quest.AA06E57D63060508.title: "พลโล่"
 	quest.AB30D08E759EEACB.quest_desc: ["ปราบ Mutant Creeper (Mutant Monsters)"]
 	quest.AB30D08E759EEACB.title: "Mutant Creeper"
-	quest.AB95B18A89743C6D.quest_desc: ["เรียกและปราบ Wither", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับใน Act นี้ แต่ Harbinger ใน Act 5 ต้องใช้ Nether Star เพื่อตื่น จึงคุ้มที่จะทำ&r", "&6&lวิธีสู้: &rเรียกมันใต้ดินในอุโมงค์แคบเพื่อไม่ให้บินไปมา Smite ได้ผลดี", "&6&lเตรียม: &rนมแก้ผล Wither ดาบ Smite V ยารักษา"]
-	quest.AB95B18A89743C6D.quest_subtitle: "บอส: Wither"
+	quest.AB95B18A89743C6D.quest_desc: ["เรียกและปราบ Wither", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับใน Act นี้ แต่ Harbinger ใน Act 6 ต้องใช้ Nether Star เพื่อตื่น จึงคุ้มที่จะทำ&r", "&6&lวิธีสู้: &rเรียกมันใต้ดินในอุโมงค์แคบเพื่อไม่ให้บินไปมา Smite ได้ผลดี", "&6&lเตรียม: &rนมแก้ผล Wither ดาบ Smite V ยารักษา"]
+	quest.AB95B18A89743C6D.quest_subtitle: "บอสไม่บังคับ: Wither | Act 5 | โลกปกติ"
 	quest.AB95B18A89743C6D.title: "Wither"
 	quest.AB98AD8CAFE6B09A.quest_desc: ["ปราบ Coral Golem (L_Ender's Cataclysm)"]
 	quest.AB98AD8CAFE6B09A.title: "Coral Golem"
@@ -1358,28 +1399,34 @@
 	quest.ABB49231E822931F.title: "Enchanted Spell Book"
 	quest.ABBA1ED7707F202C.quest_desc: ["ปราบ Sculk Leech 5 ตัว (Deeper and Darker)"]
 	quest.ABBA1ED7707F202C.title: "Sculk Leech"
+	quest.ABC2EEFFB6A53AC2.quest_desc: ["Cataclysm: Ender Golem เป็นบอสด่านหน้าของ Ruined Citadel ก่อนถึง Ender Guardian", "", "&6&lถัดไป: &rผู้พิทักษ์แห่ง End", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rRuined Citadel ใน The End (Eye of Void ชี้ทางให้)"]
+	quest.ABC2EEFFB6A53AC2.quest_subtitle: "บอสด่านหน้า: Ender Golem | Act 7 | The End"
+	quest.ABC2EEFFB6A53AC2.title: "Ender Golem"
 	quest.AC6D447F69CE0C24.quest_desc: ["ไปเยือน biome Aerglow Forest (Deep Aether) ใช้ Nature's Compass หาได้"]
 	quest.AC6D447F69CE0C24.title: "Aerglow Forest"
 	quest.AC9B1D034FC37921.quest_desc: ["ปราบ Ghast 3 ตัว (Minecraft)"]
 	quest.AC9B1D034FC37921.title: "Ghast"
 	quest.ACA15B7F8106E4EA.quest_desc: ["ปราบ Fallen Chaos Knight (Born in Chaos)"]
 	quest.ACA15B7F8106E4EA.title: "Fallen Chaos Knight"
+	quest.AD7999639E1CF9C6.quest_desc: ["Legendary Monsters: Shulker Mimic ซ่อนอยู่บนยอด Shulker Tower", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rShulker Tower บนเกาะรอบนอกของ The End Explorer's Compass: ค้นคำว่า \"shulker tower\""]
+	quest.AD7999639E1CF9C6.quest_subtitle: "บอสไม่บังคับ: Shulker Mimic | Act 7 | The End"
+	quest.AD7999639E1CF9C6.title: "Shulker Mimic"
 	quest.ADB1E8B9B82C6CC5.quest_desc: ["เปลี่ยนความร้อนเป็นแรงหมุน"]
 	quest.ADB1E8B9B82C6CC5.quest_subtitle: "ความร้อนและนิวเคลียร์"
 	quest.ADB1E8B9B82C6CC5.title: "Stirling Engine"
 	quest.ADFAFDF3BC4E941C.quest_desc: ["หาแล้วเข้าไปข้างใน: Aviary (When Dungeons Arise) Explorer's Compass: ค้น \"aviary\""]
 	quest.ADFAFDF3BC4E941C.title: "Aviary"
 	quest.ADFD3AA613CE282C.quest_desc: ["ปราบ Invoker ผู้นำจอมเวท Illager"]
-	quest.ADFD3AA613CE282C.quest_subtitle: "บอส: Invoker"
+	quest.ADFD3AA613CE282C.quest_subtitle: "บอสไม่บังคับ: Invoker | Act 6 | โลกปกติ"
 	quest.ADFD3AA613CE282C.title: "จอมเวท Illager"
 	quest.AE5C87A5E646F1F2.quest_desc: ["ปราบ Grottol (Mowzie's Mobs)"]
 	quest.AE5C87A5E646F1F2.title: "Grottol"
+	quest.AF0400DD7236DAE1.quest_desc: ["บอสอาณาเขตตัวที่สามของ The Abyss", "ปราบ Crystal Golem และเก็บ Crystal Hand ไว้", "", "&eThe Abyss ยังไม่จบ&r Nightblade บอสตัวสุดท้าย ต้องใช้ Eye of Abyss ที่ทำจาก Elder Eye, Roka Horn และ Crystal Hand คุณจะกลับมาหาเขาใน Act 7 (The Abyss II)", "", "&6&lถัดไป: &rเจ้าแห่งใต้พิภพ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rThe Abyss"]
+	quest.AF0400DD7236DAE1.quest_subtitle: "บอส: Crystal Golem | Act 3 | The Abyss"
+	quest.AF0400DD7236DAE1.title: "The Abyss I: Crystal Golem"
 	quest.B06E5D95E3CBDB0A.quest_desc: ["ศัตรูของอาณาจักรที่ไปถึงใจกลางเมืองจะเริ่มการล้อม: ปราบทหาร 15 นาย แล้วยึดใจกลางเมืองไว้ 60 วินาที", "ผู้พิชิตปกครองเมือง: ตั้งภาษีและรับส่วนแบ่งรายได้ที่บอร์ดศาลากลางหรือในหน้าจอบริหาร การกบฏ การแพ้สงคราม หรือหายไปสองสัปดาห์ จะจบการปกครอง", "ฝ่าย (faction) ของ Recruits คือตระกูลของคุณ: สมาชิกทุกคนใช้ชื่อเสียงและการปกครองร่วมกับคุณ", "{\"text\":\"[เปิดหน้าจอบริหาร]\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/kingdoms manage\"}}"]
 	quest.B06E5D95E3CBDB0A.quest_subtitle: "ยึดเมือง"
 	quest.B06E5D95E3CBDB0A.title: "ผู้ชิงบัลลังก์"
-	quest.B1467B747A4574F3.quest_desc: ["ราคา: 1 Crown", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.B1467B747A4574F3.quest_subtitle: "ราคา 1 Crown"
-	quest.B1467B747A4574F3.title: "Netherite Upgrade Template"
 	quest.B1EDB2ECA6E38929.quest_desc: ["ทำ Cooked Rice (Farmer's Delight) "]
 	quest.B1EDB2ECA6E38929.title: "Cooked Rice"
 	quest.B20468983687E4F6.quest_desc: ["จุดพักของระหว่างเครื่องจักร"]
@@ -1404,6 +1451,9 @@
 	quest.B31779543D3E8E25.quest_desc: ["สมุดเวทที่ดีที่สุดที่จอมเวทจะมีได้"]
 	quest.B31779543D3E8E25.quest_subtitle: "Dragonskin Spell Book"
 	quest.B31779543D3E8E25.title: "สมุดเวทหนังมังกร"
+	quest.B31C94C6B60DCE5F.quest_desc: ["Nether เปิดแล้ว จุดพอร์ทัลแล้วลงไป", "Eye of Flame และ Eye of Monstrous จาก Act 4 ชี้ไปหา Ignis และ Netherite Monstrosity", "", "&6&lถัดไป: &rWithered Abomination", "{@pagebreak}", "&6&lAct 5: คู่มือบอส&r", "&eเส้นหลัก ขั้น T9 ถึง T10:&r 1. Withered Abomination  2. Helvar, the Underworld Knight  3. Ashlord, the Infernal Dragon  4. Netherite Monstrosity  5. Gauntlet  6. Ignited Revenant (ด่านหน้า)  7. Ignis  8. Void Titan  9. Void Visage", "&7ไม่บังคับ:&r Wither, Wildfire, Lava Eater, Warped Fungussus, Echo of Tyros, Jailor", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุด Netherite, ยา Fire Resistance เยอะ ๆ, golden apple, นมสำหรับสถานะ Wither", "&7ควรฆ่า Wither สักครั้ง (เควสไม่บังคับ) เพราะ Harbinger ใน Act 6 ต้องใช้ Nether Star&r"]
+	quest.B31C94C6B60DCE5F.quest_subtitle: "เริ่ม Act 5"
+	quest.B31C94C6B60DCE5F.title: "ฝ่าเปลวเพลิง"
 	quest.B32AD36C83F585CD.quest_desc: ["ISS: Magic From The East เพิ่มสำนักเวทและคาถาแบบตะวันออก เรียนคาถาจากสำนักนี้ 1 บท แล้วกดเครื่องหมายถูก"]
 	quest.B32AD36C83F585CD.quest_subtitle: "ISS: Magic From The East"
 	quest.B32AD36C83F585CD.title: "เวทแห่งตะวันออก"
@@ -1421,13 +1471,22 @@
 	quest.B44A71A99255EBAA.title: "Endermaptera"
 	quest.B475851EEA3B8164.quest_desc: ["ทำ Beef Stew (Farmer's Delight) "]
 	quest.B475851EEA3B8164.title: "Beef Stew"
+	quest.B4A7FB56ED04CE92.quest_desc: ["อัศวินแห่ง Collapsed Kingdom ลุกขึ้นอีกครั้ง และแข็งแกร่งกว่าเดิม", "", "&6&lถัดไป: &rThe Dead King", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCollapsed Kingdom แห่งเดียวกับ Beheaded Knight ลึกเข้าไปในดันเจี้ยน", "&7Possessed Paladin ในลานประลองของปราสาทนี้เป็นบอสของ Act 3 เก็บไว้ทีหลังได้&r"]
+	quest.B4A7FB56ED04CE92.quest_subtitle: "บอส: Resurrected Knight | Act 1 | โลกปกติ"
+	quest.B4A7FB56ED04CE92.title: "Resurrected Knight"
 	quest.B4B79EA61B87AC67.quest_desc: ["รูนสำนักอัญเชิญ ใช้ทำ Upgrade Orb และอุปกรณ์ของสำนัก (Iron's Spells)"]
 	quest.B4B79EA61B87AC67.title: "Evocation Rune"
 	quest.B4BA8794F1827D73.quest_desc: ["หัวใจของอาณาจักร วางแล้วตั้งชื่ออาณานิคม"]
 	quest.B4BA8794F1827D73.quest_subtitle: "หัวใจของอาณาจักร"
 	quest.B4BA8794F1827D73.title: "ศาลากลาง"
+	quest.B4FD9138076ED5E5.quest_desc: ["บอสอาณาเขตตัวแรกจากสามตัวของ The Abyss", "ปราบ Elder และเก็บ Elder Eye ไว้", "", "&6&lถัดไป: &rThe Abyss I: The Roka", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rThe Abyss หนังสือ Chronicle ของมอดบอกว่าบอสแต่ละตัวอยู่ไบโอมไหน"]
+	quest.B4FD9138076ED5E5.quest_subtitle: "บอส: Elder | Act 3 | The Abyss"
+	quest.B4FD9138076ED5E5.title: "The Abyss I: Elder"
 	quest.B5E4326F4258CA4B.quest_desc: ["หาแล้วเข้าไปข้างใน: Greenwood Pub (When Dungeons Arise) Explorer's Compass: ค้น \"greenwood_pub\""]
 	quest.B5E4326F4258CA4B.title: "Greenwood Pub"
+	quest.B661E0B9547EE367.quest_desc: ["Remnants: ผู้ปกครองที่ล่มสลายสี่ตนรออยู่ใน Eclipsed Realm สมุด Boss Hunts บอกวิธีไปและวิธีเรียกแต่ละตน", "เข้าสู่ Eclipsed Realm", "", "&6&lถัดไป: &rGravebound Warden"]
+	quest.B661E0B9547EE367.quest_subtitle: "เข้าสู่ Eclipsed Realm"
+	quest.B661E0B9547EE367.title: "Eclipsed Realm"
 	quest.B6CB5ACC9C76C35F.quest_desc: ["หาแล้วเข้าไปข้างใน: Mausoleum (Ice and Fire) Explorer's Compass: ค้น \"mausoleum\""]
 	quest.B6CB5ACC9C76C35F.title: "Mausoleum"
 	quest.B6D75FE37CB24FD4.quest_desc: ["ทำ Pasta with Meatballs (Farmer's Delight) "]
@@ -1443,9 +1502,12 @@
 	quest.B8D736DB647E90A9.quest_desc: ["Waystone เชื่อมสถานที่: เปิดใช้แล้ววาร์ประหว่าง Waystone ที่รู้จัก มินิแมพและแผนที่โลกของ Xaero แสดงที่ที่เคยไป", "Alt+W เปิดรายการ waypoint, Alt+Q เพิ่ม waypoint"]
 	quest.B8D736DB647E90A9.quest_subtitle: "Waystone และแผนที่"
 	quest.B8D736DB647E90A9.title: "การเดินทาง"
-	quest.B90779FD8B55AFD7.quest_desc: ["ปราบ Sun Spirit, Ignis และ Ashlord", "", "&6&lถัดไป: &rการล่าครั้งสุดท้าย"]
+	quest.B90779FD8B55AFD7.quest_desc: ["ท้องฟ้าเป็นของคุณแล้ว: Sun Spirit, Lunar Monstrosity และ Touch of Aaroncos พ่ายแพ้ Nether เปิดแล้ว", "", "&6&lถัดไป: &rฝ่าเปลวเพลิง"]
 	quest.B90779FD8B55AFD7.quest_subtitle: "จบ Act 4"
-	quest.B90779FD8B55AFD7.title: "ระหว่างสวรรค์กับนรก"
+	quest.B90779FD8B55AFD7.title: "เหนือเมฆ"
+	quest.B90A5F937EFFC0C3.quest_desc: ["Born in Chaos: Sir Pumpkinhead ขี่ม้าออกมาในคืนมืด ตีให้ตกม้าแล้วปิดฉาก Sir the Headless", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rโลกปกติ ในคืนมืด"]
+	quest.B90A5F937EFFC0C3.quest_subtitle: "บอสไม่บังคับ: Sir Pumpkinhead | Act 6 | โลกปกติ"
+	quest.B90A5F937EFFC0C3.title: "Sir Pumpkinhead"
 	quest.B945D7B076E301B9.quest_desc: ["ประกอบรถไฟด้วย Controls แล้ววิ่งระหว่าง 2 สถานี จากนั้นกดเครื่องหมายถูก"]
 	quest.B945D7B076E301B9.quest_subtitle: "วิ่งระหว่าง 2 สถานี"
 	quest.B945D7B076E301B9.title: "รถไฟขบวนแรก"
@@ -1474,20 +1536,17 @@
 	quest.BC230663BDE75C51.quest_desc: ["ทากาวให้บล็อกเคลื่อนไปด้วยกัน"]
 	quest.BC230663BDE75C51.quest_subtitle: "เครื่องมือ"
 	quest.BC230663BDE75C51.title: "Super Glue"
+	quest.BC2C8DDBF3B06C08.quest_desc: ["Remnants: The Forgotten Watcher รออยู่ใน Forgotten Observatory", "", "&6&lถัดไป: &rHollow Sovereign", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rForgotten Observatory ใน Eclipsed Realm", "&6&lการสู้: &rมันสร้างภาพลวงของตัวเอง ตัวจริงคือตัวที่ยิง Memory Bolt"]
+	quest.BC2C8DDBF3B06C08.quest_subtitle: "บอส: The Forgotten Watcher | Act 7 | Eclipsed Realm"
+	quest.BC2C8DDBF3B06C08.title: "The Forgotten Watcher"
 	quest.BCEC96B955314021.quest_desc: ["เวทน้ำ (Somake Spells)"]
 	quest.BCEC96B955314021.title: "Tidebound"
 	quest.BDDC3991C19C74B0.quest_desc: ["หาแล้วเข้าไปข้างใน: Small Nether Dungeon (YUNG's Better Dungeons) Explorer's Compass: ค้น \"small_nether_dungeon\""]
 	quest.BDDC3991C19C74B0.title: "Small Nether Dungeon"
-	quest.BE2468D605F88C05.quest_desc: ["ราคา: 2 Bevel", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.BE2468D605F88C05.quest_subtitle: "ราคา 2 Bevel"
-	quest.BE2468D605F88C05.title: "คบเพลิง x64"
 	quest.BE565D615F750948.quest_desc: ["ไปเยือน biome Dark Forest (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.BE565D615F750948.title: "Dark Forest"
 	quest.BE84BA7FBCAF03F2.quest_desc: ["ปราบ Anglerfish (Aquamirae)"]
 	quest.BE84BA7FBCAF03F2.title: "Anglerfish"
-	quest.BEA302FFE6B48BD9.quest_desc: ["ฆ่า Ghoul 20 ตัว (The Graveyard)", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.BEA302FFE6B48BD9.quest_subtitle: "ทำซ้ำได้"
-	quest.BEA302FFE6B48BD9.title: "ค่าหัว: Ghoul"
 	quest.BEC7EE283A2388FD.quest_desc: ["หาแล้วเข้าไปข้างใน: Crypt (The Graveyard) Explorer's Compass: ค้น \"crypt\""]
 	quest.BEC7EE283A2388FD.title: "Crypt"
 	quest.BED6991F80938201.quest_desc: ["Mechanical Crafter สำหรับสูตรขนาดใหญ่"]
@@ -1512,7 +1571,7 @@
 	quest.C12FE90027E042A7.quest_desc: ["ปราบ Illusioner (Friends&Foes)"]
 	quest.C12FE90027E042A7.title: "Illusioner"
 	quest.C15A9E36554A44CF.quest_desc: ["Deep Aether: ปราบ Eye of the Storm", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ&r", "&6&lอยู่ที่: &rBrass Dungeon ของ Deep Aether ในเขต Storm Cloud ของ Aether", "&6&lวิธีสู้: &rพายุบินได้ที่ประกอบจากหลายท่อน ลมแรงจะผลักเรา: สู้บนพื้นแข็งแล้วตีที่ดวงตา", "&6&lเตรียม: &rยา Slow Falling หรือ Feather Falling ธนู"]
-	quest.C15A9E36554A44CF.quest_subtitle: "บอสไม่บังคับ: Eye of the Storm"
+	quest.C15A9E36554A44CF.quest_subtitle: "บอสไม่บังคับ: Eye of the Storm | Act 4 | Aether"
 	quest.C15A9E36554A44CF.title: "ดวงตาแห่งพายุ"
 	quest.C15F883BDB655BDC.quest_desc: ["ปราบ Sculk Centipede 3 ตัว (Deeper and Darker)"]
 	quest.C15F883BDB655BDC.title: "Sculk Centipede"
@@ -1539,8 +1598,8 @@
 	quest.C44EC05CCD1C9D9D.quest_desc: ["ดันสิ่งก่อสร้างไปตามแนวเส้น"]
 	quest.C44EC05CCD1C9D9D.quest_subtitle: "สิ่งประดิษฐ์เคลื่อนที่"
 	quest.C44EC05CCD1C9D9D.title: "Mechanical Piston"
-	quest.C4EC0BAABFF35358.quest_desc: ["หา stronghold (YUNG's Better Strongholds) แล้วปราบ Ender Dragon", "", "&6&lถัดไป: &rผู้พิทักษ์แห่ง End", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rstronghold (YUNG's Better Strongholds): โยน Eye of Ender หรือค้น \"stronghold\" ใน Explorer's Compass", "&6&lวิธีสู้: &rยิง End Crystal บนเสาก่อน แล้วตีมังกรตอนมันลงเกาะบนประตู", "&6&lเตรียม: &rธนู บล็อก ยา Slow Falling ฟักทองไว้สวมกันเอนเดอร์แมน"]
-	quest.C4EC0BAABFF35358.quest_subtitle: "บอส: Ender Dragon"
+	quest.C4EC0BAABFF35358.quest_desc: ["หา stronghold (YUNG's Better Strongholds) แล้วปราบ Ender Dragon", "", "&6&lถัดไป: &rEndstone Golem", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rstronghold (YUNG's Better Strongholds): โยน Eye of Ender หรือค้น \"stronghold\" ใน Explorer's Compass", "&6&lวิธีสู้: &rยิง End Crystal บนเสาก่อน แล้วตีมังกรตอนมันลงเกาะบนประตู", "&6&lเตรียม: &rธนู บล็อก ยา Slow Falling ฟักทองไว้สวมกันเอนเดอร์แมน"]
+	quest.C4EC0BAABFF35358.quest_subtitle: "บอส: Ender Dragon | Act 7 | The End"
 	quest.C4EC0BAABFF35358.title: "Ender Dragon"
 	quest.C50DFCE197997247.quest_desc: ["ติดใบพัดหรือเครื่องยนต์และที่บังคับ บินไปกลับ 500 บล็อก แล้วกดเครื่องหมายถูก"]
 	quest.C50DFCE197997247.quest_subtitle: "บินไปกลับ 500 บล็อก"
@@ -1556,7 +1615,7 @@
 	quest.C67BEBAFDC50CA42.quest_subtitle: "เป้าหมายสะสม"
 	quest.C67BEBAFDC50CA42.title: "สารานุกรมอสูร: หลังประตูมิติ: 50%"
 	quest.C69E8F03986E5E18.quest_desc: ["Bosses'Rise: คราเคนโผล่ขึ้นจากห้วงลึก", "", "&6&lถัดไป: &rผู้สยบพงไพร", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rเรือ Kraken Ship ลำเดิม ทันทีหลังโจรสลัด 3 คนตาย", "&6&lวิธีสู้: &r500 HP บอสที่ยากสุดของ Act นี้: สู้จากดาดฟ้าเรือ ไม่ใช่ในน้ำ โจมตีระยะไกลปลอดภัยที่สุด", "&6&lเตรียม: &rยา Water Breathing ธนูหรือหน้าไม้กับลูกเยอะ ๆ ชุดเพชร golden apple"]
-	quest.C69E8F03986E5E18.quest_subtitle: "บอส: Kraken"
+	quest.C69E8F03986E5E18.quest_subtitle: "บอส: Nerakyss, the Kraken | Act 2 | โลกปกติ"
 	quest.C69E8F03986E5E18.title: "Nerakyss คราเคน"
 	quest.C6C70C9955851CC8.quest_desc: ["ไปเยือน biome Smogstem Forest (The Undergarden) ใช้ Nature's Compass หาได้"]
 	quest.C6C70C9955851CC8.title: "Smogstem Forest"
@@ -1569,6 +1628,9 @@
 	quest.C74058AFAF3CED4B.quest_desc: ["ทำเควสในบทนี้ให้ครบ 8 จาก 30 ข้อ"]
 	quest.C74058AFAF3CED4B.quest_subtitle: "เป้าหมายสะสม"
 	quest.C74058AFAF3CED4B.title: "สารานุกรมอสูร: สัตว์ในตำนาน: 25%"
+	quest.C7744D5C420DC490.quest_desc: ["Iron's Spells: Echo of Tyros ผู้ถือเปลวไฟคนแรก เฝ้า Citadel", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCitadel ของ Iron's Spells Explorer's Compass: ค้นคำว่า \"citadel\"", "&6&lการสู้: &rเวทไฟรอบด้าน เตรียม Fire Resistance และ counterspell"]
+	quest.C7744D5C420DC490.quest_subtitle: "บอสไม่บังคับ: Echo of Tyros | Act 5 | โลกปกติ"
+	quest.C7744D5C420DC490.title: "Echo of Tyros"
 	quest.C7AE96EDCAFC3ECB.quest_desc: ["ไปเยือน biome Gronglegrowth (The Undergarden) ใช้ Nature's Compass หาได้"]
 	quest.C7AE96EDCAFC3ECB.title: "Gronglegrowth"
 	quest.C85594825176A376.quest_desc: ["เยือนอาณาจักร Aldria (มนุษย์ ไร่นา)"]
@@ -1578,9 +1640,6 @@
 	quest.C88426E6B25320C6.title: "Lifestealer"
 	quest.C8C78C9BD5864DDE.quest_desc: ["สุ่ม affix ใหม่ให้ของระดับ Common ถึง Rare"]
 	quest.C8C78C9BD5864DDE.title: "Simple Reforging Table"
-	quest.C90A7F995A9F6FB0.quest_desc: ["ฆ่าเอนเดอร์แมน 8 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.C90A7F995A9F6FB0.quest_subtitle: "ทำซ้ำได้"
-	quest.C90A7F995A9F6FB0.title: "ค่าหัว: เอนเดอร์แมน"
 	quest.C91ECF4E50170B84.quest_desc: ["หาแล้วเข้าไปข้างใน: Infernal Pumpkin (Born in Chaos) Explorer's Compass: ค้น \"infernal_pumpkin\""]
 	quest.C91ECF4E50170B84.title: "Infernal Pumpkin"
 	quest.C95676B18FFC9DA6.quest_desc: ["ทำ Noodle Soup (Farmer's Delight) "]
@@ -1591,7 +1650,7 @@
 	quest.C9D55F77C1B5DA1C.quest_desc: ["หาแล้วเข้าไปข้างใน: Apotheosis Tower (Apotheosis) Explorer's Compass: ค้น \"tower\""]
 	quest.C9D55F77C1B5DA1C.title: "Apotheosis Tower"
 	quest.C9DA72FEC3FDDBD8.quest_desc: ["เคลียร์ Bronze Dungeon แล้วปราบ Slider", "", "&6&lถัดไป: &rราชินีวาลคิรี", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rBronze Dungeon ซ่อนอยู่ในเนินเขาของ Aether", "&6&lวิธีสู้: &r&cทำดาเมจได้ด้วยอีเต้อเท่านั้น&r หลบตอนมันพุ่ง แล้วตีตอนมันหยุดนิ่ง ต้องอยู่ในห้อง", "&6&lเตรียม: &rอีเต้อดี ๆ (Zanite หรือเพชร) ชุดของ Aether"]
-	quest.C9DA72FEC3FDDBD8.quest_subtitle: "บอส: Bronze Dungeon"
+	quest.C9DA72FEC3FDDBD8.quest_subtitle: "บอส: Slider | Act 4 | Aether"
 	quest.C9DA72FEC3FDDBD8.title: "Slider"
 	quest.C9E78BD19E0F51E8.quest_desc: ["หาแล้วเข้าไปข้างใน: Pixie Village (Ice and Fire) Explorer's Compass: ค้น \"pixie_village\""]
 	quest.C9E78BD19E0F51E8.title: "Pixie Village"
@@ -1676,9 +1735,6 @@
 	quest.D201519C91414C8A.title: "ฐานบนดวงจันทร์"
 	quest.D204AC8E2A41CBAA.quest_desc: ["Rare Ink ใช้เขียนเวทระดับ Rare (Iron's Spells)"]
 	quest.D204AC8E2A41CBAA.title: "Rare Ink"
-	quest.D2299647F4B2E702.quest_desc: ["ราคา: 4 Bevel", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.D2299647F4B2E702.quest_subtitle: "ราคา 4 Bevel"
-	quest.D2299647F4B2E702.title: "ป้ายชื่อ"
 	quest.D30B6BAFFE54F9D1.quest_desc: ["จอมเวท อสูร และลัทธิต่าง ๆ มีที่ของตัวเอง หลายแห่งมี scroll เวท ของหายาก หรือมินิบอส", "เข้าไปข้างในแต่ละแห่งเพื่อทำเควส"]
 	quest.D30B6BAFFE54F9D1.quest_subtitle: "หอเวท ถ้ำอสูร สุสาน และที่ซ่อนลัทธิ"
 	quest.D30B6BAFFE54F9D1.title: "ซากปรักหักพัง: หอคอยจอมเวทและรังอสูร"
@@ -1714,6 +1770,9 @@
 	quest.D6FE3F17A3F1E429.title: "สนามยิงธนู"
 	quest.D741B9D0739F8836.quest_desc: ["หาแล้วเข้าไปข้างใน: Monastery (When Dungeons Arise) Explorer's Compass: ค้น \"monastery\""]
 	quest.D741B9D0739F8836.title: "Monastery"
+	quest.D79D3CB34B5EFB8E.quest_desc: ["Remnants: Ossukage ดาบดำ จะปรากฏที่ Ancient Altar", "", "&6&lถัดไป: &rThe Forgotten Watcher", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAncient Altar สมุด Boss Hunts ให้คำใบ้ของพิธี"]
+	quest.D79D3CB34B5EFB8E.quest_subtitle: "บอส: Ossukage | Act 7 | Eclipsed Realm"
+	quest.D79D3CB34B5EFB8E.title: "Ossukage"
 	quest.D7D37440381F0521.quest_desc: ["ไปเยือน biome Auroral Garden (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.D7D37440381F0521.title: "Auroral Garden"
 	quest.D7D569EC32404178.quest_desc: ["ปราบ Muncher 3 ตัว (The Undergarden)"]
@@ -1735,20 +1794,17 @@
 	quest.D954011A1BE29450.title: "Hand Crank"
 	quest.D9DCCC08C7E46BE1.quest_desc: ["หาแล้วเข้าไปข้างใน: Kobold Den (Kobolds) Explorer's Compass: ค้น \"kobold_den\""]
 	quest.D9DCCC08C7E46BE1.title: "Kobold Den"
-	quest.DA4BC12F54B4CC03.quest_desc: ["ถุงมือยักษ์แห่ง Nether ปราบมันแล้วเก็บ Blazing Eye", "", "&6&lถัดไป: &rIgnis อัศวินเปลวไฟ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rลานผนึกลึกใน Nether (Y 15-40) มักอยู่ใต้ทะเลลาวา ขุดเข้าไปแถว Y 20", "&6&lเริ่ม: &rทุบ Ancient Carved Blackstone บนเสากลางลาน", "&6&lวิธีสู้: &r&cโดนดาเมจแค่ดวงตาบนฝ่ามือ&r ซึ่งจะปิดตอนมันต่อย มันฟื้นเลือดเต็มในไม่ถึงนาที อย่าออกจากการต่อสู้กลางคัน", "&6&lเตรียม: &rชุดดี ๆ ยา Fire Resistance ธนูไว้ยิงตา"]
-	quest.DA4BC12F54B4CC03.quest_subtitle: "บอส: Gauntlet"
+	quest.DA4BC12F54B4CC03.quest_desc: ["ถุงมือยักษ์แห่ง Nether ปราบมันแล้วเก็บ Blazing Eye", "", "&6&lถัดไป: &rIgnited Revenant", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rลานผนึกลึกใน Nether (Y 15-40) มักอยู่ใต้ทะเลลาวา ขุดเข้าไปแถว Y 20", "&6&lเริ่ม: &rทุบ Ancient Carved Blackstone บนเสากลางลาน", "&6&lวิธีสู้: &r&cโดนดาเมจแค่ดวงตาบนฝ่ามือ&r ซึ่งจะปิดตอนมันต่อย มันฟื้นเลือดเต็มในไม่ถึงนาที อย่าออกจากการต่อสู้กลางคัน", "&6&lเตรียม: &rชุดดี ๆ ยา Fire Resistance ธนูไว้ยิงตา"]
+	quest.DA4BC12F54B4CC03.quest_subtitle: "บอส: Gauntlet | Act 5 | Nether"
 	quest.DA4BC12F54B4CC03.title: "Gauntlet"
-	quest.DA94C940B2A5F7F1.quest_desc: ["อันตรายที่เก่าแก่ที่สุดหลับใหลอยู่ใต้ดิน พกคบเพลิงไปด้วย", "", "&6&lถัดไป: &rที่ซึ่งหินขับขาน", "{@pagebreak}", "&6&lAct 3: คู่มือบอส&r", "&eต้องผ่านเพื่อจบ Act:&r Skeleton Dwarf King, Forgotten Guardian, Stalker (หลัง Warden) และ Void Blossom", "&7ไม่บังคับ:&r Ancient Remnant และ Maledictus เป็นบอสท้ายเกมของ Cataclysm ข้ามไปก่อนได้ (Maledictus อยู่ในเส้นของ Act 5)", "", "&6&lลำดับที่แนะนำ&r", "1. Skeleton Dwarf King  2. Forgotten Guardian  3. Void Blossom  4. Warden  5. Stalker  เควสเปิดตามลำดับนี้", "", "&6&lอุปกรณ์&r", "ชุด Mythril (จากคนแคระ) หรือชุดเพชร, ธนู, คบเพลิง, ยา Night Vision, บล็อกสำหรับก่อ", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Void Lily (ปลูกแล้วละอองเกสรจะลอยไปทาง Void Blossom), Eye of Desert และ Eye of Curse"]
+	quest.DA94C940B2A5F7F1.quest_desc: ["อันตรายที่เก่าแก่ที่สุดหลับใหลอยู่ใต้ดิน พกคบเพลิงไปด้วย", "", "&6&lถัดไป: &rที่ซึ่งหินขับขาน", "{@pagebreak}", "&6&lAct 3: คู่มือบอส&r", "&eเส้นหลัก ขั้น T5 ถึง T6:&r 1. Skeleton Dwarf King  2. Possessed Paladin  3. Forgotten Guardian  4. Void Blossom  5. Sculksaur  6. Warden  7. Stalker  8. Last of Deepslate  9. Elder  10. The Roka  11. Crystal Golem", "&7ไม่บังคับ:&r Ancient Remnant, Ancient Ancient Remnant, Ancient Guardian, Wilden Chimera", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุด Mythril (จากคนแคระ) หรือชุดเพชร, ธนู, คบเพลิง, ยา Night Vision, บล็อกสำหรับก่อ", "", "&6&lไอเทมชี้ทาง&r", "รางวัล: Void Lily (ปลูกแล้วละอองเกสรจะลอยไปทาง Void Blossom), Eye of Desert (Ancient Remnant ไม่บังคับ) และ Eye of Curse (Maledictus ใน Act 6)"]
 	quest.DA94C940B2A5F7F1.quest_subtitle: "เริ่ม Act 3"
 	quest.DA94C940B2A5F7F1.title: "ลงสู่เบื้องลึก"
-	quest.DABCD2971141D1C0.quest_desc: ["ราคา: 3 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.DABCD2971141D1C0.quest_subtitle: "ราคา 3 Cog"
-	quest.DABCD2971141D1C0.title: "Waystone"
 	quest.DB06EB63A608BB47.quest_desc: ["คราฟต์ Hunter Table เพื่อเลื่อนเลเวลนักล่า"]
 	quest.DB06EB63A608BB47.quest_subtitle: "Hunter Table"
 	quest.DB06EB63A608BB47.title: "โต๊ะนักล่า"
-	quest.DB5C667C0ACD8788.quest_desc: ["Stalker ล่าด้วยเสียง ปราบมัน", "", "&6&lถัดไป: &rเจ้าแห่งใต้พิภพ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rใน Otherside: Stalker พุ่งออกมาจากแจกันโบราณปลอม ทุบแจกันในวิหารแล้วเตรียมตัวให้พร้อม", "&6&lวิธีสู้: &rมันล่าด้วยเสียง: สู้ในที่แคบแล้วตีต่อเนื่อง อย่าวิ่งไปมาทำเสียงดัง", "&6&lเตรียม: &rชุดเพชร ยารักษา อาวุธประชิดแรง ๆ"]
-	quest.DB5C667C0ACD8788.quest_subtitle: "บอส: Stalker"
+	quest.DB5C667C0ACD8788.quest_desc: ["Stalker ล่าด้วยเสียง ปราบมัน", "", "&6&lถัดไป: &rLast of Deepslate", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rใน Otherside: Stalker พุ่งออกมาจากแจกันโบราณปลอม ทุบแจกันในวิหารแล้วเตรียมตัวให้พร้อม", "&6&lวิธีสู้: &rมันล่าด้วยเสียง: สู้ในที่แคบแล้วตีต่อเนื่อง อย่าวิ่งไปมาทำเสียงดัง", "&6&lเตรียม: &rชุดเพชร ยารักษา อาวุธประชิดแรง ๆ"]
+	quest.DB5C667C0ACD8788.quest_subtitle: "บอส: Stalker | Act 3 | Otherside"
 	quest.DB5C667C0ACD8788.title: "Stalker"
 	quest.DB76451646EB173F.quest_desc: ["ไปเยือน biome Cherry Grove (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.DB76451646EB173F.title: "Cherry Grove"
@@ -1763,6 +1819,9 @@
 	quest.DC662751FD0F4045.title: "สารานุกรมอสูร: หลังประตูมิติ: 25%"
 	quest.DC6DDCCE6A874EF5.quest_desc: ["หาแล้วเข้าไปข้างใน: Keep Kayra (When Dungeons Arise) Explorer's Compass: ค้น \"keep_kayra\""]
 	quest.DC6DDCCE6A874EF5.title: "Keep Kayra"
+	quest.DC704C60A56EA7A2.quest_desc: ["Legendary Monsters: Lava Eater ว่ายอยู่ในทะเลลาวาของ Nether", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rจุดเกิดของ Lava Eater ในทะเลลาวาของ Nether เตรียม Fire Resistance"]
+	quest.DC704C60A56EA7A2.quest_subtitle: "บอสไม่บังคับ: Lava Eater | Act 5 | Nether"
+	quest.DC704C60A56EA7A2.title: "Lava Eater"
 	quest.DC8BE34D4544448A.quest_desc: ["หา Gem สักเม็ด Gem ดรอปจากมอนสเตอร์และใส่ในช่อง socket ของอุปกรณ์"]
 	quest.DC8BE34D4544448A.title: "A Gem"
 	quest.DD0F016A3B4D549F.quest_desc: ["จ่ายภาษีครบ 7 วัน"]
@@ -1770,9 +1829,6 @@
 	quest.DD0F016A3B4D549F.title: "พลเมืองตัวอย่าง"
 	quest.DD1108CF6C322C22.quest_desc: ["ปราบ Iceologer (Friends&Foes)"]
 	quest.DD1108CF6C322C22.title: "Iceologer"
-	quest.DDCC345A42CF97F5.quest_desc: ["ทุกเควสในบทนี้จ่ายเป็น &6เหรียญ&r (Create: Numismatics) บอสก็ดรอปเหรียญ และมอนสเตอร์ธรรมดาบางครั้งก็ดรอป", "ใช้เหรียญในบท &6ตลาด&r 8 Spur = 1 Bevel, 2 Bevel = 1 Sprocket, 4 Sprocket = 1 Cog, 8 Cog = 1 Crown, 8 Crown = 1 Sun แลกขึ้นลงได้ในโต๊ะคราฟต์", "ค่าหัวด้านล่างทำซ้ำได้เรื่อย ๆ ค่าหัวใหม่จะเปิดเมื่อคุณจบแต่ละ Act ของเส้นเรื่องหลัก"]
-	quest.DDCC345A42CF97F5.quest_subtitle: "เควสทำซ้ำได้ ได้เหรียญ"
-	quest.DDCC345A42CF97F5.title: "กระดานค่าหัว"
 	quest.DE80B67B53FB0060.quest_desc: ["รูนสำนักเอนเดอร์ ใช้ทำ Upgrade Orb และอุปกรณ์ของสำนัก (Iron's Spells)"]
 	quest.DE80B67B53FB0060.title: "Ender Rune"
 	quest.DED55CF48EF04F4C.quest_desc: ["เดินทางไปดาวอังคาร"]
@@ -1795,13 +1851,13 @@
 	quest.DFC98D709FD46FE2.title: "คำสาบานนักล่า"
 	quest.E0BE350051FEE2EF.quest_desc: ["Gem Case ใช้เก็บ Gem"]
 	quest.E0BE350051FEE2EF.title: "Gem Case"
-	quest.E0BFEAA8BC8072A2.quest_desc: ["ปราบบอสสุดท้ายทุกตัว ตำนานของคุณจะถูกเล่าขานตลอดไป"]
+	quest.E0BFEAA8BC8072A2.quest_desc: ["บอสของทั้งเจ็ด Act ล้มหมดแล้ว ตำนานของคุณจะถูกเล่าขานตลอดไป"]
 	quest.E0BFEAA8BC8072A2.quest_subtitle: "จบเส้นเรื่องหลัก"
 	quest.E0BFEAA8BC8072A2.title: "ผู้สังหารอสูรทั้งปวง"
 	quest.E0DFC13997349031.quest_desc: ["หาแล้วเข้าไปข้างใน: Wishing Well (When Dungeons Arise) Explorer's Compass: ค้น \"wishing_well\""]
 	quest.E0DFC13997349031.title: "Wishing Well"
 	quest.E13D6BCA93047A24.quest_desc: ["เคลียร์ Silver Dungeon แล้วปราบ Valkyrie Queen", "", "&6&lถัดไป: &rวิญญาณสุริยะ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rSilver Dungeon บนเกาะเมฆขนาดใหญ่ใน Aether", "&6&lเริ่ม: &rฆ่า Valkyrie ในดันเจี้ยนให้ได้ Victory Medal 10 อัน แล้วคุยกับราชินี", "&6&lวิธีสู้: &rตีประชิดแรงมาก: ชุด Zanite เต็มชุดขึ้นไปและยารักษา", "&6&lเตรียม: &rชุด Zanite หรือเพชร ยารักษา ดาบแรง ๆ"]
-	quest.E13D6BCA93047A24.quest_subtitle: "บอส: Silver Dungeon"
+	quest.E13D6BCA93047A24.quest_subtitle: "บอส: Valkyrie Queen | Act 4 | Aether"
 	quest.E13D6BCA93047A24.title: "ราชินีวาลคิรี"
 	quest.E1473D7C8C33949C.quest_desc: ["ทำให้อากาศใน Envelope ร้อน"]
 	quest.E1473D7C8C33949C.quest_subtitle: "ลอยตัว"
@@ -1809,6 +1865,9 @@
 	quest.E14BB3D4C5592F15.quest_desc: ["สั่งของชุดหนึ่งเมื่อได้สัญญาณเรดสโตน"]
 	quest.E14BB3D4C5592F15.quest_subtitle: "พัสดุ"
 	quest.E14BB3D4C5592F15.title: "Redstone Requester"
+	quest.E14DA1924CE274DA.quest_desc: ["Legendary Monsters: ไดโนเสาร์โครงกระดูกเฝ้ารังของมัน", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rSkeletosaurus Nest บนพื้นดิน Explorer's Compass: ค้นคำว่า \"skeletosaurus\""]
+	quest.E14DA1924CE274DA.quest_subtitle: "บอสไม่บังคับ: Skeletosaurus | Act 1 | โลกปกติ"
+	quest.E14DA1924CE274DA.title: "Skeletosaurus"
 	quest.E18070B3736DDF1F.quest_desc: ["ปราบ Eel (Aquamirae)"]
 	quest.E18070B3736DDF1F.title: "Eel"
 	quest.E1C0AD59750F5FC9.quest_desc: ["ล้าง หลอม และรมควันทีละมาก ๆ"]
@@ -1822,6 +1881,9 @@
 	quest.E2F38FBC34977B6D.title: "Jade Cliffs"
 	quest.E35E68824FEB8D14.quest_desc: ["ทำ Mead (Brewin' and Chewin') "]
 	quest.E35E68824FEB8D14.title: "Mead"
+	quest.E36416182EB8C5AB.quest_desc: ["Ars Nouveau: เรียก Wilden Chimera ด้วยพิธี Summon Wilden แล้วปราบมัน", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lเริ่มสู้: &rRitual Brazier กับ Tablet of Summon Wilden เสริมตามที่ Worn Notebook บอก", "&6&lการสู้: &rมันพุ่ง ยิงหนาม และคำราม รางวัล: Wilden Tribute"]
+	quest.E36416182EB8C5AB.quest_subtitle: "บอสไม่บังคับ: Wilden Chimera | Act 3 | โลกปกติ"
+	quest.E36416182EB8C5AB.title: "Wilden Chimera"
 	quest.E386C0307FA93E85.quest_desc: ["ปราบ Vampire 5 ตัว (Vampirism)"]
 	quest.E386C0307FA93E85.title: "Vampire"
 	quest.E39C4160B23D8356.quest_desc: ["หาแล้วเข้าไปข้างใน: Illager Corsair (When Dungeons Arise) Explorer's Compass: ค้น \"illager_corsair\""]
@@ -1863,11 +1925,8 @@
 	quest.E8317EF561373AB6.quest_desc: ["อุปกรณ์อาจดรอปพร้อมระดับความหายากและ affix สุ่ม Gem ใส่ในช่อง socket ได้ world tier เพิ่มขึ้นตามความคืบหน้าและทำให้ทุกอย่างแรงขึ้น", "ดูบทอุปกรณ์และของดรอป"]
 	quest.E8317EF561373AB6.quest_subtitle: "Apotheosis"
 	quest.E8317EF561373AB6.title: "ของดรอปที่มี affix"
-	quest.E84503082EEAE005.quest_desc: ["ฆ่าซอมบี้ 20 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.E84503082EEAE005.quest_subtitle: "ทำซ้ำได้"
-	quest.E84503082EEAE005.title: "ค่าหัว: ซอมบี้"
 	quest.E897477B5EAAF379.quest_desc: ["Mutant Monsters: ปราบ Mutant Zombie", "", "&6&lถัดไป: &rExplorer's Compass", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rMutant Zombie เกิดแทนซอมบี้ปกติบางส่วนตอนกลางคืน เดินเล่นในที่โล่งตอนกลางคืน", "&6&lวิธีสู้: &rมันทุบพื้น: กระโดดหรือถอยเมื่อมันยกแขน", "&cมันลุกขึ้นใหม่หลัง \"ตาย\"!&r จุดไฟเผาร่าง (Flint and Steel) ตอนมันนอนอยู่เพื่อจบให้สนิท", "&6&lเตรียม: &rFlint and Steel, โล่, ดาบที่มี Smite ช่วยได้ (ซอมบี้เป็นอันเดด)"]
-	quest.E897477B5EAAF379.quest_subtitle: "บอส: Mutant Zombie"
+	quest.E897477B5EAAF379.quest_subtitle: "บอส: Mutant Zombie | Act 1 | โลกปกติ"
 	quest.E897477B5EAAF379.title: "มีตัวใหญ่กว่านั้น"
 	quest.E8E23EAB85B62768.quest_desc: ["ไปเยือน biome Crimson Forest (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.E8E23EAB85B62768.title: "Crimson Forest"
@@ -1879,13 +1938,16 @@
 	quest.EA56675054316975.title: "Legendary Ink"
 	quest.EA7685CCB647A31B.quest_desc: ["ไปเยือน biome End Reef (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.EA7685CCB647A31B.title: "End Reef"
+	quest.EA7723AA9E4FFA74.quest_desc: ["Astral Dimension: ปราบ Angel", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAstral Dimension บอสเสริม เรียกที่ Angel Debris"]
+	quest.EA7723AA9E4FFA74.quest_subtitle: "บอสไม่บังคับ: Angel | Act 6 | Astral Dimension"
+	quest.EA7723AA9E4FFA74.title: "Angel"
 	quest.EA819B537A04491D.quest_desc: ["ใช้ทำ Rune ธาตุ (Mixer) และสูตรพิเศษอื่น ๆ"]
 	quest.EA819B537A04491D.quest_subtitle: "วัตถุดิบมังกร"
 	quest.EA819B537A04491D.title: "เลือดและเกล็ดมังกรสายฟ้า"
 	quest.EABA2381F2E6C55B.quest_desc: ["Cataclysm: Spellbooks: สมุดเวทที่ดึงพลังจาก Ignis"]
 	quest.EABA2381F2E6C55B.quest_subtitle: "Cataclysm: Spellbooks"
 	quest.EABA2381F2E6C55B.title: "สมุดเวท Ignis"
-	quest.EB04978EC8BD4A29.quest_desc: ["Better Combat ทำให้ต่อคอมโบได้ อาวุธแต่ละประเภทมีท่าของตัวเอง", "Epic Knights, Simply Swords และ Iron's Spells ให้เครื่องมือครบ กดเครื่องหมายถูกเพื่อเข้าสมาคม", "", "&6&lถัดไป: &rราตรีแห่งความโกลาหล", "{@pagebreak}", "&6&lลำดับของ Act 1&r", "1. Supreme Bonescaller  2. Mutant Zombie (พก Flint and Steel ไปด้วย)  3. Ferrous Wroughtnaut  ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้าได้", "&6&lอุปกรณ์&r", "ชุดเหล็ก + โล่ก็พอ อาวุธเหล็กกล้าของ Epic Knights เป็นอัปเกรดที่ดี"]
+	quest.EB04978EC8BD4A29.quest_desc: ["Better Combat ทำให้ต่อคอมโบได้ อาวุธแต่ละประเภทมีท่าของตัวเอง", "Epic Knights, Simply Swords และ Iron's Spells ให้เครื่องมือครบ กดเครื่องหมายถูกเพื่อเข้าสมาคม", "", "&6&lถัดไป: &rราตรีแห่งความโกลาหล", "{@pagebreak}", "&6&lAct 1: คู่มือบอส&r", "&eเส้นหลัก ขั้น T1 ถึง T2:&r 1. Supreme Bonescaller  2. Mutant Zombie  3. Beheaded Knight (ด่านหน้า)  4. Resurrected Knight  5. The Dead King  6. Conjunctivius  7. The Concierge  8. Ferrous Wroughtnaut", "&7ไม่บังคับ:&r Skeletosaurus", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ชุดเหล็ก + โล่ก็พอ อาวุธเหล็กกล้าของ Epic Knights เป็นอัปเกรดที่ดี พก Flint and Steel ไปสู้ Mutant Zombie"]
 	quest.EB04978EC8BD4A29.quest_subtitle: "คอมโบและอาวุธ"
 	quest.EB04978EC8BD4A29.title: "สมาคมนักล่า"
 	quest.EB51D6ECD96FB7EB.quest_desc: ["ปราบ Shattered 3 ตัว (Deeper and Darker)"]
@@ -1896,17 +1958,20 @@
 	quest.EBABCC7FBF27056F.quest_desc: ["สร้างประตูด้วย Stone Bricks แล้วจุดด้วย Catalyst เพื่อเข้าสู่ Undergarden", "", "&6&lถัดไป: &rผู้พิทักษ์ที่ถูกลืม", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lเริ่ม: &rประตู: กรอบ Stone Bricks (แบบประตู Nether) จุดด้วย Catalyst (ดูสูตร Catalyst ใน JEI)"]
 	quest.EBABCC7FBF27056F.quest_subtitle: "มิติใต้ดิน"
 	quest.EBABCC7FBF27056F.title: "Undergarden"
+	quest.EBACC1E37D23B821.quest_desc: ["Legendary Monsters: โกเลมน้ำแข็งเฝ้า Frostbitten Temple", "", "&6&lถัดไป: &rFrostmaw อสูรน้ำแข็ง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rFrostbitten Temple ในเขตหิมะ Explorer's Compass: ค้นคำว่า \"frostbitten temple\"", "&6&lการสู้: &rหนามน้ำแข็งทำให้ช้า เตรียมชุดกันหนาวและนม"]
+	quest.EBACC1E37D23B821.quest_subtitle: "บอส: Frostbitten Golem | Act 2 | โลกปกติ"
+	quest.EBACC1E37D23B821.title: "Frostbitten Golem"
 	quest.EBBCDABCB144682E.quest_desc: ["หลักไม้ฆ่าแวมไพร์ที่อ่อนแรงได้ในทีเดียว"]
 	quest.EBBCDABCB144682E.quest_subtitle: "Wooden Stake"
 	quest.EBBCDABCB144682E.title: "หลักไม้"
 	quest.EBCF9A1F9D340D3C.quest_desc: ["ไปเยือน biome Old Growth Spruce Taiga (Minecraft) ใช้ Nature's Compass หาได้"]
 	quest.EBCF9A1F9D340D3C.title: "Old Growth Spruce Taiga"
-	quest.EBFD0102DA99B137.quest_desc: ["ราคา: 2 Cog", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.EBFD0102DA99B137.quest_subtitle: "ราคา 2 Cog"
-	quest.EBFD0102DA99B137.title: "เพชร x2"
 	quest.EC52651C6D3D9E92.quest_desc: ["Waystone ที่ท่าเรือของคุณ (ติดบนเรือได้ด้วย Waystones: Sable)"]
 	quest.EC52651C6D3D9E92.quest_subtitle: "Waystone ที่ท่า"
 	quest.EC52651C6D3D9E92.title: "ท่าเรือเหาะ"
+	quest.EC6F103A3338B8E3.quest_desc: ["NeoPasterDream: มือยักษ์สองข้าง Touch of Aaroncos รออยู่ในลานประลองของตัวเอง", "ปราบทั้งมือซ้ายและมือขวา", "", "&6&lถัดไป: &rเหนือเมฆ", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAaroncos Arena เข้าทาง Aaroncos Arena Portal", "&6&lการสู้: &rมือแต่ละข้างมีเลือดแยกกัน โฟกัสทีละข้าง"]
+	quest.EC6F103A3338B8E3.quest_subtitle: "บอส: Touch of Aaroncos | Act 4 | NeoPasterDream"
+	quest.EC6F103A3338B8E3.title: "Touch of Aaroncos"
 	quest.EC76757368ECC88B.quest_desc: ["ปราบ Sploogie 3 ตัว (The Undergarden)"]
 	quest.EC76757368ECC88B.title: "Sploogie"
 	quest.EC769676C4EF5993.quest_desc: ["ทำเควสในบทนี้ให้ครบ 28 จาก 37 ข้อ"]
@@ -1936,18 +2001,21 @@
 	quest.EE99552B68974D06.quest_desc: ["ทำเควสในบทนี้ให้ครบ 26 จาก 35 ข้อ"]
 	quest.EE99552B68974D06.quest_subtitle: "เป้าหมายสะสม"
 	quest.EE99552B68974D06.title: "เวทมนตร์และคาถา: 75%"
-	quest.EEDCCE5D43B244B0.quest_desc: ["ฆ่า Ghast 5 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.EEDCCE5D43B244B0.quest_subtitle: "ทำซ้ำได้"
-	quest.EEDCCE5D43B244B0.title: "ค่าหัว: Ghast"
 	quest.EEF2644DF911AC3A.quest_desc: ["ปราบ Venomite 3 ตัว (Deep Aether)"]
 	quest.EEF2644DF911AC3A.title: "Venomite"
+	quest.EF0460EFEDBA06E2.quest_desc: ["Legendary Monsters: The Obliterator บอสตัวสุดท้ายก่อนตำนานของคุณจะสมบูรณ์", "", "&6&lถัดไป: &rผู้สังหารอสูรทั้งปวง", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rSpace Station บนเกาะรอบนอกของ The End Explorer's Compass: ค้นคำว่า \"space station\"", "&6&lการสู้: &rระเบิดและเลเซอร์ ขยับตลอดและใช้ของที่ดีที่สุด"]
+	quest.EF0460EFEDBA06E2.quest_subtitle: "บอส: The Obliterator | Act 7 | The End"
+	quest.EF0460EFEDBA06E2.title: "The Obliterator"
 	quest.F121D29410454E1E.quest_desc: ["ชิ้นส่วนเรดสโตน ราง และโคม"]
 	quest.F121D29410454E1E.quest_subtitle: "ช่าง"
 	quest.F121D29410454E1E.title: "ช่างกล"
+	quest.F1530B122CCEE97E.quest_desc: ["Legendary Monsters: Ancient Guardian เฝ้า Ancient Stronghold", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rAncient Stronghold Explorer's Compass: ค้นคำว่า \"ancient stronghold\""]
+	quest.F1530B122CCEE97E.quest_subtitle: "บอสไม่บังคับ: Ancient Guardian | Act 3 | โลกปกติ"
+	quest.F1530B122CCEE97E.title: "Ancient Guardian"
 	quest.F1671A0931423FE6.quest_desc: ["ไปเยือน biome Maple Woods (Biomes O' Plenty) ใช้ Nature's Compass หาได้"]
 	quest.F1671A0931423FE6.title: "Maple Woods"
 	quest.F18F6924EE8E5EB6.quest_desc: ["บอสโบราณแห่งหิมะ ปราบมันแล้วเก็บ Ancient Anima", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&7ไม่บังคับ (ไม่ต้องใช้จบ Act)&r", "&6&lอยู่ที่: &rLich Tower บนพื้นผิว biome หนาว &aโยน Soul Star (รางวัลเควส \"พ้นถนนออกไป\")&r มันจะลอยไปทางหอคอยที่ใกล้สุด และไม่แตก", "&6&lเริ่ม: &rจุดแท่นบูชาบนยอดหอด้วย Soul Star 4 อัน", "&6&lวิธีสู้: &rมันอยู่ห่าง 15-30 บล็อกและปาดาวหางระเบิด ใช้ธนูและเคลื่อนที่ตลอด", "&6&lเตรียม: &rธนู + ลูกธนูเยอะ ๆ, ยา Fire Resistance"]
-	quest.F18F6924EE8E5EB6.quest_subtitle: "บอสไม่บังคับ: Night Lich"
+	quest.F18F6924EE8E5EB6.quest_subtitle: "บอสไม่บังคับ: Night Lich | Act 2 | โลกปกติ"
 	quest.F18F6924EE8E5EB6.title: "Night Lich"
 	quest.F1E820385FD4BAFB.quest_desc: ["หาแล้วเข้าไปข้างใน: Mechanical Nest (When Dungeons Arise) Explorer's Compass: ค้น \"mechanical_nest\""]
 	quest.F1E820385FD4BAFB.title: "Mechanical Nest"
@@ -1955,6 +2023,9 @@
 	quest.F2FDD7C8AB4134DE.title: "Overcast Columns"
 	quest.F30940535F339D0A.quest_desc: ["ปราบ Ice Spider (Iron's Spells)"]
 	quest.F30940535F339D0A.title: "Ice Spider"
+	quest.F31616C872A6B8BE.quest_desc: ["Mine Cells ถูกผนึกไว้จนกว่าจะถึงขั้นนี้ กดเครื่องหมายถูกเพื่อเปิด", "", "หาซากพอร์ทัลของ Mine Cells ในโลกปกติ (Explorer's Compass: ค้นคำว่า \"overworld portal\") แล้วเดินเข้าประตู", "มีบอสสองตัวอยู่ปลายสองกิ่ง: Conjunctivius และ Concierge", "", "&6&lถัดไป: &rConjunctivius"]
+	quest.F31616C872A6B8BE.quest_subtitle: "เปิดมิติ Mine Cells"
+	quest.F31616C872A6B8BE.title: "ประตู: Mine Cells"
 	quest.F3212ED6E80FCC63.quest_desc: ["ทำ Dumplings (Farmer's Delight) "]
 	quest.F3212ED6E80FCC63.title: "Dumplings"
 	quest.F3719A34BCBC2E6E.quest_desc: ["เก็บ Vampire Fang จากแวมไพร์ตัวอื่น"]
@@ -1962,6 +2033,9 @@
 	quest.F3719A34BCBC2E6E.title: "เขี้ยวของพวกพ้อง"
 	quest.F3CB7AD1978EFBEC.quest_desc: ["ปราบ Reaper 3 ตัว (The Graveyard)"]
 	quest.F3CB7AD1978EFBEC.title: "Reaper"
+	quest.F3EA53C667797CE6.quest_desc: ["Legendary Monsters: โกเลมเมฆพายุครอง Cloudy Temple", "", "&6&lถัดไป: &rThe Gatekeeper", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rCloudy Temple บนยอดเขาสูงของโลกปกติ Explorer's Compass: ค้นคำว่า \"cloudy temple\"", "&6&lการสู้: &rสายฟ้าและลม Slow Falling ช่วยได้ถ้าถูกพัดตก"]
+	quest.F3EA53C667797CE6.quest_subtitle: "บอส: Cumulonimbus | Act 4 | โลกปกติ"
+	quest.F3EA53C667797CE6.title: "Cumulonimbus"
 	quest.F417B45A4D4287EF.quest_desc: ["รูนสำนักน้ำแข็ง ใช้ทำ Upgrade Orb และอุปกรณ์ของสำนัก (Iron's Spells)"]
 	quest.F417B45A4D4287EF.title: "Ice Rune"
 	quest.F45055BA9EF50445.quest_desc: ["ตั้งทีมด้วย /ftbteams party create <ชื่อ> แล้วชวนเพื่อนด้วย /ftbteams party invite <ผู้เล่น>", "ทีมแบ่งความคืบหน้าเควสกัน บอสแรงขึ้นเมื่อมีผู้เล่นอยู่ใกล้มากขึ้น (เลือดและดาเมจเพิ่ม) จึงควรไปกันทั้งทีม"]
@@ -1979,9 +2053,6 @@
 	quest.F51E4695386B01CD.quest_desc: ["แพ็กของเป็นพัสดุและแกะพัสดุ"]
 	quest.F51E4695386B01CD.quest_subtitle: "พัสดุ"
 	quest.F51E4695386B01CD.title: "Packager"
-	quest.F5687C7F7B04C364.quest_desc: ["ราคา: 2 Bevel", "&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r"]
-	quest.F5687C7F7B04C364.quest_subtitle: "ราคา 2 Bevel"
-	quest.F5687C7F7B04C364.title: "ขนมปัง x16"
 	quest.F5B92C5A57EB377D.quest_desc: ["ร่ายเวทถูกขัดจังหวะยากขึ้น (Iron's Spells)"]
 	quest.F5B92C5A57EB377D.title: "Amulet of Concentration"
 	quest.F6083381063D4431.quest_desc: ["ทำเควสในบทนี้ให้ครบ 18 จาก 35 ข้อ"]
@@ -1993,13 +2064,22 @@
 	quest.F6AB5A1AB5731F65.quest_desc: ["พลธนูยิงสนับสนุนจากแนวหลัง"]
 	quest.F6AB5A1AB5731F65.quest_subtitle: "ทหาร"
 	quest.F6AB5A1AB5731F65.title: "พลธนู"
+	quest.F6EA9DE9C67B6B29.quest_desc: ["FTB Ocean Mobs: Rift Weaver รออยู่ในมหาสมุทรลึก", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rมหาสมุทรลึก เตรียม Water Breathing และตรีศูลหรือธนูดี ๆ"]
+	quest.F6EA9DE9C67B6B29.quest_subtitle: "บอสไม่บังคับ: The Rift Weaver | Act 2 | โลกปกติ"
+	quest.F6EA9DE9C67B6B29.title: "The Rift Weaver"
+	quest.F77E1050DDCD2958.quest_desc: ["Alex's Mobs: เรียก Void Worm ใน The End แล้วปราบมัน", "", "&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lเริ่มสู้: &rโยน Mysterious Worm ลงใน void ของ The End (ดู Animal Dictionary ของ Alex's Mobs)"]
+	quest.F77E1050DDCD2958.quest_subtitle: "บอสไม่บังคับ: Void Worm | Act 7 | The End"
+	quest.F77E1050DDCD2958.title: "Void Worm"
 	quest.F80C47EB48FA96DA.quest_desc: ["ปราบ Shriek Worm (Deeper and Darker)"]
 	quest.F80C47EB48FA96DA.title: "Shriek Worm"
 	quest.F84B1D5E0A13F897.quest_desc: ["ทำเควสในบทนี้ให้ครบ 20 จาก 40 ข้อ"]
 	quest.F84B1D5E0A13F897.quest_subtitle: "เป้าหมายสะสม"
 	quest.F84B1D5E0A13F897.title: "นักสำรวจ biome: โลกปกติ: 50%"
-	quest.F9050359B39FE77B.quest_desc: ["เคลียร์ Gold Dungeon แล้วปราบ Sun Spirit", "", "&6&lถัดไป: &rHelvar อัศวินแห่งยมโลก", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rGold Dungeon บนเกาะลอย (ตามเส้นทาง loot ของ Silver Key)", "&6&lวิธีสู้: &r&cตีธรรมดาไม่เข้า&r ตี Ice Crystal ของมันกลับไปใส่มัน มันจะแข็งไม่กี่วินาที แล้วรีบตี การแข็งแต่ละครั้งจะเกิด Fire Minion", "&6&lเตรียม: &rยา Fire Resistance ชุด Gravitite หรือ Zanite"]
-	quest.F9050359B39FE77B.quest_subtitle: "บอส: Gold Dungeon"
+	quest.F8F2BC5CD585ECA4.quest_desc: ["Legendary Monsters: ยักษ์ที่มีมอสปกคลุมหลับอยู่ใน Mossy Temple", "", "&6&lถัดไป: &rชนเผ่าสวมหน้ากากแห่งทุ่งหญ้า", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rMossy Temple ในป่าและป่าดิบ Explorer's Compass: ค้นคำว่า \"mossy temple\"", "&6&lการสู้: &rช้าแต่หนัก อยู่ด้านหลังและถอยเมื่อมันง้างทุบ"]
+	quest.F8F2BC5CD585ECA4.quest_subtitle: "บอส: Overgrown Colossus | Act 2 | โลกปกติ"
+	quest.F8F2BC5CD585ECA4.title: "Overgrown Colossus"
+	quest.F9050359B39FE77B.quest_desc: ["เคลียร์ Gold Dungeon แล้วปราบ Sun Spirit", "", "&6&lถัดไป: &rCumulonimbus", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lอยู่ที่: &rGold Dungeon บนเกาะลอย (ตามเส้นทาง loot ของ Silver Key)", "&6&lวิธีสู้: &r&cตีธรรมดาไม่เข้า&r ตี Ice Crystal ของมันกลับไปใส่มัน มันจะแข็งไม่กี่วินาที แล้วรีบตี การแข็งแต่ละครั้งจะเกิด Fire Minion", "&6&lเตรียม: &rยา Fire Resistance ชุด Gravitite หรือ Zanite"]
+	quest.F9050359B39FE77B.quest_subtitle: "บอส: Sun Spirit | Act 4 | Aether"
 	quest.F9050359B39FE77B.title: "วิญญาณสุริยะ"
 	quest.F92C52AF713DFC7C.quest_desc: ["หาแล้วเข้าไปข้างใน: Bandit Towers (When Dungeons Arise) Explorer's Compass: ค้น \"bandit_towers\""]
 	quest.F92C52AF713DFC7C.title: "Bandit Towers"
@@ -2008,6 +2088,9 @@
 	quest.F950828718ECB101.title: "ตั้งรับ"
 	quest.F9C2F051308D04F5.quest_desc: ["หาแล้วเข้าไปข้างใน: Large Graveyard (The Graveyard) Explorer's Compass: ค้น \"large_graveyard\""]
 	quest.F9C2F051308D04F5.title: "Large Graveyard"
+	quest.F9FF7857F417A326.quest_desc: ["Remnants: Gravebound Warden เฝ้า Gravebound Catacombs", "", "&6&lถัดไป: &rOssukage", "{@pagebreak}", "&6&lคู่มือบอส&r", "&6&lที่ไหน: &rGravebound Catacombs ใน Eclipsed Realm สมุด Boss Hunts บอกพิธีเรียก"]
+	quest.F9FF7857F417A326.quest_subtitle: "บอส: Gravebound Warden | Act 7 | Eclipsed Realm"
+	quest.F9FF7857F417A326.title: "Gravebound Warden"
 	quest.FA1C8076CF919746.quest_desc: ["มีสี่อาณาจักรครองบางส่วนของโลกอยู่แล้ว: Aldria (มนุษย์), Dwarven Federation, Night Dynasty และ Illager Horde", "พิมพ์ /kingdoms list เพื่อดูว่าแต่ละแห่งอยู่ไกลแค่ไหนและไปทางไหน แล้วเหยียบเข้าไปในดินแดนของอาณาจักรใดก็ได้", "", "กดปุ่ม backslash (\\) หรือคลิกด้านล่างเพื่อเปิดหน้าจอบริหาร: อาณาจักรของตระกูลคุณและอาณานิคม MineColonies", "{\"text\":\"[เปิดหน้าจอบริหาร]\",\"color\":\"gold\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/kingdoms manage\"}}"]
 	quest.FA1C8076CF919746.quest_subtitle: "อาณาจักร NPC สี่แห่ง"
 	quest.FA1C8076CF919746.title: "อาณาจักรแห่งแผ่นดิน"
@@ -2028,12 +2111,12 @@
 	quest.FC1D37BEA788CC15.title: "Smart Chute"
 	quest.FC277C8AC7C6BB53.quest_desc: ["หาแล้วเข้าไปข้างใน: Heavenly Rider (When Dungeons Arise) Explorer's Compass: ค้น \"heavenly_rider\""]
 	quest.FC277C8AC7C6BB53.title: "Heavenly Rider"
-	quest.FD08654FCD885954.quest_desc: ["ฆ่าแมงมุม 15 ตัว", "&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r"]
-	quest.FD08654FCD885954.quest_subtitle: "ทำซ้ำได้"
-	quest.FD08654FCD885954.title: "ค่าหัว: แมงมุม"
 	quest.FDB5819586D6BC87.quest_desc: ["ใช้จารึกเวทลงสมุดเวท"]
 	quest.FDB5819586D6BC87.quest_subtitle: "โต๊ะจารึกเวท"
 	quest.FDB5819586D6BC87.title: "Inscription Table"
+	quest.FDBD73CA193BD9AE.quest_desc: ["เหลืออีกสามที่: Eclipsed Realm, Night Altar ของ The Abyss และ The End", "", "&6&lถัดไป: &rEclipsed Realm", "{@pagebreak}", "&6&lAct 7: คู่มือบอส&r", "&eเส้นหลัก ขั้น T13 ถึง T14:&r 1. Gravebound Warden  2. Ossukage  3. The Forgotten Watcher  4. Hollow Sovereign  5. Nightblade  6. Ender Dragon  7. Endstone Golem  8. Ender Golem (ด่านหน้า)  9. Ender Guardian  10. The Obliterator", "&7ไม่บังคับ:&r Obsidilith, Void Worm, Shulker Mimic, Sempiternal Sanctum", "เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ", "", "&6&lอุปกรณ์&r", "ของที่ดีที่สุดที่มี: Dragonsteel, Ignitium, Cursium หรือวัสดุจาก Setback ของ Astral Dimension และยา Slow Falling สำหรับ The End"]
+	quest.FDBD73CA193BD9AE.quest_subtitle: "เริ่ม Act 7"
+	quest.FDBD73CA193BD9AE.title: "วันสิ้นยุค"
 	quest.FED69954249DB10C.quest_desc: ["หาแล้วเข้าไปข้างใน: Merchant Campsite (When Dungeons Arise) Explorer's Compass: ค้น \"merchant_campsite\""]
 	quest.FED69954249DB10C.title: "Merchant Campsite"
 	quest.FF08A79B6591E0D1.quest_desc: ["ไปเยือน biome Forgotten Field (The Undergarden) ใช้ Nature's Compass หาได้"]
@@ -2043,7 +2126,7 @@
 	quest.FF1CE16BF6B635A5.title: "ซากปรักหักพัง: When Dungeons Arise: 50%"
 	quest.FF53EEA0A944C769.quest_desc: ["ทำ Vegetable Soup (Farmer's Delight) "]
 	quest.FF53EEA0A944C769.title: "Vegetable Soup"
-	quest.FF7D96A9AEA1E344.quest_desc: ["มิติอื่นถูกผนึกจนกว่าคุณจะจบ Act ก่อนหน้า: Undergarden และ Otherside หลัง Act 2, Nether และ Aether หลัง Act 3, อวกาศและ End หลัง Act 4"]
+	quest.FF7D96A9AEA1E344.quest_desc: ["มิติอื่นถูกผนึกจนกว่าเนื้อเรื่องจะไปถึง: Undergarden และ Otherside หลัง Act 2, Aether หลัง Act 3, Nether และอวกาศหลัง Act 4, The End และ Eclipsed Realm หลัง Act 6", "Mine Cells, The Abyss, Eternal Starlight, NeoPasterDream และ Astral Dimension เปิดด้วยเควส &6ประตู&r ของตัวเองบนเส้นหลัก ส่วน Bumblezone เปิดตลอด"]
 	quest.FF7D96A9AEA1E344.quest_subtitle: "ประตูมิติเปิดตามเรื่อง"
 	quest.FF7D96A9AEA1E344.title: "โลกที่ถูกผนึก"
 	quest.FF976C5B8D147AFB.quest_desc: ["บดหินเป็นกรวด ทราย และดินเหนียว"]

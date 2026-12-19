@@ -27,7 +27,7 @@ SUB = {
  # Act 5
  'dragon_intro': 'Optional, any time', 'dragon_book': 'Dragonskin Spell Book', 'dragon_done': 'End of the dragon hunt',
  # Act 6
- 'hunt_end_intro': 'Start of Act 5', 'pumpkinhead': 'Boss: Lord Pumpkinhead', 'doppelganger': 'Boss: Dark Doppelganger',
+ 'hunt_end_intro': 'Start of Act 6', 'pumpkinhead': 'Boss: Lord Pumpkinhead', 'doppelganger': 'Boss: Dark Doppelganger',
  'harbinger': 'Boss: Harbinger', 'leviathan': 'Boss: Leviathan', 'scylla': 'Boss: Scylla', 'ender_dragon': 'Boss: Ender Dragon',
  'ender_guardian': 'Boss: Ender Guardian', 'obsidilith': 'Optional boss: Obsidilith', 'slayer': 'End of the main story',
  # Kingdom 1-7
@@ -48,7 +48,7 @@ SUB = {
  'suit': 'Suit and oxygen tank', 'rocket': 'Rocket Controls', 'orbit': 'Reach orbit', 'moon': 'Land on the Moon', 'moon_base': 'Oxygen Sealer',
  'advanced_suit': 'For harsher planets', 'mars': 'Travel to Mars', 'kingdom_end': 'End of the kingdom line',
  # Side chapters
- 'bounty_intro': 'Repeatable quests that pay coins', 'market_intro': 'Spend your coins',
+
  'kobold': 'Trade with Kobolds', 'guards': 'Guard Villagers', 'illager_scout': 'Hunt 5 Marauders', 'recruits': 'Hire your first soldier',
  'invoker': 'Boss: Invoker', 'starfolk': 'Close the legend',
  'maid': 'Touhou Little Maid', 'maid_backpack': 'More room for your maid', 'knight_steel': 'Epic Knights', 'bastard_sword': 'Steel Bastard Sword',
@@ -69,11 +69,7 @@ for _el, _n in (('fire', 'Fire'), ('ice', 'Ice'), ('lightning', 'Lightning')):
     SUB.update({_el + '_slay': 'Boss: %s Dragon' % _n, _el + '_loot': 'Dragon materials', _el + '_forge': 'Dragon furnace', _el + '_steel': 'The strongest metal'})
 
 def auto(q):
-    """Subtitle for pattern quests (Town Hall gates, bounties, market goods), or None."""
+    """Subtitle for pattern quests (Town Hall gates), or None."""
     k = q['key']
     if re.match(r'th\d$', k): return 'Town Hall'
-    if k.startswith('bounty_'): return 'Repeatable'
-    if k.startswith('buy_'):
-        m = re.match(r'Price: (\d+) (\w+?)s?$', q['desc'][0])
-        return 'Price: %s %s' % (m.group(1), m.group(2)) if m else None
     return None

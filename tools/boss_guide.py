@@ -114,7 +114,7 @@ GUIDE = {
   FIGHT + 'It hunts by sound: fight it in a tight space and keep hitting it, do not run around making noise',
   BRING + 'Diamond armor, healing, a strong melee weapon'],
  'obsidilith': [
-  NOTE + 'Optional. It lives in the End, which opens after Act 4&r',
+  NOTE + 'Optional. It lives in the End, which opens after Act 6&r',
   FIND + 'A tall End Stone Brick spire on the outer End islands. Elytra make the search much faster',
   FIGHT + 'It cannot be hurt while its Obsidian Runes stand: break the runes first. Its ground attacks go through shields',
   BRING + 'Netherite-level armor, Slow Falling potions, blocks'],
@@ -129,7 +129,7 @@ GUIDE = {
   FIGHT + 'When its rage meter fills it gets stunned: that is the moment to shoot arrows',
   BRING + 'Netherite or Mythril armor, bow, a brush, healing'],
  'maledictus': [
-  NOTE + 'Optional here (420 HP, end-game). It is part of Act 5, so you can do it then&r',
+  NOTE + 'An end-game Cataclysm boss: you still hold the Eye of Curse from Act 3&r',
   FIND + 'Frosted Prison in Snowy Plains. &aThrow the Eye of Curse (quest reward of "Downward")&r',
   START + 'Aptrgangrs in the prison drop a Strange Key that opens the sealed door at the bottom. The Cursed Tombstone behind it summons him',
   FIGHT + 'Every hit he lands makes him stronger, so avoid getting hit rather than trading hits',
@@ -180,7 +180,7 @@ GUIDE = {
   FIGHT + 'His shield blocks hits from the front: &areflect his blue Abyss Fireballs back at him 3 times&r (hit them with a sword) to break it. His hits burn away armor, so do not stand and trade',
   BRING + 'Fire Resistance, a shield, netherite armor, golden apples'],
  'wither': [
-  NOTE + 'Optional here, but the Harbinger in Act 5 needs a Nether Star to wake up, so it is worth doing&r',
+  NOTE + 'Optional here, but the Harbinger in Act 6 needs a Nether Star to wake up, so it is worth doing&r',
   FIGHT + 'Summon it underground in a tight tunnel so it cannot fly around. Smite works well',
   BRING + 'Milk for Wither effect, Smite V sword, healing'],
 
@@ -243,38 +243,33 @@ ACT_GUIDE = {
   'Act intro quests also give you locator items (Cataclysm Eyes, Soul Stars, a Void Lily). Throw an Eye like an Eye of Ender: it flies toward the boss and is not used up',
   '', H('General tips'),
   'Many bosses do not heal if you walk away, so you can retreat, heal and come back. The guide warns you about the ones that do',
-  'Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear'],
+  'Optional bosses are marked in their guide. Skip them if a fight feels too hard and come back later with better gear',
+  'A boss you kill before its quest opens still counts: the quest completes by itself when its turn comes'],
  'hunt_start': [
-  H('Act 1 order'),
-  '1. Supreme Bonescaller  2. Mutant Zombie (bring Flint and Steel)  3. Ferrous Wroughtnaut. Each one opens when the one before it is down',
-  H('Gear'), 'Iron armor + a shield is enough. Epic Knights steel weapons are a nice upgrade'],
+  H('Gear'), 'Iron armor + a shield is enough. Epic Knights steel weapons are a nice upgrade. Bring Flint and Steel for the Mutant Zombie'],
  'wild_intro': [
-  H('Act 2: Boss Guide'),
-  '&eNeeded for the act:&r Umvuthi, Frostmaw, the Sandworm and the Kraken (plus the Umvuthana mask, Skor the Yeti and the pirates that lead to them)',
-  '&7Optional:&r Night Lich, Corrupted Champion, Captain Cornelia, the Maze Mother and the dinosaurs',
-  '', H('Suggested order'),
-  '1. Umvuthi (after the Umvuthana mask)  2. Skor the Yeti, then Frostmaw  3. Sirok the Sandworm  4. Pirates, then the Kraken last (500 HP, the toughest). The quests open in this order',
-  '', H('Gear'),
+  H('Gear'),
   'Diamond armor (or Epic Knights knight armor), a shield, a bow with plenty of arrows, golden apples, Water Breathing for the Kraken',
   '', H('Locator'), 'Reward: 4 Soul Stars. Throw one to find a Night Lich tower'],
  'depths_intro': [
-  H('Act 3: Boss Guide'),
-  '&eNeeded for the act:&r the Skeleton Dwarf King, the Forgotten Guardian, the Stalker (after the Warden) and the Void Blossom',
-  '&7Optional:&r the Ancient Remnant and Maledictus. They are end-game Cataclysm bosses, so skip them for now (Maledictus is part of Act 5)',
-  '', H('Suggested order'),
-  '1. Skeleton Dwarf King  2. Forgotten Guardian  3. Void Blossom  4. Warden  5. Stalker. The quests open in this order',
-  '', H('Gear'),
+  H('Gear'),
   'Mythril (from the dwarves) or diamond armor, a bow, torches, Night Vision, blocks',
-  '', H('Locators'), 'Reward: a Void Lily (plant it, the pollen points to the Void Blossom), an Eye of Desert and an Eye of Curse'],
+  '', H('Locators'), 'Reward: a Void Lily (plant it, the pollen points to the Void Blossom), an Eye of Desert (Ancient Remnant, optional) and an Eye of Curse (Maledictus, Act 6)'],
  'fire_sky_intro': [
-  H('Act 4: Boss Guide'),
-  '&eNeeded for the act:&r the Sun Spirit (after the Slider and Valkyrie Queen), Ignis (after the Netherite Monstrosity and the Gauntlet) and Ashlord (after Helvar)',
-  '&7Optional:&r the Eye of the Storm, the Wildfire and the Wither (but kill the Wither once: the Harbinger in Act 5 needs a Nether Star)',
-  '', H('Suggested order'),
-  'Aether first: Slider, Valkyrie Queen, Sun Spirit. Then the Nether: Helvar, Ashlord, Netherite Monstrosity, Gauntlet, Ignis. The quests open in this order',
-  '', H('Gear'),
-  'Netherite or Aether armor (Zanite/Gravitite), a pickaxe for the Slider, lots of Fire Resistance potions, golden apples',
-  '', H('Locators'), 'Reward: an Eye of Flame (Ignis) and an Eye of Monstrous (Netherite Monstrosity). The Explorer\'s Compass also works in the Nether and the Aether'],
+  H('Gear'),
+  'Enchanted diamond or Aether armor (Zanite/Gravitite), a pickaxe for the Slider, Slow Falling, golden apples',
+  '', H('Locators'), 'Reward: an Eye of Flame (Ignis) and an Eye of Monstrous (Netherite Monstrosity). Keep them for Act 5. The Explorer\'s Compass also works in the Aether and the new dimensions'],
+ 'burning_intro': [
+  H('Gear'),
+  'Netherite armor, lots of Fire Resistance potions, golden apples, milk for the Wither effect',
+  '&7Kill the Wither once (optional quest): the Harbinger in Act 6 needs a Nether Star&r'],
+ 'hunt_end_intro': [
+  H('Gear'),
+  'Netherite, Ignitium or Cursium armor, a good bow, Water Breathing, golden apples. Bring a friend if you play on a server',
+  '', H('Locators'), 'Reward: Eyes of Mech (Harbinger), Abyss (Leviathan), Storm (Scylla) and Void (Ender Guardian, Act 7). Each one flies toward its Cataclysm boss'],
+ 'end_intro': [
+  H('Gear'),
+  'The best you have: Dragonsteel, Ignitium, Cursium or the Setback materials of the Astral Dimension, Slow Falling for the End'],
  'dragon_intro': [
   H('Dragon Guide'),
   'The dragon hunt is optional and open from the start: dragons roam most of the world, so hunt one whenever you feel ready',
@@ -282,16 +277,6 @@ ACT_GUIDE = {
   'Nature\'s Compass finds the right biome: deserts (fire), snowy lands (ice), badlands and savannas (lightning)',
   'Dragonsteel is made in a Dragonforge powered by a dragon\'s breath (see JEI and the Bestiary). A tamed dragon makes this easy, so grab an egg from a nest and start raising it early',
   '', H('Gear'), 'Netherite or Dragonbone armor, a strong bow or crossbow, Fire Resistance for fire dragons, golden apples'],
- 'hunt_end_intro': [
-  H('Act 5: Boss Guide'),
-  '&eThe finale is one line of bosses:&r each quest opens when the boss before it is down',
-  '', H('Order'),
-  '1. Lord Pumpkinhead  2. Dark Doppelganger  3. Harbinger (needs a Nether Star)  4. Leviathan  5. Scylla  6. Maledictus  7. Ender Dragon  8. Ender Guardian',
-  '&7Optional:&r the Obsidilith on the outer End islands',
-  'Bring a friend if you play on a server: every final boss is easier with two',
-  '', H('Gear'),
-  'Dragonsteel, Ignitium or Cursium armor, a good bow, Slow Falling, Water Breathing, golden apples',
-  '', H('Locators'), 'Reward: Eyes of Mech, Abyss, Storm and Void. Each one flies toward its Cataclysm boss'],
 }
 
 LOCATORS = {
@@ -303,13 +288,15 @@ LOCATORS = {
 }
 
 
+ACT_ORDER, ACT_ORDER_TH = {}, {}  # act intro quest key -> generated "order of the act" lines (filled by gen_quests.py from boss_table.py)
+
 def apply(chapters):
     """Adds the guide pages and locator rewards to the quest dicts in place."""
     seen = set()
     for ch in chapters:
         for q in ch['quests']:
             k = q['key']
-            extra = ACT_GUIDE.get(k, []) + ([H('Boss Guide')] + GUIDE[k] if k in GUIDE else [])
+            extra = ACT_ORDER.get(k, []) + ACT_GUIDE.get(k, []) + ([H('Boss Guide')] + GUIDE[k] if k in GUIDE else [])
             if extra:
                 q['desc'] = list(q['desc']) + ['{@pagebreak}'] + extra
                 seen.add(k)

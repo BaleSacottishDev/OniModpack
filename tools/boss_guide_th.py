@@ -112,7 +112,7 @@ GUIDE = {
   FIGHT + 'เมื่อเกจโกรธเต็ม มันจะมึน: จังหวะนั้นยิงธนู',
   BRING + 'ชุด Netherite หรือ Mythril ธนู แปรง ยารักษา'],
  'maledictus': [
-  NOTE + 'ไม่บังคับใน Act นี้ (420 HP ท้ายเกม) อยู่ในเส้นของ Act 5 จะทำตอนนั้นก็ได้&r',
+  NOTE + 'บอสท้ายเกมของ Cataclysm: คุณยังมี Eye of Curse จาก Act 3 อยู่&r',
   FIND + 'Frosted Prison ใน Snowy Plains &aโยน Eye of Curse (รางวัลเควส "ลงสู่เบื้องลึก")&r',
   START + 'Aptrgangr ในคุกดรอป Strange Key ที่เปิดประตูผนึกชั้นล่าง Cursed Tombstone ข้างหลังจะเรียกเขาออกมา',
   FIGHT + 'ทุกครั้งที่เขาตีโดน เขาจะแรงขึ้น ให้เน้นหลบมากกว่าแลกดาเมจ',
@@ -162,7 +162,7 @@ GUIDE = {
   FIGHT + 'โล่ของเขากันการโจมตีด้านหน้า: &aตีลูกไฟสีฟ้า Abyss Fireball สะท้อนกลับใส่เขา 3 ครั้ง&r (ฟันด้วยดาบ) เพื่อทำลายโล่ การโจมตีของเขาเผาเกราะ อย่ายืนแลกดาเมจ',
   BRING + 'ยา Fire Resistance โล่ ชุด Netherite golden apple'],
  'wither': [
-  NOTE + 'ไม่บังคับใน Act นี้ แต่ Harbinger ใน Act 5 ต้องใช้ Nether Star เพื่อตื่น จึงคุ้มที่จะทำ&r',
+  NOTE + 'ไม่บังคับใน Act นี้ แต่ Harbinger ใน Act 6 ต้องใช้ Nether Star เพื่อตื่น จึงคุ้มที่จะทำ&r',
   FIGHT + 'เรียกมันใต้ดินในอุโมงค์แคบเพื่อไม่ให้บินไปมา Smite ได้ผลดี',
   BRING + 'นมแก้ผล Wither ดาบ Smite V ยารักษา'],
  'wildfire': [
@@ -232,38 +232,33 @@ ACT_GUIDE = {
   'เควสเปิดของแต่ละ Act ยังให้ไอเทมชี้ทางด้วย (Cataclysm Eye, Soul Star, Void Lily) โยน Eye แบบเดียวกับ Eye of Ender แล้วมันจะลอยไปทางบอส และไม่หายไป',
   '', H('เคล็ดลับทั่วไป'),
   'บอสหลายตัวไม่ฟื้นเลือดเมื่อเราเดินหนี ถอยไปรักษาตัวแล้วกลับมาสู้ต่อได้ คู่มือจะเตือนไว้ถ้าบอสตัวไหนฟื้นเลือด',
-  'บอสที่ไม่บังคับมีเขียนไว้ในคู่มือ ถ้าสู้ยากเกินไปข้ามไปก่อน แล้วค่อยกลับมาตอนอุปกรณ์ดีขึ้น'],
+  'บอสที่ไม่บังคับมีเขียนไว้ในคู่มือ ถ้าสู้ยากเกินไปข้ามไปก่อน แล้วค่อยกลับมาตอนอุปกรณ์ดีขึ้น',
+  'บอสที่ฆ่าไปก่อนเควสเปิดยังนับ เควสจะผ่านเองเมื่อถึงคิวของมัน'],
  'hunt_start': [
-  H('ลำดับของ Act 1'),
-  '1. Supreme Bonescaller  2. Mutant Zombie (พก Flint and Steel ไปด้วย)  3. Ferrous Wroughtnaut  ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้าได้',
-  H('อุปกรณ์'), 'ชุดเหล็ก + โล่ก็พอ อาวุธเหล็กกล้าของ Epic Knights เป็นอัปเกรดที่ดี'],
+  H('อุปกรณ์'), 'ชุดเหล็ก + โล่ก็พอ อาวุธเหล็กกล้าของ Epic Knights เป็นอัปเกรดที่ดี พก Flint and Steel ไปสู้ Mutant Zombie'],
  'wild_intro': [
-  H('Act 2: คู่มือบอส'),
-  '&eต้องผ่านเพื่อจบ Act:&r Umvuthi, Frostmaw, Sandworm และ Kraken (รวมหน้ากาก Umvuthana, Skor the Yeti และโจรสลัดที่นำไปสู่บอสเหล่านี้)',
-  '&7ไม่บังคับ:&r Night Lich, Corrupted Champion, Captain Cornelia, Maze Mother และไดโนเสาร์',
-  '', H('ลำดับที่แนะนำ'),
-  '1. Umvuthi (หลังได้หน้ากาก Umvuthana)  2. Skor the Yeti แล้วต่อด้วย Frostmaw  3. Sirok the Sandworm  4. โจรสลัด แล้วปิดท้ายด้วย Kraken (500 HP ยากสุด)  เควสเปิดตามลำดับนี้',
-  '', H('อุปกรณ์'),
+  H('อุปกรณ์'),
   'ชุดเพชร (หรือชุดอัศวินของ Epic Knights), โล่, ธนูกับลูกธนูเยอะ ๆ, golden apple, ยา Water Breathing สำหรับ Kraken',
   '', H('ไอเทมชี้ทาง'), 'รางวัล: Soul Star 4 อัน โยนหนึ่งอันเพื่อหาหอคอยของ Night Lich'],
  'depths_intro': [
-  H('Act 3: คู่มือบอส'),
-  '&eต้องผ่านเพื่อจบ Act:&r Skeleton Dwarf King, Forgotten Guardian, Stalker (หลัง Warden) และ Void Blossom',
-  '&7ไม่บังคับ:&r Ancient Remnant และ Maledictus เป็นบอสท้ายเกมของ Cataclysm ข้ามไปก่อนได้ (Maledictus อยู่ในเส้นของ Act 5)',
-  '', H('ลำดับที่แนะนำ'),
-  '1. Skeleton Dwarf King  2. Forgotten Guardian  3. Void Blossom  4. Warden  5. Stalker  เควสเปิดตามลำดับนี้',
-  '', H('อุปกรณ์'),
+  H('อุปกรณ์'),
   'ชุด Mythril (จากคนแคระ) หรือชุดเพชร, ธนู, คบเพลิง, ยา Night Vision, บล็อกสำหรับก่อ',
-  '', H('ไอเทมชี้ทาง'), 'รางวัล: Void Lily (ปลูกแล้วละอองเกสรจะลอยไปทาง Void Blossom), Eye of Desert และ Eye of Curse'],
+  '', H('ไอเทมชี้ทาง'), 'รางวัล: Void Lily (ปลูกแล้วละอองเกสรจะลอยไปทาง Void Blossom), Eye of Desert (Ancient Remnant ไม่บังคับ) และ Eye of Curse (Maledictus ใน Act 6)'],
  'fire_sky_intro': [
-  H('Act 4: คู่มือบอส'),
-  '&eต้องผ่านเพื่อจบ Act:&r Sun Spirit (หลัง Slider และ Valkyrie Queen), Ignis (หลัง Netherite Monstrosity และ Gauntlet) และ Ashlord (หลัง Helvar)',
-  '&7ไม่บังคับ:&r Eye of the Storm, Wildfire และ Wither (แต่ควรฆ่า Wither สักครั้ง เพราะ Harbinger ใน Act 5 ต้องใช้ Nether Star)',
-  '', H('ลำดับที่แนะนำ'),
-  'เริ่มที่ Aether: Slider, Valkyrie Queen, Sun Spirit  แล้วไป Nether: Helvar, Ashlord, Netherite Monstrosity, Gauntlet, Ignis  เควสเปิดตามลำดับนี้',
-  '', H('อุปกรณ์'),
-  'ชุด Netherite หรือชุดของ Aether (Zanite/Gravitite), อีเต้อดี ๆ ไว้สู้ Slider, ยา Fire Resistance เยอะ ๆ, golden apple',
-  '', H('ไอเทมชี้ทาง'), 'รางวัล: Eye of Flame (Ignis) และ Eye of Monstrous (Netherite Monstrosity) Explorer\'s Compass ใช้ใน Nether และ Aether ได้ด้วย'],
+  H('อุปกรณ์'),
+  'ชุดเพชรลงมนตร์หรือชุดของ Aether (Zanite/Gravitite), อีเต้อดี ๆ ไว้สู้ Slider, ยา Slow Falling, golden apple',
+  '', H('ไอเทมชี้ทาง'), 'รางวัล: Eye of Flame (Ignis) และ Eye of Monstrous (Netherite Monstrosity) เก็บไว้ใช้ใน Act 5 Explorer\'s Compass ใช้ใน Aether และมิติใหม่ได้ด้วย'],
+ 'burning_intro': [
+  H('อุปกรณ์'),
+  'ชุด Netherite, ยา Fire Resistance เยอะ ๆ, golden apple, นมสำหรับสถานะ Wither',
+  '&7ควรฆ่า Wither สักครั้ง (เควสไม่บังคับ) เพราะ Harbinger ใน Act 6 ต้องใช้ Nether Star&r'],
+ 'hunt_end_intro': [
+  H('อุปกรณ์'),
+  'ชุด Netherite, Ignitium หรือ Cursium, ธนูดี ๆ, ยา Water Breathing, golden apple ถ้าเล่นบนเซิร์ฟเวอร์ ชวนเพื่อนไปด้วย',
+  '', H('ไอเทมชี้ทาง'), 'รางวัล: Eye of Mech (Harbinger), Abyss (Leviathan), Storm (Scylla) และ Void (Ender Guardian ใน Act 7) แต่ละอันลอยไปหาบอส Cataclysm ของมัน'],
+ 'end_intro': [
+  H('อุปกรณ์'),
+  'ของที่ดีที่สุดที่มี: Dragonsteel, Ignitium, Cursium หรือวัสดุจาก Setback ของ Astral Dimension และยา Slow Falling สำหรับ The End'],
  'dragon_intro': [
   H('คู่มือล่ามังกร'),
   'การล่ามังกรไม่บังคับและเปิดตั้งแต่เริ่มเกม มังกรเกิดเกือบทั่วโลก พร้อมเมื่อไหร่ก็ล่าได้เลย',
@@ -271,20 +266,10 @@ ACT_GUIDE = {
   'Nature\'s Compass หา biome ที่ใช่: ทะเลทราย (ไฟ), ดินแดนหิมะ (น้ำแข็ง), badlands และ savanna (สายฟ้า)',
   'Dragonsteel ทำใน Dragonforge ที่ใช้ลมหายใจของมังกร (ดู JEI และ Bestiary) มังกรที่เลี้ยงเองช่วยได้มาก ขโมยไข่จากรังมาเลี้ยงตั้งแต่เนิ่น ๆ',
   '', H('อุปกรณ์'), 'ชุด Netherite หรือ Dragonbone, ธนูหรือหน้าไม้ดี ๆ, ยา Fire Resistance สำหรับมังกรไฟ, golden apple'],
- 'hunt_end_intro': [
-  H('Act 5: คู่มือบอส'),
-  '&eบทสุดท้ายเป็นบอสเส้นเดียว:&r เควสถัดไปเปิดเมื่อปราบบอสตัวก่อนหน้าได้',
-  '', H('ลำดับ'),
-  '1. Lord Pumpkinhead  2. Dark Doppelganger  3. Harbinger (ต้องใช้ Nether Star)  4. Leviathan  5. Scylla  6. Maledictus  7. Ender Dragon  8. Ender Guardian',
-  '&7ไม่บังคับ:&r Obsidilith บนเกาะรอบนอกของ End',
-  'ถ้าเล่นบนเซิร์ฟเวอร์ ชวนเพื่อนไปด้วย บอสสุดท้ายทุกตัวง่ายขึ้นเมื่อไปสองคน',
-  '', H('อุปกรณ์'),
-  'ชุด Dragonsteel, Ignitium หรือ Cursium, ธนูดี ๆ, ยา Slow Falling, Water Breathing, golden apple',
-  '', H('ไอเทมชี้ทาง'), 'รางวัล: Eye of Mech, Abyss, Storm และ Void แต่ละอันลอยไปหาบอส Cataclysm ของมัน'],
 }
 
 def extra(key):
     """Thai pages appended after the description, mirroring boss_guide.apply (falls back to English per page)."""
-    act = ACT_GUIDE.get(key, BG.ACT_GUIDE.get(key, []))
+    act = BG.ACT_ORDER_TH.get(key, BG.ACT_ORDER.get(key, [])) + ACT_GUIDE.get(key, BG.ACT_GUIDE.get(key, []))
     boss = ([H('คู่มือบอส')] + GUIDE[key]) if key in GUIDE else ([BG.H('Boss Guide')] + BG.GUIDE[key] if key in BG.GUIDE else [])
     return act + boss

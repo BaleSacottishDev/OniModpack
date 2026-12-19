@@ -452,5 +452,16 @@
 			tasks: [{ id: "06DF79A3A1271959", type: "item", item: { count: 1, id: "irons_spellbooks:copper_spell_book" }, count: 1L }]
 			rewards: [{ id: "69D01B099D00A126", type: "item", item: { count: 1, id: "irons_spellbooks:scroll" } }, { id: "85EAC6452753793D", type: "xp", xp: 300 }, { id: "ECF2FF7F2BD9C736", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
 		}
+		{
+			id: "E36416182EB8C5AB"
+			icon: { count: 1, id: "ars_nouveau:wilden_tribute" }
+			x: 7.0d
+			y: -4.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["3602200220FD091B"]
+			tasks: [{ id: "5B53FC1B86B829D4", type: "kill", entity: "ars_nouveau:wilden_boss", value: 1L }]
+			rewards: [{ id: "848C382AEFF86A82", type: "xp_levels", xp_levels: 10 }, { id: "AD5861F394430AFC", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
 	]
 }

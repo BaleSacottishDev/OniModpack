@@ -5,7 +5,7 @@
 	group: "57690735B767071A"
 	icon: { count: 1, id: "minecolonies:blockhuttownhall" }
 	id: "D41684DC5A9D2A6C"
-	order_index: 7
+	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{

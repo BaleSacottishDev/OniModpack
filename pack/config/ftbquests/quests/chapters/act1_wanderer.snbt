@@ -86,6 +86,7 @@
 			icon: { count: 1, id: "minecraft:bone" }
 			x: 10.0d
 			y: 0.0d
+			progression_mode: "flexible"
 			dependencies: ["7333DCBE7D049CC5"]
 			tasks: [{ id: "C843DCAAB969709E", type: "kill", entity: "born_in_chaos_v1:supreme_bonescaller", value: 1L }]
 			rewards: [{ id: "A0271EE73A5B43A5", type: "xp_levels", xp_levels: 5 }, { id: "38F85D21ABF9545B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
@@ -95,6 +96,7 @@
 			icon: { count: 1, id: "minecraft:rotten_flesh" }
 			x: 14.0d
 			y: 0.0d
+			progression_mode: "flexible"
 			dependencies: ["0B04C895AF0F00BA"]
 			tasks: [{ id: "1D3A172CB6B56AE9", type: "kill", entity: "mutantmonsters:mutant_zombie", value: 1L }]
 			rewards: [{ id: "9656509344C3B018", type: "xp_levels", xp_levels: 5 }, { id: "0253F12E9E7E5F3A", type: "item", item: { count: 1, id: "numismatics:cog" } }]
@@ -102,21 +104,92 @@
 		{
 			id: "81313D86C16BF6A0"
 			icon: { count: 1, id: "mowziesmobs:wrought_axe" }
-			x: 20.0d
+			x: 32.0d
 			y: 0.0d
-			dependencies: ["052E7317C3D52D57"]
+			progression_mode: "flexible"
+			dependencies: ["5E2E8413CF1ACC2E"]
 			tasks: [{ id: "3ADDFD532C7AC8FD", type: "kill", entity: "mowziesmobs:ferrous_wroughtnaut", value: 1L }, { id: "2868333D7D910E2D", type: "item", item: { count: 1, id: "mowziesmobs:wrought_axe" }, count: 1L }]
 			rewards: [{ id: "2C7C1A5AF85DC729", type: "xp_levels", xp_levels: 5 }, { id: "16E24A0741E1D43C", type: "item", item: { count: 1, id: "numismatics:cog" } }]
 		}
 		{
 			id: "2E82D279D49093C6"
 			icon: { count: 1, id: "minecraft:golden_sword" }
-			x: 22.0d
+			x: 34.0d
 			y: 0.0d
 			shape: "hexagon"
 			dependencies: ["81313D86C16BF6A0"]
 			tasks: [{ id: "5BEA2F55E6582C46", type: "checkmark" }]
 			rewards: [{ id: "BD46D547C681A879", type: "xp_levels", xp_levels: 5 }, { id: "60BB61FCBB520238", type: "item", item: { count: 1, id: "numismatics:cog" } }, { id: "CCAA8E047097E8DA", type: "item", item: { count: 1, id: "numismatics:crown" } }, { id: "562A6AAC6348C3F9", type: "command", command: "execute as {p} run function dragonfall:blessing_point_3", permission_level: 2, silent: true, feedback_message: "+3 Blessing skill points" }]
+		}
+		{
+			id: "8821C84E32AF0E79"
+			icon: { count: 1, id: "minecraft:iron_helmet" }
+			x: 20.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["052E7317C3D52D57"]
+			tasks: [{ id: "8DC73820E4A2A95A", type: "kill", entity: "legendary_monsters:beheaded_knight", value: 1L }]
+			rewards: [{ id: "E7D66B05AD197BEC", type: "xp_levels", xp_levels: 5 }, { id: "EF55CE6CB87CD2FD", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "B4A7FB56ED04CE92"
+			icon: { count: 1, id: "minecraft:iron_sword" }
+			x: 22.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["8821C84E32AF0E79"]
+			tasks: [{ id: "EDD603A26DD523D3", type: "kill", entity: "legendary_monsters:resurrected_knight", value: 1L }]
+			rewards: [{ id: "9C39A0A491A71C0D", type: "xp_levels", xp_levels: 5 }, { id: "42747B69ED173BAA", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "20FC1AF385562F2A"
+			icon: { count: 1, id: "irons_spellbooks:tarnished_crown" }
+			x: 24.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["B4A7FB56ED04CE92"]
+			tasks: [{ id: "35E715516119064B", type: "kill", entity: "irons_spellbooks:dead_king", value: 1L }]
+			rewards: [{ id: "018A070E6521B107", type: "xp_levels", xp_levels: 5 }, { id: "728ABF1DCAE4EA1E", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "585C52F1363A386D"
+			icon: { count: 1, id: "minecraft:ender_eye" }
+			x: 28.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["F31616C872A6B8BE"]
+			tasks: [{ id: "7B2329B5F1D383B8", type: "kill", entity: "minecells:conjunctivius", value: 1L }]
+			rewards: [{ id: "B0C6CC73E499B6FF", type: "xp_levels", xp_levels: 5 }, { id: "6BECDBF8286A804B", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "5E2E8413CF1ACC2E"
+			icon: { count: 1, id: "minecraft:iron_door" }
+			x: 30.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["585C52F1363A386D"]
+			tasks: [{ id: "1356EDBE2902DBD0", type: "kill", entity: "minecells:concierge", value: 1L }]
+			rewards: [{ id: "7C6DA9A130939059", type: "xp_levels", xp_levels: 5 }, { id: "7EF0A98E9529498D", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "E14DA1924CE274DA"
+			icon: { count: 1, id: "minecraft:bone_block" }
+			x: 18.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["052E7317C3D52D57"]
+			tasks: [{ id: "83AD1C76DB011AD3", type: "kill", entity: "legendary_monsters:skeletosaurus", value: 1L }]
+			rewards: [{ id: "6105FBDC505BCECC", type: "xp_levels", xp_levels: 5 }, { id: "011ABBA01CBA4BA9", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+		{
+			id: "F31616C872A6B8BE"
+			icon: { count: 1, id: "minecraft:iron_bars" }
+			x: 26.0d
+			y: 0.0d
+			dependencies: ["20FC1AF385562F2A"]
+			tasks: [{ id: "60849BED42B73B4E", type: "checkmark" }]
+			rewards: [{ id: "81AAB244D048560D", type: "xp", xp: 200 }, { id: "C77E1212876B5CB1", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
 		}
 	]
 }

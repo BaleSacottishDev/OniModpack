@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates FTB Quests SNBT for Dragonfall Kingdom: 6 adventure acts (main story) + optional kingdom and side chapters, into pack/config/ftbquests/quests.
+"""Generates FTB Quests SNBT for Dragonfall Kingdom: 7 adventure acts (main story, boss order in boss_table.py) + optional kingdom and side chapters, into pack/config/ftbquests/quests.
 Edit the CHAPTERS data below and re-run:  python3 tools/gen_quests.py
 Quest text is written to quests/lang/en_us.snbt and quests/lang/th_th.snbt (FTB Quests 2101.x translation tables);
 English lives here (and in boss_guide.py), Thai in quest_text_th.py (+ boss_guide_th.py). A missing Thai entry falls back to English.
@@ -83,7 +83,7 @@ def TH(level):  # MineColonies Town Hall level gate (checked by the player)
               'A bigger Town Hall lets every other building reach a higher level'], [C()], [LV(level * 2)])
 
 # =====================================================================================
-# MAIN STORY: adventure and boss hunting. Five acts in a fixed boss order (tools/quest_linear.py) plus the optional dragon hunt, each opens when the previous act's
+# MAIN STORY: adventure and boss hunting. Seven acts in a fixed boss order (tools/boss_table.py, tools/quest_linear.py) plus the optional dragon hunt, each opens when the previous act's
 # final (hexagon) quest is done. Kingdom building (MineColonies, Create, space) is a
 # separate optional side line further down.
 # Quest ids come from the quest keys, so existing keys were kept to preserve progress.
@@ -134,7 +134,7 @@ CHAPTERS = [
  ], 'act1_done'),
 
  act('act2_wilds', 'Act 2: Beasts of the Wild', 'mowziesmobs:umvuthana_mask_fury', 'Overworld lairs: tribes, yetis, sandworms, pirates and ghost ships', [
-  Q('wild_intro', 'Beyond the Roads', 'minecraft:compass', ['Bosses lurk in every biome. Hunt them in any order you like'], [C()], [XP(200)], [], 0, 0, 'gear'),
+  Q('wild_intro', 'Beyond the Roads', 'minecraft:compass', ['Bosses lurk in every biome. This act takes you through their lairs one by one'], [C()], [XP(200)], [], 0, 0, 'gear'),
   Q('umvuthana', 'The Masked Tribe of the Savanna', 'mowziesmobs:umvuthana_mask_fury',
     ['The Umvuthana tribe (Mowzie\'s Mobs) fiercely guards the savanna', 'Wear one of their masks to show you have proven yourself'],
     [I('mowziesmobs:umvuthana_mask_fury')], [XP(300)], ['wild_intro'], 2, -4),
@@ -199,8 +199,8 @@ CHAPTERS = [
     [C()], [LV(10)], ['skeleton_king', 'forgotten_guardian', 'stalker', 'void_blossom'], 8, 1, 'hexagon'),
  ], 'act3_done'),
 
- act('act4_fire_sky', 'Act 4: Fire and Sky', 'minecraft:glowstone', 'The Aether above, the Nether below', [
-  Q('fire_sky_intro', 'Two Worlds', 'minecraft:flint_and_steel', ['Light a Nether portal, then build an Aether portal (a Glowstone frame lit with a water bucket)'], [C()], [XP(200)], [], 0, 0, 'gear'),
+ act('act4_fire_sky', 'Act 4: Skies and Stars', 'minecraft:glowstone', 'The Aether, the Starlight dimension and the Dyedream', [
+  Q('fire_sky_intro', 'Look Up', 'minecraft:flint_and_steel', ['Build an Aether portal: a Glowstone frame lit with a water bucket', 'The Nether stays sealed until this act is done'], [C()], [XP(200)], [], 0, 0, 'gear'),
   Q('aether', 'The Aether', 'minecraft:glowstone', ['Enter the Aether, a paradise of floating islands'], [D('aether:the_aether')], [XP(300)], ['fire_sky_intro'], 2, -3),
   Q('slider', 'The Slider', 'minecraft:stone', ['Clear the Bronze Dungeon and defeat the Slider'], [K('aether:slider')], [LV(8)], ['aether'], 4, -4),
   Q('valkyrie_queen', 'The Valkyrie Queen', 'minecraft:golden_helmet', ['Clear the Silver Dungeon and defeat the Valkyrie Queen'], [K('aether:valkyrie_queen')], [LV(10)], ['slider'], 6, -4),
@@ -219,7 +219,7 @@ CHAPTERS = [
   Q('wither', 'The Wither', 'minecraft:nether_star', ['Summon and defeat the Wither'], [K('minecraft:wither')], [LV(15)], ['netherite_monstrosity'], 4, 5),
   Q('wildfire', 'Wildfire', 'minecraft:blaze_powder', ['Friends&Foes: the Wildfire leads the blazes of the bastions'],
     [K('friendsandfoes:wildfire')], [LV(5)], ['fire_sky_intro'], 2, 5),
-  Q('act4_done', 'Between Heaven and Hell', 'minecraft:beacon', ['Defeat the Sun Spirit, Ignis and Ashlord'],
+  Q('act4_done', 'Above the Clouds', 'minecraft:beacon', ['The skies are yours: the Sun Spirit, the Lunar Monstrosity and the Touch of Aaroncos have fallen. The Nether opens now'],
     [C()], [LV(15)], ['sun_spirit', 'ignis', 'ashlord'], 10, 0, 'hexagon'),
  ], 'act4_done'),
 ]
@@ -247,8 +247,8 @@ dq.append(Q('dragon_done', 'Dragon Conqueror', 'iceandfire:dragonsteel_fire_bloc
             [LV(15)], ['fire_steel', 'ice_steel', 'lightning_steel'], 8, 0, 'hexagon'))
 CHAPTERS.append(act('era6_dragons', 'The Dragon Hunt (Optional)', 'iceandfire:dragon_skull_fire', 'Ice and Fire: defeat the three elemental dragons', dq, 'dragon_done'))
 
-CHAPTERS.append(act('boss_hunt', 'Act 5: The End of Days', 'cataclysm:witherite_ingot', 'The final bosses: Cataclysm, the End and your own shadow', [
-  Q('hunt_end_intro', 'The Last Hunt', 'minecraft:ender_eye', ['Only the greatest threats remain. Each one guards a legendary reward'], [C()], [XP(300)], [], 0, 0, 'gear'),
+CHAPTERS.append(act('boss_hunt', 'Act 7: The End of Days', 'minecraft:dragon_head', 'The Eclipsed Realm, the Night Altar and The End', [
+  Q('hunt_end_intro', 'The Gathering Dark', 'cataclysm:witherite_ingot', ['The greatest threats of the Overworld remain. Each one guards a legendary reward'], [C()], [XP(300)], [], 0, 0, 'gear'),
   Q('pumpkinhead', 'Lord Pumpkinhead', 'minecraft:jack_o_lantern', ['Defeat Lord Pumpkinhead, king of Halloween night'],
     [K('born_in_chaos_v1:lord_pumpkinhead')], [LV(8)], ['hunt_end_intro'], 2, -4),
   Q('doppelganger', 'Your Own Shadow', 'darkdoppelganger:summon_scroll',
@@ -267,7 +267,7 @@ CHAPTERS.append(act('boss_hunt', 'Act 5: The End of Days', 'cataclysm:witherite_
     [K('cataclysm:ender_guardian'), I('cataclysm:void_core')], [LV(15)], ['ender_dragon'], 4, 2),
   Q('obsidilith', 'Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', ['A living obsidian pillar on the outer End islands. Defeat it and collect its Obsidian Heart'],
     [K('bosses_of_mass_destruction:obsidilith'), I('bosses_of_mass_destruction:obsidian_heart')], [LV(10)], ['ender_dragon'], 4, 4),
-  Q('slayer', 'Slayer of All Beasts', 'minecraft:nether_star', ['Defeat every final boss. Your legend will be told forever'], [C()], [LV(30)],
+  Q('slayer', 'Slayer of All Beasts', 'minecraft:nether_star', ['Every boss of the seven acts has fallen. Your legend will be told forever'], [C()], [LV(30)],
     ['pumpkinhead', 'doppelganger', 'scylla', 'ender_guardian', 'maledictus'], 8, 0, 'hexagon'),
  ], 'slayer'))
 
@@ -487,11 +487,63 @@ NIGHT = dict(file='bloodline', title='Side Chapter: Bloodline of the Night', ico
  ])
 SIDES = [FACTIONS, ARMORY, NIGHT]
 
+# =====================================================================================
+# 7 ACTS (PLAN-20261219-01): two new act chapters and the quests of the new bosses, built from tools/boss_table.py.
+# Old Act 4 keeps the sky half; its Nether half moves to Act 5. Old Act 5 keeps the End (Act 7); its Overworld half moves to Act 6.
+# quest_linear.apply() below moves every quest to its act and chains them.
+# =====================================================================================
+import boss_table as BT
 import boss_guide  # in-game boss guide pages + locator rewards (tools/boss_guide.py)
+import quest_linear
+CHAPTERS.insert(4, act('act5_burning', 'Act 5: The Burning Depths', 'minecraft:blaze_powder', 'The Nether and the first half of the Astral Dimension', [], 'act5_done'))
+CHAPTERS.insert(5, act('act6_dark', 'Act 6: The Gathering Dark', 'cataclysm:witherite_ingot', 'The last threats of the Overworld and the Setback of the Astral Dimension', [], 'act6_done'))
+_STEP_TH = {'return_astral': 'กลับสู่ Astral Dimension', 'return_abyss': 'กลับสู่ The Abyss', 'enter_remnants': 'Eclipsed Realm',
+            'burning_intro': 'ฝ่าเปลวเพลิง', 'act5_done': 'ผ่านกองเพลิง', 'act6_done': 'ก่อนวันสิ้นยุค', 'end_intro': 'วันสิ้นยุค'}
+_existing = {q['key'] for c in CHAPTERS + SIDES for q in c['quests']}
+_home = {k: f for f in quest_linear.FILES for k in list(quest_linear.LINE[f]) + list(quest_linear.SIDE[f])}
+_chap = {c['file']: c for c in CHAPTERS}
+NEW_KEYS = set()
+
+def _add_new(q):
+    assert q['key'] not in _existing, q['key']
+    q['no_bp'] = True  # Blessing point rewards are on hold (the person is reworking them): new quests give none
+    NEW_KEYS.add(q['key'])
+    _chap[_home[q['key']]]['quests'].append(q)
+
+def _boss_quest(key, name, ents):
+    n = BT.NEW[key]
+    tasks = ([K(n['kill'])] if n['kill'] else [C()]) if 'kill' in n else [K(e) for e in ents]
+    if n.get('item'): tasks.append(I(*n['item']))
+    title = n.get('title', name)
+    return Q(key, title, n['icon'], n['en'] + ['{@pagebreak}', boss_guide.H('Boss Guide')] + n['g_en'], tasks, [LV(n['lv'])],
+             th=dict(t=title, d=n['th'] + ['{@pagebreak}', boss_guide.H('คู่มือบอส')] + n['g_th']))
+
+for _rows in BT.MAIN.values():
+    for _key, _name, _ents, _tier, _kind, _dim in _rows:
+        if _key in BT.NEW: _add_new(_boss_quest(_key, _name, _ents))
+for _key, _name, _ents, _act, _dim, _parent in BT.SIDE:
+    if _key in BT.NEW and _parent: _add_new(_boss_quest(_key, _name, _ents))
+assert not set(BT.NEW) - NEW_KEYS - {'wilden_chimera'}, sorted(set(BT.NEW) - NEW_KEYS)
+for _key, _n in BT.STEPS.items():
+    _title = _n['title']
+    _add_new(Q(_key, _title, _n['icon'], _n['en'], [_n['task']] if _n.get('task') else [C()],
+               [LV(_n['lv'])] if _n.get('lv') else [XP(_n.get('xp', 200))], shape=_n.get('shape'), sub=_n['sub'],
+               th=dict(t=_STEP_TH.get(_key, _title.replace('Gate: ', 'ประตู: ')), s=_n['sub_th'], d=_n['th'])))
+
+# "order of the act" page of each act's guide quest, generated from the table so it cannot disagree with the quests
+_ORDER_AT = ['hunt_start', 'wild_intro', 'depths_intro', 'fire_sky_intro', 'burning_intro', 'hunt_end_intro', 'end_intro']
+for _n, _k in enumerate(_ORDER_AT, 1):
+    _main = '  '.join('%d. %s%s' % (i, r[1], ' (outpost)' if r[4] == BT.O else '') for i, r in enumerate(BT.MAIN[_n], 1))
+    _main_th = '  '.join('%d. %s%s' % (i, r[1], ' (ด่านหน้า)' if r[4] == BT.O else '') for i, r in enumerate(BT.MAIN[_n], 1))
+    _opt = ', '.join(r[1] for r in BT.SIDE if r[3] == _n)
+    boss_guide.ACT_ORDER[_k] = [boss_guide.H('Act %d: Boss Guide' % _n), '&eMain line, tier T%d to T%d:&r %s' % (2 * _n - 1, 2 * _n, _main),
+                                '&7Optional:&r ' + _opt, 'Each quest opens when the one before it is done', '']
+    boss_guide.ACT_ORDER_TH[_k] = [boss_guide.H('Act %d: คู่มือบอส' % _n), '&eเส้นหลัก ขั้น T%d ถึง T%d:&r %s' % (2 * _n - 1, 2 * _n, _main_th),
+                                   '&7ไม่บังคับ:&r ' + _opt, 'เควสถัดไปเปิดเมื่อทำข้อก่อนหน้าเสร็จ', '']
+
 boss_guide.apply(CHAPTERS)
 
 # ---- linear main story (PLAN-20261218-05): one chain per act, the dragon hunt is an optional chapter open from the start ----
-import quest_linear
 _by_file = quest_linear.apply(CHAPTERS)
 _dragons = _by_file['era6_dragons']
 _dragons.update(chain=None, side=True, econ_main=True,
@@ -503,9 +555,23 @@ for _f, (_en, _th) in quest_linear.READY.items():
 for _f in list(quest_linear.LINE) + ['era6_dragons']:  # boss quests of the story chapters show the boss as their icon
     for _q in _by_file[_f]['quests']:
         if any(_t[0] == 'kill' and _t[2] == 1 for _t in _q['tasks']): _q['boss_icon'] = True
-for _f, _g in (('act1_wanderer', 'early'), ('act2_wilds', 'early'), ('act3_depths', 'mid'), ('act4_fire_sky', 'mid'),
-               ('boss_hunt', 'late'), ('era6_dragons', 'late')):
+for _f, _g in (('act1_wanderer', 'early'), ('act2_wilds', 'early'), ('act3_depths', 'mid'), ('act4_fire_sky', 'mid'), ('act5_burning', 'mid'),
+               ('act6_dark', 'late'), ('boss_hunt', 'late'), ('era6_dragons', 'late')):
     _by_file[_f]['group'] = _g
+
+# every boss quest of the table: subtitle with Act and dimension, Flexible progression (a kill before the quest opens is kept)
+_quests = {q['key']: q for c in CHAPTERS + SIDES for q in c['quests']}
+BOSS_ROWS = [(k, name, ents, act_n, tier, kind, dim) for act_n, rows in BT.MAIN.items() for k, name, ents, tier, kind, dim in rows] + \
+            [(k, name, ents, act_n, 2 * act_n - 1, 'side', dim) for k, name, ents, act_n, dim, parent in BT.SIDE]
+_LABEL = {BT.B: ('Boss', 'บอส'), BT.O: ('Outpost boss', 'บอสด่านหน้า'), 'side': ('Optional boss', 'บอสไม่บังคับ')}
+for _k, _name, _ents, _act, _tier, _kind, _dim in BOSS_ROWS:
+    if _k not in _quests:
+        assert _k == 'wilden_chimera', _k  # added to the Magic chapter further down
+        continue
+    _q = _quests[_k]
+    _q['sub'] = '%s: %s | Act %d | %s' % (_LABEL[_kind][0], _name, _act, BT.DIMS[_dim][0])
+    _q['sub_th'] = '%s: %s | Act %d | %s' % (_LABEL[_kind][1], _name, _act, BT.DIMS[_dim][1])
+    if any(_t[0] == 'kill' for _t in _q['tasks']): _q['flex'] = True
 
 # =====================================================================================
 # ECONOMY AND SKILLS (Ascendra-style, v0.10.0)
@@ -515,7 +581,8 @@ for _f, _g in (('act1_wanderer', 'early'), ('act2_wilds', 'early'), ('act3_depth
 # =====================================================================================
 MAIN_ACTS = [c for c in CHAPTERS if c.get('chain') == 'main']
 COIN_ACTS = [c for c in CHAPTERS if c.get('chain') == 'main' or c.get('econ_main')]  # the dragon hunt keeps its act 5 payouts
-ACT_BOSS_COINS = [('cog', 1), ('cog', 2), ('cog', 3), ('cog', 4), ('cog', 6), ('crown', 1)]  # coins a boss drops, per act
+ACT_BOSS_COINS = {'act1_wanderer': ('cog', 1), 'act2_wilds': ('cog', 2), 'act3_depths': ('cog', 3), 'act4_fire_sky': ('cog', 4), 'act5_burning': ('cog', 5),
+                  'act6_dark': ('cog', 6), 'era6_dragons': ('cog', 6), 'boss_hunt': ('crown', 1)}  # coins a boss drops, per act
 
 def add_economy():
     finals = {c['final'] for c in CHAPTERS if c.get('final')}
@@ -533,86 +600,23 @@ def add_economy():
                 extra.append(COIN('bevel', max(1, round(xp / 100))))
             if q['key'] in finals:
                 extra.append(COIN('crown', 1))
-                extra.append(BP(3) if main else BP(1))
-            elif main and lv >= 10 and any(t[0] == 'kill' for t in q['tasks']):
+                if not q.get('no_bp'): extra.append(BP(3) if main else BP(1))
+            elif main and lv >= 10 and any(t[0] == 'kill' for t in q['tasks']) and not q.get('no_bp'):
                 extra.append(BP(1))
             q['rewards'] += extra
 add_economy()
 
 # coins dropped by every main-story boss (KubeJS, pack/kubejs/server_scripts/dragonfall_coins.js)
 BOSS_COINS = {}
-for ai, ch in enumerate(COIN_ACTS):
+for ch in COIN_ACTS:
     for q in ch['quests']:
         if any(r[0] == 'levels' for r in q['rewards']):
             for tk in q['tasks']:
                 if tk[0] == 'kill' and tk[2] == 1:
-                    BOSS_COINS.setdefault(tk[1], ACT_BOSS_COINS[ai])
+                    BOSS_COINS.setdefault(tk[1], ACT_BOSS_COINS[ch['file']])
 
-# ---- side chapter: bounty board (repeatable, pays coins) ----
-def bounty(key, title, icon, desc, tasks, coins, deps, x, y):
-    return Q('bounty_' + key, title, icon, desc + ['&7Repeatable: hand in again as often as you like&r'], tasks,
-             [COIN(*c) for c in coins], deps, x, y, repeat=True, consume=True)
-BOUNTY = dict(file='bounty_board', title='Bounty Board', icon='minecraft:writable_book', side=True, group='trade',
-  sub='Repeatable hunts and deliveries that pay coins', final=None, quests=[
-  Q('bounty_intro', 'The Bounty Board', 'minecraft:writable_book',
-    ['Every quest in this book pays &6coins&r (Create: Numismatics). Bosses drop coins too, and normal monsters sometimes do',
-     'Spend them in the &6Market&r chapter. 8 Spurs = 1 Bevel, 2 Bevels = 1 Sprocket, 4 Sprockets = 1 Cog, 8 Cogs = 1 Crown, 8 Crowns = 1 Sun: swap them in a crafting grid',
-     'Bounties below can be done again and again. New bounties appear as you finish the acts of the main story'],
-    [C()], [COIN('bevel', 2)], ['welcome'], 0, 0, 'gear'),
-  bounty('zombies', 'Bounty: Zombies', 'minecraft:rotten_flesh', ['Kill 20 Zombies'], [K('minecraft:zombie', 20)], [('bevel', 3)], ['bounty_intro'], 2, -2),
-  bounty('skeletons', 'Bounty: Skeletons', 'minecraft:bone', ['Kill 20 Skeletons'], [K('minecraft:skeleton', 20)], [('bevel', 3)], ['bounty_intro'], 2, -1),
-  bounty('spiders', 'Bounty: Spiders', 'minecraft:string', ['Kill 15 Spiders'], [K('minecraft:spider', 15)], [('bevel', 3)], ['bounty_intro'], 2, 0),
-  bounty('creepers', 'Bounty: Creepers', 'minecraft:gunpowder', ['Kill 10 Creepers'], [K('minecraft:creeper', 10)], [('bevel', 4)], ['bounty_intro'], 2, 1),
-  bounty('chaos', 'Bounty: Night of Chaos', 'minecraft:carved_pumpkin', ['Kill 15 Decaying Zombies (Born in Chaos)'],
-         [K('born_in_chaos_v1:decaying_zombie', 15)], [('bevel', 4)], ['bounty_intro'], 2, 2),
-  bounty('flesh', 'Delivery: Rotten Flesh', 'minecraft:rotten_flesh', ['Hand in 64 Rotten Flesh'], [I('minecraft:rotten_flesh', 64)], [('bevel', 2)], ['bounty_intro'], 4, -2),
-  bounty('bones', 'Delivery: Bones', 'minecraft:bone', ['Hand in 32 Bones'], [I('minecraft:bone', 32)], [('bevel', 2)], ['bounty_intro'], 4, -1),
-  bounty('gunpowder', 'Delivery: Gunpowder', 'minecraft:gunpowder', ['Hand in 16 Gunpowder'], [I('minecraft:gunpowder', 16)], [('bevel', 3)], ['bounty_intro'], 4, 0),
-  bounty('pillagers', 'Bounty: Pillagers', 'minecraft:crossbow', ['Kill 15 Pillagers'], [K('minecraft:pillager', 15)], [('cog', 1)], ['bounty_intro', 'act1_done'], 6, -2),
-  bounty('marauders', 'Bounty: Marauders', 'illagerinvasion:horn_of_sight', ['Kill 10 Marauders (Illager Invasion)'],
-         [K('illagerinvasion:marauder', 10)], [('cog', 1)], ['bounty_intro', 'act1_done'], 6, -1),
-  bounty('endermen', 'Bounty: Endermen', 'minecraft:ender_pearl', ['Kill 8 Endermen'], [K('minecraft:enderman', 8)], [('cog', 1)], ['bounty_intro', 'act1_done'], 6, 0),
-  bounty('ghouls', 'Bounty: Ghouls', 'minecraft:skeleton_skull', ['Kill 20 Ghouls (The Graveyard)'], [K('graveyard:ghoul', 20)], [('cog', 1)], ['bounty_intro', 'act2_done'], 8, -1),
-  bounty('witches', 'Bounty: Witches', 'minecraft:glass_bottle', ['Kill 5 Witches'], [K('minecraft:witch', 5)], [('cog', 1)], ['bounty_intro', 'act2_done'], 8, 0),
-  bounty('blazes', 'Bounty: Blazes', 'minecraft:blaze_rod', ['Kill 10 Blazes'], [K('minecraft:blaze', 10)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, -1),
-  bounty('wither_skeletons', 'Bounty: Wither Skeletons', 'minecraft:wither_skeleton_skull', ['Kill 10 Wither Skeletons'],
-         [K('minecraft:wither_skeleton', 10)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, 0),
-  bounty('ghasts', 'Bounty: Ghasts', 'minecraft:ghast_tear', ['Kill 5 Ghasts'], [K('minecraft:ghast', 5)], [('cog', 2)], ['bounty_intro', 'act3_done'], 10, 1),
-  bounty('shulkers', 'Bounty: Shulkers', 'minecraft:shulker_shell', ['Kill 5 Shulkers'], [K('minecraft:shulker', 5)], [('cog', 3)], ['bounty_intro', 'act4_done'], 12, 0),
- ])
-
-# ---- side chapter: market (repeatable, costs coins) ----
-def buy(key, title, icon, price, goods, deps=('market_intro',), x=0, y=0):
-    kind, n = price
-    return Q('buy_' + key, title, icon, ['Price: %d %s%s' % (n, kind.capitalize(), 's' if n > 1 else ''), '&7Repeatable: buy as often as you like&r'],
-             [I('numismatics:' + kind, n)], [IT(*g) for g in goods], list(deps), x, y, repeat=True, consume=True)
-MARKET = dict(file='market', title='Market', icon='numismatics:cog', side=True, group='trade',
-  sub='Spend your coins: supplies, locators and rare goods', final=None, quests=[
-  Q('market_intro', 'The Market', 'numismatics:cog',
-    ['Each quest here is a shop item. Hand in the coins (press Submit) and claim the goods',
-     'Pay with the exact coin shown. Swap coins in a crafting grid: 8 Spurs = 1 Bevel, 2 Bevels = 1 Sprocket, 4 Sprockets = 1 Cog, 8 Cogs = 1 Crown'],
-    [C()], [], ['bounty_intro'], 0, 0, 'gear'),
-  buy('bread', 'Bread x16', 'minecraft:bread', ('bevel', 2), [('minecraft:bread', 16)], x=2, y=-2),
-  buy('torches', 'Torches x64', 'minecraft:torch', ('bevel', 2), [('minecraft:torch', 64)], x=2, y=-1),
-  buy('arrows', 'Arrows x64', 'minecraft:arrow', ('bevel', 3), [('minecraft:arrow', 64)], x=2, y=0),
-  buy('name_tag', 'Name Tag', 'minecraft:name_tag', ('bevel', 4), [('minecraft:name_tag', 1)], x=2, y=1),
-  buy('saddle', 'Saddle', 'minecraft:saddle', ('bevel', 4), [('minecraft:saddle', 1)], x=2, y=2),
-  buy('golden_apple', 'Golden Apple', 'minecraft:golden_apple', ('cog', 1), [('minecraft:golden_apple', 1)], x=4, y=-2),
-  buy('ender_pearls', 'Ender Pearls x4', 'minecraft:ender_pearl', ('cog', 1), [('minecraft:ender_pearl', 4)], x=4, y=-1),
-  buy('xp_bottles', 'Bottles o\' Enchanting x16', 'minecraft:experience_bottle', ('cog', 1), [('minecraft:experience_bottle', 16)], x=4, y=0),
-  buy('arcane_essence', 'Arcane Essence x8', 'irons_spellbooks:arcane_essence', ('cog', 1), [('irons_spellbooks:arcane_essence', 8)], x=4, y=1),
-  buy('natures_compass', 'Nature\'s Compass', 'naturescompass:naturescompass', ('cog', 1), [('naturescompass:naturescompass', 1)], x=4, y=2),
-  buy('explorers_compass', 'Explorer\'s Compass', 'explorerscompass:explorerscompass', ('cog', 2), [('explorerscompass:explorerscompass', 1)], x=6, y=-2),
-  buy('diamonds', 'Diamonds x2', 'minecraft:diamond', ('cog', 2), [('minecraft:diamond', 2)], x=6, y=-1),
-  buy('waystone', 'Waystone', 'waystones:waystone', ('cog', 3), [('waystones:waystone', 1)], x=6, y=0),
-  buy('upgrade_orb', 'Upgrade Orb', 'irons_spellbooks:upgrade_orb', ('cog', 3), [('irons_spellbooks:upgrade_orb', 1)], x=6, y=1),
-  buy('orb_of_origin', 'Orb of Origin (change race)', 'neoorigins:orb_of_origin', ('cog', 4), [('neoorigins:orb_of_origin', 1)], x=6, y=2),
-  buy('netherite_template', 'Netherite Upgrade Template', 'minecraft:netherite_upgrade_smithing_template', ('crown', 1),
-      [('minecraft:netherite_upgrade_smithing_template', 1)], ('market_intro', 'act3_done'), 8, -1),
-  buy('totem', 'Totem of Undying', 'minecraft:totem_of_undying', ('crown', 1), [('minecraft:totem_of_undying', 1)], ('market_intro', 'act2_done'), 8, 0),
-  buy('enchanted_apple', 'Enchanted Golden Apple', 'minecraft:enchanted_golden_apple', ('crown', 2), [('minecraft:enchanted_golden_apple', 1)], ('market_intro', 'act4_done'), 8, 1),
- ])
-SIDES = [BOUNTY, MARKET] + SIDES
+# The Bounty Board and Market chapters were removed in v0.18.0 (PLAN-20261219-01): trading moved to the town NPCs of the
+# Dragonfall Kingdoms add-on, which sells the same goods and posts the same jobs. Coins, coin rewards and boss coins stay.
 
 # ---- side chapter: the NPC kingdoms of the Dragonfall Kingdoms add-on (compat/dragonfall-kingdoms, phase 2) ----
 # Tasks are the add-on's advancements (granted from its code); /kingdoms list shows where the kingdoms are.
@@ -673,7 +677,7 @@ import quest_chapters_new
 SIDES = SIDES + quest_chapters_new.build(Q, C, I, K, A, B, S, XP, LV, IT)
 CHAPTERS.insert(0, quest_chapters_new.build_guide(Q, C, I, XP, IT))  # Start Here, first in the book (not part of the act chain)
 
-GROUPS = [('early', 'Early Game'), ('mid', 'Mid Game'), ('late', 'Late Game'), ('trade', 'Bounties and Market'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('building', 'Building: Colony and Technology (Optional)')]
+GROUPS = [('early', 'Early Game'), ('mid', 'Mid Game'), ('late', 'Late Game'), ('world', 'Races, Armory and Magic'), ('explore', 'Exploration and Bestiary'), ('building', 'Building: Colony and Technology (Optional)')]
 FACTIONS['group'] = ARMORY['group'] = NIGHT['group'] = 'world'
 
 # ---- the building line (PLAN-20261218-02): Kingdom 1-7 regrouped into one chapter per system, none gates another ----
@@ -689,17 +693,58 @@ for _n, _k in enumerate(quest_building.MAGIC):  # Iron's Spells quests of the ol
     _magic['quests'].append(_q)
     _prev = _k
 assert _old_keys - _used == set(quest_building.MAGIC), sorted(_old_keys - _used - set(quest_building.MAGIC))
+_row = next(r for r in BOSS_ROWS if r[0] == 'wilden_chimera')  # optional boss of Act 3 that lives in the Magic chapter
+_q = _boss_quest('wilden_chimera', _row[1], _row[2])
+_q.update(deps=[_prev], x=2 + len(quest_building.MAGIC) + 1, y=-4, optional=True, flex=True, no_bp=True,
+          sub='Optional boss: %s | Act %d | %s' % (_row[1], _row[3], BT.DIMS[_row[6]][0]), sub_th='บอสไม่บังคับ: %s | Act %d | %s' % (_row[1], _row[3], BT.DIMS[_row[6]][1]))
+_q['rewards'].append(COIN('cog', 2))
+_magic['quests'].append(_q)
+NEW_KEYS.add('wilden_chimera')
 _at = CHAPTERS.index(KINGDOM[0])
 CHAPTERS[:] = [c for c in CHAPTERS if c not in KINGDOM]
 CHAPTERS[_at:_at] = BUILDING
 
 # ---- dimension locks: a dimension opens once the act before it is done (KubeJS, dragonfall_dimension_lock.js) ----
-DIM_LOCKS = [  # (dimension id or 'namespace:*', quest key that opens it)
- ('undergarden:undergarden', 'act2_done'), ('deeperdarker:otherside', 'act2_done'),
- ('minecraft:the_nether', 'act3_done'), ('aether:the_aether', 'act3_done'),
- ('creatingspace:*', 'act4_done'),
- ('minecraft:the_end', 'act4_done'),
-]
+# (dimension id or 'namespace:*', quest key that opens it): from boss_table.DIMS (act finals and the gate quests of the new dimensions)
+DIM_LOCKS = [(d[2], d[3]) for d in BT.DIMS.values() if d[2]] + BT.OTHER_LOCKS
+
+def check_bosses():
+    """Stops the generator when the boss table and the quests disagree (PLAN-20261219-01 T9)."""
+    import re
+    quests = {q['key']: (q, c) for c in CHAPTERS + SIDES for q in c['quests']}
+    seen = {}
+    for k, name, ents, act_n, tier, kind, dim in BOSS_ROWS:
+        assert k in quests, 'boss %s has no quest' % k
+        for e in ents:
+            assert e not in seen, 'entity %s is in two boss rows: %s and %s' % (e, seen[e], k)
+            seen[e] = k
+        kills = [tk[1] for tk in quests[k][0]['tasks'] if tk[0] == 'kill']
+        assert not kills or set(kills) <= set(ents), 'quest %s kills %s, the table says %s' % (k, kills, ents)
+    order = [k for f in quest_linear.FILES for k in quest_linear.LINE[f]]
+    last = 0
+    for act_n in sorted(BT.MAIN):
+        for k, name, ents, tier, kind, dim in BT.MAIN[act_n]:
+            assert tier in (2 * act_n - 1, 2 * act_n), 'boss %s: tier T%d does not belong to Act %d' % (k, tier, act_n)
+            assert tier >= last, 'boss %s: tier goes down (T%d after T%d)' % (k, tier, last)
+            last = tier
+            assert quests[k][1]['file'] == quest_linear.FILES[act_n - 1], 'boss %s is not in the chapter of Act %d' % (k, act_n)
+    def anchor(k):  # position on the main line of a quest, or of the main-line quest a side quest hangs off
+        while k not in order: k = quests[k][0]['deps'][0]
+        return order.index(k)
+    for k, name, ents, act_n, tier, kind, dim in BOSS_ROWS:
+        gate = BT.DIMS[dim][3]
+        if gate and quests[k][1].get('chain') == 'main':
+            assert anchor(gate) < anchor(k) or (kind == 'side' and anchor(gate) <= anchor(k)), 'boss %s is in %s before %s opens it' % (k, dim, gate)
+    for k in ('act1_done', 'act2_done', 'act3_done', 'act4_done', 'act5_done', 'act6_done', 'slayer', 'dragon_done'):
+        assert k in quests, 'act key %s is gone (other chapters and the kingdoms add-on use it as a gate)' % k
+    for d, k in DIM_LOCKS:
+        assert k in quests, 'dimension %s opens with a quest that does not exist: %s' % (d, k)
+    js = open(os.path.join(KJS, 'dragonfall_boss_scaling.js'), encoding='utf-8').read()
+    listed = set(re.findall(r"'([a-z0-9_]+:[a-z0-9_]+)'", js[js.index('BOSSES: ['):js.index('],\n}', js.index('BOSSES: ['))]))
+    unplaced = sorted(e for e in listed - set(seen) if not e.startswith('iceandfire:') or e == 'iceandfire:hydra')
+    assert not unplaced, 'bosses in dragonfall_boss_scaling.js with no row in boss_table.py: %s' % unplaced
+    print('boss table ok: %d main bosses, %d side bosses, %d entity ids, %d dimension locks' % (
+        sum(len(v) for v in BT.MAIN.values()), len(BT.SIDE), len(seen), len(DIM_LOCKS)))
 
 import quest_text_en           # English subtitles of quests that do not set sub= inline
 import quest_text_th as TT    # Thai text (titles, subtitles, descriptions)
@@ -716,6 +761,7 @@ class Lang:
     def quest(self, q):
         if not q.get('sub'): q['sub'] = quest_text_en.SUB.get(q['key']) or quest_text_en.auto(q)
         oid, th = qid('quest', q['key']), q.get('th') or TT.QUESTS.get(q['key']) or TT.auto(q)
+        if th and q.get('sub_th'): th = dict(th, s=q['sub_th'])
         self.add('quest', oid, 'title', q['title'], th and th.get('t'))
         if q.get('sub'): self.add('quest', oid, 'quest_subtitle', q['sub'], th and th.get('s'))
         if q['desc']:
@@ -729,9 +775,11 @@ class Lang:
                 at = en.index('{@pagebreak}') if '{@pagebreak}' in en else len(en)
                 q = dict(q, desc=en[:at] + ['', '&7Optional: the main story does not need this quest&r'] + en[at:])
             if th and th.get('d'):
-                thd = list(th['d'])
+                thd, tail = list(th['d']), []
+                if '{@pagebreak}' in thd: thd, tail = thd[:thd.index('{@pagebreak}')], thd[thd.index('{@pagebreak}'):]
                 if nxt: thd += ['', '&6&lถัดไป: &r' + (nxt[1] or nxt[0])]
                 elif q.get('optional'): thd += ['', '&7ไม่บังคับ: เส้นเรื่องหลักไม่ต้องใช้เควสนี้&r']
+                thd += tail
                 extra = boss_guide_th.extra(q['key'])
                 if extra: thd += ['{@pagebreak}'] + extra
             self.add('quest', oid, 'quest_desc', list(q['desc']), thd)
@@ -748,6 +796,7 @@ class Lang:
                 f.write('\n'.join(out))
 
 def write():
+    check_bosses()
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'chapters'))
     with open(os.path.join(OUT, 'data.snbt'), 'w', encoding='utf-8') as f:
@@ -771,7 +820,10 @@ def write():
     for ci, ch in enumerate(CHAPTERS + SIDES):
         lines = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""',
                  '\tfilename: %s' % s(ch['file']), '\tgroup: %s' % s(qid('group', ch['group']) if ch.get('group') else ''), '\ticon: %s' % item(ch['icon']),
-                 '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci, '\tquest_links: [ ]',
+                 '\tid: %s' % s(qid('chapter', ch['file'])), '\torder_index: %d' % ci,
+                 '\tquest_links: [%s]' % (' ' if not ch.get('links') else '\n' + '\n'.join(
+                     '\t\t{ id: %s, linked_quest: %s, shape: "diamond", x: %.1fd, y: %.1fd }' % (s(qid('link', ch['file'], k)), s(qid('quest', k)), x, y)
+                     for k, x, y in ch['links']) + '\n\t'),
                  '\tquests: [']
         cid, cth = qid('chapter', ch['file']), TT.CHAPTERS.get(ch['file']) or ch.get('th') or (None, None)
         lang.add('chapter', cid, 'title', ch['title'], cth[0] and cth[0] + (' | ' + ch['ready_th'] if ch.get('ready_th') else ''))
@@ -790,6 +842,8 @@ def write():
             if q.get('max_deps'): ql.append('\t\t\tmax_completable_dependents: %d' % q['max_deps'])
             if q.get('min_deps'): ql.append('\t\t\tmin_required_dependencies: %d' % q['min_deps'])
             if q.get('hide_lines'): ql.append('\t\t\thide_dependency_lines: true')
+            if q.get('optional'): ql.append('\t\t\toptional: true')                      # not counted in the chapter's percentage
+            if q.get('flex'): ql.append('\t\t\tprogression_mode: "flexible"')            # boss kills before the quest opens are kept
             lang.quest(q)
             ql.append('\t\t\tdependencies: [%s]' % ', '.join(s(d) for d in deps))
             ql.append('\t\t\ttasks: [%s]' % ', '.join(task_snbt(t, qid('task', q['key'], str(n)), q.get('consume', False), boss_icon=q.get('boss_icon') and t[2] == 1) for n, t in enumerate(q['tasks'])))
@@ -809,8 +863,27 @@ def write():
 
 KJS = os.path.join(os.path.dirname(__file__), '..', 'pack', 'kubejs', 'server_scripts')
 
+def write_boss_data():
+    """Boss tiers for dragonfall_boss_scaling.js (tier floor, difficulty, 'which Act is this boss' notice)."""
+    import json
+    kinds = {BT.B: 0, BT.O: 1, 'side': 2}
+    data = {e: [act_n, tier, kinds[kind], name] for k, name, ents, act_n, tier, kind, dim in BOSS_ROWS for e in ents}
+    titles = {c['final']: c.get('hud_title') or c['title'] for c in MAIN_ACTS}
+    acts = [[qid('quest', BT.ACT_FINAL[n]), titles[BT.ACT_FINAL[n]]] for n in sorted(BT.ACT_FINAL)]
+    with open(os.path.join(KJS, 'dragonfall_boss_data.js'), 'w', encoding='utf-8') as f:
+        f.write('''// GENERATED by tools/gen_quests.py from tools/boss_table.py - do not edit by hand.
+// Read by dragonfall_boss_scaling.js (this file loads first: server scripts load in file-name order).
+// DF_BOSS_DATA: entity id -> [act, tier, kind (0 boss, 1 outpost boss = half the tier's health, 2 optional boss), name]
+// DF_BOSS_TIERS: tier -> [health, base attack damage, armor], the minimum on Normal with one player
+// DF_BOSS_ACTS: [final quest id of the act, act title], act 1 first
+const DF_BOSS_DATA = %s
+const DF_BOSS_TIERS = %s
+const DF_BOSS_ACTS = %s
+''' % (json.dumps(data, indent=1, sort_keys=True), json.dumps({str(k): list(v) for k, v in BT.TIERS.items()}), json.dumps(acts, indent=1)))
+
 def write_kubejs():
     import json
+    write_boss_data()
     titles = {q['key']: (q['title'], ch['title']) for ch in CHAPTERS + SIDES for q in ch['quests']}
     locks = {d: [qid('quest', k), titles[k][1], titles[k][0]] for d, k in DIM_LOCKS}
     with open(os.path.join(KJS, 'dragonfall_dimension_lock.js'), 'w', encoding='utf-8') as f:

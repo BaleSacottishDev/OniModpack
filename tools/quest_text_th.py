@@ -6,15 +6,17 @@ FILE_TITLE = 'อาณาจักรมังกรเหล็ก'
 GROUPS = {
  'building': 'สายสร้าง: อาณาจักรและเทคโนโลยี (ไม่บังคับ)',
  'early': 'ต้นเกม', 'mid': 'กลางเกม', 'late': 'เลทเกม',
- 'trade': 'ค่าหัวและตลาด', 'world': 'เผ่า คลังอาวุธ และเวทมนตร์', 'explore': 'สำรวจและสารานุกรมอสูร', 'kingdom': 'อาณาจักร (ไม่บังคับ)',
+ 'world': 'เผ่า คลังอาวุธ และเวทมนตร์', 'explore': 'สำรวจและสารานุกรมอสูร', 'kingdom': 'อาณาจักร (ไม่บังคับ)',
 }
 CHAPTERS = {  # file: (title, subtitle)
  'act1_wanderer': ('Act 1: ผู้พเนจร', 'ตั้งหลัก เลือกเผ่า และบุกดันเจี้ยนแรก'),
  'act2_wilds': ('Act 2: อสูรแห่งพงไพร', 'รังบอสบนโลก: ชนเผ่า เยติ หนอนทราย โจรสลัด และเรือผี'),
  'act3_depths': ('Act 3: ใต้พิภพ', 'เมืองคนแคระ Undergarden, Deep Dark และ Otherside'),
- 'act4_fire_sky': ('Act 4: ไฟและฟ้า', 'Aether เบื้องบน Nether เบื้องล่าง'),
+ 'act4_fire_sky': ('Act 4: ฟากฟ้าและดวงดาว', 'Aether มิติ Starlight และ Dyedream'),
+ 'act5_burning': ('Act 5: ห้วงเพลิง', 'Nether และครึ่งแรกของ Astral Dimension'),
+ 'act6_dark': ('Act 6: ความมืดก่อตัว', 'ภัยสุดท้ายของโลกปกติ และ Setback ของ Astral Dimension'),
  'era6_dragons': ('ล่ามังกร (ไม่บังคับ)', 'Ice and Fire: ปราบมังกรสามธาตุได้ทุกเมื่อที่พร้อม'),
- 'boss_hunt': ('Act 5: วันสิ้นยุค', 'บอสสุดท้าย: Cataclysm, End และเงาของตัวเอง'),
+ 'boss_hunt': ('Act 7: วันสิ้นยุค', 'Eclipsed Realm, Night Altar และ The End'),
  'era1_founding': ('อาณาจักร 1: ก่อตั้ง (ไม่บังคับ)', 'สายรอง: ลงหลักปักฐานและสร้างหมู่บ้านแรก'),
  'era2_cogs': ('อาณาจักร 2: ยุคเฟือง (ไม่บังคับ)', 'เครื่องจักร Create เครื่องแรก'),
  'era3_brass_arcane': ('อาณาจักร 3: ทองเหลืองและเวทมนตร์ (ไม่บังคับ)', 'Create พบกับเวทของ Iron\'s Spells'),
@@ -25,8 +27,6 @@ CHAPTERS = {  # file: (title, subtitle)
  'factions': ('บทเสริม: เผ่าพันธุ์และฝ่าย', 'เผ่าของคุณ พันธมิตร และศัตรู ในโลกแฟนตาซีไซไฟ'),
  'armory': ('บทเสริม: คลังอาวุธ เวทมนตร์ และเพื่อนร่วมทาง', 'อาวุธ ชุดเกราะ addon เวท เมด และสัตว์หุ่นยนต์'),
  'bloodline': ('บทเสริม: สายเลือดแห่งรัตติกาล', 'เป็นแวมไพร์หรือล่าแวมไพร์: แวมไพร์ทุกตัวคือแวมไพร์ของ Vampirism'),
- 'bounty_board': ('กระดานค่าหัว', 'ล่าและส่งของซ้ำได้ ได้เหรียญตอบแทน'),
- 'market': ('ตลาด', 'ใช้เหรียญซื้อเสบียง ไอเทมชี้ทาง และของหายาก'),
  'realms': ('บทเสริม: อาณาจักรแห่งแผ่นดิน', 'อาณาจักร NPC สี่แห่ง: เยือน สาบานตน จ่ายภาษี ช่วยยามยาก เลื่อนเป็นขุนนาง ป้องกัน ทำสงคราม หรือยึดบัลลังก์'),
 }
 MANAGE_LINK = '{"text":"[เปิดหน้าจอบริหาร]","color":"gold","underlined":true,"clickEvent":{"action":"run_command","value":"/kingdoms manage"}}'
@@ -65,7 +65,7 @@ QUESTS = {
   'Ferrous Wroughtnaut เฝ้าห้องลับใต้ดิน', 'ปราบมันแล้วนำ Wrought Axe กลับมา']),
  'act1_done': dict(t='ชื่อหนึ่งในหมู่วีรชน', s='จบ Act 1', d=['ทั่วแผ่นดินเริ่มเล่าเรื่องของคุณ กดเครื่องหมายถูกเพื่อเดินทางต่อ']),
  # ---------------- Act 2 ----------------
- 'wild_intro': dict(t='พ้นถนนออกไป', s='เริ่ม Act 2', d=['บอสซุ่มอยู่ในทุก biome ล่าตามลำดับไหนก็ได้']),
+ 'wild_intro': dict(t='พ้นถนนออกไป', s='เริ่ม Act 2', d=['บอสซุ่มอยู่ในทุก biome Act นี้พาไปเยือนรังของพวกมันทีละแห่ง']),
  'umvuthana': dict(t='ชนเผ่าสวมหน้ากากแห่งทุ่งหญ้า', s='หาหน้ากาก Umvuthana', d=[
   'ชนเผ่า Umvuthana (Mowzie\'s Mobs) เฝ้าทุ่ง savanna อย่างดุดัน', 'สวมหน้ากากของพวกเขาเพื่อแสดงว่าคุณพิสูจน์ตัวเองแล้ว']),
  'umvuthi': dict(t='หัวหน้าเผ่า Umvuthi', s='บอส: Umvuthi', d=['ท้าสู้หัวหน้าเผ่าแห่งดวงอาทิตย์']),
@@ -101,7 +101,7 @@ QUESTS = {
  'maledictus': dict(t='Maledictus วิญญาณต้องสาป', s='บอส: Maledictus', d=['ปราบ Maledictus แล้วนำ Cursium Ingot กลับมา']),
  'act3_done': dict(t='เจ้าแห่งใต้พิภพ', s='จบ Act 3', d=['ใต้พิภพก้มหัวให้คุณ: Dwarf King, Forgotten Guardian, Warden และ Void Blossom พ่ายแพ้แล้ว']),
  # ---------------- Act 4 ----------------
- 'fire_sky_intro': dict(t='สองโลก', s='เริ่ม Act 4', d=['จุดประตู Nether แล้วสร้างประตู Aether (กรอบ Glowstone เทน้ำด้วยถังน้ำ)']),
+ 'fire_sky_intro': dict(t='แหงนมองฟ้า', s='เริ่ม Act 4', d=['สร้างประตู Aether: กรอบ Glowstone แล้วเทน้ำด้วยถังน้ำ', 'Nether ยังถูกผนึกจนกว่าจะจบ Act นี้']),
  'aether': dict(t='Aether', s='มิติเกาะลอยฟ้า', d=['เข้าสู่ Aether สวรรค์แห่งเกาะลอยฟ้า']),
  'slider': dict(t='Slider', s='บอส: Bronze Dungeon', d=['เคลียร์ Bronze Dungeon แล้วปราบ Slider']),
  'valkyrie_queen': dict(t='ราชินีวาลคิรี', s='บอส: Silver Dungeon', d=['เคลียร์ Silver Dungeon แล้วปราบ Valkyrie Queen']),
@@ -114,14 +114,14 @@ QUESTS = {
  'ignis': dict(t='Ignis อัศวินเปลวไฟ', s='บอส: Ignis', d=['ปราบ Ignis แล้วนำ Ignitium Ingot กลับมา']),
  'wither': dict(t='Wither', s='บอส: Wither', d=['เรียกและปราบ Wither']),
  'wildfire': dict(t='Wildfire', s='บอสไม่บังคับ: Wildfire', d=['Friends&Foes: Wildfire นำฝูง Blaze ใน Bastion']),
- 'act4_done': dict(t='ระหว่างสวรรค์กับนรก', s='จบ Act 4', d=['ปราบ Sun Spirit, Ignis และ Ashlord']),
+ 'act4_done': dict(t='เหนือเมฆ', s='จบ Act 4', d=['ท้องฟ้าเป็นของคุณแล้ว: Sun Spirit, Lunar Monstrosity และ Touch of Aaroncos พ่ายแพ้ Nether เปิดแล้ว']),
 
  # ---------------- Act 5 ----------------
  'dragon_intro': dict(t='ฤดูล่ามังกร', s='ไม่บังคับ ทำได้ทุกเมื่อ', d=['มังกรครองท้องฟ้าเกือบทั่วโลก พร้อมเมื่อไหร่ก็ถึงเวลาทวงคืน', 'ล่ามังกรสามธาตุแล้วตี Dragonsteel']),
  'dragon_book': dict(t='สมุดเวทหนังมังกร', s='Dragonskin Spell Book', d=['สมุดเวทที่ดีที่สุดที่จอมเวทจะมีได้']),
  'dragon_done': dict(t='ผู้พิชิตมังกร', s='จบการล่ามังกร', d=['ครอบครอง Dragonsteel ครบทั้งสามธาตุ']),
  # ---------------- Act 6 ----------------
- 'hunt_end_intro': dict(t='การล่าครั้งสุดท้าย', s='เริ่ม Act 5', d=['เหลือเพียงภัยที่ยิ่งใหญ่ที่สุด แต่ละตัวเฝ้ารางวัลในตำนาน']),
+ 'hunt_end_intro': dict(t='ความมืดก่อตัว', s='เริ่ม Act 6', d=['เหลือเพียงภัยที่ยิ่งใหญ่ที่สุดของโลกปกติ แต่ละตัวเฝ้ารางวัลในตำนาน']),
  'pumpkinhead': dict(t='Lord Pumpkinhead', s='บอส: Lord Pumpkinhead', d=['ปราบ Lord Pumpkinhead ราชาแห่งคืนฮาโลวีน']),
  'doppelganger': dict(t='เงาของตัวเอง', s='บอส: Dark Doppelganger', d=[
   'Dark Doppelganger คือจอมเวทเงาที่ลอกเลียนแบบคุณ หาหรือคราฟต์ Summon Scroll แล้วเรียกมันออกมา', 'ชนะแล้วกดเครื่องหมายถูก']),
@@ -131,7 +131,7 @@ QUESTS = {
  'ender_dragon': dict(t='Ender Dragon', s='บอส: Ender Dragon', d=['หา stronghold (YUNG\'s Better Strongholds) แล้วปราบ Ender Dragon']),
  'ender_guardian': dict(t='ผู้พิทักษ์แห่ง End', s='บอส: Ender Guardian', d=['ปราบ Ender Guardian แล้วนำ Void Core กลับมา']),
  'obsidilith': dict(t='Obsidilith', s='บอสไม่บังคับ: Obsidilith', d=['เสาออบซิเดียนที่มีชีวิตบนเกาะรอบนอกของ End ปราบมันแล้วเก็บ Obsidian Heart']),
- 'slayer': dict(t='ผู้สังหารอสูรทั้งปวง', s='จบเส้นเรื่องหลัก', d=['ปราบบอสสุดท้ายทุกตัว ตำนานของคุณจะถูกเล่าขานตลอดไป']),
+ 'slayer': dict(t='ผู้สังหารอสูรทั้งปวง', s='จบเส้นเรื่องหลัก', d=['บอสของทั้งเจ็ด Act ล้มหมดแล้ว ตำนานของคุณจะถูกเล่าขานตลอดไป']),
  # ---------------- Kingdom 1 ----------------
  'supply': dict(t='ค่ายเสบียง', s='เริ่มอาณาจักร', d=[
   'สายอาณาจักรไม่บังคับ: คราฟต์ Supply Camp (บนบก) หรือ Supply Ship (บนน้ำ) แล้ววางเพื่อเริ่มอาณานิคม',
@@ -205,16 +205,6 @@ QUESTS = {
  'kingdom_end': dict(t='อาณาจักรแห่งดวงดาว', s='จบสายอาณาจักร', d=[
   'ปักธงอาณาจักรบนดาวอังคาร: วาง Colony Banner และ Waystone ที่ฐานบนดาวอังคาร แล้วกดเครื่องหมายถูก', '',
   'จากค่ายเสบียงสู่ดวงดาว: คุณคือผู้ปกครองอาณาจักรมังกรเหล็ก!']),
- # ---------------- Bounty / Market intros ----------------
- 'bounty_intro': dict(t='กระดานค่าหัว', s='เควสทำซ้ำได้ ได้เหรียญ', d=[
-  'ทุกเควสในบทนี้จ่ายเป็น &6เหรียญ&r (Create: Numismatics) บอสก็ดรอปเหรียญ และมอนสเตอร์ธรรมดาบางครั้งก็ดรอป',
-  'ใช้เหรียญในบท &6ตลาด&r 8 Spur = 1 Bevel, 2 Bevel = 1 Sprocket, 4 Sprocket = 1 Cog, 8 Cog = 1 Crown, 8 Crown = 1 Sun แลกขึ้นลงได้ในโต๊ะคราฟต์',
-  'ค่าหัวด้านล่างทำซ้ำได้เรื่อย ๆ ค่าหัวใหม่จะเปิดเมื่อคุณจบแต่ละ Act ของเส้นเรื่องหลัก']),
- 'market_intro': dict(t='ตลาด', s='ใช้เหรียญซื้อของ', d=[
-  'แต่ละเควสในบทนี้คือสินค้าหนึ่งชิ้น ส่งเหรียญ (กด Submit) แล้วรับของ',
-  'จ่ายด้วยเหรียญชนิดที่แสดงเท่านั้น แลกเหรียญในโต๊ะคราฟต์ได้: 8 Spur = 1 Bevel, 2 Bevel = 1 Sprocket, 4 Sprocket = 1 Cog, 8 Cog = 1 Crown']),
-
- # ---------------- Races and Factions ----------------
  'kobold': dict(t='พ่อค้าใต้พิภพ', s='ค้าขายกับ Kobold', d=['Kobold อาศัยในถ้ำใต้ป่า ชอบ Amethyst Shard และยินดีค้าขาย', 'หา Kobold Den แล้วค้าขายกับพวกมัน จากนั้นกดเครื่องหมายถูก']),
  'guards': dict(t='พันธมิตรหมู่บ้าน', s='Guard Villagers', d=['หมู่บ้านมีทหารยามคุ้มกัน (Guard Villagers) ช่วยป้องกันหมู่บ้านจากการบุกหนึ่งครั้ง แล้วกดเครื่องหมายถูก']),
  'illager_scout': dict(t='เงาของจักรวรรดิ Illager', s='ล่า Marauder 5 ตัว', d=['Illager (Illager Invasion) คือศัตรูหลักบนบก มีทั้ง Firecaller, Necromancer และ Sorcerer', 'ปราบ Marauder 5 ตัว']),
@@ -313,28 +303,10 @@ for _el, _th, _where in (('fire', 'ไฟ', 'ทะเลทรายและ�
     QUESTS[_el + '_forge'] = dict(t='Dragonforge %s' % _th, s='เตาหลอมมังกร', d=['Dragonforge ใช้ไฟของมังกรที่คุณเลี้ยงเอง'])
     QUESTS[_el + '_steel'] = dict(t='Dragonsteel %s' % _th, s='โลหะที่แข็งที่สุด', d=['โลหะที่แข็งแกร่งที่สุดในแผ่นดิน'])
 
-# Town Hall gates (th2..th5), bounties and market goods follow a pattern: translate them from the English quest
-BUY_TH = {
- 'bread': 'ขนมปัง x16', 'torches': 'คบเพลิง x64', 'arrows': 'ลูกธนู x64', 'name_tag': 'ป้ายชื่อ', 'saddle': 'อานม้า',
- 'golden_apple': 'Golden Apple', 'ender_pearls': 'Ender Pearl x4', 'xp_bottles': 'ขวดประสบการณ์ x16', 'arcane_essence': 'Arcane Essence x8',
- 'natures_compass': 'Nature\'s Compass', 'explorers_compass': 'Explorer\'s Compass', 'diamonds': 'เพชร x2', 'waystone': 'Waystone',
- 'upgrade_orb': 'Upgrade Orb', 'orb_of_origin': 'Orb of Origin (เปลี่ยนเผ่า)', 'netherite_template': 'Netherite Upgrade Template',
- 'totem': 'Totem of Undying', 'enchanted_apple': 'Enchanted Golden Apple',
-}
-BOUNTY_TH = {  # key: (title, first line)
- 'zombies': ('ค่าหัว: ซอมบี้', 'ฆ่าซอมบี้ 20 ตัว'), 'skeletons': ('ค่าหัว: โครงกระดูก', 'ฆ่าโครงกระดูก 20 ตัว'),
- 'spiders': ('ค่าหัว: แมงมุม', 'ฆ่าแมงมุม 15 ตัว'), 'creepers': ('ค่าหัว: ครีปเปอร์', 'ฆ่าครีปเปอร์ 10 ตัว'),
- 'chaos': ('ค่าหัว: ราตรีแห่งความโกลาหล', 'ฆ่า Decaying Zombie 15 ตัว (Born in Chaos)'),
- 'flesh': ('ส่งของ: เนื้อเน่า', 'ส่งเนื้อเน่า 64 ชิ้น'), 'bones': ('ส่งของ: กระดูก', 'ส่งกระดูก 32 ชิ้น'),
- 'gunpowder': ('ส่งของ: ดินปืน', 'ส่งดินปืน 16 ชิ้น'), 'pillagers': ('ค่าหัว: Pillager', 'ฆ่า Pillager 15 ตัว'),
- 'marauders': ('ค่าหัว: Marauder', 'ฆ่า Marauder 10 ตัว (Illager Invasion)'), 'endermen': ('ค่าหัว: เอนเดอร์แมน', 'ฆ่าเอนเดอร์แมน 8 ตัว'),
- 'ghouls': ('ค่าหัว: Ghoul', 'ฆ่า Ghoul 20 ตัว (The Graveyard)'), 'witches': ('ค่าหัว: แม่มด', 'ฆ่าแม่มด 5 ตัว'),
- 'blazes': ('ค่าหัว: Blaze', 'ฆ่า Blaze 10 ตัว'), 'wither_skeletons': ('ค่าหัว: Wither Skeleton', 'ฆ่า Wither Skeleton 10 ตัว'),
- 'ghasts': ('ค่าหัว: Ghast', 'ฆ่า Ghast 5 ตัว'), 'shulkers': ('ค่าหัว: Shulker', 'ฆ่า Shulker 5 ตัว'),
-}
+# Town Hall gates (th2..th5) follow a pattern: translate them from the English quest
 
 def auto(q):
-    """Thai text for pattern quests (Town Hall gates, bounties, market goods), or None."""
+    """Thai text for pattern quests (Town Hall gates), or None."""
     import re
     k = q['key']
     m = re.match(r'th(\d)$', k)
@@ -342,11 +314,4 @@ def auto(q):
         return dict(t='ศาลากลางระดับ %s' % m.group(1), s='ศาลากลาง', d=[
             'อัปเกรดศาลากลางเป็นระดับ %s แล้วกดเครื่องหมายถูก' % m.group(1),
             'ศาลากลางที่ใหญ่ขึ้นทำให้อาคารอื่นทุกหลังอัปเกรดได้สูงขึ้น'])
-    if k.startswith('bounty_') and k[7:] in BOUNTY_TH:
-        title, line = BOUNTY_TH[k[7:]]
-        return dict(t=title, s='ทำซ้ำได้', d=[line, '&7ทำซ้ำได้: ส่งกี่ครั้งก็ได้&r'])
-    if k.startswith('buy_') and k[4:] in BUY_TH:
-        m = re.match(r'Price: (\d+) (\w+?)s?$', q['desc'][0])
-        return dict(t=BUY_TH[k[4:]], s='ราคา %s %s' % (m.group(1), m.group(2)), d=[
-            'ราคา: %s %s' % (m.group(1), m.group(2)), '&7ซื้อซ้ำได้: ซื้อกี่ครั้งก็ได้&r'])
     return None

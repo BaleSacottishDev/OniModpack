@@ -5,7 +5,7 @@
 	group: "57690735B767071A"
 	icon: { count: 1, id: "create:brass_ingot" }
 	id: "DDB90B503315DC71"
-	order_index: 10
+	order_index: 12
 	quest_links: [ ]
 	quests: [
 		{
