@@ -1,6 +1,6 @@
 # PLAN-20261219-01 — เอาบอสใหม่จากมอดที่เพิ่มมาเติมเนื้อเรื่อง
 
-สถานะ: approved (Sacottish 2026-12-19 13:20 "อนุมัติ เริ่มงานได้เลย")
+สถานะ: testing (approved โดย Sacottish 2026-12-19 13:20 "อนุมัติ เริ่มงานได้เลย"; build เสร็จ 2026-12-19 เป็น 0.18.0 บน claude/project-thread-i777hq ยังไม่ push รอคนอนุมัติ)
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("ตอนนี้มอดบอสถูกเพิ่มมาแล้ว วางแผนเอามอดเหล่านั้นมาเติมส่วนต่างๆของเนื้อเรื่อง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
@@ -387,22 +387,22 @@
 
 ## Tasks
 
-- [ ] T1: **วัดและยืนยันข้อมูลบอสทุกตัว** ให้ server smoke test พิมพ์ `[Dragonfall] boss <id> hp=<..> atk=<..> armor=<..>` จากค่าเริ่มต้นของ entity (สคริปต์ชั่วคราวหรือส่วนใน `tools/gen_selfcheck.py`); เปิด jar และไฟล์ worldgen ยืนยัน id, ที่อยู่, วิธีเข้ามิติ, วิธีเรียกบอส และเงื่อนไขลำดับของมอด; สรุปใน `docsAgent/context/` แล้วปรับตารางถ้าไม่ตรง
-- [ ] T2: เพิ่มตารางบอสกลาง (id, Act, ลำดับ, ขั้น, ชนิด, มิติ) เป็นข้อมูลชุดเดียวใน `tools/` ให้ทั้งเควสและ boss scaling อ่านจากที่เดียว
-- [ ] T3: `tools/quest_linear.py` แทรกบอสใหม่ 35 ตัว เควสประตูมิติ 6 ข้อ และเควส "กลับสู่..." 2 ข้อ (The Abyss II, Astral Dimension II)เข้าสายหลักตามตาราง (key ใหม่ ไม่แตะ key เดิม); `tools/gen_quests.py` และไฟล์ข้อความไทย/อังกฤษเพิ่มชื่อ คำอธิบาย รางวัล
-- [ ] T4: เพิ่มเควสข้างของบอสใหม่ 18 รายการ รวม Sempiternal Sanctum (Bumblezone II หลัง Ender Dragon) และ Wilden Chimera ในบท Magic
-- [ ] T5: `tools/boss_guide.py` เพิ่ม GUIDE และ LOCATORS ของบอสใหม่; เควสก่อนบอสให้ไอเท็มนำทาง
-- [ ] T6: ล็อกมิติใหม่ใน `DIM_LOCKS` ให้เปิดด้วยเควสประตูตามตาราง (Bumblezone ไม่ล็อก)
-- [ ] T7: generator เขียนตารางขั้นลงไฟล์ generated ใหม่ `pack/kubejs/server_scripts/dragonfall_boss_data.js` (โหลดก่อน `dragonfall_boss_scaling.js` ตามลำดับชื่อไฟล์); `dragonfall_boss_scaling.js` ยังเป็นไฟล์เขียนมือ แก้ให้อ่านตารางนั้นแล้วตั้งเลือด พลังโจมตีพื้นฐาน และเกราะตามขั้น แล้วคูณตามจำนวนผู้เล่นแบบเดิม; อัปเดต `docs/BOSS_SCALING.md`
-- [ ] T8: เหรียญบอส (`DF_BOSS_COINS`) และรางวัลตามขั้น
-- [ ] T9: ตัวตรวจใน generator (บอสซ้ำ, ขั้นย้อน, มิติยังไม่เปิด, key เดิมของ Act หายไหม)
-- [ ] T10: รัน `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
-- [ ] T11: รัน `tools/agent_check.sh` ให้ผ่าน
-- [ ] T13: ระดับความยาก: `dragonfall_boss_scaling.js` อ่านระดับความยากของโลกและสวิตช์ Hardcore, ไฟล์ `kubejs/config/dragonfall_difficulty.json` (สร้างเมื่อยังไม่มี) และคำสั่ง `/dragonfall difficulty` สำหรับ op, ประกาศระดับตอนผู้เล่นเข้า, ส่งค่าให้ HUD; ใช้ค่ามากกว่าระหว่างค่ามอดกับตาราง (Q9)
-- [ ] T14: ข้อความบอก Act ของบอสตอนตีครั้งแรก และคำเตือนเมื่อ Act ของบอสสูงกว่าของผู้เล่น
-- [ ] T15: เปลี่ยนโครงสายหลักจาก 5 Act เป็น 7 Act ใน `tools/quest_linear.py` และ `gen_quests.py`: key เควสเดิมไม่เปลี่ยน, key จบ Act ใหม่ 2 ตัว, `dragonfall_acts.js` และ HUD แสดง 7 Act, ล็อกมิติย้ายตามตาราง (Nether เปิดเมื่อจบ Act 4, The End เมื่อจบ Act 6)
-- [ ] T16: เอากลุ่ม `trade` ออกทั้งกลุ่ม (บท `market` และ `bounty_board`) จาก `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`; แก้ `tools/quest_chapters_new.py` (`guide_coins`, ข้อความ Start Here) และ `docs/THEME.md`; ตรวจว่าไม่มี dependency ไหนอ้าง `market_intro`, `buy_*`, `bounty_intro`, `bounty_*` เหลืออยู่ (ตัวตรวจใน T9)
-- [ ] T12: ตั้งเควสฆ่าบอสเป็นโหมด Flexible (ถ้าคนเลือกใน Q10), ชื่อ I/II, Quest Link ภาค II, เควส "กลับสู่..." และเขียนข้อทดสอบในเกมสำหรับ: ฆ่าก่อนเวลาแล้วเควสผ่านเองไหม, Quest Link ข้ามบทแสดงแบบล็อกไหม, เปอร์เซ็นต์บทไม่นับ Quest Link, ประตูของมอด (Eye of Abyss, Setback, Queen's Desire) ทำงานตามที่อ่านจากไฟล์ไหม
+- [x] T1: **วัดและยืนยันข้อมูลบอสทุกตัว** ให้ server smoke test พิมพ์ `[Dragonfall] boss <id> hp=<..> atk=<..> armor=<..>` จากค่าเริ่มต้นของ entity (สคริปต์ชั่วคราวหรือส่วนใน `tools/gen_selfcheck.py`); เปิด jar และไฟล์ worldgen ยืนยัน id, ที่อยู่, วิธีเข้ามิติ, วิธีเรียกบอส และเงื่อนไขลำดับของมอด; สรุปใน `docsAgent/context/` แล้วปรับตารางถ้าไม่ตรง
+- [x] T2: เพิ่มตารางบอสกลาง (id, Act, ลำดับ, ขั้น, ชนิด, มิติ) เป็นข้อมูลชุดเดียวใน `tools/` ให้ทั้งเควสและ boss scaling อ่านจากที่เดียว
+- [x] T3: `tools/quest_linear.py` แทรกบอสใหม่ 35 ตัว เควสประตูมิติ 6 ข้อ และเควส "กลับสู่..." 2 ข้อ (The Abyss II, Astral Dimension II)เข้าสายหลักตามตาราง (key ใหม่ ไม่แตะ key เดิม); `tools/gen_quests.py` และไฟล์ข้อความไทย/อังกฤษเพิ่มชื่อ คำอธิบาย รางวัล
+- [x] T4: เพิ่มเควสข้างของบอสใหม่ 18 รายการ รวม Sempiternal Sanctum (Bumblezone II หลัง Ender Dragon) และ Wilden Chimera ในบท Magic
+- [x] T5: `tools/boss_guide.py` เพิ่ม GUIDE และ LOCATORS ของบอสใหม่; เควสก่อนบอสให้ไอเท็มนำทาง
+- [x] T6: ล็อกมิติใหม่ใน `DIM_LOCKS` ให้เปิดด้วยเควสประตูตามตาราง (Bumblezone ไม่ล็อก)
+- [x] T7: generator เขียนตารางขั้นลงไฟล์ generated ใหม่ `pack/kubejs/server_scripts/dragonfall_boss_data.js` (โหลดก่อน `dragonfall_boss_scaling.js` ตามลำดับชื่อไฟล์); `dragonfall_boss_scaling.js` ยังเป็นไฟล์เขียนมือ แก้ให้อ่านตารางนั้นแล้วตั้งเลือด พลังโจมตีพื้นฐาน และเกราะตามขั้น แล้วคูณตามจำนวนผู้เล่นแบบเดิม; อัปเดต `docs/BOSS_SCALING.md`
+- [x] T8: เหรียญบอส (`DF_BOSS_COINS`) และรางวัลตามขั้น
+- [x] T9: ตัวตรวจใน generator (บอสซ้ำ, ขั้นย้อน, มิติยังไม่เปิด, key เดิมของ Act หายไหม)
+- [x] T10: รัน `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
+- [x] T11: รัน `tools/agent_check.sh` ให้ผ่าน
+- [x] T13: ระดับความยาก: `dragonfall_boss_scaling.js` อ่านระดับความยากของโลกและสวิตช์ Hardcore, ไฟล์ `kubejs/config/dragonfall_difficulty.json` (สร้างเมื่อยังไม่มี) และคำสั่ง `/dragonfall difficulty` สำหรับ op, ประกาศระดับตอนผู้เล่นเข้า, ส่งค่าให้ HUD; ใช้ค่ามากกว่าระหว่างค่ามอดกับตาราง (Q9)
+- [x] T14: ข้อความบอก Act ของบอสตอนตีครั้งแรก และคำเตือนเมื่อ Act ของบอสสูงกว่าของผู้เล่น
+- [x] T15: เปลี่ยนโครงสายหลักจาก 5 Act เป็น 7 Act ใน `tools/quest_linear.py` และ `gen_quests.py`: key เควสเดิมไม่เปลี่ยน, key จบ Act ใหม่ 2 ตัว, `dragonfall_acts.js` และ HUD แสดง 7 Act, ล็อกมิติย้ายตามตาราง (Nether เปิดเมื่อจบ Act 4, The End เมื่อจบ Act 6)
+- [x] T16: เอากลุ่ม `trade` ออกทั้งกลุ่ม (บท `market` และ `bounty_board`) จาก `tools/gen_quests.py`, `tools/quest_text_en.py`, `tools/quest_text_th.py`; แก้ `tools/quest_chapters_new.py` (`guide_coins`, ข้อความ Start Here) และ `docs/THEME.md`; ตรวจว่าไม่มี dependency ไหนอ้าง `market_intro`, `buy_*`, `bounty_intro`, `bounty_*` เหลืออยู่ (ตัวตรวจใน T9)
+- [x] T12: ตั้งเควสฆ่าบอสเป็นโหมด Flexible (ถ้าคนเลือกใน Q10), ชื่อ I/II, Quest Link ภาค II, เควส "กลับสู่..." และเขียนข้อทดสอบในเกมสำหรับ: ฆ่าก่อนเวลาแล้วเควสผ่านเองไหม, Quest Link ข้ามบทแสดงแบบล็อกไหม, เปอร์เซ็นต์บทไม่นับ Quest Link, ประตูของมอด (Eye of Abyss, Setback, Queen's Desire) ทำงานตามที่อ่านจากไฟล์ไหม
 
 ## ไฟล์ที่จะแตะ
 
@@ -448,4 +448,38 @@
 - Q14: ตอบแล้ว (2026-12-19 12:46) อนุมัติ Nether เปิดเมื่อจบ Act 4 และ The End เมื่อจบ Act 6
 - Q15: ตอบแล้ว (2026-12-19 12:30) เอา Bounties and Market ออกเลย
 
-## บันทึก build (จะเพิ่มตอน /build)
+## บันทึก build (เธรดเควส 2026-12-19, 0.18.0)
+
+ผล: `python3 tools/gen_quests.py` รายงาน "boss table ok: 64 main bosses, 28 side bosses, 93 entity ids, 12 dimension locks" และ "31 chapters, 812 quests, th_th 812/812"; id เควสเดิม 747 ข้อ (ไม่นับ Market/Bounty) อยู่ครบ เพิ่ม 65 ข้อ; `tools/agent_check.sh origin/dev/sacottish` ALL PASSED หลังรวม dev/sacottish kingdoms.58 ยังไม่ได้รัน CI และยังไม่ได้ทดสอบในเกม
+
+ไฟล์ใหม่: `tools/boss_table.py` (ตารางบอสกลาง: ขั้น, สายหลัก, เควสข้าง, มิติ, ข้อความของเควสบอสใหม่), `pack/kubejs/server_scripts/dragonfall_boss_data.js` (generated), บท `act5_burning` และ `act6_dark`
+
+T1 (ยืนยัน id จากไฟล์ jar ของมอด ไม่ได้วัดในเกม):
+- Legendary Monsters: `beheaded_knight`, `resurrected_knight`, `posessed_paladin`, `overgrown_colossus`, `frostbitten_golem`, `dune_sentinel`, `cloud_golem` (ชื่อในเกม Cumulonimbus), `withered_abomination`, `the_obliterator`, `skeletosaurus`, `ancient_guardian`, `lava_eater`, `warped_fungussus`, `shulker_mimic`
+- Eternal Starlight ตัวที่ 4 คือ `permafrost` (เควสข้าง Act 4); Astral มี `anomal` เพิ่ม; NeoPasterDream Aaroncos ใช้ `aaroncos_lefthand_0` และ `aaroncos_righthand_0`; Mine Cells มี `conjunctivius` และ `concierge`
+- Born in Chaos: `pumpkinhead`, `sir_pumpkinhead`, `sir_the_headless` อยู่ในเควสเดียว (Pumpkinhead) นับตัวไหนก็ได้
+- ค่าเลือด/โจมตี/เกราะของมอดยังไม่ได้วัด: สคริปต์เขียนบรรทัด `[Dragonfall] boss stats <id> ...` ลง log ตอนเปิดเซิร์ฟเวอร์ (เห็นใน CI) ให้เทียบกับตารางขั้นหลัง push
+
+สิ่งที่ต่างจากแผน:
+1. **เพดานเลือดของเกมคือ 1,024** (แพ็กไม่มีมอดยกเพดาน; Nightblade ของ The Abyss ก็ติด 1,024) ค่าขั้น T5 ขึ้นไปจึงตั้งเป็นเลือดจริงไม่ได้ สคริปต์เก็บส่วนเกินเป็นการลดดาเมจที่บอสได้รับแทน (`df_hp_div`) ผลรวมเท่ากับเลือดตามตาราง แต่ตัวเลขเลือดที่เห็นจะไม่เกิน 1,024 และการฟื้นเลือดของบอสแรงขึ้นตามสัดส่วน ถ้าอยากเห็นเลขเลือดจริงต้องเพิ่มมอดยกเพดาน (เช่น AttributeFix) ซึ่งเป็นงานของเธรดมอด
+2. **Flexible ตั้งรายเควสฆ่าบอส** ตามที่ตกลง (`progression_mode: "flexible"` เฉพาะเควสที่มี kill task) ไม่ได้ตั้งทั้งบท
+3. **ระดับความยากและตัวคูณจำนวนผู้เล่นใช้กับบอสทุกตัวที่สคริปต์ถือว่าเป็นบอส** (ตาราง + `BOSSES` + `#c:bosses`) ส่วนค่าขั้นใช้เฉพาะบอสในตาราง มังกร Ice and Fire ไม่อยู่ในตารางขั้น
+4. **ข้อความบอก Act เป็นภาษาอังกฤษ** (เซิร์ฟเวอร์ไม่รู้ภาษาของผู้เล่น เหมือนข้อความล็อกมิติเดิม): action bar "ชื่อ | Act n | Tier n" และคำเตือนในแชตเมื่อ Act ของบอสสูงกว่า
+5. **HUD**: ฝั่งระบบส่งค่าทาง channel `dragonfall_difficulty` (`{level, name}`) ตอนผู้เล่นเข้า ยังไม่มีส่วนแสดงผล (งานฝั่ง UI)
+6. `/dragonfall difficulty` ดูระดับได้ทุกคน; `hardcore on|off` ต้องเป็น op
+7. **เควสบอสใหม่ให้ XP และเหรียญ ไม่ให้ Blessing point** (รอคนปรับระบบ Blessing)
+8. **หัวกลุ่ม**: ต้นเกม Act 1-2, กลางเกม Act 3-5, เลทเกม Act 6-7 + ล่ามังกร
+9. **ไอเท็มนำทางไม่ได้ย้าย** (รางวัลผูกลำดับ ถ้าย้ายโลกเดิมเพี้ยน) ใช้ข้อความ "ถัดไป" และคู่มือบอสแทน
+10. Invoker ยังอยู่บท Factions และ Wilden Chimera อยู่บท Magic and Spells (เควสข้างนอกบท Act)
+11. key `act1_done`, `act2_done`, `act4_done`, `dragon_done` คงความหมายเดิมไว้ให้ addon kingdoms; key ใหม่ `act5_done`, `act6_done`; `slayer` จบ Act 7
+12. `tools/boss_table.py` มีสวิตช์ `MINECELLS_MAIN` ถ้าตั้ง False บอส Mine Cells สองตัวจะย้ายเป็นเควสข้างโดยไม่ต้องแก้อย่างอื่น (ตอนนี้ True เพราะ kingdoms.58 ใส่ assets ของ Mine Cells แล้ว)
+13. ไม่ได้เพิ่มล็อกมิติ setback แยก (ใช้ล็อก `astral_dimension:*` ตัวเดียว)
+14. `tools/gen_selfcheck.py` ข้ามไฟล์ `dragonfall_boss_data.js` (id บอสถูกตรวจใน `dragonfall_boss_scaling.js` ตอนเปิดเซิร์ฟเวอร์ ถ้าไม่มีจะขึ้น `[Dragonfall] missing entity` และ CI แดง)
+
+ความเสี่ยงที่พบหลัง build (2026-12-19, จากเธรดศึกษา): **ค่าเลือดในตารางขั้นยังไม่ถือเป็นค่าสุดท้าย**
+- L_Ender's Cataclysm 3.33 มี damageCap, dpsCap, rangeCap และ natureHeal ในตัวสำหรับบอส 10 ตัว (Ignis, Harbinger, Leviathan, Netherite Monstrosity, Ancient Remnant, Maledictus, Scylla, Ender Guardian, Ender Golem, Clawdian) และแพ็กไม่ได้ override config จึงใช้ค่าเริ่มต้น ถ้ายกเลือดถึงค่าขั้นโดยไม่ปรับเพดานดาเมจ ไฟต์จะยาวมากไม่ว่าผู้เล่นตีแรงแค่ไหน
+- ส่วนเลือดที่เกินเพดาน 1,024 สคริปต์เก็บเป็นการลดดาเมจ (`df_hp_div`) ซึ่งลดดาเมจก่อนถึงเพดานของ Cataclysm ผลรวมจึงยังยาวตามค่าขั้น และการฟื้นเลือดเอง (natureHeal) จะแรงขึ้นตามตัวหาร
+- คนกังวลเรื่องความยาวไฟต์อยู่ ("บอสเราเลือดเป็นหมื่น ... อาจจะใช้เวลานานมากๆ") ยังไม่ได้ตัดสินใจทางแก้ ทางเลือก: ลดค่า `TIERS` ใน `tools/boss_table.py`, ปรับ/ปิด cap ใน config ของ Cataclysm, หรือยกเว้นบอสที่มี cap จากค่าขั้นเลือด มอดบอสอื่นยังไม่ได้ตรวจว่ามี cap ไหม
+- ค่ามอดเทียบค่าขั้นของบอสทุกตัวอยู่ใน `docsAgent/context/BOSS-STATS-20261219_mod-vs-tier.txt`
+
+ยังไม่ได้ยืนยันในเกม (อยู่ในคู่มือทดสอบ `docsAgent/tester/PLAN-20261219-01_TEST.md`): โหมด Flexible, Quest Link, ชื่อ getter ระดับความยากใน KubeJS, การอ่าน/เขียนไฟล์ด้วย JsonIO, ค่าขั้นกับบอสที่มอดตั้งเลือดเองตอนเกิด
