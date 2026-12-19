@@ -476,4 +476,10 @@ T1 (ยืนยัน id จากไฟล์ jar ของมอด ไม่
 13. ไม่ได้เพิ่มล็อกมิติ setback แยก (ใช้ล็อก `astral_dimension:*` ตัวเดียว)
 14. `tools/gen_selfcheck.py` ข้ามไฟล์ `dragonfall_boss_data.js` (id บอสถูกตรวจใน `dragonfall_boss_scaling.js` ตอนเปิดเซิร์ฟเวอร์ ถ้าไม่มีจะขึ้น `[Dragonfall] missing entity` และ CI แดง)
 
+ความเสี่ยงที่พบหลัง build (2026-12-19, จากเธรดศึกษา): **ค่าเลือดในตารางขั้นยังไม่ถือเป็นค่าสุดท้าย**
+- L_Ender's Cataclysm 3.33 มี damageCap, dpsCap, rangeCap และ natureHeal ในตัวสำหรับบอส 10 ตัว (Ignis, Harbinger, Leviathan, Netherite Monstrosity, Ancient Remnant, Maledictus, Scylla, Ender Guardian, Ender Golem, Clawdian) และแพ็กไม่ได้ override config จึงใช้ค่าเริ่มต้น ถ้ายกเลือดถึงค่าขั้นโดยไม่ปรับเพดานดาเมจ ไฟต์จะยาวมากไม่ว่าผู้เล่นตีแรงแค่ไหน
+- ส่วนเลือดที่เกินเพดาน 1,024 สคริปต์เก็บเป็นการลดดาเมจ (`df_hp_div`) ซึ่งลดดาเมจก่อนถึงเพดานของ Cataclysm ผลรวมจึงยังยาวตามค่าขั้น และการฟื้นเลือดเอง (natureHeal) จะแรงขึ้นตามตัวหาร
+- คนกังวลเรื่องความยาวไฟต์อยู่ ("บอสเราเลือดเป็นหมื่น ... อาจจะใช้เวลานานมากๆ") ยังไม่ได้ตัดสินใจทางแก้ ทางเลือก: ลดค่า `TIERS` ใน `tools/boss_table.py`, ปรับ/ปิด cap ใน config ของ Cataclysm, หรือยกเว้นบอสที่มี cap จากค่าขั้นเลือด มอดบอสอื่นยังไม่ได้ตรวจว่ามี cap ไหม
+- ค่ามอดเทียบค่าขั้นของบอสทุกตัวอยู่ใน `docsAgent/context/BOSS-STATS-20261219_mod-vs-tier.txt`
+
 ยังไม่ได้ยืนยันในเกม (อยู่ในคู่มือทดสอบ `docsAgent/tester/PLAN-20261219-01_TEST.md`): โหมด Flexible, Quest Link, ชื่อ getter ระดับความยากใน KubeJS, การอ่าน/เขียนไฟล์ด้วย JsonIO, ค่าขั้นกับบอสที่มอดตั้งเลือดเองตอนเกิด
