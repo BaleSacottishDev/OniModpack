@@ -112,5 +112,7 @@
 - Q5: ลูกเผ่าทอยได้ 2 ครั้งเท่าเดิมไหม (คนระบุแค่ Class 4 ครั้ง)
 - Q6: ให้ผสมได้ไหม คือเลือกเผ่าเองแล้วทอยแค่ Class หรือกลับกัน (แนะนำ ให้ได้)
 - Q7 (ขออนุมัติแยก scope อ่อนไหว): แก้ `compat/character-dice` ซึ่งเป็น Java mod ของแพ็กเอง และเปลี่ยน jar ใน `pack/mods/`
+- Q8: Class `nitwit` ของ Neo Origins เป็น Class เดียวจาก 22 ตัวที่ไม่มีต้นไม้ (ตรวจจาก `class.json` ของ Neo Origins 2.2.44 เทียบกับ `dragonfall_blessing_data.js`) จะ (ก) ให้ใช้ต้น Fortune (แนะนำ) (ข) ปล่อยให้ไม่มีต้นไม้เป็น Class ท้าทาย หรือ (ค) ปิด Class นี้ไม่ให้เลือกและไม่ให้สุ่มได้
+  - ข้อมูลประกอบ: อีก 21 Class มีต้นไม้ครบ โดยใช้ร่วมกันเป็นกลุ่ม 9 ต้น (Blade 2, Bulwark 3, Hunt 2, Shadow 1, Light 3, Command 2, Forge 4, Harvest 4, Fortune 2 นับ Paladin และ Herbalist สองครั้ง) ส่วน Arcana ผูกกับเผ่าสายเวท 7 เผ่า ไม่มี Class
 
 ## บันทึก build (จะเพิ่มตอน /build)
