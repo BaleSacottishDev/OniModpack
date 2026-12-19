@@ -26,23 +26,41 @@
 
 แผนฉบับนี้แก้ตามคำตอบข้างบนแล้ว ร่างแรก (สายหลัก +11, มิติเป็นบทข้าง) ยกเลิก
 
-## หลักการ (ฉบับแก้)
+## คำสั่งเพิ่ม (Sacottish 2026-12-19 12:10)
 
-1. บอสจริงเกือบทั้งหมดอยู่บน**สายหลักเส้นเดียว** รวมบอสในมิติใหม่ สายหลักมี 66 บอส (เดิม 29 + ใหม่ 37)
-2. ทุกบอสมี**ขั้น T1-T10** Act ละ 2 ขั้น ลำดับบนสายหลักไล่ขั้นขึ้นอย่างเดียว ไม่มีย้อน
-3. **ตารางขั้นเป็นตัวกำหนดพลัง**ของบอสทุกตัว (เลือด พลังโจมตีพื้นฐาน เกราะ) แทนค่าเดิมของแต่ละมอด เพื่อให้บอสจากคนละมอดในขั้นเดียวกันยากใกล้กัน ตัวคูณตามจำนวนผู้เล่นที่มีอยู่ (เลือด ×1 ถึง ×2.5) ยังใช้ต่อ คูณทับบนค่าในตาราง
-4. มิติใหม่เปิดด้วย**เควสประตู**บนสายหลัก ก่อนถึงบอสตัวแรกของมิตินั้น มิติที่มีบอสหลายตัวถูกแบ่งข้าม Act ตามขั้น (เช่น The Abyss: Elder กับ The Roka ใน Act 3, Crystal Golem ใน Act 4, Nightblade ใน Act 5) ผู้เล่นจึงกลับไปมิติเดิมเมื่อเก่งขึ้น
-5. บอสที่เป็น "ด่านหน้า" ของบอสใหญ่ในที่เดียวกันใช้เลือดครึ่งหนึ่งของขั้น
-6. มังกร Ice and Fire ไม่อยู่ในตาราง เพราะพลังขึ้นกับอายุมังกรของมอดเอง และ Dragon Hunt เป็นบทข้างที่เปิดตั้งแต่เริ่มเกม
-7. ทุกเควสบอสใช้รูปแบบของ PLAN-20261218-05: บอกที่ไป วิธีหา เหตุผล และเควสก่อนหน้าให้ไอเท็มนำทาง
+หลังอ่านผลค้นคว้าเรื่องลำดับการพิชิตมิติ (`docsAgent/context/STUDY-20261219_dimension-order.md`) และถามว่าผู้เล่นตีบอสของ Act ถัดไปก่อนได้ไหม คนสั่ง "ลองเขียนแผนมาดู" แผนฉบับนี้ (ฉบับ 3) จึงเปลี่ยนการจัดมิติเป็น**แบบผสม** ฉบับ 2 (แบ่งทุกมิติที่มีหลายบอสข้าม Act) ยกเลิก
+
+## หลักการ (ฉบับ 3 แบบผสม)
+
+1. บอสจริงเกือบทั้งหมดอยู่บน**สายหลักเส้นเดียว** รวมบอสในมิติใหม่ สายหลักมี 64 บอส (เดิม 29 + ใหม่ 35) เควสข้าง 28
+2. **หนึ่งมิติ จบในรอบเดียว** เป็นค่าเริ่มต้น บอสของมิติเดียวกันอยู่ติดกันใน Act เดียว
+3. **แบ่งเป็นสองภาคเฉพาะมิติที่ตัวมอดล็อกครึ่งหลังไว้เอง** (The Abyss, Astral Dimension, Bumblezone) ผู้เล่นจึงตีบอสภาค II ก่อนเวลาไม่ได้ และมีเหตุผลในเกมให้กลับไป
+4. ทุกบอสมี**ขั้น T1-T10** Act ละ 2 ขั้น ลำดับบนสายหลักไล่ขั้นขึ้นอย่างเดียว ตารางขั้นเป็นตัวกำหนดพลัง (เลือด พลังโจมตีพื้นฐาน เกราะ) ผ่าน `dragonfall_boss_scaling.js`
+5. มิติใหม่เปิดด้วย**เควสประตู**บนสายหลัก ก่อนถึงบอสตัวแรกของมิตินั้น
+6. **การฆ่าก่อนเวลาถูกเก็บไว้** เควสบอสใช้โหมด Flexible ของ FTB Quests เพื่อไม่ต้องฆ่าซ้ำ (ดูหัวข้อ "กันงง" และ Q10)
+7. บอส "ด่านหน้า" ใช้เลือดครึ่งหนึ่งของขั้น; มังกร Ice and Fire ไม่อยู่ในตาราง; รูปแบบเควสบอสตาม PLAN-20261218-05 (บอกที่ไป วิธีหา เหตุผล และเควสก่อนหน้าให้ไอเท็มนำทาง)
+
+## การจัดมิติใหม่ 7 มิติ
+
+คำตัดสินมาจากการเปิดไฟล์มอด (ค่าเลือดพื้นฐานและสายความสำเร็จของมอด) ยังไม่ได้ลองในเกม รายละเอียดและแหล่งที่มาอยู่ในรายงานค้นคว้า
+
+| มิติ | แบบ | อยู่ที่ | เหตุผล | เทียบฉบับ 2 |
+|---|---|---|---|---|
+| Mine Cells | รอบเดียว | Act 1 | บอสสองตัวแรงใกล้กัน (เลือดพื้นฐาน 400 กับ 300) อยู่ปลายสองกิ่งของดันเจี้ยนเดียว ไม่ล็อกกันเอง | เดิมแบ่ง Act 1 กับ 2 |
+| Eternal Starlight | รอบเดียว | Act 2 | บอสในมิติเลือดใกล้กัน (120-200) ไม่มีประตูภายใน; The Gatekeeper อยู่โลกปกติ เป็นเควส "ตั๋วเข้า" ก่อนเข้ามิติ | เดิมแบ่ง Act 2 กับ 3 |
+| NeoPasterDream | รอบเดียว | Act 3 | มีบอสจริงชุดเดียวคือ Aaroncos's Touch (2 x 500) Black Beetle Mother (100) เป็นด่านหน้า | เดิมวาง Black Beetle Mother เป็นบอส Act 2 |
+| The Abyss | สองภาค | I: Act 3, II: Act 5 | Nightblade ต้องใช้ Eye of Abyss ซึ่งคราฟต์จากของดรอปของบอสสามตัวแรก และแรงกว่ามาก (1,024 กับ 200-400) | เดิมแบ่ง 3 ช่วง |
+| Astral Dimension | สองภาค | I: Act 4, II: Act 5 | ครึ่งหลังอยู่ในมิติย่อย Setback ที่ต้องใช้ของจาก Void Visage และผู้สร้างมอดให้อัปเกรดเกราะก่อน | เดิมแบ่งตามขั้น ไม่ตรงกับ Setback |
+| Remnants | รอบเดียว | Act 5 | บอสเรียกด้วยพิธีแยกกัน ไม่พึ่งของดรอปกัน เลือดใกล้กัน (520-720) | เหมือนเดิม |
+| Bumblezone | สองภาค | I: สำรวจอิสระ, II: เควสข้างหลัง Ender Dragon | ไม่มีบอสปกติ Sempiternal Sanctum 6 ด่านเปิดหลังจบ Queen's Desire ซึ่งรวมการฆ่า Ender Dragon | เดิมวาง Cosmic Crystal Entity เป็นบอส Act 2 ซึ่งผิด |
 
 ## การวางบอสและตารางขั้น
 
-ชื่อที่อยู่ของบอส Legendary Monsters อ่านจากชื่อโครงสร้างในไฟล์มอด และค่าเลือดเป้าเป็นข้อเสนอ ทั้งสองอย่างต้องยืนยันใน T1
+ค่าเลือดเป้าเป็นข้อเสนอ ชื่อที่อยู่ของบอส Legendary Monsters อ่านจากชื่อโครงสร้างในไฟล์มอด และ id ที่มีหมายเหตุ "ต้องยืนยัน" ต้องเช็กตอน T1
 
 ### สายหลัก
 
-**Act 1 The Wanderer** (7 บอส, ใหม่ 4)
+**Act 1 The Wanderer** (8 บอส, ใหม่ 5)
 
 | ลำดับ | บอส | มอด | ที่อยู่ | ขั้น | เลือดเป้า | ใหม่ |
 |---|---|---|---|---|---|---|
@@ -51,10 +69,11 @@
 | 3 | Beheaded Knight (ด่านหน้า) | Legendary Monsters | โลกปกติ | T1 | 75 | ใหม่ |
 | 4 | Resurrected Knight | Legendary Monsters | โลกปกติ | T2 | 250 | ใหม่ |
 | 5 | Dead King | Iron's Spells | โลกปกติ | T2 | 250 | ใหม่ |
-| 6 | Concierge | Mine Cells | Mine Cells | T2 | 250 | ใหม่ |
-| 7 | Ferrous Wroughtnaut | Mowzie's Mobs | โลกปกติ | T2 | 250 |  |
+| 6 | Conjunctivius | Mine Cells | Mine Cells | T2 | 250 | ใหม่ |
+| 7 | Concierge | Mine Cells | Mine Cells | T2 | 250 | ใหม่ |
+| 8 | Ferrous Wroughtnaut | Mowzie's Mobs | โลกปกติ | T2 | 250 |  |
 
-**Act 2 Beasts of the Wild** (13 บอส, ใหม่ 8)
+**Act 2 Beasts of the Wild** (11 บอส, ใหม่ 6)
 
 | ลำดับ | บอส | มอด | ที่อยู่ | ขั้น | เลือดเป้า | ใหม่ |
 |---|---|---|---|---|---|---|
@@ -65,14 +84,12 @@
 | 5 | Yeti | Bosses'Rise | โลกปกติ | T3 | 400 |  |
 | 6 | Dune Sentinel | Legendary Monsters | โลกปกติ | T3 | 400 | ใหม่ |
 | 7 | Sandworm | Bosses'Rise | โลกปกติ | T4 | 600 |  |
-| 8 | Cosmic Crystal Entity | The Bumblezone | Bumblezone | T4 | 600 | ใหม่ |
-| 9 | Conjunctivius | Mine Cells | Mine Cells | T4 | 600 | ใหม่ |
-| 10 | Black Beetle Mother | NeoPasterDream | NeoPasterDream | T4 | 600 | ใหม่ |
-| 11 | The Gatekeeper | Eternal Starlight | Eternal Starlight | T4 | 600 | ใหม่ |
-| 12 | Starlight Golem | Eternal Starlight | Eternal Starlight | T4 | 600 | ใหม่ |
-| 13 | Kraken | Bosses'Rise | โลกปกติ | T4 | 600 |  |
+| 8 | Kraken | Bosses'Rise | โลกปกติ | T4 | 600 |  |
+| 9 | The Gatekeeper (ตั๋วเข้า Eternal Starlight) | Eternal Starlight | โลกปกติ | T4 | 600 | ใหม่ |
+| 10 | Starlight Golem | Eternal Starlight | Eternal Starlight | T4 | 600 | ใหม่ |
+| 11 | Lunar Monstrosity | Eternal Starlight | Eternal Starlight | T4 | 600 | ใหม่ |
 
-**Act 3 The Deep Below** (12 บอส, ใหม่ 7)
+**Act 3 The Deep Below** (13 บอส, ใหม่ 8)
 
 | ลำดับ | บอส | มอด | ที่อยู่ | ขั้น | เลือดเป้า | ใหม่ |
 |---|---|---|---|---|---|---|
@@ -83,13 +100,14 @@
 | 5 | Sculksaur | Archie's Dinos | โลกปกติ | T5 | 900 | ใหม่ |
 | 6 | Warden | Minecraft | โลกปกติ | T5 | 900 |  |
 | 7 | Stalker | Deeper and Darker | Otherside | T6 | 1,300 |  |
-| 8 | Lunar Monstrosity | Eternal Starlight | Eternal Starlight | T6 | 1,300 | ใหม่ |
-| 9 | Solar Creeper (ตัวที่ 4 ของมอด) | Eternal Starlight | Eternal Starlight | T6 | 1,300 | ใหม่ |
-| 10 | Last of Deepslate | Archaion | โลกปกติ | T6 | 1,300 | ใหม่ |
-| 11 | Elder | The Abyss | The Abyss | T6 | 1,300 | ใหม่ |
-| 12 | The Roka | The Abyss | The Abyss | T6 | 1,300 | ใหม่ |
+| 8 | Last of Deepslate | Archaion | โลกปกติ | T6 | 1,300 | ใหม่ |
+| 9 | Black Beetle Mother (ด่านหน้า) | NeoPasterDream | NeoPasterDream | T6 | 650 | ใหม่ |
+| 10 | Aaroncos's Touch | NeoPasterDream | NeoPasterDream | T6 | 1,300 | ใหม่ |
+| 11 | Elder (The Abyss I) | The Abyss | The Abyss | T6 | 1,300 | ใหม่ |
+| 12 | The Roka (The Abyss I) | The Abyss | The Abyss | T6 | 1,300 | ใหม่ |
+| 13 | Crystal Golem (The Abyss I) | The Abyss | The Abyss | T6 | 1,300 | ใหม่ |
 
-**Act 4 Fire and Sky** (15 บอส, ใหม่ 7)
+**Act 4 Fire and Sky** (13 บอส, ใหม่ 5)
 
 | ลำดับ | บอส | มอด | ที่อยู่ | ขั้น | เลือดเป้า | ใหม่ |
 |---|---|---|---|---|---|---|
@@ -104,10 +122,8 @@
 | 9 | Gauntlet | Bosses of Mass Destruction | Nether | T8 | 2,500 |  |
 | 10 | Ignited Revenant (ด่านหน้า) | Cataclysm | Nether | T8 | 1,250 | ใหม่ |
 | 11 | Ignis | Cataclysm | Nether | T8 | 2,500 |  |
-| 12 | Crystal Golem | The Abyss | The Abyss | T8 | 2,500 | ใหม่ |
-| 13 | Void Titan | Astral Dimension | Astral Dimension | T8 | 2,500 | ใหม่ |
-| 14 | Jailor | Astral Dimension | Astral Dimension | T8 | 2,500 | ใหม่ |
-| 15 | Void Visage | Astral Dimension | Astral Dimension | T8 | 2,500 | ใหม่ |
+| 12 | Void Titan (Astral I) | Astral Dimension | Astral Dimension | T8 | 2,500 | ใหม่ |
+| 13 | Void Visage (Astral I) | Astral Dimension | Astral Dimension | T8 | 2,500 | ใหม่ |
 
 **Act 5 The End of Days** (19 บอส, ใหม่ 11)
 
@@ -119,14 +135,14 @@
 | 4 | The Leviathan | Cataclysm | โลกปกติ | T9 | 3,500 |  |
 | 5 | Scylla | Cataclysm | โลกปกติ | T9 | 3,500 |  |
 | 6 | Maledictus | Cataclysm | โลกปกติ | T9 | 3,500 |  |
-| 7 | Gravebound Warden | Remnants | Remnants | T9 | 3,500 | ใหม่ |
-| 8 | Ossukage | Remnants | Remnants | T9 | 3,500 | ใหม่ |
-| 9 | Tower of Malice | Astral Dimension | Astral Dimension | T9 | 3,500 | ใหม่ |
-| 10 | Void Giant | Astral Dimension | Astral Dimension | T9 | 3,500 | ใหม่ |
-| 11 | Forgotten Watcher | Remnants | Remnants | T10 | 5,000 | ใหม่ |
-| 12 | Hollow Sovereign | Remnants | Remnants | T10 | 5,000 | ใหม่ |
-| 13 | Angel | Astral Dimension | Astral Dimension | T10 | 5,000 | ใหม่ |
-| 14 | Nightblade | The Abyss | The Abyss | T10 | 5,000 | ใหม่ |
+| 7 | Tower of Malice (Astral II) | Astral Dimension | Astral Dimension | T9 | 3,500 | ใหม่ |
+| 8 | Anomal (Astral II) | Astral Dimension | Astral Dimension | T9 | 3,500 | ใหม่ |
+| 9 | Void Giant (Astral II) | Astral Dimension | Astral Dimension | T9 | 3,500 | ใหม่ |
+| 10 | Gravebound Warden | Remnants | Remnants | T10 | 5,000 | ใหม่ |
+| 11 | Ossukage | Remnants | Remnants | T10 | 5,000 | ใหม่ |
+| 12 | Forgotten Watcher | Remnants | Remnants | T10 | 5,000 | ใหม่ |
+| 13 | Hollow Sovereign | Remnants | Remnants | T10 | 5,000 | ใหม่ |
+| 14 | Nightblade (The Abyss II) | The Abyss | The Abyss | T10 | 5,000 | ใหม่ |
 | 15 | Ender Dragon | Minecraft | The End | T10 | 5,000 |  |
 | 16 | Endstone Golem | Unusual End | The End | T10 | 5,000 | ใหม่ |
 | 17 | Ender Golem (ด่านหน้า) | Cataclysm | The End | T10 | 2,500 | ใหม่ |
@@ -145,21 +161,26 @@
 | 2 | Hydra | Ice and Fire | โลกปกติ | T3 | ใหม่ |
 | 2 | Rift Weaver | FTB Ocean Mobs | โลกปกติ | T3 | ใหม่ |
 | 2 | Sculptor | Mowzie's Mobs | โลกปกติ | T3 | ใหม่ |
+| 2 | Permafrost (เสริมใน Golem Forge) | Eternal Starlight | Eternal Starlight | T3 | ใหม่ |
 | 3 | Ancient Remnant | Cataclysm | โลกปกติ | T5 |  |
 | 3 | Ancient Ancient Remnant | Cataclysm: Spellbooks | โลกปกติ | T5 | ใหม่ |
 | 3 | Ancient Guardian | Legendary Monsters | โลกปกติ | T5 | ใหม่ |
+| 3 | Wilden Chimera (บท Magic) | Ars Nouveau | โลกปกติ | T5 | ใหม่ |
 | 4 | Eye of the Storm | Deep Aether | Aether | T7 |  |
 | 4 | Wither | Minecraft | โลกปกติ | T7 |  |
 | 4 | Wildfire | Friends and Foes | Nether | T7 |  |
 | 4 | Lava Eater | Legendary Monsters | Nether | T7 | ใหม่ |
 | 4 | Warped Fungussus | Legendary Monsters | Nether | T7 | ใหม่ |
 | 4 | Tyros | Iron's Spells | โลกปกติ | T7 | ใหม่ |
+| 4 | Jailor (ตำแหน่งต้องยืนยัน) | Astral Dimension | Astral Dimension | T7 | ใหม่ |
 | 5 | Obsidilith | Bosses of Mass Destruction | The End | T9 |  |
 | 5 | Sir Pumpkinhead / Sir the Headless | Born in Chaos | โลกปกติ | T9 | ใหม่ |
 | 5 | Void Worm | Alex's Mobs Neo | The End | T9 | ใหม่ |
 | 5 | Shulker Mimic | Legendary Monsters | The End | T9 | ใหม่ |
 | 5 | The Ascended One | Discerning the Eldritch | โลกปกติ | T9 | ใหม่ |
 | 5 | Invoker | Illager Invasion | โลกปกติ | T9 |  |
+| 5 | Angel (ตำแหน่งต้องยืนยัน) | Astral Dimension | Astral Dimension | T9 | ใหม่ |
+| 5 | Sempiternal Sanctum 6 ด่าน (Bumblezone II, หลัง Ender Dragon) | The Bumblezone | Bumblezone | T9 | ใหม่ |
 
 ### ตารางขั้น
 
@@ -180,28 +201,43 @@
 
 | มิติ | เปิดที่ | บอสตัวแรกในมิติ |
 |---|---|---|
-| Mine Cells | เควสประตูใน Act 1 ก่อนบอสลำดับ 6 | Concierge |
-| Bumblezone | เปิดตั้งแต่เริ่มเกม | Cosmic Crystal Entity |
-| NeoPasterDream | เควสประตูใน Act 2 ก่อนบอสลำดับ 10 | Black Beetle Mother |
-| Eternal Starlight | เควสประตูใน Act 2 ก่อนบอสลำดับ 11 | The Gatekeeper |
+| Mine Cells | เควสประตูใน Act 1 ก่อนบอสลำดับ 6 | Conjunctivius |
+| Bumblezone | เปิดตั้งแต่เริ่มเกม | - |
+| Eternal Starlight | เควสประตูใน Act 2 ก่อนบอสลำดับ 10 | Starlight Golem |
 | Undergarden | เริ่ม Act 3 (จบ Act 2) | Forgotten Guardian |
 | Otherside | เริ่ม Act 3 (จบ Act 2) | Stalker |
-| The Abyss | เควสประตูใน Act 3 ก่อนบอสลำดับ 11 | Elder |
+| NeoPasterDream | เควสประตูใน Act 3 ก่อนบอสลำดับ 9 | Black Beetle Mother |
+| The Abyss | เควสประตูใน Act 3 ก่อนบอสลำดับ 11 | Elder (The Abyss I) |
 | Nether | เริ่ม Act 4 (จบ Act 3) | Withered Abomination |
 | Aether | เริ่ม Act 4 (จบ Act 3) | Slider |
-| Astral Dimension | เควสประตูใน Act 4 ก่อนบอสลำดับ 13 | Void Titan |
+| Astral Dimension | เควสประตูใน Act 4 ก่อนบอสลำดับ 12 | Void Titan (Astral I) |
 | The End | เริ่ม Act 5 (จบ Act 4) | Ender Dragon |
-| Remnants | เควสประตูใน Act 5 ก่อนบอสลำดับ 7 | Gravebound Warden |
+| Remnants | เควสประตูใน Act 5 ก่อนบอสลำดับ 10 | Gravebound Warden |
 
-ค่าในตารางขั้นคือค่าสำหรับผู้เล่นคนเดียว ก่อนคูณตามจำนวนผู้เล่น เลือดขึ้นราว 1.4 ถึง 1.6 เท่าต่อขั้น "พลังโจมตีพื้นฐาน" ตั้งที่ attribute `generic.attack_damage` ท่าพิเศษที่มอดเขียนค่าดาเมจไว้ในโค้ดจะไม่เปลี่ยนตาม ต้องดูรายตัวตอนทดสอบ
+ค่าในตารางขั้นคือค่าสำหรับผู้เล่นคนเดียว ก่อนคูณตามจำนวนผู้เล่น เลือดขึ้นราว 1.4 ถึง 1.6 เท่าต่อขั้น "พลังโจมตีพื้นฐาน" คือค่า attribute ไม่รวมท่าพิเศษของมอด
+
+## กันงงเรื่องกลับมิติเดิม และการฆ่าก่อนเวลา
+
+ที่มาของข้อเท็จจริง: อ่านจากซอร์ส FTB Quests 2101.1.42 (แพ็กใช้ 2101.1.39) ยังไม่ได้ทดสอบในเกม ทุกข้อจึงมีงานทดสอบใน T12
+
+- **ผู้เล่นตีบอสก่อนเควสได้ ถ้าเข้าถึงตัวบอสได้** เควสล็อกแค่ตัวเควส ไม่ได้ล็อกบอส ในโหมด Linear การฆ่าก่อนเควสเปิดจะไม่ถูกนับและไม่นับย้อนหลัง ในโหมด Flexible การฆ่าถูกเก็บไว้ แล้วเควสผ่านเองเมื่อเควสก่อนหน้าครบ
+- **ชั้นกันที่ 1 ตำแหน่งบอส**: บอสของ Act หลังอยู่ในมิติที่ยังไม่เปิด หรืออยู่หลังประตูของมอดเอง (ตารางข้างบน) จึงข้ามได้น้อย เหลือแต่บอสในโลกปกติที่ล็อกด้วยมิติไม่ได้
+- **ชั้นกันที่ 2 โหมด Flexible** สำหรับเควสฆ่าบอสทุกข้อ (Q10) ลำดับยังเป็นเส้นเดียวเหมือนเดิม: เควสจะ "ผ่าน" ตามลำดับเท่านั้น แค่ไม่ต้องฆ่าซ้ำ
+- **ชื่อเควสของมิติสองภาค**: "The Abyss I" / "The Abyss II", "Astral Dimension I" / "Astral Dimension II" และไม่ใช้คำว่า "เคลียร์มิติ" หรือ "พิชิตมิติ" จนกว่าบอสตัวสุดท้ายของมิติตาย
+- **เห็นภาค II ตั้งแต่รอบแรก**: ใน Act ของภาค I มี Quest Link ไปเควสภาค II แสดงแบบล็อก พร้อมข้อความว่าเปิดเมื่อไร (Quest Link ไม่ถูกนับในเปอร์เซ็นต์ของบท Act จึงจบได้ด้วยบอสของ Act นั้นเอง)
+- **เควส "กลับสู่..."** เป็นข้อแรกของภาค II (Visit Dimension task) ให้ชัดว่าต้องกลับ และให้ไอเท็มนำทางของบอสภาค II
+- **เควสจบภาค I** บอกตรง ๆ ว่ายังเหลืออะไรในมิตินี้ และทำไมยังทำไม่ได้ (เช่น ต้องมี Eye of Abyss)
+- subtitle ของเควสบอสทุกข้อบอกชื่อมิติ
 
 ## ตรวจว่าเควสไม่ขัดกัน (Q3)
 
 ตรวจกับตารางข้างบนด้วยสคริปต์แล้ว ผ่านทุกข้อ:
 
-- บอสแต่ละตัวอยู่ในเควสเดียว ไม่ซ้ำ (89 ตัว: สายหลัก 66 + เควสข้าง 23) และบอสทุกตัวใน `dragonfall_boss_scaling.js` ถูกวางครบ
+- บอสแต่ละตัวอยู่ในเควสเดียว ไม่ซ้ำ (92 รายการ: สายหลัก 64 + เควสข้าง 28) และบอสทุกตัวใน `dragonfall_boss_scaling.js` ถูกวางครบ
 - ขั้นบนสายหลักไม่ย้อนลง และขั้นตรงกับ Act (Act n ใช้ T(2n-1) กับ T(2n))
 - บอสทุกตัวอยู่ในมิติที่เปิดแล้ว ณ ตำแหน่งนั้นของสายหลัก (รวมการล็อกเดิม: Undergarden กับ Otherside เปิดเมื่อจบ Act 2, Nether กับ Aether เมื่อจบ Act 3, The End เมื่อจบ Act 4)
+
+- **กฎแบบผสม**: บอสของ Mine Cells, Eternal Starlight, NeoPasterDream, Remnants อยู่ติดกันเป็นช่วงเดียวใน Act เดียว; The Abyss และ Astral Dimension เป็นสองช่วงใน 2 Act พอดี
 
 ยังตรวจไม่ได้จากเอกสาร ต้องทำตอน build (T1, T9):
 
@@ -222,8 +258,8 @@
 
 - [ ] T1: **วัดและยืนยันข้อมูลบอสทุกตัว** ให้ server smoke test พิมพ์ `[Dragonfall] boss <id> hp=<..> atk=<..> armor=<..>` จากค่าเริ่มต้นของ entity (สคริปต์ชั่วคราวหรือส่วนใน `tools/gen_selfcheck.py`); เปิด jar และไฟล์ worldgen ยืนยัน id, ที่อยู่, วิธีเข้ามิติ, วิธีเรียกบอส และเงื่อนไขลำดับของมอด; สรุปใน `docsAgent/context/` แล้วปรับตารางถ้าไม่ตรง
 - [ ] T2: เพิ่มตารางบอสกลาง (id, Act, ลำดับ, ขั้น, ชนิด, มิติ) เป็นข้อมูลชุดเดียวใน `tools/` ให้ทั้งเควสและ boss scaling อ่านจากที่เดียว
-- [ ] T3: `tools/quest_linear.py` แทรกบอสใหม่ 37 ตัวและเควสประตูมิติ 7 ข้อเข้าสายหลักตามตาราง (key ใหม่ ไม่แตะ key เดิม); `tools/gen_quests.py` และไฟล์ข้อความไทย/อังกฤษเพิ่มชื่อ คำอธิบาย รางวัล
-- [ ] T4: เพิ่มเควสข้างของบอสใหม่ 13 ตัว
+- [ ] T3: `tools/quest_linear.py` แทรกบอสใหม่ 35 ตัว เควสประตูมิติ 6 ข้อ และเควส "กลับสู่..." 2 ข้อ (The Abyss II, Astral Dimension II)เข้าสายหลักตามตาราง (key ใหม่ ไม่แตะ key เดิม); `tools/gen_quests.py` และไฟล์ข้อความไทย/อังกฤษเพิ่มชื่อ คำอธิบาย รางวัล
+- [ ] T4: เพิ่มเควสข้างของบอสใหม่ 18 รายการ รวม Sempiternal Sanctum (Bumblezone II หลัง Ender Dragon) และ Wilden Chimera ในบท Magic
 - [ ] T5: `tools/boss_guide.py` เพิ่ม GUIDE และ LOCATORS ของบอสใหม่; เควสก่อนบอสให้ไอเท็มนำทาง
 - [ ] T6: ล็อกมิติใหม่ใน `DIM_LOCKS` ให้เปิดด้วยเควสประตูตามตาราง (Bumblezone ไม่ล็อก)
 - [ ] T7: generator เขียนตารางขั้นลงไฟล์ generated ใหม่ `pack/kubejs/server_scripts/dragonfall_boss_data.js` (โหลดก่อน `dragonfall_boss_scaling.js` ตามลำดับชื่อไฟล์); `dragonfall_boss_scaling.js` ยังเป็นไฟล์เขียนมือ แก้ให้อ่านตารางนั้นแล้วตั้งเลือด พลังโจมตีพื้นฐาน และเกราะตามขั้น แล้วคูณตามจำนวนผู้เล่นแบบเดิม; อัปเดต `docs/BOSS_SCALING.md`
@@ -231,6 +267,7 @@
 - [ ] T9: ตัวตรวจใน generator (บอสซ้ำ, ขั้นย้อน, มิติยังไม่เปิด, key เดิมของ Act หายไหม)
 - [ ] T10: รัน `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`, bump `version`, เพิ่มบรรทัดใน `ci/client-test.txt`
 - [ ] T11: รัน `tools/agent_check.sh` ให้ผ่าน
+- [ ] T12: ตั้งเควสฆ่าบอสเป็นโหมด Flexible (ถ้าคนเลือกใน Q10), ชื่อ I/II, Quest Link ภาค II, เควส "กลับสู่..." และเขียนข้อทดสอบในเกมสำหรับ: ฆ่าก่อนเวลาแล้วเควสผ่านเองไหม, Quest Link ข้ามบทแสดงแบบล็อกไหม, เปอร์เซ็นต์บทไม่นับ Quest Link, ประตูของมอด (Eye of Abyss, Setback, Queen's Desire) ทำงานตามที่อ่านจากไฟล์ไหม
 
 ## ไฟล์ที่จะแตะ
 
@@ -251,17 +288,22 @@
 
 ## ความเสี่ยง
 
-- R1: สายหลักยาวมาก 66 บอส โดย Act 5 มี 19 ตัว คนเคยบอกว่า Dragon Hunt นานเกินไป (ดู Q7)
+- R1: สายหลักยาวมาก 64 บอส โดย Act 5 มี 19 ตัว คนเคยบอกว่า Dragon Hunt นานเกินไป (ดู Q7)
 - R2: ค่าในตารางขั้นยังไม่ได้ทดสอบกับอาวุธและเวทจริงของแพ็ก (Apotheosis, Iron's Spells) อาจต้องปรับหลายรอบหลังคนลองในเกม
 - R3: การตั้งพลังโจมตีพื้นฐานไม่ครอบท่าพิเศษของบอสบางมอด บอสขั้นสูงบางตัวอาจตีเบากว่าที่ตารางตั้งใจ
 - R4: เงื่อนไขภายในของมอดมิติยังไม่ได้ตรวจ (T1) อาจต้องสลับลำดับ
 - R5: งานนี้ต่อท้าย PR #29 (ตอนนี้ v0.17.0) ทำให้ PR นั้นใหญ่ขึ้นและ merge ช้าลง ถ้าคนอยากได้เควสสองภาษากับสายสร้างก่อน ให้ merge PR #29 ที่ v0.17.0 แล้วทำแผนนี้เป็น PR ใหม่
+- R7: คำตัดสินรายมิติและพฤติกรรมโหมด Flexible อ่านจากไฟล์และซอร์ส ยังไม่ได้ทดสอบในเกม (T12); ตำแหน่งของ Jailor, Angel, Pyrathis ใน Astral และที่เรียก Ossukage ยังไม่ทราบ จึงวาง Jailor กับ Angel เป็นเควสข้างไว้ก่อน
+- R8: Mine Cells ที่ใช้เป็นพอร์ตไม่ทางการ ผลค้นคว้าพบว่าอาจต้องใส่ไฟล์มอดต้นฉบับเป็น resource pack เพื่อให้มีภาพ ถ้าในเกมภาพหาย Mine Cells ไม่ควรอยู่บนสายหลักของ Act 1 (ต้องเช็กในเกม)
+- R9: id ของ Eternal Starlight, Mine Cells, Anomal และ Aaroncos's Touch ยังไม่อยู่ใน `dragonfall_boss_scaling.js` ต้องยืนยัน id จริงใน T1
 - R6: agent เปิดเกมไม่ได้ ความยากจริงและการหาโครงสร้างต้องให้คนทดสอบ
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
-- Q7: Act 5 มี 19 บอส จะ (ก) คงไว้ Act เดียว (ข) แบ่งเป็น Act 5 กับ Act 6 โดย Act 6 เป็นช่วง The End ล้วน (แนะนำ) หรือ (ค) ย้ายบางตัวลงเควสข้าง
+- Q7: Act 5 ยังมี 19 บอส (จำนวนต่อ Act ตอนนี้ 8/11/13/13/19) จะ (ก) คงไว้ Act เดียว (ข) แบ่งเป็น Act 5 กับ Act 6 โดย Act 6 เป็นช่วง The End ล้วน (แนะนำ) หรือ (ค) ย้ายบางตัวลงเควสข้าง
 - Q8: ตัวเลขในตารางขั้น (เลือด 150 ที่ T1 ถึง 5,000 ที่ T10 สำหรับผู้เล่นคนเดียว) ใช้เป็นค่าเริ่มต้นแล้วปรับหลังทดสอบได้ไหม หรืออยากให้หนักหรือเบากว่านี้
 - Q9: ให้ตารางขั้น**แทน**ค่าพลังของมอดทุกตัว (แนะนำ ตามแนว AO) หรือใช้เป็นแค่ค่าขั้นต่ำ คือบอสที่มอดให้มาแข็งกว่าตารางอยู่แล้วไม่ถูกลด
+- Q10: การฆ่าก่อนเวลา จะ (ก) จัดมิติตามแผนนี้และตั้งเควสบอสเป็น Flexible ให้เก็บการฆ่าไว้ (แนะนำ) หรือ (ข) จัดมิติตามแผนนี้อย่างเดียว คงโหมด Linear ลำดับเข้มแบบ Raven's และยอมฆ่าซ้ำเมื่อข้ามลำดับ
+- Q11: Mine Cells ทั้งมิติอยู่ Act 1 (แนะนำ เข้าธีมอัศวินและคุก และให้ต้นเกมมีที่ไปชัด) หรือย้ายไปต้น Act 2
 
 ## บันทึก build (จะเพิ่มตอน /build)
