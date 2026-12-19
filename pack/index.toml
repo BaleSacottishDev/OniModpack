@@ -6,7 +6,7 @@ hash = "5f7f95874a8b8b783bae9db881b9dc646bdec20aba8b4905dd58afadc027471e"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "19c0c126ab28db1de152905ca670e022d21ab1f69c5f502decc25fc54dc4c792"
+hash = "83689b2c3602b09c7a7f6281c1315933224fe8f9cafd5c2e5206a5c92f661a09"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -1082,7 +1082,7 @@ hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "336155b85ecc1814a0ddfdec202a02773cf5ad87f9ad7c56247684c1d7012558"
+hash = "0fedb4a3c758c7c7578bc6fccc7675c92f85a0b70af54c3c65f98454de71c5a4"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
@@ -1995,6 +1995,11 @@ metafile = true
 [[files]]
 file = "mods/kaleidoscopetavern.pw.toml"
 hash = "64b32907185ca1477a4f1335af4cc3068c4ea9e5ea537ce408b360d595609acc"
+metafile = true
+
+[[files]]
+file = "mods/kings-monsters.pw.toml"
+hash = "b38f603475fa0e627f39f0dca66c2bd11ee686d75c1192c5d609e782a8933867"
 metafile = true
 
 [[files]]

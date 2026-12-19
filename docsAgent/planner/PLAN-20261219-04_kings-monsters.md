@@ -1,6 +1,6 @@
 # PLAN-20261219-04 — เพิ่ม Kings & Monsters (The Dross เพิ่มไม่ได้)
 
-สถานะ: draft (รออนุมัติจาก Sacottish)
+สถานะ: approved (Sacottish 2026-12-19 ผ่านการ์ด)
 เจ้าของ: เธรด "ตรวจสอบและเพิ่มมอดในแพ็ก" (Claude), ทำบน dev/sacottish
 
 ## ที่มา
@@ -30,3 +30,6 @@ Sacottish ส่งภาพ 2 มอดจากคลิป "Top RPG Mods": **
 ## ความเสี่ยง
 - เพิ่ม structure ในโลกปกติ: โลกเดิมจะเจอเฉพาะใน chunk ใหม่
 - แพ็กใหญ่ขึ้น ~19 MB, RAM ยังแนะนำ 10 GB
+
+## build log
+- kingdoms.59: เพิ่ม Kings & Monsters 2.1.0, scaling ogre_lord, ปุ่มลัด 3 ปุ่มเป็น unknown. agent_check ผ่าน

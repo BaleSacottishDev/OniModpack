@@ -1,6 +1,6 @@
 # Mod list
 
-281 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+282 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -122,7 +122,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Vampirism Iron's Spells Compatibility](https://modrinth.com/project/8D0TiNOF) | xsharov_ | แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน | 1.21.1-0.0.10 | both | modrinth |
 | [Reliquified: Iron's Spells 'n Spellbooks](https://modrinth.com/project/NFDUFVtK) | SSKirillSS | เพิ่มเครื่องราง Relics สายเวท ที่ช่วยเพิ่มพลังเวทและลดคูลดาวน์ของ Iron's Spells | 0.2.8 | both | modrinth |
 
-## Monsters & bosses (มอนสเตอร์และบอส) (28)
+## Monsters & bosses (มอนสเตอร์และบอส) (29)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -154,6 +154,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Mine Cells [Unofficial]](https://www.curseforge.com/projects/1800549) | sanufsoiii | เนื้อหาแนว Dead Cells: มิติ ม็อบ อาวุธ และบอส Concierge, Conjunctivius (พอร์ต NeoForge) | 2.0.3-neoforge.0.4 | both | curseforge |
 | [NeoPasterDream](https://www.curseforge.com/projects/1575033) | U_LOVE, MomoNyako | มิติแฟนตาซี ม็อบ และบอส Black Beetle Mother | 0.2026.11.9 | both | curseforge |
 | [The Bumblezone](https://modrinth.com/project/38tpSycf) | TelepathicGrunt | มิติรังผึ้ง ม็อบผึ้ง และบอส Cosmic Crystal | 7.20.2+1.21.1-neoforge | both | modrinth |
+| [Kings & Monsters](https://www.curseforge.com/projects/1585531) | Ares12 | เผ่า Ogre พร้อมด่าน ค่าย และป้อมในโลกปกติ ระบบความโกรธของเผ่า ของวิเศษ และบอส Ogre King ที่ต้องซื้อแผนที่ป้อมจากพ่อค้า Ogre | 2.1.0 | both | curseforge |
 
 ## Combat & weapons (การต่อสู้และอาวุธ) (12)
 
