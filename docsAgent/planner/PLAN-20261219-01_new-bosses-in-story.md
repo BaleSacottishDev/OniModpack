@@ -19,7 +19,7 @@
 
 1. **สายหลักไม่ยาวขึ้นมาก** (คนบอกว่า Dragon Hunt นานเกินไป) เพิ่มเฉพาะบอสที่เข้าธีมของ Act และอยู่ในที่ที่ Act นั้นพาไปอยู่แล้ว Act ละไม่เกิน 2-3 ตัว
 2. **ต้นเกมได้ก่อน** (คนบอกว่าต้นเกมเคว้ง) Act 1 ได้บอสขั้นบันไดเพิ่ม
-3. **มิติใหม่เป็นบทข้างของตัวเอง** กลุ่มใหม่ "ดินแดนอื่น (Realms)" หนึ่งบทต่อหนึ่งมิติ ข้างในเป็นเส้นเดียวจากบอสตัวแรกถึงตัวสุดท้ายของมิตินั้น เปิดเมื่อจบ Act ที่กำหนด (ใช้ dimension lock ที่มีอยู่)
+3. **มิติใหม่เป็นบทข้างของตัวเอง** กลุ่มใหม่ "ดินแดนอื่น (Hidden Dimensions)" หนึ่งบทต่อหนึ่งมิติ ข้างในเป็นเส้นเดียวจากบอสตัวแรกถึงตัวสุดท้ายของมิตินั้น เปิดเมื่อจบ Act ที่กำหนด (ใช้ dimension lock ที่มีอยู่)
 4. **บอสที่เหลือเป็นเควสข้าง** แขวนจาก Act ที่ธีมตรงกัน ไม่ขวางสายหลัก
 5. ทุกเควสบอสใหม่ใช้แบบเดียวกับ PLAN-20261218-05: บอกว่าไปที่ไหน ใช้อะไรหา ทำไมต้องไป และเควสก่อนหน้าให้ไอเท็มนำทาง
 
@@ -37,7 +37,7 @@
 | 4 Fire and Sky | **Cumulonimbus** (วิหารเมฆ) ต่อจากบอส Aether, **Ignited Revenant** (ใน Burning Arena) ก่อน Ignis | ตัวแรกเป็นบอสฟ้า ตัวหลังเป็นด่านหน้าของ Ignis อยู่ในที่เดียวกัน |
 | 5 The End of Days | **Ender Golem** (ใน Ruined Citadel) ก่อน Ender Guardian, **Endstone Golem** (Unusual End) หลัง Ender Dragon, **The Obliterator** (สถานีอวกาศใน End) เป็นบอสก่อนสุดท้าย | อยู่ใน End ทั้งหมด และ Ender Golem อยู่ในที่เดียวกับ Ender Guardian |
 
-### บทข้างกลุ่มใหม่ "ดินแดนอื่น (Realms)" (7 บท ราว 23 บอส)
+### บทข้างกลุ่มใหม่ "ดินแดนอื่น (Hidden Dimensions)" (7 บท ราว 23 บอส)
 
 | บท (มิติ) | เปิดหลัง | เส้นบอสในบท |
 |---|---|---|
@@ -63,24 +63,32 @@
 | 5 | Sir Pumpkinhead และ Sir the Headless (Born in Chaos ต่อจาก Pumpkinhead ที่อยู่บนสายหลักแล้ว), Void Worm (Alex's Mobs Neo), Shulker Mimic (Legendary Monsters), The Ascended One (Discerning the Eldritch) |
 | บท Magic and Spells | Wilden Chimera (Ars Nouveau) |
 
-รวม: สายหลัก +11, Realms ราว 23, เควสข้างราว 17 ครอบบอสใหม่ทั้งหมดและบอสเดิม 4 ตัวที่ยังไม่มีเควส
+รวม: สายหลัก +11, บทมิติราว 23, เควสข้างราว 17 ครอบบอสใหม่ทั้งหมดและบอสเดิม 4 ตัวที่ยังไม่มีเควส
+
+## หมายเหตุจากเธรดเควส (2026-12-19)
+
+- เธรดเควสจะเป็นผู้ build แผนนี้หลังคนอนุมัติ ร่างแผนซ้ำของทางนั้นถูกถอนแล้ว
+- 0.16.0 (เรียงบอสเส้นเดียว) และ 0.17.0 (สายสร้าง) build ไว้ใน branch `claude/project-thread-i777hq` แล้ว ยังไม่ push สายหลักอยู่ใน `tools/quest_linear.py` (LINE/SIDE ต่อ Act) การเพิ่มบอสสายหลักคือการแทรก key ที่นั่น
+- ลำดับ Act 5 ตอนนี้: pumpkinhead, doppelganger, harbinger, leviathan, scylla, maledictus, ender_dragon, ender_guardian, slayer; The End เปิดที่ act4_done; Dragon Hunt เปิดตั้งแต่เริ่ม
+- ชื่อกลุ่มห้ามใช้ "Realms" เพราะชนกับบท "Kingdoms of the Realm" (ไฟล์ `realms`) จึงใช้ "Hidden Dimensions"
+- ตัวเลือกลำดับล็อกมิติอีกแบบ (ของเธรดเควส) สำหรับ Q3: Bumblezone เปิดอิสระ; Mine Cells กับ NeoPasterDream หลัง Act 2; Eternal Starlight กับ The Abyss หลัง Act 3; Astral Dimension กับ Remnants หลัง Act 4
 
 ## Tasks
 
 - [ ] T1: **วัดค่าจริงของบอสใหม่ทุกตัว** เพิ่มสคริปต์ชั่วคราวหรือส่วนใน `tools/gen_selfcheck.py` ให้ server smoke test พิมพ์ `[Dragonfall] boss <id> hp=<..> atk=<..> armor=<..>` จากค่าเริ่มต้นของ entity แล้วเทียบกับบอสเดิมของแต่ละ Act; เปิด jar/ไฟล์ worldgen ยืนยันว่าบอสแต่ละตัวอยู่โครงสร้างหรือมิติไหน และเรียกอย่างไร; สรุปเป็นตารางใน `docsAgent/context/` แล้วปรับการวางข้างบนถ้าค่าจริงไม่ตรง
 - [ ] T2: `tools/gen_quests.py` เพิ่มเควสสายหลัก 11 ข้อเข้าเส้นของ PLAN-20261218-05 (key ใหม่ ไม่แตะ key เดิม) พร้อมข้อความไทยและอังกฤษ
-- [ ] T3: `tools/gen_quests.py` เพิ่มกลุ่มบท "ดินแดนอื่น (Realms)" 7 บท ซ่อนไว้จนจบ Act ที่กำหนด
+- [ ] T3: `tools/gen_quests.py` เพิ่มกลุ่มบท "ดินแดนอื่น (Hidden Dimensions)" 7 บท ซ่อนไว้จนจบ Act ที่กำหนด
 - [ ] T4: `tools/gen_quests.py` เพิ่มเควสข้างราว 17 ข้อ
 - [ ] T5: `tools/boss_guide.py` เพิ่ม GUIDE และ LOCATORS ของบอสใหม่ (ที่อยู่ วิธีเรียก ของที่ควรเตรียม); เควสก่อนบอสให้ไอเท็มนำทาง ถ้ามอดไม่มีไอเท็มนำทาง ใช้เข็มทิศโครงสร้างที่แพ็กมีอยู่
 - [ ] T6: ล็อกมิติใหม่ 7 มิติตาม Act ใน dimension lock (`DIM_LOCKS` ที่ generator เขียนให้ `pack/kubejs/server_scripts/dragonfall_*.js`)
-- [ ] T7: เหรียญบอส (`DF_BOSS_COINS`) และรางวัล: บอสสายหลักได้เหรียญตาม Act, บอสสุดท้ายของแต่ละ Realm ได้ skill point
+- [ ] T7: เหรียญบอส (`DF_BOSS_COINS`) และรางวัล: บอสสายหลักได้เหรียญตาม Act, บอสสุดท้ายของแต่ละมิติ ได้ skill point
 - [ ] T8: ปรับพลังบอสที่วางผิดขั้น (ถ้า T1 พบว่าแข็งหรืออ่อนเกิน Act ที่วาง) ใน `pack/kubejs/server_scripts/dragonfall_boss_scaling.js` เป็นตัวคูณรายตัว
 - [ ] T9: รัน `python3 tools/gen_quests.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`, bump `version` ใน `pack/pack.toml`, เพิ่มบรรทัดใน `ci/client-test.txt`
 - [ ] T10: รัน `tools/agent_check.sh` ให้ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
-- `tools/gen_quests.py`, `tools/boss_guide.py`, `tools/gen_selfcheck.py`
+- `tools/gen_quests.py`, `tools/quest_linear.py`, `tools/boss_guide.py`, `tools/gen_selfcheck.py`
 - generated: `pack/config/ftbquests/quests/**`, `pack/kubejs/client_scripts/dragonfall_acts.js`, `pack/kubejs/server_scripts/dragonfall_selfcheck.js`, ไฟล์ dimension lock ที่ generator เขียน
 - `pack/kubejs/server_scripts/dragonfall_boss_scaling.js`
 - `pack/index.toml` (generated), `pack/pack.toml` (`version`), `ci/client-test.txt`
