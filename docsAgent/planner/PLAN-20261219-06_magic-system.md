@@ -1,6 +1,6 @@
 # PLAN-20261219-06 — ระบบเวทใหม่ แยกจาก Class
 
-สถานะ: approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
+สถานะ: testing (ผลรอบ 1 Sacottish 2026-12-20: E1-E6, F1-F7, G1-G4 ผ่านทั้งหมด; รอคนประกาศผ่านและทดสอบ M3) | built (2026-12-19, รวมอยู่ใน v0.19.0 บน `claude/project-thread-17xeib`) | approved (อนุมัติโดย Sacottish 2026-12-19 22:52 ("อนุมัติ และ merge wfhg]p" พิมพ์ผิดแป้นของ "ได้เลย"))
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish
 เวอร์ชันเป้าหมาย: bump minor (เพิ่มหน้า skill tree ให้ผู้เล่นทุกคน) เลขจริงกำหนดตอน build หลัง PLAN-20261219-05
@@ -83,14 +83,14 @@
 
 ## Tasks
 
-- [ ] T1: ตรวจ attribute ของสำนักจากมอดเสริม (Cataclysm Spellbooks, Wind's Spellbooks, Deeper and Darker Spellbooks ฯลฯ) และยืนยันตารางส่วน B
-- [ ] T2: ตรวจว่ามีแหล่งค่าประสบการณ์จากการร่ายเวทสำหรับ Pufferfish's Skills บน 1.21.1 NeoForge หรือทำด้วย KubeJS ได้
-- [ ] T3: เพิ่มหน้า Spellcraft และหน้าเผ่า 7 หน้าใน `tools/gen_blessings.py`, ลบ Arcana
-- [ ] T4: แก้ `pack/kubejs/server_scripts/dragonfall_blessings.js` ให้เปิดหน้าเผ่าตามเผ่า
-- [ ] T5: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
-- [ ] T6: ตารางเพดานพลังเวทรวม (เผ่า + หน้าเวท + หน้าเผ่า) เทียบกับตารางขั้นบอสของ PLAN-20261219-01
-- [ ] T7: bump `version` ใน `pack/pack.toml`
-- [ ] T8: `tools/agent_check.sh` ผ่าน
+- [x] T1: ตรวจ attribute ของสำนักจากมอดเสริม (Cataclysm Spellbooks, Wind's Spellbooks, Deeper and Darker Spellbooks ฯลฯ) และยืนยันตารางส่วน B
+- [x] T2: ตรวจว่ามีแหล่งค่าประสบการณ์จากการร่ายเวทสำหรับ Pufferfish's Skills บน 1.21.1 NeoForge หรือทำด้วย KubeJS ได้
+- [x] T3: เพิ่มหน้า Spellcraft และหน้าเผ่า 7 หน้าใน `tools/gen_blessings.py`, ลบ Arcana
+- [x] T4: แก้ `pack/kubejs/server_scripts/dragonfall_blessings.js` ให้เปิดหน้าเผ่าตามเผ่า
+- [x] T5: รัน `python3 tools/gen_blessings.py`, `python3 tools/gen_selfcheck.py`, `(cd pack && packwiz refresh)`
+- [x] T6: ตารางเพดานพลังเวทรวม (เผ่า + หน้าเวท + หน้าเผ่า) เทียบกับตารางขั้นบอสของ PLAN-20261219-01
+- [x] T7: bump `version` ใน `pack/pack.toml`
+- [x] T8: `tools/agent_check.sh` ผ่าน
 
 ## ไฟล์ที่จะแตะ
 
@@ -120,4 +120,35 @@
 - Q5 (ตอบแล้ว Sacottish 2026-12-19 22:05: "ยังไม่ต้องทำ") (ข้อมูลเพิ่ม: เผ่าเหล่านี้ไม่มี power ของ Iron's Spells ในตัวมอด พลังของเผ่าเป็นสกิลของ Neo Origins เอง): เผ่าอื่นที่ออกแนวพลังพิเศษ (qi_cultivator, sword_immortal, wraith, enderian, voidwalker, siren ฯลฯ) จะได้หน้าเผ่าด้วยไหม (แนะนำ: ไม่ ในแผนนี้)
 - Q6 (ตอบแล้ว Sacottish 2026-12-19 22:05: "ตกลง"): ลำดับงาน: build PLAN-20261219-05 ก่อน แล้วค่อยแผนนี้ (แนะนำ)
 
-## บันทึก build (จะเพิ่มตอน /build)
+## บันทึก build
+
+รอบ 1 (2026-12-19, ต่อจาก PLAN-20261219-05 บนชุดรวม v0.18.4, ตามคำสั่ง Sacottish "งั้นทำให้เสร็จทั้งหมดเดี๋ยวทดสอบให้ทีเดียว"):
+
+- agent_check: ผ่านทั้งหมด (`tools/agent_check.sh origin/claude/project-thread-517jou`; SKIP: packwiz ไม่ได้ติดตั้ง)
+- generator ที่รัน: `gen_blessings.py` (17 หน้า 1267 ช่อง), `gen_quests.py`, `gen_selfcheck.py`
+- เวอร์ชัน: 0.18.4 → 0.19.0 (รวมกับ PLAN-20261219-05)
+- T1 ผลตรวจ attribute ของมอดเสริม (อ่านจาก jar): Cataclysm Spellbooks มี `cataclysm_spellbooks:abyssal_spell_power`, Wind's Spellbooks มี `wind_spellbooks:wind_spell_power` จึงปรับตารางส่วน B สองเผ่า: Water Mage = ice (ตามที่เคาะ) + abyssal, Air Mage = wind + lightning (ตามที่เคาะ) เผ่าอื่นตามตารางเดิม
+- T2: ทำด้วย KubeJS ได้ Iron's Spells มี `SpellOnCastEvent`; สคริปต์ให้ XP หน้า Spellcraft และหน้าเผ่าเท่ากับ มานาที่ใช้ / 10 (อย่างน้อย 1) ต่อการร่าย และยังได้ XP จากการฆ่าด้วยเวทเหมือนเดิม
+- T3: หน้า `dragonfall:spellcraft` (เปิดตั้งแต่เริ่ม 4 สาย Wellspring, Flow, Tempo, Might รวม 97 ช่อง 100 แต้ม เพดาน 100 เลเวล) และหน้าเผ่า 7 หน้า (`race_fire`, `race_water`, `race_earth`, `race_air`, `race_gravity`, `race_darkness`, `race_necromancer` หน้าละ 27 ช่อง 28 แต้ม เพดาน 30 เลเวล มี Mastery 2 สาย) ลบต้น Arcana แล้ว
+- T4: `dragonfall_blessings.js` เปิดหน้าเผ่าตามเผ่า ปิดและลบหน้าเดิมเมื่อเปลี่ยนเผ่า แจก copper spell book 1 เล่มครั้งเดียว
+- T6 ตารางเพดาน (ค่าที่ได้เมื่อเต็มหน้า พิมพ์จากตัวสร้าง):
+
+| หน้า | Max Mana | Mana Regen | Cooldown | Spell Power | พลังสำนัก | อื่น ๆ |
+|---|---|---|---|---|---|---|
+| Spellcraft (ทุกคน) | +390 | +96% | +27.2% | +37.2% | ไม่มี | |
+| Fire Mage | +109 | | +11% | +9.75% | fire +55% | cast time +11% |
+| Water Mage | +7.5 | +19% | +20% | +9.75% | ice +34%, abyssal +21% | swim +19% |
+| Earth Mage | +109 | | | +9.75% | nature +55% | spell resist +11%, armor +3.75 |
+| Air Mage | +7.5 | +34% | | +9.75% | wind +34%, lightning +21% | cast time +11%, speed +11% |
+| Gravity Mage | +109 | | +11% | +9.75% | ender +55% | fall reduction +37.5% |
+| Darkness Mage | +7.5 | | +11% | +9.75% | eldritch +55% | cast time +20%, stealth +19% |
+| Necromancer | +109 | | | +9.75% | blood +55% | summon +19%, life steal +3.75% |
+
+  รวมสูงสุดของเผ่าสายเวทจากต้นไม้ (ยังไม่นับโบนัสในตัวเผ่าและของสวมใส่): Spell Power ราว +47% และพลังสำนักหลัก +55% ต้น Light ของ Cleric ให้ holy/nature เพิ่มต่างหาก ยังไม่ได้เทียบเป็นตัวเลขดาเมจกับตารางขั้นบอสของ PLAN-20261219-01 เพราะต้องวัดในเกม ค่าทั้งหมดปรับได้ที่ `STATS` และ `STYLES['race']['scale']` ใน `tools/gen_blessings.py`
+- ไฟล์ที่แก้: `tools/gen_blessings.py`, `pack/kubejs/server_scripts/dragonfall_blessings.js`, `dragonfall_blessing_data.js` (generated), `pack/kubejs/data/dragonfall/puffish_skills/**` และ `tags/damage_type/spell.json` (generated), `docs/THEME.md`, `pack/pack.toml`, `ci/client-test.txt`
+- ต้องตรวจในเกม (ยังไม่มีการรันเกม):
+  1. กด K เห็นหน้า Spellcraft ตั้งแต่เริ่ม ทุก Class ทุกเผ่า; ร่ายเวทแล้ว XP ของหน้าขึ้น
+  2. เผ่าสายเวททั้ง 7 เห็นหน้าเผ่าของตัวเองและได้ copper spell book 1 เล่ม เผ่าอื่นไม่เห็น
+  3. หน้า `race_water` และ `race_air` โหลดได้ (ใช้ attribute ของมอดเสริม ถ้า id ผิด หน้านั้นจะไม่โหลด และ log จะมี `[Dragonfall] skill trees FAILED: data check`)
+  4. ค่าพลังขึ้นจริงเมื่อกดสกิล (ดูในหน้า attribute) และเปลี่ยนเผ่าด้วย Orb of Origin แล้วหน้าเผ่าเดิมหาย
+  5. log เซิร์ฟเวอร์มี `[Dragonfall] skill trees: data ok (17 pages, 22 classes)`

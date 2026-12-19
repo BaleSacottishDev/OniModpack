@@ -5,154 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "duelist_0": {
-    "x": -146,
+  "duelist_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_sword"
+  },
+  "duelist_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_atkspd"
+  },
+  "duelist_0": {
+    "x": -340,
+    "y": -178,
     "definition": "duelist_0"
   },
+  "duelist_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_crit"
+  },
+  "duelist_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_dodge"
+  },
   "duelist_1": {
-    "x": -194,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "duelist_1"
   },
+  "duelist_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_critdmg"
+  },
+  "duelist_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_sword"
+  },
   "duelist_2": {
-    "x": -146,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "duelist_2"
   },
+  "duelist_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_atkspd"
+  },
+  "duelist_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_crit"
+  },
   "duelist_3": {
-    "x": -170,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "duelist_3"
   },
+  "duelist_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_dodge"
+  },
+  "duelist_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_critdmg"
+  },
+  "duelist_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_sword"
+  },
+  "duelist_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_atkspd"
+  },
+  "duelist_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_crit"
+  },
+  "duelist_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_dodge"
+  },
   "duelist_4": {
-    "x": -194,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "duelist_4"
   },
+  "duelist_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_critdmg"
+  },
+  "duelist_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_sword"
+  },
   "duelist_5": {
-    "x": -146,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "duelist_5"
   },
+  "duelist_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_atkspd"
+  },
+  "duelist_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_crit"
+  },
   "duelist_6": {
-    "x": -170,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "duelist_6"
   },
+  "duelist_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_dodge"
+  },
+  "duelist_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_critdmg"
+  },
+  "duelist_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_sword"
+  },
+  "duelist_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_atkspd"
+  },
+  "duelist_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_crit"
+  },
+  "duelist_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_dodge"
+  },
   "duelist_7": {
-    "x": -194,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "duelist_7"
   },
+  "duelist_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_critdmg"
+  },
+  "duelist_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_sword"
+  },
   "duelist_8": {
-    "x": -170,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "duelist_8"
   },
   "duelist_sigil": {
-    "x": -118,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "duelist_sigil"
   },
-  "executioner_0": {
-    "x": 24,
+  "executioner_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_axe"
+  },
+  "executioner_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_critdmg"
+  },
+  "executioner_0": {
+    "x": 0,
+    "y": -178,
     "definition": "executioner_0"
   },
+  "executioner_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_shred"
+  },
+  "executioner_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_knock"
+  },
   "executioner_1": {
-    "x": -24,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "executioner_1"
   },
+  "executioner_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_axe"
+  },
+  "executioner_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_critdmg"
+  },
   "executioner_2": {
-    "x": 24,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "executioner_2"
+  },
+  "executioner_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_shred"
+  },
+  "executioner_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_knock"
   },
   "executioner_3": {
     "x": 0,
-    "y": -228,
+    "y": -574,
     "definition": "executioner_3"
   },
+  "executioner_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_axe"
+  },
+  "executioner_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_critdmg"
+  },
+  "executioner_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_shred"
+  },
+  "executioner_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_knock"
+  },
+  "executioner_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_axe"
+  },
+  "executioner_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_critdmg"
+  },
   "executioner_4": {
-    "x": -24,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "executioner_4"
   },
+  "executioner_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_shred"
+  },
+  "executioner_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_knock"
+  },
   "executioner_5": {
-    "x": 24,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "executioner_5"
+  },
+  "executioner_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_axe"
+  },
+  "executioner_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_critdmg"
   },
   "executioner_6": {
     "x": 0,
-    "y": -366,
+    "y": -970,
     "definition": "executioner_6"
   },
+  "executioner_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_shred"
+  },
+  "executioner_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_knock"
+  },
+  "executioner_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_axe"
+  },
+  "executioner_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_critdmg"
+  },
+  "executioner_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_shred"
+  },
+  "executioner_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_knock"
+  },
   "executioner_7": {
-    "x": -24,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "executioner_7"
+  },
+  "executioner_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_axe"
+  },
+  "executioner_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_critdmg"
   },
   "executioner_8": {
     "x": 0,
-    "y": -458,
+    "y": -1234,
     "definition": "executioner_8"
   },
   "executioner_sigil": {
     "x": 52,
-    "y": -458,
+    "y": -1234,
     "definition": "executioner_sigil"
   },
-  "dragonslayer_0": {
-    "x": 194,
+  "dragonslayer_s0": {
+    "x": 366,
     "y": -90,
+    "definition": "small_melee"
+  },
+  "dragonslayer_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_hp"
+  },
+  "dragonslayer_0": {
+    "x": 340,
+    "y": -178,
     "definition": "dragonslayer_0"
   },
+  "dragonslayer_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_curhp"
+  },
+  "dragonslayer_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_resist"
+  },
   "dragonslayer_1": {
-    "x": 146,
-    "y": -136,
+    "x": 340,
+    "y": -310,
     "definition": "dragonslayer_1"
   },
+  "dragonslayer_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_lifesteal"
+  },
+  "dragonslayer_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_melee"
+  },
   "dragonslayer_2": {
-    "x": 194,
-    "y": -182,
+    "x": 340,
+    "y": -442,
     "definition": "dragonslayer_2"
   },
+  "dragonslayer_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_hp"
+  },
+  "dragonslayer_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_curhp"
+  },
   "dragonslayer_3": {
-    "x": 170,
-    "y": -228,
+    "x": 340,
+    "y": -574,
     "definition": "dragonslayer_3"
   },
+  "dragonslayer_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_resist"
+  },
+  "dragonslayer_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_lifesteal"
+  },
+  "dragonslayer_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_melee"
+  },
+  "dragonslayer_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_hp"
+  },
+  "dragonslayer_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_curhp"
+  },
+  "dragonslayer_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_resist"
+  },
   "dragonslayer_4": {
-    "x": 146,
-    "y": -274,
+    "x": 340,
+    "y": -706,
     "definition": "dragonslayer_4"
   },
+  "dragonslayer_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_lifesteal"
+  },
+  "dragonslayer_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_melee"
+  },
   "dragonslayer_5": {
-    "x": 194,
-    "y": -320,
+    "x": 340,
+    "y": -838,
     "definition": "dragonslayer_5"
   },
+  "dragonslayer_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_hp"
+  },
+  "dragonslayer_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_curhp"
+  },
   "dragonslayer_6": {
-    "x": 170,
-    "y": -366,
+    "x": 340,
+    "y": -970,
     "definition": "dragonslayer_6"
   },
+  "dragonslayer_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_resist"
+  },
+  "dragonslayer_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_lifesteal"
+  },
+  "dragonslayer_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_melee"
+  },
+  "dragonslayer_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_hp"
+  },
+  "dragonslayer_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_curhp"
+  },
+  "dragonslayer_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_resist"
+  },
   "dragonslayer_7": {
-    "x": 146,
-    "y": -412,
+    "x": 340,
+    "y": -1102,
     "definition": "dragonslayer_7"
   },
+  "dragonslayer_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_lifesteal"
+  },
+  "dragonslayer_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_melee"
+  },
   "dragonslayer_8": {
-    "x": 170,
-    "y": -458,
+    "x": 340,
+    "y": -1234,
     "definition": "dragonslayer_8"
   },
   "dragonslayer_sigil": {
-    "x": 222,
-    "y": -458,
+    "x": 392,
+    "y": -1234,
     "definition": "dragonslayer_sigil"
   }
 }

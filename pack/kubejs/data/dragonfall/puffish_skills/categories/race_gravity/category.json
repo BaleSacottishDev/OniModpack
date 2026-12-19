@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Graviturgy",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "background": "minecraft:textures/block/end_stone_bricks.png"
+}

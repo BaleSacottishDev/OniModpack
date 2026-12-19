@@ -1,0 +1,138 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "root",
+    "root": true
+  },
+  "gale_0": {
+    "x": -120,
+    "y": -90,
+    "definition": "gale_0"
+  },
+  "gale_1": {
+    "x": -120,
+    "y": -134,
+    "definition": "gale_1"
+  },
+  "gale_2": {
+    "x": -120,
+    "y": -178,
+    "definition": "gale_2"
+  },
+  "gale_3": {
+    "x": -120,
+    "y": -222,
+    "definition": "gale_3"
+  },
+  "gale_t3_0": {
+    "x": -182,
+    "y": -222,
+    "definition": "small_wind"
+  },
+  "gale_t3_1": {
+    "x": -226,
+    "y": -222,
+    "definition": "small_cast"
+  },
+  "gale_4": {
+    "x": -120,
+    "y": -266,
+    "definition": "gale_4"
+  },
+  "gale_5": {
+    "x": -120,
+    "y": -310,
+    "definition": "gale_5"
+  },
+  "gale_6": {
+    "x": -120,
+    "y": -354,
+    "definition": "gale_6"
+  },
+  "gale_t6_0": {
+    "x": -182,
+    "y": -354,
+    "definition": "small_manaregen"
+  },
+  "gale_t6_1": {
+    "x": -226,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "gale_7": {
+    "x": -120,
+    "y": -398,
+    "definition": "gale_7"
+  },
+  "gale_8": {
+    "x": -120,
+    "y": -442,
+    "definition": "gale_8"
+  },
+  "thunder_0": {
+    "x": 120,
+    "y": -90,
+    "definition": "thunder_0"
+  },
+  "thunder_1": {
+    "x": 120,
+    "y": -134,
+    "definition": "thunder_1"
+  },
+  "thunder_2": {
+    "x": 120,
+    "y": -178,
+    "definition": "thunder_2"
+  },
+  "thunder_3": {
+    "x": 120,
+    "y": -222,
+    "definition": "thunder_3"
+  },
+  "thunder_t3_0": {
+    "x": 182,
+    "y": -222,
+    "definition": "small_manaregen"
+  },
+  "thunder_t3_1": {
+    "x": 226,
+    "y": -222,
+    "definition": "small_lightning"
+  },
+  "thunder_4": {
+    "x": 120,
+    "y": -266,
+    "definition": "thunder_4"
+  },
+  "thunder_5": {
+    "x": 120,
+    "y": -310,
+    "definition": "thunder_5"
+  },
+  "thunder_6": {
+    "x": 120,
+    "y": -354,
+    "definition": "thunder_6"
+  },
+  "thunder_t6_0": {
+    "x": 182,
+    "y": -354,
+    "definition": "small_speed"
+  },
+  "thunder_t6_1": {
+    "x": 226,
+    "y": -354,
+    "definition": "small_manaregen"
+  },
+  "thunder_7": {
+    "x": 120,
+    "y": -398,
+    "definition": "thunder_7"
+  },
+  "thunder_8": {
+    "x": 120,
+    "y": -442,
+    "definition": "thunder_8"
+  }
+}

@@ -5,154 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "farmer_0": {
-    "x": -146,
+  "farmer_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_hp"
+  },
+  "farmer_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_luck"
+  },
+  "farmer_0": {
+    "x": -340,
+    "y": -178,
     "definition": "farmer_0"
   },
+  "farmer_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_shovelspd"
+  },
+  "farmer_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_regen"
+  },
   "farmer_1": {
-    "x": -194,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "farmer_1"
   },
+  "farmer_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_fortune"
+  },
+  "farmer_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_hp"
+  },
   "farmer_2": {
-    "x": -146,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "farmer_2"
   },
+  "farmer_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_luck"
+  },
+  "farmer_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_shovelspd"
+  },
   "farmer_3": {
-    "x": -170,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "farmer_3"
   },
+  "farmer_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_regen"
+  },
+  "farmer_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_fortune"
+  },
+  "farmer_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_hp"
+  },
+  "farmer_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "farmer_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_shovelspd"
+  },
+  "farmer_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_regen"
+  },
   "farmer_4": {
-    "x": -194,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "farmer_4"
   },
+  "farmer_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_fortune"
+  },
+  "farmer_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_hp"
+  },
   "farmer_5": {
-    "x": -146,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "farmer_5"
   },
+  "farmer_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_luck"
+  },
+  "farmer_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_shovelspd"
+  },
   "farmer_6": {
-    "x": -170,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "farmer_6"
   },
+  "farmer_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_regen"
+  },
+  "farmer_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_fortune"
+  },
+  "farmer_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_hp"
+  },
+  "farmer_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "farmer_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_shovelspd"
+  },
+  "farmer_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_regen"
+  },
   "farmer_7": {
-    "x": -194,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "farmer_7"
   },
+  "farmer_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_fortune"
+  },
+  "farmer_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_hp"
+  },
   "farmer_8": {
-    "x": -170,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "farmer_8"
   },
   "farmer_sigil": {
-    "x": -118,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "farmer_sigil"
   },
-  "chef_0": {
-    "x": 24,
+  "chef_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_consume"
+  },
+  "chef_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_healing"
+  },
+  "chef_0": {
+    "x": 0,
+    "y": -178,
     "definition": "chef_0"
   },
+  "chef_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_regen"
+  },
+  "chef_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_healrecv"
+  },
   "chef_1": {
-    "x": -24,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "chef_1"
   },
+  "chef_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_resist"
+  },
+  "chef_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_consume"
+  },
   "chef_2": {
-    "x": 24,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "chef_2"
+  },
+  "chef_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_healing"
+  },
+  "chef_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_regen"
   },
   "chef_3": {
     "x": 0,
-    "y": -228,
+    "y": -574,
     "definition": "chef_3"
   },
+  "chef_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_healrecv"
+  },
+  "chef_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_resist"
+  },
+  "chef_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_consume"
+  },
+  "chef_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_healing"
+  },
+  "chef_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_regen"
+  },
+  "chef_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_healrecv"
+  },
   "chef_4": {
-    "x": -24,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "chef_4"
   },
+  "chef_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_resist"
+  },
+  "chef_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_consume"
+  },
   "chef_5": {
-    "x": 24,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "chef_5"
+  },
+  "chef_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_healing"
+  },
+  "chef_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_regen"
   },
   "chef_6": {
     "x": 0,
-    "y": -366,
+    "y": -970,
     "definition": "chef_6"
   },
+  "chef_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_healrecv"
+  },
+  "chef_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_resist"
+  },
+  "chef_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_consume"
+  },
+  "chef_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_healing"
+  },
+  "chef_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_regen"
+  },
+  "chef_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_healrecv"
+  },
   "chef_7": {
-    "x": -24,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "chef_7"
+  },
+  "chef_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_resist"
+  },
+  "chef_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_consume"
   },
   "chef_8": {
     "x": 0,
-    "y": -458,
+    "y": -1234,
     "definition": "chef_8"
   },
   "chef_sigil": {
     "x": 52,
-    "y": -458,
+    "y": -1234,
     "definition": "chef_sigil"
   },
-  "angler_0": {
-    "x": 194,
+  "angler_s0": {
+    "x": 366,
     "y": -90,
+    "definition": "small_luck"
+  },
+  "angler_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_swim"
+  },
+  "angler_0": {
+    "x": 340,
+    "y": -178,
     "definition": "angler_0"
   },
+  "angler_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_oxygen"
+  },
+  "angler_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_luck"
+  },
   "angler_1": {
-    "x": 146,
-    "y": -136,
+    "x": 340,
+    "y": -310,
     "definition": "angler_1"
   },
+  "angler_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_swim"
+  },
+  "angler_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_oxygen"
+  },
   "angler_2": {
-    "x": 194,
-    "y": -182,
+    "x": 340,
+    "y": -442,
     "definition": "angler_2"
   },
+  "angler_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_luck"
+  },
+  "angler_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_swim"
+  },
   "angler_3": {
-    "x": 170,
-    "y": -228,
+    "x": 340,
+    "y": -574,
     "definition": "angler_3"
   },
+  "angler_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_oxygen"
+  },
+  "angler_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "angler_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_swim"
+  },
+  "angler_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_oxygen"
+  },
+  "angler_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_luck"
+  },
+  "angler_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_swim"
+  },
   "angler_4": {
-    "x": 146,
-    "y": -274,
+    "x": 340,
+    "y": -706,
     "definition": "angler_4"
   },
+  "angler_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_oxygen"
+  },
+  "angler_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_luck"
+  },
   "angler_5": {
-    "x": 194,
-    "y": -320,
+    "x": 340,
+    "y": -838,
     "definition": "angler_5"
   },
+  "angler_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_swim"
+  },
+  "angler_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_oxygen"
+  },
   "angler_6": {
-    "x": 170,
-    "y": -366,
+    "x": 340,
+    "y": -970,
     "definition": "angler_6"
   },
+  "angler_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "angler_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_swim"
+  },
+  "angler_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_oxygen"
+  },
+  "angler_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "angler_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_swim"
+  },
+  "angler_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_oxygen"
+  },
   "angler_7": {
-    "x": 146,
-    "y": -412,
+    "x": 340,
+    "y": -1102,
     "definition": "angler_7"
   },
+  "angler_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_luck"
+  },
+  "angler_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_swim"
+  },
   "angler_8": {
-    "x": 170,
-    "y": -458,
+    "x": 340,
+    "y": -1234,
     "definition": "angler_8"
   },
   "angler_sigil": {
-    "x": 222,
-    "y": -458,
+    "x": 392,
+    "y": -1234,
     "definition": "angler_sigil"
   }
 }

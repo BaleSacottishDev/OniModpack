@@ -1,0 +1,138 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "root",
+    "root": true
+  },
+  "rift_0": {
+    "x": -120,
+    "y": -90,
+    "definition": "rift_0"
+  },
+  "rift_1": {
+    "x": -120,
+    "y": -134,
+    "definition": "rift_1"
+  },
+  "rift_2": {
+    "x": -120,
+    "y": -178,
+    "definition": "rift_2"
+  },
+  "rift_3": {
+    "x": -120,
+    "y": -222,
+    "definition": "rift_3"
+  },
+  "rift_t3_0": {
+    "x": -182,
+    "y": -222,
+    "definition": "small_ender"
+  },
+  "rift_t3_1": {
+    "x": -226,
+    "y": -222,
+    "definition": "small_cdr"
+  },
+  "rift_4": {
+    "x": -120,
+    "y": -266,
+    "definition": "rift_4"
+  },
+  "rift_5": {
+    "x": -120,
+    "y": -310,
+    "definition": "rift_5"
+  },
+  "rift_6": {
+    "x": -120,
+    "y": -354,
+    "definition": "rift_6"
+  },
+  "rift_t6_0": {
+    "x": -182,
+    "y": -354,
+    "definition": "small_mana"
+  },
+  "rift_t6_1": {
+    "x": -226,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "rift_7": {
+    "x": -120,
+    "y": -398,
+    "definition": "rift_7"
+  },
+  "rift_8": {
+    "x": -120,
+    "y": -442,
+    "definition": "rift_8"
+  },
+  "weight_0": {
+    "x": 120,
+    "y": -90,
+    "definition": "weight_0"
+  },
+  "weight_1": {
+    "x": 120,
+    "y": -134,
+    "definition": "weight_1"
+  },
+  "weight_2": {
+    "x": 120,
+    "y": -178,
+    "definition": "weight_2"
+  },
+  "weight_3": {
+    "x": 120,
+    "y": -222,
+    "definition": "weight_3"
+  },
+  "weight_t3_0": {
+    "x": 182,
+    "y": -222,
+    "definition": "small_mana"
+  },
+  "weight_t3_1": {
+    "x": 226,
+    "y": -222,
+    "definition": "small_ender"
+  },
+  "weight_4": {
+    "x": 120,
+    "y": -266,
+    "definition": "weight_4"
+  },
+  "weight_5": {
+    "x": 120,
+    "y": -310,
+    "definition": "weight_5"
+  },
+  "weight_6": {
+    "x": 120,
+    "y": -354,
+    "definition": "weight_6"
+  },
+  "weight_t6_0": {
+    "x": 182,
+    "y": -354,
+    "definition": "small_fall"
+  },
+  "weight_t6_1": {
+    "x": 226,
+    "y": -354,
+    "definition": "small_mana"
+  },
+  "weight_7": {
+    "x": 120,
+    "y": -398,
+    "definition": "weight_7"
+  },
+  "weight_8": {
+    "x": 120,
+    "y": -442,
+    "definition": "weight_8"
+  }
+}

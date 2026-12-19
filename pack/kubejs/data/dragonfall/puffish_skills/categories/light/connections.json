@@ -3,110 +3,422 @@
     "bidirectional": [
       [
         "root",
+        "healer_s0"
+      ],
+      [
+        "healer_s0",
+        "healer_s1"
+      ],
+      [
+        "healer_s1",
         "healer_0"
       ],
       [
         "healer_0",
+        "healer_s2"
+      ],
+      [
+        "healer_s2",
+        "healer_s3"
+      ],
+      [
+        "healer_s3",
         "healer_1"
       ],
       [
         "healer_1",
+        "healer_s4"
+      ],
+      [
+        "healer_s4",
+        "healer_s5"
+      ],
+      [
+        "healer_s5",
         "healer_2"
       ],
       [
         "healer_2",
+        "healer_s6"
+      ],
+      [
+        "healer_s6",
+        "healer_s7"
+      ],
+      [
+        "healer_s7",
         "healer_3"
       ],
       [
         "healer_3",
+        "healer_t3_0"
+      ],
+      [
+        "healer_t3_0",
+        "healer_t3_1"
+      ],
+      [
+        "healer_t3_1",
+        "healer_t3_2"
+      ],
+      [
+        "healer_t3_2",
+        "healer_t3_3"
+      ],
+      [
+        "healer_3",
+        "healer_s8"
+      ],
+      [
+        "healer_s8",
+        "healer_s9"
+      ],
+      [
+        "healer_s9",
         "healer_4"
       ],
       [
         "healer_4",
+        "healer_s10"
+      ],
+      [
+        "healer_s10",
+        "healer_s11"
+      ],
+      [
+        "healer_s11",
         "healer_5"
       ],
       [
         "healer_5",
+        "healer_s12"
+      ],
+      [
+        "healer_s12",
+        "healer_s13"
+      ],
+      [
+        "healer_s13",
         "healer_6"
       ],
       [
         "healer_6",
+        "healer_t6_0"
+      ],
+      [
+        "healer_t6_0",
+        "healer_t6_1"
+      ],
+      [
+        "healer_t6_1",
+        "healer_t6_2"
+      ],
+      [
+        "healer_t6_2",
+        "healer_t6_3"
+      ],
+      [
+        "healer_6",
+        "healer_s14"
+      ],
+      [
+        "healer_s14",
+        "healer_s15"
+      ],
+      [
+        "healer_s15",
         "healer_7"
       ],
       [
         "healer_7",
+        "healer_s16"
+      ],
+      [
+        "healer_s16",
+        "healer_s17"
+      ],
+      [
+        "healer_s17",
         "healer_8"
       ],
       [
         "root",
+        "templar_s0"
+      ],
+      [
+        "templar_s0",
+        "templar_s1"
+      ],
+      [
+        "templar_s1",
         "templar_0"
       ],
       [
         "templar_0",
+        "templar_s2"
+      ],
+      [
+        "templar_s2",
+        "templar_s3"
+      ],
+      [
+        "templar_s3",
         "templar_1"
       ],
       [
         "templar_1",
+        "templar_s4"
+      ],
+      [
+        "templar_s4",
+        "templar_s5"
+      ],
+      [
+        "templar_s5",
         "templar_2"
       ],
       [
         "templar_2",
+        "templar_s6"
+      ],
+      [
+        "templar_s6",
+        "templar_s7"
+      ],
+      [
+        "templar_s7",
         "templar_3"
       ],
       [
         "templar_3",
+        "templar_t3_0"
+      ],
+      [
+        "templar_t3_0",
+        "templar_t3_1"
+      ],
+      [
+        "templar_t3_1",
+        "templar_t3_2"
+      ],
+      [
+        "templar_t3_2",
+        "templar_t3_3"
+      ],
+      [
+        "templar_3",
+        "templar_s8"
+      ],
+      [
+        "templar_s8",
+        "templar_s9"
+      ],
+      [
+        "templar_s9",
         "templar_4"
       ],
       [
         "templar_4",
+        "templar_s10"
+      ],
+      [
+        "templar_s10",
+        "templar_s11"
+      ],
+      [
+        "templar_s11",
         "templar_5"
       ],
       [
         "templar_5",
+        "templar_s12"
+      ],
+      [
+        "templar_s12",
+        "templar_s13"
+      ],
+      [
+        "templar_s13",
         "templar_6"
       ],
       [
         "templar_6",
+        "templar_t6_0"
+      ],
+      [
+        "templar_t6_0",
+        "templar_t6_1"
+      ],
+      [
+        "templar_t6_1",
+        "templar_t6_2"
+      ],
+      [
+        "templar_t6_2",
+        "templar_t6_3"
+      ],
+      [
+        "templar_6",
+        "templar_s14"
+      ],
+      [
+        "templar_s14",
+        "templar_s15"
+      ],
+      [
+        "templar_s15",
         "templar_7"
       ],
       [
         "templar_7",
+        "templar_s16"
+      ],
+      [
+        "templar_s16",
+        "templar_s17"
+      ],
+      [
+        "templar_s17",
         "templar_8"
       ],
       [
         "root",
+        "druid_s0"
+      ],
+      [
+        "druid_s0",
+        "druid_s1"
+      ],
+      [
+        "druid_s1",
         "druid_0"
       ],
       [
         "druid_0",
+        "druid_s2"
+      ],
+      [
+        "druid_s2",
+        "druid_s3"
+      ],
+      [
+        "druid_s3",
         "druid_1"
       ],
       [
         "druid_1",
+        "druid_s4"
+      ],
+      [
+        "druid_s4",
+        "druid_s5"
+      ],
+      [
+        "druid_s5",
         "druid_2"
       ],
       [
         "druid_2",
+        "druid_s6"
+      ],
+      [
+        "druid_s6",
+        "druid_s7"
+      ],
+      [
+        "druid_s7",
         "druid_3"
       ],
       [
         "druid_3",
+        "druid_t3_0"
+      ],
+      [
+        "druid_t3_0",
+        "druid_t3_1"
+      ],
+      [
+        "druid_t3_1",
+        "druid_t3_2"
+      ],
+      [
+        "druid_t3_2",
+        "druid_t3_3"
+      ],
+      [
+        "druid_3",
+        "druid_s8"
+      ],
+      [
+        "druid_s8",
+        "druid_s9"
+      ],
+      [
+        "druid_s9",
         "druid_4"
       ],
       [
         "druid_4",
+        "druid_s10"
+      ],
+      [
+        "druid_s10",
+        "druid_s11"
+      ],
+      [
+        "druid_s11",
         "druid_5"
       ],
       [
         "druid_5",
+        "druid_s12"
+      ],
+      [
+        "druid_s12",
+        "druid_s13"
+      ],
+      [
+        "druid_s13",
         "druid_6"
       ],
       [
         "druid_6",
+        "druid_t6_0"
+      ],
+      [
+        "druid_t6_0",
+        "druid_t6_1"
+      ],
+      [
+        "druid_t6_1",
+        "druid_t6_2"
+      ],
+      [
+        "druid_t6_2",
+        "druid_t6_3"
+      ],
+      [
+        "druid_6",
+        "druid_s14"
+      ],
+      [
+        "druid_s14",
+        "druid_s15"
+      ],
+      [
+        "druid_s15",
         "druid_7"
       ],
       [
         "druid_7",
+        "druid_s16"
+      ],
+      [
+        "druid_s16",
+        "druid_s17"
+      ],
+      [
+        "druid_s17",
         "druid_8"
       ]
     ],

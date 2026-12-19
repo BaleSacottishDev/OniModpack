@@ -62,7 +62,7 @@ jobs:
           # loaded after dragonfall_recruits_patrols.js (scripts load in name order): try a patrol every 20 seconds
           mkdir -p run/kubejs/server_scripts run/kubejs/client_scripts
           cat > run/kubejs/server_scripts/zz_ci_recruits_patrol_test.js <<'JS'
-          if (typeof DF_RECRUIT_PATROLS !== 'undefined') DF_RECRUIT_PATROLS.TEST = true
+          if (typeof DF_RECRUIT_PATROLS !== 'undefined') { DF_RECRUIT_PATROLS.ENABLED = true; DF_RECRUIT_PATROLS.TEST = true }
           else console.error('[Dragonfall] recruits patrols FAILED: CI test hook cannot see DF_RECRUIT_PATROLS')
           JS
           # Vampire race -> Vampirism bridge: one minute in the world, give the test player the Vampire race through the

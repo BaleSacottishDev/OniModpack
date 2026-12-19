@@ -3,110 +3,422 @@
     "bidirectional": [
       [
         "root",
+        "duelist_s0"
+      ],
+      [
+        "duelist_s0",
+        "duelist_s1"
+      ],
+      [
+        "duelist_s1",
         "duelist_0"
       ],
       [
         "duelist_0",
+        "duelist_s2"
+      ],
+      [
+        "duelist_s2",
+        "duelist_s3"
+      ],
+      [
+        "duelist_s3",
         "duelist_1"
       ],
       [
         "duelist_1",
+        "duelist_s4"
+      ],
+      [
+        "duelist_s4",
+        "duelist_s5"
+      ],
+      [
+        "duelist_s5",
         "duelist_2"
       ],
       [
         "duelist_2",
+        "duelist_s6"
+      ],
+      [
+        "duelist_s6",
+        "duelist_s7"
+      ],
+      [
+        "duelist_s7",
         "duelist_3"
       ],
       [
         "duelist_3",
+        "duelist_t3_0"
+      ],
+      [
+        "duelist_t3_0",
+        "duelist_t3_1"
+      ],
+      [
+        "duelist_t3_1",
+        "duelist_t3_2"
+      ],
+      [
+        "duelist_t3_2",
+        "duelist_t3_3"
+      ],
+      [
+        "duelist_3",
+        "duelist_s8"
+      ],
+      [
+        "duelist_s8",
+        "duelist_s9"
+      ],
+      [
+        "duelist_s9",
         "duelist_4"
       ],
       [
         "duelist_4",
+        "duelist_s10"
+      ],
+      [
+        "duelist_s10",
+        "duelist_s11"
+      ],
+      [
+        "duelist_s11",
         "duelist_5"
       ],
       [
         "duelist_5",
+        "duelist_s12"
+      ],
+      [
+        "duelist_s12",
+        "duelist_s13"
+      ],
+      [
+        "duelist_s13",
         "duelist_6"
       ],
       [
         "duelist_6",
+        "duelist_t6_0"
+      ],
+      [
+        "duelist_t6_0",
+        "duelist_t6_1"
+      ],
+      [
+        "duelist_t6_1",
+        "duelist_t6_2"
+      ],
+      [
+        "duelist_t6_2",
+        "duelist_t6_3"
+      ],
+      [
+        "duelist_6",
+        "duelist_s14"
+      ],
+      [
+        "duelist_s14",
+        "duelist_s15"
+      ],
+      [
+        "duelist_s15",
         "duelist_7"
       ],
       [
         "duelist_7",
+        "duelist_s16"
+      ],
+      [
+        "duelist_s16",
+        "duelist_s17"
+      ],
+      [
+        "duelist_s17",
         "duelist_8"
       ],
       [
         "root",
+        "executioner_s0"
+      ],
+      [
+        "executioner_s0",
+        "executioner_s1"
+      ],
+      [
+        "executioner_s1",
         "executioner_0"
       ],
       [
         "executioner_0",
+        "executioner_s2"
+      ],
+      [
+        "executioner_s2",
+        "executioner_s3"
+      ],
+      [
+        "executioner_s3",
         "executioner_1"
       ],
       [
         "executioner_1",
+        "executioner_s4"
+      ],
+      [
+        "executioner_s4",
+        "executioner_s5"
+      ],
+      [
+        "executioner_s5",
         "executioner_2"
       ],
       [
         "executioner_2",
+        "executioner_s6"
+      ],
+      [
+        "executioner_s6",
+        "executioner_s7"
+      ],
+      [
+        "executioner_s7",
         "executioner_3"
       ],
       [
         "executioner_3",
+        "executioner_t3_0"
+      ],
+      [
+        "executioner_t3_0",
+        "executioner_t3_1"
+      ],
+      [
+        "executioner_t3_1",
+        "executioner_t3_2"
+      ],
+      [
+        "executioner_t3_2",
+        "executioner_t3_3"
+      ],
+      [
+        "executioner_3",
+        "executioner_s8"
+      ],
+      [
+        "executioner_s8",
+        "executioner_s9"
+      ],
+      [
+        "executioner_s9",
         "executioner_4"
       ],
       [
         "executioner_4",
+        "executioner_s10"
+      ],
+      [
+        "executioner_s10",
+        "executioner_s11"
+      ],
+      [
+        "executioner_s11",
         "executioner_5"
       ],
       [
         "executioner_5",
+        "executioner_s12"
+      ],
+      [
+        "executioner_s12",
+        "executioner_s13"
+      ],
+      [
+        "executioner_s13",
         "executioner_6"
       ],
       [
         "executioner_6",
+        "executioner_t6_0"
+      ],
+      [
+        "executioner_t6_0",
+        "executioner_t6_1"
+      ],
+      [
+        "executioner_t6_1",
+        "executioner_t6_2"
+      ],
+      [
+        "executioner_t6_2",
+        "executioner_t6_3"
+      ],
+      [
+        "executioner_6",
+        "executioner_s14"
+      ],
+      [
+        "executioner_s14",
+        "executioner_s15"
+      ],
+      [
+        "executioner_s15",
         "executioner_7"
       ],
       [
         "executioner_7",
+        "executioner_s16"
+      ],
+      [
+        "executioner_s16",
+        "executioner_s17"
+      ],
+      [
+        "executioner_s17",
         "executioner_8"
       ],
       [
         "root",
+        "dragonslayer_s0"
+      ],
+      [
+        "dragonslayer_s0",
+        "dragonslayer_s1"
+      ],
+      [
+        "dragonslayer_s1",
         "dragonslayer_0"
       ],
       [
         "dragonslayer_0",
+        "dragonslayer_s2"
+      ],
+      [
+        "dragonslayer_s2",
+        "dragonslayer_s3"
+      ],
+      [
+        "dragonslayer_s3",
         "dragonslayer_1"
       ],
       [
         "dragonslayer_1",
+        "dragonslayer_s4"
+      ],
+      [
+        "dragonslayer_s4",
+        "dragonslayer_s5"
+      ],
+      [
+        "dragonslayer_s5",
         "dragonslayer_2"
       ],
       [
         "dragonslayer_2",
+        "dragonslayer_s6"
+      ],
+      [
+        "dragonslayer_s6",
+        "dragonslayer_s7"
+      ],
+      [
+        "dragonslayer_s7",
         "dragonslayer_3"
       ],
       [
         "dragonslayer_3",
+        "dragonslayer_t3_0"
+      ],
+      [
+        "dragonslayer_t3_0",
+        "dragonslayer_t3_1"
+      ],
+      [
+        "dragonslayer_t3_1",
+        "dragonslayer_t3_2"
+      ],
+      [
+        "dragonslayer_t3_2",
+        "dragonslayer_t3_3"
+      ],
+      [
+        "dragonslayer_3",
+        "dragonslayer_s8"
+      ],
+      [
+        "dragonslayer_s8",
+        "dragonslayer_s9"
+      ],
+      [
+        "dragonslayer_s9",
         "dragonslayer_4"
       ],
       [
         "dragonslayer_4",
+        "dragonslayer_s10"
+      ],
+      [
+        "dragonslayer_s10",
+        "dragonslayer_s11"
+      ],
+      [
+        "dragonslayer_s11",
         "dragonslayer_5"
       ],
       [
         "dragonslayer_5",
+        "dragonslayer_s12"
+      ],
+      [
+        "dragonslayer_s12",
+        "dragonslayer_s13"
+      ],
+      [
+        "dragonslayer_s13",
         "dragonslayer_6"
       ],
       [
         "dragonslayer_6",
+        "dragonslayer_t6_0"
+      ],
+      [
+        "dragonslayer_t6_0",
+        "dragonslayer_t6_1"
+      ],
+      [
+        "dragonslayer_t6_1",
+        "dragonslayer_t6_2"
+      ],
+      [
+        "dragonslayer_t6_2",
+        "dragonslayer_t6_3"
+      ],
+      [
+        "dragonslayer_6",
+        "dragonslayer_s14"
+      ],
+      [
+        "dragonslayer_s14",
+        "dragonslayer_s15"
+      ],
+      [
+        "dragonslayer_s15",
         "dragonslayer_7"
       ],
       [
         "dragonslayer_7",
+        "dragonslayer_s16"
+      ],
+      [
+        "dragonslayer_s16",
+        "dragonslayer_s17"
+      ],
+      [
+        "dragonslayer_s17",
         "dragonslayer_8"
       ]
     ],

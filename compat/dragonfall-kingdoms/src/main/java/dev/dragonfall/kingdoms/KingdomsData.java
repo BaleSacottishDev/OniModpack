@@ -106,6 +106,8 @@ public final class KingdomsData extends SavedData {
         public final java.util.Set<Long> paved = new java.util.HashSet<>();
         /** Town tier 1-5 (kingdoms.26). Towns saved before tiers existed are tier 3. */
         public int tier = 3;
+        /** Town NPC bookkeeping (kingdoms.60): rare goods sold today/this week, hires and enchants per day, bounties. */
+        public net.minecraft.nbt.CompoundTag shop = new net.minecraft.nbt.CompoundTag();
         public long lastUpgradeDay;
         /** While an upgrade levels a wider ring: columns closer than this are left alone. 0 = level everything. */
         public int prepInner;
@@ -218,6 +220,7 @@ public final class KingdomsData extends SavedData {
             t.putBoolean("lairsScanned", lairsScanned);
             t.putLongArray("paved2", paved.stream().mapToLong(Long::longValue).toArray());
             t.putInt("tier", tier);
+            t.put("shop", shop);
             t.putLong("lastUpgradeDay", lastUpgradeDay);
             t.putInt("prepInner", prepInner);
             t.putInt("gatesTier", gatesTier);
@@ -296,6 +299,7 @@ public final class KingdomsData extends SavedData {
             }
             s.lairsScanned = t.getBoolean("lairsScanned");
             for (long v : t.getLongArray("paved2")) s.paved.add(v);
+            s.shop = t.getCompound("shop");
             if (t.contains("tier")) s.tier = Math.max(1, Math.min(5, t.getInt("tier")));
             s.lastUpgradeDay = t.getLong("lastUpgradeDay");
             s.prepInner = t.getInt("prepInner");

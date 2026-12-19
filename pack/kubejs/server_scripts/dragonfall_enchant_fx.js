@@ -85,7 +85,9 @@ ServerEvents.loaded(event => {
 
 function dfEfxMenuId(player) {
   var menu = player.containerMenu
-  if (menu == null || menu.equals(player.inventoryMenu)) return null
+  if (menu == null) return null
+  // KubeJS does not expose Object.equals on game objects; the player's own inventory menu always has container id 0
+  try { if (menu.containerId === player.inventoryMenu.containerId) return null } catch (e0) { /* fall through: the inventory menu has no type either */ }
   var key = null
   try { key = DF_EFX_REG.MENU.getKey(menu.getType()) } catch (e) { return null } // some menus have no type
   return key == null ? null : String(key)

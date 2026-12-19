@@ -11,8 +11,10 @@
 // Fewer hireable recruits (2026-12-12): patrols every INTERVAL_MINUTES with CHANCE (Recruits' own defaults are 30 and 15),
 // and villages spawn iron golems again instead of recruits (VILLAGE_RECRUITS = false writes OverrideIronGolemSpawn).
 // Noble villagers still sell recruits. Set INTERVAL_MINUTES / CHANCE to 0 to use the values in recruits-server.toml.
+// No patrols at all since kingdoms.60 (Sacottish 2026-12-19): soldiers are hired from the town mercenary captains of the
+// Dragonfall Kingdoms add-on and from noble villagers. The client smoke test turns the spawner back on to keep testing it.
 const DF_RECRUIT_PATROLS = {
-  ENABLED: true,
+  ENABLED: false,
   INTERVAL_MINUTES: 60,
   CHANCE: 8,
   VILLAGE_RECRUITS: false,

@@ -194,6 +194,17 @@ public final class Compat {
         }
     }
 
+    /** A mercenary bought from a town captain: Recruits hires it to the player (owner, group, the player's faction). */
+    public static boolean hireFor(net.minecraft.world.entity.Mob mob, Player p) {
+        if (!RECRUITS) return false;
+        try {
+            return RecruitsCompat.hireFor(mob, p);
+        } catch (Throwable t) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: hiring a mercenary failed: {}", t.toString());
+            return false;
+        }
+    }
+
     /** Owner of a Villager Recruits soldier, or null. */
     public static java.util.UUID recruitOwner(net.minecraft.world.entity.Entity e) {
         if (!RECRUITS) return null;

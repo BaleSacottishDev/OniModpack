@@ -5,11 +5,18 @@
     "bulwark",
     "hunt",
     "shadow",
-    "arcana",
     "light",
     "command",
     "forge",
     "harvest",
-    "fortune"
+    "fortune",
+    "spellcraft",
+    "race_fire",
+    "race_water",
+    "race_earth",
+    "race_air",
+    "race_gravity",
+    "race_darkness",
+    "race_necromancer"
   ]
 }

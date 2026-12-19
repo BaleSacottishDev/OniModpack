@@ -366,13 +366,13 @@ public final class Boards {
         return null;
     }
 
-    private static int count(ServerPlayer p, Item item) {
+    static int count(ServerPlayer p, Item item) {
         int n = 0;
         for (ItemStack st : p.getInventory().items) if (st.is(item) && !st.has(DataComponents.CUSTOM_DATA)) n += st.getCount();
         return n;
     }
 
-    private static void take(ServerPlayer p, Item item, int n) {
+    static void take(ServerPlayer p, Item item, int n) {
         for (ItemStack st : p.getInventory().items) {
             if (n <= 0) break;
             if (!st.is(item) || st.has(DataComponents.CUSTOM_DATA)) continue;
@@ -410,6 +410,10 @@ public final class Boards {
 
     /** A button on the board screen. Checked again here: the board must be near and still belong to the kingdom. */
     public static void act(ServerPlayer p, BoardAction a) {
+        if (NpcViews.isMark(a.pos())) {
+            NpcViews.act(p, a);
+            return;
+        }
         if (p.distanceToSqr(a.pos().getX() + 0.5, a.pos().getY() + 0.5, a.pos().getZ() + 0.5) > 64) return;
         BlockState st = p.serverLevel().getBlockState(a.pos());
         if (!st.is(DragonfallKingdoms.NOTICE_BOARD.get())) return;
@@ -430,11 +434,11 @@ public final class Boards {
         PacketDistributor.sendToPlayer(p, build(p, def, a.pos(), hall).view());
     }
 
-    private static void say(ServerPlayer p, Component failure) {
+    static void say(ServerPlayer p, Component failure) {
         if (failure != null) p.sendSystemMessage(failure.copy().withStyle(ChatFormatting.RED));
     }
 
-    private static ItemStack coinIcon(long n) {
+    static ItemStack coinIcon(long n) {
         Item spur = KingdomNpc.coin("numismatics:spur");
         ItemStack st = new ItemStack(spur == null ? Items.GOLD_NUGGET : spur);
         st.setCount((int) Math.max(1, Math.min(99, n)));
@@ -442,7 +446,7 @@ public final class Boards {
     }
 
     /** Builder for one entry. */
-    private static final class E {
+    static final class E {
         final String key;
         Component title, tag = Component.empty(), side = Component.empty(), primary = Component.empty(), secondary = Component.empty();
         final List<Component> lines = new ArrayList<>(), labels = new ArrayList<>();
@@ -469,7 +473,7 @@ public final class Boards {
         }
     }
 
-    private static MutableComponent t(String key, Object... args) {
+    static MutableComponent t(String key, Object... args) {
         return Component.translatable("board.dragonfall_kingdoms." + key, args);
     }
 

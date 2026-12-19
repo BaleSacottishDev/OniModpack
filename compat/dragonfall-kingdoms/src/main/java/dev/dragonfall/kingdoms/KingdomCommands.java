@@ -61,6 +61,8 @@ public final class KingdomCommands {
                                 .then(Commands.literal("ready").executes(KingdomCommands::growReady))))
                 .then(Commands.literal("refresh").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::refresh)))
+                .then(Commands.literal("npcs").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(IDS).executes(KingdomCommands::npcs)))
                 .then(Commands.literal("caravan").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("list").executes(KingdomCommands::caravanList))
                         .then(Commands.argument("a", StringArgumentType.word()).suggests(IDS).then(Commands.argument("b", StringArgumentType.word()).suggests(IDS)
@@ -623,6 +625,16 @@ public final class KingdomCommands {
         KingdomsData.State s = data.state(def.id());
         int n = NpcManager.refresh(level, data, s, def);
         c.getSource().sendSuccess(() -> Component.literal(def.id() + ": boards " + s.boards.size() + ", paved " + s.paved.size() + ", soldiers named " + n), true);
+        return 1;
+    }
+
+    /** Admin check of the town NPCs (kingdoms.60): spawns missing role NPCs of a loaded town and lists them. */
+    private static int npcs(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        KingdomDef def = def(c);
+        ServerLevel level = c.getSource().getServer().overworld();
+        KingdomsData data = KingdomsData.get(c.getSource().getServer());
+        KingdomsData.State s = data.state(def.id());
+        for (String line : NpcManager.roleReport(level, s, def)) c.getSource().sendSuccess(() -> Component.literal(line), false);
         return 1;
     }
 

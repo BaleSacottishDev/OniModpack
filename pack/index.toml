@@ -10,87 +10,143 @@ hash = "83689b2c3602b09c7a7f6281c1315933224fe8f9cafd5c2e5206a5c92f661a09"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "f13a92e2791590e9b6277ac21414d4e8c06770ba179594ae4a3dab199ebaa3cc"
+hash = "a5416f6383bf3f2bfb049f851cff0606ecfeea6fd31b48e0cabd1468170b2f31"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act1_wanderer.snbt"
-hash = "1321e92a8c6094ca393b1497eca353496dcda97e3563d09e9a9d87f20dc8e21d"
+hash = "73c596b16bde95e2cfc98d7eb40e1e430a6288449007a0ce99b666a3a2909845"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act2_wilds.snbt"
-hash = "7a6182d946c5b980a762cabefc07e9e39b592b873fa6cfe3e759bf60679f2e16"
+hash = "8b23e328c8fefdea955bbd4ff89e4f8a496cb325e2c5d16f0789c3903b5b148d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act3_depths.snbt"
-hash = "03a16c7e0db9b50f79437aaf12ed41ea8868d63238608568868a55feaa6731da"
+hash = "a3c304ff6872ccfbbd0c7bfc43909c67b24098ac3af725ae76c4a3d67a41cb00"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/act4_fire_sky.snbt"
-hash = "8de8e6c8e82d35082d7dc8a721e72176359006a41d09744995420ef8ab20eb98"
+hash = "d53e0a1b2e93cc67c39e0d6ff5b5e0f973a30ab7aa0cb5b538d30a2cff89a04f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/act5_burning.snbt"
+hash = "cc933b69fa9ca2e0d691218f46dc2b2429805352eee9a59706de21aeda4bb117"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/act6_dark.snbt"
+hash = "26908c2431f00c1d4a2ccf5ec76a618e146cf29bf4a3129275c2115a010ea1ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/armory.snbt"
-hash = "c3b08b5ce5826a2670a75528bf9f39462bf2dc99a4a45ba6180c001fdf23125a"
+hash = "49ef44754b8e924df1c37f477a0ffe11b57a35448f030e10315a54b2fcf6eec8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bloodline.snbt"
-hash = "f963d9d74efd27c8db276d7d01660c265638fe47443d0141dcccff14664ed53e"
+hash = "589fa228919d4f9d790e0548fa57fc031aea1024899b19796002aecfceb6a596"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/boss_hunt.snbt"
-hash = "32e1e2835627eb42d9063e9b35bbef8cebaf52703a2ba728046adb66b59e71d0"
+hash = "1aa535755ad6184c6d662a8bf417cce63c62441e9bd817c69a35875298f7ec3b"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/bounty_board.snbt"
-hash = "7aa25b4e6322803703a7bb66cb762d56ffe04f687d216956a21a59d51c245d77"
+file = "config/ftbquests/quests/chapters/build_army.snbt"
+hash = "7f56e573cbb98cecc9c3dc2e5d5d3ec5a420a6f46d03b34b993fa213688b118b"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era1_founding.snbt"
-hash = "a651b49934e2a5d6df0f7167273f949e790e93e521297d2313a120acae5f3a57"
+file = "config/ftbquests/quests/chapters/build_brass.snbt"
+hash = "d5aa83e97b94bc45cdc6bb175ca8b44b00634eb68600587aa0adf15f350142d5"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era2_cogs.snbt"
-hash = "87dc91fcc70012529988c5bf649869e9c112f8b15bfb468be015a109db336630"
+file = "config/ftbquests/quests/chapters/build_colony.snbt"
+hash = "b8f53cb5eb09d6ec6608f7765720e11ae87ccd1b8af6e26928bc361313dcef89"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era3_brass_arcane.snbt"
-hash = "b2b76b6b4c29393e13a7bc930905d89c63bff8c54ceb29f2f48ddeb31d95eeff"
+file = "config/ftbquests/quests/chapters/build_create.snbt"
+hash = "c44487179003e78cb5ad0f839a3150402332c0a391bb814a31aed44c3fa203bd"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era4_steam_rail.snbt"
-hash = "99e0b4329510c7ac507631a64657f25286066c9e68ac30fd9a113698e192c6d6"
+file = "config/ftbquests/quests/chapters/build_power.snbt"
+hash = "1a1d875bea6f60fc1ab01a7b5aba8773e253ee6ca79b5087fb5917abb1b759f6"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era5_sky.snbt"
-hash = "9abf2de3883eab94dc2cc3fb92a50369f9eb3653532eac812afeba3c49decb7a"
+file = "config/ftbquests/quests/chapters/build_sky.snbt"
+hash = "ae83432bc04eec8dde5c28fbeedd3f4a334f7bfc9638a3764cb3c4ba3f117274"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/build_space.snbt"
+hash = "01618fa0f9e37f6e7c670686c40c67b9998616cd2af97b38b6f56cbdc3b487d2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_dragons.snbt"
-hash = "ebd396cf5e07a108492f2c939c8acb94c2c459546453d0093e8c31f5550d64e6"
+hash = "dcfc1d1994bc52a9ba84f13ffdd3b7b25924660f905386a98e24e64870f13351"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era7_electric.snbt"
-hash = "c5e0bab066528dd1f1e9dc241a6835fed62fffcf7f2d6dccc3f2a8886e8541dd"
+file = "config/ftbquests/quests/chapters/explore_overworld.snbt"
+hash = "fe810ba7de86a99afc45f4abdd6ace2de3a19267a91286d9307d92f90eae579e"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/era8_space.snbt"
-hash = "2ab1381f04a7582b4f0014baf3b45e245f908e853798ab88344f302e0862e3c0"
+file = "config/ftbquests/quests/chapters/explore_worlds.snbt"
+hash = "9a4c47dbcb6137a6445cb4b85f915d76da628a5e9b1c61944bb4e63b02829f23"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/factions.snbt"
-hash = "b11905a94239443702641a9ea096b73600dd5dfd7871c92f933a6a4425c467f0"
+hash = "3d8b813a5297414d63950293f87eb57a02830e6ee16a564c515fe900541dc70a"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/market.snbt"
-hash = "615a5457df55fffe91dec2b87f297a742972acd0f4c785004e139a420f540523"
+file = "config/ftbquests/quests/chapters/food_farming.snbt"
+hash = "340cc328c6ffa9ee73631a1a3ec012f546fe8eb9babd4bd5315e9c4c137e7e06"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/gear_loot.snbt"
+hash = "1190929d04e7d55c9154ccac4f4acb795db97a75ea0ed43c477d30d6d0f1fe54"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/hunt_beasts.snbt"
+hash = "74aa0cdb572a09852013232e09560c0a5428f946ecf26b2680ca381fbbd128e0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/hunt_night.snbt"
+hash = "792203241df9b36e535b902b508417462115fb73d4009ccb45cc6ca56141d82f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/hunt_worlds.snbt"
+hash = "8b7b709660ce64c1e17fab5ef825e8ffd380e41a480dea44f1056edbdea68eba"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/magic_spells.snbt"
+hash = "0d8a11b5dc659297773c5ea1ee6aff5efa8812a8fdcd96a53fba111b18ec5405"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/realms.snbt"
-hash = "5b81e906bae8881063774da7f006fe178f84cba71301d321af38f74f773b7632"
+hash = "0fef0cec25c3c111dc196e0758292bd089adcbf898bbd3ee4c9b6ed42c7c6a2f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ruins_arise.snbt"
+hash = "da61e5267da89789846ab2f7226bdd4503fb76599d50b9a8cbaa43f6bfd13b40"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ruins_lairs.snbt"
+hash = "b8a6ed5554319b48510cef7c7c7766c79e55c1f732143c58645d7e43f78388b4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ruins_roads.snbt"
+hash = "2c0e1c1321c2f186db009a3cc8f28e0ab86326ff1f37bf3b4495f01b5766442d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/start_here.snbt"
+hash = "eaed1df7249b94d8dfd69ec2400e281c786752c10b001ee2c1749d4e4d525da2"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "27fed1111b294cca8cc80f104c553c9f65c5bfc42cc305bf792c4058825a231c"
+hash = "f29eaba84e726d070c38de06348da70053a078a25f08d06ca37942346c4abcce"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "291d70270ada8c5fb24acd5ef7eb21bda071f241fb6d81b3a8cfed2fb40a5c68"
+
+[[files]]
+file = "config/ftbquests/quests/lang/th_th.snbt"
+hash = "cf8b0e8a1e9ac573e7757ad6dbf13e8498338500e427d63799112dc256a71c36"
 
 [[files]]
 file = "config/graveyard/graveyard.json5"
@@ -118,7 +174,7 @@ hash = "6f09de515d914114c7f3243d4b4de2923b1e5fa676614b49da85a448dad7df07"
 
 [[files]]
 file = "kubejs/client_scripts/dragonfall_acts.js"
-hash = "d64c0c205e6c81bf2f10f22366bbbe35e0822d2cdec25dc0ce70a16cb52148ce"
+hash = "acb2370dc6de97e6f6852435862f84888a6d8c02be49f620769db86461590559"
 
 [[files]]
 file = "kubejs/client_scripts/dragonfall_hud.js"
@@ -298,19 +354,15 @@ hash = "9688df0fd527aae263d7cafb80b50983016b34cf6481c92be96d4680692c1d3c"
 
 [[files]]
 file = "kubejs/data/dragonfall/function/blessing_point_1.mcfunction"
-hash = "3ecda0f1b24f0d472807b2675d3aa04651fbcbe253b2150f45e8bd8d8ccce8d3"
+hash = "556221a10c7e80f3a84bad12fca89f80ac54f37430f9e7fdbfa86a4d208bf7c8"
 
 [[files]]
 file = "kubejs/data/dragonfall/function/blessing_point_2.mcfunction"
-hash = "fd4e7b5d38f457ddd523965cde30c9908c6acbb9c888e98867a18e865c7e5d0a"
+hash = "bdf158e62d330d8bd6eb783472775cf598f1d6f9b732c042a7e56f394c7efba5"
 
 [[files]]
 file = "kubejs/data/dragonfall/function/blessing_point_3.mcfunction"
-hash = "97039810a733cf057731c67b41641c68a6932d08c2535780c46a72d850c0519c"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origin_layers/blessing.json"
-hash = "ce506f814733ca71a9b2e9a7f5bd07264d580b26d8e2f7aa37194878f552e0ad"
+hash = "cb6ef2c5c79c69da1e5e6f83a7c0baa7b27401c9e4baca5ea92dd3d989094c2a"
 
 [[files]]
 file = "kubejs/data/dragonfall/origins/origin_layers/class.json"
@@ -319,46 +371,6 @@ hash = "448851ff6f4f3dd3e51d764ac31d63610a5f15d18b1e2e8f4486e3cecc967132"
 [[files]]
 file = "kubejs/data/dragonfall/origins/origin_layers/origin.json"
 hash = "69bbacd2e4d3476924a022c547ee5daa99772aa529f55baf947d8a3b9d9d1611"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_arcana.json"
-hash = "f9132f1b3d422fb3f477c7ce7ffe4dc0e279e1bad2cf6d3773d3995d0f599bc7"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_blade.json"
-hash = "304a4b43374bd51bb5688137c1db8066521dc6df57385a44429109a16b6c16e5"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_bulwark.json"
-hash = "ae1b328314b7e248891913d34540d64cf276e216bfd874452f0726cafdb60fb6"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_command.json"
-hash = "9d88d37d219e649ef298c2cad9062237dc47e21caa28f88bcd43ca42de0306d1"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_forge.json"
-hash = "b2a13e443f4f963ab200b9663ea3bda39606e8f7d9a9213a116a3b027a9e4ce0"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_fortune.json"
-hash = "73fc2b7e004ff309cc02e0b724bc150648e5c1392c6e3ae1c1e86efcb55e9021"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_harvest.json"
-hash = "cb973a95ea535d72f572256894afbe2c61a523f08128d30920f793ea1c81e8ae"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_hunt.json"
-hash = "cac9563d245c627ffd52923c4e2fa691f1cf50849347859c36a2bc37282297da"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_light.json"
-hash = "3575f52790a8a67fc19f74b130419d96abd8030dc3bcd4ec60b71f5dcfc6ff47"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/origins/blessing_shadow.json"
-hash = "afb9a01a699fa9fb3cf6bbc0e8de2d54161ec939ce97b618341ff3ca1d609e56"
 
 [[files]]
 file = "kubejs/data/dragonfall/origins/origins/class_farmer.json"
@@ -373,360 +385,348 @@ file = "kubejs/data/dragonfall/origins/origins/vampire_hunter.json"
 hash = "44a93a16e9fe7e94e36f21a7117da9cca5c964c9518913d33957f0842cef7c2d"
 
 [[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_arcana_kit_1.json"
-hash = "fdd870662c528c505ce896c0ea3bf8c87354819928575070dc7cecbfe646f1e7"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_arcana_kit_2.json"
-hash = "97d86aa01b3173850b665504afdebeacf2ba2ed030e1944aa9e99a022e2eb93b"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_arcana_kit_3.json"
-hash = "4a28b6933a7fa0cd805ab5ddca3659d2c67001a509d6c56cb8a7fef194c2fbdd"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_arcana_kit_4.json"
-hash = "6760aa5a7717c9acd9bd06b7b85b9ecc8c25b278e2b0a8aa001a2b3bfc8a3328"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_blade_kit_1.json"
-hash = "4f1f9358b24c64f29acdc1b663db09a704fb0f2b890e0d3093ebd37c3831e87e"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_blade_kit_2.json"
-hash = "ca15da03cb7d22763ae7938bb3518cf150c984618c33f365fec5b7fc96a39391"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_bulwark_kit_1.json"
-hash = "dce1e4ad1b9c623ee776eb36047e3c686739f79918fdacf725deb3e295f26e8f"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_bulwark_kit_2.json"
-hash = "33ab970b6edd47aa2cbc9998483c183a6b202eebbad1de097a76f1ee00cdc828"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_bulwark_kit_3.json"
-hash = "acda9704b00bfe5821255a8f3cd63f8465a587a593b6d4e925553a6a87d1f84b"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_bulwark_kit_4.json"
-hash = "b134a75bc4b86f25598c197cb274ac2fa59774bc616f017e3552d8242603a9c0"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_command_kit_1.json"
-hash = "a8d3a0cdf00f973e9893f76aebab5448e73d069afec7f587230efd14ae5ffd9c"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_command_kit_2.json"
-hash = "149c170ccacfcb5ff7b162f02f506b0bf670a712880678a44376e76a06fda05c"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_command_kit_3.json"
-hash = "433c56d3347455f076662b5c12321f62fd060140d7b2eb19bc129f17795bc53d"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_command_kit_4.json"
-hash = "c46810f7909cb2fb6880c0a01ccfab0fec58814163a3593c5f6f73600f792ff9"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_forge_kit_1.json"
-hash = "75de24f7abbea6b7d54880810b09840e5ceb355aed825e21f9fb604ae2ee7c46"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_forge_kit_2.json"
-hash = "f5fefd5870681b41409b61d657b860be7b977bd919460c65df69199f12c7421b"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_forge_kit_3.json"
-hash = "5fde9e96a59b950f93fec3df340de9ea4758927f3f075fd1c76a59ff42b71ff3"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_forge_kit_4.json"
-hash = "948a4b84bfff0d27bfdbab53d2d8bbd6aa72214bb7858a424289d548e3de1e5c"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_fortune_kit_1.json"
-hash = "39c015f81be119fefb4f152bd20e939f38d9a2cbd1fa827fd0e426f6d9affd75"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_fortune_kit_2.json"
-hash = "35e785336e91239c8740067eb878f98e430c700bf33f5a35784cd0356af64b26"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_fortune_kit_3.json"
-hash = "217128708fdb8b32d99a734cde4e2ae364035f59e6e3313814efe7856be488c3"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_fortune_kit_4.json"
-hash = "b8ca53bf923e2ddb50781a968e29679b55e4de2c8b32f5372ef9e931a23a3fbb"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_harvest_kit_1.json"
-hash = "540fbcea380977573a357fc814abdad12bf464d4696739a6e0b2b9d707ca2b34"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_harvest_kit_2.json"
-hash = "a362b6e3d19ac3627230077f4e53521682551ffccefa368321d4e884f553e1be"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_harvest_kit_3.json"
-hash = "305cb170c300457272df062fc3a88a26689aca4fa9add529ae4cd5fe36f748f1"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_harvest_kit_4.json"
-hash = "cd8fa70489fb8be7004fd0bc017c47dff371fb129e94ddcdf2891d6fb6d3e3d3"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_harvest_kit_5.json"
-hash = "d5dad49059c434a029a974283f5bd109ce89634639c71da922439fe4de0c016b"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_hunt_kit_1.json"
-hash = "521256ad12e40467381693bd1df3663c87e1c4c1c0114daef66ef10a151e67cd"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_hunt_kit_2.json"
-hash = "dc354b016fe8e9c751f367607ce9ba9578cffaba3a2fa7d8947129163606f360"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_hunt_kit_3.json"
-hash = "9c388b48f8da60f8cb65f3a38c31126de573345e4b419ef0dd0dea79772ddc95"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_hunt_kit_4.json"
-hash = "57d4cc3fb2b2c394645ea5ffa76951c5bcc6ee69c1b994594a3d6b0b0ad5915f"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_light_kit_1.json"
-hash = "a88ced6b24b8b067c628f5e0a7466e4fd3300534ca5277a85e31eefb61d456d1"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_light_kit_2.json"
-hash = "73184946a6910473d24cd7ccfff06bb83a824121bb3dd7783ca5bff94381910c"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_light_kit_3.json"
-hash = "b82dc7d4e2435f398824d7eed7cfaad717bc8a2f24ce31823ac65d8665ff1e24"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_light_kit_4.json"
-hash = "7ba283c34eb11f801f6a9955301e45dad506b0709f7abee5c8b0daf6af17fe67"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_shadow_kit_1.json"
-hash = "4f5d891d81f49923bbad0c1454c21d9ca138d5a3138f4a464ec159a3aa06c17b"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_shadow_kit_2.json"
-hash = "768b553fba04a7094182d00196e51f8ccc72bc40ed8e7e4bfe6f7591b311d4d7"
-
-[[files]]
-file = "kubejs/data/dragonfall/origins/powers/blessing_shadow_kit_3.json"
-hash = "6a2dc7bbd0c65dbcf27d9c9e767a2297b24c31229228ee0b68f08f15fd79bc89"
-
-[[files]]
-file = "kubejs/data/dragonfall/puffish_skills/categories/arcana/category.json"
-hash = "399e84277b7cd200b34b07137c66a46d8f0287ce1fa2dfde23204629019f90f4"
-
-[[files]]
-file = "kubejs/data/dragonfall/puffish_skills/categories/arcana/connections.json"
-hash = "9650dd3a8baca222f6772ec1df97b9656f86f749f8ec36063b1ffa206f8ca1e8"
-
-[[files]]
-file = "kubejs/data/dragonfall/puffish_skills/categories/arcana/definitions.json"
-hash = "712c2b9fd2e8852d4650441b7eb56b589f1415947f7108f4108ef37cf2d92daa"
-
-[[files]]
-file = "kubejs/data/dragonfall/puffish_skills/categories/arcana/experience.json"
-hash = "91f1f636e13e659bdb7dcd9049bdd425a242044384be3db9f0776a1e8ca89047"
-
-[[files]]
-file = "kubejs/data/dragonfall/puffish_skills/categories/arcana/skills.json"
-hash = "9a229dc5089cc25fabb1ce03d0eb3eb2f48425ded4646ad7b770003b4773b0e0"
-
-[[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/blade/category.json"
-hash = "4e7c83a12f26b16172410cb3f1fe3159c01fe78d73206bf1bf497a8db28a160f"
+hash = "4c3d1c26e6131febe7c79c8bfff36c97911727d73a4be84dd0d51836401f4ed3"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/blade/connections.json"
-hash = "cabd08d378af1a4aee015daa7e3c0c5767e4c6b996bf10afe2c4587568caa076"
+hash = "11e194a24ccd9a8f9c151a69a71a3eb2f56158852157fad1d369a6607711c203"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/blade/definitions.json"
-hash = "d6c34ae776b511fb608fadbc58b7e49cf3f42a3eb5d10095c12239f7b4a2576a"
+hash = "e12b2efb2bae042e4c72a5be44b0a7cea463543a038a9ef671e36385b2452b96"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/blade/experience.json"
-hash = "bb97a782bb32b199cee6d94fdbea9d613ab6be338fdcc3add35a52d81331dfbf"
+hash = "b146d1c97df9d66f7d6c0b17efd1752e24d68d615f716ec6729392b4b41efc15"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/blade/skills.json"
-hash = "0a4435662098ca51daab84d6fbb240384684a6dacdd59e9aa01e3a5d9f9fc082"
+hash = "3b3d336e297c0270a432c7933ef623ea454288136cbb29b8508748e1ab8d32e2"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/bulwark/category.json"
-hash = "8090fd402f179c06786667f50c67140bea9e134b50244fd10f007a3df1e1ca48"
+hash = "20b1dc01971d1cee346b58c3cf52de8e37e7637ad2b29ee528830ee105a853ea"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/bulwark/connections.json"
-hash = "75657da1acdce2e49eb272ebf0bac5015af39d50530152fb9b239d084c9ed104"
+hash = "c175fd83fe55cd2779e4ae2e73b7da155f65f3cfebb07795892f817d9de3b10e"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/bulwark/definitions.json"
-hash = "c8f4127b6ea96e6d087bd0f0673a95b9ce13117f1838181fe7eb1ddeb09a6188"
+hash = "2ab14d8b535e76b14b240c95f9485b121d1ae1d1d40174594fd874b6d945c0f5"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/bulwark/experience.json"
-hash = "30ba4e892cfdf89f9068af1a59e185064a11fc19de9d59e1ae255db2eb91593d"
+hash = "3445229b0355b61e0d20c35ca6f8d433f2f1e9cbf80e25ac53298c75a71bb9b4"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/bulwark/skills.json"
-hash = "5f1ebf8b640f73ba0d9c902551c975bed5ce8d4033748e103b32d32b2bce558b"
+hash = "7d72a385208364738df2bb4d3d720ead17f6f23708e8c5ed07f21341d31a7590"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/command/category.json"
-hash = "814fae231b7687719684992fd1b9f55892b42d33510b7a52a9b15776d096b324"
+hash = "250101c6130734921b849530f946ec7ed0d620c5d296e10ddc761ba5b6ce7d60"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/command/connections.json"
-hash = "3d8899eacc23ce0733ec929fd14179fb1975b954e15b6a3aac0a028268b3d073"
+hash = "9069df90bab758f388075b488e8c07c13aa6e9a8cbfe7d3771cbf92b40fe5278"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/command/definitions.json"
-hash = "577f14603e335f0c27573702cb04a584d315477139f81b96fa5a3b4ee9de1020"
+hash = "80c6e93e5be547c2237b4bc557187e6143a26c597ee6b1f7fab0fd052817b016"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/command/experience.json"
-hash = "b41f60afe1514f780b407f7e635b76c5db7dfecebafa529720576b35361b1f0e"
+hash = "9be356b3485afe9eb329b7cf4630e2b3089cab459f71fccc6eef576e6ff52d18"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/command/skills.json"
-hash = "eed2280fb359379c313cc8c879ae14a822868615cc51d458db82bd2946f9024d"
+hash = "727a19f045291f5c01f0d2809d5b01d8f7aec3c0fbdb272dcac895d3e17d01fd"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/forge/category.json"
-hash = "7e2962701c180d21e4a3b15c2b42797fe00594fa43b73088ac044685d5286d21"
+hash = "fa7ee84d1771e84410f524caef7c43f4d6282a994e94ef76087760c92e337ce1"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/forge/connections.json"
-hash = "4f3342c41053a1bd9d3d950b1eea18c35caff032f82443a25754504293c19eed"
+hash = "74f9e578d0a27ae3c3e1295a1b8a3330855e3c3ea15eeae81e59ee1cafa3d3c6"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/forge/definitions.json"
-hash = "beae8c96a8518811754eb14fb8afa74b551ce2218bbc89f30a9d5e93225f3d23"
+hash = "940887b2a116030174fc414e2db1ac116da76f331c94e31f20c1c9431ae1af54"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/forge/experience.json"
-hash = "e54c5bbe186a5132a0e0df019be3db0600024adf0ef7b1b150c3455e4d680482"
+hash = "087395a4145c14d832a9eb18d99b556e8a4a8823dd35caa134e89ea190ca771b"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/forge/skills.json"
-hash = "252b42531b7c03f8a9b339c8e4f2f584a4820db49a50a3f3f03e17adbff2c883"
+hash = "a12cfb6d24cfe5ba1fe126ac2df51ee57b845f062beaeb89f84bec642bde2877"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/fortune/category.json"
-hash = "849c23d95656695667ccdf4046c8b4867b506ad00d86ba43bb1e94e37166a954"
+hash = "09257cd59675d19d10799d0b05d38a034626e344b2950447c2ca372c98d1f9a4"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/fortune/connections.json"
-hash = "99c287cbd6b0ed16096a33f3176a1dd795be3f9ba5b57c978c67f8aaf13dd96f"
+hash = "4550b67c6e8d91abba7e2d0a573721fd026be9204da1792978d1d39581d6ee21"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/fortune/definitions.json"
-hash = "e3aeebca8a1d8438b9d714dbdf462fd3290b10ca1c8741ac4164508dc4729306"
+hash = "f2d313d1a3d4af0f4a4a6740d1db65114cb5ca0d32c2c32019c1875eec2381d2"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/fortune/experience.json"
-hash = "db1ceb1be4d7ebdd9cd8ed26569f27c2f36997db0c12cacf46453b6b8370fa7b"
+hash = "da37592c074eb463efec348bc5c9918c9eda5053e2ee97f59daa3ed5ce957bfd"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/fortune/skills.json"
-hash = "f69f18255705353d3aa3058b77315b7eb822bee806f5a3b10dd5d8b10d065bd5"
+hash = "8fb7a8d2370efbd30f274c587c9b8cf5e662d0a6aae60d7c962bb6eb77a0329c"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/harvest/category.json"
-hash = "458406ea998429fd5b33d73c01490212133b060cc6d59d115640f1dea4e698ff"
+hash = "cc3e63affbecca985e55df6950b6d992c88d42e2d1fb816048decb9136167cd6"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/harvest/connections.json"
-hash = "834ac00c9db18ba3867be5cf864d0d3262a5ac632a43735af2ac2dc77db45d5a"
+hash = "d27a4c8ebb9c4bd800940ded0fe4e6552ee47e91a21200e51de1311356664aa9"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/harvest/definitions.json"
-hash = "1ff4aaac27b87df1ec7532a52c5f135f13eceb3cdb855a90ac8c658120a5ffc5"
+hash = "b4a800c0b59561928039a7a05b620ba9756b8d81c94b536b171853cedeca324f"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/harvest/experience.json"
-hash = "f0e764026b5370ecd1f0b5623f77bdb3422b9ca6dbdbfa54b1af66be9627ffa6"
+hash = "b7a8ba4138eb8afe467ae98e32786cfadfbbe999fa5179e2f421b3865357488c"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/harvest/skills.json"
-hash = "0ea88696fd06dd12099fae1e7e2dbe0f86cd5d482faa33211c7b91c59a62f4a0"
+hash = "720a51a2a032bdda22f50c78b728b9b0c834de5a6e814252e8ecdb8b0a31791f"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/hunt/category.json"
-hash = "989fdd8b4620cc1dda3b1499079f8de35c2697da688fdff42511b9d7d12ced10"
+hash = "9a1ee08a058a25d84e41e0431bc25c04d88fb8d1a330959e2d48428d60df7070"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/hunt/connections.json"
-hash = "dd39d9ad519f5f0212855c1109929b912dde938cce9927b73a1b819a9db95d0f"
+hash = "30568fac53aae8ea29c08603ae81df16ed1ca9ab29b41b5a8c5d2cc3494a3ac9"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/hunt/definitions.json"
-hash = "608954fc77845bb861c152d3ea6226d02537c5f77f7637019219db24ebd9c1eb"
+hash = "7b526cc28897e9ddeb538e43709f14d8f3265efb1bdac7e57a53fe1fa2294303"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/hunt/experience.json"
-hash = "f3a21775c14d666ab1658138cebfc513a9abec9bfef858cd0a58eb5333f18bc2"
+hash = "3327b43e8de7b96e81e77eb457a65ba9fa776cbac3ba0956a7825d4bca8ac4d8"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/hunt/skills.json"
-hash = "40172d227c57957f6ff7055032400f3165c5cef0aa67886b435b5c10104896d8"
+hash = "a1eecd752ebdcede19681d64959910598de1b7676e131b66500f5c339b0b07d8"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/light/category.json"
-hash = "16a3f25a62b5c68ff5938d8e99f7fd61b51d9088d8b4a8fb48407a0d03a2d22d"
+hash = "3091d046bcfce8dec256ca376394466d55405e2a4684b34f520f42cb389ada56"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/light/connections.json"
-hash = "6dcd7f7efcebd2b23322e31a5dc33ea049b0cfdc8f7ca743cc16a9cefc17366d"
+hash = "a650798634282b1152b32770ed955d18ea5f39b83617b6d7f06518fc550a8075"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/light/definitions.json"
-hash = "fa160a4fea844de5a38cf42999dbe5c31cd203ae778a40bb365341e5cf127f21"
+hash = "f1540bb715c92a5d2165a6f869f803cd9921c40d2f4abda4d5f9b4554c7d305e"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/light/experience.json"
-hash = "941ea7b7c2e600f3e0ffe07b33ff28bcad6a2ca1166c4a7670fefbb50c464165"
+hash = "aa684934828d4df066804cc55da3b9107fb55cf99bfb1ad8af6b3210fc1877b0"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/light/skills.json"
-hash = "6643eabbf41b23cfd4ff0ee6993f7fa020d49e9f1a2d08057ed8baa603e99fe5"
+hash = "617c96b3c1be65ecf41c9daae45d51cc4d42f9f9656aad77c646049dee031adf"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/category.json"
+hash = "9039aafd48c03f880504bff4f6be1ab498c2529c63e0baf0e3da9776b0574b13"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/connections.json"
+hash = "e87e2003046eeddd9f9e15ba593c65606105482eafef2c17ab9b6accfb4bdf4b"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/definitions.json"
+hash = "ba3961f9ecac484ef9e7e84d9d5335a725a0d0ef89429202c614f98ed10c50d6"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/skills.json"
+hash = "d985090709f6da34d879690f88b1ad3f82ef753fdd614a40cb4749868a9d5046"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/category.json"
+hash = "bf020e08197b5794385bacd00312ae648b776103433f346260108d85c744565c"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/connections.json"
+hash = "54e627bf2259f11e482ed0ab60f849056b2afef35fe0c6cebd299a9ca7b48a61"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/definitions.json"
+hash = "7d2488b2c116894ad5720f9abf83288b22f2a9626f94c5a76c0453e7c99b4bcb"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/skills.json"
+hash = "5b591da108d52a663e7f2af81edd4022c16630badcae6bbe79004416b079d754"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/category.json"
+hash = "a17b1a63c7d85f44722f0ff0a7aa8f68da2f58324a2c1563e66bc4d641b3617d"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/connections.json"
+hash = "0fed223c04d1bb5e25dab1429cbd9023ae35a2cb819fa0763196c324262aa587"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/definitions.json"
+hash = "fa56406e53d6493693bd690cc7104b286b1c9bf8ba3e6537b54f54591450e3a7"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/skills.json"
+hash = "cfa3d539545c2e30785e8b7511133d20c2991caa30a5e514b348df2138bd80c9"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/category.json"
+hash = "7715fda2d4467f2566ae00ce17dceea1e20eb9ef8f3ed17f1a3615da78098cdd"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/connections.json"
+hash = "746b8c826762113c87853bf467ba1185f18f3e0fe910063add149791d67cc842"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/definitions.json"
+hash = "db578f3c83eb1eb911c25dbeeef535e3029d3a8c386d15fb6c79ae4885bc2298"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/skills.json"
+hash = "73c521d4305501517aeb75f8f1ef96e59ca7dfece4d4270bf32c10ceac531983"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/category.json"
+hash = "cdb85b6b6c6f71cdc077bbfd3ca96336bc82cfd29337ff3da1d884c3906b41ce"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/connections.json"
+hash = "14c070ffba3589c0a1514be4c21ddd68d27386bafa14092df82a60b5607db5b4"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/definitions.json"
+hash = "ee55b1cc549301195bb4e352a495ca11b89dd6370243278e7738ed92775ba33a"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/skills.json"
+hash = "5190b90d1c323fdd0cc9d4b4c6a25d688e930e5e5c97609aec595b7eef496a8c"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/category.json"
+hash = "418e628ed9f3004240ba411bb325f0340158bcf08ab60a01755c6e94c5f81f52"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/connections.json"
+hash = "0c22ec07f82ed85709764975cae26d5b1aa451347a54a5c70548b49382c06905"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/definitions.json"
+hash = "5591d6f1f1a8636ee84906f6de8ac6b7aa4e26307ce4c6c2334555ed698689dd"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/skills.json"
+hash = "c9d87b5c5d3b67a13856f3b29a06860385d3c655bcdd7bb72db09a679e8da459"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/category.json"
+hash = "e91dd527e7b21d00efd3d895f7b6b84e8bd5d7c700332d1efb796d070d8dc87c"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/connections.json"
+hash = "72eaf179053cede3b7a9db6915cfea29d36fa4a970921dd3830da1b0d1e96b0f"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/definitions.json"
+hash = "d5263965774a79c2a7ef07f9024c450b9b98a1c2751b333421d79581481e5f8b"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/experience.json"
+hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/skills.json"
+hash = "9949cbcc52fce040d25b7ef4efe99f259790aa03dd3949477f4494ab7cfdaaa1"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/shadow/category.json"
-hash = "83ae65f5b49c9ec3c0d0b220714c58a63e112271650659a0311ba5df401df26b"
+hash = "a54df1f910b42fac7b32a19b10a4fab5bc1e4dc5b28026fbc5266d67323d0e55"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/shadow/connections.json"
-hash = "12e8a2efa554291f0a52c4b3fe7c42bf4a68129d87e69e90c7374a25503ad4fd"
+hash = "311f818814a681d5d305080771755ed37099cede375e5f743c8afb1977c14080"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/shadow/definitions.json"
-hash = "18e59195647e247aa9b764d58a4dbe12f1ac5b4831e7eeb8a53c2b13e82bcae4"
+hash = "f8ea5108e9e32bb4386ac8aa4e9024233f48635b08826a0eab05acfc63cfd0c7"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/shadow/experience.json"
-hash = "8719038f6c2c5b29f469a6866991d82d36cf01017f77d9469229ccb8de59936f"
+hash = "5cbf2811c5ae0f013675ce06967dfeb05f43bd30a0e4cc4f37ea34cdf2751b07"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/shadow/skills.json"
-hash = "02146cb11560ed619853cd3a8677d2a9cfe38a47540d0745770c6ec5d1d1bf00"
+hash = "b3181e2d5371ae58970098a3e86048cb7d614c467f6db340a54463c27cf96c6e"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/category.json"
+hash = "5d9419e693b6f7ae14d3f803b3f46a0fa78b126fd26154c3b3b7dc051541e199"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/connections.json"
+hash = "79c32d4e01e1e96314cd43504caf6b5d73d4b3b17cc5e160b99135b94064a304"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/definitions.json"
+hash = "9eae8f602fae0923168119121c2e6f07f44ffb87935369c45a6e2fc43c54c82d"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/experience.json"
+hash = "6ca2fc86290af1d12f222dc70263c473d55f0cd115602e14884e7954745d67bd"
+
+[[files]]
+file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/skills.json"
+hash = "09b12ad069ac3d2bcd48fd10643bd260405ba90571d69a014312fd7feabc7348"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/config.json"
-hash = "839ecc6839979c9bde780375a875572ca8eed0353b6b12ae1db0d813bbf0b8fc"
+hash = "ec780a078c8ffd49915f4144f77584e0300dc59233652c731693e88903b057d4"
 
 [[files]]
 file = "kubejs/data/dragonfall/tags/damage_type/light_spell.json"
@@ -734,7 +734,7 @@ hash = "139c86db76cd4bb0cfb1a6cdefff68e3082982537239eb0a85c9d3f33d6a271d"
 
 [[files]]
 file = "kubejs/data/dragonfall/tags/damage_type/spell.json"
-hash = "c7463301daad29ca82f490cdfdffa2316dfaf7a8cff8597da59a6135ba09313e"
+hash = "0f4b9954e396723d5c255942fac6e51e8a66fc64dd8bec86896844d686b8bc27"
 
 [[files]]
 file = "kubejs/data/dragonfall/tags/worldgen/biome/spawns/bones.json"
@@ -1074,27 +1074,31 @@ hash = "5397d8a9473adb78ea89305b86216c49bc588c9ef5463aa5b37b67eb15d57864"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessing_data.js"
-hash = "8f7f83db706f88a6eb6741bc74f22b5465eeaefc3d2478d41a3f03bb868a14d5"
+hash = "007d96f1743f01fcdf44834fbb467789609f6c0234c0ad1f300baf801e9135ef"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "eb2eee5951df3bf8c962f942285671c82d11fd0e3cf3126f0bb65e1ddfb29bb2"
+hash = "796708fb7b0a06fcdf89d133a99e056634fe0c348fd06d03d0037b1e23887048"
+
+[[files]]
+file = "kubejs/server_scripts/dragonfall_boss_data.js"
+hash = "98db2bafed5a0b6fe20124dea3929a029101fd192d24d51565c4428d9f3715e2"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_scaling.js"
-hash = "0fedb4a3c758c7c7578bc6fccc7675c92f85a0b70af54c3c65f98454de71c5a4"
+hash = "2e5af2729b532c85e9412f7c0c5f82009405b728b8c654ff91d3e3181edbd5bf"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_coins.js"
-hash = "dd2d6e52eb680232b5622107f1855ab69d15045659f2030efe383fa83574ad32"
+hash = "756f1134b1b7b1f8db6dfe24ea10d709693a890dc80dff09ce23cbfb50be90af"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_dimension_lock.js"
-hash = "ff54cd1c66c55401c335c990e7fc2ff5d5d8755b2a4862e992cead0775dea23a"
+hash = "593758d76e271a643333d1e2047df7b24f4b8c30a171f9ead264760cd81caf71"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_enchant_fx.js"
-hash = "73e499ef0cd30d643b5f6b5cd7e08b40c4a2a150b13165054918bb0ffe65de8a"
+hash = "5e76655e542d13fa7a1528ec72dc77421f035d4110f83a4419ec7425707f0c6e"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_food_temperature_check.js"
@@ -1118,11 +1122,11 @@ hash = "ba98844fbf3ad600a7a19be1cbf718c4856cb685e4740d2cc95fca2ffdc6a661"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_recruits_patrols.js"
-hash = "57109b7f0a8956cce46271d71e4817c10c9d1fcb069ce053498daa3e6c57e5c2"
+hash = "d1d60237e3a7999753db5f4fa69b1d9a8f2af53706500d3af660d8b808f62d65"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_selfcheck.js"
-hash = "c7cded8a1441a895dea132c0f793d7bbd9b82b4e2999d8c9a88bcfc75e18ce46"
+hash = "6879868d8d374c49c2acb98dab3bb0f8960b39aa517b6a525b1333a2e191758e"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_starter_orb.js"
@@ -1672,15 +1676,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "449f29a2175c62d11cee8998ab57faa5a929a627fe034f1058b43f37072362d8"
+hash = "b878616cc2243e2e1ecf099e41a234aace9194fbf6eee05e7a90008a9e216618"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "4c485172f888d07c44d78b4a9a5f70d56eb47b316d982924adb717951f00f52a"
+hash = "5cafeff2aad2826fd3f1de0339ad0acd5842ca375015920642cf3ee07cb3eb78"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "502b4d1f98c4744ee247c9deaf363c1212035f66c3595858ebbe3c771253e8ee"
+hash = "7d068d582d6dc02bbacc30991424a1665c005748c0a30e5e26ddb8235ff4ee1f"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
