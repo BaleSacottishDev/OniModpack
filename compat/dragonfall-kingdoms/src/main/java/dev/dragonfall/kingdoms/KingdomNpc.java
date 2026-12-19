@@ -97,6 +97,7 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
 
     public String kingdom() { return entityData.get(KINGDOM); }
     public String skin() { return entityData.get(SKIN); }
+    public void setSkin(String skin) { entityData.set(SKIN, skin); }
     public int role() { return entityData.get(ROLE); }
     public boolean female() { return skin().contains("female"); }
 

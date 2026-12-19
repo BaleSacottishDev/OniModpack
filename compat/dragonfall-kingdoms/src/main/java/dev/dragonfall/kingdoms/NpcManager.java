@@ -73,7 +73,13 @@ public final class NpcManager {
             spawnFolk(level, def, s, r, rnd);
             specials++;
         }
-        for (KingdomNpc n : folk) if (n.role() != TownRole.TOWNSFOLK.id) nameRole(n, def);
+        for (KingdomNpc n : folk) {
+            if (n.role() == TownRole.TOWNSFOLK.id) continue;
+            nameRole(n, def);
+            if (n.role() == TownRole.LORD.id && n.skin().contains("female")) n.setSkin(n.skin().replace("female", "male"));
+            offRoof(level, s, n, home(s, TownRole.of(n.role())), rnd);
+        }
+        for (Mob m : soldiers) if (m.getTarget() == null && m instanceof PathfinderMob pm) offRoof(level, s, pm, null, rnd);
         long townsfolk = folk.stream().filter(n -> n.role() == TownRole.TOWNSFOLK.id).count();
         for (int i = 0; i < folkBatch && townsfolk + i < folkCap; i++) {
             spawnFolk(level, def, s, TownRole.TOWNSFOLK, rnd);
@@ -115,6 +121,7 @@ public final class NpcManager {
             }
             if (!loaded(level, base)) continue;
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
+            if (i < 9 && !street(s, top)) continue; // not on a roof (kingdoms.63), unless nothing else is found
             if (!level.getFluidState(top.below()).isEmpty() || !level.getFluidState(top).isEmpty()) continue;
             return top;
         }
@@ -123,13 +130,26 @@ public final class NpcManager {
 
     private static final int MERCHANT_RADIUS = 8;
 
-    private static BlockPos spotNear(ServerLevel level, BlockPos c, RandomSource rnd) {
-        // ground level near the building first (not its roof), then anything dry
-        for (int i = 0; i < 16; i++) {
-            BlockPos base = c.offset(rnd.nextInt(17) - 8, 0, rnd.nextInt(17) - 8);
+    /** The y a person stands at on the town's levelled ground, or MIN_VALUE when the town has no levelled ground yet. */
+    static int standY(KingdomsData.State s) {
+        return s.flatY != Integer.MIN_VALUE ? s.flatY + 1 : Integer.MIN_VALUE;
+    }
+
+    /** False for a heightmap top that is a roof (well above the town's levelled ground). */
+    private static boolean street(KingdomsData.State s, BlockPos top) {
+        int y = standY(s);
+        return y == Integer.MIN_VALUE || top.getY() <= y + 2;
+    }
+
+    private static BlockPos spotNear(ServerLevel level, KingdomsData.State s, BlockPos c, RandomSource rnd) {
+        // the street around the building first (not its roof), then anything dry
+        int ground = standY(s) != Integer.MIN_VALUE ? standY(s) : c.getY();
+        for (int i = 0; i < 32; i++) {
+            int reach = i < 16 ? 8 : 12;
+            BlockPos base = c.offset(rnd.nextInt(reach * 2 + 1) - reach, 0, rnd.nextInt(reach * 2 + 1) - reach);
             if (!loaded(level, base)) continue;
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
-            if (Math.abs(top.getY() - c.getY()) > 3) continue;
+            if (top.getY() > ground + 2 || top.getY() < ground - 3) continue;
             if (!level.getFluidState(top.below()).isEmpty() || !level.getFluidState(top).isEmpty()) continue;
             return top;
         }
@@ -160,16 +180,30 @@ public final class NpcManager {
         return s.center;
     }
 
+    /** Brings a town NPC or soldier standing on a roof down to the street (kingdoms.63); a role NPC gets a new home there. */
+    private static void offRoof(ServerLevel level, KingdomsData.State s, PathfinderMob m, BlockPos home, RandomSource rnd) {
+        int y = standY(s);
+        if (y == Integer.MIN_VALUE || !m.onGround() || m.getBlockY() <= y + 3) return;
+        if (Math.abs(m.getX() - s.center.getX()) > 160 || Math.abs(m.getZ() - s.center.getZ()) > 160) return;
+        BlockPos to = spotNear(level, s, home != null ? home : m.blockPosition(), rnd);
+        if (to == null || to.getY() > y + 2) return;
+        m.getNavigation().stop();
+        m.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+        if (home != null) m.restrictTo(to, MERCHANT_RADIUS);
+        DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: moved {} off a roof in {} to {}", m.getName().getString(), s.id, to.toShortString());
+    }
+
     private static void spawnFolk(ServerLevel level, KingdomDef def, KingdomsData.State s, TownRole role, RandomSource rnd) {
         boolean special = role != TownRole.TOWNSFOLK;
         BlockPos home = home(s, role);
-        BlockPos pos = special ? spotNear(level, home, rnd) : spot(level, def, s, rnd);
+        BlockPos pos = special ? spotNear(level, s, home, rnd) : spot(level, def, s, rnd);
         if (pos == null) return;
         KingdomNpc npc = DragonfallKingdoms.TOWNSFOLK.get().create(level);
         if (npc == null) return;
         Shops.RoleDef rd = special ? Shops.role(role) : null;
         String[] pool = rd != null && !rd.skins().isEmpty() ? rd.skins().toArray(new String[0]) : FOLK_SKINS;
-        String gender = rnd.nextBoolean() ? "female" : "male";
+        // female noble/aristocrat skins use MineColonies' dress model (128x128), which our humanoid model draws garbled
+        String gender = role != TownRole.LORD && rnd.nextBoolean() ? "female" : "male";
         String skin = def.skinSet() + "/" + String.format(pool[rnd.nextInt(pool.length)], gender) + TONES[rnd.nextInt(TONES.length)];
         // town NPCs keep near their building, around the ground spot they spawn on (the blueprint origin can be inside it)
         npc.setup(def, role.id, skin, special ? pos : s.center, special ? MERCHANT_RADIUS : Tiers.core(def, s));
