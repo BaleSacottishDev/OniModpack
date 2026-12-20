@@ -12,7 +12,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 
 | หน้า | สิ่งที่ขอ | ชนิดงาน |
 |---|---|---|
-| 1 | หาข้อมูลแอนิเมชันตอนร่ายเวท (วงเวทหมุนรอบตัว + แถบเวลาร่าย "1.2s") แบบใน Raven's High Fantasy | ศึกษา |
+| 1 | หาข้อมูลแอนิเมชันตอนร่ายเวท (วงเวทหมุนรอบตัว + แถบเวลาร่าย "1.2s") แบบใน Raven's High Fantasy **แล้วนำมาใช้ในแพ็กของเรา** (Sacottish 2026-12-20: อยากให้มีวงเวทคล้ายแบบนั้นตอนร่ายเวท) | ศึกษา แล้วทำจริง (U6) |
 | 1 | หาข้อมูลแอนิเมชันบทสนทนาของ NPC (ชื่อ + หลอดเลือด + ข้อความลอยเหนือหัว "You said that last week too.") แบบใน Raven's | ศึกษา |
 | 2-8 | พื้นหลังสมุดเควสรายกลุ่ม เรียง Act 1-6, Build, Other (+ Start Here) พร้อมภาพอ้างอิงทุกบท | ทำจริง |
 | 3 | ออกแบบหน้ารายชื่อบท (Start Here, Early Game, ... Building) ให้แต่ละกลุ่มมีหน้าตาของตัวเอง | ทำจริง |
@@ -42,6 +42,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 ### กลุ่ม S: ศึกษา (ไม่แตะแพ็ก เขียนแค่ `docsAgent/context/`)
 
 - [ ] S1: วงเวทและแถบเวลาร่าย: Raven's ใช้มอดอะไร (เปิด zip ของแพ็ก ดู `mods/` และ config) เทียบกับของที่เรามีแล้ว (Iron's Spells มีแถบร่ายของตัวเอง, `playeranimator`) บอกว่าเพิ่มได้ไหม มอดเข้ากับ 1.21.1 NeoForge ไหม กระทบ FPS แค่ไหน
+  - S1 ไม่ใช่แค่ศึกษา: ผลต้องเลือกวิธีที่จะทำจริงใน U6 พร้อมภาพร่างวงเวทของเราเอง (ห้ามใช้ texture วงเวทของ Raven's)
 - [ ] S2: บทสนทนา NPC ลอยเหนือหัว: Raven's ใช้มอดอะไร เทียบกับ `towntalk` และ NPC ของ `dragonfall-kingdoms` (`KingdomNpcRenderer.java`) ว่าทำเองใน compat ได้ไหม (ถ้าต้องแตะ compat ต้องประสานฝั่งระบบ)
 - [ ] S3 (A-1): เสียงบรรยากาศแบบ Ascendra (ตาม biome/เวลา/ในถ้ำ) มอดหรือ resource ที่ใช้, ขนาดไฟล์, สิทธิ์ใช้เสียง เทียบกับ `sound-physics-remastered` ที่มีแล้ว
 - [ ] S4 (A-2): แอนิเมชันตัวละคร (วิ่ง หยิบของ) เทียบกับ `not-enough-animations` และ `playeranimator` ที่มีแล้ว มีมอดอื่นที่ชนกันไหม (Better Combat, Epic Knights)
@@ -66,6 +67,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - [ ] U1: ชุดธีมกลาง: พาเลต กรอบ nine-slice ปุ่ม 3 สถานะ แถบเลื่อน ช่องไอเท็ม ตรามังกร ให้ U2-U5 ใช้ร่วมกัน ใช้ร่างทิศทางเดิมของ PLAN-20261216-01 (A Iron Forge, B Kingdom Ledger, C Dragon Scale, ไฟล์ `agent-plans/ui-theme/variants_sheet.png` ในโฟลเดอร์ไฟล์ของโปรเจกต์) เป็นจุดเริ่ม ดู Q1
 - [ ] U2: ธีม Game Menu (Esc): ปุ่มและพื้นหลังผ่าน sprite `textures/gui/sprites/widget/button*` ใน `pack/kubejs/assets/minecraft/` (ไม่ต้องเพิ่มมอด) หรือผ่าน FancyMenu ถ้าทำ U3 ต้องเช็กก่อนว่าปุ่มม่วงตอนนี้มาจากมอดตัวไหน
 - [ ] U3: เมนูหลักแนว medieval fantasy พร้อมแอนิเมชัน: เพิ่ม FancyMenu (+ Konkrete, Melody) และอาจเพิ่ม Drippy Loading Screen ให้หน้าโหลดเข้าชุดกัน ภาพพื้นหลังซ้อนชั้น (ปราสาท ธง เปลวไฟ หมอก ใบไม้ปลิว) เป็น APNG หรือหลายชั้นเลื่อนต่างความเร็ว โลโก้ Onitensei Empires เดิมใช้ต่อหรือวาดใหม่ ดู Q4 (เพิ่มมอด) และ Q6
+- [ ] U6: วงเวทตอนร่ายเวท (ต่อจาก S1, Sacottish 2026-12-20): ตอนผู้เล่นร่ายเวทของ Iron's Spells ให้มีวงเวทลวดลายรูนหมุนรอบตัว/ใต้เท้า และแถบเวลาร่าย ทางเลือกที่ S1 ต้องเทียบ: (ก) เพิ่มมอดที่ Raven's ใช้ถ้าเข้ากับ Iron's Spells ได้ (ข) ทำเองด้วย KubeJS client script วาดวงจาก texture วาดเอง ฟังตอนเริ่ม/จบการร่าย (ค) resource pack ทับ texture/particle ของ Iron's Spells ถ้ามอดมีวงเวทอยู่แล้ว สีวงตามสำนักเวท (ไฟ น้ำแข็ง สายฟ้า ฯลฯ) ถ้าทำได้ ต้องเช็ก FPS ตอนร่ายพร้อมกันหลายคน
 - [ ] U4: หน้าจอบริหาร (Manage) และ U5: หน้าจัดการทหาร (Army ทั้งแท็บ Groups and uniforms และ Soldier roster): ทั้งคู่เป็นโค้ด Java ใน `compat/dragonfall-kingdoms` (`MilitaryScreen.java`, หน้าจอบริหารที่ใช้ข้อความ `manage.*` ผ่าน `Manage.java`/`BoardScreen.java`) สีและขนาดเขียนตรงในโค้ด งานนี้แยกเป็น
   - ฝั่ง yermirr: ภาพ mockup แต่ละหน้าจอ (Figma หรือ PNG) + texture กรอบ/ปุ่ม/ไอคอนช่องเกราะ
   - ฝั่งไหนแก้ Java ดู Q3 (compat เป็น scope อ่อนไหว ต้อง build ผ่าน CI และ jar ต้องตรงกันทั้ง client และ server)
@@ -78,7 +80,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - [ ] T2: U1 ธีมกลาง + ภาพตัวอย่างให้ Sacottish เลือก
 - [ ] T3: กลุ่ม Q (พื้นหลังสมุดเควส) งานที่มีแผน approved อยู่แล้ว
 - [ ] T4: U2 Game Menu และ U3 เมนูหลัก
-- [ ] T5: กลุ่ม T ต้นไม้สกิล
+- [ ] T5: กลุ่ม T ต้นไม้สกิล และ U6 วงเวท (หลังผล S1)
 - [ ] T6: U4, U5 หน้าจออาณาจักร (ต้องมี mockup ที่ Sacottish อนุมัติก่อน)
 - [ ] ทุกงานที่ปล่อยให้ผู้เล่น: รัน generator ที่เกี่ยวข้อง (`gen_quests.py`, `gen_blessings.py`, `gen_modlist.py`, `scripts/sync-mods.sh`) ให้ไม่มี diff, bump `version` ใน `pack/pack.toml`, เพิ่มบรรทัดใน `ci/client-test.txt` (ทุกข้อเป็นฝั่ง client), `tools/agent_check.sh` ผ่าน
 - [ ] ทุกงาน: ภาพก่อน-หลังใน `docsAgent/context/ui-redesign/` ให้ Sacottish ดูก่อนปล่อย
