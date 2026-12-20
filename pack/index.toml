@@ -158,7 +158,7 @@ hash = "522e9f73df560c661c5a17a79ecf353866c7252df8c1aa8d4e4b26050684e0ef"
 
 [[files]]
 file = "config/jade/jade.json"
-hash = "b548943dd30a0a8510c8f4a9d5a007d6fe9f17047e60035df2e3569d16ee22a7"
+hash = "a6a94fb97709bcfd210d2b3e01c77dee4d37977fa92e1133f1e03630cde3eb45"
 
 [[files]]
 file = "config/neoorigins/content.toml"
@@ -1690,15 +1690,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "0c35356c352c0bc77fa3912e0735332ae0c6e32ec0155a57501b4fce03ec640a"
+hash = "d863fe22988f57ca895beb4df0369de581e2a45a70072c986a4d470ee6d0ef25"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "e6f37afba58e51b7b7b0c7e4661ae04c0eda8601234acd90d0f0a0f8f6449d57"
+hash = "f84f5333aa801937f5aecab4ce883d11b9371741c9701cb51dc38756bd9815d5"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "15c476a545ae0f187e7e667f10dded725d90ae8e5076616204141c5b99727487"
+hash = "a2ac525385d95919e4687e4d17ad7fdc5c11dec5fd9a799ebca12dd2fbc166da"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
