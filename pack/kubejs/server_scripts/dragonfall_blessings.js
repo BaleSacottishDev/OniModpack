@@ -8,7 +8,8 @@
 //    all of them together may not exceed one shared budget (see dfNitwitBalance);
 //  - magic is separate from the Class (PLAN-20261219-06): the Spellcraft page is open to everyone from the start,
 //    and each of the seven mage races gets the small page of its own school, with a copper spell book once;
-//    casting a spell (Iron's Spells) gives experience to Spellcraft and to the race page;
+//    the magic pages level from kills made with spells (their own experience sources), not from casting alone
+//    (v0.19.7, asked for in the v0.19.6 test);
 //  - the player gets the tag df_tree_<id> (or df_tree_nitwit) so quest rewards can add points to their tree
 //    (function dragonfall:blessing_point_<n>), and the starting kit of the tree once per character.
 // Triggers: Neo Origins' originChanged event (picker, dice, Orb of Origin, admin commands) and login.
@@ -247,22 +248,6 @@ function dfBlessingSync(player) {
   }
 }
 
-// Casting a spell trains magic: experience for Spellcraft and for the caster's race page, from the mana spent.
-// (Spell kills also count, through the experience sources of the pages themselves.)
-function dfSpellCastXp(player, mana) {
-  if (DF_BlessSkills == null || DF_BlessServerPlayer == null || !(player instanceof DF_BlessServerPlayer)) return
-  let amount = Math.max(1, Math.floor(mana / 10))
-  let ids = [DF_TREE_DATA.spellcraft]
-  let page = player.persistentData.getString(DF_RACE_PAGE_KEY)
-  if (page !== '') ids.push(page)
-  for (let i = 0; i < ids.length; i++) {
-    let found = DF_BlessSkills.getCategory(DF_BlessRL.parse('dragonfall' + ':' + ids[i]))
-    if (!found.isPresent() || !found.get().isUnlocked(player)) continue
-    let exp = found.get().getExperience()
-    if (exp.isPresent()) exp.get().addTotal(player, amount)
-  }
-}
-
 function dfBlessingSyncSafe(player) {
   try {
     dfBlessingSync(player)
@@ -348,26 +333,6 @@ if (DF_BlessAPI) {
       dfBlessingCheckData()
     } catch (e) {
       console.error(`[Dragonfall] skill trees FAILED: data check: ${e}`)
-    }
-  })
-}
-
-// Iron's Spells fires SpellOnCastEvent when a player casts (server and client side; the client side is skipped)
-let DF_SpellCastEvent = null
-let DF_BlessServerPlayer = null
-try {
-  DF_SpellCastEvent = Java.loadClass('io.redspace.ironsspellbooks.api.events.SpellOnCastEvent')
-  DF_BlessServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer')
-} catch (e) {
-  DF_SpellCastEvent = null
-  console.warn(`[Dragonfall] skill trees: spell cast event not found, magic pages level from spell kills only: ${e}`)
-}
-if (DF_SpellCastEvent != null && DF_BlessAPI) {
-  NativeEvents.onEvent(DF_SpellCastEvent, event => {
-    try {
-      dfSpellCastXp(event.getEntity(), event.getManaCost())
-    } catch (e) {
-      console.error(`[Dragonfall] skill trees FAILED: spell cast experience: ${e}`)
     }
   })
 }

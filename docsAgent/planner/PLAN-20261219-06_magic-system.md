@@ -154,3 +154,16 @@
   5. log เซิร์ฟเวอร์มี `[Dragonfall] skill trees: data ok (17 pages, 22 classes)`
 
 การตัดสินใจ (Sacottish 2026-12-20 09:42, ในแชตโปรเจกต์): "ไม่ต้องปรับอะไรให้สู้ยากต่อไป" เพดานดาเมจต่อครั้งของบอส Cataclysm คงค่าเดิมของมอด ไม่มีแผนแก้ config ปิดประเด็นนี้
+
+## คำขอจากผลทดสอบรอบ 4 (Sacottish 2026-12-20, v0.19.6 ข้อ E3)
+
+"แค่ร่ายเวทก็ได้ skill อยากปรับเป็น อยากให้ได้จากการใช้เวทฆ่า"
+
+รอบแก้ (2026-12-20):
+
+- `pack/kubejs/server_scripts/dragonfall_blessings.js`: ลบตัวให้ XP ตอนร่ายเวท (`SpellOnCastEvent`, `dfSpellCastXp`); หน้า Spellcraft และหน้าเผ่ายังได้ XP จาก experience source เดิมใน `tools/gen_blessings.py` (`kill('#dragonfall:spell')`; Spellcraft มี `enchant(2)` ด้วย) ไม่ได้แก้ generator
+- `docs/THEME.md`: แก้ข้อความเรื่องที่มาของ XP หน้าเวท
+- เวอร์ชัน: 0.19.6 → 0.19.7; ไม่แตะ client
+- agent_check: ผ่านทั้งหมด (SKIP: packwiz)
+- ต้องตรวจในเกม: หัวข้อ "รอบ 5 (v0.19.7)" ในคู่มือทดสอบ; ผลข้างเคียงที่ควรรู้: เวทที่ไม่ทำดาเมจ (ฮีล, บัฟ, อัญเชิญ) จะไม่ให้ XP หน้าเวทอีก และการฆ่าโดยมอนที่อัญเชิญจะนับหรือไม่ขึ้นกับ damage type ของมัน (ยังไม่ได้ตรวจ)
+

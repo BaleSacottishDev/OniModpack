@@ -17,8 +17,8 @@
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
 | PLAN-20261219-02 | NPC ประจำเมือง 8 แบบ (เจ้าเมือง อาหาร ตีเหล็ก อัญมณี ทหารรับจ้าง พ่อมด) + รับของจาก Market ในสมุดเควส | built | claude/project-thread-517jou | Claude | 2026-12-19 |
-| PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | testing (รอบ 1 ผ่านครบทุกข้อของแผนนี้, รอคนประกาศผ่าน) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
-| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | built (รอบ 5: v0.19.6 แก้สคริปต์หยุดที่ `global` ทำให้ตัวจับการกดสกิล, XP ร่ายเวท ไม่ทำงานใน 0.19.4-0.19.5; รอ push และทดสอบซ้ำ) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | testing (รอบ 4 v0.19.6: E3 ขอเปลี่ยนเป็น XP จากการฆ่าด้วยเวทเท่านั้น แก้แล้วใน v0.19.7 รอ push; B1 รอคำอธิบาย) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | testing (รอบ 4 v0.19.6: D7, D8 ผ่าน; B1 ไม่ผ่าน รอคำอธิบายอาการ) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
 | PLAN-20261218-05 | Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's + บอกทางแบบตามรอย | testing (ใน 0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261218-02 | สายสร้าง (อาณาจักร + เทคโนโลยี) แบบ Tech ของ Ascendra, บทไม่ล็อกกัน | testing (0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261213-05 | ขยายเควส 2 ภาษา + รางวัล/skill point (มอดใหม่ย้ายไปเธรดมอด) | testing (0.15.3 = 0.15.0 + dev/sacottish kingdoms.48, PR #29) | claude/project-thread-i777hq → PR เข้า dev/sacottish | Claude | 2026-12-18 |
