@@ -562,7 +562,7 @@ hash = "ba3961f9ecac484ef9e7e84d9d5335a725a0d0ef89429202c614f98ed10c50d6"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_air/skills.json"
@@ -582,7 +582,7 @@ hash = "7d2488b2c116894ad5720f9abf83288b22f2a9626f94c5a76c0453e7c99b4bcb"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_darkness/skills.json"
@@ -602,7 +602,7 @@ hash = "fa56406e53d6493693bd690cc7104b286b1c9bf8ba3e6537b54f54591450e3a7"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_earth/skills.json"
@@ -622,7 +622,7 @@ hash = "db578f3c83eb1eb911c25dbeeef535e3029d3a8c386d15fb6c79ae4885bc2298"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_fire/skills.json"
@@ -642,7 +642,7 @@ hash = "ee55b1cc549301195bb4e352a495ca11b89dd6370243278e7738ed92775ba33a"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_gravity/skills.json"
@@ -662,7 +662,7 @@ hash = "5591d6f1f1a8636ee84906f6de8ac6b7aa4e26307ce4c6c2334555ed698689dd"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_necromancer/skills.json"
@@ -682,7 +682,7 @@ hash = "d5263965774a79c2a7ef07f9024c450b9b98a1c2751b333421d79581481e5f8b"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/experience.json"
-hash = "c9d77977b190f209e115d26357e4267c56468be9711ff4ca343aa0b7421fc745"
+hash = "29f4ef58460af6741f2616cc0501aeb72dc5e3ccae6518c3023c69734fd71c86"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/race_water/skills.json"
@@ -722,7 +722,7 @@ hash = "9eae8f602fae0923168119121c2e6f07f44ffb87935369c45a6e2fc43c54c82d"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/experience.json"
-hash = "6ca2fc86290af1d12f222dc70263c473d55f0cd115602e14884e7954745d67bd"
+hash = "702179d2b4a095972cf53401b91c7f36e0f1bb67bead2d0e30681e332fb9c206"
 
 [[files]]
 file = "kubejs/data/dragonfall/puffish_skills/categories/spellcraft/skills.json"
@@ -735,10 +735,6 @@ hash = "ec780a078c8ffd49915f4144f77584e0300dc59233652c731693e88903b057d4"
 [[files]]
 file = "kubejs/data/dragonfall/tags/damage_type/light_spell.json"
 hash = "139c86db76cd4bb0cfb1a6cdefff68e3082982537239eb0a85c9d3f33d6a271d"
-
-[[files]]
-file = "kubejs/data/dragonfall/tags/damage_type/spell.json"
-hash = "0f4b9954e396723d5c255942fac6e51e8a66fc64dd8bec86896844d686b8bc27"
 
 [[files]]
 file = "kubejs/data/dragonfall/tags/worldgen/biome/spawns/bones.json"
@@ -1082,7 +1078,7 @@ hash = "007d96f1743f01fcdf44834fbb467789609f6c0234c0ad1f300baf801e9135ef"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "7c10d77cdab8617c2646ab5ad6cba0219d1ad0e53b1033525086891b3fe3f61f"
+hash = "bf28c7883e491eef0b64982f4831350f4bd7fdb5953918f3559d4c69d441e61b"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_data.js"
@@ -1690,15 +1686,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "847d860a07800438fb31c549f4c228fc8c2eebf464e2eaad221113036206fbbd"
+hash = "7366d395477376cfaf50602cd5dde90d36ee04afbbe982e9f76b987dabd5cc3c"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "33fd3d138aac9776f26746db7340177039d4123a5a6f1846af8d83a553cb0a64"
+hash = "b29c2108351401e37eb58d9a4fb51e6d24b4e43c4ebd4392adec1fb33df16dd0"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "3b66b6d5a31fdc465febfb82f1a78c7aca1bf6b51829e865625d9fcfec561417"
+hash = "884f57f2f09541bf6c52c1fc626ca935907947aeaf189ea2fad30d77f0e8deda"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
