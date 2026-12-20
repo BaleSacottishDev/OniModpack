@@ -4,7 +4,7 @@
 วันที่: 2026-12-20
 ผู้ขอ: Sacottish (ส่งเอกสาร `UIchange.pdf` 12 หน้า ในเธรด "วางแผนงานออกแบบ UI ให้ yermirr")
 ผู้ทำ: yermirr (กับ Codex) บน `dev/yermirr` ตาม `docsAgent/context/WORK-SPLIT-20261219_system-ui.md`
-เวอร์ชันเป้าหมาย: แยกทีละงาน งานละ 1 pre-release บน `dev/yermirr` (ดู Q2) ปัจจุบัน `dev/sacottish` = 0.19.12, `dev/yermirr` = 0.12.5 (เก่ามาก ดู T0)
+เวอร์ชันเป้าหมาย: แยกทีละงาน งานละ 1 pre-release บน `dev/yermirr` (ดู Q2) ปัจจุบัน `dev/sacottish` และ `dev/yermirr` = 0.19.12 (T0 เสร็จแล้ว)
 
 ## ที่มา
 
@@ -73,7 +73,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 
 ## Tasks รวม (ทำทีละกลุ่ม ลำดับแนะนำ)
 
-- [ ] T0: ทำ `dev/yermirr` ให้ทัน `dev/sacottish` (0.12.5 → 0.19.12) ก่อนเริ่ม ไม่งั้นไฟล์เควส ต้นไม้สกิล และ compat จะชนกันหนัก ให้ Sacottish หรือ yermirr merge `dev/sacottish` เข้า `dev/yermirr` (agent ไม่ merge เอง)
+- [x] T0 (เสร็จ 2026-12-20, merge commit 9aea4cf ตามที่ Sacottish เลือก): ทำ `dev/yermirr` ให้ทัน `dev/sacottish` (0.12.5 → 0.19.12) ก่อนเริ่ม ไม่งั้นไฟล์เควส ต้นไม้สกิล และ compat จะชนกันหนัก ให้ Sacottish หรือ yermirr merge `dev/sacottish` เข้า `dev/yermirr` (agent ไม่ merge เอง)
 - [ ] T1: กลุ่ม S (S1-S4) ทำคู่ขนานได้ ไม่กระทบแพ็ก
 - [ ] T2: U1 ธีมกลาง + ภาพตัวอย่างให้ Sacottish เลือก
 - [ ] T3: กลุ่ม Q (พื้นหลังสมุดเควส) งานที่มีแผน approved อยู่แล้ว
