@@ -1082,7 +1082,7 @@ hash = "007d96f1743f01fcdf44834fbb467789609f6c0234c0ad1f300baf801e9135ef"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "8cdc0162cd3011e4e1e6b2c9dcc7ee4ec226699fbb7f0fb43840e7bfa703f5a8"
+hash = "7c10d77cdab8617c2646ab5ad6cba0219d1ad0e53b1033525086891b3fe3f61f"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_data.js"
@@ -1690,15 +1690,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "72acec9f367d1e93d546cf43665b01fb7b64661b02dc52b4c18335865c0eda36"
+hash = "0c35356c352c0bc77fa3912e0735332ae0c6e32ec0155a57501b4fce03ec640a"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "912bd580768a06829c6752a2d761c93d2a885cea03d6d389365d2b5a4fcc534a"
+hash = "e6f37afba58e51b7b7b0c7e4661ae04c0eda8601234acd90d0f0a0f8f6449d57"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "78c1e00e414a6a000e50548f3d98135735cd406514f04922447c01df9d3e040d"
+hash = "15c476a545ae0f187e7e667f10dded725d90ae8e5076616204141c5b99727487"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
