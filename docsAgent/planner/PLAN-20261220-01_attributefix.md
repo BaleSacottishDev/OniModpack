@@ -1,6 +1,6 @@
 # PLAN-20261220-01 — ปลดเพดานเลือด 1024 ด้วย AttributeFix
 
-สถานะ: approved (Sacottish 2026-12-20 ผ่านการ์ด)
+สถานะ: testing (build รวมใน v0.19.4, claude/project-thread-17xeib cccf5f9, PR 33)
 เจ้าของ: เธรด "ตรวจสอบและเพิ่มมอดในแพ็ก" (Claude)
 
 ## ที่มา
