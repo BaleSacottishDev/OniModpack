@@ -49,12 +49,9 @@ public final class DiceServer {
         if("done".equals(s.getString("mode")))return;
         if(data.getOrigin(ORIGIN)!=null&&data.getOrigin(CLASS)!=null){s.putString("mode","done");save(p);return;}
         if(data.isHadAllOrigins())return;
-        // A race chosen by hand leads straight on to the Class picker, once (v1.3.1): players who choose their
-        // race expect to choose the Class next. Back or Random in that picker returns to the fate screen and its die.
-        if(data.getOrigin(ORIGIN)!=null&&data.getOrigin(CLASS)==null&&s.getInt("classRolls")==0&&!s.getBoolean("classOffered")){
-            s.putBoolean("classOffered",true);save(p);
-            send(p,data,s,"picker","");NeoOriginsNetwork.openSelectionScreen(p,false,false,List.of(CLASS));return;
-        }
+        // A race chosen by hand with no Class roll: the picker was opened for both layers (action 3, v1.3.2) and is
+        // turning to its Class page right now, so nothing is sent that would replace it with the fate screen.
+        if(data.getOrigin(ORIGIN)!=null&&data.getOrigin(CLASS)==null&&s.getInt("classRolls")==0)return;
         send(p,data,s,"","");
     }
     private static List<ResourceLocation> pool(ResourceLocation layerId,Map<ResourceLocation,ResourceLocation> choices){
@@ -144,7 +141,14 @@ public final class DiceServer {
             if(data.getOrigin(ORIGIN)!=null)message="Your race is already chosen.";
             else if(s.getInt("originRolls")>0)message="You rolled the race die, so the race can no longer be chosen by hand.";
             else if(rolling(s))message="Wait for the dice to finish.";
-            else{send(p,data,s,"picker","");NeoOriginsNetwork.openSelectionScreen(p,false,false,List.of(ORIGIN));return;}
+            else{
+                // Race and Class in one picker (v1.3.2): Neo Origins turns the page from race to Class by itself.
+                // A picker for the race alone closes after Confirm, and on closing Neo Origins makes a player who
+                // has a race but no Class a Nitwit without asking. With a Class roll pending the picker stays on
+                // the race only: the guard refuses that Nitwit and the fate screen returns for the rolled Class.
+                send(p,data,s,"picker","");
+                NeoOriginsNetwork.openSelectionScreen(p,false,false,s.getInt("classRolls")>0?List.of(ORIGIN):List.of(ORIGIN,CLASS));return;
+            }
         }else if(action==6){
             if(data.getOrigin(CLASS)!=null)message="Your Class is already chosen.";
             else if(s.getInt("classRolls")>0)message="You rolled the Class die, so the Class can no longer be chosen by hand.";

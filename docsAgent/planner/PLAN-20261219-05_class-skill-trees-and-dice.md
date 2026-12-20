@@ -301,3 +301,11 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - gradle build ในเครื่อง agent: ผ่าน; agent_check: ผ่านทั้งหมด (SKIP: packwiz)
 - ต้องตรวจในเกม: หัวข้อ "รอบ 6 (v0.19.10)" ในคู่มือทดสอบ; ยังไม่เคยรันในเกม
 
+รอบ 7 (2026-12-20, defect จากผลทดสอบ v0.19.10: B5 ถึง B7 ไม่ผ่าน "กด choose myself แล้วมาหน้านี้ กด confirm แล้วไม่ได้เลือก class"):
+
+- สาเหตุ (อ่านจาก jar ของ Neo Origins 2.2.44): หน้าเลือกที่เปิดเฉพาะชั้นเผ่าปิดตัวเองหลัง Confirm และ `PickerCloseBehaviour.onPickerClosed` ส่ง `neoorigins:class_nitwit` ให้ผู้เล่นที่มีเผ่าแต่ไม่มี Class ทันที ตัวแก้รอบ 6 จึงไม่ทันได้เปิดหน้า Class
+- `compat/character-dice` 1.3.2 (`DiceServer`): action 3 เปิดหน้าเลือกสำหรับ `[origin, class]` ให้ Neo Origins พลิกหน้าเอง; `afterManualChoice` ไม่ส่งอะไรหลังเลือกเผ่าเมื่อยังไม่ได้ทอย Class; ถ้าทอย Class ไว้แล้วเปิดเฉพาะเผ่าเหมือนเดิม (guard กัน Nitwit อัตโนมัติ); ลบทางของรอบ 6 (`classOffered`)
+- เวอร์ชัน: 0.19.10 → 0.19.11; เพิ่มบรรทัดใน `ci/client-test.txt`
+- gradle build ในเครื่อง agent: ผ่าน; agent_check: ผ่านทั้งหมด (SKIP: packwiz)
+- ต้องตรวจในเกม: หัวข้อ "รอบ 7 (v0.19.11)" ในคู่มือทดสอบ ข้อ B5 ถึง B8; ยังไม่เคยรันในเกม
+

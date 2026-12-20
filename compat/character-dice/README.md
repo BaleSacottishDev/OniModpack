@@ -90,7 +90,7 @@ times and whether each layer is already committed. Player data keys under `drago
 `originRevealAt`, `classRevealAt`, `mode` (`done` when finished). Data saved by 1.2.x (`rolls`) is ignored.
 
 The Gradle artifact keeps the file name `dragonfall_character_dice-1.2.2.jar` because the pack build
-workflow copies the jar by that name; the mod itself reports version 1.3.1.
+workflow copies the jar by that name; the mod itself reports version 1.3.2.
 
 Validation for v1.3.0: Java 21 Gradle build passed. Not run in a game yet: the full flow (roll race twice,
 roll Class four times, hand-made race + rolled Class, rolled race + hand-made Class, reconnect during a roll,
@@ -103,3 +103,17 @@ After a race is chosen by hand in the Neo Origins picker, the server opens the p
 right away (once per character) instead of returning to the fate screen. Back or Random in that picker
 returns to the fate screen, where the Class die can still be rolled. Asked for in the v0.19.6 test (B1:
 "only a Confirm button, no Class choice"). Built by CI only; not run in a game yet.
+
+## v1.3.2 race and Class in one picker
+
+v1.3.1 did not work in the v0.19.10 test (B5 to B7: after Confirm on the race page there was still no Class
+choice). Cause, read from the Neo Origins 2.2.44 client: a picker opened for the race alone closes after
+Confirm, and `PickerCloseBehaviour.onPickerClosed` then sends `neoorigins:class_nitwit` for the Class layer
+whenever the player has a race but no Class. The player became a Nitwit before the Class picker could be offered.
+
+Now "choose the race myself" opens the picker for both layers (`[origin, class]`), so Neo Origins turns the
+page from race to Class itself and only closes once the Class is chosen. The server stays silent after the
+race choice so the fate screen does not replace the Class page. Back or Random on either page still returns to
+the fate screen, where the Class die can be rolled instead. If the Class die was already rolled, the picker
+is opened for the race alone as before: the guard refuses the automatic Nitwit and the fate screen returns.
+Java 21 Gradle build passed; not run in a game yet.

@@ -138,8 +138,6 @@ def B(key, title, m1, n1, m2, n2, m3, c):
 SCHOOLS = ['fire_magic', 'ice_magic', 'lightning_magic', 'blood_magic', 'eldritch_magic', 'ender_magic', 'evocation_magic',
            'holy_magic', 'nature_magic']
 DAMAGE_TAGS = {
-    'spell': [{'id': '#irons_spellbooks:' + s, 'required': False} for s in SCHOOLS] +
-             [{'id': 'cataclysm_spellbooks:abyssal_magic', 'required': False}, {'id': 'wind_spellbooks:wind_magic', 'required': False}],
     'light_spell': [{'id': '#irons_spellbooks:holy_magic', 'required': False}, {'id': '#irons_spellbooks:nature_magic', 'required': False}],
 }
 
@@ -300,10 +298,11 @@ BLESSINGS = [
 # Magic pages (PLAN-20261219-06). Same dict shape as a Class tree, plus style and (race pages) race.
 # Spellcraft: for everyone, four branches, only the four stats the person named. No school power here.
 # ---------------------------------------------------------------------------------------------------------------
-SPELL_KILL = '#dragonfall:spell'
+# Kills made with spells are counted by dragonfall_blessings.js (dfSpellKill, v0.19.11), which adds experience to
+# these pages itself: a kill source here would not see a mob that dies of the burning a spell left on it.
 SPELLCRAFT = dict(id='spellcraft', name='Spellcraft', style='spellcraft', icon='irons_spellbooks:copper_spell_book',
   bg='minecraft:textures/block/amethyst_block.png', affinity_class=[], affinity_race=[], kit=[],
-  xp=[kill(SPELL_KILL), enchant(2)],
+  xp=[enchant(2)],
   root=[('sc_mana', 1), ('sc_spell', 1)],
   branches=[
    B('wellspring', 'Wellspring', ['sc_mana', 'sc_mana', 'sc_mana'], ('sc_mana', 'sc_regen'), ['sc_mana', 'sc_mana'], ('sc_mana', 'sc_spell'), 'sc_mana', ('sc_mana', 'sc_regen', 'sc_cdr')),
@@ -319,7 +318,7 @@ def race_page(race, pid, title, icon, bg, school, b1, b2, x, y, z, school2=None)
     s2 = school2 or school
     return dict(id=pid, name=title, style='race', race=race, icon=icon, bg=bg, affinity_class=[], affinity_race=[race],
                 kit=[('irons_spellbooks:copper_spell_book', 1)],
-                xp=[kill(SPELL_KILL)],
+                xp=[],
                 root=[(school, 1), ('mana', 1)],
                 branches=[
                  B(b1[0], b1[1], [school, school, x], (school, x), [school, y], (school, 'spell'), school, (school, x, 'spell')),

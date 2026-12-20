@@ -8,8 +8,8 @@
 //    all of them together may not exceed one shared budget (see dfNitwitBalance);
 //  - magic is separate from the Class (PLAN-20261219-06): the Spellcraft page is open to everyone from the start,
 //    and each of the seven mage races gets the small page of its own school, with a copper spell book once;
-//    the magic pages level from kills made with spells (their own experience sources), not from casting alone
-//    (v0.19.7, asked for in the v0.19.6 test);
+//    the magic pages level from kills made with spells, not from casting alone (v0.19.7, asked for in the
+//    v0.19.6 test); this script counts those kills itself (v0.19.11, see dfSpellKill);
 //  - the player gets the tag df_tree_<id> (or df_tree_nitwit) so quest rewards can add points to their tree
 //    (function dragonfall:blessing_point_<n>), and the starting kit of the tree once per character.
 // Triggers: Neo Origins' originChanged event (picker, dice, Orb of Origin, admin commands) and login.
@@ -343,6 +343,137 @@ if (DF_BlessAPI) {
 // the first version wrote to `global`, which server scripts may not do, and that aborted the rest of this file).
 // Pufferfish's Skills has no way to remove a listener, so each script load adds one; a listener left over from
 // before a /reload only repeats the same rebalance, which changes nothing the second time.
+// ---------- magic pages: experience from kills made with spells (v0.19.11) ----------
+// Until v0.19.10 the magic pages used Pufferfish's own kill source with a spell damage type condition, and in the
+// v0.19.10 test spell kills raised nothing. That source only sees a death whose final blow names both the player
+// and a spell damage type: a mob set alight by a fire spell dies of burning, with no attacker at all.
+// So the kill is counted here instead: a spell hit by a player is marked on the mob, and when the mob dies within
+// DF_SPELL_WINDOW ticks of that mark, of a spell or of anything without an attacker (burning, poison, a fall),
+// the player gets experience on the Spellcraft page and on the page of their mage race.
+// A final blow by anyone's weapon is not a spell kill. Every paid kill writes one log line.
+const DF_SPELL_BY = 'df_spell_by'    // on the mob: uuid of the player whose spell hit it last
+const DF_SPELL_AT = 'df_spell_at'    // on the mob: server tick of that hit
+const DF_SPELL_WINDOW = 200          // ticks (10 s) a spell hit keeps the kill
+const DF_SPELL_CHUNK_LIMIT = 15      // paid kills per chunk ...
+const DF_SPELL_CHUNK_TICKS = 6000    // ... within 5 minutes (same anti-farming rule the pages had before)
+const DF_SPELL_SIDE = { fire_field: true, dragon_breath_pool: true, poison_cloud: true, blood_cauldron: true, heartstop: true }
+let DF_SpellSource = null
+let dfSpellChunks = {}
+let dfSpellMarkFailed = false
+let dfSpellKillFailed = false
+try {
+  DF_SpellSource = Java.loadClass('io.redspace.ironsspellbooks.damage.SpellDamageSource')
+} catch (e) {
+  DF_SpellSource = null
+  console.error(`[Dragonfall] skill trees FAILED: Iron's Spells damage source not found (spell kills go by damage type name only): ${e}`)
+}
+
+function dfSpellMsgId(source) {
+  if (typeof source.getMsgId === 'function') return String(source.getMsgId())
+  return String(source.type().msgId())
+}
+// True for damage dealt by a spell: Iron's Spells' own source class (every school, addons included), or a damage
+// type named <school>_magic, or one of the lingering effects spells leave behind.
+function dfIsSpellDamage(source) {
+  if (source == null) return false
+  if (DF_SpellSource != null && source instanceof DF_SpellSource) return true
+  var id = dfSpellMsgId(source)
+  return id.length > 6 && id.substring(id.length - 6) === '_magic' || DF_SPELL_SIDE[id] === true
+}
+// KubeJS wraps DamageSource: the attacker is source.actual (getActual()), not getEntity().
+function dfSpellAttacker(source) {
+  if (source == null) return null
+  if (typeof source.getActual === 'function') return source.getActual()
+  if (typeof source.getEntity === 'function') return source.getEntity()
+  return null
+}
+function dfSpellMark(event) {
+  var victim = event.getEntity()
+  if (victim == null || victim.isPlayer()) return
+  var source = event.source
+  var caster = dfSpellAttacker(source)
+  if (caster == null || !caster.isPlayer()) return
+  if (!dfIsSpellDamage(source)) return
+  var data = victim.persistentData
+  data.putString(DF_SPELL_BY, String(caster.getStringUUID()))
+  data.putInt(DF_SPELL_AT, victim.server.getTickCount())
+}
+// At most DF_SPELL_CHUNK_LIMIT paid kills per chunk in DF_SPELL_CHUNK_TICKS ticks.
+function dfSpellChunkOk(entity, now) {
+  var key = String(entity.level.dimension) + '|' + Math.floor(entity.getX() / 16) + '|' + Math.floor(entity.getZ() / 16)
+  var old = dfSpellChunks[key]
+  var kept = []
+  if (old) {
+    for (var i = 0; i < old.length; i++) if (old[i] > now && old[i] <= now + DF_SPELL_CHUNK_TICKS) kept.push(old[i])
+  }
+  if (kept.length >= DF_SPELL_CHUNK_LIMIT) {
+    dfSpellChunks[key] = kept
+    return false
+  }
+  kept.push(now + DF_SPELL_CHUNK_TICKS)
+  dfSpellChunks[key] = kept
+  return true
+}
+function dfSpellPay(player, amount) {
+  var ids = [DF_TREE_DATA.spellcraft]
+  var page = player.persistentData.getString(DF_RACE_PAGE_KEY)
+  if (page !== '') ids.push(page)
+  var paid = []
+  for (var i = 0; i < ids.length; i++) {
+    var found = DF_BlessSkills.getCategory(DF_BlessRL.parse('dragonfall' + ':' + ids[i]))
+    if (!found.isPresent() || !found.get().isUnlocked(player)) continue
+    var exp = found.get().getExperience()
+    if (!exp.isPresent()) continue
+    exp.get().addTotal(player, amount)
+    paid.push(ids[i])
+  }
+  return paid
+}
+function dfSpellKill(event) {
+  var entity = event.entity
+  if (entity == null || entity.isPlayer() || DF_BlessSkills == null) return
+  var data = entity.persistentData
+  if (!data.contains(DF_SPELL_BY)) return
+  var now = entity.server.getTickCount()
+  var age = now - data.getInt(DF_SPELL_AT)
+  if (age < 0 || age > DF_SPELL_WINDOW) return
+  var by = data.getString(DF_SPELL_BY)
+  var source = event.source
+  var last = dfSpellAttacker(source)
+  if (last != null) {
+    // a final blow with an attacker counts only when it is this player's spell
+    if (!last.isPlayer() || String(last.getStringUUID()) !== String(by) || !dfIsSpellDamage(source)) return
+  }
+  var player = null
+  entity.server.players.forEach(p => {
+    if (String(p.getStringUUID()) === String(by)) player = p
+  })
+  if (player == null) return
+  if (!dfSpellChunkOk(entity, now)) return
+  var amount = Math.max(1, Math.round((entity.isMonster() ? 5 : 2) + entity.getMaxHealth() / 20))
+  var paid = dfSpellPay(player, amount)
+  if (paid.length > 0) console.info(`[Dragonfall] skill trees: ${player.username} spell kill +${amount} XP (${paid.join(', ')})`)
+}
+EntityEvents.beforeHurt(event => {
+  if (dfSpellMarkFailed) return
+  try {
+    dfSpellMark(event)
+  } catch (e) {
+    dfSpellMarkFailed = true // log once
+    console.error(`[Dragonfall] skill trees FAILED: spell hit mark: ${e}`)
+  }
+})
+EntityEvents.death(event => {
+  if (dfSpellKillFailed) return
+  try {
+    dfSpellKill(event)
+  } catch (e) {
+    dfSpellKillFailed = true // log once
+    console.error(`[Dragonfall] skill trees FAILED: spell kill experience: ${e}`)
+  }
+})
+if (DF_BlessSkills != null) console.info('[Dragonfall] skill trees: spell kills give magic page experience')
+
 function dfNitwitHookUnlocks() {
   DF_BlessSkills.registerSkillUnlockEvent((player, category, skill) => {
     try {
