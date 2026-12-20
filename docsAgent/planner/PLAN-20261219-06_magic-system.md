@@ -152,3 +152,5 @@
   3. หน้า `race_water` และ `race_air` โหลดได้ (ใช้ attribute ของมอดเสริม ถ้า id ผิด หน้านั้นจะไม่โหลด และ log จะมี `[Dragonfall] skill trees FAILED: data check`)
   4. ค่าพลังขึ้นจริงเมื่อกดสกิล (ดูในหน้า attribute) และเปลี่ยนเผ่าด้วย Orb of Origin แล้วหน้าเผ่าเดิมหาย
   5. log เซิร์ฟเวอร์มี `[Dragonfall] skill trees: data ok (17 pages, 22 classes)`
+
+การตัดสินใจ (Sacottish 2026-12-20 09:42, ในแชตโปรเจกต์): "ไม่ต้องปรับอะไรให้สู้ยากต่อไป" เพดานดาเมจต่อครั้งของบอส Cataclysm คงค่าเดิมของมอด ไม่มีแผนแก้ config ปิดประเด็นนี้
