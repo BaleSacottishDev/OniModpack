@@ -17,7 +17,7 @@
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
 | PLAN-20261219-02 | NPC ประจำเมือง 8 แบบ (เจ้าเมือง อาหาร ตีเหล็ก อัญมณี ทหารรับจ้าง พ่อมด) + รับของจาก Market ในสมุดเควส | built | claude/project-thread-517jou | Claude | 2026-12-19 |
-| PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | testing (ผล v0.19.11: E4, E8 ถึง E10 ไม่ผ่าน เพราะสคริปต์เรียก getStringUUID ไม่ได้; แก้ใน v0.19.12 รอ push) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
+| PLAN-20261219-06 | ระบบเวทใหม่แยกจาก Class: หน้าเวทกลางของทุกคน + หน้าของเผ่าสายเวท 7 เผ่า แทนต้น Arcana | testing (ผล v0.19.12: E4, E8 ถึง E10 ผ่าน; รอคนประกาศผ่าน) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
 | PLAN-20261219-05 | ตัด Blessing ให้ Class เปิดต้นไม้สกิล, ลูกเต๋าแยกเผ่ากับ Class (Class ทอย 4 ครั้ง) | testing (ผล v0.19.11: B5 ถึง B8 ผ่าน ด้วยมอดลูกเต๋า 1.3.2) | claude/project-thread-17xeib | Claude (เธรดศึกษา AO) | 2026-12-19 |
 | PLAN-20261218-05 | Act 1-6 เป็นลำดับบอสเส้นเดียวแบบ Raven's + บอกทางแบบตามรอย | testing (ใน 0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
 | PLAN-20261218-02 | สายสร้าง (อาณาจักร + เทคโนโลยี) แบบ Tech ของ Ascendra, บทไม่ล็อกกัน | testing (0.17.0, PR #29) | claude/project-thread-i777hq (PR #29) | Claude | 2026-12-19 |
