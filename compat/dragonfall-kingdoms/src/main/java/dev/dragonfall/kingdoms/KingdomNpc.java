@@ -54,6 +54,8 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
             {"numismatics:sprocket", "16"}, {"numismatics:bevel", "8"}, {"numismatics:spur", "1"}};
 
     private Player tradingPlayer;
+    /** The trading player's XP and level with this NPC (set when the shop opens). */
+    private int tradeXp, tradeLevel = 1;
     private MerchantOffers offers = new MerchantOffers();
     /** The kingdom trade behind each offer (same order) and the price it was offered at. */
     private final java.util.List<Shops.ShopTrade> offerTrades = new java.util.ArrayList<>();
@@ -172,6 +174,9 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         Status st = Reputation.status(data, sp, def);
         if (st == Status.ENEMY) return;
         TownRole tr = TownRole.of(role());
+        KingdomsData.State ts = data.state(def.id());
+        tradeXp = TradeLevels.xp(ts, sp.getUUID(), tr);
+        tradeLevel = TradeLevels.level(tradeXp);
         offers = buildOffers(sp, data, def, st, tr);
         if (offers.isEmpty()) {
             sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.npc_nothing", getDisplayName()));
@@ -185,7 +190,7 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         Component title = Component.translatable("gui.dragonfall_kingdoms.merchant_title", getDisplayName(), st.label(), pct);
         // our menu makes change from bigger coins; the client still sees the vanilla merchant screen
         java.util.OptionalInt id = sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, p) -> new TownMerchantMenu(i, inv, this), title));
-        if (id.isPresent()) sp.sendMerchantOffers(id.getAsInt(), getOffers(), 1, getVillagerXp(), showProgressBar(), canRestock());
+        if (id.isPresent()) sp.sendMerchantOffers(id.getAsInt(), getOffers(), tradeLevel, tradeXp, showProgressBar(), canRestock());
     }
 
     private MerchantOffers buildOffers(ServerPlayer sp, KingdomsData data, KingdomDef def, Status st, TownRole role) {
@@ -197,28 +202,28 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
         if (level().getServer() != null) Economy.seasonPrice = Seasons.foodPrice(Seasons.current(level().getServer()));
         for (Shops.ShopTrade sh : Shops.tradesFor(def, role)) {
             try {
-                if (!Shops.allowed(data, sp, def, st, sh) || !Shops.rolled(def, s, sh)) continue;
+                if (sh.level() > tradeLevel || !Shops.allowed(data, sp, def, st, sh) || !Shops.rolled(def, s, sh)) continue;
                 ItemStack goods = Shops.stack(sp.server, sp, def, s, sh);
                 if (goods == null) continue;
                 KingdomDef.Trade t = sh.base();
                 if (t.buy()) {
-                    int price = Economy.buyPrice(s, t, st);
+                    int price = TradeLevels.buyPrice(Economy.buyPrice(s, t, st), tradeLevel);
                     ItemCost[] cost = coinsCost(price);
                     if (cost == null) continue;
                     // out of stock (or the day's rare piece already sold): shown but locked
                     boolean ok = Economy.available(s, t, price) && !Shops.sold(s, sh);
                     int max = sh.isRare() ? 1 : Integer.MAX_VALUE;
-                    MerchantOffer o = new MerchantOffer(cost[0], Optional.ofNullable(cost[1]), goods, 0, max, 0, 0.0F);
+                    MerchantOffer o = new MerchantOffer(cost[0], Optional.ofNullable(cost[1]), goods, 0, max, TradeLevels.gain(price), 0.0F);
                     if (!ok) o.setToOutOfStock();
                     out.add(o);
                     offerTrades.add(sh);
                     offerPrices.add(price);
                 } else {
                     // the kingdom buys from the player: citizens get the full price, others less; it needs coins in its treasury
-                    int price = Economy.sellPrice(s, t, st);
+                    int price = TradeLevels.sellPrice(Economy.sellPrice(s, t, st), tradeLevel);
                     ItemStack pay = coinsResult(price);
                     if (pay == null) continue;
-                    MerchantOffer o = new MerchantOffer(new ItemCost(goods.getItem(), goods.getCount()), Optional.empty(), pay, 0, Integer.MAX_VALUE, 0, 0.0F);
+                    MerchantOffer o = new MerchantOffer(new ItemCost(goods.getItem(), goods.getCount()), Optional.empty(), pay, 0, Integer.MAX_VALUE, TradeLevels.gain(price), 0.0F);
                     if (!Economy.available(s, t, price)) o.setToOutOfStock();
                     out.add(o);
                     offerTrades.add(sh);
@@ -281,9 +286,9 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
     @Override public Player getTradingPlayer() { return tradingPlayer; }
     @Override public MerchantOffers getOffers() { return offers; }
     @Override public void overrideOffers(MerchantOffers o) { offers = o; }
-    @Override public int getVillagerXp() { return 0; }
+    @Override public int getVillagerXp() { return tradeXp; }
     @Override public void overrideXp(int xp) {}
-    @Override public boolean showProgressBar() { return false; }
+    @Override public boolean showProgressBar() { return TownRole.of(role()).trades; }
     @Override public SoundEvent getNotifyTradeSound() { return SoundEvents.VILLAGER_YES; }
     @Override public boolean isClientSide() { return level().isClientSide; }
     @Override public void notifyTradeUpdated(ItemStack stack) {}
@@ -309,6 +314,19 @@ public class KingdomNpc extends PathfinderMob implements Merchant {
                 }
             }
             Reputation.add(data, sp, def, KConfig.REP_TRADE.get());
+            try {
+                TownRole tr = TownRole.of(role());
+                tradeXp += offer.getXp();
+                int up = TradeLevels.add(data.state(def.id()), sp.getUUID(), tr, offer.getXp());
+                if (up > 0) {
+                    tradeLevel = up;
+                    sp.sendSystemMessage(Component.translatable("msg.dragonfall_kingdoms.trade_level_up", getDisplayName(),
+                            Component.translatable("merchant.level." + up)));
+                    DragonfallKingdoms.LOG.info("[Dragonfall] kingdoms: {} reached trade level {} with {} {}", sp.getGameProfile().getName(), up, def.id(), tr.key);
+                }
+            } catch (Exception ex) {
+                DragonfallKingdoms.LOG.error("[Dragonfall] kingdoms: trade level failed: {}", ex.toString());
+            }
         }
     }
 

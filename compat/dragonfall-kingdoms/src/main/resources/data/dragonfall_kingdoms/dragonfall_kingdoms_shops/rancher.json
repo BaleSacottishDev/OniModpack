@@ -12,7 +12,8 @@
     {
       "item": "minecraft:rabbit_foot",
       "count": 1,
-      "price": 64
+      "price": 64,
+      "level": 2
     },
     {
       "item": "minecraft:rabbit_stew",
@@ -28,28 +29,33 @@
     {
       "item": "minecraft:saddle",
       "count": 1,
-      "price": 32
+      "price": 32,
+      "level": 2
     },
     {
       "item": "minecraft:iron_horse_armor",
       "count": 1,
-      "price": 96
+      "price": 96,
+      "level": 3
     },
     {
       "item": "minecraft:golden_horse_armor",
       "count": 1,
-      "price": 160
+      "price": 160,
+      "level": 4
     },
     {
       "item": "minecraft:diamond_horse_armor",
       "count": 1,
       "price": 384,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 5
     },
     {
       "item": "iceandfire:dragon_meal",
       "count": 4,
-      "price": 64
+      "price": 64,
+      "level": 3
     },
     {
       "item": "minecraft:egg",

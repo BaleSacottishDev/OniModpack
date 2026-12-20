@@ -559,5 +559,6 @@
   "npc.dragonfall_kingdoms.hire_line": "เข้าร่วมคุณและ faction ของคุณทันที ค่าเลี้ยงดูจ่ายเหมือนทหาร Recruits ทั่วไป",
   "npc.dragonfall_kingdoms.hire_do": "จ้าง",
   "npc.dragonfall_kingdoms.hire_failed": "ทหารเข้าร่วมคุณไม่ได้ (อาจจ้างครบจำนวนสูงสุดแล้ว) คืนเหรียญให้แล้ว",
-  "npc.dragonfall_kingdoms.hire_none": "วันนี้ไม่มีทหารให้จ้าง"
+  "npc.dragonfall_kingdoms.hire_none": "วันนี้ไม่มีทหารให้จ้าง",
+  "msg.dragonfall_kingdoms.trade_level_up": "ระดับค้าขายกับ %s ขึ้นเป็น %s แล้ว เปิดร้านใหม่เพื่อดูของที่ปลดล็อก"
 }

@@ -68,61 +68,71 @@
       "item": "magistuarmory:platemail_chestplate",
       "count": 1,
       "price": 256,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 3
     },
     {
       "item": "magistuarmory:crusader_chestplate",
       "count": 1,
       "price": 256,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 3
     },
     {
       "item": "magistuarmory:lamellar_chestplate",
       "count": 1,
       "price": 224,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 3
     },
     {
       "item": "magistuarmory:greathelm",
       "count": 1,
       "price": 160,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 2
     },
     {
       "item": "magistuarmory:sallet",
       "count": 1,
       "price": 160,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 2
     },
     {
       "item": "magistuarmory:knight_chestplate",
       "count": 1,
       "price": 512,
-      "min": "citizen"
+      "min": "citizen",
+      "level": 4
     },
     {
       "item": "magistuarmory:gothic_chestplate",
       "count": 1,
       "price": 640,
-      "min": "citizen"
+      "min": "citizen",
+      "level": 5
     },
     {
       "item": "magistuarmory:maximilian_chestplate",
       "count": 1,
       "price": 768,
-      "min": "citizen"
+      "min": "citizen",
+      "level": 5
     },
     {
       "item": "magistuarmory:armet",
       "count": 1,
       "price": 384,
-      "min": "citizen"
+      "min": "citizen",
+      "level": 3
     },
     {
       "item": "magistuarmory:maximilian_helmet",
       "count": 1,
       "price": 512,
-      "min": "citizen"
+      "min": "citizen",
+      "level": 4
     },
     {
       "item": "magistuarmory:iron_shortsword",
@@ -138,19 +148,22 @@
       "item": "magistuarmory:steel_bastardsword",
       "count": 1,
       "price": 192,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 2
     },
     {
       "item": "magistuarmory:steel_heavymace",
       "count": 1,
       "price": 192,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 2
     },
     {
       "item": "magistuarmory:steel_zweihander",
       "count": 1,
       "price": 384,
-      "min": "citizen"
+      "min": "citizen",
+      "level": 4
     },
     {
       "item": "minecraft:netherite_upgrade_smithing_template",

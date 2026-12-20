@@ -18,7 +18,8 @@
     {
       "item": "irons_spellbooks:upgrade_orb",
       "count": 1,
-      "price": 192
+      "price": 192,
+      "level": 3
     },
     {
       "item": "minecraft:experience_bottle",
@@ -33,7 +34,8 @@
     {
       "item": "neoorigins:orb_of_origin",
       "count": 1,
-      "price": 256
+      "price": 256,
+      "level": 4
     },
     {
       "item": "minecraft:totem_of_undying",
@@ -55,13 +57,15 @@
     {
       "item": "irons_spellbooks:uncommon_ink",
       "count": 2,
-      "price": 64
+      "price": 64,
+      "level": 2
     },
     {
       "item": "irons_spellbooks:rare_ink",
       "count": 1,
       "price": 128,
-      "min": "friendly"
+      "min": "friendly",
+      "level": 2
     },
     {
       "item": "irons_spellbooks:scroll",
@@ -79,7 +83,8 @@
             }
           }
         ]
-      }
+      },
+      "level": 3
     },
     {
       "item": "irons_spellbooks:scroll",
@@ -98,7 +103,8 @@
           }
         ]
       },
-      "min": "friendly"
+      "min": "friendly",
+      "level": 5
     },
     {
       "item": "irons_spellbooks:scroll",

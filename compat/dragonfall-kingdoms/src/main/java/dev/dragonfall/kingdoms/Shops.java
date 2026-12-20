@@ -40,7 +40,7 @@ public final class Shops extends SimpleJsonResourceReloadListener {
     public static final int FRIENDLY = 25;
 
     public record ShopTrade(String key, KingdomDef.Trade base, List<ResourceLocation> variants, Status minStatus, int minRep,
-                            String gate, double rare, boolean weekly, JsonObject loot) {
+                            String gate, double rare, boolean weekly, JsonObject loot, int level) {
         boolean isRare() { return rare > 0; }
     }
 
@@ -101,7 +101,7 @@ public final class Shops extends SimpleJsonResourceReloadListener {
         }
         return new ShopTrade(key, base, variants, ms, mr, GsonHelper.getAsString(t, "gate", ""),
                 GsonHelper.getAsDouble(t, "rare", 0), GsonHelper.getAsBoolean(t, "weekly", false),
-                t.has("loot") ? t.getAsJsonObject("loot") : null);
+                t.has("loot") ? t.getAsJsonObject("loot") : null, Math.max(1, Math.min(5, GsonHelper.getAsInt(t, "level", 1))));
     }
 
     public static RoleDef role(TownRole r) {
@@ -125,7 +125,7 @@ public final class Shops extends SimpleJsonResourceReloadListener {
         for (KingdomDef.Trade t : def.trades()) {
             TownRole to = TownRole.byKey(t.npc());
             if (to == null) to = "food".equals(t.tag()) ? TownRole.FOOD : TownRole.SMITH;
-            if (to == r) out.add(new ShopTrade(def.id() + "/" + i, t, List.of(), Status.STRANGER, Integer.MIN_VALUE, "", 0, false, null));
+            if (to == r) out.add(new ShopTrade(def.id() + "/" + i, t, List.of(), Status.STRANGER, Integer.MIN_VALUE, "", 0, false, null, 1));
             i++;
         }
         return out;

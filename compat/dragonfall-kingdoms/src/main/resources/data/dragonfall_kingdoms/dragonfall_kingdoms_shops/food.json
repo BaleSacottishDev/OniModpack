@@ -15,7 +15,8 @@
       "item": "minecraft:bread",
       "count": 16,
       "price": 16,
-      "tag": "food"
+      "tag": "food",
+      "level": 2
     },
     {
       "item": "minecraft:cooked_beef",
@@ -44,22 +45,26 @@
     {
       "item": "minecraft:torch",
       "count": 64,
-      "price": 16
+      "price": 16,
+      "level": 2
     },
     {
       "item": "minecraft:arrow",
       "count": 64,
-      "price": 24
+      "price": 24,
+      "level": 3
     },
     {
       "item": "minecraft:name_tag",
       "count": 1,
-      "price": 32
+      "price": 32,
+      "level": 4
     },
     {
       "item": "minecraft:saddle",
       "count": 1,
-      "price": 32
+      "price": 32,
+      "level": 4
     },
     {
       "item": "minecraft:rabbit_stew",

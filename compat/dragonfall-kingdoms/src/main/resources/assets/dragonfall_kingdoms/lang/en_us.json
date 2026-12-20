@@ -559,5 +559,6 @@
   "npc.dragonfall_kingdoms.hire_line": "Joins you and your faction at once. You pay their upkeep like any recruit.",
   "npc.dragonfall_kingdoms.hire_do": "Hire",
   "npc.dragonfall_kingdoms.hire_failed": "The soldier could not join you (you may have hired too many). Your coins were returned.",
-  "npc.dragonfall_kingdoms.hire_none": "No soldiers for hire today"
+  "npc.dragonfall_kingdoms.hire_none": "No soldiers for hire today",
+  "msg.dragonfall_kingdoms.trade_level_up": "Your trade level with %s is now %s. Open the shop again to see the new goods."
 }

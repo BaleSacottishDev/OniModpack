@@ -11,7 +11,8 @@
     {
       "item": "minecraft:diamond",
       "count": 2,
-      "price": 128
+      "price": 128,
+      "level": 3
     },
     {
       "item": "minecraft:emerald",
@@ -36,7 +37,8 @@
     {
       "item": "iceandfire:sapphire_gem",
       "count": 1,
-      "price": 96
+      "price": 96,
+      "level": 2
     },
     {
       "item": "apotheosis:gem",
@@ -49,7 +51,8 @@
           "chipped",
           "flawed"
         ]
-      }
+      },
+      "level": 4
     },
     {
       "item": "apotheosis:gem",
@@ -61,7 +64,8 @@
           "normal"
         ]
       },
-      "min": "friendly"
+      "min": "friendly",
+      "level": 4
     },
     {
       "item": "apotheosis:gem",

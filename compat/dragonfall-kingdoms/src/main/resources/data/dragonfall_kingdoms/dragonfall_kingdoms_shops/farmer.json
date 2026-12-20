@@ -43,37 +43,44 @@
     {
       "item": "minecraft:bone_meal",
       "count": 16,
-      "price": 12
+      "price": 12,
+      "level": 4
     },
     {
       "item": "farmersdelight:tomato_seeds",
       "count": 4,
-      "price": 8
+      "price": 8,
+      "level": 2
     },
     {
       "item": "farmersdelight:cabbage_seeds",
       "count": 4,
-      "price": 8
+      "price": 8,
+      "level": 2
     },
     {
       "item": "farmersdelight:rice",
       "count": 4,
-      "price": 8
+      "price": 8,
+      "level": 3
     },
     {
       "item": "farmersdelight:onion",
       "count": 4,
-      "price": 8
+      "price": 8,
+      "level": 3
     },
     {
       "item": "farmersdelight:organic_compost",
       "count": 4,
-      "price": 24
+      "price": 24,
+      "level": 4
     },
     {
       "item": "farmersdelight:rich_soil",
       "count": 8,
-      "price": 32
+      "price": 32,
+      "level": 5
     },
     {
       "item": "minecraft:torchflower_seeds",
