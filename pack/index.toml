@@ -157,6 +157,10 @@ file = "config/handson_vanilla.properties"
 hash = "522e9f73df560c661c5a17a79ecf353866c7252df8c1aa8d4e4b26050684e0ef"
 
 [[files]]
+file = "config/jade/jade.json"
+hash = "b548943dd30a0a8510c8f4a9d5a007d6fe9f17047e60035df2e3569d16ee22a7"
+
+[[files]]
 file = "config/neoorigins/content.toml"
 hash = "6f09de515d914114c7f3243d4b4de2923b1e5fa676614b49da85a448dad7df07"
 
@@ -1078,7 +1082,7 @@ hash = "007d96f1743f01fcdf44834fbb467789609f6c0234c0ad1f300baf801e9135ef"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_blessings.js"
-hash = "796708fb7b0a06fcdf89d133a99e056634fe0c348fd06d03d0037b1e23887048"
+hash = "ca8f0daeb17d6b57b599d30e3676458882dfb6d27ea37f63f44f8e73b4345eae"
 
 [[files]]
 file = "kubejs/server_scripts/dragonfall_boss_data.js"
@@ -1686,15 +1690,15 @@ metafile = true
 
 [[files]]
 file = "mods/dragonfall_character_dice-1.2.2.jar"
-hash = "b878616cc2243e2e1ecf099e41a234aace9194fbf6eee05e7a90008a9e216618"
+hash = "86c1ce04bac5efb3676c004e4e6803184c03c02b2ea7144f2aa1b2983e95aef0"
 
 [[files]]
 file = "mods/dragonfall_fixes-1.0.0.jar"
-hash = "5cafeff2aad2826fd3f1de0339ad0acd5842ca375015920642cf3ee07cb3eb78"
+hash = "9401fd42c879492050e177383edeb297a299b3e0ada96b099ec36999dd0ee386"
 
 [[files]]
 file = "mods/dragonfall_kingdoms-0.1.0.jar"
-hash = "7d068d582d6dc02bbacc30991424a1665c005748c0a30e5e26ddb8235ff4ee1f"
+hash = "1ae1bc4b64b58ed91c142153df667f7b77a4f869c667cd8a600131d721fe5735"
 
 [[files]]
 file = "mods/dragonlib.pw.toml"
