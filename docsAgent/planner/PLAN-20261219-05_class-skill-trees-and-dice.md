@@ -1,6 +1,6 @@
 # PLAN-20261219-05 — ตัด Blessing ให้ Class เปิดต้นไม้สกิล และแยกลูกเต๋าเผ่ากับ Class
 
-สถานะ: built (รอบ 4, 2026-12-20: Nitwit ลดแต้มทันทีตอนกดสกิล v0.19.4 ยังไม่ push รอคนตกลง; ผลรอบ 2 ของ v0.19.2 ผ่าน 5/5)
+สถานะ: built (รอบ 5, 2026-12-20: แก้ defect ของรอบ 4 สคริปต์หยุดที่ `global` v0.19.6; รอ push และทดสอบซ้ำ)
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("อยากตัดระบบ blessing ออก แต่ยังอยากเก็บ skill tree ไว้" และ "ปรับให้การทอยลูกเต๋าแบ่งเป็น เผ่ากับ class แยกกัน ถ้าอยากสุ่มกดทอยทีละลูกเอา เพิ่มการสุ่มของ class เป็น 4 ครั้ง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
@@ -277,3 +277,14 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - ต้องตรวจในเกม: หัวข้อ "รอบ 3 (v0.19.4)" ในคู่มือทดสอบ; จุดเสี่ยง: การส่ง JS function เป็น `Events$SkillUnlock` ผ่าน Rhino ยังไม่เคยรัน ถ้าลงทะเบียนไม่ได้ log จะมี `skill trees FAILED: unlock hook` และ smoke test ของ CI จะจับได้
 - รวมใน v0.19.4 ตามการ์ดของ Sacottish (2026-12-20 10:48 "รวมทั้งหมด") นอก scope ของแผนนี้: `f64bb07` waystone กลางเมือง (เธรดเมือง v0.19.3), `pack/config/jade/jade.json` (`bossBarOverlapMode = HIDE_TOOLTIP` จากเธรดเควส; ตรวจชื่อค่ากับ jar ของ Jade 15.10.6 แล้ว), และ PLAN-20261220-01 AttributeFix + Bookshelf + Prickle (cherry-pick `2ec7927` จากเธรดมอด); เพิ่มบรรทัด `ci/client-test.txt` เพราะมี config ฝั่ง client และมอดใหม่
 
+## defect จาก round 3 (ผลทดสอบ Sacottish 2026-12-20 11:43, v0.19.5)
+
+- D7, D8 ไม่ผ่าน และ log มี `dragonfall_blessings.js#350: 'global' cannot be assigned to in client or server scripts`: โค้ดรอบ 4 เขียนลง `global` ใน server script ซึ่ง KubeJS 2101.7.2 ไม่ให้ทำ สคริปต์หยุดที่บรรทัดนั้น ตัวจับการกดสกิล, ตัวตรวจข้อมูล และ XP จากการร่ายเวท ไม่ถูกลงทะเบียนใน v0.19.4 และ v0.19.5
+- CI ไม่จับ: `scripts/smoke-test-server.sh` ไม่ได้ตรวจ error รูปแบบ `server_scripts:<ไฟล์>#<บรรทัด>: ...` ตอนโหลดสคริปต์ (แก้ไฟล์นั้นเป็น scope อ่อนไหว ยังไม่ได้ขออนุมัติ)
+
+รอบ 5 (2026-12-20):
+
+- `pack/kubejs/server_scripts/dragonfall_blessings.js`: เลิกใช้ `global`; ย้ายการลงทะเบียน `registerSkillUnlockEvent` ไปท้ายไฟล์ในฟังก์ชันของตัวเองและ try/catch (ถ้าพังจะไม่หยุดส่วนอื่น); ตัว listener ห่อ try/catch; ลงทะเบียนทุกครั้งที่โหลดสคริปต์ (หลัง `/reload` จะมี listener เก่าค้างและทำงานซ้ำ ผลเท่าเดิม)
+- เวอร์ชัน: 0.19.5 → 0.19.6; ไม่แตะ client
+- agent_check: ผ่านทั้งหมด (SKIP: packwiz)
+- ต้องตรวจในเกม: หัวข้อ "รอบ 4 (v0.19.6)" ในคู่มือทดสอบ; ยังไม่เคยรันในเกม: การส่ง JS function เป็น `Events$SkillUnlock`, และหน้าจอสกิลที่เปิดค้างจะอัปเดตตัวเลขของต้นอื่นทันทีหรือไม่

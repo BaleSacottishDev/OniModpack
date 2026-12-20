@@ -343,20 +343,6 @@ if (DF_BlessAPI) {
     if (DF_NitwitClock % DF_NITWIT_EVERY !== 0) return
     dfNitwitBalanceAll(event.server)
   })
-  // Spending a point rebalances at once, inside the unlock itself: a single-player world is paused while the
-  // skill screen is open, so the tick pass above does not run there until the screen closes (v0.19.4).
-  // The listener cannot be removed, so it is registered once per game session and calls through `global`,
-  // which /reload refreshes.
-  global.dfNitwitOnUnlock = dfNitwitOnUnlock
-  if (!global.dfNitwitUnlockHooked && DF_BlessSkills != null) {
-    try {
-      DF_BlessSkills.registerSkillUnlockEvent((player, category, skill) => global.dfNitwitOnUnlock(player))
-      global.dfNitwitUnlockHooked = true
-      console.info('[Dragonfall] skill trees: Nitwit budget follows skill unlocks')
-    } catch (e) {
-      console.error(`[Dragonfall] skill trees FAILED: unlock hook: ${e}`)
-    }
-  }
   ServerEvents.loaded(event => {
     try {
       dfBlessingCheckData()
@@ -384,4 +370,28 @@ if (DF_SpellCastEvent != null && DF_BlessAPI) {
       console.error(`[Dragonfall] skill trees FAILED: spell cast experience: ${e}`)
     }
   })
+}
+
+// Spending a point rebalances at once, inside the unlock itself: a single-player world is paused while the
+// skill screen is open, so the tick pass above does not run there until the screen closes (v0.19.4).
+// Kept last in the file and inside its own try/catch so a failure here cannot stop anything above (v0.19.6:
+// the first version wrote to `global`, which server scripts may not do, and that aborted the rest of this file).
+// Pufferfish's Skills has no way to remove a listener, so each script load adds one; a listener left over from
+// before a /reload only repeats the same rebalance, which changes nothing the second time.
+function dfNitwitHookUnlocks() {
+  DF_BlessSkills.registerSkillUnlockEvent((player, category, skill) => {
+    try {
+      dfNitwitOnUnlock(player)
+    } catch (e) {
+      console.error(`[Dragonfall] skill trees FAILED: Nitwit unlock rebalance: ${e}`)
+    }
+  })
+  console.info('[Dragonfall] skill trees: Nitwit budget follows skill unlocks')
+}
+if (DF_BlessAPI && DF_BlessSkills != null) {
+  try {
+    dfNitwitHookUnlocks()
+  } catch (e) {
+    console.error(`[Dragonfall] skill trees FAILED: unlock hook: ${e}`)
+  }
 }
