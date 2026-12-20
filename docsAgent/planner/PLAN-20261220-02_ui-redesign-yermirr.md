@@ -70,7 +70,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 
 - ต้นไม้ทุกหน้าสร้างโดย `tools/gen_blessings.py` (มอด Pufferfish's Skills `skills` 0.19.2) ตำแหน่งของแต่ละโหนดคำนวณในฟังก์ชันวาง layout (`x`/`y` ประมาณบรรทัด 391-460) พื้นหลังคือ `bg` ของแต่ละหน้า (ตอนนี้เป็น texture บล็อก vanilla เช่น `amethyst_block`)
 - [ ] T-a: ออกแบบรูปทรงใหม่ (เช่น วงกลมรอบราก, กิ่งแผ่ออกเป็นพัด, หรือรูปทรงต่างกันตามสาย Class / เผ่า / เวท) วาดเป็นภาพร่างก่อน ให้ Sacottish เลือก
-- [ ] T-b: แก้เฉพาะส่วนคำนวณตำแหน่งใน `tools/gen_blessings.py` (ไม่แตะค่าพลัง ชื่อ หรือเงื่อนไขปลดล็อก) แล้วรัน generator ดู Q3
+- [ ] T-b: แก้เฉพาะส่วนคำนวณตำแหน่งใน `tools/gen_blessings.py` (ไม่แตะค่าพลัง ชื่อ id หรือเงื่อนไขปลดล็อก) แล้วรัน generator ตาม Q3 (ก)
 - [ ] T-c: พื้นหลังต้นไม้วาดเอง ต่อหน้าหรือต่อสาย วางที่ `pack/kubejs/assets/dragonfall/textures/skills/` แล้วเปลี่ยน `bg` ใน generator
 
 ### กลุ่ม U: หน้าจอและเมนู
@@ -84,7 +84,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - [ ] U9: ท่าตัวละคร: เพิ่ม EMF, ETF, EMF Compat (Core, Not Enough Animations, Better Combat, Iron's Spells, Create, Carry On) และ resource pack Fresh Animations + Player extension จาก Modrinth/CurseForge (packwiz ดาวน์โหลดเอง ไม่แจกไฟล์ซ้ำ) เปิดเป็นค่าเริ่มต้นผ่าน `pack/config/defaultoptions` ต้องเช็ก FPS และว่าชนกับ Epic Knights / Better Combat / ชุดเกราะไหม
 - [ ] U4: หน้าจอบริหาร (Manage) และ U5: หน้าจัดการทหาร (Army ทั้งแท็บ Groups and uniforms และ Soldier roster): ทั้งคู่เป็นโค้ด Java ใน `compat/dragonfall-kingdoms` (`MilitaryScreen.java`, หน้าจอบริหารที่ใช้ข้อความ `manage.*` ผ่าน `Manage.java`/`BoardScreen.java`) สีและขนาดเขียนตรงในโค้ด งานนี้แยกเป็น
   - ฝั่ง yermirr: ภาพ mockup แต่ละหน้าจอ (Figma หรือ PNG) + texture กรอบ/ปุ่ม/ไอคอนช่องเกราะ
-  - ฝั่งไหนแก้ Java ดู Q3 (compat เป็น scope อ่อนไหว ต้อง build ผ่าน CI และ jar ต้องตรงกันทั้ง client และ server)
+  - yermirr (Codex) แก้โค้ดวาดหน้าจอ Java เองได้ตาม Q3 (ก) ไม่แตะ packet/logic ฝั่ง server, build ต้องผ่าน CI และ jar ต้องตรงกันทั้ง client และ server
   - ข้อที่เห็นจาก PDF ที่ควรแก้ไปด้วย: ข้อความตัดท้าย ("Click a slot to pick, right-…"), ปุ่ม Issue ที่ปิดอยู่ดูเหมือนปุ่มกดได้, ช่อง New group name ล้นปุ่ม, หน้าว่าง "No towns yet" มีพื้นที่ว่างใหญ่ด้านขวา
 
 ## Tasks รวม (ทำทีละกลุ่ม ลำดับแนะนำ)
@@ -131,6 +131,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - Q2: เลขเวอร์ชัน: แนะนำให้ `dev/yermirr` ใช้ pre-release `0.20.0-ui.N` (N เพิ่มทีละงาน) แล้วปล่อยจริงพร้อมกันตอน merge เข้า main ตกลงไหม
   - **ตอบแล้ว (Sacottish 2026-12-20):** ใช้ `0.20.0-ui.N` บน `dev/yermirr` และปล่อยจริงเมื่อเสร็จทุก task เท่านั้น
 - Q3: ขอบเขตไฟล์ที่ใช้ร่วมกับฝั่งระบบ: (ก) yermirr แก้ได้เฉพาะส่วนตำแหน่ง/พื้นหลังใน `gen_blessings.py` และโค้ดวาดหน้าจอใน `compat/dragonfall-kingdoms/.../client/` เอง หรือ (ข) yermirr ทำแค่ภาพและ mockup แล้วฝั่ง Sacottish + Claude เป็นคนแก้โค้ด (แนะนำ ก สำหรับต้นไม้สกิล, ข สำหรับ compat เพราะเป็น scope อ่อนไหว)
+  - **ตอบแล้ว (Sacottish 2026-12-20): ก** Codex ของ yermirr แก้โค้ดได้เต็มที่ เฉพาะส่วนที่เป็น UI (การวาด ตำแหน่ง สี texture layout ข้อความที่แสดง) ทั้งใน `tools/gen_blessings.py` และ `compat/dragonfall-kingdoms/.../client/` ห้ามกระทบระบบที่วางไว้แล้ว: ค่าพลัง เงื่อนไขปลดล็อก id ของสกิล packet/ข้อมูลที่ส่งระหว่าง client กับ server logic ฝั่ง server และรูปแบบข้อมูลที่บันทึกในโลก ถ้างาน UI ต้องการข้อมูลใหม่จากฝั่ง server ให้ขอฝั่ง Sacottish ทุก build ของ compat ต้องผ่าน CI และ jar ตรงกันทั้ง client และ server
 - Q4: การเพิ่มมอดที่มาจากงาน UI (FancyMenu, Konkrete, Melody, Drippy และมอดจากผลศึกษา S1-S4) ให้ yermirr เพิ่มเองใน `mods.csv` ได้ไหม หรือส่งให้ฝั่งระบบ (WORK-SPLIT ระบุว่ามอดเป็นงานระบบ)
 - Q5: Act 3 ใช้ภาพกังหันลมฤดูใบไม้ร่วงตาม PDF จริงไหม เพราะเนื้อเรื่อง Act 3 เป็นใต้ดิน (The Deep Below) และหลังแผน Act เส้นเดียว ภาพมังกร/หลุมดำผูกกับบทไหน
 - Q6: เมนูหลัก: เก็บโลโก้ "Onitensei Empires / Oni Empires" แบบตอนนี้ไว้ หรือวาดใหม่ และอยากได้ฉากแบบไหน (ปราสาทกลางคืน, หมู่บ้านในหุบเขา, มังกรบินผ่าน)
