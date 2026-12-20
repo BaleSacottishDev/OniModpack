@@ -49,6 +49,12 @@ public final class DiceServer {
         if("done".equals(s.getString("mode")))return;
         if(data.getOrigin(ORIGIN)!=null&&data.getOrigin(CLASS)!=null){s.putString("mode","done");save(p);return;}
         if(data.isHadAllOrigins())return;
+        // A race chosen by hand leads straight on to the Class picker, once (v1.3.1): players who choose their
+        // race expect to choose the Class next. Back or Random in that picker returns to the fate screen and its die.
+        if(data.getOrigin(ORIGIN)!=null&&data.getOrigin(CLASS)==null&&s.getInt("classRolls")==0&&!s.getBoolean("classOffered")){
+            s.putBoolean("classOffered",true);save(p);
+            send(p,data,s,"picker","");NeoOriginsNetwork.openSelectionScreen(p,false,false,List.of(CLASS));return;
+        }
         send(p,data,s,"","");
     }
     private static List<ResourceLocation> pool(ResourceLocation layerId,Map<ResourceLocation,ResourceLocation> choices){

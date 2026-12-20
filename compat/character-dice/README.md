@@ -90,9 +90,16 @@ times and whether each layer is already committed. Player data keys under `drago
 `originRevealAt`, `classRevealAt`, `mode` (`done` when finished). Data saved by 1.2.x (`rolls`) is ignored.
 
 The Gradle artifact keeps the file name `dragonfall_character_dice-1.2.2.jar` because the pack build
-workflow copies the jar by that name; the mod itself reports version 1.3.0.
+workflow copies the jar by that name; the mod itself reports version 1.3.1.
 
 Validation for v1.3.0: Java 21 Gradle build passed. Not run in a game yet: the full flow (roll race twice,
 roll Class four times, hand-made race + rolled Class, rolled race + hand-made Class, reconnect during a roll,
 refusal of a hand-made choice after a roll, existing character) needs the client smoke test and an in-game
 check.
+
+## v1.3.1 race by hand leads to the Class picker
+
+After a race is chosen by hand in the Neo Origins picker, the server opens the picker for the Class layer
+right away (once per character) instead of returning to the fate screen. Back or Random in that picker
+returns to the fate screen, where the Class die can still be rolled. Asked for in the v0.19.6 test (B1:
+"only a Confirm button, no Class choice"). Built by CI only; not run in a game yet.
