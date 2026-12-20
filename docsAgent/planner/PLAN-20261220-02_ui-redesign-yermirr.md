@@ -135,6 +135,8 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - Q4: การเพิ่มมอดที่มาจากงาน UI (FancyMenu, Konkrete, Melody, Drippy และมอดจากผลศึกษา S1-S4) ให้ yermirr เพิ่มเองใน `mods.csv` ได้ไหม หรือส่งให้ฝั่งระบบ (WORK-SPLIT ระบุว่ามอดเป็นงานระบบ)
   - **ตอบแล้ว (Sacottish 2026-12-20):** yermirr เพิ่มมอดที่มาจากงาน UI เองได้ (แถวใน `mods.csv` + `tools/mod_info.tsv` + dependency ครบ + `scripts/sync-mods.sh`) ตามกติกาเดิมใน `AGENTS.md` ส่วนการลบมอดหรือมอดที่เปลี่ยน worldgen ยังต้องขออนุมัติแยก
 - Q5: Act 3 ใช้ภาพกังหันลมฤดูใบไม้ร่วงตาม PDF จริงไหม เพราะเนื้อเรื่อง Act 3 เป็นใต้ดิน (The Deep Below) และหลังแผน Act เส้นเดียว ภาพมังกร/หลุมดำผูกกับบทไหน
+  - **ตอบแล้ว (Sacottish 2026-12-20):** Act 3 ใช้ภาพกังหันลมตาม PDF, ภาพหลุมดำใช้กับ Act สุดท้าย
+  - Q5b (ใหม่): บน `dev/sacottish` ตอนนี้สายหลักมี 7 Act (`tools/gen_quests.py`): 1 The Wanderer, 2 Beasts of the Wild, 3 The Deep Below, 4 Skies and Stars (Aether), 5 The Burning Depths (Nether), 6 The Gathering Dark, 7 The End of Days แต่ PDF มีภาพ 6 Act ข้อเสนอ: Act 1-3 ตาม PDF, Act 4 วาดใหม่เป็นเกาะลอยฟ้า/ดวงดาว, Act 5 ใช้ภาพผาภูเขาไฟ (PDF Act 4), Act 6 ใช้ภาพมังกรเหนือปราสาท (PDF Act 5), Act 7 หลุมดำ ไฟล์พื้นหลังจึงเป็น `act1`-`act7` + `build` + `default` (ต้องให้ฝั่งระบบผูก `act7` ใน `gen_quests.py`)
 - Q6: เมนูหลัก: เก็บโลโก้ "Onitensei Empires / Oni Empires" แบบตอนนี้ไว้ หรือวาดใหม่ และอยากได้ฉากแบบไหน (ปราสาทกลางคืน, หมู่บ้านในหุบเขา, มังกรบินผ่าน)
 - Q8: RPG Villagers: เอาด้วยไหม ได้ชื่อชาวบ้าน บทคุย ชาวบ้านคุยกันเอง แต่เพิ่มร้านเหล้าในหมู่บ้านใหม่ (worldgen, ไม่กระทบหมู่บ้านที่สร้างไปแล้ว) และต้องเช็กว่าชนกับ `towntalk` และ NPC ของ kingdoms ไหม ถ้าไม่เอา ใช้ RPG Dialogue ตัวเดียวแล้วเขียนบทเอง
 - Q7: แผนนี้อนุมัติทีละกลุ่มได้ไหม (เช่น อนุมัติกลุ่ม S และ Q ก่อน แล้ว U กับ T รอ mockup)
