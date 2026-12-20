@@ -1,6 +1,6 @@
 # PLAN-20261219-05 — ตัด Blessing ให้ Class เปิดต้นไม้สกิล และแยกลูกเต๋าเผ่ากับ Class
 
-สถานะ: built (รอบ 3, 2026-12-20: แก้ defect D2/D3 ของ Nitwit เป็น v0.19.1 รอทดสอบซ้ำ; ผลรอบ 1 ผ่าน 43/45 ดู `docsAgent/tester/PLAN-20261219-05-06_TEST-v0.19.0.md`)
+สถานะ: built (รอบ 4, 2026-12-20: Nitwit ลดแต้มทันทีตอนกดสกิล v0.19.3 ยังไม่ push รอคนตกลง; ผลรอบ 2 ของ v0.19.2 ผ่าน 5/5)
 วันที่: 2026-12-19
 ผู้ขอ: Sacottish ("อยากตัดระบบ blessing ออก แต่ยังอยากเก็บ skill tree ไว้" และ "ปรับให้การทอยลูกเต๋าแบ่งเป็น เผ่ากับ class แยกกัน ถ้าอยากสุ่มกดทอยทีละลูกเอา เพิ่มการสุ่มของ class เป็น 4 ครั้ง")
 ผู้เขียนแผน: Claude (เธรด "ศึกษา UI และระบบเควสของ Ambient Odyssey")
@@ -268,4 +268,11 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - `pack/kubejs/server_scripts/dragonfall_boss_scaling.js`: เลิกใช้ `q.level.equals(e.level)` (Rhino ไม่เปิด `equals`) เทียบด้วย id ของมิติแทน; error เดิมทำให้ตัวปรับพลังบอสปิดทั้ง session ในรอบทดสอบ v0.19.0
 - `pack/kubejs/server_scripts/dragonfall_enchant_fx.js`: เลิกใช้ `menu.equals(player.inventoryMenu)` เทียบ `containerId` แทน
 - เวอร์ชัน: 0.19.1 → 0.19.2; agent_check ผ่าน (SKIP: packwiz); ยังไม่มีการรันในเกม ต้องตรวจ: เข้าใกล้บอสแล้ว log ไม่มี `boss scaling failed`, เปิดโต๊ะเอนชานต์แล้วไม่มี `enchant fx failed`
+
+รอบ 4 (2026-12-20, ตามคำขอในผลทดสอบรอบ 2 ที่ D3 "ปรับให้ลดแบบทันทีเลยได้มั้ยโดยไม่ต้องปิดเปิดใหม่"):
+
+- `pack/kubejs/server_scripts/dragonfall_blessings.js`: ลงทะเบียน `SkillsAPI.registerSkillUnlockEvent` (Pufferfish's Skills 0.19.2; ตรวจจาก jar แล้วว่า event ยิงหลังบันทึกสกิล) ให้ปรับงบของ Nitwit ภายในการกดสกิลครั้งนั้นเลย ไม่รอ tick; ลงทะเบียนครั้งเดียวต่อ session ผ่าน `global` เพื่อไม่ซ้ำตอน `/reload`; ตัวปรับตาม tick ยังอยู่เป็นตัวสำรอง (แต้มจากคำสั่งหรือเลเวล)
+- เวอร์ชัน: 0.19.2 → 0.19.3; ไม่แตะ client
+- agent_check: ผ่านทั้งหมด (SKIP: packwiz)
+- ต้องตรวจในเกม: หัวข้อ "รอบ 3 (v0.19.3)" ในคู่มือทดสอบ; จุดเสี่ยง: การส่ง JS function เป็น `Events$SkillUnlock` ผ่าน Rhino ยังไม่เคยรัน ถ้าลงทะเบียนไม่ได้ log จะมี `skill trees FAILED: unlock hook` และ smoke test ของ CI จะจับได้
 
