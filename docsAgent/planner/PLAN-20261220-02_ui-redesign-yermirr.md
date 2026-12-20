@@ -13,7 +13,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 | หน้า | สิ่งที่ขอ | ชนิดงาน |
 |---|---|---|
 | 1 | หาข้อมูลแอนิเมชันตอนร่ายเวท (วงเวทหมุนรอบตัว + แถบเวลาร่าย "1.2s") แบบใน Raven's High Fantasy **แล้วนำมาใช้ในแพ็กของเรา** (Sacottish 2026-12-20: อยากให้มีวงเวทคล้ายแบบนั้นตอนร่ายเวท) | ศึกษา แล้วทำจริง (U6) |
-| 1 | หาข้อมูลแอนิเมชันบทสนทนาของ NPC (ชื่อ + หลอดเลือด + ข้อความลอยเหนือหัว "You said that last week too.") แบบใน Raven's | ศึกษา |
+| 1 | หาข้อมูลแอนิเมชันบทสนทนาของ NPC (ชื่อ + หลอดเลือด + ข้อความลอยเหนือหัว "You said that last week too.") แบบใน Raven's | ศึกษาแล้ว (ด้านล่าง) ทำจริงใน U7 |
 | 2-8 | พื้นหลังสมุดเควสรายกลุ่ม เรียง Act 1-6, Build, Other (+ Start Here) พร้อมภาพอ้างอิงทุกบท | ทำจริง |
 | 3 | ออกแบบหน้ารายชื่อบท (Start Here, Early Game, ... Building) ให้แต่ละกลุ่มมีหน้าตาของตัวเอง | ทำจริง |
 | 9 | ออกแบบ "วง" (รูปทรง/การวาง) ของต้นไม้สกิลใหม่ ตอนนี้เป็นเสาตรงหลายเสาบนพื้นสีเรียบ | ทำจริง |
@@ -21,10 +21,21 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 | 10-11 | หน้าจัดการทหาร (Army: Groups and uniforms / Soldier roster) ออกแบบใหม่ | ทำจริง |
 | 11 | ธีมเมนูในเกม (Game Menu ตอนกด Esc) | ทำจริง |
 | 12 | เมนูหลักทำแอนิเมชันใหม่ ให้ออกแนว medieval fantasy | ทำจริง |
-| 12 | A-1 หาข้อมูลเสียงบรรยากาศแบบ Ascendra | ศึกษา |
-| 12 | A-2 หาข้อมูลแอนิเมชันตัวละคร (ท่าวิ่ง ท่าหยิบของ) | ศึกษา |
+| 12 | A-1 หาข้อมูลเสียงบรรยากาศแบบ Ascendra แล้วเอามาใช้กับแพ็กเรา (Sacottish 2026-12-20) | ศึกษาแล้ว ทำจริงใน U8 |
+| 12 | A-2 หาข้อมูลแอนิเมชันตัวละคร (ท่าวิ่ง ท่าหยิบของ) แล้วเอามาใช้ (Sacottish 2026-12-20) | ศึกษาแล้ว ทำจริงใน U9 |
 
 แผนนี้รวมงานทั้งหมดไว้ที่เดียวเพื่อให้ yermirr หยิบไปทำทีละข้อ แต่ละข้อ build, ทดสอบ และปล่อยแยกกัน
+
+## ผลศึกษาเบื้องต้น (Claude 2026-12-20)
+
+ที่มา: เปิดไฟล์แพ็ก Raven's High Fantasy 0.4.4 (CurseForge file 10403981) ดูรายชื่อมอดใน `config/crash_assistant/modlist.json`, config และ resource pack ของแพ็ก ไม่ได้เปิดเกม ข้อมูลมอดจาก Modrinth API และหน้า Modpack Index
+
+| เรื่อง | Raven's ใช้อะไร | เรามีแล้ว | ต้องเพิ่ม |
+|---|---|---|---|
+| วงเวทตอนร่าย (S1) | **Neo Magic Circles - ISAS Addon** 1.0.2 (CurseForge, ผู้ทำ Xmat5 พอร์ตจาก Magic Circles ของ NoEndMan): มอด client วาดวงเวทตอนร่ายเวทของ Iron's Spells ขนาดตามเวลาร่าย สีตามสำนักเวท เวทที่ร่ายทันทีไม่มีวง รองรับ Iris shader | Iron's Spells 3.x | Neo Magic Circles (client) ตัวเดียว ลายวงเปลี่ยนได้ด้วย resource pack ของเราเอง |
+| บทสนทนา NPC (S2) | **RPG Dialogue** 1.1.4 (ห้องสมุดบทสนทนา: หน้าต่างคุยพร้อมรูปผู้พูด ตัวเลือกตอบมีเลข หลายเวอร์ชันต่อบท และ "murmur" ข้อความลอยเหนือหัว NPC ทั้งหมดเขียนเป็น datapack ไม่ต้องมี Java) + **RPG Villagers** 1.3.3 (ชื่อชาวบ้าน เช่น "Hilda the Mason", บทคุย, ชาวบ้านคุยกันเอง, murmur ตอนเดินผ่าน, ร้านเหล้าในทุกหมู่บ้าน) ทั้งคู่ของ Pixel Dream Studios ARR แต่อนุญาตให้ใส่ในแพ็กได้ ต้องลงทั้ง client และ server | `towntalk`, NPC ของ `dragonfall-kingdoms` | RPG Dialogue (บังคับ) และ RPG Villagers (เลือกได้) |
+| เสียงบรรยากาศ (S3) | **AmbientSounds** 6.3.12 (CreativeMD, LGPL, client) + resource pack ของแพ็กเองที่ `assets/ambientsounds/basic/regions` และ `features` + **Reactive Music** 1.3.5 (เพลงเปลี่ยนตามสถานการณ์ มีเพลงแนวแฟนตาซี/เคลติก GPL) Ascendra ก็ใช้ AmbientSounds 6 | `sound-physics-remastered` | AmbientSounds + CreativeCore, Reactive Music |
+| ท่าวิ่ง ท่าหยิบของ (S4) | **Entity Model Features + Entity Texture Features** (client) + resource pack **Fresh Animations** และส่วนขยายท่าผู้เล่นของ FreshLX + ชุด **EMF Compat** (stradat, GPL) ให้ท่าใหม่ทำงานกับ Not Enough Animations, Better Combat, Iron's Spells, Create, Carry On | `not-enough-animations`, `playeranimator`, `carry-on`, Better Combat | EMF, ETF, Fresh Animations (+ Player extension), EMF Compat: Core และตัวที่ตรงกับมอดเรา |
 
 ## เป้าหมาย
 
@@ -68,6 +79,9 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - [ ] U2: ธีม Game Menu (Esc): ปุ่มและพื้นหลังผ่าน sprite `textures/gui/sprites/widget/button*` ใน `pack/kubejs/assets/minecraft/` (ไม่ต้องเพิ่มมอด) หรือผ่าน FancyMenu ถ้าทำ U3 ต้องเช็กก่อนว่าปุ่มม่วงตอนนี้มาจากมอดตัวไหน
 - [ ] U3: เมนูหลักแนว medieval fantasy พร้อมแอนิเมชัน: เพิ่ม FancyMenu (+ Konkrete, Melody) และอาจเพิ่ม Drippy Loading Screen ให้หน้าโหลดเข้าชุดกัน ภาพพื้นหลังซ้อนชั้น (ปราสาท ธง เปลวไฟ หมอก ใบไม้ปลิว) เป็น APNG หรือหลายชั้นเลื่อนต่างความเร็ว โลโก้ Onitensei Empires เดิมใช้ต่อหรือวาดใหม่ ดู Q4 (เพิ่มมอด) และ Q6
 - [ ] U6: วงเวทตอนร่ายเวท (ต่อจาก S1, Sacottish 2026-12-20): ตอนผู้เล่นร่ายเวทของ Iron's Spells ให้มีวงเวทลวดลายรูนหมุนรอบตัว/ใต้เท้า และแถบเวลาร่าย ทางเลือกที่ S1 ต้องเทียบ: (ก) เพิ่มมอดที่ Raven's ใช้ถ้าเข้ากับ Iron's Spells ได้ (ข) ทำเองด้วย KubeJS client script วาดวงจาก texture วาดเอง ฟังตอนเริ่ม/จบการร่าย (ค) resource pack ทับ texture/particle ของ Iron's Spells ถ้ามอดมีวงเวทอยู่แล้ว สีวงตามสำนักเวท (ไฟ น้ำแข็ง สายฟ้า ฯลฯ) ถ้าทำได้ ต้องเช็ก FPS ตอนร่ายพร้อมกันหลายคน
+- [ ] U7: บทสนทนา NPC: เพิ่ม RPG Dialogue แล้วเขียนบทคุยเป็น datapack ใน `pack/kubejs/data/` ให้ NPC ของเรา (ชาวบ้าน, NPC ประจำเมืองของ kingdoms) มี murmur ลอยเหนือหัวและหน้าต่างคุยภาษาไทย/อังกฤษ ปิด `example_content` ของมอด ส่วน RPG Villagers ดู Q8 เพราะเพิ่มร้านเหล้าในหมู่บ้าน (worldgen) และอาจซ้ำกับ `towntalk` และระบบตั้งชื่อเดิม
+- [ ] U8: เสียงบรรยากาศ: เพิ่ม AmbientSounds (+ CreativeCore) และ Reactive Music ทำชุดเสียงของเราเอง (ป่า ทะเลทราย หิมะ ถ้ำ เมือง Nether/Aether ตามบท) ใน `pack/kubejs/assets/ambientsounds/` ห้ามเอาไฟล์เสียงจาก resource pack ของ Raven's/Ascendra ใช้เสียงที่มีสัญญาอนุญาตเปิด (CC0/CC-BY พร้อมเครดิต) หรือเสียงในตัวมอด
+- [ ] U9: ท่าตัวละคร: เพิ่ม EMF, ETF, EMF Compat (Core, Not Enough Animations, Better Combat, Iron's Spells, Create, Carry On) และ resource pack Fresh Animations + Player extension จาก Modrinth/CurseForge (packwiz ดาวน์โหลดเอง ไม่แจกไฟล์ซ้ำ) เปิดเป็นค่าเริ่มต้นผ่าน `pack/config/defaultoptions` ต้องเช็ก FPS และว่าชนกับ Epic Knights / Better Combat / ชุดเกราะไหม
 - [ ] U4: หน้าจอบริหาร (Manage) และ U5: หน้าจัดการทหาร (Army ทั้งแท็บ Groups and uniforms และ Soldier roster): ทั้งคู่เป็นโค้ด Java ใน `compat/dragonfall-kingdoms` (`MilitaryScreen.java`, หน้าจอบริหารที่ใช้ข้อความ `manage.*` ผ่าน `Manage.java`/`BoardScreen.java`) สีและขนาดเขียนตรงในโค้ด งานนี้แยกเป็น
   - ฝั่ง yermirr: ภาพ mockup แต่ละหน้าจอ (Figma หรือ PNG) + texture กรอบ/ปุ่ม/ไอคอนช่องเกราะ
   - ฝั่งไหนแก้ Java ดู Q3 (compat เป็น scope อ่อนไหว ต้อง build ผ่าน CI และ jar ต้องตรงกันทั้ง client และ server)
@@ -76,7 +90,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 ## Tasks รวม (ทำทีละกลุ่ม ลำดับแนะนำ)
 
 - [x] T0 (เสร็จ 2026-12-20, merge commit 9aea4cf ตามที่ Sacottish เลือก): ทำ `dev/yermirr` ให้ทัน `dev/sacottish` (0.12.5 → 0.19.12) ก่อนเริ่ม ไม่งั้นไฟล์เควส ต้นไม้สกิล และ compat จะชนกันหนัก ให้ Sacottish หรือ yermirr merge `dev/sacottish` เข้า `dev/yermirr` (agent ไม่ merge เอง)
-- [ ] T1: กลุ่ม S (S1-S4) ทำคู่ขนานได้ ไม่กระทบแพ็ก
+- [ ] T1: กลุ่ม S (S1-S4) ผลเบื้องต้นอยู่ด้านบนแล้ว เหลือเช็กเวอร์ชันล่าสุด dependency และสิทธิ์ใช้ แล้วทำ U6-U9 (เพิ่มมอดเป็นรอบเดียวกันได้ ฝั่ง client ส่วนใหญ่ ยกเว้น RPG Dialogue/Villagers)
 - [ ] T2: U1 ธีมกลาง + ภาพตัวอย่างให้ Sacottish เลือก
 - [ ] T3: กลุ่ม Q (พื้นหลังสมุดเควส) งานที่มีแผน approved อยู่แล้ว
 - [ ] T4: U2 Game Menu และ U3 เมนูหลัก
@@ -119,6 +133,7 @@ Sacottish รวบรวมสิ่งที่อยากเปลี่ย�
 - Q4: การเพิ่มมอดที่มาจากงาน UI (FancyMenu, Konkrete, Melody, Drippy และมอดจากผลศึกษา S1-S4) ให้ yermirr เพิ่มเองใน `mods.csv` ได้ไหม หรือส่งให้ฝั่งระบบ (WORK-SPLIT ระบุว่ามอดเป็นงานระบบ)
 - Q5: Act 3 ใช้ภาพกังหันลมฤดูใบไม้ร่วงตาม PDF จริงไหม เพราะเนื้อเรื่อง Act 3 เป็นใต้ดิน (The Deep Below) และหลังแผน Act เส้นเดียว ภาพมังกร/หลุมดำผูกกับบทไหน
 - Q6: เมนูหลัก: เก็บโลโก้ "Onitensei Empires / Oni Empires" แบบตอนนี้ไว้ หรือวาดใหม่ และอยากได้ฉากแบบไหน (ปราสาทกลางคืน, หมู่บ้านในหุบเขา, มังกรบินผ่าน)
+- Q8: RPG Villagers: เอาด้วยไหม ได้ชื่อชาวบ้าน บทคุย ชาวบ้านคุยกันเอง แต่เพิ่มร้านเหล้าในหมู่บ้านใหม่ (worldgen, ไม่กระทบหมู่บ้านที่สร้างไปแล้ว) และต้องเช็กว่าชนกับ `towntalk` และ NPC ของ kingdoms ไหม ถ้าไม่เอา ใช้ RPG Dialogue ตัวเดียวแล้วเขียนบทเอง
 - Q7: แผนนี้อนุมัติทีละกลุ่มได้ไหม (เช่น อนุมัติกลุ่ม S และ Q ก่อน แล้ว U กับ T รอ mockup)
 
 ## บันทึก build (จะเพิ่มตอน /build)
