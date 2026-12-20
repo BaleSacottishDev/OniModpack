@@ -275,4 +275,5 @@ Nitwit (ข้อเสนอของ agent รอคนยืนยัน Q12)
 - เวอร์ชัน: 0.19.2 → 0.19.4 (0.19.3 เป็นของเธรดเมือง: waystone กลางเมือง); ไม่แตะ client
 - agent_check: ผ่านทั้งหมด (SKIP: packwiz)
 - ต้องตรวจในเกม: หัวข้อ "รอบ 3 (v0.19.4)" ในคู่มือทดสอบ; จุดเสี่ยง: การส่ง JS function เป็น `Events$SkillUnlock` ผ่าน Rhino ยังไม่เคยรัน ถ้าลงทะเบียนไม่ได้ log จะมี `skill trees FAILED: unlock hook` และ smoke test ของ CI จะจับได้
+- รวมใน v0.19.4 ตามการ์ดของ Sacottish (2026-12-20 10:48 "รวมทั้งหมด") นอก scope ของแผนนี้: `f64bb07` waystone กลางเมือง (เธรดเมือง v0.19.3), `pack/config/jade/jade.json` (`bossBarOverlapMode = HIDE_TOOLTIP` จากเธรดเควส; ตรวจชื่อค่ากับ jar ของ Jade 15.10.6 แล้ว), และ PLAN-20261220-01 AttributeFix + Bookshelf + Prickle (cherry-pick `2ec7927` จากเธรดมอด); เพิ่มบรรทัด `ci/client-test.txt` เพราะมี config ฝั่ง client และมอดใหม่
 
