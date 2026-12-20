@@ -281,3 +281,6 @@ neopasterdream	NeoPasterDream	U_LOVE, MomoNyako	มิติแฟนตาซ�
 the-bumblezone	The Bumblezone	TelepathicGrunt	มิติรังผึ้ง ม็อบผึ้ง และบอส Cosmic Crystal
 minecells-original-assets	Mine Cells (ไฟล์ต้นฉบับสำหรับ texture)	Mim1q	jar ต้นฉบับ Mine Cells (Fabric) ที่ port NeoForge อ่าน texture เสียง และข้อความจากโฟลเดอร์ resourcepacks ไม่ได้โหลดเป็นมอด แพ็กใส่เป็นลิงก์ดาวน์โหลดเท่านั้นเพราะเป็นลิขสิทธิ์ ARR
 kings-and-monsters	Kings & Monsters	Ares12	เผ่า Ogre พร้อมด่าน ค่าย และป้อมในโลกปกติ ระบบความโกรธของเผ่า ของวิเศษ และบอส Ogre King ที่ต้องซื้อแผนที่ป้อมจากพ่อค้า Ogre
+attributefix	AttributeFix	Darkhax	ยกเพดานค่า attribute ของเกม เช่น เลือดสูงสุดจาก 1,024 เป็น 1,000,000 ให้บอสแสดงเลือดจริง
+bookshelf-lib	Bookshelf	Darkhax	library ที่ AttributeFix ต้องใช้
+prickle	Prickle	Darkhax	library ไฟล์ config ที่ AttributeFix ต้องใช้

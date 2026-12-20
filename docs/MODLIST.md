@@ -1,6 +1,6 @@
 # Mod list
 
-282 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
+285 entries, Minecraft 1.21.1, NeoForge. Generated from `mods.csv` by `tools/gen_modlist.py`.
 
 Author and Thai description come from `tools/mod_info.tsv` (authors as listed on Modrinth / CurseForge).
 
@@ -300,7 +300,7 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 |---|---|---|---|---|---|
 | [Complementary Shaders - Reimagined](https://modrinth.com/project/HVnmMxH1) | EminGT | เชเดอร์สวยที่คงสไตล์ Minecraft (เปิดหรือปิดได้) | r5.10.1 | client | modrinth |
 
-## Libraries (72)
+## Libraries (75)
 
 | Mod | Author | What it does | Version | Side | Source |
 |---|---|---|---|---|---|
@@ -376,3 +376,6 @@ Side: `both` = client + server, `client` = client only (not in the server pack),
 | [Blueprint](https://modrinth.com/project/VsM5EDoI) | Team Abnormals | ไลบรารีของ Team Abnormals ใช้โดย Unusual End | 8.2.5 | both | modrinth |
 | [Citadel](https://modrinth.com/project/jJfV67b1) | Alexthe666 | ไลบรารีของ Alex's Mobs (มี jcodec ในตัว Character Dice ใช้ตัวนี้เล่นวิดีโอเมนู) | 2.7.1 | both | modrinth |
 | [Jauml](https://www.curseforge.com/projects/1281310) | NAIZO | ไลบรารีของ Remnants | 3.0.0 | both | curseforge |
+| [AttributeFix](https://modrinth.com/project/lOOpEntO) | Darkhax | ยกเพดานค่า attribute ของเกม เช่น เลือดสูงสุดจาก 1,024 เป็น 1,000,000 ให้บอสแสดงเลือดจริง | 21.1.3 | both | modrinth |
+| [Bookshelf](https://modrinth.com/project/uy4Cnpcm) | Darkhax | library ที่ AttributeFix ต้องใช้ | 21.1.81 | both | modrinth |
+| [Prickle](https://modrinth.com/project/aaRl8GiW) | Darkhax | library ไฟล์ config ที่ AttributeFix ต้องใช้ | 21.1.11 | both | modrinth |
