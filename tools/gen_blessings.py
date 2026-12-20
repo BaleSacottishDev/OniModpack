@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Generates the Blessing system (PLAN-20261210-05, v0.12.0):
-  - pack/kubejs/data/dragonfall/origins/origin_layers/blessing.json   third Neo Origins layer ("Blessing")
-  - pack/kubejs/data/dragonfall/origins/origins/blessing_<id>.json     the 10 Blessings (picked per player)
-  - pack/kubejs/data/dragonfall/origins/powers/blessing_<id>_kit_N.json starting items (neoorigins:starting_equipment)
-  - pack/kubejs/data/dragonfall/puffish_skills/**                     one Pufferfish's Skills tree per Blessing
+"""Generates the Class skill trees (PLAN-20261219-05; replaces the Blessing layer of PLAN-20261210-05):
+  - pack/kubejs/data/dragonfall/puffish_skills/**                     one Pufferfish's Skills tree per group of Classes
   - pack/kubejs/data/dragonfall/tags/damage_type/*.json               damage type groups used for skill experience
-  - pack/kubejs/data/dragonfall/function/blessing_point_<n>.mcfunction  +n points in the player's own Blessing tree
-  - pack/kubejs/server_scripts/dragonfall_blessing_data.js           ids the sync script needs (blessings, affinity)
-Every tree starts locked; dragonfall_blessings.js unlocks the tree of the player's Blessing and, when the player's
-Class (or race, for Arcana) matches the Blessing, unlocks the "sigil" skills that open each branch's capstone.
+  - pack/kubejs/data/dragonfall/function/blessing_point_<n>.mcfunction  +n points in the player's Class tree
+                                                                      (name kept: quest rewards call it)
+  - pack/kubejs/server_scripts/dragonfall_blessing_data.js           ids the sync script needs (trees, classes, kits)
+There is no Blessing layer any more: the player's Class (Neo Origins) decides the tree. Every Class tree starts
+locked; dragonfall_blessings.js unlocks the tree of the player's Class together with its "sigil" skills, which open
+each branch's Mastery. The 9 Class trees are large pages (3 branches, about 109 skills). The Nitwit Class may spend
+in all 9 Class trees from one shared budget and never gets sigils.
+Magic is its own system (PLAN-20261219-06; the old Arcana tree is gone):
+  - Spellcraft: one page for every player (max mana, mana regeneration, cooldown, spell power), open from the start;
+  - one small page per mage race (7 races), which adds the spell power of that race's school; opened by
+    dragonfall_blessings.js for the player's race.
 Run after changing this file:  python3 tools/gen_blessings.py
 """
 import json, math, os, shutil
@@ -96,17 +100,27 @@ STATS = {
     'evocation': (IS + 'evocation_spell_power', 'addition', 0.05, '+{p}% Evocation Spell Power', I('minecraft:totem_of_undying')),
     'holy':      (IS + 'holy_spell_power', 'addition', 0.05, '+{p}% Holy Spell Power', I('minecraft:golden_apple')),
     'nature':    (IS + 'nature_spell_power', 'addition', 0.05, '+{p}% Nature Spell Power', I('minecraft:oak_sapling')),
+    # schools of Iron's Spells add-ons (attribute ids read from the add-on jars: <school>_spell_power)
+    'abyssal':   ('cataclysm_spellbooks:abyssal_spell_power', 'addition', 0.05, '+{p}% Abyssal Spell Power', I('minecraft:prismarine_shard')),
+    'wind':      ('wind_spellbooks:wind_spell_power', 'addition', 0.05, '+{p}% Wind Spell Power', I('minecraft:feather')),
+    # Spellcraft page (PLAN-20261219-06): smaller steps, because the page has about 100 skills of only four stats
+    'sc_mana':   (IS + 'max_mana', 'addition', 10, '+{n} Max Mana', I('irons_spellbooks:arcane_essence')),
+    'sc_regen':  (IS + 'mana_regen', 'multiply_base', 0.03, '+{p}% Mana Regeneration', I('minecraft:lapis_lazuli')),
+    'sc_cdr':    (IS + 'cooldown_reduction', 'addition', 0.008, '+{p}% Cooldown Reduction', I('minecraft:clock')),
+    'sc_spell':  (IS + 'spell_power', 'addition', 0.012, '+{p}% Spell Power', I('minecraft:enchanted_book')),
 }
+
+SCALE = [1.0]   # multiplier of the page being built (STYLES[...]['scale']), so small pages can give smaller steps
 
 def shown(stat, k):
     _, _, v, fmt, _ = STATS[stat]
-    v = v * k
+    v = v * k * SCALE[0]
     p = abs(v) * 100
     return fmt.format(p=('%g' % round(p, 1)), n=('%g' % round(v, 2)), h=('%g' % (v / 2)))
 
 def reward(stat, k):
     attr, op, v, _, _ = STATS[stat]
-    return {'type': 'puffish_skills:attribute', 'data': {'attribute': attr, 'value': round(v * k, 4), 'operation': op}}
+    return {'type': 'puffish_skills:attribute', 'data': {'attribute': attr, 'value': round(v * k * SCALE[0], 5), 'operation': op}}
 
 # A node is a list of (stat, multiplier). Minor nodes have one stat x1, notables two stats x2, capstones three x3-4.
 def minor(s): return [(s, 1)]
@@ -124,7 +138,6 @@ def B(key, title, m1, n1, m2, n2, m3, c):
 SCHOOLS = ['fire_magic', 'ice_magic', 'lightning_magic', 'blood_magic', 'eldritch_magic', 'ender_magic', 'evocation_magic',
            'holy_magic', 'nature_magic']
 DAMAGE_TAGS = {
-    'spell': [{'id': '#irons_spellbooks:' + s, 'required': False} for s in SCHOOLS],
     'light_spell': [{'id': '#irons_spellbooks:holy_magic', 'required': False}, {'id': '#irons_spellbooks:nature_magic', 'required': False}],
 }
 
@@ -174,9 +187,10 @@ MELEE = 'minecraft:player_attack'
 PROJECTILE = '#minecraft:is_projectile'
 
 # ---------------------------------------------------------------------------------------------------------------
-# The 10 Blessings
-#   affinity: Neo Origins classes (or races, for Arcana) whose holder gets the sigils (capstones) of this tree
-#   kit: starting items (item, count)
+# The 9 Class trees (list name kept from the Blessing system)
+#   affinity_class: Neo Origins classes that get this tree (each Class is in exactly one tree)
+#   affinity_race: unused since Arcana left (kept so the data file keeps its shape)
+#   kit: starting items (item, count), given once by dragonfall_blessings.js
 # ---------------------------------------------------------------------------------------------------------------
 BLESSINGS = [
  dict(id='blade', name='Blessing of the Blade', icon='minecraft:iron_sword', bg='minecraft:textures/block/polished_blackstone_bricks.png',
@@ -202,7 +216,7 @@ BLESSINGS = [
    B('guardian', 'Guardian', ['regen', 'resist', 'regen'], ('resist', 'healrecv'), ['magicres', 'regen'], ('resist', 'magicres'), 'healrecv', ('resist', 'regen', 'healrecv')),
   ]),
  dict(id='hunt', name='Blessing of the Hunt', icon='minecraft:bow', bg='minecraft:textures/block/moss_block.png',
-  desc='Death from afar. Skill tree: Sharpshooter (bow power and crits), Skirmisher (speed, crossbows, dodging). Grows by projectile kills.',
+  desc='Death from afar. Skill tree: Sharpshooter (bow power and crits), Skirmisher (speed, crossbows, dodging), Stalker (stealth and ambush). Grows by projectile kills.',
   affinity_class=['archer', 'scout'], affinity_race=[],
   kit=[('minecraft:bow', 1), ('minecraft:crossbow', 1), ('minecraft:arrow', 64), ('minecraft:cooked_chicken', 16)],
   xp=[kill(PROJECTILE)],
@@ -210,6 +224,7 @@ BLESSINGS = [
   branches=[
    B('sharpshooter', 'Sharpshooter', ['ranged', 'bowspd', 'arrowdmg'], ('ranged', 'crit'), ['draw', 'ranged'], ('arrowdmg', 'critdmg'), 'bowspd', ('ranged', 'arrowdmg', 'critdmg')),
    B('skirmisher', 'Skirmisher', ['speed', 'xbowspd', 'dodge'], ('speed', 'ranged'), ['jump', 'xbowspd'], ('dodge', 'sprint'), 'draw', ('speed', 'dodge', 'ranged')),
+   B('stalker', 'Stalker', ['stealth', 'ranged', 'luck'], ('stealth', 'crit'), ['fall', 'arrowdmg'], ('crit', 'luck'), 'stealth', ('stealth', 'crit', 'arrowdmg')),
   ]),
  dict(id='shadow', name='Blessing of Shadow', icon='minecraft:ender_eye', bg='minecraft:textures/block/blackstone.png',
   desc='Strike unseen. Skill tree: Assassin (crits and burst), Phantom (stealth and speed), Thief (luck and loot). Grows by melee and projectile kills.',
@@ -222,20 +237,9 @@ BLESSINGS = [
    B('phantom', 'Phantom', ['stealth', 'speed', 'fall'], ('stealth', 'dodge'), ['sprint', 'jump'], ('stealth', 'speed'), 'dodge', ('stealth', 'dodge', 'speed')),
    B('thief', 'Thief', ['luck', 'fortune', 'luck'], ('luck', 'xp'), ['fortune', 'lifesteal'], ('luck', 'fortune'), 'xp', ('luck', 'fortune', 'xp')),
   ]),
- dict(id='arcana', name='Blessing of Arcana', icon='irons_spellbooks:copper_spell_book', bg='minecraft:textures/block/amethyst_block.png',
-  desc='Command the schools of magic (Iron\'s Spells). Skill tree: Elementalist (fire, ice, lightning), Arcanist (mana and cooldowns), Occultist (blood, eldritch, ender). Grows by spell kills and enchanting.',
-  affinity_class=[], affinity_race=['fire_mage', 'water_mage', 'earth_mage', 'air_mage', 'gravity_mage', 'darkness_mage', 'necromancer'],
-  kit=[('irons_spellbooks:copper_spell_book', 1), ('irons_spellbooks:inscription_table', 1), ('irons_spellbooks:arcane_essence', 8), ('minecraft:golden_carrot', 16)],
-  xp=[kill('#dragonfall:spell'), enchant(3)],
-  root=[('spell', 1), ('mana', 1)],
-  branches=[
-   B('elementalist', 'Elementalist', ['fire', 'ice', 'lightning'], ('spell', 'fire'), ['ice', 'lightning'], ('spell', 'cast'), 'spell', ('fire', 'ice', 'lightning')),
-   B('arcanist', 'Arcanist', ['mana', 'manaregen', 'cdr'], ('mana', 'manaregen'), ['cdr', 'cast'], ('cdr', 'manaregen'), 'mana', ('cdr', 'mana', 'manaregen')),
-   B('occultist', 'Occultist', ['blood', 'eldritch', 'ender'], ('spell', 'blood'), ['eldritch', 'summon'], ('ender', 'summon'), 'spell', ('blood', 'eldritch', 'ender')),
-  ]),
  dict(id='light', name='Blessing of Light', icon='minecraft:golden_apple', bg='minecraft:textures/block/calcite.png',
   desc='Heal the faithful, smite the wicked. Skill tree: Healer (holy magic and healing), Templar (holy magic and armor), Druid (nature magic and regeneration). Grows by healing and holy or nature spell kills.',
-  affinity_class=['cleric', 'herbalist', 'paladin'], affinity_race=[],
+  affinity_class=['cleric'], affinity_race=[],
   kit=[('irons_spellbooks:copper_spell_book', 1), ('irons_spellbooks:inscription_table', 1), ('minecraft:golden_apple', 2), ('minecraft:bread', 16)],
   xp=[heal(1), kill('#dragonfall:light_spell'), kill(MELEE, 0.3)],
   root=[('holy', 1), ('healing', 1)],
@@ -245,7 +249,7 @@ BLESSINGS = [
    B('druid', 'Druid', ['nature', 'regen', 'nature'], ('nature', 'regen'), ['mana', 'healrecv'], ('nature', 'spell'), 'regen', ('nature', 'regen', 'spell')),
   ]),
  dict(id='command', name='Blessing of Command', icon='minecraft:saddle', bg='minecraft:textures/block/dark_prismarine.png',
-  desc='Lead beasts and soldiers. Skill tree: Dragon Rider (your dragons and mounts), Warlord (pets, summons and your own blade). Dragons, dinosaurs, familiars and Recruits all count. Grows by kills made by your tamed animals and by you.',
+  desc='Lead beasts and soldiers. Skill tree: Dragon Rider (your dragons and mounts), Warlord (pets, summons and your own blade), Beastkeeper (tougher, healthier companions). Dragons, dinosaurs, familiars and Recruits all count. Grows by kills made by your tamed animals and by you.',
   affinity_class=['beastmaster', 'rancher'], affinity_race=[],
   kit=[('minecraft:saddle', 1), ('minecraft:lead', 2), ('minecraft:bone', 16), ('minecraft:golden_carrot', 16)],
   xp=[kill(None, 1, 'only'), kill(None, 0.4)],
@@ -253,6 +257,7 @@ BLESSINGS = [
   branches=[
    B('dragon_rider', 'Dragon Rider', ['mount', 'tamedres', 'mount'], ('tamed', 'mount'), ['fall', 'tamedres'], ('tamed', 'tamedres'), 'mount', ('mount', 'tamed', 'tamedres')),
    B('warlord', 'Warlord', ['tamed', 'summon', 'melee'], ('tamed', 'hp'), ['summon', 'armor'], ('tamed', 'melee'), 'tamedres', ('tamed', 'summon', 'hp')),
+   B('beastkeeper', 'Beastkeeper', ['tamedres', 'regen', 'speed'], ('tamedres', 'healing'), ['regen', 'tamed'], ('healing', 'hp'), 'tamedres', ('tamedres', 'healing', 'regen')),
   ]),
  dict(id='forge', name='Blessing of the Forge', icon='minecraft:anvil', bg='minecraft:textures/block/bricks.png',
   desc='Build the kingdom\'s strength. Skill tree: Smith (repairs, toughness, axes), Engineer (reach and speed for Create builders), Delver (mining and fortune). Grows by mining ores, crafting and smelting.',
@@ -277,7 +282,7 @@ BLESSINGS = [
    B('angler', 'Angler', ['luck', 'swim', 'oxygen'], ('luck', 'swim'), ['oxygen', 'luck'], ('swim', 'luck'), 'oxygen', ('luck', 'swim', 'oxygen')),
   ]),
  dict(id='fortune', name='Blessing of Fortune', icon='minecraft:emerald', bg='minecraft:textures/block/smooth_sandstone.png',
-  desc='Gold opens every door. Skill tree: Merchant (luck, loot and experience), Wayfarer (speed and travel). Grows by kills, fishing and enchanting.',
+  desc='Gold opens every door. Skill tree: Merchant (luck, loot and experience), Wayfarer (speed and travel), Prospector (treasure, mining and reach). Grows by kills, fishing and enchanting.',
   affinity_class=['merchant', 'explorer'], affinity_race=[],
   kit=[('numismatics:cog', 2), ('explorerscompass:explorerscompass', 1), ('minecraft:map', 4), ('minecraft:bread', 16)],
   xp=[kill(None, 0.6), simple('fish_item', 4), enchant(2)],
@@ -285,13 +290,82 @@ BLESSINGS = [
   branches=[
    B('merchant', 'Merchant', ['luck', 'xp', 'fortune'], ('luck', 'xp'), ['fortune', 'lifesteal'], ('luck', 'fortune'), 'xp', ('luck', 'xp', 'fortune')),
    B('wayfarer', 'Wayfarer', ['speed', 'sprint', 'jump'], ('speed', 'fall'), ['mount', 'dodge'], ('speed', 'sprint'), 'jump', ('speed', 'dodge', 'mount')),
+   B('prospector', 'Prospector', ['fortune', 'mining', 'reach'], ('fortune', 'mining'), ['oxygen', 'swim'], ('reach', 'luck'), 'fortune', ('fortune', 'mining', 'reach')),
   ]),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
-LEVEL_LIMIT = 25                 # 1 point per level; quests add a few more (function dragonfall:blessing_point_<n>)
-SPENT_FOR = {3: 4, 6: 10, 8: 16} # node index in a branch -> points that must already be spent in the tree
+# Magic pages (PLAN-20261219-06). Same dict shape as a Class tree, plus style and (race pages) race.
+# Spellcraft: for everyone, four branches, only the four stats the person named. No school power here.
+# ---------------------------------------------------------------------------------------------------------------
+# Kills made with spells are counted by dragonfall_blessings.js (dfSpellKill, v0.19.11), which adds experience to
+# these pages itself: a kill source here would not see a mob that dies of the burning a spell left on it.
+SPELLCRAFT = dict(id='spellcraft', name='Spellcraft', style='spellcraft', icon='irons_spellbooks:copper_spell_book',
+  bg='minecraft:textures/block/amethyst_block.png', affinity_class=[], affinity_race=[], kit=[],
+  xp=[enchant(2)],
+  root=[('sc_mana', 1), ('sc_spell', 1)],
+  branches=[
+   B('wellspring', 'Wellspring', ['sc_mana', 'sc_mana', 'sc_mana'], ('sc_mana', 'sc_regen'), ['sc_mana', 'sc_mana'], ('sc_mana', 'sc_spell'), 'sc_mana', ('sc_mana', 'sc_regen', 'sc_cdr')),
+   B('flow', 'Flow', ['sc_regen', 'sc_regen', 'sc_regen'], ('sc_regen', 'sc_mana'), ['sc_regen', 'sc_regen'], ('sc_regen', 'sc_cdr'), 'sc_regen', ('sc_regen', 'sc_mana', 'sc_spell')),
+   B('tempo', 'Tempo', ['sc_cdr', 'sc_cdr', 'sc_cdr'], ('sc_cdr', 'sc_regen'), ['sc_cdr', 'sc_cdr'], ('sc_cdr', 'sc_spell'), 'sc_cdr', ('sc_cdr', 'sc_regen', 'sc_mana')),
+   B('might', 'Might', ['sc_spell', 'sc_spell', 'sc_spell'], ('sc_spell', 'sc_mana'), ['sc_spell', 'sc_spell'], ('sc_spell', 'sc_cdr'), 'sc_spell', ('sc_spell', 'sc_cdr', 'sc_mana')),
+  ])
+
+# Race pages: race -> (page id, title, icon, background, school stat, second branch title, x, y, z).
+# Branch 1 is the school itself; branch 2 leans on what the race already has in Neo Origins.
+# water_mage and air_mage use two schools: ice + abyssal (Cataclysm Spellbooks), wind (Wind's Spellbooks) + lightning.
+def race_page(race, pid, title, icon, bg, school, b1, b2, x, y, z, school2=None):
+    s2 = school2 or school
+    return dict(id=pid, name=title, style='race', race=race, icon=icon, bg=bg, affinity_class=[], affinity_race=[race],
+                kit=[('irons_spellbooks:copper_spell_book', 1)],
+                xp=[],
+                root=[(school, 1), ('mana', 1)],
+                branches=[
+                 B(b1[0], b1[1], [school, school, x], (school, x), [school, y], (school, 'spell'), school, (school, x, 'spell')),
+                 B(b2[0], b2[1], [y, s2, y], (y, z), [s2, y], (s2, y), z, (s2, y, z)),
+                ])
+RACE_PAGES = [
+ race_page('fire_mage', 'race_fire', 'Pyromancy', 'minecraft:blaze_powder', 'minecraft:textures/block/magma.png',
+           'fire', ('inferno', 'Inferno'), ('ember', 'Ember'), 'cdr', 'mana', 'cast'),
+ race_page('water_mage', 'race_water', 'Tidecalling', 'minecraft:heart_of_the_sea', 'minecraft:textures/block/prismarine_bricks.png',
+           'ice', ('frost', 'Frost'), ('tide', 'Tide'), 'manaregen', 'cdr', 'swim', school2='abyssal'),
+ race_page('earth_mage', 'race_earth', 'Geomancy', 'minecraft:oak_sapling', 'minecraft:textures/block/rooted_dirt.png',
+           'nature', ('grove', 'Grove'), ('bedrock', 'Bedrock'), 'spellres', 'mana', 'armor'),
+ race_page('air_mage', 'race_air', 'Stormcalling', 'minecraft:lightning_rod', 'minecraft:textures/block/white_concrete_powder.png',
+           'wind', ('gale', 'Gale'), ('thunder', 'Thunder'), 'cast', 'manaregen', 'speed', school2='lightning'),
+ race_page('gravity_mage', 'race_gravity', 'Graviturgy', 'minecraft:ender_pearl', 'minecraft:textures/block/end_stone_bricks.png',
+           'ender', ('rift', 'Rift'), ('weight', 'Weight'), 'cdr', 'mana', 'fall'),
+ race_page('darkness_mage', 'race_darkness', 'Umbramancy', 'minecraft:sculk', 'minecraft:textures/block/sculk.png',
+           'eldritch', ('void', 'Void'), ('veil', 'Veil'), 'cdr', 'cast', 'stealth'),
+ race_page('necromancer', 'race_necromancer', 'Necromancy', 'minecraft:zombie_head', 'minecraft:textures/block/soul_soil.png',
+           'blood', ('blood_rite', 'Blood Rite'), ('legion', 'Legion'), 'summon', 'mana', 'lifesteal', school2='blood'),
+]
+MAGIC_PAGES = [SPELLCRAFT] + RACE_PAGES
+
+# ---------------------------------------------------------------------------------------------------------------
+# Page styles. Class trees are large pages (PLAN-20261219-05 part C): the 9 key skills of a branch are its spine,
+# with small skills (half value) between them and on two side twigs.
+#   columns: x of each branch; between: small skills before each spine skill; twigs: spine index -> small skills on
+#   the side twig that starts there; spent_for: spine index -> points that must already be spent in the page;
+#   sigils: Mastery needs the branch sigil (Class trees only: the Nitwit must not get Mastery)
+#   scale: multiplier on every stat step of the page (race pages are small and stack on Spellcraft, so half steps)
+STYLES = {
+    'class':      dict(columns=[-340, 0, 340], between=2, twigs={3: 4, 6: 4}, spent_for={3: 10, 6: 30, 8: 60}, level_limit=100, sigils=True, default=False, scale=1.0),
+    'spellcraft': dict(columns=[-510, -170, 170, 510], between=1, twigs={3: 3, 6: 3}, spent_for={3: 8, 6: 24, 8: 48}, level_limit=100, sigils=False, default=True, scale=1.0),
+    'race':       dict(columns=[-120, 120], between=0, twigs={3: 2, 6: 2}, spent_for={3: 4, 6: 10, 8: 16}, level_limit=30, sigils=False, default=False, scale=0.5),
+}
+LEVEL_LIMIT = STYLES['class']['level_limit']   # 1 point per level; quests add more (function dragonfall:blessing_point_<n>)
 CAP_COST = 2
+SMALL = 0.5                      # value of a small skill, in steps of the stat
+NITWIT = 'nitwit'                # Class with no tree of its own: all 9 Class trees, one shared budget, no sigils
+NITWIT_KIT = [('minecraft:bread', 16)]
+
+def tree_name(b):
+    n = b['name'].replace('Blessing of ', '')
+    return n[0].upper() + n[1:]
+
+def who_of(b):
+    return ', '.join([c.capitalize() for c in b['affinity_class']] + [r.replace('_', ' ').title() for r in b['affinity_race']])
 
 def node_def(stats, frame, extra=None):
     d = {'title': ', '.join(shown(s, k) for s, k in stats), 'icon': STATS[stats[0][0]][4],
@@ -299,51 +373,107 @@ def node_def(stats, frame, extra=None):
     if extra: d.update(extra)
     return d
 
+def twig_direction(bi, n, i):
+    """Side of a twig: outwards for the outer columns; inner columns alternate so neighbours never meet."""
+    if bi == 0: return -1
+    if bi == n - 1: return 1
+    first = -1 if bi % 2 == 1 else 1
+    return first if i == 3 else -first
+
 def tree(b):
+    st = STYLES[b.get('style', 'class')]
+    SCALE[0] = st['scale']
+    spent_for, between, twigs, sigils = st['spent_for'], st['between'], st['twigs'], st['sigils']
+    step = 44
     defs, skills, bidi, uni = {}, {}, [], []
-    defs['root'] = node_def(b['root'], 'challenge', {'title': b['name'] + ': ' + ', '.join(shown(s, k) for s, k in b['root']),
+    defs['root'] = node_def(b['root'], 'challenge', {'title': tree_name(b) + ': ' + ', '.join(shown(s, k) for s, k in b['root']),
                                                     'icon': I(b['icon']), 'size': 1.5})
     skills['root'] = {'x': 0, 'y': 0, 'definition': 'root', 'root': True}
     n = len(b['branches'])
-    # upright tree: root at the bottom, one column per branch growing upwards, minors zigzag around the column
-    columns = [-170, 0, 170] if n == 3 else [-120, 120]
-    who = ', '.join([c.capitalize() for c in b['affinity_class']] + [r.replace('_', ' ').title() for r in b['affinity_race']])
-    for br, cx in zip(b['branches'], columns):
+    # upright tree: root at the bottom, one column per branch growing upwards, small skills zigzag around the column
+    columns = st['columns']
+    if len(columns) != n: raise SystemExit('page %s needs %d branches' % (b['id'], len(columns)))
+    who = who_of(b)
+
+    def small(stat):
+        did = 'small_' + stat
+        if did not in defs: defs[did] = node_def([(stat, SMALL)], 'task', {'size': 0.8})
+        return did
+
+    for bi, (br, cx) in enumerate(zip(b['branches'], columns)):
+        pool = []
+        for stats in br['nodes']:
+            for s, _ in stats:
+                if s not in pool: pool.append(s)
+        used = [0]
+        def next_small():
+            s = pool[used[0] % len(pool)]
+            used[0] += 1
+            return small(s)
         prev = 'root'
         zig = -1
+        row = 0
+        smalls = 0
         for i, stats in enumerate(br['nodes']):
+            for _ in range(between):
+                sid = '%s_s%d' % (br['key'], smalls)
+                smalls += 1
+                zig = -zig
+                skills[sid] = {'x': cx + 26 * zig, 'y': -(90 + row * step), 'definition': next_small()}
+                row += 1
+                bidi.append([prev, sid])
+                prev = sid
             sid = '%s_%d' % (br['key'], i)
             last = i == len(br['nodes']) - 1
             frame = 'challenge' if last else ('goal' if len(stats) > 1 else 'task')
             extra = {}
-            if i in SPENT_FOR: extra['required_spent_points'] = SPENT_FOR[i]
+            if i in spent_for: extra['required_spent_points'] = spent_for[i]
             if last:
-                extra.update({'cost': CAP_COST, 'required_skills': 2, 'size': 1.3,
-                              'title': br['title'] + ' Mastery: ' + ', '.join(shown(s, k) for s, k in stats),
-                              'description': {'text': 'Needs the %s Sigil next to it, which only a matching Class has.' % br['title']}})
+                extra.update({'cost': CAP_COST, 'size': 1.3,
+                              'title': br['title'] + ' Mastery: ' + ', '.join(shown(s, k) for s, k in stats)})
+                if sigils:
+                    extra.update({'required_skills': 2, 'description': {'text': 'Needs the %s Sigil next to it, which the Classes of this tree have.' % br['title']}})
             elif len(stats) > 1:
                 extra['title'] = br['title'] + ': ' + ', '.join(shown(s, k) for s, k in stats)
             defs[sid] = node_def(stats, frame, extra)
-            if len(stats) > 1 or last:
-                x = cx
-            else:
-                zig = -zig
-                x = cx + 24 * zig
-            skills[sid] = {'x': x, 'y': -(90 + i * 46), 'definition': sid}
+            y = -(90 + row * step)
+            skills[sid] = {'x': cx, 'y': y, 'definition': sid}
+            row += 1
             bidi.append([prev, sid])
             prev = sid
-        # sigil: never buyable (no incoming connection), unlocked by dragonfall_blessings.js for a matching Class
-        sig = br['key'] + '_sigil'
-        defs[sig] = {'title': br['title'] + ' Sigil', 'icon': I('minecraft:nether_star'),
-                     'frame': {'type': 'advancement', 'data': {'frame': 'challenge'}}, 'size': 0.9,
-                     'description': {'text': 'Granted automatically when your Class matches this Blessing: %s. Opens %s Mastery.' % (who or 'none', br['title'])}}
-        skills[sig] = {'x': cx + 52, 'y': -(90 + (len(br['nodes']) - 1) * 46), 'definition': sig}
-        uni.append([sig, prev])
-    category = {'unlocked_by_default': False, 'title': b['name'], 'icon': I(b['icon']), 'background': b['bg']}
-    experience = {'level_limit': LEVEL_LIMIT, 'experience_per_level': {'type': 'expression', 'data': {'expression': 'min(level ^ 1.5 + 20, 300)'}},
+            if i in twigs:
+                direction = twig_direction(bi, n, i)
+                tprev = sid
+                for j in range(twigs[i]):
+                    tid = '%s_t%d_%d' % (br['key'], i, j)
+                    skills[tid] = {'x': cx + direction * (62 + j * 44), 'y': y, 'definition': next_small()}
+                    bidi.append([tprev, tid])
+                    tprev = tid
+        if sigils:
+            # sigil: never buyable (no incoming connection), unlocked by dragonfall_blessings.js for the tree's Classes
+            sig = br['key'] + '_sigil'
+            defs[sig] = {'title': br['title'] + ' Sigil', 'icon': I('minecraft:nether_star'),
+                         'frame': {'type': 'advancement', 'data': {'frame': 'challenge'}}, 'size': 0.9,
+                         'description': {'text': 'Granted automatically to %s. Opens %s Mastery.' % (who or 'none', br['title'])}}
+            skills[sig] = {'x': cx + 52, 'y': skills[prev]['y'], 'definition': sig}
+            uni.append([sig, prev])
+    category = {'unlocked_by_default': st['default'], 'title': tree_name(b), 'icon': I(b['icon']), 'background': b['bg']}
+    experience = {'level_limit': st['level_limit'],
+                  'experience_per_level': {'type': 'expression', 'data': {'expression': 'min(level ^ 1.5 + 20, 300)'}},
                   'sources': b['xp']}
     connections = {'normal': {'bidirectional': bidi, 'unidirectional': uni}}
     return category, defs, skills, connections, experience
+
+def totals(defs, skills):
+    """Sum of every attribute a full page gives, and the points it costs."""
+    out, cost = {}, 0
+    for s in skills.values():
+        d = defs[s['definition']]
+        if not s.get('root'): cost += d.get('cost', 1) if d.get('rewards') else 0
+        for r in d.get('rewards', []):
+            a = r['data']['attribute']
+            out[a] = round(out.get(a, 0) + r['data']['value'], 4)
+    return out, cost
 
 def w(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -354,15 +484,24 @@ def w(path, obj):
 def main():
     sk = os.path.join(DATA, 'puffish_skills')
     if os.path.isdir(sk): shutil.rmtree(sk)
+    # the Blessing layer, its origins and kit powers are gone (PLAN-20261219-05): remove what older runs wrote
     o = os.path.join(DATA, 'origins')
     for sub in ('origins', 'powers'):
         d = os.path.join(o, sub)
         if os.path.isdir(d):
             for f in os.listdir(d):
                 if f.startswith('blessing_'): os.remove(os.path.join(d, f))
-    w(os.path.join(sk, 'config.json'), {'version': 3, 'categories': [b['id'] for b in BLESSINGS]})
+    layer = os.path.join(o, 'origin_layers', 'blessing.json')
+    if os.path.exists(layer): os.remove(layer)
+    seen = {}
+    for b in BLESSINGS:
+        for c in b['affinity_class']:
+            if c in seen: raise SystemExit('class %s is in two trees: %s and %s' % (c, seen[c], b['id']))
+            seen[c] = b['id']
+    pages = BLESSINGS + MAGIC_PAGES
+    w(os.path.join(sk, 'config.json'), {'version': 3, 'categories': [b['id'] for b in pages]})
     nodes = 0
-    for order, b in enumerate(BLESSINGS):
+    for b in pages:
         cat, defs, skills, conns, exp = tree(b)
         base = os.path.join(sk, 'categories', b['id'])
         w(os.path.join(base, 'category.json'), cat)
@@ -371,45 +510,46 @@ def main():
         w(os.path.join(base, 'connections.json'), conns)
         w(os.path.join(base, 'experience.json'), exp)
         nodes += len(skills)
-        powers = []
-        for i, (item, count) in enumerate(b['kit']):
-            pid = 'blessing_%s_kit_%d' % (b['id'], i + 1)
-            p = {'type': 'neoorigins:starting_equipment', 'grant_id': 'dragonfall_' + pid, 'item': item}
-            if count > 1: p['count'] = count
-            label = item.split(':')[1].replace('_', ' ').title()
-            # shown in the origin info panel instead of the bare id ("Blessing Harvest Kit 1")
-            p['name'] = {'text': 'Starting item: %s%s' % ('%d ' % count if count > 1 else '', label)}
-            p['description'] = {'text': 'Given once, the first time you take this Blessing.'}
-            w(os.path.join(o, 'powers', pid + '.json'), p)
-            powers.append('dragonfall:' + pid)
-        kit = ', '.join(('%d %s' % (c, it.split(':')[1].replace('_', ' ')) if c > 1 else it.split(':')[1].replace('_', ' ')) for it, c in b['kit'])
-        who = ', '.join([c.capitalize() for c in b['affinity_class']] + [r.replace('_', ' ').title() for r in b['affinity_race']])
-        desc = '%s Starting items: %s. Matching %s: %s (unlocks the Mastery skills). Any Class can take any Blessing. Changing it with an Orb of Origin resets this skill tree.' % (
-            b['desc'], kit, 'race' if b['affinity_race'] else 'Class', who or 'none')
-        w(os.path.join(o, 'origins', 'blessing_%s.json' % b['id']),
-          {'name': {'text': b['name']}, 'description': {'text': desc}, 'icon': b['icon'], 'impact': 'none',
-           'order': order + 1, 'powers': powers, 'upgrades': []})
-    w(os.path.join(o, 'origin_layers', 'blessing.json'),
-      {'order': 3, 'name': {'text': 'Blessing'}, 'origins': ['dragonfall:blessing_' + b['id'] for b in BLESSINGS],
-       'allow_random': False, 'auto_choose': False, 'hidden': False, 'enabled': True, 'standalone': True})
+        spots = [(s['x'], s['y']) for s in skills.values()]
+        if len(spots) != len(set(spots)): raise SystemExit('tree %s has two skills on one spot' % b['id'])
+        full, cost = totals(defs, skills)
+        if cost > exp['level_limit'] + (15 if b in BLESSINGS else 0):
+            raise SystemExit('page %s costs %d points but only %d can be earned' % (b['id'], cost, exp['level_limit']))
+        print('  %-16s %3d skills, %3d points, %d levels' % (b['id'], len(skills), cost, exp['level_limit']))
+        if b in MAGIC_PAGES:  # the cap table of PLAN-20261219-06 (T6) reads these lines
+            print('      full page: ' + ', '.join('%s %+g' % (a.split(':')[1], v) for a, v in sorted(full.items())))
     for name, values in DAMAGE_TAGS.items():
         w(os.path.join(DATA, 'tags', 'damage_type', name + '.json'), {'replace': False, 'values': values})
+    class_trees = [b for b in BLESSINGS if b['affinity_class']]
     fdir = os.path.join(DATA, 'function')
     if os.path.isdir(fdir):
         for f in os.listdir(fdir):
             if f.startswith('blessing_point'): os.remove(os.path.join(fdir, f))
     for n in (1, 2, 3):  # quest rewards (tools/gen_quests.py BP(n)); run as the player
         w(os.path.join(fdir, 'blessing_point_%d.mcfunction' % n),
-          '# GENERATED by tools/gen_blessings.py: +%d skill point(s) in the tree of the player\'s Blessing (tag set by dragonfall_blessings.js)\n' % n +
-          ''.join('execute if entity @s[tag=df_blessing_%s] run puffish_skills points add @s dragonfall:%s %d\n' % (b['id'], b['id'], n) for b in BLESSINGS) +
-          '# no Blessing yet: keep the points; dragonfall_blessings.js pays them into the tree once one is picked\n'
+          '# GENERATED by tools/gen_blessings.py: +%d skill point(s) in the tree of the player\'s Class (tag set by dragonfall_blessings.js)\n' % n +
+          ''.join('execute if entity @s[tag=df_tree_%s] run puffish_skills points add @s dragonfall:%s %d\n' % (b['id'], b['id'], n) for b in class_trees) +
+          '# Nitwit: the points raise the shared budget (dragonfall_blessings.js reads this source)\n'
+          'execute if entity @s[tag=df_tree_%s] run puffish_skills points add @s dragonfall:%s %d dragonfall:quest\n' % (NITWIT, class_trees[0]['id'], n) +
+          '# no Class yet: keep the points; dragonfall_blessings.js pays them into the tree once one is picked\n'
           'execute unless entity @s[tag=df_blessed] run scoreboard players add @s df_bless_pending %d\n' % n)
+    data = {
+        'trees': [dict(id=b['id'], name=tree_name(b), classes=b['affinity_class'], races=b['affinity_race'],
+                       sigils=[br['key'] + '_sigil' for br in b['branches']],
+                       kit=[[it, c] for it, c in b['kit']]) for b in BLESSINGS],
+        # magic pages (PLAN-20261219-06): Spellcraft is open by default; a race page is opened for its race,
+        # and its kit is given once when the page first opens
+        'spellcraft': SPELLCRAFT['id'],
+        'race_pages': [dict(id=b['id'], name=b['name'], race=b['race'], kit=[[it, c] for it, c in b['kit']]) for b in RACE_PAGES],
+        'nitwit': {'cls': NITWIT, 'trees': [b['id'] for b in class_trees], 'budget': LEVEL_LIMIT,
+                   'quest_tree': class_trees[0]['id'], 'kit': [[it, c] for it, c in NITWIT_KIT]},
+    }
     js = ('// GENERATED by tools/gen_blessings.py - do not edit by hand. Data for dragonfall_blessings.js.\n'
-          '// Ids are stored without namespace so tools/gen_selfcheck.py does not read them as item ids.\n'
-          'const DF_BLESSING_DATA = %s\n') % json.dumps([dict(id=b['id'], name=b['name'], classes=b['affinity_class'], races=b['affinity_race'],
-                                                             sigils=[br['key'] + '_sigil' for br in b['branches']]) for b in BLESSINGS], indent=1)
+          '// Tree, class and race ids are stored without namespace; kit entries are full item ids on purpose, so\n'
+          '// tools/gen_selfcheck.py checks that the starting items exist.\n'
+          'const DF_TREE_DATA = %s\n') % json.dumps(data, indent=1)
     w(os.path.join(KJS, 'dragonfall_blessing_data.js'), js)
-    print('wrote %d blessings, %d skills' % (len(BLESSINGS), nodes))
+    print('wrote %d pages, %d skills' % (len(pages), nodes))
 
 if __name__ == '__main__':
     main()

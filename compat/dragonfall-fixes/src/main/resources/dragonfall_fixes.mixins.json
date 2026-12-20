@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.dragonfall.fixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.dragonfall.fixes.mixin.FixesMixinPlugin",
+  "mixins": ["SoulElytraBoostPayloadMixin", "ElytraSlotDeeperDarkerPluginMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

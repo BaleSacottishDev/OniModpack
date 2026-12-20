@@ -1,0 +1,13 @@
+name = "Kings & Monsters"
+filename = "kingsandmonsters-2.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e509b341496c6f3a33408658ec469a38fbd31246"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9857190
+project-id = 1585531

@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Umbramancy",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:sculk"
+    }
+  },
+  "background": "minecraft:textures/block/sculk.png"
+}

@@ -10,19 +10,23 @@ const DF_HUD_ACTS = [
   "Act 2: Beasts of the Wild"
  ],
  [
-  "9B53E2983150677D",
+  "1B53E2983150677D",
   "Act 3: The Deep Below"
  ],
  [
-  "B90779FD8B55AFD7",
-  "Act 4: Fire and Sky"
+  "390779FD8B55AFD7",
+  "Act 4: Skies and Stars"
  ],
  [
-  "FB51DD751CAA8B72",
-  "Act 5: The Dragon Hunt"
+  "3DE30B8213E9F4B6",
+  "Act 5: The Burning Depths"
  ],
  [
-  "E0BFEAA8BC8072A2",
-  "Act 6: The End of Days"
+  "2F37310F89F957A2",
+  "Act 6: The Gathering Dark"
+ ],
+ [
+  "60BFEAA8BC8072A2",
+  "Act 7: The End of Days"
  ]
 ]

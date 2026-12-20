@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.dragonfall_kingdoms.escort_caravan.title"
+    },
+    "description": {
+      "translate": "advancements.dragonfall_kingdoms.escort_caravan.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "dragonfall_kingdoms:root"
+}

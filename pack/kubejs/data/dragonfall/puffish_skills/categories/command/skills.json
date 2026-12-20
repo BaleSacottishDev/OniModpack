@@ -5,104 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "dragon_rider_0": {
-    "x": -96,
+  "dragon_rider_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_mount"
+  },
+  "dragon_rider_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_tamedres"
+  },
+  "dragon_rider_0": {
+    "x": -340,
+    "y": -178,
     "definition": "dragon_rider_0"
   },
+  "dragon_rider_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_tamed"
+  },
+  "dragon_rider_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_fall"
+  },
   "dragon_rider_1": {
-    "x": -144,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "dragon_rider_1"
   },
+  "dragon_rider_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_mount"
+  },
+  "dragon_rider_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_tamedres"
+  },
   "dragon_rider_2": {
-    "x": -96,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "dragon_rider_2"
   },
+  "dragon_rider_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_tamed"
+  },
+  "dragon_rider_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_fall"
+  },
   "dragon_rider_3": {
-    "x": -120,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "dragon_rider_3"
   },
+  "dragon_rider_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_mount"
+  },
+  "dragon_rider_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_tamedres"
+  },
+  "dragon_rider_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_tamed"
+  },
+  "dragon_rider_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_fall"
+  },
+  "dragon_rider_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_mount"
+  },
+  "dragon_rider_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_tamedres"
+  },
   "dragon_rider_4": {
-    "x": -144,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "dragon_rider_4"
   },
+  "dragon_rider_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_tamed"
+  },
+  "dragon_rider_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_fall"
+  },
   "dragon_rider_5": {
-    "x": -96,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "dragon_rider_5"
   },
+  "dragon_rider_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_mount"
+  },
+  "dragon_rider_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_tamedres"
+  },
   "dragon_rider_6": {
-    "x": -120,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "dragon_rider_6"
   },
+  "dragon_rider_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_tamed"
+  },
+  "dragon_rider_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_fall"
+  },
+  "dragon_rider_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_mount"
+  },
+  "dragon_rider_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_tamedres"
+  },
+  "dragon_rider_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_tamed"
+  },
+  "dragon_rider_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_fall"
+  },
   "dragon_rider_7": {
-    "x": -144,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "dragon_rider_7"
   },
+  "dragon_rider_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_mount"
+  },
+  "dragon_rider_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_tamedres"
+  },
   "dragon_rider_8": {
-    "x": -120,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "dragon_rider_8"
   },
   "dragon_rider_sigil": {
-    "x": -68,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "dragon_rider_sigil"
   },
-  "warlord_0": {
-    "x": 144,
+  "warlord_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_tamed"
+  },
+  "warlord_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_summon"
+  },
+  "warlord_0": {
+    "x": 0,
+    "y": -178,
     "definition": "warlord_0"
   },
+  "warlord_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_melee"
+  },
+  "warlord_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_hp"
+  },
   "warlord_1": {
-    "x": 96,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "warlord_1"
   },
+  "warlord_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_armor"
+  },
+  "warlord_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_tamedres"
+  },
   "warlord_2": {
-    "x": 144,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "warlord_2"
   },
+  "warlord_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_tamed"
+  },
+  "warlord_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_summon"
+  },
   "warlord_3": {
-    "x": 120,
-    "y": -228,
+    "x": 0,
+    "y": -574,
     "definition": "warlord_3"
   },
+  "warlord_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_melee"
+  },
+  "warlord_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_hp"
+  },
+  "warlord_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_armor"
+  },
+  "warlord_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_tamedres"
+  },
+  "warlord_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_tamed"
+  },
+  "warlord_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_summon"
+  },
   "warlord_4": {
-    "x": 96,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "warlord_4"
   },
+  "warlord_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_melee"
+  },
+  "warlord_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_hp"
+  },
   "warlord_5": {
-    "x": 144,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "warlord_5"
   },
+  "warlord_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_armor"
+  },
+  "warlord_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_tamedres"
+  },
   "warlord_6": {
-    "x": 120,
-    "y": -366,
+    "x": 0,
+    "y": -970,
     "definition": "warlord_6"
   },
+  "warlord_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_tamed"
+  },
+  "warlord_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_summon"
+  },
+  "warlord_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_melee"
+  },
+  "warlord_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_hp"
+  },
+  "warlord_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_armor"
+  },
+  "warlord_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_tamedres"
+  },
   "warlord_7": {
-    "x": 96,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "warlord_7"
   },
+  "warlord_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_tamed"
+  },
+  "warlord_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_summon"
+  },
   "warlord_8": {
-    "x": 120,
-    "y": -458,
+    "x": 0,
+    "y": -1234,
     "definition": "warlord_8"
   },
   "warlord_sigil": {
-    "x": 172,
-    "y": -458,
+    "x": 52,
+    "y": -1234,
     "definition": "warlord_sigil"
+  },
+  "beastkeeper_s0": {
+    "x": 366,
+    "y": -90,
+    "definition": "small_tamedres"
+  },
+  "beastkeeper_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_regen"
+  },
+  "beastkeeper_0": {
+    "x": 340,
+    "y": -178,
+    "definition": "beastkeeper_0"
+  },
+  "beastkeeper_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_speed"
+  },
+  "beastkeeper_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_healing"
+  },
+  "beastkeeper_1": {
+    "x": 340,
+    "y": -310,
+    "definition": "beastkeeper_1"
+  },
+  "beastkeeper_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_tamed"
+  },
+  "beastkeeper_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_hp"
+  },
+  "beastkeeper_2": {
+    "x": 340,
+    "y": -442,
+    "definition": "beastkeeper_2"
+  },
+  "beastkeeper_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_tamedres"
+  },
+  "beastkeeper_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_regen"
+  },
+  "beastkeeper_3": {
+    "x": 340,
+    "y": -574,
+    "definition": "beastkeeper_3"
+  },
+  "beastkeeper_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_speed"
+  },
+  "beastkeeper_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_healing"
+  },
+  "beastkeeper_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_tamed"
+  },
+  "beastkeeper_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_hp"
+  },
+  "beastkeeper_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_tamedres"
+  },
+  "beastkeeper_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_regen"
+  },
+  "beastkeeper_4": {
+    "x": 340,
+    "y": -706,
+    "definition": "beastkeeper_4"
+  },
+  "beastkeeper_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_speed"
+  },
+  "beastkeeper_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_healing"
+  },
+  "beastkeeper_5": {
+    "x": 340,
+    "y": -838,
+    "definition": "beastkeeper_5"
+  },
+  "beastkeeper_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_tamed"
+  },
+  "beastkeeper_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_hp"
+  },
+  "beastkeeper_6": {
+    "x": 340,
+    "y": -970,
+    "definition": "beastkeeper_6"
+  },
+  "beastkeeper_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_tamedres"
+  },
+  "beastkeeper_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_regen"
+  },
+  "beastkeeper_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_speed"
+  },
+  "beastkeeper_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_healing"
+  },
+  "beastkeeper_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_tamed"
+  },
+  "beastkeeper_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_hp"
+  },
+  "beastkeeper_7": {
+    "x": 340,
+    "y": -1102,
+    "definition": "beastkeeper_7"
+  },
+  "beastkeeper_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_tamedres"
+  },
+  "beastkeeper_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_regen"
+  },
+  "beastkeeper_8": {
+    "x": 340,
+    "y": -1234,
+    "definition": "beastkeeper_8"
+  },
+  "beastkeeper_sigil": {
+    "x": 392,
+    "y": -1234,
+    "definition": "beastkeeper_sigil"
   }
 }

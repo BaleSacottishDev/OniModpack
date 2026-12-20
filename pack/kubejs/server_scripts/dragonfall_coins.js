@@ -16,6 +16,10 @@ const DF_BOSS_COINS = {
   "cog",
   4
  ],
+ "alexsmobs:void_worm": [
+  "crown",
+  1
+ ],
  "aquamirae:captain_cornelia": [
   "cog",
   2
@@ -24,9 +28,41 @@ const DF_BOSS_COINS = {
   "cog",
   2
  ],
+ "archaion:last_of_deepslate": [
+  "cog",
+  3
+ ],
+ "astral_dimension:angel_boss": [
+  "cog",
+  6
+ ],
+ "astral_dimension:anomal": [
+  "cog",
+  6
+ ],
+ "astral_dimension:jailor": [
+  "cog",
+  5
+ ],
+ "astral_dimension:tower_of_malice": [
+  "cog",
+  6
+ ],
+ "astral_dimension:void_giant": [
+  "cog",
+  6
+ ],
+ "astral_dimension:void_titan": [
+  "cog",
+  5
+ ],
+ "astral_dimension:void_visage": [
+  "cog",
+  5
+ ],
  "block_factorys_bosses:infernal_dragon": [
   "cog",
-  4
+  5
  ],
  "block_factorys_bosses:kraken": [
   "cog",
@@ -42,15 +78,19 @@ const DF_BOSS_COINS = {
  ],
  "block_factorys_bosses:underworld_knight": [
   "cog",
-  4
+  5
  ],
  "block_factorys_bosses:yeti": [
   "cog",
   2
  ],
  "born_in_chaos_v1:lord_pumpkinhead": [
-  "crown",
-  1
+  "cog",
+  6
+ ],
+ "born_in_chaos_v1:sir_the_headless": [
+  "cog",
+  6
  ],
  "born_in_chaos_v1:supreme_bonescaller": [
   "cog",
@@ -58,7 +98,7 @@ const DF_BOSS_COINS = {
  ],
  "bosses_of_mass_destruction:gauntlet": [
   "cog",
-  4
+  5
  ],
  "bosses_of_mass_destruction:lich": [
   "cog",
@@ -76,33 +116,45 @@ const DF_BOSS_COINS = {
   "cog",
   3
  ],
+ "cataclysm:ender_golem": [
+  "crown",
+  1
+ ],
  "cataclysm:ender_guardian": [
   "crown",
   1
  ],
  "cataclysm:ignis": [
   "cog",
-  4
+  5
+ ],
+ "cataclysm:ignited_revenant": [
+  "cog",
+  5
  ],
  "cataclysm:maledictus": [
   "cog",
-  3
+  6
  ],
  "cataclysm:netherite_monstrosity": [
   "cog",
-  4
+  5
  ],
  "cataclysm:scylla": [
-  "crown",
-  1
+  "cog",
+  6
  ],
  "cataclysm:the_harbinger": [
-  "crown",
-  1
+  "cog",
+  6
  ],
  "cataclysm:the_leviathan": [
-  "crown",
-  1
+  "cog",
+  6
+ ],
+ "cataclysm_spellbooks:ancient_ancient_remnant": [
+  "cog",
+  3
  ],
  "deep_aether:eots_controller": [
   "cog",
@@ -112,6 +164,10 @@ const DF_BOSS_COINS = {
   "cog",
   3
  ],
+ "discerning_the_eldritch:ascended_one": [
+  "cog",
+  6
+ ],
  "dwarfs_tyranny:skeleton_dwarf_king": [
   "cog",
   3
@@ -120,9 +176,33 @@ const DF_BOSS_COINS = {
   "cog",
   2
  ],
- "friendsandfoes:wildfire": [
+ "ec_ad:sculksaur": [
+  "cog",
+  3
+ ],
+ "eternal_starlight:lunar_monstrosity": [
   "cog",
   4
+ ],
+ "eternal_starlight:permafrost": [
+  "cog",
+  4
+ ],
+ "eternal_starlight:starlight_golem": [
+  "cog",
+  4
+ ],
+ "eternal_starlight:the_gatekeeper": [
+  "cog",
+  4
+ ],
+ "friendsandfoes:wildfire": [
+  "cog",
+  5
+ ],
+ "ftboceanmobs:rift_weaver": [
+  "cog",
+  2
  ],
  "graveyard:lich": [
   "cog",
@@ -132,6 +212,10 @@ const DF_BOSS_COINS = {
   "cog",
   6
  ],
+ "iceandfire:hydra": [
+  "cog",
+  2
+ ],
  "iceandfire:ice_dragon": [
   "cog",
   6
@@ -139,6 +223,82 @@ const DF_BOSS_COINS = {
  "iceandfire:lightning_dragon": [
   "cog",
   6
+ ],
+ "irons_spellbooks:dead_king": [
+  "cog",
+  1
+ ],
+ "irons_spellbooks:fire_boss": [
+  "cog",
+  5
+ ],
+ "kingsandmonsters:ogre_lord": [
+  "cog",
+  2
+ ],
+ "legendary_monsters:ancient_guardian": [
+  "cog",
+  3
+ ],
+ "legendary_monsters:beheaded_knight": [
+  "cog",
+  1
+ ],
+ "legendary_monsters:cloud_golem": [
+  "cog",
+  4
+ ],
+ "legendary_monsters:dune_sentinel": [
+  "cog",
+  2
+ ],
+ "legendary_monsters:frostbitten_golem": [
+  "cog",
+  2
+ ],
+ "legendary_monsters:lava_eater": [
+  "cog",
+  5
+ ],
+ "legendary_monsters:overgrown_colossus": [
+  "cog",
+  2
+ ],
+ "legendary_monsters:posessed_paladin": [
+  "cog",
+  3
+ ],
+ "legendary_monsters:resurrected_knight": [
+  "cog",
+  1
+ ],
+ "legendary_monsters:shulker_mimic": [
+  "crown",
+  1
+ ],
+ "legendary_monsters:skeletosaurus": [
+  "cog",
+  1
+ ],
+ "legendary_monsters:the_obliterator": [
+  "crown",
+  1
+ ],
+ "legendary_monsters:warped_fungussus": [
+  "cog",
+  5
+ ],
+ "legendary_monsters:withered_abomination": [
+  "cog",
+  5
+ ],
+ "minecells:concierge": [
+  "cog",
+  1
+ ],
+ "minecells:conjunctivius": [
+  "cog",
+  1
  ],
  "minecraft:ender_dragon": [
   "crown",
@@ -150,7 +310,7 @@ const DF_BOSS_COINS = {
  ],
  "minecraft:wither": [
   "cog",
-  4
+  5
  ],
  "mowziesmobs:ferrous_wroughtnaut": [
   "cog",
@@ -168,9 +328,57 @@ const DF_BOSS_COINS = {
   "cog",
   1
  ],
+ "pasterdream:aaroncos_lefthand_0": [
+  "cog",
+  4
+ ],
+ "pasterdream:aaroncos_righthand_0": [
+  "cog",
+  4
+ ],
+ "pasterdream:black_beetle_mother": [
+  "cog",
+  4
+ ],
+ "remnants:forgotten_watcher": [
+  "crown",
+  1
+ ],
+ "remnants:gravebound_warden": [
+  "crown",
+  1
+ ],
+ "remnants:hollow_sovereign": [
+  "crown",
+  1
+ ],
+ "remnants:ossukage": [
+  "crown",
+  1
+ ],
+ "theabyss:crystal_golem": [
+  "cog",
+  3
+ ],
+ "theabyss:elder": [
+  "cog",
+  3
+ ],
+ "theabyss:nightblade_boss": [
+  "crown",
+  1
+ ],
+ "theabyss:the_roka": [
+  "cog",
+  3
+ ],
  "undergarden:forgotten_guardian": [
   "cog",
   3
+ ],
+ "unusualend:endstone_golem": [
+  "crown",
+  1
  ]
 }
 const DF_COINS = ['spur', 'bevel', 'sprocket', 'cog', 'crown', 'sun']
@@ -185,16 +393,27 @@ function dfCoinDrop(event, entity) {
   }
 }
 
+// Pays every player within 48 blocks in the boss's dimension.
+// level.players() can't be called from Rhino (a field named players hides it), so use the server list.
+function dfPayBossBounty(entity, boss) {
+  var dim = String(entity.level.dimension)
+  entity.server.players.forEach(p => {
+    if (String(p.level.dimension) == dim && p.distanceTo(entity) <= 48) {
+      p.give(Item.of('numismatics:' + boss[0], boss[1]))
+      p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
+    }
+  })
+}
+
 EntityEvents.death(event => {
   const entity = event.entity
   const boss = DF_BOSS_COINS[String(entity.getEncodeId())]
   if (boss) {
-    entity.level.players().forEach(p => {
-      if (p.distanceTo(entity) <= 48) {
-        p.give(Item.of('numismatics:' + boss[0], boss[1]))
-        p.tell(Text.gold(`[Dragonfall] Bounty paid: ${boss[1]} ${boss[0]}${boss[1] > 1 ? 's' : ''}`))
-      }
-    })
+    try {
+      dfPayBossBounty(entity, boss)
+    } catch (e) {
+      console.error(`[Dragonfall] boss bounty failed: ${e}`)
+    }
     return
   }
   try {

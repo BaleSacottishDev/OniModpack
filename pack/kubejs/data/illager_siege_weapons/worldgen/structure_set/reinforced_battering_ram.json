@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "illager_siege_weapons:reinforced_battering_ram",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 4096,
+    "separation": 4000,
+    "salt": 1012955560
+  }
+}

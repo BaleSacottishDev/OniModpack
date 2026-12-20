@@ -1,0 +1,13 @@
+name = "The Abyss: The First Light"
+filename = "theabyss-neoforge-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ab30ceae20b7159e4b9d905a2758928e9a539dd9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9809284
+project-id = 440647

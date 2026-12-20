@@ -1,6 +1,5 @@
 package dev.dragonfall.dice;
 
-import com.cyberday1.neoorigins.data.OriginDataManager;
 import com.cyberday1.neoorigins.screen.detail.OriginDetailPanel;
 import com.cyberday1.neoorigins.screen.model.OriginDetailViewModel;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,78 +9,122 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.item.Items;
-import net.minecraft.util.FormattedCharSequence;
-import java.util.List;
 
+/**
+ * First-join screen with two dice side by side: the race die (2 rolls) and the Class die (4 rolls).
+ * Each side can also be chosen by hand in the Neo Origins picker, as long as its die was never rolled.
+ */
 public final class FateScreen extends Screen {
+    private static final double REVEAL=6, SETTLED=6.8;
+    /** One side of the screen: the race or the Class. */
+    private final class Slot {
+        final boolean clazz;final String title;final int maxRolls;
+        Button roll,choose,details;
+        OriginDetailViewModel model=OriginDetailViewModel.EMPTY;
+        String shownId="";int shownRolls=0;long animationStart=0;boolean confirm=false;
+        Slot(boolean clazz){this.clazz=clazz;title=clazz?"Class":"Race";maxRolls=clazz?DiceServer.CLASS_ROLLS:DiceServer.ORIGIN_ROLLS;}
+        int rolls(){return state==null?0:clazz?state.classRolls():state.originRolls();}
+        String id(){return state==null?"":clazz?state.clazz():state.origin();}
+        boolean chosen(){return state!=null&&(clazz?state.classChosen():state.originChosen());}
+        int value(){return clazz?state.classRoll():state.originRoll();}
+        int count(){return clazz?state.classCount():state.originCount();}
+        long revealAt(){return clazz?state.classRevealAt():state.originRevealAt();}
+        /** A die result is on the table (not a hand-made choice). */
+        boolean rolled(){return !chosen()&&rolls()>0&&!id().isEmpty();}
+        boolean decided(){return chosen()||rolled();}
+        double seconds(){return animationStart==0?99:(System.nanoTime()-animationStart)/1_000_000_000d;}
+        boolean settled(){return seconds()>=SETTLED;}
+        boolean revealed(){return chosen()||rolled()&&seconds()>=REVEAL;}
+    }
+    private final Slot race=new Slot(false),clazz=new Slot(true);
     private DiceMod.Reply state;
-    private Button normal,random,accept,reroll,originDetails,classDetails,backToResults;
+    private Button accept,backToResults;
     private OriginDetailPanel detailPanel;
-    private boolean returningFromNormal,autoRoll,pendingReroll;
-    private OriginDetailViewModel originModel=OriginDetailViewModel.EMPTY,classModel=OriginDetailViewModel.EMPTY;
-    private long exitStart=0;
-    private boolean waiting=true,confirmReroll=false;
-    private int shownRolls=0;
-    private long animationStart=0;
+    private boolean waiting=true;
     private String message="Connecting to fate…";
     private SimpleSoundInstance sound;
-    public FateScreen(){this(false,false);}
-    public FateScreen(boolean returningFromNormal,boolean autoRoll){super(Component.literal("Choose Your Fate"));this.returningFromNormal=returningFromNormal;this.autoRoll=autoRoll;}
+    public FateScreen(){super(Component.literal("Choose Your Fate"));}
     @Override protected void init(){
-        int y=height-38;
-        normal=addRenderableWidget(Button.builder(Component.literal("Normal"),b->{waiting=true;DiceClient.request(3);}).bounds(width/2-145,y,135,20).build());
-        random=addRenderableWidget(Button.builder(Component.literal("Random"),b->{waiting=true;DiceClient.request(1);}).bounds(width/2+10,y,135,20).build());
-        accept=addRenderableWidget(Button.builder(Component.literal("Accept Fate"),b->{waiting=true;DiceClient.request(2);}).bounds(width/2-145,y,135,20).build());
-        reroll=addRenderableWidget(Button.builder(Component.literal("Roll Again (1 left)"),b->{
-            if(!confirmReroll){confirmReroll=true;reroll.setMessage(Component.literal("Confirm final roll"));message="Final roll replaces both. Confirm to continue.";}
-            else{confirmReroll=false;waiting=true;pendingReroll=true;message="";exitStart=System.nanoTime();}
-        }).bounds(width/2+10,y,135,20).build());
-        originDetails=addRenderableWidget(Button.builder(Component.literal("View Details"),b->openDetails(false)).bounds(0,0,100,20).build());
-        classDetails=addRenderableWidget(Button.builder(Component.literal("View Details"),b->openDetails(true)).bounds(0,0,100,20).build());
-        backToResults=addRenderableWidget(Button.builder(Component.literal("Back to Results"),b->{detailPanel=null;updateButtons();}).bounds(width/2-80,y,160,20).build());
+        for(Slot s:new Slot[]{race,clazz}){
+            s.roll=addRenderableWidget(Button.builder(Component.literal("Roll"),b->pressRoll(s)).bounds(0,0,90,20).build());
+            s.choose=addRenderableWidget(Button.builder(Component.literal("Choose myself"),b->pressChoose(s)).bounds(0,0,90,20).build());
+            s.details=addRenderableWidget(Button.builder(Component.literal("View Details"),b->openDetails(s)).bounds(0,0,100,20).build());
+        }
+        accept=addRenderableWidget(Button.builder(Component.literal("Accept Fate"),b->{waiting=true;DiceClient.request(2);}).bounds(width/2-80,height-28,160,20).build());
+        backToResults=addRenderableWidget(Button.builder(Component.literal("Back to Results"),b->{detailPanel=null;updateButtons();}).bounds(width/2-80,height-38,160,20).build());
         if(detailPanel!=null)detailPanel.setBounds(12,18,width-24,height-72);
-        updateButtons();DiceClient.request(returningFromNormal?4:0);returningFromNormal=false;
+        layout();updateButtons();
+        if(state==null)DiceClient.request(0);
     }
+    private int margin(){return 12;}
+    private int columnWidth(){return (width-margin()*2-10)/2;}
+    private int columnX(Slot s){return s.clazz?margin()+columnWidth()+10:margin();}
+    private void layout(){
+        int w=columnWidth(),bw=Math.min(120,(w-6)/2),y=height-54;
+        for(Slot s:new Slot[]{race,clazz}){
+            int cx=columnX(s)+w/2;
+            s.roll.setWidth(bw);s.choose.setWidth(bw);
+            s.roll.setPosition(cx-bw-3,y);s.choose.setPosition(cx+3,y);
+        }
+    }
+    private void pressRoll(Slot s){
+        // a roll that replaces a result on the table needs a second click
+        if(s.rolled()&&!s.confirm){clearConfirm();s.confirm=true;message="This roll replaces your current "+s.title.toLowerCase(java.util.Locale.ROOT)+". Click again to confirm.";updateButtons();return;}
+        clearConfirm();waiting=true;message="";DiceClient.request(s.clazz?5:1);
+    }
+    private void pressChoose(Slot s){
+        // choosing the Class by hand locks in a rolled race first
+        if(s.clazz&&race.rolled()&&!s.confirm){clearConfirm();s.confirm=true;message="This locks in your rolled race. Click again to confirm.";updateButtons();return;}
+        clearConfirm();waiting=true;message="";DiceClient.request(s.clazz?6:3);
+    }
+    private void clearConfirm(){race.confirm=clazz.confirm=false;}
     void receive(DiceMod.Reply reply){
-        boolean newRoll=reply.rolls()>shownRolls;
-        state=reply;waiting=false;pendingReroll=false;message=reply.message();
-        if(autoRoll){autoRoll=false;if(reply.mode().isEmpty()&&reply.rolls()==0){waiting=true;DiceClient.request(1);}}
-        if(newRoll){
-            shownRolls=reply.rolls();
-            originModel=OriginDetailViewModel.compute(ResourceLocation.parse(reply.origin()),false);
-            classModel=OriginDetailViewModel.compute(ResourceLocation.parse(reply.clazz()),true);
-            // A reconnect displays the saved roll; it never consumes another chance.
-            long remaining=Math.max(0,Math.min(6000,reply.revealAt()-System.currentTimeMillis()));
-            animationStart=System.nanoTime()-(6000-remaining)*1_000_000L;
-            if(remaining>5500){
-                if(sound!=null)minecraft.getSoundManager().stop(sound);
-                sound=SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(DiceMod.ID,"roll")),1,1);
-                minecraft.getSoundManager().play(sound);
+        state=reply;waiting=false;message=reply.message();clearConfirm();
+        for(Slot s:new Slot[]{race,clazz}){
+            String id=s.id();
+            if(!id.equals(s.shownId)){
+                s.shownId=id;
+                var parsed=id.isEmpty()?null:ResourceLocation.tryParse(id);
+                s.model=parsed==null?OriginDetailViewModel.EMPTY:OriginDetailViewModel.compute(parsed,s.clazz);
             }
+            if(s.rolls()>s.shownRolls&&s.rolled()){
+                // A reconnect displays the saved roll; it never consumes another chance.
+                long remaining=Math.max(0,Math.min(6000,s.revealAt()-System.currentTimeMillis()));
+                s.animationStart=System.nanoTime()-(6000-remaining)*1_000_000L;
+                if(remaining>5500&&minecraft!=null){
+                    if(sound!=null)minecraft.getSoundManager().stop(sound);
+                    sound=SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(DiceMod.ID,"roll")),1,1);
+                    minecraft.getSoundManager().play(sound);
+                }
+            }
+            s.shownRolls=s.rolls();
         }
         updateButtons();
     }
-    private double seconds(){return animationStart==0?0:(System.nanoTime()-animationStart)/1_000_000_000d;}
-    private void updateButtons(){if(normal==null)return;boolean rolled=state!=null&&state.rolls()>0,details=detailPanel!=null;
-        normal.visible=random.visible=!rolled&&!details;accept.visible=reroll.visible=rolled&&!details;
-        originDetails.visible=classDetails.visible=rolled&&!details&&panelProgress()>0;
+    private boolean busy(){return waiting||race.rolled()&&!race.settled()||clazz.rolled()&&!clazz.settled();}
+    private void updateButtons(){
+        if(accept==null)return;
+        boolean details=detailPanel!=null,idle=!busy()&&state!=null;
+        for(Slot s:new Slot[]{race,clazz}){
+            int left=s.maxRolls-s.rolls();
+            // the Class waits for the race: its pool can depend on it
+            boolean open=!s.chosen()&&(!s.clazz||race.decided());
+            s.roll.visible=!details&&!s.chosen();
+            s.roll.active=idle&&open&&left>0;
+            s.roll.setMessage(Component.literal(s.confirm&&s.rolled()?"Confirm roll":left<=0?"No rolls left":(s.rolls()>0?"Roll again":"Roll")+" ("+left+" left)"));
+            // a die that was rolled can no longer be swapped for a hand-made choice
+            s.choose.visible=!details&&!s.chosen()&&s.rolls()==0;
+            s.choose.active=idle&&open;
+            s.choose.setMessage(Component.literal(s.confirm&&!s.rolled()?"Confirm":"Choose myself"));
+            s.details.visible=!details&&s.revealed()&&s.model.origin()!=null;
+            s.details.active=!waiting;
+        }
+        accept.visible=!details;
+        accept.active=idle&&race.decided()&&clazz.rolled();
         backToResults.visible=details;
-        normal.active=random.active=!waiting;accept.active=rolled&&!waiting&&seconds()>=6.8&&exitStart==0;reroll.active=accept.active&&state.rolls()<2;
-        originDetails.active=classDetails.active=accept.active;
-        if(!confirmReroll)reroll.setMessage(Component.literal(state!=null&&state.rolls()>=2?"No rolls remaining":"Roll Again (1 left)"));
     }
-    @Override public void tick(){
-        if(exitStart!=0&&(System.nanoTime()-exitStart)/1_000_000_000d>=.35){exitStart=0;DiceClient.request(1);}
-        updateButtons();
-    }
-    private double panelProgress(){
-        if(state==null||state.rolls()==0)return 0;
-        if(pendingReroll&&exitStart==0)return 0;
-        if(exitStart!=0){double t=Math.min(1,(System.nanoTime()-exitStart)/350_000_000d);return 1-t*t*(3-2*t);}
-        double t=Math.max(0,Math.min(1,(seconds()-6)/.8));return t*t*(3-2*t);
-    }
-    private void openDetails(boolean clazz){detailPanel=new OriginDetailPanel(font);detailPanel.setBounds(12,18,width-24,height-72);detailPanel.setOrigin(clazz?classModel:originModel);updateButtons();setFocused(backToResults);}
+    @Override public void tick(){updateButtons();}
+    private void openDetails(Slot s){detailPanel=new OriginDetailPanel(font);detailPanel.setBounds(12,18,width-24,height-72);detailPanel.setOrigin(s.model);updateButtons();setFocused(backToResults);}
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){return detailPanel!=null?detailPanel.mouseScrolled(x,y,vertical):super.mouseScrolled(x,y,horizontal,vertical);}
     @Override public boolean mouseClicked(double x,double y,int button){if(detailPanel!=null&&detailPanel.mouseClicked(x,y,button))return true;return super.mouseClicked(x,y,button);}
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){return detailPanel!=null&&detailPanel.mouseDragged(x,y,button)||super.mouseDragged(x,y,button,dx,dy);}
@@ -96,44 +139,48 @@ public final class FateScreen extends Screen {
         g.fill(0,0,width,height,0xEE0B1018);
         if(detailPanel!=null){detailPanel.render(g);g.drawCenteredString(font,"Viewing details costs no rolls",width/2,height-52,0xB8B3A8);super.render(g,mouseX,mouseY,partial);return;}
         int left=Math.max(10,width/2-230),right=width-left;
-        g.fill(left,14,right,15,0xFF9E855A);g.fill(left,height-52,right,height-51,0xFF796446);
-        g.drawCenteredString(font,"ONITENSEI EMPIRES",width/2,23,0xB6A584);
-        g.drawCenteredString(font,"Choose Your Fate",width/2,39,0xF1DFB9);
-        boolean rolled=state!=null&&state.rolls()>0;
-        if(!rolled){
-            int cy=height/2-10;
-            g.renderItem(Items.BOOK.getDefaultInstance(),width/2-88,cy-40);
-            DiceMesh.of(20).draw(g,font,width/2+80,cy-25,24,0,0,20,false,false);
-            g.drawCenteredString(font,"Normal",width/2-80,cy,0xF1DFB9);g.drawCenteredString(font,"Random",width/2+80,cy,0xF1DFB9);
-            g.drawCenteredString(font,"Choose your Origin",width/2-80,cy+17,0xB8B3A8);g.drawCenteredString(font,"Two chances",width/2+80,cy+17,0xB8B3A8);
-            g.drawCenteredString(font,"and Class yourself",width/2-80,cy+29,0xB8B3A8);g.drawCenteredString(font,"One Origin + Class per roll",width/2+80,cy+29,0xB8B3A8);
-        }else{
-            double time=seconds(),p=panelProgress();boolean highlight=time>=6;int x1=width/2-width/5,x2=width/2+width/5;
-            float originalSize=Math.min(55,Math.min(width*.12f,(height-155)*.38f));
-            float smallSize=Math.max(16,Math.min(30,(height-280)*.15f+16));
-            float size=(float)(originalSize+(smallSize-originalSize)*p);
-            int cy=(int)(Math.max(94,height/2-5)+(68+smallSize-Math.max(94,height/2-5))*p);
-            int labelY=(int)(64-9*p);
-            g.drawCenteredString(font,"Origin · D"+state.originCount(),x1,labelY,0xE4D7BC);g.drawCenteredString(font,"Class · D"+state.classCount(),x2,labelY,0xE4D7BC);
-            DiceMesh.of(state.originCount()).draw(g,font,x1,cy,size,time,state.originRoll(),state.originCount(),true,highlight);
-            DiceMesh.of(state.classCount()).draw(g,font,x2,cy,size,time,state.classRoll(),state.classCount(),true,highlight);
-            int below=(int)(cy+size+16),color=highlight?0xFFE3A3:0xBBC2CE;
-            if(p==0){g.drawCenteredString(font,time<3?"Rolling…":String.valueOf(state.originRoll()),x1,below,color);
-            g.drawCenteredString(font,time<3?"Rolling…":String.valueOf(state.classRoll()),x2,below,color);}
-            if(p>0){
-                int gap=10,margin=12,cardW=(width-margin*2-gap)/2,top=(int)(68+2*smallSize+6),cardH=height-54-top;
-                int shift=(int)((1-p)*(width/2+cardW));
-                drawSummary(g,originModel,margin-shift,top,cardW,cardH,originDetails);
-                drawSummary(g,classModel,margin+cardW+gap+shift,top,cardW,cardH,classDetails);
-            }
-            g.drawCenteredString(font,"Roll "+state.rolls()+" / 2",width/2,51,0xB8B3A8);
-        }
-        if(!message.isEmpty())g.drawCenteredString(font,message,width/2,height-12,0xE5C78D);
+        g.fill(left,14,right,15,0xFF9E855A);g.fill(left,height-60,right,height-59,0xFF796446);
+        g.drawCenteredString(font,"ONITENSEI EMPIRES",width/2,20,0xB6A584);
+        g.drawCenteredString(font,"Choose Your Fate",width/2,32,0xF1DFB9);
+        drawSlot(g,race);drawSlot(g,clazz);
+        if(!message.isEmpty())g.drawCenteredString(font,message,width/2,height-70,0xE5C78D);
         super.render(g,mouseX,mouseY,partial);
     }
-    private void drawSummary(GuiGraphics g,OriginDetailViewModel model,int x,int y,int w,int h,Button details){
-        if(model.origin()==null)return;
-        g.enableScissor(8,70,width-8,height-50);
+    private void drawSlot(GuiGraphics g,Slot s){
+        int w=columnWidth(),x=columnX(s),cx=x+w/2,top=46,bottom=height-74;
+        String label=s.title;
+        if(s.chosen())label+=" · chosen by you";
+        else if(s.rolled())label+=" · D"+s.count()+" · roll "+s.rolls()+" / "+s.maxRolls;
+        else label+=" · "+s.maxRolls+" rolls";
+        g.drawCenteredString(font,label,cx,top,0xE4D7BC);
+        s.details.setPosition(-200,-200);
+        if(s.chosen()){drawSummary(g,s,x,top+14,w,bottom-top-14);return;}
+        if(!s.rolled()){
+            // nothing rolled yet: an idle die and a hint
+            float size=Math.min(30,Math.max(16,(bottom-top-50)*.3f));int cy=(top+bottom)/2-10;
+            DiceMesh.of(20).draw(g,font,cx,cy,size,0,0,20,false,false);
+            String hint=s.clazz&&!race.decided()?"Settle your race first":s.rolls()>0?"Roll again":"Roll the die, or choose yourself";
+            g.drawCenteredString(font,hint,cx,(int)(cy+size+14),0xB8B3A8);
+            return;
+        }
+        double time=s.seconds();boolean highlight=time>=REVEAL;
+        // the die shrinks to the top of its column while the summary card comes in
+        double p=Math.max(0,Math.min(1,(time-REVEAL)/(SETTLED-REVEAL)));p=p*p*(3-2*p);
+        float big=Math.min(48,Math.max(18,(bottom-top-40)*.36f)),small=Math.max(14,Math.min(22,(bottom-top)*.1f));
+        float size=(float)(big+(small-big)*p);
+        int cyBig=(top+bottom)/2,cySmall=(int)(top+16+small);
+        int cy=(int)(cyBig+(cySmall-cyBig)*p);
+        DiceMesh.of(s.count()).draw(g,font,cx,cy,size,time,s.value(),s.count(),true,highlight);
+        if(p==0)g.drawCenteredString(font,time<3?"Rolling…":String.valueOf(s.value()),cx,(int)(cy+size+12),highlight?0xFFE3A3:0xBBC2CE);
+        if(p>0){
+            int cardTop=(int)(top+20+2*small+8),cardH=bottom-cardTop;
+            int shift=(int)((1-p)*(w+margin()+10))*(s.clazz?1:-1);
+            drawSummary(g,s,x+shift,cardTop,w,cardH);
+        }
+    }
+    private void drawSummary(GuiGraphics g,Slot s,int x,int y,int w,int h){
+        var model=s.model;if(model.origin()==null||h<30)return;
+        g.enableScissor(8,44,width-8,height-62);
         g.fill(x,y,x+w,y+h,0xFFE8D6AE);g.fill(x,y,x+w,y+1,0xFFB29561);g.fill(x,y+h-1,x+w,y+h,0xFFB29561);
         var origin=model.origin();g.renderItem(origin.icon(),x+6,y+5);
         var names=font.split(origin.name(),w-32);if(!names.isEmpty())g.drawString(font,names.getFirst(),x+27,y+5,0xFF382B1C,false);
@@ -141,12 +188,7 @@ public final class FateScreen extends Screen {
         var lines=font.split(origin.description(),w-24);int available=Math.max(1,(h-55)/10);
         for(int i=0;i<Math.min(available,lines.size());i++)g.drawString(font,lines.get(i),x+8,y+29+i*10,0xFF493721,false);
         if(lines.size()>available)g.drawString(font,"…",x+w-12,y+29+(available-1)*10,0xFF493721,false);
-        details.setPosition(x+(w-100)/2,y+h-23);
+        s.details.setPosition(x+(w-100)/2,y+h-23);
         g.disableScissor();
-    }
-    private void drawChoice(GuiGraphics g,String id,int cx,int y,int maxWidth){
-        var origin=OriginDataManager.INSTANCE.getOrigin(ResourceLocation.parse(id));if(origin==null)return;
-        List<FormattedCharSequence> lines=font.split(origin.name(),maxWidth);
-        for(int i=0;i<Math.min(lines.size(),2);i++)g.drawCenteredString(font,lines.get(i),cx,y+i*10,0xF1DFB9);
     }
 }

@@ -1,0 +1,39 @@
+{
+  "tier": 3,
+  "near": [
+    "barracks",
+    "guardtower"
+  ],
+  "skins": [
+    "knight%s1"
+  ],
+  "trades": [],
+  "hire": [
+    {
+      "entity": "recruits:recruit",
+      "price": 128
+    },
+    {
+      "entity": "recruits:recruit_shieldman",
+      "price": 192
+    },
+    {
+      "entity": "recruits:bowman",
+      "price": 192
+    },
+    {
+      "entity": "recruits:crossbowman",
+      "price": 256
+    },
+    {
+      "entity": "recruits:horseman",
+      "price": 512
+    },
+    {
+      "entity": "recruits:captain",
+      "price": 1024,
+      "rare": 0.1,
+      "min": "citizen"
+    }
+  ]
+}

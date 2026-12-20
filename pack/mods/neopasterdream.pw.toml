@@ -1,0 +1,13 @@
+name = "NeoPasterDream"
+filename = "pasterdream-0.2026.11.9.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "63f3da32059f165f85d90b92f845edfd3a266e0c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9731756
+project-id = 1575033

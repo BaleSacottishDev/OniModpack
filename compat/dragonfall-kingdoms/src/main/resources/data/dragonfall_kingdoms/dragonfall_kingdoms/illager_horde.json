@@ -1,0 +1,108 @@
+{
+  "faction_name": "Mistwood Illager Horde",
+  "order": 4,
+  "style": "nordic",
+  "min_distance": 2500,
+  "max_distance": 3500,
+  "biomes": [
+    "#minecraft:is_taiga",
+    "minecraft:snowy_plains",
+    "minecraft:dark_forest",
+    "minecraft:savanna"
+  ],
+  "max_height_diff": 8,
+  "core_radius": 80,
+  "territory_radius": 200,
+  "buffer_radius": 200,
+  "max_townsfolk": 2,
+  "max_soldiers": 14,
+  "population": 900,
+  "army": 700,
+  "joinable": false,
+  "soldier_source": "native",
+  "soldier_types": [
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "illagerinvasion:marauder",
+    "illagerinvasion:basher",
+    "illagerinvasion:provoker",
+    "illagerinvasion:sorcerer"
+  ],
+  "skin_set": "nordic",
+  "color": "0x556B2F",
+  "start_reputation": -60,
+  "origin_reputation": {
+    "neoorigins:piglin": 10
+  },
+  "vampirism_reputation": {},
+  "buildings": [
+    "fundamentals/townhall2",
+    "medievaloak:decorations/misc/citysquare",
+    "military/barracks2",
+    "military/guardtower2",
+    "military/guardtower2",
+    "fundamentals/residence2",
+    "craftsmanship/storage/warehouse2",
+    "craftsmanship/metallurgy/blacksmith2",
+    "fundamentals/tavern1"
+  ],
+  "trades": [
+    {
+      "item": "minecraft:crossbow",
+      "count": 1,
+      "price": 48,
+      "type": "buy",
+      "tag": "goods"
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 4,
+      "price": 32,
+      "type": "buy",
+      "tag": "goods"
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "count": 1,
+      "price": 1024,
+      "type": "buy",
+      "tag": "goods"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 8,
+      "price": 24,
+      "type": "sell",
+      "tag": "material"
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 8,
+      "price": 12,
+      "type": "sell",
+      "tag": "material"
+    }
+  ],
+  "economy": {
+    "food_make": 8,
+    "food_need": 4,
+    "material_make": 4,
+    "material_need": 4,
+    "treasury": 2000,
+    "tax_per_100": 0,
+    "upkeep_per_100": 12,
+    "raid_per_100": 15
+  },
+  "relations": {
+    "human_kingdom": -80,
+    "dwarven_federation": -80,
+    "night_dynasty": -80
+  },
+  "npcs": {
+    "farmer": -1,
+    "rancher": -1,
+    "jeweler": -1,
+    "wizard": -1,
+    "captain": -1
+  }
+}

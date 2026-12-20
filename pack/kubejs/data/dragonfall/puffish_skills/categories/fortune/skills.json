@@ -5,104 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "merchant_0": {
-    "x": -96,
+  "merchant_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_luck"
+  },
+  "merchant_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_xp"
+  },
+  "merchant_0": {
+    "x": -340,
+    "y": -178,
     "definition": "merchant_0"
   },
+  "merchant_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_fortune"
+  },
+  "merchant_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_lifesteal"
+  },
   "merchant_1": {
-    "x": -144,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "merchant_1"
   },
+  "merchant_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_luck"
+  },
+  "merchant_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_xp"
+  },
   "merchant_2": {
-    "x": -96,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "merchant_2"
   },
+  "merchant_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_fortune"
+  },
+  "merchant_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_lifesteal"
+  },
   "merchant_3": {
-    "x": -120,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "merchant_3"
   },
+  "merchant_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "merchant_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_xp"
+  },
+  "merchant_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_fortune"
+  },
+  "merchant_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_lifesteal"
+  },
+  "merchant_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_luck"
+  },
+  "merchant_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_xp"
+  },
   "merchant_4": {
-    "x": -144,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "merchant_4"
   },
+  "merchant_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_fortune"
+  },
+  "merchant_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_lifesteal"
+  },
   "merchant_5": {
-    "x": -96,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "merchant_5"
   },
+  "merchant_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_luck"
+  },
+  "merchant_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_xp"
+  },
   "merchant_6": {
-    "x": -120,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "merchant_6"
   },
+  "merchant_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_fortune"
+  },
+  "merchant_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_lifesteal"
+  },
+  "merchant_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_luck"
+  },
+  "merchant_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_xp"
+  },
+  "merchant_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_fortune"
+  },
+  "merchant_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_lifesteal"
+  },
   "merchant_7": {
-    "x": -144,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "merchant_7"
   },
+  "merchant_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_luck"
+  },
+  "merchant_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_xp"
+  },
   "merchant_8": {
-    "x": -120,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "merchant_8"
   },
   "merchant_sigil": {
-    "x": -68,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "merchant_sigil"
   },
-  "wayfarer_0": {
-    "x": 144,
+  "wayfarer_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_speed"
+  },
+  "wayfarer_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_sprint"
+  },
+  "wayfarer_0": {
+    "x": 0,
+    "y": -178,
     "definition": "wayfarer_0"
   },
+  "wayfarer_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_jump"
+  },
+  "wayfarer_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_fall"
+  },
   "wayfarer_1": {
-    "x": 96,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "wayfarer_1"
   },
+  "wayfarer_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_mount"
+  },
+  "wayfarer_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_dodge"
+  },
   "wayfarer_2": {
-    "x": 144,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "wayfarer_2"
   },
+  "wayfarer_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_speed"
+  },
+  "wayfarer_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_sprint"
+  },
   "wayfarer_3": {
-    "x": 120,
-    "y": -228,
+    "x": 0,
+    "y": -574,
     "definition": "wayfarer_3"
   },
+  "wayfarer_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_jump"
+  },
+  "wayfarer_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_fall"
+  },
+  "wayfarer_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_mount"
+  },
+  "wayfarer_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_dodge"
+  },
+  "wayfarer_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_speed"
+  },
+  "wayfarer_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_sprint"
+  },
   "wayfarer_4": {
-    "x": 96,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "wayfarer_4"
   },
+  "wayfarer_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_jump"
+  },
+  "wayfarer_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_fall"
+  },
   "wayfarer_5": {
-    "x": 144,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "wayfarer_5"
   },
+  "wayfarer_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_mount"
+  },
+  "wayfarer_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_dodge"
+  },
   "wayfarer_6": {
-    "x": 120,
-    "y": -366,
+    "x": 0,
+    "y": -970,
     "definition": "wayfarer_6"
   },
+  "wayfarer_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_speed"
+  },
+  "wayfarer_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_sprint"
+  },
+  "wayfarer_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_jump"
+  },
+  "wayfarer_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_fall"
+  },
+  "wayfarer_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_mount"
+  },
+  "wayfarer_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_dodge"
+  },
   "wayfarer_7": {
-    "x": 96,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "wayfarer_7"
   },
+  "wayfarer_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_speed"
+  },
+  "wayfarer_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_sprint"
+  },
   "wayfarer_8": {
-    "x": 120,
-    "y": -458,
+    "x": 0,
+    "y": -1234,
     "definition": "wayfarer_8"
   },
   "wayfarer_sigil": {
-    "x": 172,
-    "y": -458,
+    "x": 52,
+    "y": -1234,
     "definition": "wayfarer_sigil"
+  },
+  "prospector_s0": {
+    "x": 366,
+    "y": -90,
+    "definition": "small_fortune"
+  },
+  "prospector_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_mining"
+  },
+  "prospector_0": {
+    "x": 340,
+    "y": -178,
+    "definition": "prospector_0"
+  },
+  "prospector_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_reach"
+  },
+  "prospector_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_oxygen"
+  },
+  "prospector_1": {
+    "x": 340,
+    "y": -310,
+    "definition": "prospector_1"
+  },
+  "prospector_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_swim"
+  },
+  "prospector_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_luck"
+  },
+  "prospector_2": {
+    "x": 340,
+    "y": -442,
+    "definition": "prospector_2"
+  },
+  "prospector_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_fortune"
+  },
+  "prospector_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_mining"
+  },
+  "prospector_3": {
+    "x": 340,
+    "y": -574,
+    "definition": "prospector_3"
+  },
+  "prospector_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_reach"
+  },
+  "prospector_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_oxygen"
+  },
+  "prospector_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_swim"
+  },
+  "prospector_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_luck"
+  },
+  "prospector_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_fortune"
+  },
+  "prospector_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_mining"
+  },
+  "prospector_4": {
+    "x": 340,
+    "y": -706,
+    "definition": "prospector_4"
+  },
+  "prospector_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_reach"
+  },
+  "prospector_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_oxygen"
+  },
+  "prospector_5": {
+    "x": 340,
+    "y": -838,
+    "definition": "prospector_5"
+  },
+  "prospector_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_swim"
+  },
+  "prospector_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_luck"
+  },
+  "prospector_6": {
+    "x": 340,
+    "y": -970,
+    "definition": "prospector_6"
+  },
+  "prospector_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_fortune"
+  },
+  "prospector_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_mining"
+  },
+  "prospector_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_reach"
+  },
+  "prospector_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_oxygen"
+  },
+  "prospector_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_swim"
+  },
+  "prospector_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_luck"
+  },
+  "prospector_7": {
+    "x": 340,
+    "y": -1102,
+    "definition": "prospector_7"
+  },
+  "prospector_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_fortune"
+  },
+  "prospector_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_mining"
+  },
+  "prospector_8": {
+    "x": 340,
+    "y": -1234,
+    "definition": "prospector_8"
+  },
+  "prospector_sigil": {
+    "x": 392,
+    "y": -1234,
+    "definition": "prospector_sigil"
   }
 }

@@ -81,5 +81,12 @@
 | `key.ntgl.debug_zero` | (ไม่ตั้ง) |
 | `key.ntgl.debug_show` | (ไม่ตั้ง) |
 | `key.ntgl.debug_tuning_mode` | (ไม่ตั้ง) |
+| `key.dragonfall_kingdoms.manage` | \ (หน้าจอบริหารอาณาจักร, ปุ่มของ addon เอง) |
+| `key.dragonfall_kingdoms.army` | ; (หน้าจอกองทัพ: กลุ่ม เครื่องแบบ รายชื่อทหาร, ปุ่มของ addon เอง) |
+| `key.lendersdelight.open_stat` | Alt+9 (เดิม G ชน dodge roll) |
+| `key.legendary_monsters.*` (5 ปุ่มความสามารถของเกราะ/Skeloraptor) | ไม่ตั้ง (เดิม R / C / X ชนกับปุ่มอื่น) ผู้เล่นตั้งเองใน Controls |
+| `key.ars_nouveau.open_book`, `selection_hud`, `next_slot`, `previous_slot`, `head_curio_hotkey` | ไม่ตั้ง (เดิม C / V / X / Z / G ชนกับ Iron's Spells และปุ่มอื่น) ผู้เล่นตั้งเองใน Controls |
+| `key.theabyss.*` (ยกเว้น `dialog_continue`), `key.remnant_bosses.throw_shuriken_key_bind`, `key.remnant_ossukage.throw_shuriken_key_bind`, `key.astral_dimension.magma_wings_fly` | ไม่ตั้ง (กันชนกับปุ่มเดิม) ผู้เล่นตั้งเองใน Controls |
+| `key.kingsandmonsters.view_anger_hud` (H), `open_backpack` (B), `summon_army` (R) | ไม่ตั้ง (ชน Neo Origins, Iron's Spells, Deeper and Darker ฯลฯ) ผู้เล่นตั้งเองใน Controls |
 
 แก้ปุ่มเริ่มต้นเพิ่ม: แก้ไฟล์ keybindings.txt ได้ตรงๆ (รูปแบบ `key_<ชื่อปุ่ม>:key.keyboard.<ปุ่ม>[:ALT|CONTROL|SHIFT]`) หรือตั้งปุ่มในเกมแล้วพิมพ์ `/defaultoptions saveKeys`

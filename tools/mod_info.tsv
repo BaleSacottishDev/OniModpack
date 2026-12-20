@@ -8,6 +8,7 @@ minecolonies	MineColonies	LDTTeam (Raycoms, OrionOnline, someaddon)	สร้า
 sable	Sable	ryanhcode	ไลบรารีโครงสร้างบล็อกที่เคลื่อนที่ได้ (sub-level) ซึ่ง Aeronautics ใช้
 guard-villagers	Guard Villagers	seymourimadeit	เพิ่มทหารยามประจำหมู่บ้าน ช่วยป้องกันมอนสเตอร์และการบุกของ Illager
 illager-invasion	Illager Invasion	Fuzs	Illager แบบใหม่ เช่น Firecaller, Necromancer, Sorcerer และบอส Invoker (พอร์ตจาก Illager Expansion)
+illager-siege-weapons	Illager Siege Weapons	SuperWarioModTeam	อาวุธล้อมเมืองของ Illager (เครื่องยิงหิน บัลลิสตา ไม้กระทุ้งประตู หอคอยล้อม) เกิดเป็นค่ายในโลก แพ็กปรับให้เกิดห่างกันมาก (ราว 1 แห่งต่อ 1,500 บล็อก)
 kobolds	Kobolds	Jusey1	เผ่ามนุษย์กิ้งก่าตัวเล็กอาศัยใต้ดิน ค้าขายกับผู้เล่นได้ และชอบอเมทิสต์
 mowzies-mobs	Mowzie's Mobs	BobMowzie	สัตว์และบอสที่ AI โดดเด่น เช่น เผ่า Umvuthana กับ Umvuthi, Ferrous Wroughtnaut, Frostmaw
 neo-origins	Neo Origins	cyberday	เลือกเผ่าพันธุ์และอาชีพตอนเริ่มเกม แต่ละเผ่ามีพลังและจุดอ่อนต่างกัน (พอร์ต Origins)
@@ -47,6 +48,7 @@ kubejs-create	KubeJS Create	KubeJS	ให้ KubeJS เขียนสูตร�
 numismatics	Create: Numismatics	IThundxr	ระบบเงินตราสไตล์ Create มีเหรียญ ธนาคาร และร้านขายของ
 slice-and-dice	Slice & Dice	possible_triangle	ทำให้การทำอาหาร Farmer's Delight แบบอัตโนมัติสะดวกขึ้น
 sophisticated-backpacks-create-integration	Sophisticated Backpacks Create Integration	P3pp3rF1y	ใช้กระเป๋า Sophisticated บน contraption ของ Create ได้
+sophisticated-storage-create-integration	Sophisticated Storage Create Integration	P3pp3rF1y	ใช้หีบ Sophisticated บน contraption และเรือเหาะของ Create ได้
 copycats-plus-aeronautics-weight	Copycats+ Aeronautics Weight	Mc_Orion	ปรับน้ำหนักบล็อก Copycats+ ให้สมเหตุสมผลบนยาน Aeronautics
 create-aeronautics-climbable-rope	Aeronautics Climbable Rope	saunhardy	ปีนเชือกแนวตั้งด้วยมือเปล่าบนยาน Aeronautics
 create-aeronautics-compatability	Create Aeronautics Compatibility	rsap	แก้ให้มอดที่ไม่รองรับ Aeronautics ทำงานบนยานได้
@@ -59,6 +61,7 @@ sablecompat	SableCompat	Number1Riker	แท็กให้บล็อกจา�
 waystones-sable	Waystones Sable Compat	SShakusora	ให้ Waystone ทำงานบนยาน Aeronautics และวาร์ปได้ถูกต้อง
 farmers-delight	Farmer's Delight	vectorwing	ขยายระบบเพาะปลูกและทำอาหาร
 sophisticated-backpacks	Sophisticated Backpacks	P3pp3rF1y	กระเป๋าเป้อัปเกรดได้ วางบนพื้นได้ และย้อมสีได้
+sophisticated-storage	Sophisticated Storage	P3pp3rF1y	หีบ ถัง และ shulker อัปเกรดได้ถึงเนเธอไรต์ ใส่อัปเกรดแบบกระเป๋า และเชื่อมหลายหีบด้วย Storage Controller + Storage Link
 waystones	Waystones	BlayTheNinth	หินวาร์ประหว่างจุด และม้วนคัมภีร์วาร์ป
 ftb-quests-forge	FTB Quests	FTB Team	ระบบเควสต์ ใช้ทำเส้นทาง 8 ยุคของอาณาจักรในแพ็กนี้
 ftb-xmod-compat	FTB XMod Compat	FTB Team	เชื่อม FTB Quests กับ JEI, KubeJS และมอดอื่น
@@ -232,3 +235,52 @@ bones-uprising	Bones Uprising	Bones	โครงกระดูกนักร�
 icarus	Icarus	Kilobyte	ปีกหลากสีที่ใส่ในช่อง Curios ด้านหลัง บินได้แบบ Elytra
 libipn	libIPN	Mizinkobusters	ไลบรารีของ Inventory Profiles Next
 inventory-profiles-next	Inventory Profiles Next	Mizinkobusters	จัดของในกระเป๋า/หีบอัตโนมัติ (ปุ่ม R หรือปุ่มบน GUI), เติมของในมือเมื่อหมด, บันทึกชุดอุปกรณ์ (ฝั่ง client)
+irons-jewelry	Iron's Gems 'n Jewelry	iron431	เครื่องประดับเวท (แหวน สร้อย) ใส่ช่อง Curios เพิ่มพลังเวทของ Iron's Spells
+atlas-api	Atlas API	iron431	ไลบรารีของ Iron's Gems 'n Jewelry
+apprentices-codex	Apprentice's Codex	Aquid	ของเวทสายฝึกหัด ปืนเวทและคัมภีร์ ทางเข้าเวทช่วงต้นเกม
+deeper-and-darker-spellbooks	Deeper and Darker: Spellbooks	RevTheSprout	คัมภีร์และเวทสาย Sculk จาก Deeper and Darker
+vampirism-irons-spells-compatibility	Vampirism Iron's Spells Compatibility	xsharov_	แวมไพร์ใช้เลือดลดคูลดาวน์เวทสาย Blood และกัดดูดเลือดคืน
+mowzies-cataclysm	Mowzie's Cataclysm	CyberRat2	ของและระบบเชื่อมระหว่าง Mowzie's Mobs กับ Cataclysm
+cinematic-cataclysm	Cinematic Cataclysm	FINDERFEED	ฉากเปิดตัวบอส Cataclysm แบบภาพยนตร์
+fdlib	FDLib	FINDERFEED	ไลบรารีของ Cinematic Cataclysm
+l_enders-cataclysm-delight	L_Ender's Cataclysm Delight	chaolux	อาหาร 50+ จากวัตถุดิบบอส Cataclysm และหน้าสถิติผู้เล่น
+gtbcs-cataclysmic-boss-ui	GTBC's Cataclysmic Boss UI	GameTechBC	หน้าข้อมูลบอส Cataclysm: ประวัติ ท่าโจมตี คำแนะนำ
+celestisynth-reborn	Celestisynth	Icywhenhot	อาวุธตำนาน 7 ชิ้นพร้อมท่าพิเศษ
+simplymore	Simply More	Sweenus	อาวุธประเภทใหม่และอาวุธพิเศษเพิ่มจาก Simply Swords (alpha)
+epic-knights-addon	Epic Knights: Addon	Magistu	ชุดเกราะ อาวุธ และของตกแต่งเพิ่มของ Epic Knights
+gateways-to-eternity	Gateways to Eternity	Shadows_of_Fire	ประตูเรียกคลื่นมอนสเตอร์ของทีม Apotheosis ใช้ฟาร์มของและทำเควส
+legendary-tooltips	Legendary Tooltips	Grend	กรอบ tooltip สวยตามความหายากของไอเท็ม (ฝั่งเครื่องผู้เล่น)
+iceberg	Iceberg	Grend	ไลบรารีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น)
+prism-lib	Prism	Grend	ไลบรารีสีของ Legendary Tooltips (ฝั่งเครื่องผู้เล่น)
+just-enough-effect-descriptions-jeed	Just Enough Effect Descriptions	MehVahdJukaar	อธิบายเอฟเฟกต์ยาและบัฟใน JEI (ฝั่งเครื่องผู้เล่น)
+enhanced-boss-bars-mod	Enhanced Boss Bars	Naku	หลอดเลือดบอสแบบสวยขึ้น (ฝั่งเครื่องผู้เล่น)
+certain-questing-additions	Certain Questing Additions	HollowHorizon	อนิเมชันและความสะดวกในหน้าจอ FTB Quests (ฝั่งเครื่องผู้เล่น)
+linear-bearing	Create: Linear Bearing	StievenNob	แบริ่งเลื่อนตรงสำหรับยาน Aeronautics
+linear-bearings-fix	Linear Bearings Fix	Mr-Zombii	แก้เซิร์ฟเวอร์ crash ของ Linear Bearing
+sable-floaters	Sable: Floaters	MrPavl1nus	ทุ่นช่วยให้ยาน Sable ลอยน้ำ
+blocks-bogies	Create: Blocks & Bogies	WeidosOddities	ล้อและโบกี้รถไฟ Create หลายแบบ
+reliquified-irons-spells-n-spellbooks	Reliquified: Iron's Spells 'n Spellbooks	SSKirillSS	เพิ่มเครื่องราง Relics สายเวท ที่ช่วยเพิ่มพลังเวทและลดคูลดาวน์ของ Iron's Spells
+create-cardan-shafts	Create Cardan Shafts	ben_r	เพลาข้อต่อ (cardan) ส่งแรงหมุนระหว่างยาน Sable/Aeronautics กับบล็อกที่ไม่ได้อยู่แนวเดียวกัน
+create-aeronautics-landing-legs	Create Aeronautics: Landing Legs	SenDeliver	ขาลงจอดพับเก็บได้สำหรับยาน Aeronautics ช่วยให้จอดบนพื้นได้มั่นคง
+legendary-monsters	Legendary Monsters	Miauczel	บอสใหม่หลายตัวตั้งแต่ต้นถึงท้ายเกม (Cloud Golem, Possessed Paladin, The Obliterator ฯลฯ) พร้อมสิ่งก่อสร้างของบอส
+archaion	Archaion	RatRod, AquTheSeal	ป้อม Ancient Keep ใต้ดิน มี Trial Spawner พิเศษและบอส Last of Deepslate
+aaa-particles	AAA Particles	ChloePrime	ไลบรารีเอฟเฟกต์อนุภาค ใช้โดย Archaion
+unusual_end	Unusual End	Sweetygamer, SashaKYotoz	ปรับ End ให้มีไบโอม สิ่งก่อสร้าง ม็อบ และบอส Endstone Golem
+blueprint	Blueprint	Team Abnormals	ไลบรารีของ Team Abnormals ใช้โดย Unusual End
+ftb-ocean-mobs	FTB Ocean Mobs	FTB Team	ม็อบและสัตว์ประหลาดใต้ทะเล รวมบอส Rift Weaver
+ars-nouveau	Ars Nouveau	Bailey Hollingsworth	ระบบเวทแบบประกอบคาถาเอง (glyph) พร้อมบอส Wilden Chimera
+alexs-mobs-neo	Alex's Mobs Neo	Alexthe668, Carro1001, Paint_Ninja	ม็อบจริงและแฟนตาซีกว่า 80 ชนิด รวมบอส Void Worm (พอร์ต 1.21.1)
+citadel	Citadel	Alexthe666	ไลบรารีของ Alex's Mobs (มี jcodec ในตัว Character Dice ใช้ตัวนี้เล่นวิดีโอเมนู)
+astral-dimension-mrsculk222	Astral Dimension	Mr.Sculk	มิติเวทมนตร์หลายมิติ พร้อมบอส Void Titan, Jailor, Tower of Malice ฯลฯ
+theabyss	The Abyss: The First Light	Y3Z0N	มิติ The Abyss ม็อบ เวท และบอส Nightblade, The Roka, Elder
+eternal-starlight	Eternal Starlight	LeoLezury	มิติแสงดาว พร้อมบอส The Gatekeeper, Starlight Golem, Lunar Monstrosity
+remnants-eclipsed-realm	Remnants | The Eclipsed Realm	NAIZO	ข้าม Waygate ไปยังดินแดนสนธยา บอสแนว soulslike 4 ตัว
+jauml	Jauml	NAIZO	ไลบรารีของ Remnants
+mine-cells-unofficial	Mine Cells [Unofficial]	sanufsoiii	เนื้อหาแนว Dead Cells: มิติ ม็อบ อาวุธ และบอส Concierge, Conjunctivius (พอร์ต NeoForge)
+neopasterdream	NeoPasterDream	U_LOVE, MomoNyako	มิติแฟนตาซี ม็อบ และบอส Black Beetle Mother
+the-bumblezone	The Bumblezone	TelepathicGrunt	มิติรังผึ้ง ม็อบผึ้ง และบอส Cosmic Crystal
+minecells-original-assets	Mine Cells (ไฟล์ต้นฉบับสำหรับ texture)	Mim1q	jar ต้นฉบับ Mine Cells (Fabric) ที่ port NeoForge อ่าน texture เสียง และข้อความจากโฟลเดอร์ resourcepacks ไม่ได้โหลดเป็นมอด แพ็กใส่เป็นลิงก์ดาวน์โหลดเท่านั้นเพราะเป็นลิขสิทธิ์ ARR
+kings-and-monsters	Kings & Monsters	Ares12	เผ่า Ogre พร้อมด่าน ค่าย และป้อมในโลกปกติ ระบบความโกรธของเผ่า ของวิเศษ และบอส Ogre King ที่ต้องซื้อแผนที่ป้อมจากพ่อค้า Ogre
+attributefix	AttributeFix	Darkhax	ยกเพดานค่า attribute ของเกม เช่น เลือดสูงสุดจาก 1,024 เป็น 1,000,000 ให้บอสแสดงเลือดจริง
+bookshelf-lib	Bookshelf	Darkhax	library ที่ AttributeFix ต้องใช้
+prickle	Prickle	Darkhax	library ไฟล์ config ที่ AttributeFix ต้องใช้

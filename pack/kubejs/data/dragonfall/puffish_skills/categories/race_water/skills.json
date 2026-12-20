@@ -1,0 +1,138 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "root",
+    "root": true
+  },
+  "frost_0": {
+    "x": -120,
+    "y": -90,
+    "definition": "frost_0"
+  },
+  "frost_1": {
+    "x": -120,
+    "y": -134,
+    "definition": "frost_1"
+  },
+  "frost_2": {
+    "x": -120,
+    "y": -178,
+    "definition": "frost_2"
+  },
+  "frost_3": {
+    "x": -120,
+    "y": -222,
+    "definition": "frost_3"
+  },
+  "frost_t3_0": {
+    "x": -182,
+    "y": -222,
+    "definition": "small_ice"
+  },
+  "frost_t3_1": {
+    "x": -226,
+    "y": -222,
+    "definition": "small_manaregen"
+  },
+  "frost_4": {
+    "x": -120,
+    "y": -266,
+    "definition": "frost_4"
+  },
+  "frost_5": {
+    "x": -120,
+    "y": -310,
+    "definition": "frost_5"
+  },
+  "frost_6": {
+    "x": -120,
+    "y": -354,
+    "definition": "frost_6"
+  },
+  "frost_t6_0": {
+    "x": -182,
+    "y": -354,
+    "definition": "small_cdr"
+  },
+  "frost_t6_1": {
+    "x": -226,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "frost_7": {
+    "x": -120,
+    "y": -398,
+    "definition": "frost_7"
+  },
+  "frost_8": {
+    "x": -120,
+    "y": -442,
+    "definition": "frost_8"
+  },
+  "tide_0": {
+    "x": 120,
+    "y": -90,
+    "definition": "tide_0"
+  },
+  "tide_1": {
+    "x": 120,
+    "y": -134,
+    "definition": "tide_1"
+  },
+  "tide_2": {
+    "x": 120,
+    "y": -178,
+    "definition": "tide_2"
+  },
+  "tide_3": {
+    "x": 120,
+    "y": -222,
+    "definition": "tide_3"
+  },
+  "tide_t3_0": {
+    "x": 182,
+    "y": -222,
+    "definition": "small_cdr"
+  },
+  "tide_t3_1": {
+    "x": 226,
+    "y": -222,
+    "definition": "small_abyssal"
+  },
+  "tide_4": {
+    "x": 120,
+    "y": -266,
+    "definition": "tide_4"
+  },
+  "tide_5": {
+    "x": 120,
+    "y": -310,
+    "definition": "tide_5"
+  },
+  "tide_6": {
+    "x": 120,
+    "y": -354,
+    "definition": "tide_6"
+  },
+  "tide_t6_0": {
+    "x": 182,
+    "y": -354,
+    "definition": "small_swim"
+  },
+  "tide_t6_1": {
+    "x": 226,
+    "y": -354,
+    "definition": "small_cdr"
+  },
+  "tide_7": {
+    "x": 120,
+    "y": -398,
+    "definition": "tide_7"
+  },
+  "tide_8": {
+    "x": 120,
+    "y": -442,
+    "definition": "tide_8"
+  }
+}

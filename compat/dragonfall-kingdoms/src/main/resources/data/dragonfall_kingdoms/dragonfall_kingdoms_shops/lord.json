@@ -1,0 +1,56 @@
+{
+  "tier": 1,
+  "near": [
+    "townhall"
+  ],
+  "skins": [
+    "noble%s1"
+  ],
+  "trades": [
+    {
+      "item": "naturescompass:naturescompass",
+      "count": 1,
+      "price": 64
+    },
+    {
+      "item": "explorerscompass:explorerscompass",
+      "count": 1,
+      "price": 128,
+      "level": 3
+    },
+    {
+      "item": "waystones:waystone",
+      "count": 1,
+      "price": 192,
+      "level": 4
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 4,
+      "price": 64,
+      "level": 2
+    },
+    {
+      "item": "minecraft:map",
+      "count": 1,
+      "price": 8
+    },
+    {
+      "item": "minecraft:compass",
+      "count": 1,
+      "price": 16
+    },
+    {
+      "item": "iceandfire:dragon_skull_fire",
+      "count": 1,
+      "price": 1024,
+      "items": [
+        "iceandfire:dragon_skull_fire",
+        "iceandfire:dragon_skull_ice",
+        "iceandfire:dragon_skull_lightning"
+      ],
+      "rare": 0.1,
+      "min": "citizen"
+    }
+  ]
+}

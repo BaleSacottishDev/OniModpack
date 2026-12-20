@@ -1,12 +1,12 @@
 name = "Onitensei Empires"
 author = "Sacottish"
-version = "0.12.5"
+version = "0.19.12"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "a3f16284df3d8bfb73ed0376140c0dc3805b2c2506666c53584f456313716c47"
+hash = "180fb6aa476152a7fa8ea3c20b3a5937efeeb47c6fd44e4f94157f37d42c6480"
 
 [versions]
 minecraft = "1.21.1"

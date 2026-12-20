@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Pyromancy",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "background": "minecraft:textures/block/magma.png"
+}

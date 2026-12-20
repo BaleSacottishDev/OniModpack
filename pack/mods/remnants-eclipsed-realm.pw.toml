@@ -1,0 +1,13 @@
+name = "Remnants | The Eclipsed Realm"
+filename = "remnant_bosses-neoforge-1.21.1-3.1.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c195077fd814292f6b1671832b0e5a090c2e838c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10211998
+project-id = 1225026

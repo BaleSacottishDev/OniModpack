@@ -1,0 +1,199 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "act5_burning"
+	group: "56115F1708336AD8"
+	icon: { count: 1, id: "minecraft:blaze_powder" }
+	id: "7FF1CBBC87CE106D"
+	order_index: 5
+	quest_links: [
+		{ id: "79C553914772885F", linked_quest: "2125A99FAD0308C0", shape: "diamond", x: 20.0d, y: 2.0d }
+	]
+	quests: [
+		{
+			id: "26B0F4733C53446E"
+			icon: { count: 1, id: "legendary_monsters:withered_horn" }
+			x: 2.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["331C94C6B60DCE5F"]
+			tasks: [{ id: "082310EFDB074972", type: "kill", entity: "legendary_monsters:withered_abomination", value: 1L }]
+			rewards: [{ id: "0B32155C0DB97C68", type: "xp_levels", xp_levels: 15 }, { id: "2A71B94A6C66FA13", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "19638B143FD81D36"
+			icon: { count: 1, id: "minecraft:blaze_rod" }
+			x: 12.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["5A4BC12F54B4CC03"]
+			tasks: [{ id: "2AA58D5EFAC4F287", type: "kill", entity: "cataclysm:ignited_revenant", value: 1L }]
+			rewards: [{ id: "203443AC72AD6961", type: "xp_levels", xp_levels: 10 }, { id: "125F68C6505108F7", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "22D9F5C8F8E503BF"
+			icon: { count: 1, id: "astral_dimension:void_shards" }
+			x: 18.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["50849BBE95F58AF8"]
+			tasks: [{ id: "4B9D5DFA5DFB7FC6", type: "kill", entity: "astral_dimension:void_titan", value: 1L }]
+			rewards: [{ id: "373DB01876AD21E8", type: "xp_levels", xp_levels: 15 }, { id: "0D4E319AAA2F1711", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "450AD4F2E33BD953"
+			icon: { count: 1, id: "astral_dimension:void_shards" }
+			x: 20.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["22D9F5C8F8E503BF"]
+			tasks: [{ id: "3D1B6B498F3ED64F", type: "kill", entity: "astral_dimension:void_visage", value: 1L }, { id: "70827908FB82877F", type: "item", item: { count: 1, id: "astral_dimension:void_shards" }, count: 1L }]
+			rewards: [{ id: "3327A6121298BF3B", type: "xp_levels", xp_levels: 15 }, { id: "386929783EFCB4B7", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "5C704C60A56EA7A2"
+			icon: { count: 1, id: "minecraft:magma_block" }
+			x: 2.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["26B0F4733C53446E"]
+			tasks: [{ id: "00C48D2C522DAAAE", type: "kill", entity: "legendary_monsters:lava_eater", value: 1L }]
+			rewards: [{ id: "663FBC01DCA2E6EF", type: "xp_levels", xp_levels: 10 }, { id: "08B2D660B23D7445", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "77D9D6E1B2D720BE"
+			icon: { count: 1, id: "minecraft:warped_fungus" }
+			x: 4.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["0E61DBC06EF383A2"]
+			tasks: [{ id: "4082491CE120F98C", type: "kill", entity: "legendary_monsters:warped_fungussus", value: 1L }]
+			rewards: [{ id: "0893A7A3F8901AAA", type: "xp_levels", xp_levels: 10 }, { id: "47BF4B9B683D6668", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "47744D5C420DC490"
+			icon: { count: 1, id: "minecraft:fire_charge" }
+			x: 6.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["7DE890CFC210ADDB"]
+			tasks: [{ id: "20C95B86A7B0407B", type: "kill", entity: "irons_spellbooks:fire_boss", value: 1L }]
+			rewards: [{ id: "1BC4F45F3DD9AAFA", type: "xp_levels", xp_levels: 15 }, { id: "0B3011F39874F20F", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "19E14E02087808A0"
+			icon: { count: 1, id: "minecraft:iron_bars" }
+			x: 18.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["22D9F5C8F8E503BF"]
+			tasks: [{ id: "573D593F9D82B08C", type: "kill", entity: "astral_dimension:jailor", value: 1L }]
+			rewards: [{ id: "3AC558F5D497210C", type: "xp_levels", xp_levels: 12 }, { id: "35D33B0CA974AB61", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "50849BBE95F58AF8"
+			icon: { count: 1, id: "astral_dimension:astral_amulet" }
+			x: 16.0d
+			y: 0.0d
+			dependencies: ["1753F379A445F45A"]
+			tasks: [{ id: "7FD1340AD085D1EE", type: "checkmark" }]
+			rewards: [{ id: "050372EAA0D43703", type: "xp", xp: 200 }, { id: "5586E9969FCAE5D8", type: "item", item: { count: 2, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "331C94C6B60DCE5F"
+			icon: { count: 1, id: "minecraft:flint_and_steel" }
+			x: 0.0d
+			y: 0.0d
+			shape: "gear"
+			dependencies: ["390779FD8B55AFD7"]
+			tasks: [{ id: "461BE49788C33FAF", type: "checkmark" }]
+			rewards: [{ id: "3074376FFA1FC047", type: "xp", xp: 300 }, { id: "7E014D159EC2CB02", type: "item", item: { count: 3, id: "numismatics:bevel" } }]
+		}
+		{
+			id: "3DE30B8213E9F4B6"
+			icon: { count: 1, id: "minecraft:netherite_ingot" }
+			x: 22.0d
+			y: 0.0d
+			shape: "hexagon"
+			dependencies: ["450AD4F2E33BD953"]
+			tasks: [{ id: "4CFBA32EABDEE931", type: "checkmark" }]
+			rewards: [{ id: "0D84B9CCA75F6307", type: "xp_levels", xp_levels: 15 }, { id: "3BC72EAB1F666451", type: "item", item: { count: 3, id: "numismatics:cog" } }, { id: "796FC763EA63A366", type: "item", item: { count: 1, id: "numismatics:crown" } }]
+		}
+		{
+			id: "2B88553CBD0A66AD"
+			icon: { count: 1, id: "minecraft:netherite_ingot" }
+			x: 8.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["7DE890CFC210ADDB"]
+			tasks: [{ id: "2E669169EF220EE0", type: "kill", entity: "cataclysm:netherite_monstrosity", value: 1L }]
+			rewards: [{ id: "227F6FB51C419FF2", type: "xp_levels", xp_levels: 10 }, { id: "32E6194EDAA15A80", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "0E61DBC06EF383A2"
+			icon: { count: 1, id: "minecraft:netherite_sword" }
+			x: 4.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["26B0F4733C53446E"]
+			tasks: [{ id: "6358E20A6C33E359", type: "kill", entity: "block_factorys_bosses:underworld_knight", value: 1L }]
+			rewards: [{ id: "120DBDBACEB25338", type: "xp_levels", xp_levels: 10 }, { id: "600052A90058C7D3", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "7DE890CFC210ADDB"
+			icon: { count: 1, id: "minecraft:fire_charge" }
+			x: 6.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["0E61DBC06EF383A2"]
+			tasks: [{ id: "42D5DEFBA11498C5", type: "kill", entity: "block_factorys_bosses:infernal_dragon", value: 1L }]
+			rewards: [{ id: "6F25F9A68C0ECAE5", type: "xp_levels", xp_levels: 15 }, { id: "2760C51790FA2B6A", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "5A4BC12F54B4CC03"
+			icon: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }
+			x: 10.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["2B88553CBD0A66AD"]
+			tasks: [{ id: "7467DEA9B13092C5", type: "kill", entity: "bosses_of_mass_destruction:gauntlet", value: 1L }, { id: "5759AE50604BF5F2", type: "item", item: { count: 1, id: "bosses_of_mass_destruction:blazing_eye" }, count: 1L }]
+			rewards: [{ id: "16E001D69B87E731", type: "xp_levels", xp_levels: 10 }, { id: "5880D6B659820D40", type: "item", item: { count: 2, id: "numismatics:cog" } }]
+		}
+		{
+			id: "1753F379A445F45A"
+			icon: { count: 1, id: "cataclysm:ignitium_ingot" }
+			x: 14.0d
+			y: 0.0d
+			progression_mode: "flexible"
+			dependencies: ["19638B143FD81D36"]
+			tasks: [{ id: "65D80CC3A6CE4F36", type: "kill", entity: "cataclysm:ignis", value: 1L }, { id: "2E69AAADE3D1C9F0", type: "item", item: { count: 1, id: "cataclysm:ignitium_ingot" }, count: 1L }]
+			rewards: [{ id: "5BA66748E68D6009", type: "xp_levels", xp_levels: 15 }, { id: "62C5554D4CDC3A7E", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "2B95B18A89743C6D"
+			icon: { count: 1, id: "minecraft:nether_star" }
+			x: 8.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["2B88553CBD0A66AD"]
+			tasks: [{ id: "32004F30808345F9", type: "kill", entity: "minecraft:wither", value: 1L }]
+			rewards: [{ id: "5A6F320E1C839413", type: "xp_levels", xp_levels: 15 }, { id: "1212DDF193939B8C", type: "item", item: { count: 3, id: "numismatics:cog" } }]
+		}
+		{
+			id: "6D3E039122B14DA0"
+			icon: { count: 1, id: "minecraft:blaze_powder" }
+			x: 0.0d
+			y: -2.0d
+			optional: true
+			progression_mode: "flexible"
+			dependencies: ["331C94C6B60DCE5F"]
+			tasks: [{ id: "02CBF0712843332D", type: "kill", entity: "friendsandfoes:wildfire", value: 1L }]
+			rewards: [{ id: "1E7E794D630E69BC", type: "xp_levels", xp_levels: 5 }, { id: "6E20BFD0B1616014", type: "item", item: { count: 1, id: "numismatics:cog" } }]
+		}
+	]
+}

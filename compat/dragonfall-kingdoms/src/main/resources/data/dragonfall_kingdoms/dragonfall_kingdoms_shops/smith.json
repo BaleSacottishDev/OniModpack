@@ -1,0 +1,251 @@
+{
+  "tier": 2,
+  "near": [
+    "blacksmith"
+  ],
+  "skins": [
+    "blacksmith%s1"
+  ],
+  "enchant": [
+    {
+      "level": 10,
+      "price": 64
+    },
+    {
+      "level": 20,
+      "price": 192
+    },
+    {
+      "level": 30,
+      "price": 512
+    }
+  ],
+  "trades": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 8,
+      "price": 48,
+      "tag": "material"
+    },
+    {
+      "item": "iceandfire:silver_ingot",
+      "count": 4,
+      "price": 48,
+      "tag": "material"
+    },
+    {
+      "item": "magistuarmory:steel_ingot",
+      "count": 4,
+      "price": 64,
+      "tag": "material"
+    },
+    {
+      "item": "magistuarmory:gambeson_chestplate",
+      "count": 1,
+      "price": 64
+    },
+    {
+      "item": "magistuarmory:chainmail_chestplate",
+      "count": 1,
+      "price": 96
+    },
+    {
+      "item": "magistuarmory:brigandine_chestplate",
+      "count": 1,
+      "price": 128
+    },
+    {
+      "item": "magistuarmory:kettlehat",
+      "count": 1,
+      "price": 48
+    },
+    {
+      "item": "magistuarmory:norman_helmet",
+      "count": 1,
+      "price": 48
+    },
+    {
+      "item": "magistuarmory:platemail_chestplate",
+      "count": 1,
+      "price": 256,
+      "min": "friendly",
+      "level": 3
+    },
+    {
+      "item": "magistuarmory:crusader_chestplate",
+      "count": 1,
+      "price": 256,
+      "min": "friendly",
+      "level": 3
+    },
+    {
+      "item": "magistuarmory:lamellar_chestplate",
+      "count": 1,
+      "price": 224,
+      "min": "friendly",
+      "level": 3
+    },
+    {
+      "item": "magistuarmory:greathelm",
+      "count": 1,
+      "price": 160,
+      "min": "friendly",
+      "level": 2
+    },
+    {
+      "item": "magistuarmory:sallet",
+      "count": 1,
+      "price": 160,
+      "min": "friendly",
+      "level": 2
+    },
+    {
+      "item": "magistuarmory:knight_chestplate",
+      "count": 1,
+      "price": 512,
+      "min": "citizen",
+      "level": 4
+    },
+    {
+      "item": "magistuarmory:gothic_chestplate",
+      "count": 1,
+      "price": 640,
+      "min": "citizen",
+      "level": 5
+    },
+    {
+      "item": "magistuarmory:maximilian_chestplate",
+      "count": 1,
+      "price": 768,
+      "min": "citizen",
+      "level": 5
+    },
+    {
+      "item": "magistuarmory:armet",
+      "count": 1,
+      "price": 384,
+      "min": "citizen",
+      "level": 3
+    },
+    {
+      "item": "magistuarmory:maximilian_helmet",
+      "count": 1,
+      "price": 512,
+      "min": "citizen",
+      "level": 4
+    },
+    {
+      "item": "magistuarmory:iron_shortsword",
+      "count": 1,
+      "price": 64
+    },
+    {
+      "item": "magistuarmory:iron_heatershield",
+      "count": 1,
+      "price": 96
+    },
+    {
+      "item": "magistuarmory:steel_bastardsword",
+      "count": 1,
+      "price": 192,
+      "min": "friendly",
+      "level": 2
+    },
+    {
+      "item": "magistuarmory:steel_heavymace",
+      "count": 1,
+      "price": 192,
+      "min": "friendly",
+      "level": 2
+    },
+    {
+      "item": "magistuarmory:steel_zweihander",
+      "count": 1,
+      "price": 384,
+      "min": "citizen",
+      "level": 4
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "count": 1,
+      "price": 512,
+      "gate": "act4_done"
+    },
+    {
+      "item": "iceandfire:dragonscales_red",
+      "count": 4,
+      "price": 768,
+      "items": [
+        "iceandfire:dragonscales_amethyst",
+        "iceandfire:dragonscales_black",
+        "iceandfire:dragonscales_blue",
+        "iceandfire:dragonscales_bronze",
+        "iceandfire:dragonscales_copper",
+        "iceandfire:dragonscales_electric",
+        "iceandfire:dragonscales_gray",
+        "iceandfire:dragonscales_green",
+        "iceandfire:dragonscales_red",
+        "iceandfire:dragonscales_sapphire",
+        "iceandfire:dragonscales_silver",
+        "iceandfire:dragonscales_white"
+      ],
+      "rare": 0.15,
+      "min": "friendly"
+    },
+    {
+      "item": "iceandfire:dragonbone",
+      "count": 4,
+      "price": 512,
+      "rare": 0.1,
+      "min": "friendly"
+    },
+    {
+      "item": "iceandfire:sea_serpent_scales_blue",
+      "count": 4,
+      "price": 512,
+      "items": [
+        "iceandfire:sea_serpent_scales_blue",
+        "iceandfire:sea_serpent_scales_bronze",
+        "iceandfire:sea_serpent_scales_deepblue",
+        "iceandfire:sea_serpent_scales_green",
+        "iceandfire:sea_serpent_scales_purple",
+        "iceandfire:sea_serpent_scales_red",
+        "iceandfire:sea_serpent_scales_teal"
+      ],
+      "rare": 0.1
+    },
+    {
+      "item": "iceandfire:dragonsteel_fire_ingot",
+      "count": 1,
+      "price": 2048,
+      "items": [
+        "iceandfire:dragonsteel_fire_ingot",
+        "iceandfire:dragonsteel_ice_ingot",
+        "iceandfire:dragonsteel_lightning_ingot"
+      ],
+      "rare": 0.02,
+      "min": "citizen"
+    },
+    {
+      "item": "minecraft:raw_iron",
+      "count": 8,
+      "price": 24,
+      "type": "sell",
+      "tag": "material"
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 16,
+      "price": 12,
+      "type": "sell",
+      "tag": "material"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 8,
+      "price": 32,
+      "type": "sell",
+      "tag": "material"
+    }
+  ]
+}

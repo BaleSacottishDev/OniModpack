@@ -3,75 +3,423 @@
     "bidirectional": [
       [
         "root",
+        "dragon_rider_s0"
+      ],
+      [
+        "dragon_rider_s0",
+        "dragon_rider_s1"
+      ],
+      [
+        "dragon_rider_s1",
         "dragon_rider_0"
       ],
       [
         "dragon_rider_0",
+        "dragon_rider_s2"
+      ],
+      [
+        "dragon_rider_s2",
+        "dragon_rider_s3"
+      ],
+      [
+        "dragon_rider_s3",
         "dragon_rider_1"
       ],
       [
         "dragon_rider_1",
+        "dragon_rider_s4"
+      ],
+      [
+        "dragon_rider_s4",
+        "dragon_rider_s5"
+      ],
+      [
+        "dragon_rider_s5",
         "dragon_rider_2"
       ],
       [
         "dragon_rider_2",
+        "dragon_rider_s6"
+      ],
+      [
+        "dragon_rider_s6",
+        "dragon_rider_s7"
+      ],
+      [
+        "dragon_rider_s7",
         "dragon_rider_3"
       ],
       [
         "dragon_rider_3",
+        "dragon_rider_t3_0"
+      ],
+      [
+        "dragon_rider_t3_0",
+        "dragon_rider_t3_1"
+      ],
+      [
+        "dragon_rider_t3_1",
+        "dragon_rider_t3_2"
+      ],
+      [
+        "dragon_rider_t3_2",
+        "dragon_rider_t3_3"
+      ],
+      [
+        "dragon_rider_3",
+        "dragon_rider_s8"
+      ],
+      [
+        "dragon_rider_s8",
+        "dragon_rider_s9"
+      ],
+      [
+        "dragon_rider_s9",
         "dragon_rider_4"
       ],
       [
         "dragon_rider_4",
+        "dragon_rider_s10"
+      ],
+      [
+        "dragon_rider_s10",
+        "dragon_rider_s11"
+      ],
+      [
+        "dragon_rider_s11",
         "dragon_rider_5"
       ],
       [
         "dragon_rider_5",
+        "dragon_rider_s12"
+      ],
+      [
+        "dragon_rider_s12",
+        "dragon_rider_s13"
+      ],
+      [
+        "dragon_rider_s13",
         "dragon_rider_6"
       ],
       [
         "dragon_rider_6",
+        "dragon_rider_t6_0"
+      ],
+      [
+        "dragon_rider_t6_0",
+        "dragon_rider_t6_1"
+      ],
+      [
+        "dragon_rider_t6_1",
+        "dragon_rider_t6_2"
+      ],
+      [
+        "dragon_rider_t6_2",
+        "dragon_rider_t6_3"
+      ],
+      [
+        "dragon_rider_6",
+        "dragon_rider_s14"
+      ],
+      [
+        "dragon_rider_s14",
+        "dragon_rider_s15"
+      ],
+      [
+        "dragon_rider_s15",
         "dragon_rider_7"
       ],
       [
         "dragon_rider_7",
+        "dragon_rider_s16"
+      ],
+      [
+        "dragon_rider_s16",
+        "dragon_rider_s17"
+      ],
+      [
+        "dragon_rider_s17",
         "dragon_rider_8"
       ],
       [
         "root",
+        "warlord_s0"
+      ],
+      [
+        "warlord_s0",
+        "warlord_s1"
+      ],
+      [
+        "warlord_s1",
         "warlord_0"
       ],
       [
         "warlord_0",
+        "warlord_s2"
+      ],
+      [
+        "warlord_s2",
+        "warlord_s3"
+      ],
+      [
+        "warlord_s3",
         "warlord_1"
       ],
       [
         "warlord_1",
+        "warlord_s4"
+      ],
+      [
+        "warlord_s4",
+        "warlord_s5"
+      ],
+      [
+        "warlord_s5",
         "warlord_2"
       ],
       [
         "warlord_2",
+        "warlord_s6"
+      ],
+      [
+        "warlord_s6",
+        "warlord_s7"
+      ],
+      [
+        "warlord_s7",
         "warlord_3"
       ],
       [
         "warlord_3",
+        "warlord_t3_0"
+      ],
+      [
+        "warlord_t3_0",
+        "warlord_t3_1"
+      ],
+      [
+        "warlord_t3_1",
+        "warlord_t3_2"
+      ],
+      [
+        "warlord_t3_2",
+        "warlord_t3_3"
+      ],
+      [
+        "warlord_3",
+        "warlord_s8"
+      ],
+      [
+        "warlord_s8",
+        "warlord_s9"
+      ],
+      [
+        "warlord_s9",
         "warlord_4"
       ],
       [
         "warlord_4",
+        "warlord_s10"
+      ],
+      [
+        "warlord_s10",
+        "warlord_s11"
+      ],
+      [
+        "warlord_s11",
         "warlord_5"
       ],
       [
         "warlord_5",
+        "warlord_s12"
+      ],
+      [
+        "warlord_s12",
+        "warlord_s13"
+      ],
+      [
+        "warlord_s13",
         "warlord_6"
       ],
       [
         "warlord_6",
+        "warlord_t6_0"
+      ],
+      [
+        "warlord_t6_0",
+        "warlord_t6_1"
+      ],
+      [
+        "warlord_t6_1",
+        "warlord_t6_2"
+      ],
+      [
+        "warlord_t6_2",
+        "warlord_t6_3"
+      ],
+      [
+        "warlord_6",
+        "warlord_s14"
+      ],
+      [
+        "warlord_s14",
+        "warlord_s15"
+      ],
+      [
+        "warlord_s15",
         "warlord_7"
       ],
       [
         "warlord_7",
+        "warlord_s16"
+      ],
+      [
+        "warlord_s16",
+        "warlord_s17"
+      ],
+      [
+        "warlord_s17",
         "warlord_8"
+      ],
+      [
+        "root",
+        "beastkeeper_s0"
+      ],
+      [
+        "beastkeeper_s0",
+        "beastkeeper_s1"
+      ],
+      [
+        "beastkeeper_s1",
+        "beastkeeper_0"
+      ],
+      [
+        "beastkeeper_0",
+        "beastkeeper_s2"
+      ],
+      [
+        "beastkeeper_s2",
+        "beastkeeper_s3"
+      ],
+      [
+        "beastkeeper_s3",
+        "beastkeeper_1"
+      ],
+      [
+        "beastkeeper_1",
+        "beastkeeper_s4"
+      ],
+      [
+        "beastkeeper_s4",
+        "beastkeeper_s5"
+      ],
+      [
+        "beastkeeper_s5",
+        "beastkeeper_2"
+      ],
+      [
+        "beastkeeper_2",
+        "beastkeeper_s6"
+      ],
+      [
+        "beastkeeper_s6",
+        "beastkeeper_s7"
+      ],
+      [
+        "beastkeeper_s7",
+        "beastkeeper_3"
+      ],
+      [
+        "beastkeeper_3",
+        "beastkeeper_t3_0"
+      ],
+      [
+        "beastkeeper_t3_0",
+        "beastkeeper_t3_1"
+      ],
+      [
+        "beastkeeper_t3_1",
+        "beastkeeper_t3_2"
+      ],
+      [
+        "beastkeeper_t3_2",
+        "beastkeeper_t3_3"
+      ],
+      [
+        "beastkeeper_3",
+        "beastkeeper_s8"
+      ],
+      [
+        "beastkeeper_s8",
+        "beastkeeper_s9"
+      ],
+      [
+        "beastkeeper_s9",
+        "beastkeeper_4"
+      ],
+      [
+        "beastkeeper_4",
+        "beastkeeper_s10"
+      ],
+      [
+        "beastkeeper_s10",
+        "beastkeeper_s11"
+      ],
+      [
+        "beastkeeper_s11",
+        "beastkeeper_5"
+      ],
+      [
+        "beastkeeper_5",
+        "beastkeeper_s12"
+      ],
+      [
+        "beastkeeper_s12",
+        "beastkeeper_s13"
+      ],
+      [
+        "beastkeeper_s13",
+        "beastkeeper_6"
+      ],
+      [
+        "beastkeeper_6",
+        "beastkeeper_t6_0"
+      ],
+      [
+        "beastkeeper_t6_0",
+        "beastkeeper_t6_1"
+      ],
+      [
+        "beastkeeper_t6_1",
+        "beastkeeper_t6_2"
+      ],
+      [
+        "beastkeeper_t6_2",
+        "beastkeeper_t6_3"
+      ],
+      [
+        "beastkeeper_6",
+        "beastkeeper_s14"
+      ],
+      [
+        "beastkeeper_s14",
+        "beastkeeper_s15"
+      ],
+      [
+        "beastkeeper_s15",
+        "beastkeeper_7"
+      ],
+      [
+        "beastkeeper_7",
+        "beastkeeper_s16"
+      ],
+      [
+        "beastkeeper_s16",
+        "beastkeeper_s17"
+      ],
+      [
+        "beastkeeper_s17",
+        "beastkeeper_8"
       ]
     ],
     "unidirectional": [
@@ -82,6 +430,10 @@
       [
         "warlord_sigil",
         "warlord_8"
+      ],
+      [
+        "beastkeeper_sigil",
+        "beastkeeper_8"
       ]
     ]
   }

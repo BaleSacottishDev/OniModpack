@@ -1,0 +1,138 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "root",
+    "root": true
+  },
+  "grove_0": {
+    "x": -120,
+    "y": -90,
+    "definition": "grove_0"
+  },
+  "grove_1": {
+    "x": -120,
+    "y": -134,
+    "definition": "grove_1"
+  },
+  "grove_2": {
+    "x": -120,
+    "y": -178,
+    "definition": "grove_2"
+  },
+  "grove_3": {
+    "x": -120,
+    "y": -222,
+    "definition": "grove_3"
+  },
+  "grove_t3_0": {
+    "x": -182,
+    "y": -222,
+    "definition": "small_nature"
+  },
+  "grove_t3_1": {
+    "x": -226,
+    "y": -222,
+    "definition": "small_spellres"
+  },
+  "grove_4": {
+    "x": -120,
+    "y": -266,
+    "definition": "grove_4"
+  },
+  "grove_5": {
+    "x": -120,
+    "y": -310,
+    "definition": "grove_5"
+  },
+  "grove_6": {
+    "x": -120,
+    "y": -354,
+    "definition": "grove_6"
+  },
+  "grove_t6_0": {
+    "x": -182,
+    "y": -354,
+    "definition": "small_mana"
+  },
+  "grove_t6_1": {
+    "x": -226,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "grove_7": {
+    "x": -120,
+    "y": -398,
+    "definition": "grove_7"
+  },
+  "grove_8": {
+    "x": -120,
+    "y": -442,
+    "definition": "grove_8"
+  },
+  "bedrock_0": {
+    "x": 120,
+    "y": -90,
+    "definition": "bedrock_0"
+  },
+  "bedrock_1": {
+    "x": 120,
+    "y": -134,
+    "definition": "bedrock_1"
+  },
+  "bedrock_2": {
+    "x": 120,
+    "y": -178,
+    "definition": "bedrock_2"
+  },
+  "bedrock_3": {
+    "x": 120,
+    "y": -222,
+    "definition": "bedrock_3"
+  },
+  "bedrock_t3_0": {
+    "x": 182,
+    "y": -222,
+    "definition": "small_mana"
+  },
+  "bedrock_t3_1": {
+    "x": 226,
+    "y": -222,
+    "definition": "small_nature"
+  },
+  "bedrock_4": {
+    "x": 120,
+    "y": -266,
+    "definition": "bedrock_4"
+  },
+  "bedrock_5": {
+    "x": 120,
+    "y": -310,
+    "definition": "bedrock_5"
+  },
+  "bedrock_6": {
+    "x": 120,
+    "y": -354,
+    "definition": "bedrock_6"
+  },
+  "bedrock_t6_0": {
+    "x": 182,
+    "y": -354,
+    "definition": "small_armor"
+  },
+  "bedrock_t6_1": {
+    "x": 226,
+    "y": -354,
+    "definition": "small_mana"
+  },
+  "bedrock_7": {
+    "x": 120,
+    "y": -398,
+    "definition": "bedrock_7"
+  },
+  "bedrock_8": {
+    "x": 120,
+    "y": -442,
+    "definition": "bedrock_8"
+  }
+}

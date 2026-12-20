@@ -17,11 +17,10 @@ neoForge {
 repositories { mavenCentral(); maven { url = 'https://api.modrinth.com/maven' } }
 configurations { neoOriginsDev }
 dependencies {
-    implementation 'org.jcodec:jcodec:0.2.5'
+    // jcodec comes from Citadel at runtime (Citadel shades org.jcodec); bundling our own copy made the
+    // module layer fail ("Modules jcodec and citadel export package org.jcodec.movtool")
+    compileOnly 'org.jcodec:jcodec:0.2.5'
     additionalRuntimeClasspath 'org.jcodec:jcodec:0.2.5'
-    jarJar('org.jcodec:jcodec:0.2.5') {
-        version { strictly '[0.2.5,0.3)'; prefer '0.2.5' }
-    }
     compileOnly 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'
     neoOriginsDev 'maven.modrinth:RUtQ9kfe:csgbZ7Vd'
 }

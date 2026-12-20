@@ -5,154 +5,544 @@
     "definition": "root",
     "root": true
   },
-  "healer_0": {
-    "x": -146,
+  "healer_s0": {
+    "x": -314,
     "y": -90,
+    "definition": "small_healing"
+  },
+  "healer_s1": {
+    "x": -366,
+    "y": -134,
+    "definition": "small_holy"
+  },
+  "healer_0": {
+    "x": -340,
+    "y": -178,
     "definition": "healer_0"
   },
+  "healer_s2": {
+    "x": -314,
+    "y": -222,
+    "definition": "small_mana"
+  },
+  "healer_s3": {
+    "x": -366,
+    "y": -266,
+    "definition": "small_manaregen"
+  },
   "healer_1": {
-    "x": -194,
-    "y": -136,
+    "x": -340,
+    "y": -310,
     "definition": "healer_1"
   },
+  "healer_s4": {
+    "x": -314,
+    "y": -354,
+    "definition": "small_healrecv"
+  },
+  "healer_s5": {
+    "x": -366,
+    "y": -398,
+    "definition": "small_healing"
+  },
   "healer_2": {
-    "x": -146,
-    "y": -182,
+    "x": -340,
+    "y": -442,
     "definition": "healer_2"
   },
+  "healer_s6": {
+    "x": -314,
+    "y": -486,
+    "definition": "small_holy"
+  },
+  "healer_s7": {
+    "x": -366,
+    "y": -530,
+    "definition": "small_mana"
+  },
   "healer_3": {
-    "x": -170,
-    "y": -228,
+    "x": -340,
+    "y": -574,
     "definition": "healer_3"
   },
+  "healer_t3_0": {
+    "x": -402,
+    "y": -574,
+    "definition": "small_manaregen"
+  },
+  "healer_t3_1": {
+    "x": -446,
+    "y": -574,
+    "definition": "small_healrecv"
+  },
+  "healer_t3_2": {
+    "x": -490,
+    "y": -574,
+    "definition": "small_healing"
+  },
+  "healer_t3_3": {
+    "x": -534,
+    "y": -574,
+    "definition": "small_holy"
+  },
+  "healer_s8": {
+    "x": -314,
+    "y": -618,
+    "definition": "small_mana"
+  },
+  "healer_s9": {
+    "x": -366,
+    "y": -662,
+    "definition": "small_manaregen"
+  },
   "healer_4": {
-    "x": -194,
-    "y": -274,
+    "x": -340,
+    "y": -706,
     "definition": "healer_4"
   },
+  "healer_s10": {
+    "x": -314,
+    "y": -750,
+    "definition": "small_healrecv"
+  },
+  "healer_s11": {
+    "x": -366,
+    "y": -794,
+    "definition": "small_healing"
+  },
   "healer_5": {
-    "x": -146,
-    "y": -320,
+    "x": -340,
+    "y": -838,
     "definition": "healer_5"
   },
+  "healer_s12": {
+    "x": -314,
+    "y": -882,
+    "definition": "small_holy"
+  },
+  "healer_s13": {
+    "x": -366,
+    "y": -926,
+    "definition": "small_mana"
+  },
   "healer_6": {
-    "x": -170,
-    "y": -366,
+    "x": -340,
+    "y": -970,
     "definition": "healer_6"
   },
+  "healer_t6_0": {
+    "x": -402,
+    "y": -970,
+    "definition": "small_manaregen"
+  },
+  "healer_t6_1": {
+    "x": -446,
+    "y": -970,
+    "definition": "small_healrecv"
+  },
+  "healer_t6_2": {
+    "x": -490,
+    "y": -970,
+    "definition": "small_healing"
+  },
+  "healer_t6_3": {
+    "x": -534,
+    "y": -970,
+    "definition": "small_holy"
+  },
+  "healer_s14": {
+    "x": -314,
+    "y": -1014,
+    "definition": "small_mana"
+  },
+  "healer_s15": {
+    "x": -366,
+    "y": -1058,
+    "definition": "small_manaregen"
+  },
   "healer_7": {
-    "x": -194,
-    "y": -412,
+    "x": -340,
+    "y": -1102,
     "definition": "healer_7"
   },
+  "healer_s16": {
+    "x": -314,
+    "y": -1146,
+    "definition": "small_healrecv"
+  },
+  "healer_s17": {
+    "x": -366,
+    "y": -1190,
+    "definition": "small_healing"
+  },
   "healer_8": {
-    "x": -170,
-    "y": -458,
+    "x": -340,
+    "y": -1234,
     "definition": "healer_8"
   },
   "healer_sigil": {
-    "x": -118,
-    "y": -458,
+    "x": -288,
+    "y": -1234,
     "definition": "healer_sigil"
   },
-  "templar_0": {
-    "x": 24,
+  "templar_s0": {
+    "x": 26,
     "y": -90,
+    "definition": "small_holy"
+  },
+  "templar_s1": {
+    "x": -26,
+    "y": -134,
+    "definition": "small_armor"
+  },
+  "templar_0": {
+    "x": 0,
+    "y": -178,
     "definition": "templar_0"
   },
+  "templar_s2": {
+    "x": 26,
+    "y": -222,
+    "definition": "small_melee"
+  },
+  "templar_s3": {
+    "x": -26,
+    "y": -266,
+    "definition": "small_hp"
+  },
   "templar_1": {
-    "x": -24,
-    "y": -136,
+    "x": 0,
+    "y": -310,
     "definition": "templar_1"
   },
+  "templar_s4": {
+    "x": 26,
+    "y": -354,
+    "definition": "small_magicres"
+  },
+  "templar_s5": {
+    "x": -26,
+    "y": -398,
+    "definition": "small_holy"
+  },
   "templar_2": {
-    "x": 24,
-    "y": -182,
+    "x": 0,
+    "y": -442,
     "definition": "templar_2"
+  },
+  "templar_s6": {
+    "x": 26,
+    "y": -486,
+    "definition": "small_armor"
+  },
+  "templar_s7": {
+    "x": -26,
+    "y": -530,
+    "definition": "small_melee"
   },
   "templar_3": {
     "x": 0,
-    "y": -228,
+    "y": -574,
     "definition": "templar_3"
   },
+  "templar_t3_0": {
+    "x": -62,
+    "y": -574,
+    "definition": "small_hp"
+  },
+  "templar_t3_1": {
+    "x": -106,
+    "y": -574,
+    "definition": "small_magicres"
+  },
+  "templar_t3_2": {
+    "x": -150,
+    "y": -574,
+    "definition": "small_holy"
+  },
+  "templar_t3_3": {
+    "x": -194,
+    "y": -574,
+    "definition": "small_armor"
+  },
+  "templar_s8": {
+    "x": 26,
+    "y": -618,
+    "definition": "small_melee"
+  },
+  "templar_s9": {
+    "x": -26,
+    "y": -662,
+    "definition": "small_hp"
+  },
   "templar_4": {
-    "x": -24,
-    "y": -274,
+    "x": 0,
+    "y": -706,
     "definition": "templar_4"
   },
+  "templar_s10": {
+    "x": 26,
+    "y": -750,
+    "definition": "small_magicres"
+  },
+  "templar_s11": {
+    "x": -26,
+    "y": -794,
+    "definition": "small_holy"
+  },
   "templar_5": {
-    "x": 24,
-    "y": -320,
+    "x": 0,
+    "y": -838,
     "definition": "templar_5"
+  },
+  "templar_s12": {
+    "x": 26,
+    "y": -882,
+    "definition": "small_armor"
+  },
+  "templar_s13": {
+    "x": -26,
+    "y": -926,
+    "definition": "small_melee"
   },
   "templar_6": {
     "x": 0,
-    "y": -366,
+    "y": -970,
     "definition": "templar_6"
   },
+  "templar_t6_0": {
+    "x": 62,
+    "y": -970,
+    "definition": "small_hp"
+  },
+  "templar_t6_1": {
+    "x": 106,
+    "y": -970,
+    "definition": "small_magicres"
+  },
+  "templar_t6_2": {
+    "x": 150,
+    "y": -970,
+    "definition": "small_holy"
+  },
+  "templar_t6_3": {
+    "x": 194,
+    "y": -970,
+    "definition": "small_armor"
+  },
+  "templar_s14": {
+    "x": 26,
+    "y": -1014,
+    "definition": "small_melee"
+  },
+  "templar_s15": {
+    "x": -26,
+    "y": -1058,
+    "definition": "small_hp"
+  },
   "templar_7": {
-    "x": -24,
-    "y": -412,
+    "x": 0,
+    "y": -1102,
     "definition": "templar_7"
+  },
+  "templar_s16": {
+    "x": 26,
+    "y": -1146,
+    "definition": "small_magicres"
+  },
+  "templar_s17": {
+    "x": -26,
+    "y": -1190,
+    "definition": "small_holy"
   },
   "templar_8": {
     "x": 0,
-    "y": -458,
+    "y": -1234,
     "definition": "templar_8"
   },
   "templar_sigil": {
     "x": 52,
-    "y": -458,
+    "y": -1234,
     "definition": "templar_sigil"
   },
-  "druid_0": {
-    "x": 194,
+  "druid_s0": {
+    "x": 366,
     "y": -90,
+    "definition": "small_nature"
+  },
+  "druid_s1": {
+    "x": 314,
+    "y": -134,
+    "definition": "small_regen"
+  },
+  "druid_0": {
+    "x": 340,
+    "y": -178,
     "definition": "druid_0"
   },
+  "druid_s2": {
+    "x": 366,
+    "y": -222,
+    "definition": "small_mana"
+  },
+  "druid_s3": {
+    "x": 314,
+    "y": -266,
+    "definition": "small_healrecv"
+  },
   "druid_1": {
-    "x": 146,
-    "y": -136,
+    "x": 340,
+    "y": -310,
     "definition": "druid_1"
   },
+  "druid_s4": {
+    "x": 366,
+    "y": -354,
+    "definition": "small_spell"
+  },
+  "druid_s5": {
+    "x": 314,
+    "y": -398,
+    "definition": "small_nature"
+  },
   "druid_2": {
-    "x": 194,
-    "y": -182,
+    "x": 340,
+    "y": -442,
     "definition": "druid_2"
   },
+  "druid_s6": {
+    "x": 366,
+    "y": -486,
+    "definition": "small_regen"
+  },
+  "druid_s7": {
+    "x": 314,
+    "y": -530,
+    "definition": "small_mana"
+  },
   "druid_3": {
-    "x": 170,
-    "y": -228,
+    "x": 340,
+    "y": -574,
     "definition": "druid_3"
   },
+  "druid_t3_0": {
+    "x": 402,
+    "y": -574,
+    "definition": "small_healrecv"
+  },
+  "druid_t3_1": {
+    "x": 446,
+    "y": -574,
+    "definition": "small_spell"
+  },
+  "druid_t3_2": {
+    "x": 490,
+    "y": -574,
+    "definition": "small_nature"
+  },
+  "druid_t3_3": {
+    "x": 534,
+    "y": -574,
+    "definition": "small_regen"
+  },
+  "druid_s8": {
+    "x": 366,
+    "y": -618,
+    "definition": "small_mana"
+  },
+  "druid_s9": {
+    "x": 314,
+    "y": -662,
+    "definition": "small_healrecv"
+  },
   "druid_4": {
-    "x": 146,
-    "y": -274,
+    "x": 340,
+    "y": -706,
     "definition": "druid_4"
   },
+  "druid_s10": {
+    "x": 366,
+    "y": -750,
+    "definition": "small_spell"
+  },
+  "druid_s11": {
+    "x": 314,
+    "y": -794,
+    "definition": "small_nature"
+  },
   "druid_5": {
-    "x": 194,
-    "y": -320,
+    "x": 340,
+    "y": -838,
     "definition": "druid_5"
   },
+  "druid_s12": {
+    "x": 366,
+    "y": -882,
+    "definition": "small_regen"
+  },
+  "druid_s13": {
+    "x": 314,
+    "y": -926,
+    "definition": "small_mana"
+  },
   "druid_6": {
-    "x": 170,
-    "y": -366,
+    "x": 340,
+    "y": -970,
     "definition": "druid_6"
   },
+  "druid_t6_0": {
+    "x": 402,
+    "y": -970,
+    "definition": "small_healrecv"
+  },
+  "druid_t6_1": {
+    "x": 446,
+    "y": -970,
+    "definition": "small_spell"
+  },
+  "druid_t6_2": {
+    "x": 490,
+    "y": -970,
+    "definition": "small_nature"
+  },
+  "druid_t6_3": {
+    "x": 534,
+    "y": -970,
+    "definition": "small_regen"
+  },
+  "druid_s14": {
+    "x": 366,
+    "y": -1014,
+    "definition": "small_mana"
+  },
+  "druid_s15": {
+    "x": 314,
+    "y": -1058,
+    "definition": "small_healrecv"
+  },
   "druid_7": {
-    "x": 146,
-    "y": -412,
+    "x": 340,
+    "y": -1102,
     "definition": "druid_7"
   },
+  "druid_s16": {
+    "x": 366,
+    "y": -1146,
+    "definition": "small_spell"
+  },
+  "druid_s17": {
+    "x": 314,
+    "y": -1190,
+    "definition": "small_nature"
+  },
   "druid_8": {
-    "x": 170,
-    "y": -458,
+    "x": 340,
+    "y": -1234,
     "definition": "druid_8"
   },
   "druid_sigil": {
-    "x": 222,
-    "y": -458,
+    "x": 392,
+    "y": -1234,
     "definition": "druid_sigil"
   }
 }

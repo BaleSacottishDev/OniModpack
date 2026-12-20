@@ -1,0 +1,8 @@
+{
+  "general": {
+    "bossBarOverlapMode": "PUSH_DOWN"
+  },
+  "overlay": {
+    "overlayPosY": 0.82
+  }
+}

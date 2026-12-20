@@ -1,0 +1,11 @@
+{
+  "unlocked_by_default": false,
+  "title": "Necromancy",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:zombie_head"
+    }
+  },
+  "background": "minecraft:textures/block/soul_soil.png"
+}

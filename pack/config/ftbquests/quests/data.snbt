@@ -6,9 +6,9 @@
 	default_reward_team: false
 	disable_gui: false
 	grid_scale: 0.5d
+	fallback_locale: "en_us"
 	icon: { count: 1, id: "iceandfire:dragon_skull_fire" }
 	lock_message: ""
 	progression_mode: "linear"
-	title: "Dragonfall Kingdom"
 	version: 13
 }

@@ -23,8 +23,29 @@
 | **เผ่า Umvuthana** (สะวันนา) | Mowzie's Mobs | เผ่าหน้ากากดุดัน หัวหน้า Umvuthi เป็นบอส |
 | **จักรวรรดิอิลเลเจอร์** | Illager Invasion | ศัตรูหลักบนแผ่นดิน มีนักเวทหลายสาย บอส Invoker |
 | **มังกรสามธาตุ** | Ice and Fire CE | เจ้าแห่งท้องฟ้า แหล่ง Dragonsteel |
+| **อาณาจักร NPC 4 แห่ง** (ทดสอบ, v0.14.0-kingdoms) | Dragonfall Kingdoms (มอดของแพ็ก) + MineColonies + Recruits | ดูหัวข้อ "อาณาจักร NPC" ด้านล่าง |
 
 ทั้งหมดนี้อยู่ในบทเควส **ภาคเสริม: เผ่าและฝ่ายต่าง ๆ** ซึ่งเปิดไปพร้อมกับยุคหลัก (เควสแต่ละอันรอยุคที่เหมาะสม)
+
+## อาณาจักร NPC (Addon ทดสอบ v0.14.0-kingdoms, PLAN-20261211-03 เฟส 1)
+
+มอดของแพ็ก `compat/dragonfall-kingdoms` สร้างอาณาจักร NPC 4 แห่งจากสิ่งปลูกสร้างของ MineColonies (ไม่ใช่ colony จริง) ชื่อทั้งหมดเป็นชื่อชั่วคราว
+
+| อาณาจักร | สไตล์ตึก | ระยะจากจุดเกิด | ท่าที | หมายเหตุ |
+|---|---|---|---|---|
+| ราชอาณาจักรอัลเดรีย (มนุษย์) | medievaloak | 800-1,000 | มิตร | มนุษย์และนักล่าแวมไพร์ได้ชื่อเสียงเริ่มต้นสูง แวมไพร์ต่ำ |
+| สหพันธ์ช่างคนแคระแห่งยอดเขาเหล็ก | truedwarven | 1,800-2,200 | กลาง | ชอบภูเขา เผ่าคนแคระได้ชื่อเสียงเริ่มต้นสูง |
+| ราชวงศ์ราตรี (แวมไพร์) | medievaldarkoak | 3,300-3,700 | ศัตรู แต่เข้าร่วมได้ | แวมไพร์เริ่มเป็นคนแปลกหน้า เข้าเป็นพลเมืองได้ นักล่าเป็นศัตรู |
+| ชนเผ่าอิลเลเจอร์แห่งป่าหมอก | nordic | 2,500-3,500 | ภัยคุกคามร่วม | ไม่รับพลเมือง ทหารเป็นอิลเลเจอร์ (Illager Invasion) |
+
+- ทิศสุ่มตาม seed แต่ละเมืองห่างกันอย่างน้อย 1,500 บล็อก โลกใหม่วางให้อัตโนมัติ โลกเดิมแอดมินสั่ง `/kingdoms place`
+- ดินแดน 3 ชั้น: ใจกลาง (รัศมี ~100 ห้ามสร้าง/ทุบ กันระเบิด), เขตปกครอง (~250), ชายแดน (+200) ห้ามวาง Town Hall ของ MineColonies ในดินแดน ตั้งที่ชายแดนได้แต่ชื่อเสียงลด
+- NPC จริงไม่เกิน ~30 ตัวต่อเมือง (ชาวเมืองใช้หน้าตาพลเมือง MineColonies, ทหารเป็น Recruits) ส่วนประชากรและกองทัพเป็นตัวเลขหลักร้อยถึงพันที่โตขึ้นทุกวันในเกม
+- สถานะ: ศัตรู / คนแปลกหน้า / พลเมือง / ขุนนาง / ผู้ปกครอง ชื่อเสียงเริ่มต้นขึ้นกับเผ่า (Neo Origins) และฝ่าย Vampirism ฆ่าหรือทำร้ายชาวเมืองชื่อเสียงลด ค้าขายชื่อเสียงขึ้น ชื่อเสียงถึง 50 สาบานเป็นพลเมืองได้ด้วย `/kingdoms join`
+- พ่อค้าซื้อขายด้วยเหรียญ Numismatics ราคาตามสถานะ (ศัตรูไม่ค้าด้วย ทหารไล่โจมตี)
+- มังกร Ice and Fire ที่เชื่องแล้วไม่ทำดาเมจโดยตรงกับเจ้าของ ทีม/faction ของเจ้าของ และสัตว์เลี้ยงหรือทหาร Recruits ของเจ้าของ (ไฟที่ติดค้างบนพื้นยังโดนได้)
+- Illager Siege Weapons: ปรับให้อาวุธล้อมเมืองทั้ง 6 แบบเกิดจากชุดเดียว ราว 1 แห่งต่อ 1,500 บล็อก (`kubejs/data/illager_siege_weapons/worldgen/structure_set/`)
+- คู่มือแอดมิน (คำสั่ง, config): `docs/KINGDOMS.md`
 
 ## เสาหลัก 4 อย่าง และสิ่งที่ผูกมันเข้าด้วยกัน
 
@@ -67,19 +88,29 @@
 
 ## เส้นทางเควส (v0.8.0): ผจญภัยเป็นหลัก + อาณาจักรเป็นเควสเสริม (FTB Quests, 168 เควส)
 
-**เส้นทางหลัก = 6 องก์ผจญภัยและปราบบอส** แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
+**เส้นทางหลัก = 7 องก์ผจญภัยและปราบบอส** (v0.18.0, เดิม 5 องก์) แต่ละองก์เปิดเมื่อจบเควสหกเหลี่ยมขององก์ก่อน
 
-| องก์ | ธีม | บอส/เป้าหมายหลัก |
-|---|---|---|
-| 1. The Wanderer | เลือกเผ่า, เข้ากิลด์นักล่า, Explorer's Compass, ดันเจี้ยนแรก | Supreme Bonescaller, Mutant Zombie, Ferrous Wroughtnaut |
-| 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | Umvuthi, Frostmaw, Skor the Yeti, Sirok the Sandworm, Kraken, Captain Cornelia, Night Lich |
-| 3. The Deep Below | เมืองคนแคระ (Dwarf's Tyranny), Undergarden, Deep Dark, Otherside | Skeleton Dwarf King, Forgotten Guardian, Warden, Stalker, Void Blossom, Maledictus |
-| 4. Fire and Sky | Aether และ Nether | Slider, Valkyrie Queen, Sun Spirit, Eye of the Storm, Ignis, Helvar, Ashlord, Wither |
-| 5. The Dragon Hunt | Ice and Fire | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
-| 6. The End of Days | บอสสุดท้าย | Harbinger, Leviathan, Scylla, Ender Dragon, Ender Guardian, Lord Pumpkinhead, Dark Doppelganger |
+แต่ละองก์เป็นเส้นเดียว: บอสเรียงตามลำดับ ตัวถัดไปเปิดเมื่อปราบตัวก่อนหน้า บอสเสริมเป็นเควสข้างไม่บังคับ บอสทุกตัวมีขั้น T1-T14 (องก์ละ 2 ขั้น) ที่กำหนดเลือด พลังโจมตี และเกราะขั้นต่ำ (ดู `docs/BOSS_SCALING.md`) ตารางบอสกลางอยู่ใน `tools/boss_table.py` และลำดับเควสอยู่ใน `tools/quest_linear.py` ตัว generator ตรวจให้ว่าไม่มีบอสซ้ำ ขั้นไม่ย้อนลง และมิติของบอสเปิดก่อนถึงบอส
+
+- สมุดเควสแบ่งหัวกลุ่ม ต้นเกม (องก์ 1-2) / กลางเกม (องก์ 3-5) / เลทเกม (องก์ 6-7 + ล่ามังกร)
+- บอสที่ฆ่าก่อนเควสเปิดยังนับ (เควสฆ่าบอสใช้โหมด Flexible) และตอนตีบอสครั้งแรกเกมบอกว่าบอสอยู่องก์ไหน
+- มิติใหม่เปิดด้วยเควส "Gate" ในองก์ของมัน: Mine Cells (องก์ 1), The Abyss (องก์ 3), Eternal Starlight และ NeoPasterDream (องก์ 4), Astral Dimension (องก์ 5); Bumblezone ไม่ล็อก
+- The Abyss และ Astral Dimension แบ่งเป็น 2 ภาค มีเควส "กลับไป" ในองก์หลัง
+- การล่ามังกรเป็นบทไม่บังคับที่เปิดตั้งแต่เริ่มเกม
+
+| องก์ | ธีม | ขั้น | บอสบนสายหลัก (ตามลำดับ) |
+|---|---|---|---|
+| 1. The Wanderer | เลือกเผ่า, กิลด์นักล่า, Explorer's Compass, ดันเจี้ยนแรก, Mine Cells | T1-T2 | Supreme Bonescaller, Mutant Zombie, Beheaded Knight, Resurrected Knight, The Dead King, Conjunctivius, The Concierge, Ferrous Wroughtnaut |
+| 2. Beasts of the Wild | รังบอสบนโลกปกติ, ไดโนเสาร์ | T3-T4 | Overgrown Colossus, Umvuthi, Frostbitten Golem, Frostmaw, Skor, the Yeti, Dune Sentinel, Sirok, the Sandworm, Nerakyss, the Kraken |
+| 3. The Deep Below | เมืองคนแคระ, Undergarden, Deep Dark, Otherside, The Abyss ภาค 1 | T5-T6 | Skeleton Dwarf King, Possessed Paladin, Forgotten Guardian, Void Blossom, Sculksaur, Warden, Stalker, Last of Deepslate, Elder, The Roka, Crystal Golem |
+| 4. Skies and Stars | Aether, Eternal Starlight, NeoPasterDream | T7-T8 | Slider, Valkyrie Queen, Sun Spirit, Cumulonimbus, The Gatekeeper, Starlight Golem, Lunar Monstrosity, Black Beetle Mother, Touch of Aaroncos |
+| 5. The Burning Depths | Nether, Astral Dimension ภาค 1 | T9-T10 | Withered Abomination, Helvar, the Underworld Knight, Ashlord, the Infernal Dragon, Netherite Monstrosity, Gauntlet, Ignited Revenant, Ignis, Void Titan, Void Visage |
+| 6. The Gathering Dark | บอสปลายเกมบนโลกปกติ, Astral Dimension ภาค 2 | T11-T12 | Lord Pumpkinhead, Dark Doppelganger, The Harbinger, The Leviathan, Scylla, Maledictus, Tower of Malice, Anomal, Void Giant |
+| 7. The End of Days | Remnants, The Abyss ภาค 2, The End | T13-T14 | Gravebound Warden, Ossukage, The Forgotten Watcher, Hollow Sovereign, Nightblade, Ender Dragon, Endstone Golem, Ender Golem, Ender Guardian, The Obliterator |
+| (ไม่บังคับ) The Dragon Hunt | Ice and Fire | | มังกร 3 ธาตุ → Dragonforge → Dragonsteel |
 
 **เควสเสริม (ไม่บังคับ)**
-- **Kingdom 1–7**: สายสร้างอาณาจักรเดิม (MineColonies → Create → ทองเหลือง/เวท → รถไฟ → เรือเหาะ → ไฟฟ้า → อวกาศ) ยังต่อกันเป็นสายของตัวเอง เปิดได้ตั้งแต่จบเควสแรก
+- **สายสร้าง (v0.17.0)**: 7 บท บทละระบบ แบบกลุ่ม Tech ของ Ascendra: อาณาจักร 2 บท (MineColonies สร้างเมือง, กองทัพและการปกครอง) และเทคโนโลยี 5 บท (Create พื้นฐาน, ทองเหลือง/ไอน้ำ/รถไฟ, เรือเหาะ, ไฟฟ้าและน้ำมัน, อวกาศ) ทุกบทเปิดตั้งแต่เริ่มเกมและไม่ล็อกกัน จะสร้างเมืองอย่างเดียวหรือโรงงานอย่างเดียวก็ได้ (โครงอยู่ใน `tools/quest_building.py`)
 - **Races and Factions** และ **Armory, Magic and Companions**: ตอนนี้ปลดล็อกตามองก์ผจญภัยแทนระดับ Town Hall
 
 ID ของเควสเดิมยังเหมือนเดิม ความคืบหน้าในเซฟเก่าจึงไม่หาย
@@ -96,12 +127,13 @@ ID ของเควสเดิมยังเหมือนเดิม ค�
 
 ได้แรงบันดาลใจจากมอดแพ็ค Ascendra: ทำเควสแล้วได้ของ มีเงิน มีสายอาชีพ และโลกค่อย ๆ เปิดตามเนื้อเรื่อง
 
-- **Blessing (พร)** (v0.12.0, องก์ 1 ต่อจากเลือกเผ่า): หลังเลือกเผ่าและ Class แล้ว Neo Origins ถามชั้นที่ 3 คือ Blessing 10 แบบ: Blade, Bulwark, Hunt, Shadow, Arcana, Light, Command, Forge, Harvest, Fortune เลือกเองต่อคน (ไม่ผูกทีม) ได้ของเริ่มเกมและต้นไม้สกิลของพรนั้น (Pufferfish's Skills, ต้นละ 2–3 สายย่อย) ทุก Class เลือกพรไหนก็ได้ แต่ถ้า Class (หรือเผ่าสายเวท สำหรับ Arcana) ตรงกับพร จะได้ Sigil ที่เปิดสกิล Mastery ปลายแต่ละสาย เปลี่ยนพรด้วย Orb of Origin ได้ แต่ต้นไม้เดิมรีเซ็ต ข้อมูลทั้งหมดสร้างจาก `tools/gen_blessings.py` ส่วนการปลด/ล็อกต้นไม้อยู่ใน `kubejs/server_scripts/dragonfall_blessings.js` (Default Skill Trees ที่มี Combat/Mining ถูกเอาออก)
+- **ต้นไม้สกิลของ Class** (v0.19.0 แทน Blessing ของ v0.12.0): ตอนเริ่มเกมเลือกแค่เผ่ากับ Class ไม่มีชั้น Blessing แล้ว Class เป็นตัวเปิดต้นไม้สกิลของตัวเอง 1 ต้น (Pufferfish's Skills) พร้อมสกิล Mastery ปลายสาย และของเริ่มเกมของต้นนั้น 1 ครั้ง: Blade (Warrior, Berserker), Bulwark (Sentinel, Titan, Paladin), Hunt (Archer, Scout), Shadow (Rogue), Light (Cleric), Command (Beastmaster, Rancher), Forge (Blacksmith, Miner, Mason, Lumberjack), Harvest (Farmer, Cook, Fisher, Herbalist), Fortune (Merchant, Explorer) ต้นละ 3 สาย 109 ช่อง Nitwit ไม่มีต้นของตัวเอง แต่เปิดได้ทั้ง 9 ต้นแบบไม่มี Mastery และใช้แต้มรวมกันได้ไม่เกินงบของต้นเดียว เปลี่ยน Class ด้วย Orb of Origin ได้ แต่ต้นไม้เดิมรีเซ็ต ข้อมูลทั้งหมดสร้างจาก `tools/gen_blessings.py` ส่วนการปลด/ล็อกต้นไม้อยู่ใน `kubejs/server_scripts/dragonfall_blessings.js` (ชื่อไฟล์ยังใช้คำว่า blessing ตามเดิม)
+- **ระบบเวท** (v0.19.0 แยกจาก Class, แทนต้น Arcana): ทุกคนมีหน้า **Spellcraft** เปิดตั้งแต่เริ่ม 4 สาย คือ Wellspring (Max Mana), Flow (Mana Regen), Tempo (Cooldown), Might (Spell Power) รวม 97 ช่อง เต็มหน้าได้ราว Max Mana +390, Mana Regen +96%, Cooldown Reduction +27%, Spell Power +37% เผ่าสายเวท 7 เผ่าได้หน้าของเผ่าเพิ่มอีกหน้า (27 ช่อง มี Mastery) ที่บวกพลังเวทของสำนักตัวเองราว +55% และได้ copper spell book 1 เล่มครั้งเดียว: Fire Mage = fire, Water Mage = ice + abyssal, Earth Mage = nature, Air Mage = wind + lightning, Gravity Mage = ender, Darkness Mage = eldritch, Necromancer = blood + summon หน้าเวทได้ XP จากการฆ่าด้วยเวท (v0.19.7: ร่ายเวทเฉย ๆ ไม่ได้ XP แล้ว; v0.19.11: นับการฆ่าด้วยสคริปต์ของแพ็ก มอนที่โดนเวทแล้วตายใน 10 วินาทีจากเวท ไฟไหม้ หรือพิษ ก็นับ; Spellcraft ได้จากการเอนชานต์ด้วย) แต้มจากเควสไม่เข้าหน้าเวท ต้น Light ของ Cleric ยังอยู่กับ Class
+- **ลูกเต๋าตัวละคร** (`compat/character-dice` v1.3.0): หน้าแรกเข้าเกมมีลูกเต๋า 2 ลูกแยกกัน ลูกเผ่าทอยได้ 2 ครั้ง ลูก Class ทอยได้ 4 ครั้ง กดทอยทีละลูก หรือเลือกเองทีละชั้นก็ได้ (ผสมได้) ชั้นไหนทอยไปแล้วจะกลับไปเลือกเองไม่ได้
 - **เหรียญ** (Create: Numismatics): ทุกเควสให้เหรียญ (XP → Bevel, เลเวล → Cog, จบองก์ → Crown) บอสเนื้อเรื่องหลักจ่าย Cog/Crown ให้ผู้เล่นในระยะ 48 บล็อก มอนทั่วไปมีโอกาส 15% ดรอป Spur แลกเหรียญขึ้นลงได้ในโต๊ะคราฟต์ (`dragonfall_coins.js`)
-- **กระดานค่าหัว** (Bounty Board) เควสล่ามอน/ส่งของ ทำซ้ำได้ ได้เหรียญ ค่าหัวใหม่ปลดล็อกตามองก์
-- **ตลาด** (Market) เอาเหรียญแลกของ (ทำซ้ำได้): อาหาร, เข็มทิศ, Waystone, Upgrade Orb, Orb of Origin, Totem ฯลฯ
-- **แต้มสกิล** (Pufferfish's Skills): ต้นไม้ของพรได้ XP จากการเล่นตามพร (ฆ่าประชิด, ยิง, เวท, ฮีล, ขุดแร่, ทำอาหาร ฯลฯ) 1 แต้มต่อเลเวล เพดาน 25 เลเวล และเควสต์ให้แต้มเพิ่มในต้นของพรตัวเอง: รับพร +1, บอสหลัก (รางวัลเลเวล 10+) +1, จบองก์ +3, จบยุคอาณาจักร +1 (`function dragonfall:blessing_point_<n>`)
-- **ล็อกมิติ** (`dragonfall_dimension_lock.js`): Undergarden/Otherside เปิดหลังจบองก์ 2, Nether/Aether หลังจบองก์ 3, อวกาศ (Creating Space) หลังจบองก์ 4, The End หลังจบองก์ 5 เช็กจากความคืบหน้าเควสของทีมโดยตรง (เซฟเก่าที่ผ่านองก์ไปแล้วเข้าได้เลย) ผู้เล่น creative ไม่โดนล็อก
+- **กระดานค่าหัวและตลาด**: เอาออกจากสมุดเควสใน v0.18.0 การซื้อขายและงานค่าหัวย้ายไปอยู่กับพ่อค้าและกระดานประกาศของอาณาจักร NPC (addon kingdoms)
+- **แต้มสกิล** (Pufferfish's Skills): ต้นไม้ของ Class ได้ XP จากการเล่นตามสายของต้นนั้น (ฆ่าประชิด, ยิง, ฮีล, ขุดแร่, ทำอาหาร ฯลฯ) 1 แต้มต่อเลเวล เพดาน 100 เลเวล และเควสต์ให้แต้มเพิ่มในต้นของ Class ตัวเอง (`function dragonfall:blessing_point_<n>`; ของ Nitwit เข้างบรวม)
+- **ล็อกมิติ** (`dragonfall_dimension_lock.js`, v0.18.0): Mine Cells เปิดด้วยเควส Gate ในองก์ 1; Undergarden/Otherside หลังจบองก์ 2; The Abyss ด้วย Gate ในองก์ 3; Aether หลังจบองก์ 3; Eternal Starlight และ NeoPasterDream ด้วย Gate ในองก์ 4; Nether และอวกาศ (Creating Space) หลังจบองก์ 4; Astral Dimension ด้วย Gate ในองก์ 5; The End และ Remnants หลังจบองก์ 6 เช็กจากความคืบหน้าเควสของทีมโดยตรง (เซฟเก่าที่ผ่านองก์ไปแล้วเข้าได้เลย) ผู้เล่น creative ไม่โดนล็อก
 - ย้าย Wildfire (อยู่ใน Nether) ไปองก์ 4 และ Obsidilith (อยู่ใน The End) ไปองก์ 6; Void Blossom ไม่ต้องรอ Obsidilith แล้ว
-- หมวดในสมุดเควส: เนื้อเรื่องหลักอยู่บนสุด ส่วนเสริมแยกเป็นกลุ่ม "Bounties and Market", "Races, Armory and Magic", "Kingdom (Optional)"
+- หมวดในสมุดเควส: เนื้อเรื่องหลักอยู่บนสุด ส่วนเสริมแยกเป็นกลุ่ม "Races, Armory and Magic" และสายสร้าง (กลุ่ม "Bounties and Market" ถูกเอาออกใน v0.18.0)
 - รางวัลใหม่ต่อท้ายรางวัลเดิมเสมอ ID เดิมไม่เปลี่ยน เซฟเก่ากดรับเหรียญ/แต้มสกิลย้อนหลังของเควสที่ทำไปแล้วได้
