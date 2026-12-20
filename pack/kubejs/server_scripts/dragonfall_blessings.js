@@ -278,6 +278,10 @@ function dfNitwitBalanceAll(server) {
     if (player.getTags().contains('df_tree_nitwit')) dfNitwitBalanceSafe(player)
   }
 }
+function dfNitwitOnUnlock(player) {
+  if (player == null || !player.getTags().contains('df_tree_nitwit')) return
+  dfNitwitBalanceSafe(player)
+}
 function dfNitwitBalanceSafe(player) {
   try {
     dfNitwitBalance(player, false)
@@ -339,6 +343,20 @@ if (DF_BlessAPI) {
     if (DF_NitwitClock % DF_NITWIT_EVERY !== 0) return
     dfNitwitBalanceAll(event.server)
   })
+  // Spending a point rebalances at once, inside the unlock itself: a single-player world is paused while the
+  // skill screen is open, so the tick pass above does not run there until the screen closes (v0.19.4).
+  // The listener cannot be removed, so it is registered once per game session and calls through `global`,
+  // which /reload refreshes.
+  global.dfNitwitOnUnlock = dfNitwitOnUnlock
+  if (!global.dfNitwitUnlockHooked && DF_BlessSkills != null) {
+    try {
+      DF_BlessSkills.registerSkillUnlockEvent((player, category, skill) => global.dfNitwitOnUnlock(player))
+      global.dfNitwitUnlockHooked = true
+      console.info('[Dragonfall] skill trees: Nitwit budget follows skill unlocks')
+    } catch (e) {
+      console.error(`[Dragonfall] skill trees FAILED: unlock hook: ${e}`)
+    }
+  }
   ServerEvents.loaded(event => {
     try {
       dfBlessingCheckData()
