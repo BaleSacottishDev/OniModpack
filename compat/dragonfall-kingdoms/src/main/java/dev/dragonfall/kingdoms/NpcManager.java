@@ -43,6 +43,11 @@ public final class NpcManager {
         guard(data, def, soldiers, near);
         Boards.ensure(level, data, s, def);
         try {
+            TownWaystone.ensure(level, s, def);
+        } catch (Exception ex) {
+            DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: town waystone failed: {}", ex.toString());
+        }
+        try {
             Threats.watch(level, data, s, def);
         } catch (Exception ex) {
             DragonfallKingdoms.LOG.warn("[Dragonfall] kingdoms: threat watch failed: {}", ex.toString());
