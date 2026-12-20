@@ -176,3 +176,12 @@
 - เวอร์ชัน: 0.19.10 → 0.19.11 (รวมกับมอดลูกเต๋า 1.3.2 ของ PLAN-20261219-05)
 - agent_check: ผ่านทั้งหมด (SKIP: packwiz)
 - ต้องตรวจในเกม: หัวข้อ "รอบ 7 (v0.19.11)" ข้อ E4, E8 ถึง E10; ยังไม่เคยรันในเกม
+
+รอบแก้ 3 (2026-12-20, defect จากผลทดสอบ v0.19.11: E4, E8 ถึง E10 ไม่ผ่าน):
+
+- สาเหตุ (log): `spell hit mark: TypeError: Cannot find function getStringUUID in object ServerPlayer` ตัวจดการโดนเวทหยุดตั้งแต่ครั้งแรก
+- `pack/kubejs/server_scripts/dragonfall_blessings.js`: จำผู้เล่นด้วย `username`, จับเวลาด้วย `Date.now()` (เลิกใช้ `getStringUUID`, `getTickCount`), อ่านชื่อชนิดดาเมจใน try/catch
+- เวอร์ชัน: 0.19.11 → 0.19.12; ไม่แตะ client
+- agent_check: ผ่านทั้งหมด (SKIP: packwiz)
+- ต้องตรวจในเกม: หัวข้อ "รอบ 8 (v0.19.12)" ในคู่มือทดสอบ; ยังไม่เคยรันในเกม
+

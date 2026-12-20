@@ -348,14 +348,14 @@ if (DF_BlessAPI) {
 // v0.19.10 test spell kills raised nothing. That source only sees a death whose final blow names both the player
 // and a spell damage type: a mob set alight by a fire spell dies of burning, with no attacker at all.
 // So the kill is counted here instead: a spell hit by a player is marked on the mob, and when the mob dies within
-// DF_SPELL_WINDOW ticks of that mark, of a spell or of anything without an attacker (burning, poison, a fall),
+// DF_SPELL_WINDOW milliseconds of that mark, of a spell or of anything without an attacker (burning, poison, a fall),
 // the player gets experience on the Spellcraft page and on the page of their mage race.
 // A final blow by anyone's weapon is not a spell kill. Every paid kill writes one log line.
-const DF_SPELL_BY = 'df_spell_by'    // on the mob: uuid of the player whose spell hit it last
-const DF_SPELL_AT = 'df_spell_at'    // on the mob: server tick of that hit
-const DF_SPELL_WINDOW = 200          // ticks (10 s) a spell hit keeps the kill
+const DF_SPELL_BY = 'df_spell_by'    // on the mob: name of the player whose spell hit it last
+const DF_SPELL_AT = 'df_spell_at'    // on the mob: clock time (ms) of that hit
+const DF_SPELL_WINDOW = 10000        // ms a spell hit keeps the kill
 const DF_SPELL_CHUNK_LIMIT = 15      // paid kills per chunk ...
-const DF_SPELL_CHUNK_TICKS = 6000    // ... within 5 minutes (same anti-farming rule the pages had before)
+const DF_SPELL_CHUNK_MS = 300000     // ... within 5 minutes (same anti-farming rule the pages had before)
 const DF_SPELL_SIDE = { fire_field: true, dragon_breath_pool: true, poison_cloud: true, blood_cauldron: true, heartstop: true }
 let DF_SpellSource = null
 let dfSpellChunks = {}
@@ -368,9 +368,18 @@ try {
   console.error(`[Dragonfall] skill trees FAILED: Iron's Spells damage source not found (spell kills go by damage type name only): ${e}`)
 }
 
-function dfSpellMsgId(source) {
+// Only names that other Dragonfall scripts already use in the game are called on Minecraft objects here:
+// v0.19.11 called getStringUUID() and getTickCount(), the first is not visible from KubeJS and stopped the feature.
+function dfSpellMsgIdRaw(source) {
   if (typeof source.getMsgId === 'function') return String(source.getMsgId())
-  return String(source.type().msgId())
+  return String(source.getType())
+}
+function dfSpellMsgId(source) {
+  try {
+    return dfSpellMsgIdRaw(source)
+  } catch (e) {
+    return ''
+  }
 }
 // True for damage dealt by a spell: Iron's Spells' own source class (every school, addons included), or a damage
 // type named <school>_magic, or one of the lingering effects spells leave behind.
@@ -395,22 +404,22 @@ function dfSpellMark(event) {
   if (caster == null || !caster.isPlayer()) return
   if (!dfIsSpellDamage(source)) return
   var data = victim.persistentData
-  data.putString(DF_SPELL_BY, String(caster.getStringUUID()))
-  data.putInt(DF_SPELL_AT, victim.server.getTickCount())
+  data.putString(DF_SPELL_BY, String(caster.username))
+  data.putDouble(DF_SPELL_AT, Date.now())
 }
-// At most DF_SPELL_CHUNK_LIMIT paid kills per chunk in DF_SPELL_CHUNK_TICKS ticks.
+// At most DF_SPELL_CHUNK_LIMIT paid kills per chunk in DF_SPELL_CHUNK_MS milliseconds.
 function dfSpellChunkOk(entity, now) {
   var key = String(entity.level.dimension) + '|' + Math.floor(entity.getX() / 16) + '|' + Math.floor(entity.getZ() / 16)
   var old = dfSpellChunks[key]
   var kept = []
   if (old) {
-    for (var i = 0; i < old.length; i++) if (old[i] > now && old[i] <= now + DF_SPELL_CHUNK_TICKS) kept.push(old[i])
+    for (var i = 0; i < old.length; i++) if (old[i] > now && old[i] <= now + DF_SPELL_CHUNK_MS) kept.push(old[i])
   }
   if (kept.length >= DF_SPELL_CHUNK_LIMIT) {
     dfSpellChunks[key] = kept
     return false
   }
-  kept.push(now + DF_SPELL_CHUNK_TICKS)
+  kept.push(now + DF_SPELL_CHUNK_MS)
   dfSpellChunks[key] = kept
   return true
 }
@@ -434,19 +443,19 @@ function dfSpellKill(event) {
   if (entity == null || entity.isPlayer() || DF_BlessSkills == null) return
   var data = entity.persistentData
   if (!data.contains(DF_SPELL_BY)) return
-  var now = entity.server.getTickCount()
-  var age = now - data.getInt(DF_SPELL_AT)
+  var now = Date.now()
+  var age = now - data.getDouble(DF_SPELL_AT)
   if (age < 0 || age > DF_SPELL_WINDOW) return
   var by = data.getString(DF_SPELL_BY)
   var source = event.source
   var last = dfSpellAttacker(source)
   if (last != null) {
     // a final blow with an attacker counts only when it is this player's spell
-    if (!last.isPlayer() || String(last.getStringUUID()) !== String(by) || !dfIsSpellDamage(source)) return
+    if (!last.isPlayer() || String(last.username) !== String(by) || !dfIsSpellDamage(source)) return
   }
   var player = null
   entity.server.players.forEach(p => {
-    if (String(p.getStringUUID()) === String(by)) player = p
+    if (String(p.username) === String(by)) player = p
   })
   if (player == null) return
   if (!dfSpellChunkOk(entity, now)) return
