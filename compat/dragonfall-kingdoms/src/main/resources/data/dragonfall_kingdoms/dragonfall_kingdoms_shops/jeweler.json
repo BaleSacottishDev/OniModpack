@@ -110,6 +110,120 @@
       "price": 32,
       "type": "sell",
       "tag": "material"
+    },
+    {
+      "item": "createdeco:copper_coin",
+      "count": 16,
+      "price": 2,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:copper_coinstack",
+      "count": 4,
+      "price": 2,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:zinc_coin",
+      "count": 16,
+      "price": 2,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:zinc_coinstack",
+      "count": 4,
+      "price": 2,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:iron_coin",
+      "count": 16,
+      "price": 3,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:iron_coinstack",
+      "count": 4,
+      "price": 3,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:industrial_iron_coin",
+      "count": 16,
+      "price": 3,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:industrial_iron_coinstack",
+      "count": 4,
+      "price": 3,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:brass_coin",
+      "count": 16,
+      "price": 4,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:brass_coinstack",
+      "count": 4,
+      "price": 4,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:gold_coin",
+      "count": 8,
+      "price": 6,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:gold_coinstack",
+      "count": 2,
+      "price": 6,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:netherite_coin",
+      "count": 1,
+      "price": 16,
+      "type": "sell"
+    },
+    {
+      "item": "createdeco:netherite_coinstack",
+      "count": 1,
+      "price": 64,
+      "type": "sell"
+    },
+    {
+      "item": "kingsandmonsters:gold_coin",
+      "count": 1,
+      "price": 16,
+      "type": "sell"
+    },
+    {
+      "item": "astral_dimension:pyrite_coin",
+      "count": 1,
+      "price": 8,
+      "type": "sell"
+    },
+    {
+      "item": "eternal_starlight:starlight_silver_coin",
+      "count": 1,
+      "price": 24,
+      "type": "sell"
+    },
+    {
+      "item": "pasterdream:dream_coin_0",
+      "count": 1,
+      "price": 32,
+      "type": "sell"
+    },
+    {
+      "item": "pasterdream:dream_coin_1",
+      "count": 1,
+      "price": 96,
+      "type": "sell"
     }
   ]
 }

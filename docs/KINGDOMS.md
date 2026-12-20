@@ -483,3 +483,22 @@ config ใหม่ในหมวด `[npcs]`: `hiresPerDay` (4), `enchantsPerD
 ## v0.19.3: Waystone กลางเมือง
 
 ทุกเมืองมี Waystone 1 อันบนถนนข้างบอร์ดศาลาว่าการ ชื่อตามอาณาจักร (สไตล์: มนุษย์ปกติ, คนแคระ deepslate, ราชวงศ์ราตรี blackstone, อิลเลเจอร์ mossy) ใช้เหมือน Waystone ทั่วไป: ไปแตะครั้งแรกเพื่อปลดล็อก แล้ววาร์ปกลับมาได้ ถ้าถูกทุบจะวางคืนที่เดิมเอง เมืองในโลกเดิมได้ Waystone ตอนมีผู้เล่นเข้าใกล้เมือง
+
+## v0.19.5: พ่อค้าอัญมณีรับซื้อเหรียญจากมอดอื่น
+
+เหรียญที่ไม่ใช่เงินของแพ็ก ขายให้พ่อค้าอัญมณีแลกเป็นเหรียญ Numismatics ได้ (ราคาเต็มสำหรับพลเมือง คนอื่นได้น้อยลง และเมืองต้องมีเงินในคลังพอ):
+
+| เหรียญ | จำนวน | ได้ (spur) |
+|---|---|---|
+| Create Deco: Copper / Zinc Coin | 16 | 2 |
+| Create Deco: Iron / Industrial Iron Coin | 16 | 3 |
+| Create Deco: Brass Coin | 16 | 4 |
+| Create Deco: Gold Coin | 8 | 6 |
+| Create Deco: Netherite Coin | 1 | 16 |
+| Create Deco: Coin Stack (4 เหรียญ) | ตามจำนวนเหรียญด้านบน | เท่ากัน |
+| Kings & Monsters: Gold Coin | 1 | 16 |
+| Astral Dimension: Pyrite Coin | 1 | 8 |
+| Eternal Starlight: Starlight Silver Coin | 1 | 24 |
+| Paster Dream: Dream-melt Star Coin / Pile | 1 | 32 / 96 |
+
+เหรียญ Create Deco อัดจากเศษโลหะด้วย Press ได้ ราคาจึงต่ำกว่าค่าโลหะ (ไม่มีทางปั๊มเงินจากฟาร์มเหล็ก) เหรียญจากของดรอปได้ราคาดีกว่า ไม่รับ Line of Coins / Coins Sword (ใช้ทำดาบใน Magic from the East) และ Duke Coin Curio (ของสวมใส่)
