@@ -25,7 +25,8 @@
 | มอด | slug | version id | เวอร์ชัน | หมายเหตุ |
 |---|---|---|---|---|
 | Forbidden and Arcanus | forbidden-arcanus | fNjxgZPH | 2.6.1 | All Rights Reserved: ลิงก์จาก Modrinth ได้ ห้ามแนบ jar |
-| Valhelsia Core | valhelsia-core | cttRekq9 | 1.1.4 | library ที่มอดบังคับ ยังไม่มีในแพ็ก |
+| Valhelsia Core | valhelsia-core | cttRekq9 | 1.1.4 | library ที่ทั้งสองมอดบังคับ ยังไม่มีในแพ็ก |
+| Valhelsia Furniture | valhelsia-furniture | SZm6bDvf | 1.1.1 | เฟอร์นิเจอร์ยุคกลาง (Sacottish 2026-12-21 "ใส่แผนไว้ก่อน") ใช้ Valhelsia Core ตัวเดียวกัน |
 
 ## การผูกกับ Act
 
@@ -42,7 +43,7 @@
 
 ## Tasks
 
-- [ ] T1: เพิ่ม 2 แถวใน `mods.csv` และ `tools/mod_info.tsv` (ชื่อ ผู้ทำ คำอธิบายไทย)
+- [ ] T1: เพิ่ม 3 แถวใน `mods.csv` และ `tools/mod_info.tsv` (ชื่อ ผู้ทำ คำอธิบายไทย)
 - [ ] T2: override ritual `upgrade_tier_2..5` ใน `pack/kubejs/data/forbidden_arcanus/forbidden_arcanus/hephaestus_forge/ritual/` ให้ใช้ของดรอปบอสจบ Act 3, 4, 6, 7
 - [ ] T3: override ritual ของแรง: `eternal_stella` และ `draco_arcanus_*` ย้ายไป `forge_tier` 4, `tyr_*` ย้ายไป 5 (ถ้า Q2 ตอบให้ Draco มาเร็วกว่า ให้เปลี่ยนแหล่ง Dragon Scale แทน)
 - [ ] T4: tag `forbidden_arcanus:boss_catcher_blacklisted` ใส่บอสทุกตัวใน `DF_BOSS_DATA` (generate จาก `tools/gen_quests.py` พร้อมไฟล์บอสอื่น) และตรวจว่า `quantum_catcher_blacklisted` ครอบบอสเราครบ
@@ -56,7 +57,7 @@
 
 ## ไฟล์ที่จะแตะ
 
-- `mods.csv`, `tools/mod_info.tsv` — เพิ่ม 2 แถว
+- `mods.csv`, `tools/mod_info.tsv` — เพิ่ม 3 แถว
 - `pack/kubejs/data/forbidden_arcanus/forbidden_arcanus/hephaestus_forge/ritual/*.json` — ไฟล์ใหม่ ประมาณ 13 ไฟล์ (upgrade 4, eternal_stella 1, draco 4, tyr 4)
 - `pack/kubejs/data/forbidden_arcanus/tags/entity_type/boss_catcher_blacklisted.json` — generated
 - `tools/gen_quests.py` — เขียนไฟล์ tag จากตารางบอส, รางวัล Act 6
@@ -81,6 +82,7 @@
 - R4: Soulbound อาจซ้ำหรือชนกับระบบเก็บของตอนตายของมอดอื่นในแพ็ก ต้องตรวจในเกม
 - R5: Lost Soul เกิดเพิ่มในโลกปกติ อาจกวนฟาร์มหรือเมือง MineColonies
 - R6: Blacksmith Gavel มีโอกาส 30% ได้แร่สองเท่า กระทบเศรษฐกิจเหรียญเล็กน้อย
+- R7: Valhelsia Furniture ยังไม่ได้เปิดดูในเกม ต้องตรวจว่าเฟอร์นิเจอร์ใช้ไม้ของมอดอื่นได้แค่ไหน และไม่ชนกับ Create: Interiors (ที่นั่ง)
 
 ## คำถาม Q (คนต้องตอบก่อน approved)
 
