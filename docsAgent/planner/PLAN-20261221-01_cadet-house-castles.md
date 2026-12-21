@@ -124,7 +124,11 @@
 - Q5: ตอบแล้ว: ปราสาทมีไว้วาร์ป (Waystone) เป็นหลัก
 - Q8: ชนิดเขต (ฟาร์ม / อุตสาหกรรม / เหมือง / อื่นๆ) เป็นแค่ป้ายชื่อ หรือให้ผลในเกม เช่น เขตฟาร์มพืชโตเร็วขึ้นเล็กน้อย? (แนะนำ: ป้ายชื่ออย่างเดียวก่อน)
 - Q9: Waystone ของเขตให้ใช้ได้เฉพาะคนในตระกูล หรือใครก็วาร์ปได้ถ้าเคยไปแตะ? (Waystones จำกัดตามตระกูลไม่ได้ตรงๆ ถ้าต้องการเฉพาะตระกูล ผมจะทำให้คนนอกตระกูลแตะปลดล็อกไม่ได้)
-- Q6: เปิดให้เลือกทั้ง 29 แบบ หรือคัดเฉพาะแบบที่ดูเป็นปราสาท (เช่น medieval*alt, fortress, caledonia, nordic, truedwarven, sandstone)? แบบ spacewars/lostcity อาจไม่เข้าธีม
+- Q6: ตอบแล้ว: คัดเฉพาะแบบที่ดูเป็นปราสาท รายชื่อตั้งต้น (คัดจากชื่อและขนาด ต้องดูหน้าตาจริงในเกมก่อนยืนยัน):
+  - ใหญ่: medievaloak / medievalbirch / medievalspruce / medievaldarkoak alttownhall5 (35x35), sandstone (37x37), colonial (38x33)
+  - กลาง: fortress (32x32 สูง 47), truedwarven (32x32), nordic (28x26), darkoak (26x24), birch (32x29)
+  - เล็ก: caledonia (19x19 สูง 36), medievaloak / birch / spruce / darkoak townhall5 (15x22)
+  - ตัดออก: spacewars, lostcity, jungle, cavern (3 แบบ), shire, original, acacia, incan, pagoda, warped, ancientathens
 - Q7: ย้าย/รื้อปราสาทได้ไหม (คืนเงินบางส่วน)?
 
 - Q10: chunk loader ของเขต (คุยกัน 2026-12-21: VPS 2 คอร์ / 8 GB): ปราสาทมี chunk loader ในตัว ใช้งบ chunk ต่อเขต (แนะนำ 16 chunk ต่อเขต, รวมทั้งเซิร์ฟไม่เกิน 64 ปรับในคอนฟิกได้), วาง Brass Chunk Loader เพิ่มในเขตได้ภายในงบ, โหลดเฉพาะตอนมีคนในตระกูลออนไลน์ (ปิดได้ในคอนฟิก), Power Loader ที่วางบนพื้นนอกเขตไม่ทำงาน (ยังใช้บนรถไฟและสถานีได้)
