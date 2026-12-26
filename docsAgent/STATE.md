@@ -16,7 +16,7 @@
 
 | ID | ชื่อ | สถานะ | branch | ผู้ทำ | อัปเดต |
 |---|---|---|---|---|---|
-| PLAN-20261222-01 | ตระกูลรอง: ปราสาทขั้น 5 (townhall5) ในอาณาเขตตระกูลผู้เล่น ทหาร 6 + ผู้ว่าการ 1 เพิ่มกำลังทหารของตระกูล | draft | claude/project-thread-517jou | Claude | 2026-12-22 |
+| PLAN-20261222-01 | ตระกูลรอง: ปราสาทขั้น 5 (townhall5) ในอาณาเขตตระกูลผู้เล่น ทหาร 6 + ผู้ว่าการ 1 เพิ่มกำลังทหารของตระกูล | cancelled | claude/project-thread-517jou | Claude | 2026-12-22 |
 | PLAN-20261221-02 | กำลังพล (1 ตัว = 100 นาย) อิทธิพล และความภักดีของปราสาท (พักไว้) | closed | claude/project-thread-517jou | Claude | 2026-12-21 |
 | PLAN-20261221-01 | ตระกูลรองและปราสาท townhall5 ในอาณาเขต (ผู้เล่น + NPC) | closed | claude/project-thread-517jou | Claude | 2026-12-21 |
 | PLAN-20261220-03 | เพิ่ม Forbidden and Arcanus แบบผูกกับ Act + Valhelsia Furniture (Forge 5 ระดับตาม Act, ของแรงไว้ปลายเกม, กัน Catcher กับบอส) | draft (รอคำตอบ Q1 ถึง Q6) | dev/sacottish | Claude | 2026-12-20 |
